@@ -25,6 +25,8 @@ Rules:
 
 He called this a hint, not a rule. Use judgement: if a slot is better spent on something else, or the owned item does not really save anything, keep the map route.
 
+He confirmed (2026-12-17) that he owns all the basic tools (lockpicks, crowbar, wrench, screwdriver, coins and the like) plus some more advanced equipment. Treat basic tools as owned without asking; ask only about specific advanced or challenge-reward items.
+
 Known owned gear (from his handoff, not exhaustive): Sieger 300 Ghost, ICA19 Chrome, Lockpick Mk III, Electronic Key Hacker Mk III, ICA Titanium Crowbar, Remote Explosive Rubber Duck Mk II, Explosive Baseball, Lethal Pills, and every Whittleton Creek mastery unlock.
 
 ## Other standing preferences
