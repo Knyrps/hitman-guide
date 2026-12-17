@@ -24,6 +24,10 @@ function show(a: HTMLElement) {
   const r = a.getBoundingClientRect();
   // Re-enter the top layer on every show so the card sits above an open wizard dialog.
   if (el.matches(':popover-open')) el.hidePopover();
+  // A modal dialog makes everything outside it inert, so the card has to live inside the dialog
+  // that holds the link, or its own links could not be hovered or clicked.
+  const home = a.closest('dialog') ?? document.body;
+  if (el.parentElement !== home) home.append(el);
   el.classList.add('on');
   el.showPopover?.();
   const w = el.offsetWidth, h = el.offsetHeight;
@@ -46,7 +50,7 @@ if (src) {
   const out = (e: Event) => {
     if (!(e.target as HTMLElement).closest?.('a.ref[data-ref], #hovercard')) return;
     clearTimeout(showT);
-    hideT = window.setTimeout(hide, 180);
+    hideT = window.setTimeout(hide, 300);
   };
   document.addEventListener('mouseover', over);
   document.addEventListener('focusin', over);
