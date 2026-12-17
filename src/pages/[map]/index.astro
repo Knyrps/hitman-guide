@@ -25,7 +25,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
 ---
 <Base title={`${m.meta.name}`} mapId={m.id} section="Play" play>
   <div class="play" id="play" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}
-       data-xp={JSON.stringify(Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])))}>
+       data-xp={JSON.stringify(Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])))}
+       data-keep={JSON.stringify(m.challenges.filter((c) => c.reward || c.category === 'The Classics').map((c) => c.id))}>
     <aside class="legpanel">
       <header>
         <div class="row">
@@ -86,7 +87,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         <p class="small dim" id="ovxp"></p>
         {runs.map(({ run, legs, earns, xp: total, items }) => (
           <div class="runcard" data-run={run.id} data-scope={run.scope}>
-            <h3>{run.title}<span class="meta">{legs.length} steps · {total.toLocaleString('en')} XP{items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}</span></h3>
+            <h3><span>{run.title} <span class="optbadge" hidden></span></span><span class="meta">{legs.length} steps · {total.toLocaleString('en')} XP{items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}</span></h3>
             <div set:html={r(run.goal)} />
             <details>
               <summary>All {legs.length} steps</summary>
@@ -175,6 +176,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
     const el = document.getElementById('play')!;
     const mapId = el.dataset.map!;
     const need = +el.dataset.need!, baseline: string[] = JSON.parse(el.dataset.baseline!), xpOf: Record<string, number> = JSON.parse(el.dataset.xp!);
+    const keep = new Set<string>(JSON.parse(el.dataset.keep!));
+    const BUFFER = 4000;   // XP planned beyond the mastery goal before the rest counts as optional
     const wiz = document.getElementById('wiz') as HTMLDialogElement;
     const root = document.querySelector<HTMLElement>('.hgmap')!;
     const $ = (id: string) => document.getElementById(id)!;
@@ -227,6 +230,28 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         firstRender = false;
       }
 
+      // Which steps are still needed? Walk the runs in order and add up the XP that is still open. Once the mastery
+      // goal plus a buffer is covered, later steps are optional. In the "unlocks" scope, steps that earn an item or a
+      // classic are never optional; in "all" nothing is. Returns, per run, the index of the last needed step (-1 = none).
+      function needed() {
+        const d = done(), sc = scope(), seen = new Set<string>();
+        const left = Math.max(0, need - [...d].filter((c) => !baseline.includes(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0));
+        let running = 0;
+        const last = new Map<string, number>();
+        for (const r of runs()) {
+          let cut = -1;
+          r.legs.forEach((l, i) => {
+            const open = l.earns.filter((c) => !d.has(c) && !seen.has(c));
+            if (!open.length) return;
+            const must = sc === 'all' || running < left + BUFFER || (sc === 'unlocks' && open.some((c) => keep.has(c)));
+            open.forEach((c) => { seen.add(c); running += xpOf[c] ?? 0; });
+            if (must) cut = i;
+          });
+          last.set(r.id, cut);
+        }
+        return last;
+      }
+
       function xpText() {
         const d = done();
         const earned = [...d].filter((c) => !baseline.includes(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0);
@@ -235,10 +260,14 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         $('xpchip').textContent = left ? `${fmt(left)} XP to mastery 20` : 'Mastery 20 reached';
         $('ovxp').textContent = left ? `${fmt(left)} XP to mastery 20. This scope still holds ${fmt(open)} XP.` : 'Mastery 20 reached.';
         $('finxp').textContent = left ? `${fmt(left)} XP still missing for mastery 20.` : 'Mastery 20 reached.';
+        const nd = needed();
         document.querySelectorAll<HTMLElement>('.runcard').forEach((c) => {
           const r = mp.runs.find((x) => x.id === c.dataset.run)!;
           c.hidden = ORDER.indexOf(r.scope) > ORDER.indexOf(scope());
           c.classList.toggle('done', runDone(r, d));
+          const cut = nd.get(r.id) ?? -1, badge = c.querySelector<HTMLElement>('.optbadge')!;
+          const text = runDone(r, d) ? 'done' : cut < 0 ? 'optional' : cut < r.legs.length - 1 && r.legs.slice(cut + 1).some((l) => l.earns.some((x) => !d.has(x))) ? `needed up to step ${cut + 1}` : '';
+          badge.hidden = !text; badge.textContent = text; c.classList.toggle('opt', text === 'optional');
         });
       }
 
@@ -281,9 +310,11 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         ($('prev') as HTMLButtonElement).disabled = st.leg === 0;
         ($('next') as HTMLButtonElement).disabled = false;
         ($('next') as HTMLButtonElement).textContent = st.leg === r.legs.length - 1 ? 'Finish run' : 'Next';
+        const cut = needed().get(r.id) ?? r.legs.length;
+        if (cut < r.legs.length - 1) $('legcount').textContent += cut < 0 ? ' · this whole run is optional' : ` · optional after step ${cut + 1}`;
         r.legs.forEach((l, i) => {
           const li = document.createElement('li');
-          li.className = i === st.leg ? 'cur' : i < st.leg ? 'past' : '';
+          li.className = (i === st.leg ? 'cur' : i < st.leg ? 'past' : '') + (i > cut ? ' spare' : '');
           const b = document.createElement('button');
           b.type = 'button'; b.innerHTML = `<span class="n">${l.n}</span>`; b.append(l.do);
           b.addEventListener('click', () => { st.leg = i; st.phase = 'play'; render(); });

@@ -51,11 +51,20 @@ Which loadout tools exist at all (Hitman wiki, List of Mastery Unlocks by Missio
 
 So a wrench or screwdriver in the loadout only exists through featured contracts or special rewards. There is no plain mastery unlock for either.
 
-## Planning step: unlocks before pure XP (added 2026-12-17)
+## Golden rules: the order of runs on any map (agreed with him 2026-12-17)
 
-When a map still needs XP for mastery, spend it first on challenges that also unlock an item, then on challenges with other lasting value (classics, exits), and only then on pure XP challenges. Order the pure XP ones by effort, cheapest first, and say which of them are actually needed and which are spare. He asked for this after Ambrose Run 2, when the plan had a pure XP run ahead of the item run.
+These are general priorities. Plan as if the player had done nothing on the map; then drop whatever his recordings show as already done. Do not reorder the priorities around his personal completion.
 
-Also re-check the loadout options whenever his mastery level on the map has risen: new starting locations, stashes and pickups may make a later run shorter (on Ambrose the Pirate Camp start at mastery 15 gives the Metal Worker outfit that Forged in Fire needs).
+1. **Classics first.** Run 1 is Silent Assassin, Suit Only (it also gives Suit Only, and Silent Assassin if that is open). Run 2 is Sniper Assassin. The Classics then pops. These come first because they have the strictest conditions and because classics count toward totals across all maps.
+2. **Make the classic kills count twice.** The universal assassination challenges exist on every map and also count toward cross-map totals (poison, accident, drowning, fiber wire, headshot, and the map's electrocution or explosion kills where it has them). Choose the kill methods of the rated runs so they tick as many of these as their rules allow, and give each mission end a different unclaimed exit. Pick up persistent shortcuts on the way.
+3. **Item unlocks next.** Every challenge that unlocks an item.
+4. **Then runs that are short because of gear he owns.**
+5. **Pure XP last, cheapest first.**
+6. **The scope switch decides what is optional, not the plan.** Order every run by the rules above and include them all. The app marks as optional whatever comes after the mastery goal plus a buffer of 4,000 XP: everything in the "Mastery 20 only" view, only steps without an item or classic in the "Mastery 20 + all unlocks" view, nothing in "All challenges". Never delete a run from the plan because the bar would already be full.
+7. **Split runs by loadout need, not by length.** A run is split only when its parts need a different start, disguise or gear. Long runs get more fixed saves instead.
+8. **After every finished run, re-check his mastery level.** New starting locations, stashes and pickups may shorten the runs still ahead (on Ambrose the Pirate Camp start at mastery 15 gave the Metal Worker outfit that Forged in Fire needs).
+
+Inside a run, in this order of thought: do things while you are there and before the main save; branches that do not end the mission first, the one that exits last; camera evidence check; locked doors next to pickups; gear he owns over map pickups; every unconfirmed step gets a warning, a save before it and a fallback.
 
 ## Planning step: do it while you are there (added 2026-12-17)
 
