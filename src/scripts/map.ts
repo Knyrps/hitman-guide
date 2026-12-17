@@ -74,6 +74,7 @@ export async function initMap(root: HTMLElement) {
       }
     }
     if (leg) drawLeg(leg);
+    root.dispatchEvent(new CustomEvent('hg:mapstate', { detail: { floor, focus: focused } }));
   }
 
   function drawLeg(l: Leg) {
@@ -140,6 +141,7 @@ export async function initMap(root: HTMLElement) {
       }
     },
     setExtras(labels: Iterable<string>) { extras = new Set(labels); draw(); },
+    setFloor(f: number) { if (data.floors.includes(f)) { floor = f; draw(); } },
     resize() { map.invalidateSize(); },
     entities: data.entities, types: data.types, runs: data.runs, extras: Object.keys(data.extras), byId,
   };

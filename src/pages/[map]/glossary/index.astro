@@ -24,10 +24,14 @@ const order = Object.keys(TYPES).filter((t) => all.some((e) => e.type === t));
   ))}
   <script>
     const q = document.getElementById('q') as HTMLInputElement;
-    q.addEventListener('input', () => {
+    const apply = () => {
       const v = q.value.trim().toLowerCase();
+      const u = new URL(location.href); v ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
       document.querySelectorAll<HTMLElement>('.tile').forEach((t) => { t.hidden = !!v && !t.dataset.name!.includes(v); });
       document.querySelectorAll<HTMLElement>('[data-sec]').forEach((s) => { s.hidden = !s.querySelector('.tile:not([hidden])'); });
-    });
+    };
+    q.addEventListener('input', apply);
+    q.value = new URLSearchParams(location.search).get('q') ?? '';
+    if (q.value) apply();
   </script>
 </Base>

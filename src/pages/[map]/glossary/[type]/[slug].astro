@@ -1,7 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import MapPanel from '../../../../components/MapPanel.astro';
-import { mapIds, loadMap, TYPES, url, card, refLink, legRefs } from '../../../../lib/data';
+import { mapIds, loadMap, TYPES, url, card, refLink, legRefs, legUrl } from '../../../../lib/data';
 export const getStaticPaths = () => mapIds().flatMap((map) =>
   [...loadMap(map).entities.keys()].map((id) => ({ params: { map, type: id.split('/')[0], slug: id.split('/')[1] } })));
 const m = loadMap(Astro.params.map!);
@@ -12,7 +12,7 @@ const ch = e.challenge;
 // Back-links: every leg that goes to, aims at, mentions, saves or loads this entity, or earns this challenge.
 const used = m.route.runs.flatMap((run) => m.legs.get(run.id)!
   .filter((l) => legRefs(l).includes(id) || (ch && l.earns.includes(ch.id)))
-  .map((l) => ({ run: run.title.split(':')[0], title: `${l.n}. ${l.do}`, href: url(`${m.id}/?leg=${l.key}`) })));
+  .map((l) => ({ run: run.title.split(':')[0], title: `${l.n}. ${l.do}`, href: legUrl(m.id, run.id, l.id) })));
 const rewardOf = m.challenges.filter((x) => x.reward === id);
 const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [])]).filter(Boolean))];
 ---

@@ -182,6 +182,8 @@ export function loadMap(id: string) {
 const base = () => (import.meta.env?.BASE_URL ?? process.env.BASE_PATH ?? '/').replace(/\/?$/, '/');
 export const url = (p = '') => base() + p.replace(/^\//, '');
 export const entityUrl = (mapId: string, eid: string) => url(`${mapId}/glossary/${eid}/`);
+/** Deep link to one step of the play view. The play page keeps its whole state in the URL hash. */
+export const legUrl = (mapId: string, runId: string, legId: string) => url(`${mapId}/#/${runId}/step/${legId}`);
 
 const REF = /\[\[([a-z]+\/[a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

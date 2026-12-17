@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { mapIds, loadMap, refLink, entityUrl } from '../../lib/data';
+import { mapIds, loadMap, refLink, legUrl } from '../../lib/data';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
 const m = loadMap(Astro.params.map!);
 const cats = [...new Set(m.challenges.map((c) => c.category))];
 const where = new Map<string, { run: string; anchor: string; scope: string }>();
 for (const run of m.route.runs) for (const l of m.legs.get(run.id)!) for (const c of l.earns) {
-  if (!where.has(c)) where.set(c, { run: run.title.split(':')[0], anchor: l.key, scope: run.scope });
+  if (!where.has(c)) where.set(c, { run: run.title.split(':')[0], anchor: legUrl(m.id, run.id, l.id), scope: run.scope });
 }
 ---
 <Base title={`${m.meta.name} challenges`} mapId={m.id} section="Challenges">
@@ -26,7 +26,7 @@ for (const run of m.route.runs) for (const l of m.legs.get(run.id)!) for (const 
               <td>{c.summary}{m.state.progress?.[c.id] && <span class="tag" style="margin-left:.4rem">{m.state.progress[c.id]}</span>}</td>
               <td>{c.xp ? c.xp.toLocaleString('en') : ''}</td>
               <td set:html={c.reward ? refLink(m, c.reward) : ''} />
-              <td>{where.has(c.id) ? <a href={`../?leg=${where.get(c.id)!.anchor}`}>{where.get(c.id)!.run}</a> : <span class="dim">{c.crossMap ? 'cross-map' : ''}</span>}</td>
+              <td>{where.has(c.id) ? <a href={where.get(c.id)!.anchor}>{where.get(c.id)!.run}</a> : <span class="dim">{c.crossMap ? 'cross-map' : ''}</span>}</td>
             </tr>
           ))}
         </tbody>

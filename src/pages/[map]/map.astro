@@ -47,14 +47,24 @@ const types = [...new Set([...m.entities.values()].filter((e) => e.locations.len
         const hit = mp.entities.find((e) => e.name.toLowerCase() === v) ?? mp.entities.find((e) => e.name.toLowerCase().includes(v));
         if (hit && v) mp.focus(hit.id);
       });
-      const saved = localStorage.getItem('hg:scope');
-      if (saved) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${saved}]`); if (i) i.checked = true; }
+      // Page state lives in the URL: ?scope=all&types=item,exit&nav=Cameras&focus=item/hook&floor=1
+      const q = new URLSearchParams(location.search);
+      const wantScope = q.get('scope') ?? localStorage.getItem('hg:scope');
+      if (wantScope) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${wantScope}]`); if (i) i.checked = true; }
+      const pre = (sel: string, vals: string | null) => vals?.split(',').forEach((v) => { const i = [...document.querySelectorAll<HTMLInputElement>(sel)].find((c) => c.value === v); if (i) i.checked = true; });
+      pre('#types input', q.get('types')); pre('#extras input', q.get('nav'));
+      root.addEventListener('hg:mapstate', (e) => {
+        const d = (e as CustomEvent).detail, u = new URL(location.href), set = (k: string, v: string | null) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
+        const vals = (sel: string) => [...document.querySelectorAll<HTMLInputElement>(sel)].filter((c) => c.checked).map((c) => c.value).join(',');
+        set('scope', scope()); set('types', vals('#types input')); set('nav', vals('#extras input')); set('focus', d.focus); set('floor', String(d.floor));
+        history.replaceState(null, '', u.toString().replace(/%2C/g, ',').replace(/%2F/g, '/'));
+      });
       document.querySelectorAll('input[name=scope], #types input, #extras input').forEach((i) => i.addEventListener('change', refresh));
       root.addEventListener('hg:pin', (e) => { location.href = `${root.dataset.glossary}${(e as CustomEvent).detail}/`; });
       document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin) mp.focus(d.id, false); });
       refresh();
-      const f = new URLSearchParams(location.search).get('focus');
-      if (f) mp.focus(f);
+      if (q.get('focus')) mp.focus(q.get('focus')!);
+      if (q.get('floor')) mp.setFloor(+q.get('floor')!);
     });
   </script>
 </Base>

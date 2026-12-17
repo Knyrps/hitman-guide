@@ -189,6 +189,41 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
       const runDone = (r: Run, d: Set<string>) => { const e = r.legs.flatMap((l) => l.earns); return e.length > 0 && e.every((c) => d.has(c)); };
       const save = () => localStorage.setItem(key, JSON.stringify(st));
 
+      // The whole page state is in the URL hash, so any view can be bookmarked, shared or reached with Back:
+      //   #/m20/overview · #/m20/run-2/briefing/loadout · #/m20/run-2/step/light · #/m20/run-2/debrief · #/m20/finished
+      const legId = (r: Run, i: number) => r.legs[i].key.slice(r.id.length + 1);
+      function toHash() {
+        const r = run(), s = scope();
+        if (st.phase === 'overview' || !r) return `#/${s}/overview`;
+        if (st.phase === 'finished') return `#/${s}/finished`;
+        if (st.phase === 'brief') return `#/${s}/${r.id}/briefing/${BRIEF[st.page]}`;
+        if (st.phase === 'debrief') return `#/${s}/${r.id}/debrief`;
+        return `#/${s}/${r.id}/step/${legId(r, Math.max(0, Math.min(st.leg, r.legs.length - 1)))}`;
+      }
+      function fromHash(): boolean {
+        const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+        if (!parts.length) return false;
+        if (ORDER.includes(parts[0])) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${parts.shift()}]`); if (i) i.checked = true; }
+        const [a, view, arg] = parts;
+        if (!a || a === 'overview') { st.phase = 'overview'; return true; }
+        if (a === 'finished') { st.phase = 'finished'; return true; }
+        const r = mp.runs.find((x) => x.id === a);
+        if (!r) return false;
+        // A link into a run outside the chosen scope widens the scope instead of failing.
+        if (ORDER.indexOf(r.scope) > ORDER.indexOf(scope())) (document.querySelector(`input[name=scope][value=${r.scope}]`) as HTMLInputElement).checked = true;
+        st.run = r.id;
+        if (view === 'briefing') { st.phase = 'brief'; st.page = Math.max(0, BRIEF.indexOf(arg ?? 'goal')); }
+        else if (view === 'debrief') st.phase = 'debrief';
+        else { st.phase = 'play'; const i = r.legs.findIndex((l) => l.key === `${r.id}-${arg}`); st.leg = i >= 0 ? i : 0; }
+        return true;
+      }
+      let firstRender = true;
+      function syncUrl() {
+        const h = toHash();
+        if (location.hash !== h) history[firstRender ? 'replaceState' : 'pushState'](null, '', location.pathname + h);
+        firstRender = false;
+      }
+
       function xpText() {
         const d = done();
         const earned = [...d].filter((c) => !baseline.includes(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0);
@@ -217,7 +252,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
       }
 
       function render() {
-        save(); xpText(); syncBoxes();
+        save(); syncUrl(); xpText(); syncBoxes();
         const r = run();
         document.querySelectorAll<HTMLElement>('.leg').forEach((a) => { a.hidden = true; });
         if (st.phase === 'overview' || !r) { st.phase = 'overview'; mp.showLeg(null); showAllPins(); wizard('overview', null); panel(null); return; }
@@ -287,16 +322,16 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         if (e.key === 'ArrowRight') $('next').click();
         if (e.key === 'ArrowLeft') $('prev').click();
       });
-      document.querySelectorAll('input[name=scope]').forEach((i) => i.addEventListener('change', () => { localStorage.setItem('hg:scope', scope()); xpText(); }));
+      document.querySelectorAll('input[name=scope]').forEach((i) => i.addEventListener('change', () => { localStorage.setItem('hg:scope', scope()); syncUrl(); xpText(); }));
+      window.addEventListener('popstate', () => { if (fromHash()) { firstRender = true; render(); } });
       document.addEventListener('change', (e) => { if ((e.target as HTMLElement).dataset?.ch) xpText(); });
       root.addEventListener('hg:pin', (e) => { location.href = `${root.dataset.glossary}${(e as CustomEvent).detail}/`; });
       document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin && !wiz.open) mp.focus(d.id, false); });
 
       const saved = localStorage.getItem('hg:scope');
       if (saved) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${saved}]`); if (i) i.checked = true; }
-      // Deep link from the glossary or challenge list: ?leg=<run>-<leg>
-      const want = new URLSearchParams(location.search).get('leg');
-      if (want) for (const r of mp.runs) { const i = r.legs.findIndex((l) => l.key === want); if (i >= 0) st = { phase: 'play', run: r.id, leg: i, page: 0 }; }
+      fromHash();   // a hash in the URL wins over the remembered position
+      localStorage.setItem('hg:scope', scope());
       render();
     });
   </script>
