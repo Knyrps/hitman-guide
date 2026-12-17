@@ -69,21 +69,21 @@ runs:
       start: start/central-social-hub
       suit: Any suit
       pistol: item/ica19-chrome
-      gear: [item/remote-explosive, item/coin]
+      gear: [item/remote-explosive, item/lockpick-mk-iii]
       smuggle: "[[item/sniper-rifle]] in the [[pickup/food-storage]] agency pickup"
       notes:
         - "The rifle comes through the agency pickup, which uses only the smuggled slot and leaves both gear slots free. [[pickup/food-storage]] is a few steps from this start, so it costs no detour. It waits there in a briefcase; carry it in the case until you are in disguise."
         - "Packing the rifle into a briefcase in the gear slots also works, but it would use up both gear slots for nothing."
-        - "The second gear slot holds [[item/coin|coins]]: the one thing this run needs help with is getting a guard alone for the [[disguise/militia-soldier]] disguise. A lockpick would open nothing you need here."
+        - "The second gear slot holds your [[item/lockpick-mk-iii]]: the [[pickup/food-storage]] room with the rifle is locked, and it is the first thing you do. Without it you would need the [[item/cooks-key]] or the [[item/village-master-key]]."
         - "The explosive is for the [[object/vent]] above the satellite. It neutralises the objective from the ramparts, so you never have to fight through the [[area/militia-cave]]."
     saves:
       - { id: pre, name: PRE, kind: save, captures: "At the cannon with rifle, explosive, screwdriver, cannonball and gunpowder. Cannon untouched, meeting not called." }
       - { id: summit, name: SUMMIT, kind: hard, captures: "Right after the shot at the light controls. Both targets are on their way to the meeting room." }
     legs:
       - { id: start, at: start/central-social-hub, do: Start at the bar, text: "The explosive is already on you." }
-      - { id: rifle, at: pickup/food-storage, do: Collect the rifle, text: "It waits in a briefcase, a few steps from the bar. Carry it in the case; taking the rifle out leaves the case on the floor.", sources: [wiki-mission] }
+      - { id: rifle, at: pickup/food-storage, do: Pick the lock and collect the rifle, text: "The [[pickup/food-storage]] room is locked. Open it with your [[item/lockpick-mk-iii]] when nobody is looking. The rifle waits inside in a briefcase; carry it in the case, since taking the rifle out leaves the case on the floor.", sources: [wiki-mission, hitmaps] }
       - { id: disguise, at: disguise/militia-soldier, do: Take a Militia Soldier disguise,
-          text: "Lure a lone soldier with a [[item/coin|coin]], knock him out and hide him. From now on you may carry the rifle openly, so the briefcase can stay behind, and you can walk the [[area/colonial-ruins]] freely.", sources: [wiki-militia, hitmaps] }
+          text: "Lure a lone soldier away with anything you can throw, knock him out and hide him. From now on you may carry the rifle openly, so the briefcase can stay behind, and you can walk the [[area/colonial-ruins]] freely.", sources: [wiki-militia, hitmaps] }
       - { id: screwdriver, at: "item/screwdriver#0", do: Take the screwdriver, text: "You do not own one, so this map pickup stays. It lies in the cave close to the satellite.", sources: [hitmaps, forum-vent] }
       - { id: cannon, at: "object/antique-cannon#0", do: Go to the cannon, text: "Upper ramparts of the [[area/colonial-ruins]], facing south. Do not interact with it yet.", sources: [wiki-two-birds] }
       - { id: ball, at: "item/cannonball#1", do: Pick up the cannonball, text: "It lies right beside the cannon.", sources: [hitmaps] }
@@ -132,7 +132,7 @@ runs:
     legs:
       - { id: base, at: start/central-social-hub, do: Hard save "BASE", save: base, text: "Right at the start." }
       - { id: lockpick, at: pickup/farahs-place, do: Collect the lockpick, text: "In the trash can at [[area/farahs-place]]. Do this again after each load of [[save/base]] if you want it.", sources: [wiki-mission] }
-      - { id: durian, at: "item/durian#0", do: Pick up a Durian, earns: [le-pew], text: "Just outside the bar.", sources: [hitmaps] }
+      - { id: durian, at: "item/durian#0", do: Pick up a Durian, earns: [le-pew], text: "In the locked [[pickup/food-storage]] room next to the bar. Open it with the [[item/lockpick-mk-iii]] you just collected.", sources: [hitmaps, wiki-pirates-life] }
       - { id: coconut, at: item/coconut, do: Pick up a coconut, text: "The nearest one to the bar.", sources: [hitmaps] }
       - { id: farah-ko, at: npc/farah, do: Throw the coconut at Farah, earns: [get-it-yourself], text: "It knocks her out. This works even before you have talked to her.", sources: [wiki-get-it-yourself] }
       - { id: canister, load: base, at: "object/gas-canister#5", do: Shoot the gas canister once,
@@ -170,16 +170,17 @@ runs:
       start: start/central-social-hub
       suit: "[[disguise/the-buccaneer]] (your unlocked suit)"
       pistol: item/sieker-1
-      gear: [Any, Any]
+      gear: [item/lockpick-mk-iii, Any]
       smuggle: "[[item/jarls-pirate-saber]] in the [[pickup/food-storage]] agency pickup"
       notes:
         - "Guides have you light four braziers and dig the saber up. You own it, so all of that is skipped."
         - "Carrying the saber openly is illegal and panics everybody. Through the agency pickup it arrives in a briefcase, right next to this start, and stays hidden in the case until you need it."
+        - "The [[item/lockpick-mk-iii]] opens the locked [[pickup/food-storage]] room where the saber waits."
         - "The [[item/sieker-1]] fires emetic darts. A sick target walks off alone to throw up, which gives you the moment for the saber."
     saves: []
     legs:
       - { id: start, at: start/central-social-hub, do: Start at the bar, text: "You wear [[disguise/the-buccaneer]]." }
-      - { id: saber, at: pickup/food-storage, do: Collect the saber, text: "It waits in a briefcase, a few steps from the bar. Keep it in the case until the moment you use it.", sources: [wiki-mission] }
+      - { id: saber, at: pickup/food-storage, do: Pick the lock and collect the saber, text: "The [[pickup/food-storage]] room is locked; open it with your [[item/lockpick-mk-iii]]. The saber waits inside in a briefcase. Keep it in the case until the moment you use it.", sources: [wiki-mission] }
       - { id: crest, at: poi/beach-restaurant, do: Dart Crest and stab him, quicksave: true,
           text: "Hit [[target/noel-crest|Crest]] with an emetic dart, follow him to where he throws up, take out the saber and kill him from behind.",
           unverified: "Where he goes to be sick, and whether a guard follows him, is not documented. Save first.", sources: [wiki-pirates-life] }

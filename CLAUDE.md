@@ -59,7 +59,8 @@ So a wrench or screwdriver in the loadout only exists through featured contracts
   - Exceptions: keycard and RFID readers need the keycard or his Electronic Key Hacker / Disposable Scrambler, not a lockpick. Keypad doors need the code. The wiki also says some doors cannot be picked at all and need their key; treat cages, cell bars and story-critical doors as the likely cases and mark those steps unverified.
   - HITMAPS door notes only name the key. They say nothing about picking, so never read them as "cannot be picked". (An earlier note here claimed no lock on Ambrose can be picked; that was wrong.)
   - Sources: Hitman wiki pages Lockpick, Crowbar, Electronic Key Hacker, Disposable Scrambler; Hitman Forum thread 156 post 3093 (poll listing lockpick, crowbar, strong weapon, explosion, key or keycard as the ways to open a door).
-- A free gear slot: judge per run what helps that run most (corrected by him 2026-12-17). The lockpick is handy on most maps and a good candidate, but it is not an automatic default; if nothing in the run needs a door opened, pick what the run does need, such as coins.
+- A free gear slot: judge per run what helps that run most. Rank the lockpick above coins: NPCs can be distracted with almost anything lying around, a locked door cannot be opened with it (his correction, 2026-12-17). Still no automatic default; if a run truly has no door to open, pick what it needs.
+- Agency pickups and stashes can sit behind locked doors. Before planning a pickup, look for HITMAPS locked-door pins right next to it and plan how the door gets opened. On Ambrose the Food Storage pickup (and the durian beside it) is in a locked room: Village Master Key, Cook's Key, or a lockpick.
 
 - Icons: one generic icon per link type. Never a separate symbol per item.
 - Use real in-game map names only; never invent area names.
