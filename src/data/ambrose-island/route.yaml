@@ -66,23 +66,23 @@ runs:
       - "Branch A (sniper) is the one you finish: kill both targets with the sniper rifle, kill nobody else, never get spotted. Disguises are allowed."
       - "Do not touch the cannon before the [[save/pre]] save."
     loadout:
-      start: start/western-beach
+      start: start/central-social-hub
       suit: Any suit
       pistol: item/ica19-chrome
-      gear: [item/sniper-rifle, item/ica-briefcase]
-      smuggle: "[[item/remote-explosive]] in the [[pickup/big-tree]] stash"
+      gear: [item/remote-explosive, Any]
+      smuggle: "[[item/sniper-rifle]] in the [[pickup/food-storage]] agency pickup"
       notes:
-        - "With a briefcase in the other gear slot the rifle starts packed inside it, so you carry it legally from the first second and skip the trip to a pickup in the [[area/village]]. *Unverified* on my side: check on the planning screen that the rifle shows as packed. Fallback: rifle in the [[pickup/food-storage]] pickup, explosive in a gear slot."
+        - "Sniper rifles cannot go in a gear slot and cannot go in a hidden stash; they only come through an agency pickup, where they wait in a briefcase. [[pickup/food-storage]] is a few steps from this start, which makes it the shortest way to get the rifle north. Carry it in the briefcase until you are in disguise."
         - "The explosive is for the [[object/vent]] above the satellite. It neutralises the objective from the ramparts, so you never have to fight through the [[area/militia-cave]]."
         - "No lockpick: every locked door on this map needs its own key."
     saves:
       - { id: pre, name: PRE, kind: save, captures: "At the cannon with rifle, explosive, screwdriver, cannonball and gunpowder. Cannon untouched, meeting not called." }
       - { id: summit, name: SUMMIT, kind: hard, captures: "Right after the shot at the light controls. Both targets are on their way to the meeting room." }
     legs:
-      - { id: start, at: start/western-beach, do: Start on the beach, text: "The rifle is in the briefcase in your hand. Head for the [[area/jungle]]." }
-      - { id: stash, at: pickup/big-tree, do: Collect the explosive, text: "Your [[item/remote-explosive]] waits in the roots of the banyan tree.", sources: [wiki-mission] }
+      - { id: start, at: start/central-social-hub, do: Start at the bar, text: "The explosive is already on you." }
+      - { id: rifle, at: pickup/food-storage, do: Collect the rifle, text: "It waits in a briefcase in the food storage hut. Carry it in the case; taking the rifle out leaves the case on the floor.", sources: [wiki-mission] }
       - { id: disguise, at: disguise/militia-soldier, do: Take a Militia Soldier disguise,
-          text: "Knock out a lone soldier and hide him. From now on you may carry the rifle openly and walk the [[area/colonial-ruins]] freely.", sources: [wiki-militia, hitmaps] }
+          text: "Knock out a lone soldier and hide him. From now on you may carry the rifle openly, so the briefcase can stay behind, and you can walk the [[area/colonial-ruins]] freely.", sources: [wiki-militia, hitmaps] }
       - { id: screwdriver, at: "item/screwdriver#0", do: Take the screwdriver, text: "You do not own one, so this map pickup stays. It lies in the cave close to the satellite.", sources: [hitmaps, forum-vent] }
       - { id: cannon, at: "object/antique-cannon#0", do: Go to the cannon, text: "Upper ramparts of the [[area/colonial-ruins]], facing south. Do not interact with it yet.", sources: [wiki-two-birds] }
       - { id: ball, at: "item/cannonball#1", do: Pick up the cannonball, text: "It lies right beside the cannon.", sources: [hitmaps] }
@@ -165,15 +165,16 @@ runs:
       start: start/central-social-hub
       suit: "[[disguise/the-buccaneer]] (your unlocked suit)"
       pistol: item/sieker-1
-      gear: [item/jarls-pirate-saber, item/ica-briefcase]
-      smuggle: null
+      gear: [Any, Any]
+      smuggle: "[[item/jarls-pirate-saber]] in the [[pickup/food-storage]] agency pickup"
       notes:
         - "Guides have you light four braziers and dig the saber up. You own it, so all of that is skipped."
-        - "Carrying the saber openly is illegal and panics everybody, so it travels in the briefcase. *Unverified*: check on the planning screen that it shows as packed."
+        - "Carrying the saber openly is illegal and panics everybody. Through the agency pickup it arrives in a briefcase, right next to this start, and stays hidden in the case until you need it."
         - "The [[item/sieker-1]] fires emetic darts. A sick target walks off alone to throw up, which gives you the moment for the saber."
     saves: []
     legs:
-      - { id: start, at: start/central-social-hub, do: Start at the bar, text: "You wear [[disguise/the-buccaneer]] and the saber is in the briefcase." }
+      - { id: start, at: start/central-social-hub, do: Start at the bar, text: "You wear [[disguise/the-buccaneer]]." }
+      - { id: saber, at: pickup/food-storage, do: Collect the saber, text: "It waits in a briefcase in the food storage hut. Keep it in the case until the moment you use it.", sources: [wiki-mission] }
       - { id: crest, at: poi/beach-restaurant, do: Dart Crest and stab him, quicksave: true,
           text: "Hit [[target/noel-crest|Crest]] with an emetic dart, follow him to where he throws up, take out the saber and kill him from behind.",
           unverified: "Where he goes to be sick, and whether a guard follows him, is not documented. Save first.", sources: [wiki-pirates-life] }

@@ -18,6 +18,7 @@ The routes were ported from guides written for players with an empty inventory. 
 Rules:
 
 - Respect the loadout limits: two gear slots, one concealed weapon, one smuggled item (agency pickups use that slot).
+- Sniper rifles cannot go in a gear slot. They can only be the smuggled item, and only at an agency pickup, never a hidden stash (he confirmed this from the planning screen, 2026-12-17). The item waits at the pickup in a briefcase: he can carry it in the case, or take it out and leave the case on the floor. Do not plan on packing a gear item into a loadout briefcase; that was never confirmed. Use an agency pickup for any large or illegal item.
 - Only suggest gear he owns or has unlocked. If unsure, ask him.
 - Never swap out something a challenge requires (the specific item or disguise it names).
 - Where a shortcut depends on something unconfirmed, such as whether a door can be picked, mark it unverified and keep the original way as the fallback.
