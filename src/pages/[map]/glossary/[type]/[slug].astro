@@ -39,7 +39,9 @@ const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [
     <script define:vars={{ id }}>window.__hgFocus = id;</script>
     <script>
       import { initMap } from '../../../../scripts/map.ts';
-      initMap(document.querySelector('.hgmap')!).then((mp) => { mp.setVisible([(window as any).__hgFocus]); mp.focus((window as any).__hgFocus); });
+      const mapRoot = document.querySelector<HTMLElement>('.hgmap')!;
+      mapRoot.addEventListener('hg:pin', (e) => { location.href = `${mapRoot.dataset.glossary}${(e as CustomEvent).detail}/`; });
+      initMap(mapRoot).then((mp) => { mp.setVisible([(window as any).__hgFocus]); mp.focus((window as any).__hgFocus); });
     </script>
   )}
 </Base>

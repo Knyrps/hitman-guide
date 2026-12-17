@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import MapPanel from '../../components/MapPanel.astro';
-import { mapIds, loadMap, render, SCOPES, sources, refLink } from '../../lib/data';
+import { mapIds, loadMap, render, SCOPES, sources, refLink, url } from '../../lib/data';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
 const m = loadMap(Astro.params.map!);
 const ch = new Map(m.challenges.map((c) => [c.id, c]));
@@ -46,6 +46,7 @@ const slot = (v: string) => (v.includes('/') || v.includes('[[') ? r(v) : v);
                   <span class="n">{i + 1}</span>{s.title}
                   {s.save === 'hard' && <span class="tag hard">Hard save</span>}
                   {s.save === 'save' && <span class="tag save">Save first</span>}
+                  <a class="small dim" style="margin-left:auto" href={url(`${m.id}/map/?step=${run.id}-${s.id}`)}>on map</a>
                 </h3>
                 <p set:html={r(s.text)} />
                 {s.note && <div class="callout" set:html={r(s.note)} />}
@@ -77,7 +78,9 @@ const slot = (v: string) => (v.includes('/') || v.includes('[[') ? r(v) : v);
     import { initProgress } from '../../scripts/progress.ts';
     const order = ['m20', 'unlocks', 'all'];
     const bar = document.getElementById('route')!;
-    const mapP = initMap(document.querySelector('.hgmap')!);
+    const mapRoot = document.querySelector<HTMLElement>('.hgmap')!;
+    const mapP = initMap(mapRoot);
+    mapRoot.addEventListener('hg:pin', (e) => { location.href = `${mapRoot.dataset.glossary}${(e as CustomEvent).detail}/`; });
     const refresh = initProgress(bar);
 
     function apply() {

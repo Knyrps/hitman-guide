@@ -123,3 +123,25 @@ tr.isdone td { opacity: .5; }
   .brand { margin: 0; display: inline-block; }
   .entry { grid-template-columns: 1fr; }
 }
+
+/* map page */
+.numpin span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #000; font-weight: 700; font-size: .75rem;
+  border: 2px solid #fff; box-shadow: 0 1px 4px #000a; }
+.mapgrid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 1rem; align-items: start; }
+.mapside { max-height: calc(100vh - 9rem); overflow: auto; padding-right: .3rem; }
+.mapside h3 { margin: 1rem 0 .3rem; font-size: .95rem; display: flex; justify-content: space-between; align-items: baseline; }
+.mapside h3 button, .linkbtn { background: none; border: 0; color: var(--accent); font: inherit; font-size: .8rem; cursor: pointer; padding: 0; }
+.stepbtn { display: block; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 8px;
+  padding: .4rem .6rem; margin: .25rem 0; font: inherit; font-size: .9rem; cursor: pointer; }
+.stepbtn:hover { border-color: var(--dim); }
+.stepbtn[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+.stepbtn.done { opacity: .45; }
+.stepbtn .cnt { float: right; color: var(--dim); font-size: .78rem; }
+.stepdetail { background: var(--panel2); border-radius: 8px; padding: .5rem .7rem; font-size: .88rem; margin: .1rem 0 .5rem; }
+.stepdetail ol { margin: .4rem 0 0; padding-left: 1.3rem; }
+.layers { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; margin: .5rem 0; align-items: center; }
+.layers b { font-weight: 500; color: var(--dim); }
+@media (max-width: 1000px) { .mapgrid { grid-template-columns: 1fr; } .mapside { max-height: none; order: 2; } }
+.mapstick { position: sticky; top: 4.5rem; }
+.hgmap.full { height: calc(100vh - 17rem); }
+@media (max-width: 1000px) { .mapstick { position: static; } }
