@@ -119,9 +119,11 @@ export function loadMap(id: string) {
   for (const m of meta.mastery) if (!entities.has(m.ref)) fail(`mastery ${m.level}: ${m.ref} does not exist`);
 
   const route = Route.parse(read(`${id}/route.yaml`));
-  const state = player.maps?.[id] ?? { masteryLevel: 1, xpToNextLevel: meta.xpPerLevel, done: [] };
+  const state: { masteryLevel: number; xpToNextLevel: number; done: string[]; progress?: Record<string, string> } =
+    player.maps?.[id] ?? { masteryLevel: 1, xpToNextLevel: meta.xpPerLevel, done: [] };
   const cById = new Map(challenges.map((c) => [c.id, c]));
   for (const d of state.done) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d}`);
+  for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d} in progress`);
 
   // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
   for (const run of route.runs) for (const sv of run.saves) {
@@ -246,6 +248,8 @@ export function card(map: GuideMap, e: Entity) {
     facts.push(c.xp ? `+${c.xp.toLocaleString('en')} XP` : c.reward ? 'XP + item' : 'No XP listed');
     if (c.reward) facts.push(`Unlocks ${map.entities.get(c.reward)!.name}`);
     if (c.crossMap) facts.push('Counts across all maps');
+    const prog = map.state.progress?.[c.id];
+    if (prog) facts.push(`Your progress: ${prog} (as of ${map.asOf})`);
   }
   if (e.save) {
     facts.push(e.save.run);

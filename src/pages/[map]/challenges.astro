@@ -23,7 +23,7 @@ for (const run of m.route.runs) for (const l of m.legs.get(run.id)!) for (const 
             <tr data-ch={c.id}>
               <td><input type="checkbox" data-ch={c.id} data-xp={c.xp ?? 0} aria-label={`Done: ${c.name}`} /></td>
               <td set:html={refLink(m, `challenge/${c.id}`)} />
-              <td>{c.summary}</td>
+              <td>{c.summary}{m.state.progress?.[c.id] && <span class="tag" style="margin-left:.4rem">{m.state.progress[c.id]}</span>}</td>
               <td>{c.xp ? c.xp.toLocaleString('en') : ''}</td>
               <td set:html={c.reward ? refLink(m, c.reward) : ''} />
               <td>{where.has(c.id) ? <a href={`../?leg=${where.get(c.id)!.anchor}`}>{where.get(c.id)!.run}</a> : <span class="dim">{c.crossMap ? 'cross-map' : ''}</span>}</td>
