@@ -60,12 +60,13 @@ runs:
   - id: run-2
     title: "Run 2: Sniper and cannon"
     scope: m20
-    goal: One setup at the cannon, two endings. First fire the cannon and blow up the satellite, then load and snipe both targets for [[challenge/sniper-assassin]].
+    goal: Blow up the satellite while you are in the cave anyway, then one setup at the cannon with two endings. First fire the cannon, then load and snipe both targets for [[challenge/sniper-assassin]].
     rules:
       - "Branch B (cannon) comes first and has no rules. Nothing in it needs the mission to end."
       - "Branch A (sniper) is the one you finish: kill both targets with the sniper rifle, kill nobody else, never get spotted. Disguises are allowed."
       - "Do not touch the cannon before the [[save/pre]] save."
       - "Cameras: there are six [[object/camera|security cameras]] on the island and one [[object/destroy-evidence]] sits in the cave right on your route, so wiping the recordings is step 4."
+      - "The satellite goes first, before any of the meeting setup, so both branches start with the objective already done."
     loadout:
       start: start/central-social-hub
       suit: Any suit
@@ -76,9 +77,10 @@ runs:
         - "The rifle comes through the agency pickup, which uses only the smuggled slot and leaves both gear slots free. [[pickup/food-storage]] is a few steps from this start, so it costs no detour. It waits there in a briefcase; carry it in the case until you are in disguise."
         - "Packing the rifle into a briefcase in the gear slots also works, but it would use up both gear slots for nothing."
         - "The second gear slot holds your [[item/lockpick-mk-iii]]: the [[pickup/food-storage]] room with the rifle is locked, and it is the first thing you do. Without it you would need the [[item/cooks-key]] or the [[item/village-master-key]]."
-        - "The explosive is for the [[object/vent]] above the satellite. It neutralises the objective from the ramparts, so you never have to fight through the [[area/militia-cave]]."
+        - "The explosive is for the [[object/satellite-uplink-control-unit]]. You walk past it in the [[area/militia-cave]] on the way to the cannon, so it is placed by hand; no screwdriver and no vent needed."
     saves:
-      - { id: pre, name: PRE, kind: save, captures: "At the cannon with rifle, explosive, screwdriver, cannonball and gunpowder. Cannon untouched, meeting not called." }
+      - { id: cave, name: CAVE, kind: save, captures: "In the cave in disguise, evidence destroyed, explosive still in your pocket. The fallback if blowing up the satellite upsets the meeting." }
+      - { id: pre, name: PRE, kind: save, captures: "At the cannon with rifle, cannonball and gunpowder. Satellite destroyed, cannon untouched, meeting not called." }
       - { id: summit, name: SUMMIT, kind: hard, captures: "Right after the shot at the light controls. Both targets are on their way to the meeting room." }
     legs:
       - { id: start, at: start/central-social-hub, do: Start at the bar, text: "The explosive is already on you." }
@@ -89,7 +91,11 @@ runs:
           text: "In the cave, between the disguise and the screwdriver. It wipes anything a [[object/camera|camera]] has recorded so far. Using it is suspicious in every disguise, so wait until nobody is looking.",
           note: "A cheap precaution, not a requirement: the conditions of [[challenge/sniper-assassin]] do not mention recordings. You found on Whittleton Creek that destroying the evidence also switches all cameras off.",
           unverified: "Whether the cameras also go dark on this map is not confirmed.", sources: [hitmaps] }
-      - { id: screwdriver, at: "item/screwdriver#0", do: Take the screwdriver, text: "You do not own one, so this map pickup stays. It lies in the cave close to the satellite.", sources: [hitmaps, forum-vent] }
+      - { id: cave-save, at: "object/destroy-evidence#0", do: Save "CAVE", save: cave, text: "Before you touch the satellite." }
+      - { id: satellite, at: object/satellite-uplink-control-unit, do: Blow up the satellite, earns: [destructive-neutralization, back-down-to-earth],
+          text: "It stands a few steps from the evidence point. Put your [[item/remote-explosive]] down next to it when nobody is looking, walk away toward the ruins and detonate. One explosion meets both challenges and clears the objective for the whole run.",
+          unverified: "No source says what the blast does to the rest of the map. If the targets will not come to the meeting later, load [[save/cave]], skip this step and drop the explosive through the [[object/vent]] after the kills instead (that needs the [[item/screwdriver]] lying in this cave).",
+          sources: [wiki-destructive, wiki-back-down, hitmaps] }
       - { id: cannon, at: "object/antique-cannon#0", do: Go to the cannon, text: "Upper ramparts of the [[area/colonial-ruins]], facing south. Do not interact with it yet.", sources: [wiki-two-birds] }
       - { id: ball, at: "item/cannonball#1", do: Pick up the cannonball, text: "It lies right beside the cannon.", sources: [hitmaps] }
       - { id: powder, at: "item/bag-of-gunpowder#2", do: Fetch the gunpowder, text: "One floor down.", sources: [hitmaps] }
@@ -98,19 +104,14 @@ runs:
           text: "One rifle shot at the controls on top of the [[area/radar-tower]] switches on the light and calls the meeting.", sources: [forum-sniper-light] }
       - { id: summit, at: "object/antique-cannon#0", do: Hard save "SUMMIT", save: summit, text: "Immediately after the shot. The targets leave the room for the [[poi/ruined-tower]] after a while, so be quick from here." }
       - { id: b-fire, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch B: fire the cannon", earns: [two-birds],
-          text: "Load [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front and fire from the back while both targets are in the room. If it will not fire, that is the save bug: load [[save/pre]] and shoot the controls again without saving.",
+          text: "Load [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front and fire from the back while both targets are in the room. If it will not fire, that is the save bug: load [[save/pre]] and shoot the controls again without saving. Nothing else in this branch needs the mission to end.",
           sources: [wiki-two-birds, gameranx-two-birds, forum-cannon-bug] }
-      - { id: b-vent, at: object/vent, do: "Branch B: blow up the satellite", earns: [destructive-neutralization, back-down-to-earth],
-          text: "A few steps from the cannon, one floor down. Loosen the grate with the screwdriver, drop your [[item/remote-explosive]] through and detonate. It lands next to the [[object/satellite-uplink-control-unit]]; one explosion meets both challenges. Doing this is suspicious in every disguise, so do it unseen.",
-          sources: [wiki-destructive, wiki-back-down, forum-vent, hitmaps] }
       - { id: a-snipe, load: summit, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch A: headshot both targets", earns: [straight-shot],
           text: "Scope the [[poi/meeting-area|meeting room]] above [[area/farahs-place]] and shoot each target in the head.",
           unverified: "No source confirms you can see into the room from here, and a forum post says the meeting is mostly indoors. Fallback: distance does not matter for [[challenge/sniper-assassin]], so a close rifle shot on each target while alone also counts.",
           sources: [wiki-sniper, forum-indoors] }
-      - { id: a-vent, at: object/vent, do: "Branch A: blow up the satellite again", text: "Same as before. It gives no XP this time but clears the objective without entering the cave. A forum post describes a clean suit-only run that used a bomb through this vent.",
-          sources: [forum-vent] }
       - { id: a-exit, at: exit/boat, do: "Branch A: exit unseen", earns: [sniper-assassin, the-classics],
-          text: "Any exit works. [[challenge/the-classics]] pops too once Run 1 is done.", sources: [wiki-classics] }
+          text: "The satellite is already gone, so you can leave straight away. Any exit works. [[challenge/the-classics]] pops too once Run 1 is done.", sources: [wiki-classics] }
 
   - id: run-3
     title: "Run 3: XP top-up"

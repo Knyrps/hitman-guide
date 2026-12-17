@@ -51,6 +51,10 @@ Which loadout tools exist at all (Hitman wiki, List of Mastery Unlocks by Missio
 
 So a wrench or screwdriver in the loadout only exists through featured contracts or special rewards. There is no plain mastery unlock for either.
 
+## Planning step: do it while you are there (added 2026-12-17)
+
+When a route passes an objective or a challenge spot, check whether it can be done right then instead of coming back later, and put it before the run's main save so every branch inherits it. He caught this in Ambrose Run 2, where the route walked past the satellite in the cave and then planned to destroy it later from above. If doing it early might disturb something later (a meeting, a target routine), say so, add a save before it and name the fallback.
+
 ## Planning step: camera evidence check (added 2026-12-17)
 
 Do this for every run where a recording can cost something. That always includes Silent Assassin and Silent Assassin, Suit Only runs; do it for other rated runs too when it is cheap.
