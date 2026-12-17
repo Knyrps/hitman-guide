@@ -91,7 +91,7 @@ runs:
           text: "In the cave, between the disguise and the screwdriver. It wipes anything a [[object/camera|camera]] has recorded so far. Using it is suspicious in every disguise, so wait until nobody is looking.",
           note: "A cheap precaution, not a requirement: the conditions of [[challenge/sniper-assassin]] do not mention recordings. You found on Whittleton Creek that destroying the evidence also switches all cameras off.",
           unverified: "Whether the cameras also go dark on this map is not confirmed.", sources: [hitmaps] }
-      - { id: cave-save, at: "object/destroy-evidence#0", do: Save "CAVE", save: cave, text: "Before you touch the satellite." }
+      - { id: cave-save, at: "object/destroy-evidence#0", do: "Save to slot 1 (CAVE)", save: cave, text: "Before you touch the satellite." }
       - { id: satellite, at: object/satellite-uplink-control-unit, do: Blow up the satellite, earns: [destructive-neutralization, back-down-to-earth],
           text: "It stands a few steps from the evidence point. Put your [[item/remote-explosive]] down next to it when nobody is looking, walk away toward the ruins and detonate. One explosion meets both challenges and clears the objective for the whole run.",
           unverified: "No source says what the blast does to the rest of the map. If the targets will not come to the meeting later, load [[save/cave]], skip this step and drop the explosive through the [[object/vent]] after the kills instead (that needs the [[item/screwdriver]] lying in this cave).",
@@ -99,10 +99,10 @@ runs:
       - { id: cannon, at: "object/antique-cannon#0", do: Go to the cannon, text: "Upper ramparts of the [[area/colonial-ruins]], facing south. Do not interact with it yet.", sources: [wiki-two-birds] }
       - { id: ball, at: "item/cannonball#1", do: Pick up the cannonball, text: "It lies right beside the cannon.", sources: [hitmaps] }
       - { id: powder, at: "item/bag-of-gunpowder#2", do: Fetch the gunpowder, text: "One floor down.", sources: [hitmaps] }
-      - { id: pre, at: "object/antique-cannon#0", do: Save "PRE", save: pre, text: "Back at the cannon, before touching it." }
+      - { id: pre, at: "object/antique-cannon#0", do: "Save to slot 2 (PRE)", save: pre, text: "Back at the cannon, before touching it." }
       - { id: light, at: "object/antique-cannon#0", aim: object/signal-light-controls, do: Shoot the Signal Light Controls,
           text: "One rifle shot at the controls on top of the [[area/radar-tower]] switches on the light and calls the meeting.", sources: [forum-sniper-light] }
-      - { id: summit, at: "object/antique-cannon#0", do: Hard save "SUMMIT", save: summit, text: "Immediately after the shot. The targets leave the room for the [[poi/ruined-tower]] after a while, so be quick from here." }
+      - { id: summit, at: "object/antique-cannon#0", do: "Save to slot 3 (SUMMIT)", save: summit, text: "Immediately after the shot. The targets leave the room for the [[poi/ruined-tower]] after a while, so be quick from here." }
       - { id: b-fire, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch B: fire the cannon", earns: [two-birds],
           text: "Load [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front and fire from the back while both targets are in the room. If it will not fire, that is the save bug: load [[save/pre]] and shoot the controls again without saving. Nothing else in this branch needs the mission to end.",
           sources: [wiki-two-birds, gameranx-two-birds, forum-cannon-bug] }
@@ -136,7 +136,7 @@ runs:
       - { id: photo, name: PHOTO, kind: save, captures: "Gas canister rigged, photo in your pocket, standing next to [[npc/farah]]." }
       - { id: console, name: CONSOLE, kind: save, captures: "Bridge planks loosened, Antenna Console just tampered with, Crest on his way." }
     legs:
-      - { id: base, at: start/central-social-hub, do: Hard save "BASE", save: base, text: "Right at the start." }
+      - { id: base, at: start/central-social-hub, do: "Save to slot 1 (BASE)", save: base, text: "Right at the start." }
       - { id: lockpick, at: pickup/farahs-place, do: Collect the lockpick, text: "In the trash can at [[area/farahs-place]]. Do this again after each load of [[save/base]] if you want it.", sources: [wiki-mission] }
       - { id: durian, at: "item/durian#0", do: Pick up a Durian, earns: [le-pew], text: "In the locked [[pickup/food-storage]] room next to the bar. Open it with the [[item/lockpick-mk-iii]] you just collected.", sources: [hitmaps, wiki-pirates-life] }
       - { id: coconut, at: item/coconut, do: Pick up a coconut, text: "The nearest one to the bar.", sources: [hitmaps] }
@@ -149,13 +149,13 @@ runs:
           text: "Try your [[item/lockpick-mk-iii]] on the cell door of the [[poi/prison-cell]] in the [[area/colonial-ruins]] first; your crowbar is the loud alternative. If neither works, the guard there carries a [[item/rusty-key]]: lure him away and knock him out.",
           unverified: "Ordinary locked doors can be picked, but the wiki says a few need their key, and a cell is a likely exception. HITMAPS only names the Rusty Key here.", sources: [hitmaps] }
       - { id: photo, at: item/photo-of-lance-hsu, do: Photograph Lance Hsu, earns: [picturesque], text: "Open the cell and take a picture of [[npc/lance-hsu|the body]] with your camera.", sources: [wiki-picturesque] }
-      - { id: photo-save, at: npc/farah, do: Save "PHOTO", save: photo, text: "Stand next to her before you talk." }
+      - { id: photo-save, at: npc/farah, do: "Save to slot 2 (PHOTO)", save: photo, text: "Stand next to her before you talk." }
       - { id: give, at: npc/farah, do: Give Farah the photo, earns: [irrefutable], text: "You can skip her two fetch errands. She brings it to [[target/akka|Akka]].", sources: [wiki-irrefutable, wiki-kill-to-treasure] }
       - { id: tower, at: poi/ruined-tower, do: Watch the meeting end, earns: [a-kill-to-treasure, another-for-good-measure],
           text: "The [[area/radar-tower]] light goes on. Akka kicks [[target/noel-crest|Crest]] off the ledge, then lights a cigarette next to your canister.", sources: [wiki-kill-to-treasure] }
       - { id: planks, load: base, at: "object/wooden-boards#0", do: Loosen the bridge planks, text: "Middle of the [[area/rope-bridge]], with your [[item/titanium-crowbar|crowbar]].", sources: [wiki-bridge] }
       - { id: console, at: object/antenna-console, do: Tamper with the Antenna Console, text: "Shooting the laptop works too.", sources: [wiki-bridge] }
-      - { id: console-save, at: object/antenna-console, do: Save "CONSOLE", save: console, text: "Crest is now on his way here." }
+      - { id: console-save, at: object/antenna-console, do: "Save to slot 3 (CONSOLE)", save: console, text: "Crest is now on his way here." }
       - { id: fall, at: "object/wooden-boards#0", do: Watch Crest fall, earns: [a-bridge-too-far, hold-my-hair], text: "He fixes the console, walks back over the bridge and drops through.", sources: [gameranx-kills] }
       - { id: garrote, load: console, at: object/antenna-console, do: Garrote Crest, earns: [piano-man, versatile-assassin],
           text: "Use the [[item/fiber-wire]] while he is alone on his way to the console. With [[challenge/straight-shot]], [[challenge/tasteless-traceless]] and [[challenge/hold-my-hair]] done, [[challenge/versatile-assassin]] pops too." }

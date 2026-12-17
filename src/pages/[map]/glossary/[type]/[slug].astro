@@ -28,7 +28,7 @@ const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [
     </div>
     <div>
       {e.summary && <p>{e.summary}</p>}
-      {e.save && <p class="dim">{e.save.kind === 'hard' ? 'Hard save: its own slot, never overwritten.' : 'Normal save.'}</p>}
+      {e.save && <p class="dim">A fixed save of {e.save.run}. Keep slot {e.save.slot} untouched until that run is over. The name {e.save.label} is only a label in this guide; the game cannot rename slots.</p>}
       {ch?.reward && <p>Reward: <Fragment set:html={refLink(m, ch.reward)} /></p>}
       {rewardOf.map((x) => <p>Unlocked by <Fragment set:html={refLink(m, `challenge/${x.id}`)} /></p>)}
       {notes.length > 0 && (<><h2>Map notes</h2><ul>{notes.map((n) => <li>{n}</li>)}</ul></>)}

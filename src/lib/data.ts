@@ -44,7 +44,11 @@ const Leg = z.object({
   earns: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
   note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
 }).strict();
-const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard']), captures: z.string() }).strict();
+// The game's save slots cannot be renamed, so a save is identified by its slot. Slots 1 to 3 hold a run's fixed saves in
+// the order they are listed; slots 4 and 5 take turns for the throwaway saves before risky steps. `kind` is kept for old data.
+export const FIXED_SLOTS = 3;
+export const QUICK_SLOTS = [4, 5];
+const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard']).optional(), captures: z.string() }).strict();
 const Run = z.object({
   id: z.string(), title: z.string(), scope: Scope, goal: z.string(), rules: z.array(z.string()).default([]),
   loadout: z.object({
@@ -65,10 +69,10 @@ export type Entity = {
   id: string; type: string; name: string; kind?: string; icon?: string; summary?: string; image?: string; wiki?: string;
   aliases?: string[]; locations: z.infer<typeof Location>[];
   challenge?: z.infer<typeof ChallengeIn>;
-  save?: { kind: 'save' | 'hard'; captures: string; run: string; madeAt?: string; loadedBy: string[] };
+  save?: { slot: number; label: string; captures: string; run: string; madeAt?: string; loadedBy: string[] };
 };
 export type Point = { floor: number; x: number; y: number };
-export type ResolvedLeg = z.infer<typeof Leg> & { key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
+export type ResolvedLeg = z.infer<typeof Leg> & { quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
 export type GuideMap = ReturnType<typeof loadMap>;
 
 const wikiImages: Record<string, string> = exists('wiki-images.json')
@@ -130,10 +134,13 @@ export function loadMap(id: string) {
   for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d} in progress`);
 
   // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
-  for (const run of route.runs) for (const sv of run.saves) {
-    entities.set(`save/${sv.id}`, {
-      id: `save/${sv.id}`, type: 'save', name: sv.name, kind: sv.kind === 'hard' ? 'Hard save' : 'Normal save',
-      summary: sv.captures, locations: [], save: { kind: sv.kind, captures: sv.captures, run: run.title, loadedBy: [] },
+  for (const run of route.runs) {
+    if (run.saves.length > FIXED_SLOTS) fail(`${run.id}: ${run.saves.length} fixed saves, but only slots 1 to ${FIXED_SLOTS} are reserved for them`);
+    run.saves.forEach((sv, i) => {
+      entities.set(`save/${sv.id}`, {
+        id: `save/${sv.id}`, type: 'save', name: `Slot ${i + 1} (${sv.name})`, aliases: [sv.name], kind: run.title.split(':')[0],
+        summary: sv.captures, locations: [], save: { slot: i + 1, label: sv.name, captures: sv.captures, run: run.title, loadedBy: [] },
+      });
     });
   }
 
@@ -157,12 +164,14 @@ export function loadMap(id: string) {
       }
     }
     let prev: Point | undefined;
+    let quick = 0;
     const out: ResolvedLeg[] = [];
     run.legs.forEach((leg, i) => {
       const where = `${run.id}/${leg.id}`;
       for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
       for (const src of leg.sources) if (!sources[src]) fail(`${where}: unknown source ${src}`);
       const r: ResolvedLeg = { ...leg, key: `${run.id}-${leg.id}`, n: i + 1 };
+      if (leg.quicksave) r.quickSlot = QUICK_SLOTS[quick++ % QUICK_SLOTS.length];
       if (leg.load) {
         const sv = entities.get(`save/${leg.load}`)?.save ?? fail(`${where}: loads unknown save ${leg.load}`);
         sv.loadedBy.push(r.key);
@@ -267,7 +276,7 @@ export function card(map: GuideMap, e: Entity) {
     if (prog) facts.push(`Your progress: ${prog} (as of ${map.asOf})`);
   }
   if (e.save) {
-    facts.push(e.save.run);
+    facts.push(`Save slot ${e.save.slot} during ${e.save.run.split(':')[0]}`);
     if (e.save.madeAt) facts.push(`Made at ${legTitle(map, e.save.madeAt)}`);
     facts.push(e.save.loadedBy.length ? `Loaded by ${e.save.loadedBy.length} leg${e.save.loadedBy.length > 1 ? 's' : ''}` : 'Safety save, nothing loads it');
   }

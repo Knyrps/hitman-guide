@@ -71,6 +71,8 @@ Result for Ambrose Island: six cameras, two evidence points (Militia Cave near t
 
 ## Other standing preferences
 
+- Saves go by slot number, because the game cannot rename save slots. Slots 1 to 3 are a run's fixed saves (in the order listed in `saves:`, at most three per run), slots 4 and 5 alternate for throwaway saves before risky steps. The capital-letter names (SUMMIT, BASE) are labels in the guide only.
+
 - Push once per piece of work, after verifying locally. Every push to `main` runs the deploy workflow and uses his Actions budget. Do not ask before pushing; just do not push twenty times.
 - When he mentions something he did in the game, treat it as information. Do not turn it into an app change unless he asks.
 - Locked doors, the working assumption (his rule, researched 2026-12-17): assume any ordinary key-locked door can be picked with a lockpick. The same doors can be forced with a crowbar (noisy, attracts nearby NPCs like a gunshot) or by shooting or blowing the lock. Where a run has a locked door in its way, plan with the lockpick and name the key as the fallback.

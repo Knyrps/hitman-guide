@@ -47,8 +47,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
             <h2>{l.do}</h2>
             <div class="tags">
               {l.load && <span class="tag load">Load <span set:html={refLink(m, `save/${l.load}`)} /> first</span>}
-              {l.quicksave && <span class="tag save">Save first</span>}
-              {l.save && <span class={`tag ${m.entities.get(`save/${l.save}`)!.save!.kind === 'hard' ? 'hard' : 'save'}`}>Make save <span set:html={refLink(m, `save/${l.save}`)} /></span>}
+              {l.quicksave && <span class="tag save">Save to slot {l.quickSlot} first</span>}
+              {l.save && <span class="tag hard">Save to <span set:html={refLink(m, `save/${l.save}`)} /></span>}
               {l.atId && <span class="tag" set:html={refLink(m, l.atId)} />}
               {l.aimId && <span class="tag">Aim at <span set:html={refLink(m, l.aimId)} /></span>}
             </div>
@@ -127,12 +127,13 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         <section class="wpage" data-page="saves" data-run={run.id} hidden>
           <div class="whead"><div class="kicker">Briefing 3 of 3 · Save plan</div><h2>{run.title}</h2></div>
           <div class="wbody">
-            {run.saves.length === 0 && <p>No named saves in this run. Steps tagged "Save first" just need a normal save you can retry from.</p>}
+            <p class="dim">The game's save slots cannot be renamed, so the plan goes by slot number. Slots 1 to 3 are this run's fixed saves: do not overwrite them until the run is over. Slots 4 and 5 take turns for the throwaway saves before risky steps, so the previous one is always still there.</p>
+            {run.saves.length === 0 && <p>This run has no fixed saves. Steps tagged "Save to slot 4 first" or "slot 5" only need a save you can retry from.</p>}
             {run.saves.map((sv) => {
               const e = m.entities.get(`save/${sv.id}`)!;
               return (
                 <div class="savecard">
-                  <div><span set:html={refLink(m, e.id)} /> <span class="tag">{sv.kind === 'hard' ? 'Hard save: own slot, never overwrite' : 'Normal save'}</span></div>
+                  <div><span set:html={refLink(m, e.id)} /> <span class="tag">keep until the run is over</span></div>
                   <div set:html={r(sv.captures)} />
                   <div class="small dim">{e.save!.madeAt && <>Made at {legTitle(m, e.save!.madeAt)}. </>}
                     {e.save!.loadedBy.length ? <>Loaded for: {e.save!.loadedBy.map((k) => legTitle(m, k)).join('; ')}.</> : 'Nothing loads it; it is a safety net.'}</div>
