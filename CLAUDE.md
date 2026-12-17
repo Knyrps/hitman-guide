@@ -25,7 +25,14 @@ Rules:
 
 He called this a hint, not a rule. Use judgement: if a slot is better spent on something else, or the owned item does not really save anything, keep the map route.
 
-Tools he confirmed owning (2026-12-17): coins, a crowbar, lockpicks and the Electronic Key Hacker. He does NOT know whether he owns a wrench or a screwdriver, so never assume those; ask or keep the map pickup.
+His full inventory, read from a Career > Inventory recording on 2026-12-17, is in `src/data/inventory.yaml`. Use that file, not assumptions. Key points for routing:
+
+- Owned tools: lockpicks (Classic, Mk II, Mk III), Electronic Key Hacker, ICA Titanium Crowbar, Disposable Scrambler, tasers, Remote Emetic Gas Device, Remote EMP Charge, coins.
+- NOT owned: any wrench or screwdriver. Keep the map pickups for those.
+- Owned briefcases (ICA Briefcase, Mk III, Executive, Golden) and the Arctic Toolbox.
+- Lethal, emetic and sedative poisons of every form (pills, vials, syringes), many remote and proximity explosives, and many silenced sniper rifles and pistols.
+- Jarl's Pirate Saber and The Buccaneer suit are both owned, so Ambrose's "A Pirate's Life For Me" needs no braziers or digging.
+- Mastery per location is in the same file (several maps are below 20).
 
 Which loadout tools exist at all (Hitman wiki, List of Mastery Unlocks by Mission, checked 2026-12-17):
 
@@ -41,8 +48,6 @@ Which loadout tools exist at all (Hitman wiki, List of Mastery Unlocks by Missio
 | Disposable Scrambler, L-IV Access Dongle, Manypass | Colorado mastery, Chongqing challenge, Patient Zero Requiem Pack |
 
 So a wrench or screwdriver in the loadout only exists through featured contracts or special rewards. There is no plain mastery unlock for either.
-
-Known owned gear (from his handoff, not exhaustive): Sieger 300 Ghost, ICA19 Chrome, Lockpick Mk III, Electronic Key Hacker Mk III, ICA Titanium Crowbar, Remote Explosive Rubber Duck Mk II, Explosive Baseball, Lethal Pills, and every Whittleton Creek mastery unlock.
 
 ## Other standing preferences
 
