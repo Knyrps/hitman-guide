@@ -32,15 +32,34 @@ const sections = [['', 'Play'], ['challenges/', 'Challenges'], ['unlocks/', 'Unl
               )}
             </>
           ))}
+          <button class="btn ghost" id="exportstatus" type="button" data-meta={url('status-meta.json')}>Export status</button>
         </nav>
       </aside>
       <main>
         <slot />
       </main>
     </div>
+    <dialog class="wiz" id="statusdlg">
+      <div class="wpage">
+        <div class="whead"><div class="kicker">Status</div><h2>Export or import your progress</h2></div>
+        <div class="wbody">
+          <p class="statusmsg dim"></p>
+          <textarea spellcheck="false" aria-label="Status as JSON"></textarea>
+        </div>
+        <div class="wfoot">
+          <button class="btn" type="button" id="statusclose">Close</button>
+          <span style="display:flex;gap:.5rem">
+            <button class="btn" type="button" id="statusimport">Import from box</button>
+            <button class="btn" type="button" id="statusdl">Download</button>
+            <button class="btn primary" type="button" id="statuscopy" style="flex:0 0 auto">Copy</button>
+          </span>
+        </div>
+      </div>
+    </dialog>
     <div id="hovercard" role="tooltip" popover="manual"></div>
     <script>
       import '../scripts/hovercard.ts';
+      import '../scripts/status.ts';
       document.querySelector('.navtoggle')?.addEventListener('click', () => document.querySelector('.side')?.classList.toggle('open'));
     </script>
   </body>
