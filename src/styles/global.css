@@ -28,7 +28,7 @@ main { padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 4rem; min-width: 0; }
 .crumbs { color: var(--dim); font-size: .85rem; margin-bottom: .3rem; }
 
 /* entity links */
-a.ref { text-decoration: none; border-bottom: 1px dotted currentColor; color: var(--c, var(--text)); white-space: nowrap; }
+a.ref { text-decoration: none; border-bottom: 1px dotted currentColor; color: var(--c, var(--text)); overflow-wrap: anywhere; }
 a.ref:hover, a.ref:focus-visible { background: color-mix(in srgb, var(--c, #fff) 16%, transparent); outline: none; border-radius: 3px; }
 .ref-target, .t-target { --c: var(--c-target); } .ref-npc, .t-npc { --c: var(--c-npc); } .ref-disguise, .t-disguise { --c: var(--c-disguise); }
 .ref-area, .t-area { --c: var(--c-area); } .ref-poi, .t-poi { --c: var(--c-poi); } .ref-object, .t-object { --c: var(--c-object); }
@@ -225,8 +225,9 @@ dialog.wiz::backdrop { background: #000a; backdrop-filter: blur(2px); }
 .runcard details ol { margin: .4rem 0 0; padding-left: 1.4rem; color: var(--dim); }
 .savecard { border-left: 3px solid #ff9f43; background: var(--panel2); border-radius: 0 8px 8px 0; padding: .5rem .8rem; margin: .6rem 0; }
 .savecard .small { margin-top: .25rem; }
-.slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
-.slot { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 560px) { .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.slot { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; min-width: 0; }
 .slot .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
 .slot .lock { color: var(--warn); font-size: .8rem; margin-top: .2rem; }
 @media (max-width: 900px) {
