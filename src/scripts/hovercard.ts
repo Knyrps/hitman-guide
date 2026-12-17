@@ -22,16 +22,19 @@ function show(a: HTMLElement) {
     (c.facts.length ? `<ul>${c.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '') +
     `<div class="acts"><a href="${c.url}">Glossary entry</a>${c.pin ? `<a href="${mapUrl}?focus=${encodeURIComponent(id)}">Show on map</a>` : ''}</div></div>`;
   const r = a.getBoundingClientRect();
+  // Re-enter the top layer on every show so the card sits above an open wizard dialog.
+  if (el.matches(':popover-open')) el.hidePopover();
   el.classList.add('on');
+  el.showPopover?.();
   const w = el.offsetWidth, h = el.offsetHeight;
-  let left = r.left + window.scrollX;
-  left = Math.max(8 + window.scrollX, Math.min(left, window.scrollX + document.documentElement.clientWidth - w - 8));
-  let top = r.bottom + window.scrollY + 6;
-  if (r.bottom + h + 12 > window.innerHeight && r.top > h + 12) top = r.top + window.scrollY - h - 6;
+  const left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8));
+  let top = r.bottom + 6;
+  if (top + h + 8 > window.innerHeight) top = r.top > h + 12 ? r.top - h - 6 : Math.max(8, window.innerHeight - h - 8);
   el.style.left = `${left}px`; el.style.top = `${top}px`;
   document.dispatchEvent(new CustomEvent('hg:ref', { detail: { id, pin: c.pin } }));
 }
-function hide() { el.classList.remove('on'); current = null; }
+function hide() { el.classList.remove('on'); if (el.matches(':popover-open')) el.hidePopover(); current = null; }
+window.addEventListener('scroll', () => { if (current) hide(); }, { passive: true, capture: true });
 
 if (src) {
   const over = (e: Event) => {
