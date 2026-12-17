@@ -66,22 +66,23 @@ runs:
       - "Branch A (sniper) is the one you finish: kill both targets with the sniper rifle, kill nobody else, never get spotted. Disguises are allowed."
       - "Do not touch the cannon before the [[save/pre]] save."
     loadout:
-      start: start/western-beach
+      start: start/central-social-hub
       suit: Any suit
       pistol: item/ica19-chrome
-      gear: [item/sniper-rifle, item/ica-briefcase]
-      smuggle: "[[item/remote-explosive]] in the [[pickup/big-tree]] stash"
+      gear: [item/remote-explosive, Any]
+      smuggle: "[[item/sniper-rifle]] in the [[pickup/food-storage]] agency pickup"
       notes:
-        - "A sniper rifle can only go in a gear slot when the other gear slot holds a briefcase. It then starts packed inside it, so you carry it legally from the first second and skip the trip to a pickup in the [[area/village]]."
-        - "The other way to bring a rifle is an agency pickup, never a hidden stash: [[pickup/food-storage]] or [[pickup/boat-cradle]]. It waits there in a briefcase that you can carry as it is or open on the spot. That frees a gear slot but costs the detour."
+        - "The rifle comes through the agency pickup, which uses only the smuggled slot and leaves both gear slots free. [[pickup/food-storage]] is a few steps from this start, so it costs no detour. It waits there in a briefcase; carry it in the case until you are in disguise."
+        - "Packing the rifle into a briefcase in the gear slots also works, but it would use up both gear slots for nothing."
+        - "One gear slot is spare. Coins are a sensible filler for luring the lone soldier."
         - "The explosive is for the [[object/vent]] above the satellite. It neutralises the objective from the ramparts, so you never have to fight through the [[area/militia-cave]]."
         - "No lockpick: every locked door on this map needs its own key."
     saves:
       - { id: pre, name: PRE, kind: save, captures: "At the cannon with rifle, explosive, screwdriver, cannonball and gunpowder. Cannon untouched, meeting not called." }
       - { id: summit, name: SUMMIT, kind: hard, captures: "Right after the shot at the light controls. Both targets are on their way to the meeting room." }
     legs:
-      - { id: start, at: start/western-beach, do: Start on the beach, text: "The rifle is in the briefcase in your hand. Head for the [[area/jungle]]." }
-      - { id: stash, at: pickup/big-tree, do: Collect the explosive, text: "Your [[item/remote-explosive]] waits in the roots of the banyan tree.", sources: [wiki-mission] }
+      - { id: start, at: start/central-social-hub, do: Start at the bar, text: "The explosive is already on you." }
+      - { id: rifle, at: pickup/food-storage, do: Collect the rifle, text: "It waits in a briefcase, a few steps from the bar. Carry it in the case; taking the rifle out leaves the case on the floor.", sources: [wiki-mission] }
       - { id: disguise, at: disguise/militia-soldier, do: Take a Militia Soldier disguise,
           text: "Knock out a lone soldier and hide him. From now on you may carry the rifle openly, so the briefcase can stay behind, and you can walk the [[area/colonial-ruins]] freely.", sources: [wiki-militia, hitmaps] }
       - { id: screwdriver, at: "item/screwdriver#0", do: Take the screwdriver, text: "You do not own one, so this map pickup stays. It lies in the cave close to the satellite.", sources: [hitmaps, forum-vent] }

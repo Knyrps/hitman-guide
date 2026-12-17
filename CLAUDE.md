@@ -19,6 +19,7 @@ Rules:
 
 - Respect the loadout limits: two gear slots, one concealed weapon, one smuggled item (agency pickups use that slot).
 - Sniper rifles (confirmed by him in-game, 2026-12-17): a rifle can be put in a gear slot only if the other gear slot holds a briefcase; it then starts packed in that briefcase. Without a briefcase a rifle can only be the smuggled item, and only at an agency pickup, never a hidden stash. At the pickup it waits in a briefcase that he can carry as it is, or open on the spot, which leaves the case on the floor as a usable item. Whether the same gear-slot packing works for other illegal items such as the saber is not confirmed; use an agency pickup for those.
+- Prefer the agency pickup for a rifle or other large item: it uses only the smuggled slot and leaves both gear slots free. Do not spend two gear slots on rifle plus briefcase unless the smuggled slot is needed for something else and no pickup is near the route.
 - Only suggest gear he owns or has unlocked. If unsure, ask him.
 - Never swap out something a challenge requires (the specific item or disguise it names).
 - Where a shortcut depends on something unconfirmed, such as whether a door can be picked, mark it unverified and keep the original way as the fallback.
