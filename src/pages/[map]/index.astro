@@ -20,8 +20,10 @@ const lockNote = (v: string) => {
   return lvl && lvl > m.state.masteryLevel ? `Locked: needs mastery ${lvl}, you have ${m.state.masteryLevel}` : null;
 };
 const placeName = (id?: string) => (id ? m.entities.get(id)!.name : null);
+// The item a challenge unlocks, as a link, shown wherever the challenge is listed as a reward of a step or run.
+const unlocks = (id: string) => (ch.get(id)!.reward ? `<span class="unl">unlocks ${refLink(m, ch.get(id)!.reward!)}</span>` : '');
 const earnBoxes = (ids: string[]) => ids.map((id) =>
-  `<label class="chk"><input type="checkbox" data-ch="${id}" data-xp="${ch.get(id)!.xp ?? 0}">${refLink(m, `challenge/${id}`)}<span class="xpv">${xp(ch.get(id)!.xp)}</span></label>`).join('');
+  `<label class="chk"><input type="checkbox" data-ch="${id}" data-xp="${ch.get(id)!.xp ?? 0}">${refLink(m, `challenge/${id}`)}<span class="xpv">${ch.get(id)!.xp ? xp(ch.get(id)!.xp) : ''}</span>${unlocks(id)}</label>`).join('');
 ---
 <Base title={`${m.meta.name}`} mapId={m.id} section="Play" play>
   <div class="play" id="play" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}
@@ -89,6 +91,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
           <div class="runcard" data-run={run.id} data-scope={run.scope}>
             <h3><span>{run.title} <span class="optbadge" hidden></span></span><span class="meta">{legs.length} steps · {total.toLocaleString('en')} XP{items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}</span></h3>
             <div set:html={r(run.goal)} />
+            {items.length > 0 && <div class="small" style="margin-top:.3rem">Unlocks: <Fragment set:html={items.map((id) => refLink(m, ch.get(id)!.reward!)).join(', ')} /></div>}
             <details>
               <summary>All {legs.length} steps</summary>
               <ol>{legs.map((l) => <li>{l.do}{l.earns.length > 0 && <span> ({l.earns.map((c) => ch.get(c)!.name).join(', ')})</span>}</li>)}</ol>
@@ -101,7 +104,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
       <div class="wfoot"><span class="small dim">Your position is remembered in this browser.</span><button class="btn primary" style="flex:0 0 auto" type="button" id="startgame">Start</button></div>
     </section>
 
-    {runs.map(({ run, legs, earns }) => (
+    {runs.map(({ run, legs, earns, items }) => (
       <>
         <section class="wpage" data-page="goal" data-run={run.id} hidden>
           <div class="whead"><div class="kicker">Briefing 1 of 3 · Objectives and rules</div><h2>{run.title}</h2></div>
@@ -110,7 +113,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
             <h3>Rules for this run</h3>
             <ul class="rules">{run.rules.map((rule) => <li set:html={r(rule)} />)}</ul>
             <h3>What it earns</h3>
-            <div class="earns" set:html={earns.map((id) => `<span class="chk">${refLink(m, `challenge/${id}`)}<span class="xpv">${xp(ch.get(id)!.xp)}</span></span>`).join('')} />
+            <div class="earns" set:html={earns.map((id) => `<span class="chk">${refLink(m, `challenge/${id}`)}<span class="xpv">${ch.get(id)!.xp ? xp(ch.get(id)!.xp) : ''}</span>${unlocks(id)}</span>`).join('')} />
+            {items.length > 0 && (<><h3>What it unlocks</h3><div class="earns" set:html={items.map((id) => `<span class="chk">${refLink(m, ch.get(id)!.reward!)}</span>`).join('')} /></>)}
           </div>
         </section>
         <section class="wpage" data-page="loadout" data-run={run.id} hidden>
