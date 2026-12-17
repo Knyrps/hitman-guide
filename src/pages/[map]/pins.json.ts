@@ -1,4 +1,4 @@
-import { mapIds, loadMap, url, TYPES, legRefs } from '../../lib/data';
+import { mapIds, loadMap, url, TYPES, legRefs, render, STATUS_KEYS } from '../../lib/data';
 import { iconFile } from '../../lib/icons';
 import fs from 'node:fs';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
@@ -30,6 +30,7 @@ export const GET = ({ params }: { params: { map: string } }) => {
       legs: m.legs.get(run.id)!.map((l) => ({
         key: l.key, n: l.n, do: l.do, earns: l.earns, point: l.point ?? null, from: l.from ?? null, aim: l.aimPoint ?? null,
         at: l.atId ?? null, aimAt: l.aimId ?? null, load: l.load ?? null, save: l.save ?? null, quickSlot: l.quickSlot ?? null,
+        status: STATUS_KEYS.filter((k) => l.now[k]).map((k) => ({ key: k, state: l.now[k] === 'ok' || l.now[k] === 'no' ? l.now[k] : 'must', html: l.now[k] === 'ok' || l.now[k] === 'no' ? '' : render(m, l.now[k]) })),
         refs: legRefs(l).filter(pinned),
       })),
     })),

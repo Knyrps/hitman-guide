@@ -14,6 +14,7 @@ runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
+    status: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no", exit: "the [[exit/workshop-boat]]" }
     goal: A clean suit-only run. Both targets die in accidents and nobody ever sees you.
     rules:
       - Never change out of your suit.
@@ -60,6 +61,7 @@ runs:
   - id: run-2
     title: "Run 2: Sniper and cannon"
     scope: m20
+    status: { kills: "no", seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: "the sniper rifle", exit: "any exit, in the sniper branch" }
     goal: Blow up the satellite while you are in the cave anyway, then one setup at the cannon with two endings. First fire the cannon, then load and snipe both targets for [[challenge/sniper-assassin]].
     rules:
       - "Branch B (cannon) comes first and has no rules. Nothing in it needs the mission to end."
@@ -103,10 +105,10 @@ runs:
       - { id: light, at: "object/antique-cannon#0", aim: object/signal-light-controls, do: Shoot the Signal Light Controls,
           text: "One rifle shot at the controls on top of the [[area/radar-tower]] switches on the light and calls the meeting.", sources: [forum-sniper-light] }
       - { id: summit, at: "object/antique-cannon#0", do: "Save to slot 3 (SUMMIT)", save: summit, text: "Immediately after the shot. The targets leave the room for the [[poi/ruined-tower]] after a while, so be quick from here." }
-      - { id: b-fire, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch B: fire the cannon", earns: [two-birds],
+      - { id: b-fire, status: { kills: ok, seen: ok, weapon: "the cannon", exit: ok }, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch B: fire the cannon", earns: [two-birds],
           text: "Load [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front and fire from the back while both targets are in the room. If it will not fire, that is the save bug: load [[save/pre]] and shoot the controls again without saving. Nothing else in this branch needs the mission to end.",
           sources: [wiki-two-birds, gameranx-two-birds, forum-cannon-bug] }
-      - { id: a-snipe, load: summit, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch A: headshot both targets", earns: [straight-shot],
+      - { id: a-snipe, status: { kills: "no", seen: "no", weapon: "the sniper rifle", exit: "any exit" }, load: summit, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch A: headshot both targets", earns: [straight-shot],
           text: "Scope the [[poi/meeting-area|meeting room]] above [[area/farahs-place]] and shoot each target in the head.",
           unverified: "No source confirms you can see into the room from here, and a forum post says the meeting is mostly indoors. Fallback: distance does not matter for [[challenge/sniper-assassin]], so a close rifle shot on each target while alone also counts.",
           sources: [wiki-sniper, forum-indoors] }
@@ -116,6 +118,7 @@ runs:
   - id: run-3
     title: "Run 3: Item unlocks"
     scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/metal-worker]] until brazier 4", exit: ok }
     goal: Five challenges that each unlock an item and together pay 14,000 XP, more than half of what you still need. XP you have to earn anyway, so it is earned here first.
     rules:
       - No rating matters. Being seen and bodies are fine.
@@ -143,7 +146,7 @@ runs:
       - { id: cat2, at: poi/lucky-cat-figurine-2, do: Shoot lucky cat 2, text: "On top of a structure in the north. Hostile ground for your outfit." }
       - { id: b3, at: "object/brazier#2", do: Light brazier 3, text: "The northernmost one." }
       - { id: b4, at: "object/brazier#1", do: Light brazier 4, earns: [forged-in-fire], text: "On the way to the [[area/shrine]]. The challenge pops when the fourth one burns.", sources: [wiki-forged] }
-      - { id: cat3, at: poi/lucky-cat-figurine-3, do: Shoot lucky cat 3, text: "At the [[area/shrine]]." }
+      - { id: cat3, at: poi/lucky-cat-figurine-3, status: { clothes: ok }, do: Shoot lucky cat 3, text: "At the [[area/shrine]]." }
       - { id: durian, at: "object/durians#1", do: Shoot down the durians and take one, earns: [le-pew], text: "A bunch hangs near the [[area/shrine]]. It falls in a cloud of emetic gas, so keep your distance, then pick one up.", sources: [hitmaps] }
       - { id: flower, at: item/poisonous-flower-emetic, do: Pick an emetic flower, text: "The nearest one to [[npc/gregory-m-yeager]]'s camp." }
       - { id: gregory, at: npc/gregory-m-yeager, do: Give Gregory the flower, text: "Talk to [[npc/gregory-m-yeager]] and hand it over, then knock him out.", sources: [wiki-bloom] }
@@ -161,6 +164,7 @@ runs:
   - id: run-4
     title: "Run 4: Pirate saber"
     scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/the-buccaneer]]", weapon: "[[item/jarls-pirate-saber]]", exit: ok }
     goal: A short run that only works because you own the saber and the suit. 4,000 XP for two kills.
     rules:
       - "Wear [[disguise/the-buccaneer]] the whole time and kill both targets with [[item/jarls-pirate-saber]]. Nothing else matters."
@@ -190,6 +194,7 @@ runs:
   - id: run-5
     title: "Run 5: XP top-up"
     scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: ok }
     goal: The pure XP challenges, cheapest first. After Runs 3 and 4 you only need the first two blocks here (the coconut and the bridge); everything after that is spare. Nothing needs the mission to end.
     rules:
       - No rating matters. Disguises, being seen and bodies are all fine.
@@ -217,9 +222,9 @@ runs:
       - { id: console, at: object/antenna-console, do: Tamper with the Antenna Console, text: "Shooting the laptop works too.", sources: [wiki-bridge] }
       - { id: console-save, at: object/antenna-console, do: "Save to slot 2 (CONSOLE)", save: console, text: "Crest is now on his way here." }
       - { id: fall, at: "object/wooden-boards#0", do: Watch Crest fall, earns: [a-bridge-too-far, hold-my-hair], text: "He fixes the console, walks back over the bridge and drops through.", sources: [gameranx-kills] }
-      - { id: garrote, load: console, at: object/antenna-console, do: Garrote Crest, earns: [piano-man, versatile-assassin],
+      - { id: garrote, load: console, status: { weapon: "the [[item/fiber-wire]]" }, at: object/antenna-console, do: Garrote Crest, earns: [piano-man, versatile-assassin],
           text: "Use the [[item/fiber-wire]] while he is alone on his way to the console. With [[challenge/straight-shot]], [[challenge/tasteless-traceless]] and [[challenge/hold-my-hair]] done, [[challenge/versatile-assassin]] pops too." }
-      - { id: lockpick, load: base, at: pickup/farahs-place, do: Collect the lockpick, text: "In the trash can at [[area/farahs-place]].", sources: [wiki-mission] }
+      - { id: lockpick, load: base, status: { weapon: ok }, at: pickup/farahs-place, do: Collect the lockpick, text: "In the trash can at [[area/farahs-place]].", sources: [wiki-mission] }
       - { id: canister, at: "object/gas-canister#5", do: Shoot the gas canister once,
           text: "At the [[poi/ruined-tower]], on the same spot as the [[item/submarine-key]]. One silenced shot from the [[item/ica19-chrome]] makes it leak. Knock out the guards first if they are in the way.",
           note: "The wiki describes the single shot; HITMAPS only lists loosening the valve with a [[item/wrench]]. If the shot blows it up instead, load and use a wrench from the map.",
@@ -241,6 +246,7 @@ runs:
   - id: run-6
     title: "Run 6: Everything else"
     scope: all
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: "the [[exit/submarine]]" }
     goal: The remaining open challenges on this map.
     rules:
       - No rating matters.
@@ -256,7 +262,7 @@ runs:
     saves: []
     legs:
       - { id: hippie, at: npc/torres-piombo, do: Take the Hippie's clothes, text: "[[npc/torres-piombo]] sleeps in a tent at the [[area/shrine]].", sources: [gameranx-kills] }
-      - { id: meet, at: poi/ruined-tower, do: Kill Akka at the meeting, earns: [hippie-ki-yay], text: "Dressed as the [[disguise/hippie]], approach the [[area/pirate-camp]] over the bridge and ask for the meeting. Kill her there and take the [[item/submarine-key]].", sources: [gameranx-kills, hitmaps] }
+      - { id: meet, at: poi/ruined-tower, status: { clothes: "[[disguise/hippie]] until you exit" }, do: Kill Akka at the meeting, earns: [hippie-ki-yay], text: "Dressed as the [[disguise/hippie]], approach the [[area/pirate-camp]] over the bridge and ask for the meeting. Kill her there and take the [[item/submarine-key]].", sources: [gameranx-kills, hitmaps] }
       - { id: sub, at: exit/submarine, do: Leave in the submarine, earns: [47-leagues-under-the-sea], text: "Kill [[target/noel-crest|Crest]] and clear the satellite first, and do not change clothes.", sources: [hitmaps] }
-      - { id: cross, do: Cross-map classics, earns: [a-tie-to-die-for, back-to-basics],
+      - { id: cross, status: { exit: ok }, do: Cross-map classics, earns: [a-tie-to-die-for, back-to-basics],
           text: "[[challenge/a-tie-to-die-for]] and [[challenge/back-to-basics]] can be done on any main mission; pick the map where a suit-only run with no bodies found is easiest. The ×5, ×12 and ×17 tiers count runs on every map.", sources: [wiki-classics] }

@@ -39,10 +39,19 @@ const ChallengeIn = z.object({
   reward: z.string().optional(), summary: z.string(), wiki: z.string().optional(), crossMap: z.boolean().optional(),
 }).strict();
 const AT = /^[a-z]+\/[a-z0-9-]+(#\d+)?$/;
+// Standing conditions shown at the edge of the map at all times. Each value is "ok" (allowed), "no" (forbidden),
+// or a short text for a requirement ("[[disguise/metal-worker]] until brazier 4"). A run sets them once; a leg can
+// change some of them, and the change holds from that leg on.
+export const STATUS_KEYS = ['kills', 'seen', 'bodies', 'cameras', 'clothes', 'weapon', 'exit'] as const;
+const Status = z.object({
+  kills: z.string(), seen: z.string(), bodies: z.string(), cameras: z.string(),
+  clothes: z.string(), weapon: z.string(), exit: z.string(),
+}).partial().strict();
 const Leg = z.object({
   id: z.string(), do: z.string(), text: z.string().default(''), at: z.string().regex(AT).optional(), aim: z.string().regex(AT).optional(),
   earns: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
   note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
+  status: Status.optional(),
 }).strict();
 // The game's save slots cannot be renamed, so a save is identified by its slot. Slots 1 to 3 hold a run's fixed saves in
 // the order they are listed; slots 4 and 5 take turns for the throwaway saves before risky steps. `kind` is kept for old data.
@@ -51,6 +60,7 @@ export const QUICK_SLOTS = [4, 5];
 const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard']).optional(), captures: z.string() }).strict();
 const Run = z.object({
   id: z.string(), title: z.string(), scope: Scope, goal: z.string(), rules: z.array(z.string()).default([]),
+  status: Status.default({}),
   loadout: z.object({
     start: z.string(), suit: z.string(), pistol: z.string(),
     gear: z.array(z.string()), smuggle: z.string().nullable(), notes: z.array(z.string()).default([]),
@@ -72,7 +82,7 @@ export type Entity = {
   save?: { slot: number; label: string; captures: string; run: string; madeAt?: string; loadedBy: string[] };
 };
 export type Point = { floor: number; x: number; y: number };
-export type ResolvedLeg = z.infer<typeof Leg> & { quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
+export type ResolvedLeg = z.infer<typeof Leg> & { now: Record<string, string>; quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
 export type GuideMap = ReturnType<typeof loadMap>;
 
 const wikiImages: Record<string, string> = exists('wiki-images.json')
@@ -166,12 +176,14 @@ export function loadMap(id: string) {
     }
     let prev: Point | undefined;
     let quick = 0;
+    let now: Record<string, string> = { ...run.status };
     const out: ResolvedLeg[] = [];
     run.legs.forEach((leg, i) => {
       const where = `${run.id}/${leg.id}`;
       for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
       for (const src of leg.sources) if (!sources[src]) fail(`${where}: unknown source ${src}`);
-      const r: ResolvedLeg = { ...leg, key: `${run.id}-${leg.id}`, n: i + 1 };
+      now = { ...now, ...(leg.status ?? {}) };
+      const r: ResolvedLeg = { ...leg, now, key: `${run.id}-${leg.id}`, n: i + 1 };
       if (leg.quicksave) r.quickSlot = QUICK_SLOTS[quick++ % QUICK_SLOTS.length];
       if (leg.load) {
         const sv = entities.get(`save/${leg.load}`)?.save ?? fail(`${where}: loads unknown save ${leg.load}`);
@@ -250,6 +262,8 @@ export function routeTexts(map: GuideMap) {
     if (run.loadout.smuggle) out.push({ where: `${run.id}/loadout`, text: run.loadout.smuggle });
     out.push({ where: `${run.id}/loadout suit`, text: run.loadout.suit });
     run.loadout.notes.forEach((n, i) => out.push({ where: `${run.id}/loadout note ${i + 1}`, text: n }));
+    for (const [k, v] of Object.entries(run.status)) if (v !== 'ok' && v !== 'no') out.push({ where: `${run.id}/status ${k}`, text: v });
+    for (const s of run.legs) for (const [k, v] of Object.entries(s.status ?? {})) if (v !== 'ok' && v !== 'no') out.push({ where: `${run.id}/${s.id}/status ${k}`, text: v });
     for (const s of run.legs) for (const k of ['text', 'note', 'unverified'] as const) {
       if (s[k]) out.push({ where: `${run.id}/${s.id}/${k}`, text: s[k]! });
     }

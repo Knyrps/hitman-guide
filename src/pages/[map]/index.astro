@@ -75,6 +75,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
       <MapPanel mapId={m.id} full />
       <div class="xpchip" id="xpchip"></div>
       <div class="slotbar" id="slotbar" aria-label="Save slots"></div>
+      <div class="statusrail" id="statusrail" aria-label="Conditions that hold right now"></div>
     </div>
   </div>
 
@@ -305,7 +306,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         ($('openbrief') as HTMLButtonElement).hidden = !r;
         const list = $('leglist');
         list.innerHTML = '';
-        if (!r) { $('slotbar').innerHTML = ''; $('legcount').textContent = 'Open the overview to pick a run'; ($('legbar') as HTMLElement).style.width = '0'; ($('next') as HTMLButtonElement).disabled = ($('prev') as HTMLButtonElement).disabled = true; return; }
+        if (!r) { $('slotbar').innerHTML = ''; $('statusrail').innerHTML = ''; $('legcount').textContent = 'Open the overview to pick a run'; ($('legbar') as HTMLElement).style.width = '0'; ($('next') as HTMLButtonElement).disabled = ($('prev') as HTMLButtonElement).disabled = true; return; }
         st.leg = Math.max(0, Math.min(st.leg, r.legs.length - 1));
         const leg: Leg = r.legs[st.leg];
         document.querySelector<HTMLElement>(`.leg[data-key="${leg.key}"]`)!.hidden = false;
@@ -314,8 +315,11 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         ($('prev') as HTMLButtonElement).disabled = st.leg === 0;
         ($('next') as HTMLButtonElement).disabled = false;
         ($('next') as HTMLButtonElement).textContent = st.leg === r.legs.length - 1 ? 'Finish run' : 'Next';
-        const cut = needed().get(r.id) ?? r.legs.length;
-        if (cut < r.legs.length - 1) $('legcount').textContent += cut < 0 ? ' · this whole run is optional' : ` · optional after step ${cut + 1}`;
+        // A finished run is done, not optional: only runs with something still open get the optional marking.
+        const finished = runDone(r, done());
+        const cut = finished ? r.legs.length : needed().get(r.id) ?? r.legs.length;
+        if (finished) $('legcount').textContent += ' · already done';
+        else if (cut < r.legs.length - 1) $('legcount').textContent += cut < 0 ? ' · this whole run is optional' : ` · optional after step ${cut + 1}`;
         r.legs.forEach((l, i) => {
           const li = document.createElement('li');
           li.className = (i === st.leg ? 'cur' : i < st.leg ? 'past' : '') + (i > cut ? ' spare' : '');
@@ -326,6 +330,35 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         });
         if (st.phase === 'play') { mp.showLeg(leg); document.querySelector('.legscroll')!.scrollTo(0, 0); }
         slots(r);
+        rail(leg);
+      }
+
+      // The status rail: conditions that hold at this step, colour coded. Green = allowed, red = forbidden, amber = required.
+      const STATUS: Record<string, { ok: string; no: string; must: string; icon: string }> = {
+        kills: { ok: 'Other kills are fine', no: 'Kill only the targets', must: '', icon: '<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>' },
+        seen: { ok: 'Being seen is fine', no: 'Never get spotted', must: '', icon: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>' },
+        bodies: { ok: 'Found bodies are fine', no: 'No body may be found', must: '', icon: '<circle cx="12" cy="7" r="3.2"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.500 7 6.500"/>' },
+        cameras: { ok: 'Cameras do not matter', no: 'No recordings', must: '', icon: '<rect x="3" y="7" width="13" height="10" rx="1.500"/><path d="M16 10.500l5-2.500v8l-5-2.500"/>' },
+        clothes: { ok: 'Any disguise', no: 'Suit only', must: 'Wear', icon: '<path d="M8 3l4 3 4-3 5 4-3 4-2-1.500V21H8V9.500L6 11 3 7z"/>' },
+        weapon: { ok: 'Any weapon', no: '', must: 'Kill with', icon: '<path d="M3 9h14l4 2v2H11l-1 5H6l1-5H3z"/>' },
+        exit: { ok: 'No need to exit', no: '', must: 'Finish by', icon: '<path d="M10 4H5v16h5"/><path d="M10 12h10M16 8l4 4-4 4"/>' },
+      };
+      function rail(leg: Leg) {
+        const box = $('statusrail');
+        box.innerHTML = '';
+        for (const s of leg.status) {
+          const def = STATUS[s.key];
+          if (!def) continue;
+          const d = document.createElement('div');
+          d.className = `stat ${s.state}`;
+          const mark = s.state === 'ok' ? '<path d="M5 12.500l4.500 4.500L19 7.500"/>' : s.state === 'no' ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M12 5v9M12 18v.500"/>';
+          d.innerHTML = `<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${def.icon.replace(/\.500/g, '.5')}</svg>`
+            + `<svg class="smark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${mark.replace(/\.500/g, '.5')}</svg>`
+            + `<span class="stxt"></span>`;
+          const t = d.querySelector('.stxt')!;
+          if (s.state === 'must') t.innerHTML = `${def.must}: ${s.html}`; else t.textContent = s.state === 'ok' ? def.ok : def.no;
+          box.append(d);
+        }
       }
 
       // The slot bar: what each of the five save slots holds at the current step, and which one this step uses.

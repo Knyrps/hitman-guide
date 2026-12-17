@@ -268,3 +268,15 @@ dialog.wiz::backdrop { background: #000a; backdrop-filter: blur(2px); }
 
 .wiz .wbody h3 { margin: 1.1rem 0 .45rem; }
 .wiz .wbody > h3:first-child { margin-top: 0; }
+
+/* status rail: standing conditions at the edge of the map */
+.statusrail { position: absolute; z-index: 700; left: .6rem; top: 6.2rem; display: flex; flex-direction: column; gap: .3rem; max-width: 260px; }
+.stat { display: flex; align-items: center; gap: .4rem; padding: .28rem .6rem .28rem .4rem; border-radius: 8px; font-size: .8rem; font-weight: 600; line-height: 1.2; color: #fff; border: 2px solid transparent; box-shadow: 0 2px 6px #0009; }
+.stat .sico { width: 18px; height: 18px; flex: none; }
+.stat .smark { width: 14px; height: 14px; flex: none; }
+.stat.ok { background: #14532d; border-color: #4ade80; }
+.stat.no { background: #7f1d1d; border-color: #f87171; }
+.stat.must { background: #78350f; border-color: #fbbf24; }
+.stat a.ref { color: #fff; border-bottom-color: #fff8; font-weight: 700; }
+.stat a.ref .ico { display: none; }
+@media (max-width: 900px) { .statusrail { top: 5.4rem; max-width: 44px; } .stat .stxt { display: none; } .stat { padding: .25rem; } .stat .smark { display: none; } }
