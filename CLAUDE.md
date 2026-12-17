@@ -55,11 +55,11 @@ So a wrench or screwdriver in the loadout only exists through featured contracts
 
 - Push once per piece of work, after verifying locally. Every push to `main` runs the deploy workflow and uses his Actions budget. Do not ask before pushing; just do not push twenty times.
 - When he mentions something he did in the game, treat it as information. Do not turn it into an app change unless he asks.
-- Locked doors, the working assumption (his rule, researched 2026-12-17): assume any ordinary key-locked door can be picked with a lockpick. The same doors can be forced with a crowbar (noisy, attracts nearby NPCs like a gunshot) or by shooting or blowing the lock. Plan with the lockpick and name the key as the fallback.
+- Locked doors, the working assumption (his rule, researched 2026-12-17): assume any ordinary key-locked door can be picked with a lockpick. The same doors can be forced with a crowbar (noisy, attracts nearby NPCs like a gunshot) or by shooting or blowing the lock. Where a run has a locked door in its way, plan with the lockpick and name the key as the fallback.
   - Exceptions: keycard and RFID readers need the keycard or his Electronic Key Hacker / Disposable Scrambler, not a lockpick. Keypad doors need the code. The wiki also says some doors cannot be picked at all and need their key; treat cages, cell bars and story-critical doors as the likely cases and mark those steps unverified.
   - HITMAPS door notes only name the key. They say nothing about picking, so never read them as "cannot be picked". (An earlier note here claimed no lock on Ambrose can be picked; that was wrong.)
   - Sources: Hitman wiki pages Lockpick, Crowbar, Electronic Key Hacker, Disposable Scrambler; Hitman Forum thread 156 post 3093 (poll listing lockpick, crowbar, strong weapon, explosion, key or keycard as the ways to open a door).
-- Default filler for a free gear slot is his Lockpick Mk III. He finds it handy on most maps.
+- A free gear slot: judge per run what helps that run most (corrected by him 2026-12-17). The lockpick is handy on most maps and a good candidate, but it is not an automatic default; if nothing in the run needs a door opened, pick what the run does need, such as coins.
 
 - Icons: one generic icon per link type. Never a separate symbol per item.
 - Use real in-game map names only; never invent area names.
