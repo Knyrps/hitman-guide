@@ -5,7 +5,7 @@
 #   load (id of a save loaded before this leg), quicksave, note, unverified, sources.
 # scope: m20 = needed for mastery 20, unlocks = item unlocks on top, all = every remaining challenge.
 intro: >-
-  Four runs take you from mastery 10 to 20 with [[challenge/silent-assassin-suit-only]] and [[challenge/sniper-assassin]] on the way.
+  Runs 1 and 2 brought [[challenge/silent-assassin-suit-only]] and [[challenge/sniper-assassin]]. The rest of the way to mastery 20 goes through the challenges that also unlock items first, and only then through pure XP.
 rules:
   - Challenges count the moment they pop. Save before each one, watch the popup, then load.
   - Classics and exit challenges only count when the mission ends.
@@ -114,61 +114,54 @@ runs:
           text: "The satellite is already gone, so you can leave straight away. Any exit works. [[challenge/the-classics]] pops too once Run 1 is done.", sources: [wiki-classics] }
 
   - id: run-3
-    title: "Run 3: XP top-up"
+    title: "Run 3: Item unlocks"
     scope: m20
-    goal: Save-and-load through the big challenges until the mastery bar is full. Nothing here needs the mission to end.
+    goal: Five challenges that each unlock an item and together pay 14,000 XP, more than half of what you still need. XP you have to earn anyway, so it is earned here first.
     rules:
-      - No rating matters. Disguises, being seen and bodies are all fine.
-      - Stop as soon as the bar shows mastery 20.
+      - No rating matters. Being seen and bodies are fine.
+      - "Stay dressed as a [[disguise/metal-worker]] until all four braziers burn."
+      - None of this needs the mission to end.
     loadout:
-      start: start/central-social-hub
-      suit: Any
+      start: start/pirate-camp
+      suit: "Start disguise: [[disguise/metal-worker]]"
       pistol: item/ica19-chrome
-      gear: [item/fiber-wire, item/titanium-crowbar]
-      smuggle: "[[item/lockpick-mk-iii]] in the [[pickup/farahs-place]] stash"
+      gear: [item/lockpick-mk-iii, Any]
+      smuggle: null
       notes:
-        - "You start at [[area/farahs-place]], where most of this run happens, and every load of [[save/base]] puts you back there."
-        - "The pistol replaces the wrench for the gas canister: one shot makes it leak. You own no wrench or screwdriver, so the boat-engine step still uses the ones on the map."
-        - "Both gear slots are taken, so the [[item/lockpick-mk-iii]] rides in the hidden stash right next to this start. It may open the [[poi/prison-cell]] without the guard's key (*unverified*)."
-        - "Your own crowbar saves the detour to a map crowbar before the [[area/rope-bridge]]."
+        - "The [[start/pirate-camp]] start (mastery 15) puts you in the [[disguise/metal-worker]] outfit from the first second, which is exactly what the brazier challenge demands, and close to [[target/akka|Akka]] for the last two steps."
+        - "Your silenced pistol does three jobs: it lights the braziers (sparks from a shot at the metal part are enough, so no torch has to be carried), shoots the lucky cats, and brings down a bunch of durians."
+        - "The lockpick is the backup for the durian in the locked [[pickup/food-storage]] room, in case the bunch at the [[area/shrine]] gives you trouble."
+        - "The outfit lets you into the workshops but not the [[area/militia-camp]] or the [[area/colonial-ruins]]. Two braziers and one cat are up there, so expect to sneak."
     saves:
-      - { id: base, name: BASE, kind: hard, captures: "Mission start at the bar. Both targets alive on their normal routines." }
-      - { id: photo, name: PHOTO, kind: save, captures: "Gas canister rigged, photo in your pocket, standing next to [[npc/farah]]." }
-      - { id: console, name: CONSOLE, kind: save, captures: "Bridge planks loosened, Antenna Console just tampered with, Crest on his way." }
+      - { id: akka, name: AKKA, kind: save, captures: "Everything else done, the fruit and the [[item/oil-canister]] in your pockets, close to Akka." }
     legs:
-      - { id: base, at: start/central-social-hub, do: "Save to slot 1 (BASE)", save: base, text: "Right at the start." }
-      - { id: lockpick, at: pickup/farahs-place, do: Collect the lockpick, text: "In the trash can at [[area/farahs-place]]. Do this again after each load of [[save/base]] if you want it.", sources: [wiki-mission] }
-      - { id: durian, at: "item/durian#0", do: Pick up a Durian, earns: [le-pew], text: "In the locked [[pickup/food-storage]] room next to the bar. Open it with the [[item/lockpick-mk-iii]] you just collected.", sources: [hitmaps, wiki-pirates-life] }
-      - { id: coconut, at: item/coconut, do: Pick up a coconut, text: "The nearest one to the bar.", sources: [hitmaps] }
-      - { id: farah-ko, at: npc/farah, do: Throw the coconut at Farah, earns: [get-it-yourself], text: "It knocks her out. This works even before you have talked to her.", sources: [wiki-get-it-yourself] }
-      - { id: canister, load: base, at: "object/gas-canister#5", do: Shoot the gas canister once,
-          text: "At the [[poi/ruined-tower]], on the same spot as the [[item/submarine-key]]. One silenced shot from the [[item/ica19-chrome]] makes it leak. Knock out the guards first if they are in the way.",
-          note: "The wiki describes the single shot; HITMAPS only lists loosening the valve with a [[item/wrench]]. If the shot blows it up instead, load and use a wrench from the map.",
-          sources: [wiki-kill-to-treasure, hitmaps] }
-      - { id: rusty, at: "item/rusty-key#2", do: Open the prison cell, quicksave: true,
-          text: "Try your [[item/lockpick-mk-iii]] on the cell door of the [[poi/prison-cell]] in the [[area/colonial-ruins]] first; your crowbar is the loud alternative. If neither works, the guard there carries a [[item/rusty-key]]: lure him away and knock him out.",
-          unverified: "Ordinary locked doors can be picked, but the wiki says a few need their key, and a cell is a likely exception. HITMAPS only names the Rusty Key here.", sources: [hitmaps] }
-      - { id: photo, at: item/photo-of-lance-hsu, do: Photograph Lance Hsu, earns: [picturesque], text: "Open the cell and take a picture of [[npc/lance-hsu|the body]] with your camera.", sources: [wiki-picturesque] }
-      - { id: photo-save, at: npc/farah, do: "Save to slot 2 (PHOTO)", save: photo, text: "Stand next to her before you talk." }
-      - { id: give, at: npc/farah, do: Give Farah the photo, earns: [irrefutable], text: "You can skip her two fetch errands. She brings it to [[target/akka|Akka]].", sources: [wiki-irrefutable, wiki-kill-to-treasure] }
-      - { id: tower, at: poi/ruined-tower, do: Watch the meeting end, earns: [a-kill-to-treasure, another-for-good-measure],
-          text: "The [[area/radar-tower]] light goes on. Akka kicks [[target/noel-crest|Crest]] off the ledge, then lights a cigarette next to your canister.", sources: [wiki-kill-to-treasure] }
-      - { id: planks, load: base, at: "object/wooden-boards#0", do: Loosen the bridge planks, text: "Middle of the [[area/rope-bridge]], with your [[item/titanium-crowbar|crowbar]].", sources: [wiki-bridge] }
-      - { id: console, at: object/antenna-console, do: Tamper with the Antenna Console, text: "Shooting the laptop works too.", sources: [wiki-bridge] }
-      - { id: console-save, at: object/antenna-console, do: "Save to slot 3 (CONSOLE)", save: console, text: "Crest is now on his way here." }
-      - { id: fall, at: "object/wooden-boards#0", do: Watch Crest fall, earns: [a-bridge-too-far, hold-my-hair], text: "He fixes the console, walks back over the bridge and drops through.", sources: [gameranx-kills] }
-      - { id: garrote, load: console, at: object/antenna-console, do: Garrote Crest, earns: [piano-man, versatile-assassin],
-          text: "Use the [[item/fiber-wire]] while he is alone on his way to the console. With [[challenge/straight-shot]], [[challenge/tasteless-traceless]] and [[challenge/hold-my-hair]] done, [[challenge/versatile-assassin]] pops too." }
-      - { id: eng-wrench, load: base, at: "item/wrench#0", do: Take a wrench, text: "You also need an [[disguise/engineer]] disguise to work in the [[area/workshop]]." }
-      - { id: eng-screw, at: "item/screwdriver#3", do: Take a screwdriver, text: "Nearest one to the boat." }
-      - { id: engine, at: object/boat-engine, do: Repair the boat engine, text: "With the wrench.", unverified: "A Steam guide says you may have to get the worker out of the chair first.", sources: [gameranx-kills, steam-guide] }
-      - { id: drum, at: "object/gasoline-drum#0", do: Puncture the gasoline drum, earns: [ingenuity], text: "With the screwdriver. Crest comes to start the engine himself and burns.", sources: [gameranx-kills] }
-      - { id: hook, load: base, at: item/hook, do: "Optional: hook kill", earns: [ill-always-know], text: "Only if you still need XP. Take the hook from the wall near the [[area/hostage-hut]] and kill a target with it while they are alone.", sources: [wiki-hook] }
+      - { id: start, at: start/pirate-camp, do: Start in the Pirate Camp, text: "You are dressed as a [[disguise/metal-worker]]." }
+      - { id: b1, at: "object/brazier#3", do: Light brazier 1, text: "Next to the [[poi/ruined-tower]]. Shoot its metal rim with the silenced pistol; the sparks light it.", sources: [wiki-forged, gameranx-kills] }
+      - { id: cat1, at: poi/lucky-cat-figurine-1, do: Shoot lucky cat 1, text: "In the [[area/village]]. Each cat makes the next one appear, so the order is fixed.", sources: [wiki-maneki, hitmaps] }
+      - { id: oil, at: item/oil-canister, do: Take the Oil Canister, text: "In the [[area/workshop]]. You need it at the very end.", sources: [hitmaps] }
+      - { id: b2, at: "object/brazier#0", do: Light brazier 2, text: "On the grave beach south-east of [[area/western-beach]], right by [[poi/threepwoods-grave]].", sources: [hitmaps] }
+      - { id: cat2, at: poi/lucky-cat-figurine-2, do: Shoot lucky cat 2, text: "On top of a structure in the north. Hostile ground for your outfit." }
+      - { id: b3, at: "object/brazier#2", do: Light brazier 3, text: "The northernmost one." }
+      - { id: b4, at: "object/brazier#1", do: Light brazier 4, earns: [forged-in-fire], text: "On the way to the [[area/shrine]]. The challenge pops when the fourth one burns.", sources: [wiki-forged] }
+      - { id: cat3, at: poi/lucky-cat-figurine-3, do: Shoot lucky cat 3, text: "At the [[area/shrine]]." }
+      - { id: durian, at: "object/durians#1", do: Shoot down the durians and take one, earns: [le-pew], text: "A bunch hangs near the [[area/shrine]]. It falls in a cloud of emetic gas, so keep your distance, then pick one up.", sources: [hitmaps] }
+      - { id: flower, at: item/poisonous-flower-emetic, do: Pick an emetic flower, text: "The nearest one to [[npc/gregory-m-yeager]]'s camp." }
+      - { id: gregory, at: npc/gregory-m-yeager, do: Give Gregory the flower, text: "Talk to [[npc/gregory-m-yeager]] and hand it over, then knock him out.", sources: [wiki-bloom] }
+      - { id: grave, at: poi/threepwoods-grave, do: Drag him to Threepwood's Grave, earns: [bloom-where-you-are-planted], quicksave: true,
+          text: "Dead or alive. It is a long drag across the island; three flowers bloom around the grave when he arrives.", sources: [wiki-bloom, hitmaps] }
+      - { id: cat4, at: poi/lucky-cat-figurine-4, do: Shoot lucky cat 4, text: "On top of a house in the [[area/village]], next to a big blue bucket." }
+      - { id: cat5, at: poi/lucky-cat-figurine-5, do: Shoot lucky cat 5 and go fishing, earns: [maneki-hitman], text: "On the cliffside. Then fish at the pier this cat was facing; a giant cat rises from the water.",
+          unverified: "Which pier it is, and whether you need to pick up a fishing rod first, is not described in my sources.", sources: [hitmaps, wiki-maneki] }
+      - { id: akka-save, at: area/akkas-hut, do: "Save to slot 1 (AKKA)", save: akka, text: "Before you go near her." }
+      - { id: durian-akka, at: area/akkas-hut, do: Poison Akka with the Durian, earns: [rotten-fruit], text: "Get its fumes onto [[target/akka|Akka]]. This does not kill her, so the next step still works afterwards.",
+          unverified: "The sources do not say how the fruit has to be used on her. Try throwing it at her feet.", sources: [wiki-rotten-fruit] }
+      - { id: burn, at: area/akkas-hut, do: Set Akka on fire, earns: [adding-fuel-to-the-fire],
+          text: "Spill the [[item/oil-canister]] where she walks and ignite it with a shot. She has to burn: a lamp that falls on her and kills her outright does not count.", sources: [wiki-fuel] }
 
   - id: run-4
-    title: "Run 4: Pirate saber (reserve)"
+    title: "Run 4: Pirate saber"
     scope: m20
-    goal: A short run that only works because you own the saber and the suit. It is your XP reserve in case the sniper branch of Run 2 does not work out. Skip it if the bar is already full.
+    goal: A short run that only works because you own the saber and the suit. 4,000 XP for two kills.
     rules:
       - "Wear [[disguise/the-buccaneer]] the whole time and kill both targets with [[item/jarls-pirate-saber]]. Nothing else matters."
       - There is no progress counter after the first kill; the challenge pops on the second.
@@ -195,42 +188,55 @@ runs:
           unverified: "How often she comes to the bar is not documented. If she does not show, call her with the meeting instead.", sources: [wiki-pirates-life, wiki-satellite] }
 
   - id: run-5
-    title: "Run 5: Item unlocks"
-    scope: unlocks
-    goal: The item challenges that mastery 20 does not give you.
+    title: "Run 5: XP top-up"
+    scope: m20
+    goal: The pure XP challenges, cheapest first. After Runs 3 and 4 you only need the first two blocks here (the coconut and the bridge); everything after that is spare. Nothing needs the mission to end.
     rules:
-      - No rating matters.
-      - Save and load between the challenges; none needs the mission to end.
+      - No rating matters. Disguises, being seen and bodies are all fine.
+      - Stop as soon as the bar shows mastery 20.
     loadout:
-      start: start/western-beach
+      start: start/central-social-hub
       suit: Any
       pistol: item/ica19-chrome
-      gear: [Any, Any]
-      smuggle: null
+      gear: [item/fiber-wire, item/titanium-crowbar]
+      smuggle: "[[item/lockpick-mk-iii]] in the [[pickup/farahs-place]] stash"
       notes:
-        - "Nothing you own shortens this run: every challenge names an item or disguise that only exists on the map (the emetic flower, the torch, the fruit, the [[item/oil-canister]], the [[disguise/metal-worker]] outfit)."
-    saves: []
+        - "You start at [[area/farahs-place]], where most of this run happens, and every load of [[save/base]] puts you back there."
+        - "The pistol replaces the wrench for the gas canister: one shot makes it leak. You own no wrench or screwdriver, so the boat-engine step still uses the ones on the map."
+        - "Both gear slots are taken, so the [[item/lockpick-mk-iii]] rides in the hidden stash right next to this start. It may open the [[poi/prison-cell]] without the guard's key (*unverified*)."
+        - "Your own crowbar saves the detour to a map crowbar before the [[area/rope-bridge]]."
+    saves:
+      - { id: base, name: BASE, kind: hard, captures: "Mission start at the bar. Both targets alive on their normal routines." }
+      - { id: console, name: CONSOLE, kind: save, captures: "Bridge planks loosened, Antenna Console just tampered with, Crest on his way." }
+      - { id: photo, name: PHOTO, kind: save, captures: "Gas canister rigged, photo in your pocket, standing next to [[npc/farah]]." }
     legs:
-      - { id: cat1, at: poi/lucky-cat-figurine-1, do: Shoot lucky cat 1, text: "Each cat makes the next one appear.", sources: [wiki-maneki, hitmaps] }
-      - { id: cat2, at: poi/lucky-cat-figurine-2, do: Shoot lucky cat 2, text: "On top of a structure." }
-      - { id: cat3, at: poi/lucky-cat-figurine-3, do: Shoot lucky cat 3, text: "At the [[area/shrine]]." }
-      - { id: cat4, at: poi/lucky-cat-figurine-4, do: Shoot lucky cat 4, text: "On top of the house, next to a big blue bucket." }
-      - { id: cat5, at: poi/lucky-cat-figurine-5, do: Shoot lucky cat 5 and go fishing, earns: [maneki-hitman], text: "On the cliffside. Then fish at the pier this cat was facing; a giant cat rises from the water.", sources: [hitmaps] }
-      - { id: flower, at: item/poisonous-flower-emetic, do: Pick an emetic flower, text: "Any of the three works." }
-      - { id: gregory, at: npc/gregory-m-yeager, do: Give Gregory the flower, text: "Talk to [[npc/gregory-m-yeager]] at the [[area/shrine]] and hand it over, then knock him out.", sources: [wiki-bloom] }
-      - { id: grave, at: poi/threepwoods-grave, do: Drag him to Threepwood's Grave, earns: [bloom-where-you-are-planted], text: "Dead or alive. Three flowers bloom around the grave.", sources: [wiki-bloom, hitmaps] }
-      - { id: metal, at: disguise/metal-worker, do: Take a Metal Worker disguise, text: "You have to wear it while lighting all four." }
-      - { id: torch, at: item/wooden-torch, do: Take a Wooden Torch, text: "Light it at any fire. Do not throw or swing it, or it goes out.", sources: [wiki-forged] }
-      - { id: b1, at: "object/brazier#2", do: Light brazier 1, text: "Shooting the metal part of one also lights it." }
-      - { id: b2, at: "object/brazier#3", do: Light brazier 2, text: "" }
-      - { id: b3, at: "object/brazier#1", do: Light brazier 3, text: "Near the [[area/shrine]]." }
-      - { id: b4, at: "object/brazier#0", do: Light brazier 4, earns: [forged-in-fire], text: "At the grave beach south-east of [[area/western-beach]].", sources: [wiki-forged, hitmaps] }
-      - { id: durian, at: "item/durian#0", do: Pick up a Durian, text: "Or shoot down [[object/durians|a bunch]]. [[challenge/le-pew]] already popped in Run 3.", sources: [hitmaps] }
-      - { id: durian-akka, at: area/akkas-hut, do: Poison Akka with the Durian, earns: [rotten-fruit], text: "Get its fumes onto [[target/akka|Akka]].",
-          unverified: "The sources do not say how the fruit has to be used on her. Try throwing it at her feet.", sources: [wiki-rotten-fruit] }
-      - { id: oil, at: item/oil-canister, do: Take the Oil Canister, text: "In the [[area/workshop]]. Spilling oil is suspicious in every disguise.", sources: [hitmaps] }
-      - { id: burn, at: area/akkas-hut, do: Set Akka on fire, earns: [adding-fuel-to-the-fire],
-          text: "Spill oil where [[target/akka|Akka]] walks and ignite it. She has to burn: a lamp that falls on her and kills her outright does not count.", sources: [wiki-fuel] }
+      - { id: base, at: start/central-social-hub, do: "Save to slot 1 (BASE)", save: base, text: "Right at the start." }
+      - { id: coconut, at: "item/coconut#0", do: Pick up a coconut, text: "On the path between the [[area/village]] and [[area/western-beach]], the one the guides use.", sources: [hitmaps] }
+      - { id: farah-ko, at: npc/farah, do: Throw the coconut at Farah, earns: [get-it-yourself], text: "It knocks her out. This works even before you have talked to her.", sources: [wiki-get-it-yourself] }
+      - { id: planks, load: base, at: "object/wooden-boards#0", do: Loosen the bridge planks, text: "Middle of the [[area/rope-bridge]], with your [[item/titanium-crowbar|crowbar]].", sources: [wiki-bridge] }
+      - { id: console, at: object/antenna-console, do: Tamper with the Antenna Console, text: "Shooting the laptop works too.", sources: [wiki-bridge] }
+      - { id: console-save, at: object/antenna-console, do: "Save to slot 2 (CONSOLE)", save: console, text: "Crest is now on his way here." }
+      - { id: fall, at: "object/wooden-boards#0", do: Watch Crest fall, earns: [a-bridge-too-far, hold-my-hair], text: "He fixes the console, walks back over the bridge and drops through.", sources: [gameranx-kills] }
+      - { id: garrote, load: console, at: object/antenna-console, do: Garrote Crest, earns: [piano-man, versatile-assassin],
+          text: "Use the [[item/fiber-wire]] while he is alone on his way to the console. With [[challenge/straight-shot]], [[challenge/tasteless-traceless]] and [[challenge/hold-my-hair]] done, [[challenge/versatile-assassin]] pops too." }
+      - { id: lockpick, load: base, at: pickup/farahs-place, do: Collect the lockpick, text: "In the trash can at [[area/farahs-place]].", sources: [wiki-mission] }
+      - { id: canister, at: "object/gas-canister#5", do: Shoot the gas canister once,
+          text: "At the [[poi/ruined-tower]], on the same spot as the [[item/submarine-key]]. One silenced shot from the [[item/ica19-chrome]] makes it leak. Knock out the guards first if they are in the way.",
+          note: "The wiki describes the single shot; HITMAPS only lists loosening the valve with a [[item/wrench]]. If the shot blows it up instead, load and use a wrench from the map.",
+          sources: [wiki-kill-to-treasure, hitmaps] }
+      - { id: rusty, at: "item/rusty-key#2", do: Open the prison cell, quicksave: true,
+          text: "Try your [[item/lockpick-mk-iii]] on the cell door of the [[poi/prison-cell]] in the [[area/colonial-ruins]] first; your crowbar is the loud alternative. If neither works, the guard there carries a [[item/rusty-key]]: lure him away and knock him out.",
+          unverified: "Ordinary locked doors can be picked, but the wiki says a few need their key, and a cell is a likely exception. HITMAPS only names the Rusty Key here.", sources: [hitmaps] }
+      - { id: photo, at: item/photo-of-lance-hsu, do: Photograph Lance Hsu, earns: [picturesque], text: "Open the cell and take a picture of [[npc/lance-hsu|the body]] with your camera.", sources: [wiki-picturesque] }
+      - { id: photo-save, at: npc/farah, do: "Save to slot 3 (PHOTO)", save: photo, text: "Stand next to her before you talk." }
+      - { id: give, at: npc/farah, do: Give Farah the photo, earns: [irrefutable], text: "You can skip her two fetch errands. She brings it to [[target/akka|Akka]].", sources: [wiki-irrefutable, wiki-kill-to-treasure] }
+      - { id: tower, at: poi/ruined-tower, do: Watch the meeting end, earns: [a-kill-to-treasure, another-for-good-measure],
+          text: "The [[area/radar-tower]] light goes on. Akka kicks [[target/noel-crest|Crest]] off the ledge, then lights a cigarette next to your canister.", sources: [wiki-kill-to-treasure] }
+      - { id: eng-wrench, load: base, at: "item/wrench#0", do: Take a wrench, text: "You also need an [[disguise/engineer]] disguise to work in the [[area/workshop]]." }
+      - { id: eng-screw, at: "item/screwdriver#3", do: Take a screwdriver, text: "Nearest one to the boat." }
+      - { id: engine, at: object/boat-engine, do: Repair the boat engine, text: "With the wrench.", unverified: "A Steam guide says you may have to get the worker out of the chair first.", sources: [gameranx-kills, steam-guide] }
+      - { id: drum, at: "object/gasoline-drum#0", do: Puncture the gasoline drum, earns: [ingenuity], text: "With the screwdriver. Crest comes to start the engine himself and burns.", sources: [gameranx-kills] }
+      - { id: hook, load: base, at: item/hook, do: "Optional: hook kill", earns: [ill-always-know], text: "Only if you still need XP. Take the hook from the wall near the [[area/hostage-hut]] and kill a target with it while they are alone.", sources: [wiki-hook] }
 
   - id: run-6
     title: "Run 6: Everything else"

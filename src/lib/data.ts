@@ -157,7 +157,8 @@ export function loadMap(id: string) {
   const legs = new Map<string, ResolvedLeg[]>();
   for (const run of route.runs) {
     if (inventory) {
-      const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', run.loadout.suit];
+      // A disguise that comes with the starting location is not something he has to own.
+      const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', /^Start disguise/.test(run.loadout.suit) ? '' : run.loadout.suit];
       for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {
         const e = entities.get(ref) ?? fail(`${run.id} loadout: ${ref} does not exist`);
         if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) fail(`${run.id} loadout: "${e.name}" is not in inventory.yaml`);

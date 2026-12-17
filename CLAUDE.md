@@ -51,6 +51,12 @@ Which loadout tools exist at all (Hitman wiki, List of Mastery Unlocks by Missio
 
 So a wrench or screwdriver in the loadout only exists through featured contracts or special rewards. There is no plain mastery unlock for either.
 
+## Planning step: unlocks before pure XP (added 2026-12-17)
+
+When a map still needs XP for mastery, spend it first on challenges that also unlock an item, then on challenges with other lasting value (classics, exits), and only then on pure XP challenges. Order the pure XP ones by effort, cheapest first, and say which of them are actually needed and which are spare. He asked for this after Ambrose Run 2, when the plan had a pure XP run ahead of the item run.
+
+Also re-check the loadout options whenever his mastery level on the map has risen: new starting locations, stashes and pickups may make a later run shorter (on Ambrose the Pirate Camp start at mastery 15 gives the Metal Worker outfit that Forged in Fire needs).
+
 ## Planning step: do it while you are there (added 2026-12-17)
 
 When a route passes an objective or a challenge spot, check whether it can be done right then instead of coming back later, and put it before the run's main save so every branch inherits it. He caught this in Ambrose Run 2, where the route walked past the satellite in the cave and then planned to destroy it later from above. If doing it early might disturb something later (a meeting, a target routine), say so, add a save before it and name the fallback.
