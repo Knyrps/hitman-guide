@@ -121,6 +121,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
                 <div class="slot"><div class="k">{k}</div><div set:html={slot(v)} />{lockNote(v) && <div class="lock">{lockNote(v)}</div>}</div>
               ))}
             </div>
+            {run.loadout.notes.length > 0 && (<><h3 style="margin-top:1rem">Why this loadout</h3><ul class="rules">{run.loadout.notes.map((n) => <li set:html={r(n)} />)}</ul></>)}
           </div>
         </section>
         <section class="wpage" data-page="saves" data-run={run.id} hidden>

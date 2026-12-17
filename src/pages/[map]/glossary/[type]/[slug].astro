@@ -19,7 +19,7 @@ const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [
 <Base title={e.name} mapId={m.id} section="Glossary">
   <div class="crumbs"><a href={url(`${m.id}/glossary/`)}>Glossary</a> · {TYPES[e.type]}</div>
   <h1>{e.name}</h1>
-  <p><span class={`badge t-${e.type}`}>{c.typeLabel}{e.kind ? ` · ${e.kind}` : ''}</span></p>
+  <p><span class={`badge t-${e.type}`}>{c.typeLabel}{c.kind ? ` · ${c.kind}` : ''}</span></p>
   <div class="entry">
     <div>
       {e.image && <img class="hero" src={url(e.image)} alt={e.name} />}

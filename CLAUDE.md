@@ -51,6 +51,10 @@ So a wrench or screwdriver in the loadout only exists through featured contracts
 
 ## Other standing preferences
 
+- Push once per piece of work, after verifying locally. Every push to `main` runs the deploy workflow and uses his Actions budget. Do not ask before pushing; just do not push twenty times.
+- When he mentions something he did in the game, treat it as information. Do not turn it into an app change unless he asks.
+- No lock on Ambrose Island can be picked or hacked; every locked door there needs its own key (HITMAPS, checked 2026-12-17).
+
 - Icons: one generic icon per link type. Never a separate symbol per item.
 - Use real in-game map names only; never invent area names.
 - Mark anything not confirmed by a source as unverified, and cite sources.

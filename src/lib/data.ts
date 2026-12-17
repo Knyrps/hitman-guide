@@ -49,7 +49,7 @@ const Run = z.object({
   id: z.string(), title: z.string(), scope: Scope, goal: z.string(), rules: z.array(z.string()).default([]),
   loadout: z.object({
     start: z.string(), suit: z.string(), pistol: z.string(),
-    gear: z.array(z.string()), smuggle: z.string().nullable(),
+    gear: z.array(z.string()), smuggle: z.string().nullable(), notes: z.array(z.string()).default([]),
   }).strict(),
   saves: z.array(Save).default([]),
   legs: z.array(Leg),
@@ -75,6 +75,10 @@ const wikiImages: Record<string, string> = exists('wiki-images.json')
   ? JSON.parse(fs.readFileSync(path.join(DATA, 'wiki-images.json'), 'utf8')) : {};
 export const sources: Record<string, { label: string; url: string }> = read('sources.yaml');
 const player = read('player.yaml');
+// Everything he owns, flattened to a set of names, so a loadout can never list gear he does not have.
+const flat = (v: unknown): string[] => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : typeof v === 'string' ? [v] : []);
+const inventory = exists('inventory.yaml') ? read('inventory.yaml') : null;
+const owned = new Set(inventory ? flat({ ...inventory, notOwned: [], mastery: [] }).map((n) => n.replace(/ \?$/, '').toLowerCase()) : []);
 
 export function mapIds(): string[] {
   return fs.readdirSync(DATA, { withFileTypes: true })
@@ -145,6 +149,13 @@ export function loadMap(id: string) {
   const savePoint = new Map<string, Point | undefined>();
   const legs = new Map<string, ResolvedLeg[]>();
   for (const run of route.runs) {
+    if (inventory) {
+      const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', run.loadout.suit];
+      for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {
+        const e = entities.get(ref) ?? fail(`${run.id} loadout: ${ref} does not exist`);
+        if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) fail(`${run.id} loadout: "${e.name}" is not in inventory.yaml`);
+      }
+    }
     let prev: Point | undefined;
     const out: ResolvedLeg[] = [];
     run.legs.forEach((leg, i) => {
@@ -227,6 +238,8 @@ export function routeTexts(map: GuideMap) {
     run.rules.forEach((r, i) => out.push({ where: `${run.id}/rule ${i + 1}`, text: r }));
     run.saves.forEach((sv) => out.push({ where: `${run.id}/save ${sv.id}`, text: sv.captures }));
     if (run.loadout.smuggle) out.push({ where: `${run.id}/loadout`, text: run.loadout.smuggle });
+    out.push({ where: `${run.id}/loadout suit`, text: run.loadout.suit });
+    run.loadout.notes.forEach((n, i) => out.push({ where: `${run.id}/loadout note ${i + 1}`, text: n }));
     for (const s of run.legs) for (const k of ['text', 'note', 'unverified'] as const) {
       if (s[k]) out.push({ where: `${run.id}/${s.id}/${k}`, text: s[k]! });
     }
@@ -266,7 +279,9 @@ export function card(map: GuideMap, e: Entity) {
   }
   const note = e.locations.flatMap((l) => l.notes ?? [])[0];
   return {
-    name: e.name, type: e.type, typeLabel: TYPES[e.type], kind: e.kind, summary: e.summary ?? note ?? '',
+    name: e.name, type: e.type, typeLabel: TYPES[e.type],
+    // A kind that only repeats the type ("Starting location · Starting Location") is dropped.
+    kind: e.kind && !TYPES[e.type].toLowerCase().startsWith(e.kind.toLowerCase()) ? e.kind : undefined, summary: e.summary ?? note ?? '',
     image: e.image ? url(e.image) : null, icon: iconFile(e) ? url(`img/icons/${iconFile(e)}.webp`) : null, facts, pin: e.locations.length > 0, url: entityUrl(map.id, e.id),
   };
 }
