@@ -25,7 +25,22 @@ Rules:
 
 He called this a hint, not a rule. Use judgement: if a slot is better spent on something else, or the owned item does not really save anything, keep the map route.
 
-He confirmed (2026-12-17) that he owns all the basic tools (lockpicks, crowbar, wrench, screwdriver, coins and the like) plus some more advanced equipment. Treat basic tools as owned without asking; ask only about specific advanced or challenge-reward items.
+Tools he confirmed owning (2026-12-17): coins, a crowbar, lockpicks and the Electronic Key Hacker. He does NOT know whether he owns a wrench or a screwdriver, so never assume those; ask or keep the map pickup.
+
+Which loadout tools exist at all (Hitman wiki, List of Mastery Unlocks by Mission, checked 2026-12-17):
+
+| Tool | How it is unlocked |
+| --- | --- |
+| Lockpick, Lockpick Mk II, Lockpick Mk III | ICA Facility story, Miami mastery, Dartmoor mastery |
+| Classic Lockpick, Bone Lockpick | Silent Assassin x5, Ambrose Island mastery 14 |
+| Electronic Key Hacker, Electronic Key Hacker Mk III | Isle of Sgail mastery 7, Chongqing mastery 2 |
+| ICA Titanium Crowbar | Whittleton Creek mastery 18 |
+| Handyman Wrench | 20 featured contracts (Track 1) |
+| Professional Screwdriver | 70 featured contracts (Track 2) |
+| Purple Streak Crowbar / Wrench / Screwdriver / Lockpick, Candy Cane Crowbar, Golden Wrench | platform or event rewards |
+| Disposable Scrambler, L-IV Access Dongle, Manypass | Colorado mastery, Chongqing challenge, Patient Zero Requiem Pack |
+
+So a wrench or screwdriver in the loadout only exists through featured contracts or special rewards. There is no plain mastery unlock for either.
 
 Known owned gear (from his handoff, not exhaustive): Sieger 300 Ghost, ICA19 Chrome, Lockpick Mk III, Electronic Key Hacker Mk III, ICA Titanium Crowbar, Remote Explosive Rubber Duck Mk II, Explosive Baseball, Lethal Pills, and every Whittleton Creek mastery unlock.
 
