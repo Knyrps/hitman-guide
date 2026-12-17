@@ -69,14 +69,13 @@ runs:
       start: start/central-social-hub
       suit: Any suit
       pistol: item/ica19-chrome
-      gear: [item/remote-explosive, Any]
+      gear: [item/remote-explosive, item/lockpick-mk-iii]
       smuggle: "[[item/sniper-rifle]] in the [[pickup/food-storage]] agency pickup"
       notes:
         - "The rifle comes through the agency pickup, which uses only the smuggled slot and leaves both gear slots free. [[pickup/food-storage]] is a few steps from this start, so it costs no detour. It waits there in a briefcase; carry it in the case until you are in disguise."
         - "Packing the rifle into a briefcase in the gear slots also works, but it would use up both gear slots for nothing."
-        - "One gear slot is spare. Coins are a sensible filler for luring the lone soldier."
+        - "The second gear slot holds your [[item/lockpick-mk-iii]] as the general-purpose default. Nothing in this run depends on it."
         - "The explosive is for the [[object/vent]] above the satellite. It neutralises the objective from the ramparts, so you never have to fight through the [[area/militia-cave]]."
-        - "No lockpick: every locked door on this map needs its own key."
     saves:
       - { id: pre, name: PRE, kind: save, captures: "At the cannon with rifle, explosive, screwdriver, cannonball and gunpowder. Cannon untouched, meeting not called." }
       - { id: summit, name: SUMMIT, kind: hard, captures: "Right after the shot at the light controls. Both targets are on their way to the meeting room." }
@@ -120,10 +119,11 @@ runs:
       suit: Any
       pistol: item/ica19-chrome
       gear: [item/fiber-wire, item/titanium-crowbar]
-      smuggle: null
+      smuggle: "[[item/lockpick-mk-iii]] in the [[pickup/farahs-place]] stash"
       notes:
         - "You start at [[area/farahs-place]], where most of this run happens, and every load of [[save/base]] puts you back there."
         - "The pistol replaces the wrench for the gas canister: one shot makes it leak. You own no wrench or screwdriver, so the boat-engine step still uses the ones on the map."
+        - "Both gear slots are taken, so the [[item/lockpick-mk-iii]] rides in the hidden stash right next to this start. It may open the [[poi/prison-cell]] without the guard's key (*unverified*)."
         - "Your own crowbar saves the detour to a map crowbar before the [[area/rope-bridge]]."
     saves:
       - { id: base, name: BASE, kind: hard, captures: "Mission start at the bar. Both targets alive on their normal routines." }
@@ -131,6 +131,7 @@ runs:
       - { id: console, name: CONSOLE, kind: save, captures: "Bridge planks loosened, Antenna Console just tampered with, Crest on his way." }
     legs:
       - { id: base, at: start/central-social-hub, do: Hard save "BASE", save: base, text: "Right at the start." }
+      - { id: lockpick, at: pickup/farahs-place, do: Collect the lockpick, text: "In the trash can at [[area/farahs-place]]. Do this again after each load of [[save/base]] if you want it.", sources: [wiki-mission] }
       - { id: durian, at: "item/durian#0", do: Pick up a Durian, earns: [le-pew], text: "Just outside the bar.", sources: [hitmaps] }
       - { id: coconut, at: item/coconut, do: Pick up a coconut, text: "The nearest one to the bar.", sources: [hitmaps] }
       - { id: farah-ko, at: npc/farah, do: Throw the coconut at Farah, earns: [get-it-yourself], text: "It knocks her out. This works even before you have talked to her.", sources: [wiki-get-it-yourself] }
@@ -138,7 +139,9 @@ runs:
           text: "At the [[poi/ruined-tower]], on the same spot as the [[item/submarine-key]]. One silenced shot from the [[item/ica19-chrome]] makes it leak. Knock out the guards first if they are in the way.",
           note: "The wiki describes the single shot; HITMAPS only lists loosening the valve with a [[item/wrench]]. If the shot blows it up instead, load and use a wrench from the map.",
           sources: [wiki-kill-to-treasure, hitmaps] }
-      - { id: rusty, at: "item/rusty-key#2", do: Take a Rusty Key, text: "Carried by the guard at the [[poi/prison-cell]] in the [[area/colonial-ruins]]. Lure him away and knock him out. A lockpick does not open this cell.", sources: [hitmaps] }
+      - { id: rusty, at: "item/rusty-key#2", do: Open the prison cell, quicksave: true,
+          text: "Try your [[item/lockpick-mk-iii]] on the cell door of the [[poi/prison-cell]] in the [[area/colonial-ruins]] first; your crowbar is the loud alternative. If neither works, the guard there carries a [[item/rusty-key]]: lure him away and knock him out.",
+          unverified: "HITMAPS only lists the Rusty Key for this door and does not say whether it can be picked or forced.", sources: [hitmaps] }
       - { id: photo, at: item/photo-of-lance-hsu, do: Photograph Lance Hsu, earns: [picturesque], text: "Open the cell and take a picture of [[npc/lance-hsu|the body]] with your camera.", sources: [wiki-picturesque] }
       - { id: photo-save, at: npc/farah, do: Save "PHOTO", save: photo, text: "Stand next to her before you talk." }
       - { id: give, at: npc/farah, do: Give Farah the photo, earns: [irrefutable], text: "You can skip her two fetch errands. She brings it to [[target/akka|Akka]].", sources: [wiki-irrefutable, wiki-kill-to-treasure] }

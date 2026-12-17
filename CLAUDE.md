@@ -55,7 +55,8 @@ So a wrench or screwdriver in the loadout only exists through featured contracts
 
 - Push once per piece of work, after verifying locally. Every push to `main` runs the deploy workflow and uses his Actions budget. Do not ask before pushing; just do not push twenty times.
 - When he mentions something he did in the game, treat it as information. Do not turn it into an app change unless he asks.
-- No lock on Ambrose Island can be picked or hacked; every locked door there needs its own key (HITMAPS, checked 2026-12-17).
+- HITMAPS door notes only name the key for a door. They do NOT say whether it can be picked or forced, so never conclude from them that a lockpick is useless. (An earlier note here claimed no lock on Ambrose can be picked; that was wrong. Gameranx describes entering the Radar Tower's back door with a lockpick.)
+- Default filler for a free gear slot is his Lockpick Mk III. He finds it handy on most maps.
 
 - Icons: one generic icon per link type. Never a separate symbol per item.
 - Use real in-game map names only; never invent area names.
