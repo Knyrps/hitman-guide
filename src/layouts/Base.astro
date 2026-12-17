@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
 import { mapIds, loadMap, url } from '../lib/data';
-interface Props { title: string; mapId?: string; section?: string }
-const { title, mapId, section } = Astro.props;
+interface Props { title: string; mapId?: string; section?: string; play?: boolean }
+const { title, mapId, section, play } = Astro.props;
 const maps = mapIds().map((id) => loadMap(id));
-const sections = [['', 'Route'], ['challenges/', 'Challenges'], ['unlocks/', 'Unlocks'], ['map/', 'Map'], ['glossary/', 'Glossary']];
+const sections = [['', 'Play'], ['challenges/', 'Challenges'], ['unlocks/', 'Unlocks'], ['map/', 'Map'], ['glossary/', 'Glossary']];
 ---
 <!doctype html>
 <html lang="en">
@@ -14,7 +14,7 @@ const sections = [['', 'Route'], ['challenges/', 'Challenges'], ['unlocks/', 'Un
     <title>{title} · Hitman guide</title>
   </head>
   <body data-map={mapId} data-cards={mapId ? url(`${mapId}/cards.json`) : undefined} data-mapurl={mapId ? url(`${mapId}/map/`) : undefined}>
-    <div class="shell">
+    <div class:list={["shell", { playshell: play }]}>
       <aside class="side">
         <a class="brand" href={url()}><b>47</b> · Mastery guide</a>
         <button class="navtoggle" type="button" aria-label="Menu">Menu</button>

@@ -1,7 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import MapPanel from '../../../../components/MapPanel.astro';
-import { mapIds, loadMap, TYPES, url, card, refLink, refsIn, entityUrl } from '../../../../lib/data';
+import { mapIds, loadMap, TYPES, url, card, refLink, legRefs } from '../../../../lib/data';
 export const getStaticPaths = () => mapIds().flatMap((map) =>
   [...loadMap(map).entities.keys()].map((id) => ({ params: { map, type: id.split('/')[0], slug: id.split('/')[1] } })));
 const m = loadMap(Astro.params.map!);
@@ -9,10 +9,10 @@ const id = `${Astro.params.type}/${Astro.params.slug}`;
 const e = m.entities.get(id)!;
 const c = card(m, e);
 const ch = e.challenge;
-// Back-links: every route step that references this entity or earns this challenge.
-const used = m.route.runs.flatMap((run) => run.steps
-  .filter((s) => refsIn([s.text, s.note, s.unverified].join(' ')).includes(id) || (ch && s.earns.includes(ch.id)))
-  .map((s) => ({ run: run.title.split(':')[0], title: s.title, href: url(`${m.id}/#${run.id}-${s.id}`) })));
+// Back-links: every leg that goes to, aims at, mentions, saves or loads this entity, or earns this challenge.
+const used = m.route.runs.flatMap((run) => m.legs.get(run.id)!
+  .filter((l) => legRefs(l).includes(id) || (ch && l.earns.includes(ch.id)))
+  .map((l) => ({ run: run.title.split(':')[0], title: `${l.n}. ${l.do}`, href: url(`${m.id}/?leg=${l.key}`) })));
 const rewardOf = m.challenges.filter((x) => x.reward === id);
 const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [])]).filter(Boolean))];
 ---
@@ -28,6 +28,7 @@ const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [
     </div>
     <div>
       {e.summary && <p>{e.summary}</p>}
+      {e.save && <p class="dim">{e.save.kind === 'hard' ? 'Hard save: its own slot, never overwritten.' : 'Normal save.'}</p>}
       {ch?.reward && <p>Reward: <Fragment set:html={refLink(m, ch.reward)} /></p>}
       {rewardOf.map((x) => <p>Unlocked by <Fragment set:html={refLink(m, `challenge/${x.id}`)} /></p>)}
       {notes.length > 0 && (<><h2>Map notes</h2><ul>{notes.map((n) => <li>{n}</li>)}</ul></>)}

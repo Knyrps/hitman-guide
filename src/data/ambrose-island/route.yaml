@@ -64,7 +64,7 @@ runs:
     rules:
       - "Branch A: kill both targets with the sniper rifle, kill nobody else, never get spotted. Disguises are allowed."
       - "Branch B: anything goes."
-      - Do not touch the cannon before the PRE save.
+      - "Do not touch the cannon before the [[save/pre]] save."
     loadout:
       start: start/western-beach
       suit: Any suit
@@ -92,7 +92,7 @@ runs:
       - { id: a-exit, at: exit/boat, do: "Branch A: exit unseen", earns: [sniper-assassin, the-classics],
           text: "Any exit works. [[challenge/the-classics]] pops too once Run 1 is done.", sources: [wiki-classics] }
       - { id: b-fire, load: summit, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch B: fire the cannon", earns: [two-birds],
-          text: "Load [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front and fire from the back while both targets are in the room. If it will not fire, that is the save bug: load PRE and shoot the controls again without saving. Nothing else in this branch needs the mission to end.",
+          text: "Load [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front and fire from the back while both targets are in the room. If it will not fire, that is the save bug: load [[save/pre]] and shoot the controls again without saving. Nothing else in this branch needs the mission to end.",
           sources: [wiki-two-birds, gameranx-two-birds, forum-cannon-bug] }
 
   - id: run-3
@@ -110,7 +110,7 @@ runs:
       smuggle: "[[item/remote-explosive]]"
     saves:
       - { id: base, name: BASE, kind: hard, captures: "Mission start. Both targets alive on their normal routines." }
-      - { id: photo, name: PHOTO, kind: save, captures: "Gas canister rigged, photo of Lance Hsu in your pocket, standing next to Farah." }
+      - { id: photo, name: PHOTO, kind: save, captures: "Gas canister rigged, photo in your pocket, standing next to [[npc/farah]]." }
       - { id: console, name: CONSOLE, kind: save, captures: "Bridge planks loosened, Antenna Console just tampered with, Crest on his way." }
     legs:
       - { id: base, at: start/western-beach, do: Hard save "BASE", save: base, text: "Right at the start." }
@@ -119,7 +119,7 @@ runs:
       - { id: wrench, load: base, at: item/wrench, do: Take a wrench, text: "Any wrench works; this one is the nearest." }
       - { id: canister, at: "object/gas-canister#5", do: Loosen the gas canister,
           text: "At the [[poi/ruined-tower]], on the same spot as the [[item/submarine-key]]. Knock out the guards first. One shot at the canister works instead of the wrench.", sources: [hitmaps, wiki-kill-to-treasure] }
-      - { id: rusty, at: "item/rusty-key#2", do: Take a Rusty Key, text: "Carried by the militia soldier at the [[poi/prison-cell]] in the [[area/colonial-ruins]]. Lure him away and knock him out.", sources: [hitmaps] }
+      - { id: rusty, at: "item/rusty-key#2", do: Take a Rusty Key, text: "Carried by the guard at the [[poi/prison-cell]] in the [[area/colonial-ruins]]. Lure him away and knock him out.", sources: [hitmaps] }
       - { id: photo, at: item/photo-of-lance-hsu, do: Photograph Lance Hsu, earns: [picturesque], text: "Open the cell and take a picture of [[npc/lance-hsu|the body]] with your camera.", sources: [wiki-picturesque] }
       - { id: photo-save, at: npc/farah, do: Save "PHOTO", save: photo, text: "Stand next to her before you talk." }
       - { id: give, at: npc/farah, do: Give Farah the photo, earns: [irrefutable], text: "You can skip her two fetch errands. She brings it to [[target/akka|Akka]].", sources: [wiki-irrefutable, wiki-kill-to-treasure] }
@@ -132,7 +132,7 @@ runs:
       - { id: garrote, load: console, at: object/antenna-console, do: Garrote Crest, earns: [piano-man, versatile-assassin],
           text: "Use the [[item/fiber-wire]] while he is alone on his way to the console. With [[challenge/straight-shot]], [[challenge/tasteless-traceless]] and [[challenge/hold-my-hair]] done, [[challenge/versatile-assassin]] pops too." }
       - { id: eng-wrench, load: base, at: "item/wrench#0", do: Take a wrench, text: "You also need an [[disguise/engineer]] disguise to work in the [[area/workshop]]." }
-      - { id: eng-screw, at: "item/screwdriver#3", do: Take a screwdriver, text: "Nearest one to the Workshop." }
+      - { id: eng-screw, at: "item/screwdriver#3", do: Take a screwdriver, text: "Nearest one to the boat." }
       - { id: engine, at: object/boat-engine, do: Repair the boat engine, text: "With the wrench.", unverified: "A Steam guide says you may have to get the worker out of the chair first.", sources: [gameranx-kills, steam-guide] }
       - { id: drum, at: "object/gasoline-drum#0", do: Puncture the gasoline drum, earns: [ingenuity], text: "With the screwdriver. Crest comes to start the engine himself and burns.", sources: [gameranx-kills] }
       - { id: hook, load: base, at: item/hook, do: "Optional: hook kill", earns: [ill-always-know], text: "Only if you still need XP. Take the hook from the wall near the [[area/hostage-hut]] and kill a target with it while they are alone.", sources: [wiki-hook] }
@@ -185,7 +185,7 @@ runs:
     goal: The remaining open challenges on this map.
     rules:
       - No rating matters.
-      - The submarine exit needs both targets dead and the satellite neutralised.
+      - "The [[exit/submarine]] exit needs both targets dead and the satellite neutralised."
     loadout:
       start: start/western-beach
       suit: Any
@@ -194,11 +194,11 @@ runs:
       smuggle: null
     saves: []
     legs:
-      - { id: shovel, load: braziers, at: "item/shovel#2", do: Take a shovel, text: "The buried chest only appears once all braziers are lit, which is why this loads the save from Run 4." }
+      - { id: shovel, load: braziers, at: "item/shovel#2", do: Take a shovel, text: "The buried chest only appears once all braziers are lit, which is why this loads [[save/braziers]] from Run 4." }
       - { id: dig, at: object/treasure-chest, do: Dig up the saber, text: "At [[poi/threepwoods-grave]]. Take [[item/jarls-pirate-saber]]. Carrying it openly is illegal.", sources: [wiki-pirates-life, hitmaps] }
       - { id: buccaneer, at: disguise/the-buccaneer, do: Put on The Buccaneer, text: "From the [[poi/cove-beach-chest]]." }
       - { id: saber, at: area/akkas-hut, do: Kill both targets with the saber, earns: [a-pirates-life-for-me], text: "There is no progress counter after the first kill; just continue to the second.", sources: [wiki-pirates-life] }
-      - { id: hippie, load: base, at: npc/torres-piombo, do: Take the Hippie's clothes, text: "[[npc/torres-piombo]] sleeps in a tent at the [[area/shrine]]. Loads BASE from Run 3.", sources: [gameranx-kills] }
+      - { id: hippie, load: base, at: npc/torres-piombo, do: Take the Hippie's clothes, text: "[[npc/torres-piombo]] sleeps in a tent at the [[area/shrine]]. Loads [[save/base]] from Run 3.", sources: [gameranx-kills] }
       - { id: meet, at: poi/ruined-tower, do: Kill Akka at the meeting, earns: [hippie-ki-yay], text: "Dressed as the [[disguise/hippie]], approach the [[area/pirate-camp]] over the bridge and ask for the meeting. Kill her there and take the [[item/submarine-key]].", sources: [gameranx-kills, hitmaps] }
       - { id: sub, at: exit/submarine, do: Leave in the submarine, earns: [47-leagues-under-the-sea], text: "Kill [[target/noel-crest|Crest]] and clear the satellite first, and do not change clothes.", sources: [hitmaps] }
       - { id: cross, do: Cross-map classics, earns: [a-tie-to-die-for, back-to-basics],

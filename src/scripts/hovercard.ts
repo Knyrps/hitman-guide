@@ -1,5 +1,5 @@
 // One hover card for every entity link (a.ref[data-ref]) on the page. Data comes from /<map>/cards.json.
-type Card = { name: string; type: string; typeLabel: string; kind?: string; summary: string; image: string | null; facts: string[]; pin: boolean; url: string };
+type Card = { name: string; type: string; typeLabel: string; kind?: string; summary: string; image: string | null; icon: string | null; facts: string[]; pin: boolean; url: string };
 const el = document.getElementById('hovercard')!;
 const src = document.body.dataset.cards;
 let cards: Record<string, Card> | null = null;
@@ -17,7 +17,7 @@ function show(a: HTMLElement) {
   const mapUrl = document.body.dataset.mapurl;
   el.innerHTML =
     (c.image ? `<img src="${c.image}" alt="">` : '') +
-    `<div class="body"><span class="badge t-${c.type}">${esc(c.typeLabel)}${c.kind && c.type !== 'challenge' ? ' · ' + esc(c.kind) : c.kind ? ' · ' + esc(c.kind) : ''}</span>` +
+    `<div class="body"><span class="badge t-${c.type}">${c.icon ? `<img class="ico" src="${c.icon}" width="14" height="14" alt="">` : ''}${esc(c.typeLabel)}${c.kind ? ' · ' + esc(c.kind) : ''}</span>` +
     `<div class="name">${esc(c.name)}</div><div class="sum">${esc(c.summary)}</div>` +
     (c.facts.length ? `<ul>${c.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '') +
     `<div class="acts"><a href="${c.url}">Glossary entry</a>${c.pin ? `<a href="${mapUrl}?focus=${encodeURIComponent(id)}">Show on map</a>` : ''}</div></div>`;

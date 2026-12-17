@@ -1,101 +1,303 @@
 ---
 import Base from '../../layouts/Base.astro';
 import MapPanel from '../../components/MapPanel.astro';
-import { mapIds, loadMap, render, SCOPES, sources, refLink, url } from '../../lib/data';
+import { mapIds, loadMap, render, SCOPES, sources, refLink, legTitle } from '../../lib/data';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
 const m = loadMap(Astro.params.map!);
 const ch = new Map(m.challenges.map((c) => [c.id, c]));
 const r = (t: string) => render(m, t);
 const slot = (v: string) => (v.includes('/') || v.includes('[[') ? r(v) : v);
+const xp = (n?: number) => (n ? `+${n.toLocaleString('en')}` : 'item');
+const runs = m.route.runs.map((run, i) => {
+  const legs = m.legs.get(run.id)!;
+  const earns = [...new Set(legs.flatMap((l) => l.earns))];
+  return { run, legs, earns, i, xp: earns.reduce((a, c) => a + (ch.get(c)!.xp ?? 0), 0), items: earns.filter((c) => ch.get(c)!.reward) };
+});
+// Loadout slots, each checked against the current mastery level of this map.
+const lockNote = (v: string) => {
+  const id = v.match(/[a-z]+\/[a-z0-9-]+/)?.[0];
+  const lvl = id ? m.meta.mastery.find((x) => x.ref === id)?.level : undefined;
+  return lvl && lvl > m.state.masteryLevel ? `Locked: needs mastery ${lvl}, you have ${m.state.masteryLevel}` : null;
+};
+const placeName = (id?: string) => (id ? m.entities.get(id)!.name : null);
+const earnBoxes = (ids: string[]) => ids.map((id) =>
+  `<label class="chk"><input type="checkbox" data-ch="${id}" data-xp="${ch.get(id)!.xp ?? 0}">${refLink(m, `challenge/${id}`)}<span class="xpv">${xp(ch.get(id)!.xp)}</span></label>`).join('');
 ---
-<Base title={`${m.meta.name} route`} mapId={m.id} section="Route">
-  <div class="crumbs">{m.meta.region} · {m.meta.mission}</div>
-  <h1>{m.meta.name} route</h1>
-  <p set:html={r(m.route.intro)} />
-  <div class="toolbar" id="route" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}>
-    <div class="seg" role="radiogroup" aria-label="Scope">
-      {SCOPES.map((s, i) => (
-        <label><input type="radio" name="scope" value={s.id} checked={i === 0} />{s.label}</label>
-      ))}
-    </div>
-    <div class="xp">
-      <span id="xptext">Mastery {m.state.masteryLevel}/{m.meta.maxLevel}</span>
-      <div class="bar"><i id="xpbar"></i></div>
+<Base title={`${m.meta.name}`} mapId={m.id} section="Play" play>
+  <div class="play" id="play" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}
+       data-xp={JSON.stringify(Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])))}>
+    <aside class="legpanel">
+      <header>
+        <div class="row">
+          <span class="runname" id="runname">{m.meta.name}</span>
+          <button class="btn ghost" id="openoverview" type="button">Overview</button>
+        </div>
+        <div class="row small dim"><span id="legcount"></span><button class="btn ghost" id="openbrief" type="button">Briefing</button></div>
+        <div class="progress"><i id="legbar"></i></div>
+      </header>
+      <div class="legscroll">
+        {runs.map(({ run, legs }) => legs.map((l, i) => (
+          <article class="leg" data-run={run.id} data-key={l.key} hidden>
+            <div class="fromto">
+              {l.load ? <>Load <span set:html={refLink(m, `save/${l.load}`)} />, then go to <b>{placeName(l.atId) ?? 'no fixed place'}</b></>
+                : i === 0 || !legs[i - 1].atId ? <>Start at <b>{placeName(l.atId) ?? 'no fixed place'}</b></>
+                : legs[i - 1].atId === l.atId && legs[i - 1].point?.x === l.point?.x ? <>Stay at <b>{placeName(l.atId)}</b></>
+                : <>{placeName(legs[i - 1].atId)} → <b>{placeName(l.atId) ?? 'no fixed place'}</b></>}
+            </div>
+            <h2>{l.do}</h2>
+            <div class="tags">
+              {l.load && <span class="tag load">Load <span set:html={refLink(m, `save/${l.load}`)} /> first</span>}
+              {l.quicksave && <span class="tag save">Save first</span>}
+              {l.save && <span class={`tag ${m.entities.get(`save/${l.save}`)!.save!.kind === 'hard' ? 'hard' : 'save'}`}>Make save <span set:html={refLink(m, `save/${l.save}`)} /></span>}
+              {l.atId && <span class="tag" set:html={refLink(m, l.atId)} />}
+              {l.aimId && <span class="tag">Aim at <span set:html={refLink(m, l.aimId)} /></span>}
+            </div>
+            {l.text && <p set:html={r(l.text)} />}
+            {l.note && <div class="callout" set:html={r(l.note)} />}
+            {l.unverified && <div class="callout unv"><b>Unverified.</b> <span set:html={r(l.unverified)} /></div>}
+            {l.earns.length > 0 && <><div class="small dim" style="margin-top:.8rem">Should pop here (tick when it does):</div><div class="earns" set:html={earnBoxes(l.earns)} /></>}
+            {l.sources.length > 0 && (
+              <div class="srcs">Sources: {l.sources.map((k, j) => (<>{j > 0 && ', '}<a href={sources[k].url} rel="noreferrer">{sources[k].label}</a></>))}</div>
+            )}
+          </article>
+        )))}
+        <ol class="leglist" id="leglist"></ol>
+      </div>
+      <div class="legnav">
+        <button class="btn" id="prev" type="button">Back</button>
+        <button class="btn primary" id="next" type="button">Next</button>
+      </div>
+    </aside>
+    <div class="playmap">
+      <MapPanel mapId={m.id} full />
+      <div class="xpchip" id="xpchip"></div>
     </div>
   </div>
-  <div class="cols">
-    <div>
-      <ul class="small dim">
-        {m.route.rules.map((rule) => <li set:html={r(rule)} />)}
-      </ul>
-      {m.route.runs.map((run) => (
-        <details class="run" open data-scope={run.scope}>
-          <summary>{run.title}<span class="xpsum" data-runxp></span></summary>
-          <div class="inner">
-            {run.intro && <p set:html={r(run.intro)} />}
-            <dl class="loadout">
-              <dt>Start</dt><dd set:html={slot(run.loadout.start)} />
-              <dt>Suit</dt><dd>{run.loadout.suit}</dd>
-              <dt>Pistol</dt><dd set:html={slot(run.loadout.pistol)} />
-              <dt>Gear</dt><dd set:html={run.loadout.gear.map(slot).join(' · ')} />
-              <dt>Smuggled</dt><dd set:html={run.loadout.smuggle ? slot(run.loadout.smuggle) : 'None'} />
-            </dl>
-            {run.steps.map((s, i) => (
-              <section class="step" id={`${run.id}-${s.id}`}>
-                <h3>
-                  <span class="n">{i + 1}</span>{s.title}
-                  {s.save === 'hard' && <span class="tag hard">Hard save</span>}
-                  {s.save === 'save' && <span class="tag save">Save first</span>}
-                  <a class="small dim" style="margin-left:auto" href={url(`${m.id}/map/?step=${run.id}-${s.id}`)}>on map</a>
-                </h3>
-                <p set:html={r(s.text)} />
-                {s.note && <div class="callout" set:html={r(s.note)} />}
-                {s.unverified && <div class="callout unv"><b>Unverified.</b> <span set:html={r(s.unverified)} /></div>}
-                {s.earns.length > 0 && (
-                  <div class="earns">
-                    {s.earns.map((id) => (
-                      <label class="chk">
-                        <input type="checkbox" data-ch={id} data-xp={ch.get(id)!.xp ?? 0} />
-                        <span set:html={refLink(m, `challenge/${id}`)} />
-                        <span class="xpv">{ch.get(id)!.xp ? `+${ch.get(id)!.xp!.toLocaleString('en')}` : 'item'}</span>
-                      </label>
-                    ))}
-                  </div>
-                )}
-                {s.sources.length > 0 && (
-                  <div class="srcs">Sources: {s.sources.map((k, j) => (<>{j > 0 && ', '}<a href={sources[k].url} rel="noreferrer">{sources[k].label}</a></>))}</div>
-                )}
-              </section>
-            ))}
-          </div>
-        </details>
-      ))}
-    </div>
-    <div class="mapcol"><MapPanel mapId={m.id} /></div>
-  </div>
-  <script>
-    import { initMap } from '../../scripts/map.ts';
-    import { initProgress } from '../../scripts/progress.ts';
-    const order = ['m20', 'unlocks', 'all'];
-    const bar = document.getElementById('route')!;
-    const mapRoot = document.querySelector<HTMLElement>('.hgmap')!;
-    const mapP = initMap(mapRoot);
-    mapRoot.addEventListener('hg:pin', (e) => { location.href = `${mapRoot.dataset.glossary}${(e as CustomEvent).detail}/`; });
-    const refresh = initProgress(bar);
 
-    function apply() {
-      const scope = (document.querySelector('input[name=scope]:checked') as HTMLInputElement).value;
-      localStorage.setItem('hg:scope', scope);
-      document.querySelectorAll<HTMLElement>('.run').forEach((el) => { el.hidden = order.indexOf(el.dataset.scope!) > order.indexOf(scope); });
-      const ids = new Set<string>();
-      document.querySelectorAll<HTMLElement>('.run:not([hidden]) a.ref[data-ref]').forEach((a) => ids.add(a.dataset.ref!));
-      mapP.then((mp) => mp.setVisible(ids));
-      refresh();
-    }
-    const saved = localStorage.getItem('hg:scope');
-    if (saved) (document.querySelector(`input[name=scope][value=${saved}]`) as HTMLInputElement | null)?.click();
-    document.querySelectorAll('input[name=scope]').forEach((i) => i.addEventListener('change', apply));
-    apply();
-    document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin) mapP.then((mp) => mp.focus(d.id)); });
+  <dialog class="wiz" id="wiz">
+    <section class="wpage" data-page="overview">
+      <div class="whead"><div class="kicker">{m.meta.region} · {m.meta.mission}</div><h2>{m.meta.name}: the plan</h2></div>
+      <div class="wbody">
+        <div class="seg" role="radiogroup" aria-label="Scope" style="margin-bottom:.8rem">
+          {SCOPES.map((s, i) => <label><input type="radio" name="scope" value={s.id} checked={i === 0} />{s.label}</label>)}
+        </div>
+        <p set:html={r(m.route.intro)} />
+        <p class="small dim" id="ovxp"></p>
+        {runs.map(({ run, legs, earns, xp: total, items }) => (
+          <div class="runcard" data-run={run.id} data-scope={run.scope}>
+            <h3>{run.title}<span class="meta">{legs.length} steps · {total.toLocaleString('en')} XP{items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}</span></h3>
+            <div set:html={r(run.goal)} />
+            <details>
+              <summary>All {legs.length} steps</summary>
+              <ol>{legs.map((l) => <li>{l.do}{l.earns.length > 0 && <span> ({l.earns.map((c) => ch.get(c)!.name).join(', ')})</span>}</li>)}</ol>
+            </details>
+            <button class="btn" type="button" data-startrun={run.id} style="margin-top:.5rem">Play this run</button>
+          </div>
+        ))}
+        <ul class="rules small dim">{m.route.rules.map((rule) => <li set:html={r(rule)} />)}</ul>
+      </div>
+      <div class="wfoot"><span class="small dim">Your position is remembered in this browser.</span><button class="btn primary" style="flex:0 0 auto" type="button" id="startgame">Start</button></div>
+    </section>
+
+    {runs.map(({ run, legs, earns }) => (
+      <>
+        <section class="wpage" data-page="goal" data-run={run.id} hidden>
+          <div class="whead"><div class="kicker">Briefing 1 of 3 · Objectives and rules</div><h2>{run.title}</h2></div>
+          <div class="wbody">
+            <p set:html={r(run.goal)} />
+            <h3>Rules for this run</h3>
+            <ul class="rules">{run.rules.map((rule) => <li set:html={r(rule)} />)}</ul>
+            <h3>What it earns</h3>
+            <div class="earns" set:html={earns.map((id) => `<span class="chk">${refLink(m, `challenge/${id}`)}<span class="xpv">${xp(ch.get(id)!.xp)}</span></span>`).join('')} />
+          </div>
+        </section>
+        <section class="wpage" data-page="loadout" data-run={run.id} hidden>
+          <div class="whead"><div class="kicker">Briefing 2 of 3 · Loadout</div><h2>{run.title}</h2></div>
+          <div class="wbody">
+            <p class="dim">Set this on the planning screen. One smuggled item, two gear slots, one concealed weapon.</p>
+            <div class="slots">
+              {[['Starting location', run.loadout.start], ['Suit', run.loadout.suit], ['Concealed weapon', run.loadout.pistol],
+                ['Gear 1', run.loadout.gear[0]], ['Gear 2', run.loadout.gear[1]], ['Smuggled item', run.loadout.smuggle ?? 'None']].map(([k, v]) => (
+                <div class="slot"><div class="k">{k}</div><div set:html={slot(v)} />{lockNote(v) && <div class="lock">{lockNote(v)}</div>}</div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section class="wpage" data-page="saves" data-run={run.id} hidden>
+          <div class="whead"><div class="kicker">Briefing 3 of 3 · Save plan</div><h2>{run.title}</h2></div>
+          <div class="wbody">
+            {run.saves.length === 0 && <p>No named saves in this run. Steps tagged "Save first" just need a normal save you can retry from.</p>}
+            {run.saves.map((sv) => {
+              const e = m.entities.get(`save/${sv.id}`)!;
+              return (
+                <div class="savecard">
+                  <div><span set:html={refLink(m, e.id)} /> <span class="tag">{sv.kind === 'hard' ? 'Hard save: own slot, never overwrite' : 'Normal save'}</span></div>
+                  <div set:html={r(sv.captures)} />
+                  <div class="small dim">{e.save!.madeAt && <>Made at {legTitle(m, e.save!.madeAt)}. </>}
+                    {e.save!.loadedBy.length ? <>Loaded for: {e.save!.loadedBy.map((k) => legTitle(m, k)).join('; ')}.</> : 'Nothing loads it; it is a safety net.'}</div>
+                </div>
+              );
+            })}
+            {legs.filter((l) => l.load && !run.saves.some((sv) => sv.id === l.load)).length > 0 && (
+              <p class="small">This run also loads saves from earlier runs: <Fragment set:html={[...new Set(legs.filter((l) => l.load && !run.saves.some((sv) => sv.id === l.load)).map((l) => l.load!))].map((id) => refLink(m, `save/${id}`)).join(', ')} />. Play those runs first.</p>
+            )}
+            <p class="small dim">Challenges count the moment they pop, so loading a save afterwards keeps them.</p>
+          </div>
+        </section>
+        <section class="wpage" data-page="debrief" data-run={run.id} hidden>
+          <div class="whead"><div class="kicker">Debrief</div><h2>{run.title}: what popped?</h2></div>
+          <div class="wbody">
+            <p class="dim">Tick everything that showed its popup. Anything left open stays in the plan.</p>
+            <div class="earns" set:html={earnBoxes(earns)} />
+          </div>
+        </section>
+      </>
+    ))}
+    <section class="wpage" data-page="finished" hidden>
+      <div class="whead"><div class="kicker">Done</div><h2>That was the last run in this scope</h2></div>
+      <div class="wbody"><p id="finxp"></p><p class="dim">Widen the scope in the overview to keep going.</p></div>
+    </section>
+    <div class="wfoot" id="wfoot" hidden>
+      <button class="btn" type="button" id="wback">Back</button>
+      <div class="dots" id="wdots"></div>
+      <button class="btn primary" style="flex:0 0 auto" type="button" id="wnext">Next</button>
+    </div>
+  </dialog>
+
+  <script>
+    import { initMap, type Leg, type Run } from '../../scripts/map.ts';
+    import { initProgress } from '../../scripts/progress.ts';
+    const ORDER = ['m20', 'unlocks', 'all'];
+    const BRIEF = ['goal', 'loadout', 'saves'];
+    const el = document.getElementById('play')!;
+    const mapId = el.dataset.map!;
+    const need = +el.dataset.need!, baseline: string[] = JSON.parse(el.dataset.baseline!), xpOf: Record<string, number> = JSON.parse(el.dataset.xp!);
+    const wiz = document.getElementById('wiz') as HTMLDialogElement;
+    const root = document.querySelector<HTMLElement>('.hgmap')!;
+    const $ = (id: string) => document.getElementById(id)!;
+    const fmt = (n: number) => n.toLocaleString('en');
+    const key = `hg:${mapId}:play`;
+    type State = { phase: 'overview' | 'brief' | 'play' | 'debrief' | 'finished'; run: string | null; leg: number; page: number };
+    let st: State = { phase: 'overview', run: null, leg: 0, page: 0, ...JSON.parse(localStorage.getItem(key) ?? '{}') };
+    const syncBoxes = initProgress(el);
+    const done = () => new Set<string>(JSON.parse(localStorage.getItem(`hg:${mapId}:done`) ?? 'null') ?? baseline);
+
+    initMap(root).then((mp) => {
+      const scope = () => (document.querySelector('input[name=scope]:checked') as HTMLInputElement).value;
+      const runs = (): Run[] => mp.runs.filter((r) => ORDER.indexOf(r.scope) <= ORDER.indexOf(scope()));
+      const run = (): Run | undefined => mp.runs.find((r) => r.id === st.run);
+      const runDone = (r: Run, d: Set<string>) => { const e = r.legs.flatMap((l) => l.earns); return e.length > 0 && e.every((c) => d.has(c)); };
+      const save = () => localStorage.setItem(key, JSON.stringify(st));
+
+      function xpText() {
+        const d = done();
+        const earned = [...d].filter((c) => !baseline.includes(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0);
+        const left = Math.max(0, need - earned);
+        const open = [...new Set(runs().flatMap((r) => r.legs.flatMap((l) => l.earns)))].filter((c) => !d.has(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0);
+        $('xpchip').textContent = left ? `${fmt(left)} XP to mastery 20` : 'Mastery 20 reached';
+        $('ovxp').textContent = left ? `${fmt(left)} XP to mastery 20. This scope still holds ${fmt(open)} XP.` : 'Mastery 20 reached.';
+        $('finxp').textContent = left ? `${fmt(left)} XP still missing for mastery 20.` : 'Mastery 20 reached.';
+        document.querySelectorAll<HTMLElement>('.runcard').forEach((c) => {
+          const r = mp.runs.find((x) => x.id === c.dataset.run)!;
+          c.hidden = ORDER.indexOf(r.scope) > ORDER.indexOf(scope());
+          c.classList.toggle('done', runDone(r, d));
+        });
+      }
+
+      function wizard(page: string, runId: string | null) {
+        wiz.querySelectorAll<HTMLElement>('.wpage').forEach((p) => { p.hidden = !(p.dataset.page === page && (p.dataset.run ?? null) === (['overview', 'finished'].includes(page) ? null : runId)); });
+        const foot = $('wfoot');
+        foot.hidden = page === 'overview';
+        const i = BRIEF.indexOf(page);
+        $('wdots').innerHTML = i >= 0 ? BRIEF.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('') : '';
+        ($('wback') as HTMLButtonElement).textContent = i === 0 || page !== 'saves' && page !== 'loadout' ? 'Overview' : 'Back';
+        ($('wnext') as HTMLButtonElement).textContent = page === 'saves' ? 'Begin run' : page === 'debrief' ? 'Next run' : page === 'finished' ? 'Close' : 'Next';
+        if (!wiz.open) wiz.showModal();
+        wiz.querySelector<HTMLElement>('.wpage:not([hidden]) .wbody')?.scrollTo(0, 0);
+      }
+
+      function render() {
+        save(); xpText(); syncBoxes();
+        const r = run();
+        document.querySelectorAll<HTMLElement>('.leg').forEach((a) => { a.hidden = true; });
+        if (st.phase === 'overview' || !r) { st.phase = 'overview'; mp.showLeg(null); showAllPins(); wizard('overview', null); panel(null); return; }
+        if (st.phase === 'finished') { wizard('finished', null); panel(r); return; }
+        if (st.phase === 'brief') { wizard(BRIEF[st.page], r.id); panel(r); return; }
+        if (st.phase === 'debrief') { wizard('debrief', r.id); panel(r); return; }
+        if (wiz.open) wiz.close();
+        panel(r);
+      }
+      function showAllPins() { const ids = new Set<string>(); runs().forEach((r) => r.legs.forEach((l) => l.refs.forEach((i) => ids.add(i)))); mp.setVisible(ids); }
+
+      function panel(r: Run | null) {
+        $('runname').textContent = r ? r.title : 'No run selected';
+        ($('openbrief') as HTMLButtonElement).hidden = !r;
+        const list = $('leglist');
+        list.innerHTML = '';
+        if (!r) { $('legcount').textContent = 'Open the overview to pick a run'; ($('legbar') as HTMLElement).style.width = '0'; ($('next') as HTMLButtonElement).disabled = ($('prev') as HTMLButtonElement).disabled = true; return; }
+        st.leg = Math.max(0, Math.min(st.leg, r.legs.length - 1));
+        const leg: Leg = r.legs[st.leg];
+        document.querySelector<HTMLElement>(`.leg[data-key="${leg.key}"]`)!.hidden = false;
+        $('legcount').textContent = `Step ${st.leg + 1} of ${r.legs.length}`;
+        ($('legbar') as HTMLElement).style.width = `${((st.leg + 1) / r.legs.length) * 100}%`;
+        ($('prev') as HTMLButtonElement).disabled = st.leg === 0;
+        ($('next') as HTMLButtonElement).disabled = false;
+        ($('next') as HTMLButtonElement).textContent = st.leg === r.legs.length - 1 ? 'Finish run' : 'Next';
+        r.legs.forEach((l, i) => {
+          const li = document.createElement('li');
+          li.className = i === st.leg ? 'cur' : i < st.leg ? 'past' : '';
+          const b = document.createElement('button');
+          b.type = 'button'; b.innerHTML = `<span class="n">${l.n}</span>`; b.append(l.do);
+          b.addEventListener('click', () => { st.leg = i; st.phase = 'play'; render(); });
+          li.append(b); list.append(li);
+        });
+        if (st.phase === 'play') { mp.showLeg(leg); document.querySelector('.legscroll')!.scrollTo(0, 0); }
+      }
+
+      const startRun = (id: string) => { st = { phase: 'brief', run: id, leg: 0, page: 0 }; render(); };
+      function nextRun() {
+        const rs = runs(), d = done();
+        const i = rs.findIndex((r) => r.id === st.run);
+        const nxt = rs.slice(i + 1).find((r) => !runDone(r, d)) ?? rs.slice(i + 1)[0];
+        if (nxt) startRun(nxt.id); else { st.phase = 'finished'; render(); }
+      }
+      $('startgame').addEventListener('click', () => {
+        const d = done();
+        if (st.run && runs().some((r) => r.id === st.run) && st.leg > 0) { st.phase = 'play'; render(); return; }
+        const first = runs().find((r) => !runDone(r, d)) ?? runs()[0];
+        startRun(first.id);
+      });
+      document.querySelectorAll<HTMLElement>('[data-startrun]').forEach((b) => b.addEventListener('click', () => startRun(b.dataset.startrun!)));
+      $('wnext').addEventListener('click', () => {
+        if (st.phase === 'brief') { if (st.page < BRIEF.length - 1) st.page++; else st.phase = 'play'; render(); }
+        else if (st.phase === 'debrief') nextRun();
+        else if (st.phase === 'finished') { st.phase = 'play'; render(); }
+      });
+      $('wback').addEventListener('click', () => {
+        if (st.phase === 'brief' && st.page > 0) st.page--; else st.phase = 'overview';
+        render();
+      });
+      $('next').addEventListener('click', () => { const r = run(); if (!r) return; if (st.leg < r.legs.length - 1) st.leg++; else st.phase = 'debrief'; render(); });
+      $('prev').addEventListener('click', () => { if (st.leg > 0) st.leg--; render(); });
+      $('openoverview').addEventListener('click', () => { st.phase = 'overview'; render(); });
+      $('openbrief').addEventListener('click', () => { st.phase = 'brief'; st.page = 0; render(); });
+      wiz.addEventListener('cancel', (e) => { e.preventDefault(); if (run()) { st.phase = 'play'; render(); } });
+      document.addEventListener('keydown', (e) => {
+        if (wiz.open || (e.target as HTMLElement).matches('input, textarea')) return;
+        if (e.key === 'ArrowRight') $('next').click();
+        if (e.key === 'ArrowLeft') $('prev').click();
+      });
+      document.querySelectorAll('input[name=scope]').forEach((i) => i.addEventListener('change', () => { localStorage.setItem('hg:scope', scope()); xpText(); }));
+      document.addEventListener('change', (e) => { if ((e.target as HTMLElement).dataset?.ch) xpText(); });
+      root.addEventListener('hg:pin', (e) => { location.href = `${root.dataset.glossary}${(e as CustomEvent).detail}/`; });
+      document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin && !wiz.open) mp.focus(d.id, false); });
+
+      const saved = localStorage.getItem('hg:scope');
+      if (saved) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${saved}]`); if (i) i.checked = true; }
+      // Deep link from the glossary or challenge list: ?leg=<run>-<leg>
+      const want = new URLSearchParams(location.search).get('leg');
+      if (want) for (const r of mp.runs) { const i = r.legs.findIndex((l) => l.key === want); if (i >= 0) st = { phase: 'play', run: r.id, leg: i, page: 0 }; }
+      render();
+    });
   </script>
 </Base>

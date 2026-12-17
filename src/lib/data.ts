@@ -5,6 +5,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import { z } from 'zod';
 import { marked } from 'marked';
+import { iconHtml, iconFile } from './icons.ts';
 
 const DATA = path.join(process.cwd(), 'src/data');
 const read = (f: string) => YAML.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
@@ -20,7 +21,7 @@ const Scope = z.enum(['m20', 'unlocks', 'all']);
 export const TYPES: Record<string, string> = {
   target: 'Target', npc: 'Character', disguise: 'Disguise', area: 'Area', poi: 'Place', object: 'Interactable',
   item: 'Item', intel: 'Intel', start: 'Starting location', pickup: 'Agency pickup / stash', exit: 'Exit',
-  shortcut: 'Shortcut', unlock: 'Unlock', challenge: 'Challenge',
+  shortcut: 'Shortcut', unlock: 'Unlock', challenge: 'Challenge', save: 'Save',
 };
 
 const Location = z.object({
@@ -29,7 +30,7 @@ const Location = z.object({
 });
 const EntityIn = z.object({
   id: z.string().regex(/^[a-z]+\/[a-z0-9-]+$/), type: z.string().optional(), name: z.string().optional(),
-  kind: z.string().optional(), summary: z.string().optional(), image: z.string().optional(),
+  kind: z.string().optional(), icon: z.string().optional(), summary: z.string().optional(), image: z.string().optional(),
   wiki: z.string().optional(), pin: z.string().optional(), aliases: z.array(z.string()).optional(),
   locations: z.array(Location).optional(),
 }).strict();
@@ -37,18 +38,21 @@ const ChallengeIn = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/), name: z.string(), category: z.string(), xp: z.number().optional(),
   reward: z.string().optional(), summary: z.string(), wiki: z.string().optional(), crossMap: z.boolean().optional(),
 }).strict();
-const Step = z.object({
-  id: z.string(), title: z.string(), earns: z.array(z.string()).default([]), text: z.string(),
-  save: z.enum(['save', 'hard']).optional(), note: z.string().optional(), unverified: z.string().optional(),
-  sources: z.array(z.string()).default([]),
+const AT = /^[a-z]+\/[a-z0-9-]+(#\d+)?$/;
+const Leg = z.object({
+  id: z.string(), do: z.string(), text: z.string().default(''), at: z.string().regex(AT).optional(), aim: z.string().regex(AT).optional(),
+  earns: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
+  note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
 }).strict();
+const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard']), captures: z.string() }).strict();
 const Run = z.object({
-  id: z.string(), title: z.string(), scope: Scope, intro: z.string().optional(),
+  id: z.string(), title: z.string(), scope: Scope, goal: z.string(), rules: z.array(z.string()).default([]),
   loadout: z.object({
     start: z.string(), suit: z.string(), pistol: z.string(),
     gear: z.array(z.string()), smuggle: z.string().nullable(),
   }).strict(),
-  steps: z.array(Step),
+  saves: z.array(Save).default([]),
+  legs: z.array(Leg),
 }).strict();
 const Route = z.object({ intro: z.string(), rules: z.array(z.string()).default([]), runs: z.array(Run) }).strict();
 const MapMeta = z.object({
@@ -58,10 +62,13 @@ const MapMeta = z.object({
 }).strict();
 
 export type Entity = {
-  id: string; type: string; name: string; kind?: string; summary?: string; image?: string; wiki?: string;
+  id: string; type: string; name: string; kind?: string; icon?: string; summary?: string; image?: string; wiki?: string;
   aliases?: string[]; locations: z.infer<typeof Location>[];
   challenge?: z.infer<typeof ChallengeIn>;
+  save?: { kind: 'save' | 'hard'; captures: string; run: string; madeAt?: string; loadedBy: string[] };
 };
+export type Point = { floor: number; x: number; y: number };
+export type ResolvedLeg = z.infer<typeof Leg> & { key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
 export type GuideMap = ReturnType<typeof loadMap>;
 
 const wikiImages: Record<string, string> = exists('wiki-images.json')
@@ -115,13 +122,53 @@ export function loadMap(id: string) {
   const state = player.maps?.[id] ?? { masteryLevel: 1, xpToNextLevel: meta.xpPerLevel, done: [] };
   const cById = new Map(challenges.map((c) => [c.id, c]));
   for (const d of state.done) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d}`);
-  for (const run of route.runs) for (const s of run.steps) {
-    for (const c of s.earns) if (!cById.has(c)) fail(`step ${run.id}/${s.id}: unknown challenge ${c}`);
-    for (const src of s.sources) if (!sources[src]) fail(`step ${run.id}/${s.id}: unknown source ${src}`);
+
+  // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
+  for (const run of route.runs) for (const sv of run.saves) {
+    entities.set(`save/${sv.id}`, {
+      id: `save/${sv.id}`, type: 'save', name: sv.name, kind: sv.kind === 'hard' ? 'Hard save' : 'Normal save',
+      summary: sv.captures, locations: [], save: { kind: sv.kind, captures: sv.captures, run: run.title, loadedBy: [] },
+    });
+  }
+
+  // Resolve every leg to a point on the map. "#n" picks a location; otherwise the one nearest the previous leg.
+  const pick = (ref: string, prev: Point | undefined, where: string) => {
+    const [eid, n] = ref.split('#');
+    const e = entities.get(eid) ?? fail(`${where}: ${eid} does not exist`);
+    if (!e.locations.length) fail(`${where}: ${eid} has no map pin`);
+    if (n !== undefined) return { eid, p: e.locations[+n] ?? fail(`${where}: ${eid} has no location #${n}`) };
+    const d = (l: Point) => (prev ? (l.x - prev.x) ** 2 + (l.y - prev.y) ** 2 + (l.floor === prev.floor ? 0 : 400) : 0);
+    return { eid, p: [...e.locations].sort((a, b) => d(a) - d(b))[0] };
+  };
+  const savePoint = new Map<string, Point | undefined>();
+  const legs = new Map<string, ResolvedLeg[]>();
+  for (const run of route.runs) {
+    let prev: Point | undefined;
+    const out: ResolvedLeg[] = [];
+    run.legs.forEach((leg, i) => {
+      const where = `${run.id}/${leg.id}`;
+      for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
+      for (const src of leg.sources) if (!sources[src]) fail(`${where}: unknown source ${src}`);
+      const r: ResolvedLeg = { ...leg, key: `${run.id}-${leg.id}`, n: i + 1 };
+      if (leg.load) {
+        const sv = entities.get(`save/${leg.load}`)?.save ?? fail(`${where}: loads unknown save ${leg.load}`);
+        sv.loadedBy.push(r.key);
+        prev = savePoint.get(leg.load) ?? prev;
+      }
+      r.from = prev;
+      if (leg.at) { const { eid, p } = pick(leg.at, prev, where); r.point = { floor: p.floor, x: p.x, y: p.y }; r.atId = eid; prev = r.point; }
+      if (leg.aim) { const { eid, p } = pick(leg.aim, r.point, where); r.aimPoint = { floor: p.floor, x: p.x, y: p.y }; r.aimId = eid; }
+      if (leg.save) {
+        const sv = entities.get(`save/${leg.save}`)?.save ?? fail(`${where}: makes unknown save ${leg.save}`);
+        sv.madeAt = r.key; savePoint.set(leg.save, r.point ?? prev);
+      }
+      out.push(r);
+    });
+    legs.set(run.id, out);
   }
 
   const result = {
-    id, meta, entities, challenges, route, state, asOf: player.asOf as string,
+    id, meta, entities, challenges, route, legs, state, asOf: player.asOf as string,
     floors: hm.floors as number[], startFloor: hm.startFloor as number, tileType: hm.tileType as string,
     bounds: hm.bounds, hitmapsUrl: hm.source as string,
     xpNeeded: state.xpToNextLevel + Math.max(0, meta.maxLevel - state.masteryLevel - 1) * meta.xpPerLevel,
@@ -141,7 +188,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function refLink(map: GuideMap, eid: string, label?: string) {
   const e = map.entities.get(eid);
   if (!e) throw new Error(`[${map.id}] unknown entity reference [[${eid}]]`);
-  return `<a class="ref ref-${e.type}" href="${entityUrl(map.id, eid)}" data-ref="${eid}">${esc(label ?? e.name)}</a>`;
+  return `<a class="ref ref-${e.type}" href="${entityUrl(map.id, eid)}" data-ref="${eid}">${iconHtml(e, url())}${esc(label ?? e.name)}</a>`;
 }
 export function refsIn(text: string) { return [...text.matchAll(REF)].map((m) => m[1]); }
 /** Markdown with [[refs]] -> HTML. A bare id (no brackets, no spaces) is also accepted for loadout slots. */
@@ -152,14 +199,16 @@ export function render(map: GuideMap, text: string) {
 
 /** Entity names that appear as plain text outside a [[ref]]: the "nothing slips through" check. */
 export function unlinked(map: GuideMap, text: string) {
-  const plain = text.replace(REF, ' ').toLowerCase();
+  const raw = text.replace(REF, ' ');
+  const plain = raw.toLowerCase();
   const hits: { id: string; name: string; strict: boolean }[] = [];
   for (const e of map.entities.values()) {
     const strict = !['item', 'object', 'intel', 'poi', 'shortcut'].includes(e.type);
     for (const name of [e.name, ...(e.aliases ?? [])]) {
-      if (name.length < 5) continue;
+      if (name.length < 5 && e.type !== 'save') continue;
       const re = new RegExp(`(^|[^a-z0-9])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`);
-      if (re.test(plain)) hits.push({ id: e.id, name, strict });
+      // Save names are all-caps words like PHOTO, so they only count when written in capitals.
+      if (e.type === 'save' ? new RegExp(`(^|[^A-Za-z0-9])${name}([^A-Za-z0-9]|$)`).test(raw) : re.test(plain)) hits.push({ id: e.id, name, strict });
     }
   }
   return hits;
@@ -170,14 +219,25 @@ export function routeTexts(map: GuideMap) {
   const out: { where: string; text: string }[] = [{ where: 'intro', text: map.route.intro }];
   map.route.rules.forEach((r, i) => out.push({ where: `rule ${i + 1}`, text: r }));
   for (const run of map.route.runs) {
-    if (run.intro) out.push({ where: run.id, text: run.intro });
+    out.push({ where: `${run.id}/goal`, text: run.goal });
+    run.rules.forEach((r, i) => out.push({ where: `${run.id}/rule ${i + 1}`, text: r }));
+    run.saves.forEach((sv) => out.push({ where: `${run.id}/save ${sv.id}`, text: sv.captures }));
     if (run.loadout.smuggle) out.push({ where: `${run.id}/loadout`, text: run.loadout.smuggle });
-    for (const s of run.steps) for (const k of ['text', 'note', 'unverified'] as const) {
+    for (const s of run.legs) for (const k of ['text', 'note', 'unverified'] as const) {
       if (s[k]) out.push({ where: `${run.id}/${s.id}/${k}`, text: s[k]! });
     }
   }
   return out;
 }
+/** Every entity a leg touches: its destination, its aim, the saves it makes or loads, and the refs in its text. */
+export function legRefs(leg: ResolvedLeg) {
+  return [...new Set([leg.atId, leg.aimId, leg.save && `save/${leg.save}`, leg.load && `save/${leg.load}`,
+    ...refsIn([leg.text, leg.note, leg.unverified].join(' '))].filter(Boolean) as string[])];
+}
+export const legTitle = (map: GuideMap, key: string) => {
+  for (const run of map.route.runs) for (const l of map.legs.get(run.id)!) if (l.key === key) return `${run.title.split(':')[0]}, leg ${l.n}: ${l.do}`;
+  return key;
+};
 
 export function card(map: GuideMap, e: Entity) {
   const facts: string[] = [];
@@ -186,6 +246,11 @@ export function card(map: GuideMap, e: Entity) {
     facts.push(c.xp ? `+${c.xp.toLocaleString('en')} XP` : c.reward ? 'XP + item' : 'No XP listed');
     if (c.reward) facts.push(`Unlocks ${map.entities.get(c.reward)!.name}`);
     if (c.crossMap) facts.push('Counts across all maps');
+  }
+  if (e.save) {
+    facts.push(e.save.run);
+    if (e.save.madeAt) facts.push(`Made at ${legTitle(map, e.save.madeAt)}`);
+    facts.push(e.save.loadedBy.length ? `Loaded by ${e.save.loadedBy.length} leg${e.save.loadedBy.length > 1 ? 's' : ''}` : 'Safety save, nothing loads it');
   }
   const lvl = map.meta.mastery.find((m) => m.ref === e.id);
   if (lvl) facts.push(`Mastery ${lvl.level}`);
@@ -196,6 +261,6 @@ export function card(map: GuideMap, e: Entity) {
   const note = e.locations.flatMap((l) => l.notes ?? [])[0];
   return {
     name: e.name, type: e.type, typeLabel: TYPES[e.type], kind: e.kind, summary: e.summary ?? note ?? '',
-    image: e.image ? url(e.image) : null, facts, pin: e.locations.length > 0, url: entityUrl(map.id, e.id),
+    image: e.image ? url(e.image) : null, icon: iconFile(e) ? url(`img/icons/${iconFile(e)}.webp`) : null, facts, pin: e.locations.length > 0, url: entityUrl(map.id, e.id),
   };
 }

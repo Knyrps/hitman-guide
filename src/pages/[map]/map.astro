@@ -8,117 +8,52 @@ const types = [...new Set([...m.entities.values()].filter((e) => e.locations.len
 ---
 <Base title={`${m.meta.name} map`} mapId={m.id} section="Map">
   <h1>{m.meta.name} map</h1>
-  <div class="toolbar" id="mapbar" data-map={m.id} data-baseline={JSON.stringify(m.state.done)}>
+  <div class="toolbar" id="mapbar">
     <div class="seg" role="radiogroup" aria-label="Scope">
       {SCOPES.map((s, i) => <label><input type="radio" name="scope" value={s.id} checked={i === 0} />{s.label}</label>)}
     </div>
     <input class="filter" id="find" type="search" list="entlist" placeholder="Find anything on the map" aria-label="Find on map" style="max-width:260px" />
     <datalist id="entlist"></datalist>
-    <label class="small"><input type="checkbox" id="hidedone" checked /> Hide finished steps</label>
   </div>
-  <div class="mapgrid">
-    <div class="mapside" id="side"></div>
-    <div class="mapstick">
-      <MapPanel mapId={m.id} full />
-      <div class="layers" id="types">
-        <b>Also show:</b>
-        {types.map((t) => <label class={`t-${t}`} style="color:var(--c)"><input type="checkbox" value={t} /> {TYPES[t]}</label>)}
-      </div>
-      <div class="layers" id="extras"><b>Navigation:</b></div>
-      <p class="small dim">Floor plans and pin positions from <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>. Click a pin for its glossary entry. Rings mark things on another floor.</p>
-    </div>
+  <MapPanel mapId={m.id} full />
+  <div class="layers" id="types">
+    <b>Also show:</b>
+    {types.map((t) => <label class={`t-${t}`} style="color:var(--c)"><input type="checkbox" value={t} /> {TYPES[t]}</label>)}
   </div>
+  <div class="layers" id="extras"><b>Navigation:</b></div>
+  <p class="small dim">Everything the route touches in the chosen scope. Floor plans, symbols and pin positions from <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>. Click a pin for its glossary entry; faded pins are on another floor.</p>
   <script>
-    import { initMap, type Run } from '../../scripts/map.ts';
+    import { initMap } from '../../scripts/map.ts';
     const order = ['m20', 'unlocks', 'all'];
-    const bar = document.getElementById('mapbar')!;
-    const side = document.getElementById('side')!;
     const root = document.querySelector<HTMLElement>('.hgmap')!;
-    const done = () => new Set<string>(JSON.parse(localStorage.getItem(`hg:${bar.dataset.map}:done`) ?? 'null') ?? JSON.parse(bar.dataset.baseline!));
-    const qs = new URLSearchParams(location.search);
-
     initMap(root).then((mp) => {
-      let selected: string | null = qs.get('step');
       const scope = () => (document.querySelector('input[name=scope]:checked') as HTMLInputElement).value;
-      const runs = (): Run[] => mp.runs.filter((r) => order.indexOf(r.scope) <= order.indexOf(scope()));
-      const stepDone = (s: { earns: string[] }, d: Set<string>) => s.earns.length > 0 && s.earns.every((c) => d.has(c));
-
-      function pins() {
-        const d = done(), hide = (document.getElementById('hidedone') as HTMLInputElement).checked;
+      const refresh = () => {
+        localStorage.setItem('hg:scope', scope());
         const ids = new Set<string>();
-        // With a step selected only its pins show; otherwise every open step of the scope.
-        for (const r of runs()) {
-          if (!selected) r.refs.forEach((i) => ids.add(i));
-          for (const s of r.steps) {
-            if (selected ? selected === `${r.id}-${s.id}` : !(hide && stepDone(s, d))) s.refs.forEach((i) => ids.add(i));
-          }
-        }
+        for (const r of mp.runs) if (order.indexOf(r.scope) <= order.indexOf(scope())) { r.refs.forEach((i) => ids.add(i)); r.legs.forEach((l) => l.refs.forEach((i) => ids.add(i))); }
         const on = new Set([...document.querySelectorAll<HTMLInputElement>('#types input:checked')].map((c) => c.value));
         mp.entities.filter((e) => on.has(e.type)).forEach((e) => ids.add(e.id));
         mp.setVisible(ids);
         mp.setExtras([...document.querySelectorAll<HTMLInputElement>('#extras input:checked')].map((c) => c.value));
-      }
-
-      function list() {
-        const d = done(), hide = (document.getElementById('hidedone') as HTMLInputElement).checked;
-        side.innerHTML = '';
-        for (const r of runs()) {
-          const h = document.createElement('h3');
-          h.textContent = r.title;
-          side.append(h);
-          r.steps.forEach((s, i) => {
-            const fin = stepDone(s, d);
-            if (fin && hide) return;
-            const key = `${r.id}-${s.id}`;
-            const b = document.createElement('button');
-            b.type = 'button'; b.className = 'stepbtn' + (fin ? ' done' : '');
-            b.setAttribute('aria-pressed', String(selected === key));
-            b.innerHTML = `<span class="cnt">${s.refs.length} pin${s.refs.length === 1 ? '' : 's'}</span>${i + 1}. `;
-            b.append(s.title);
-            b.addEventListener('click', () => { selected = selected === key ? null : key; pins(); list(); });
-            side.append(b);
-            if (selected === key) {
-              const box = document.createElement('div');
-              box.className = 'stepdetail';
-              box.innerHTML = s.html + (s.refs.length ? '<ol>' + s.refs.map((id) => `<li><button class="linkbtn" data-go="${id}"></button></li>`).join('') + '</ol>' : '');
-              box.querySelectorAll<HTMLElement>('[data-go]').forEach((g) => {
-                g.textContent = mp.byId.get(g.dataset.go!)!.name;
-                g.addEventListener('click', () => mp.focus(g.dataset.go!));
-              });
-              side.append(box);
-              mp.showStep(s.refs);
-            }
-          });
-        }
-        if (!selected) mp.showStep([]);
-        if (!side.children.length) side.innerHTML = '<p class="dim">Nothing left in this scope.</p>';
-      }
-      const refresh = () => { localStorage.setItem('hg:scope', scope()); pins(); list(); };
-
+      };
       const ex = document.getElementById('extras')!;
-      mp.extras.forEach((label) => {
-        const l = document.createElement('label');
-        l.innerHTML = '<input type="checkbox"> ';
-        (l.firstChild as HTMLInputElement).value = label;
-        l.append(label);
-        ex.append(l);
-      });
+      mp.extras.forEach((label) => { const l = document.createElement('label'); l.innerHTML = '<input type="checkbox"> '; (l.firstChild as HTMLInputElement).value = label; l.append(label); ex.append(l); });
       const dl = document.getElementById('entlist')!;
       mp.entities.forEach((e) => { const o = document.createElement('option'); o.value = e.name; dl.append(o); });
       const find = document.getElementById('find') as HTMLInputElement;
       find.addEventListener('change', () => {
-        const hit = mp.entities.find((e) => e.name.toLowerCase() === find.value.trim().toLowerCase())
-          ?? mp.entities.find((e) => e.name.toLowerCase().includes(find.value.trim().toLowerCase()));
-        if (hit && find.value.trim()) mp.focus(hit.id);
+        const v = find.value.trim().toLowerCase();
+        const hit = mp.entities.find((e) => e.name.toLowerCase() === v) ?? mp.entities.find((e) => e.name.toLowerCase().includes(v));
+        if (hit && v) mp.focus(hit.id);
       });
-
       const saved = localStorage.getItem('hg:scope');
       if (saved) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${saved}]`); if (i) i.checked = true; }
-      document.querySelectorAll('input[name=scope], #hidedone, #types input, #extras input').forEach((i) => i.addEventListener('change', () => { if ((i as HTMLInputElement).name === 'scope') selected = null; refresh(); }));
+      document.querySelectorAll('input[name=scope], #types input, #extras input').forEach((i) => i.addEventListener('change', refresh));
       root.addEventListener('hg:pin', (e) => { location.href = `${root.dataset.glossary}${(e as CustomEvent).detail}/`; });
-      document.addEventListener('hg:ref', (e) => { const dd = (e as CustomEvent).detail; if (dd.pin) mp.focus(dd.id, false); });
+      document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin) mp.focus(d.id, false); });
       refresh();
-      const f = qs.get('focus');
+      const f = new URLSearchParams(location.search).get('focus');
       if (f) mp.focus(f);
     });
   </script>

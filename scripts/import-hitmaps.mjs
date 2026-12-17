@@ -49,7 +49,11 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     if (variant && !n.variants.includes(variant)) continue;
     const pin = { group: n.group, name: n.name, floor: n.level, y: +(+n.latitude).toFixed(2), x: +(+n.longitude).toFixed(2) };
     const type = n.type === 'Points of Interest' && ['Poison', 'Distraction'].includes(n.group) ? 'object' : TYPE[n.group];
-    if (!type || !n.name) { pins.push(pin); continue; }
+    if (n.icon) pin.icon = n.icon;
+    if (!type || !n.name) {
+      if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, `public/img/icons/hitmaps/${n.icon}.webp`).catch(() => {});
+      pins.push(pin); continue;
+    }
     const id = `${type}/${slug(n.name)}`;
     if (n.target) pin.action = n.target;
     const notes = n.notes.filter((t) => t.type !== 'description').map((t) => t.text.replace(/\s+/g, ' '));
@@ -59,7 +63,8 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
       image = `img/hitmaps/${path.basename(new URL(n.image).pathname)}`;
       await download(n.image, `public/${image}`).catch(() => { image = undefined; });
     }
-    const e = (entities[id] ??= { id, type, name: n.name, kind: n.group, summary: desc, image, locations: [] });
+    if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, `public/img/icons/hitmaps/${n.icon}.webp`).catch(() => {});
+    const e = (entities[id] ??= { id, type, name: n.name, kind: n.group, icon: n.icon || undefined, summary: desc, image, locations: [] });
     e.summary ??= desc; e.image ??= image;
     e.locations.push({ floor: n.level, x: pin.x, y: pin.y, ...(n.target ? { action: n.target } : {}), ...(notes.length ? { notes } : {}) });
   }

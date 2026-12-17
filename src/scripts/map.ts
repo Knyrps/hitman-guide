@@ -2,10 +2,11 @@
 // so every pin links back to the glossary and every [[ref]] in the guide can be pointed at.
 import L from 'leaflet';
 
-type Loc = [number, number, number, string];
-type Ent = { id: string; name: string; type: string; locs: Loc[] };
-export type Step = { id: string; title: string; earns: string[]; html: string; refs: string[] };
-export type Run = { id: string; title: string; scope: string; refs: string[]; steps: Step[] };
+type Loc = [number, number, number, string, (string | null)?];
+type Ent = { id: string; name: string; type: string; icon: string | null; locs: Loc[] };
+type Pt = { floor: number; x: number; y: number };
+export type Leg = { key: string; n: number; do: string; earns: string[]; point: Pt | null; from: Pt | null; aim: Pt | null; at: string | null; aimAt: string | null; load: string | null; save: string | null; refs: string[] };
+export type Run = { id: string; title: string; scope: string; refs: string[]; legs: Leg[] };
 type Pins = {
   floors: number[]; startFloor: number; bounds: [[number, number], [number, number]]; tiles: string[];
   types: Record<string, string>; entities: Ent[]; extras: Record<string, Loc[]>; runs: Run[];
@@ -24,10 +25,9 @@ export async function initMap(root: HTMLElement) {
   const byId = new Map(data.entities.map((e) => [e.id, e]));
   let floor = data.startFloor;
   let visible = new Set<string>(data.entities.map((e) => e.id));
-  let numbered: string[] = [];           // refs of the selected step, in reading order
   let focused: string | null = null;
   let extras = new Set<string>();
-  let ghosts = true;                      // show pins on other floors as hollow rings
+  let leg: Leg | null = null;
 
   const floorBox = root.querySelector('.floors')!;
   data.floors.forEach((f) => {
@@ -38,58 +38,71 @@ export async function initMap(root: HTMLElement) {
   });
   const tip = (name: string, note: string, f?: number) =>
     `<b>${name}</b>${f !== undefined ? ` <i>(floor ${f})</i>` : ''}${note ? `<br>${note}` : ''}`;
+  const pin = (icon: string | null | undefined, type: string, cls = '') =>
+    L.divIcon({
+      className: `pin ${cls}`, iconSize: cls.includes('big') ? [34, 34] : [22, 22],
+      html: icon ? `<img src="${icon}" alt="">` : `<i style="background:${color(type)}"></i>`,
+    });
 
   function draw() {
     overlays.forEach((o, i) => (data.floors[i] === floor ? o.addTo(map) : o.remove()));
     layer.clearLayers();
-    const hot = new Set([...numbered, ...(focused ? [focused] : [])]);
+    const hot = new Set([...(leg ? [leg.at, leg.aimAt] : []), focused].filter(Boolean) as string[]);
+    const legFloors = new Set([leg?.point?.floor, leg?.from?.floor, leg?.aim?.floor].filter((f) => f !== undefined));
     floorBox.querySelectorAll('button').forEach((b) => {
       const f = +b.dataset.f!;
       b.classList.toggle('on', f === floor);
-      b.classList.toggle('has', [...hot].some((id) => byId.get(id)?.locs.some((l) => l[0] === f)));
+      b.classList.toggle('has', legFloors.has(f) || (!!focused && !!byId.get(focused)?.locs.some((l) => l[0] === f)));
     });
     for (const label of extras) {
-      for (const [f, x, y, note] of data.extras[label] ?? []) {
+      for (const [f, x, y, note, icon] of data.extras[label] ?? []) {
         if (f !== floor) continue;
-        L.circleMarker([y, x], { radius: 3, color: '#111', weight: 1, fillColor: '#fff', fillOpacity: 0.9 })
-          .addTo(layer).bindTooltip(tip(label, note), { className: 'hgtip', direction: 'top' });
+        L.marker([y, x], { icon: pin(icon, 'intel', 'small') }).addTo(layer).bindTooltip(tip(label, note), { className: 'hgtip', direction: 'top' });
       }
     }
     for (const e of data.entities) {
       const isHot = hot.has(e.id);
       if (!visible.has(e.id) && !isHot) continue;
-      const n = numbered.indexOf(e.id);
       for (const [f, x, y, note] of e.locs) {
         const here = f === floor;
-        if (!here && !(ghosts && (isHot || numbered.length === 0 && visible.size <= 80))) continue;
-        let m: L.Layer;
-        if (here && n >= 0) {
-          m = L.marker([y, x], {
-            icon: L.divIcon({ className: 'numpin', html: `<span style="background:${color(e.type)}">${n + 1}</span>`, iconSize: [22, 22] }),
-            zIndexOffset: 500,
-          });
-        } else if (here) {
-          m = L.circleMarker([y, x], { radius: isHot ? 9 : 5, color: isHot ? '#fff' : '#000', weight: isHot ? 3 : 1, fillColor: color(e.type), fillOpacity: 1 });
-        } else {
-          m = L.circleMarker([y, x], { radius: isHot ? 7 : 4, color: color(e.type), weight: 2, fill: true, fillColor: color(e.type), fillOpacity: 0.3, dashArray: '3 3' });
-        }
-        m.addTo(layer);
-        (m as L.CircleMarker).bindTooltip(tip(e.name, note, here ? undefined : f), { className: 'hgtip', direction: 'top' });
+        // The destination and aim of the current leg are drawn by drawLeg at their exact location.
+        if (leg && (e.id === leg.at || e.id === leg.aimAt)) continue;
+        if (!here && !(isHot || visible.size <= 60)) continue;
+        const m = L.marker([y, x], { icon: pin(e.icon, e.type, (here ? '' : 'ghost ') + (isHot ? 'hot' : '')), zIndexOffset: isHot ? 400 : 0 }).addTo(layer);
+        m.bindTooltip(tip(e.name, note, here ? undefined : f), { className: 'hgtip', direction: 'top' });
         m.on('click', () => { if (here) root.dispatchEvent(new CustomEvent('hg:pin', { detail: e.id })); else { floor = f; draw(); } });
       }
     }
+    if (leg) drawLeg(leg);
   }
 
-  function fit(ids: string[]) {
-    const pts = ids.flatMap((id) => (byId.get(id)?.locs ?? []).filter((l) => l[0] === floor).map((l) => [l[2], l[1]] as [number, number]));
-    if (pts.length === 1) map.setView(pts[0], Math.max(map.getZoom(), 2.5));
-    else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.35), { maxZoom: 3 });
+  function drawLeg(l: Leg) {
+    const ll = (p: Pt) => [p.y, p.x] as [number, number];
+    const at = l.at ? byId.get(l.at) : null, aimE = l.aimAt ? byId.get(l.aimAt) : null;
+    if (l.from && l.point && (l.from.x !== l.point.x || l.from.y !== l.point.y)) {
+      const same = l.from.floor === l.point.floor;
+      if (l.from.floor === floor || l.point.floor === floor) {
+        L.polyline([ll(l.from), ll(l.point)], { color: '#fff', weight: 3, opacity: same ? 0.9 : 0.5, dashArray: '2 8', lineCap: 'round' }).addTo(layer);
+        L.circleMarker(ll(l.from), { radius: 6, color: '#fff', weight: 2, fillColor: '#111', fillOpacity: 1 }).addTo(layer)
+          .bindTooltip(`You come from here${same ? '' : ` (floor ${l.from.floor})`}`, { className: 'hgtip', direction: 'top' });
+      }
+    }
+    if (l.aim && l.point) {
+      L.polyline([ll(l.point), ll(l.aim)], { color: color('target'), weight: 2, dashArray: '10 6' }).addTo(layer);
+      L.marker(ll(l.aim), { icon: pin(aimE?.icon, aimE?.type ?? 'target', l.aim.floor === floor ? 'hot' : 'ghost hot'), zIndexOffset: 600 }).addTo(layer)
+        .bindTooltip(tip(`Aim at: ${aimE?.name ?? ''}`, '', l.aim.floor === floor ? undefined : l.aim.floor), { className: 'hgtip', direction: 'top' });
+    }
+    if (l.point) {
+      const m = L.marker(ll(l.point), { icon: pin(at?.icon, at?.type ?? 'poi', 'big hot' + (l.point.floor === floor ? '' : ' ghost')), zIndexOffset: 900 }).addTo(layer);
+      m.bindTooltip(tip(at?.name ?? '', l.do, l.point.floor === floor ? undefined : l.point.floor), { className: 'hgtip', direction: 'top' });
+      m.on('click', () => { if (l.point!.floor !== floor) { floor = l.point!.floor; draw(); } else if (l.at) root.dispatchEvent(new CustomEvent('hg:pin', { detail: l.at })); });
+    }
   }
-  const busiestFloor = (ids: string[]) => {
-    const count = new Map<number, number>();
-    ids.forEach((id) => new Set(byId.get(id)?.locs.map((l) => l[0])).forEach((f) => count.set(f, (count.get(f) ?? 0) + 1)));
-    return [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
-  };
+
+  function fitPts(pts: [number, number][], maxZoom = 3) {
+    if (pts.length === 1) map.setView(pts[0], Math.max(Math.min(map.getZoom(), 3.5), 2.5));
+    else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom });
+  }
 
   function focus(id: string, fly = true) {
     const e = byId.get(id);
@@ -97,7 +110,7 @@ export async function initMap(root: HTMLElement) {
     focused = id;
     if (!e.locs.some((l) => l[0] === floor)) floor = e.locs[0][0];
     draw();
-    if (fly) fit([id]);
+    if (fly) fitPts(e.locs.filter((l) => l[0] === floor).map((l) => [l[2], l[1]]));
     const others = [...new Set(e.locs.map((l) => l[0]))].filter((f) => f !== floor);
     if (cap) cap.textContent = `${e.name}: ${e.locs.length} location${e.locs.length > 1 ? 's' : ''}, showing floor ${floor}` + (others.length ? ` (also on floor ${others.join(', ')})` : '');
     return true;
@@ -108,16 +121,26 @@ export async function initMap(root: HTMLElement) {
   return {
     focus,
     setVisible(ids: Iterable<string>) { visible = new Set(ids); draw(); },
-    /** Number the pins of one step in reading order and zoom to them. Pass [] to clear. */
-    showStep(refs: string[]) {
-      numbered = refs; focused = null;
-      const f = busiestFloor(refs);
-      if (f !== undefined) floor = f;
-      draw(); fit(refs);
-      if (cap) cap.textContent = refs.length ? `${refs.length} places in this step. Rings are on another floor; click one to switch.` : '';
+    /** Point-to-point view of one leg: where you come from, where you go, and what you aim at. null clears it. */
+    showLeg(l: Leg | null) {
+      leg = l; focused = null;
+      if (!l) { draw(); return; }
+      visible = new Set(l.refs);
+      if (l.point) floor = l.point.floor;
+      draw();
+      const pts: [number, number][] = [];
+      if (l.point) pts.push([l.point.y, l.point.x]);
+      if (l.from && l.point && l.from.floor === l.point.floor) pts.push([l.from.y, l.from.x]);
+      if (l.aim) pts.push([l.aim.y, l.aim.x]);
+      fitPts(pts, 3.5);
+      map.invalidateSize();
+      if (cap) {
+        cap.textContent = !l.point ? 'This step has no place on the map.'
+          : (l.from && l.from.floor !== l.point.floor ? `Change from floor ${l.from.floor} to floor ${l.point.floor}. ` : '') + 'Dotted line: straight-line direction, not a walkable path.';
+      }
     },
     setExtras(labels: Iterable<string>) { extras = new Set(labels); draw(); },
-    setGhosts(on: boolean) { ghosts = on; draw(); },
+    resize() { map.invalidateSize(); },
     entities: data.entities, types: data.types, runs: data.runs, extras: Object.keys(data.extras), byId,
   };
 }
