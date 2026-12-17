@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { mapIds, loadMap, TYPES, entityUrl, url } from '../../../lib/data';
+export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
+const m = loadMap(Astro.params.map!);
+const all = [...m.entities.values()].sort((a, b) => a.name.localeCompare(b.name));
+const order = Object.keys(TYPES).filter((t) => all.some((e) => e.type === t));
+---
+<Base title={`${m.meta.name} glossary`} mapId={m.id} section="Glossary">
+  <h1>{m.meta.name} glossary</h1>
+  <input class="filter" id="q" type="search" placeholder={`Filter ${all.length} entries`} aria-label="Filter glossary" />
+  {order.map((t) => (
+    <section data-sec>
+      <h2>{TYPES[t]}</h2>
+      <div class="grid">
+        {all.filter((e) => e.type === t).map((e) => (
+          <a class={`tile t-${e.type}`} href={entityUrl(m.id, e.id)} data-name={e.name.toLowerCase()}>
+            {e.image ? <img src={url(e.image)} alt="" loading="lazy" /> : <div class="noimg" />}
+            <div class="t">{e.name}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <script>
+    const q = document.getElementById('q') as HTMLInputElement;
+    q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase();
+      document.querySelectorAll<HTMLElement>('.tile').forEach((t) => { t.hidden = !!v && !t.dataset.name!.includes(v); });
+      document.querySelectorAll<HTMLElement>('[data-sec]').forEach((s) => { s.hidden = !s.querySelector('.tile:not([hidden])'); });
+    });
+  </script>
+</Base>

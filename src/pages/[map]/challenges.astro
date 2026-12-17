@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { mapIds, loadMap, refLink, entityUrl } from '../../lib/data';
+export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
+const m = loadMap(Astro.params.map!);
+const cats = [...new Set(m.challenges.map((c) => c.category))];
+const where = new Map<string, { run: string; anchor: string; scope: string }>();
+for (const run of m.route.runs) for (const s of run.steps) for (const c of s.earns) {
+  if (!where.has(c)) where.set(c, { run: run.title.split(':')[0], anchor: `${run.id}-${s.id}`, scope: run.scope });
+}
+---
+<Base title={`${m.meta.name} challenges`} mapId={m.id} section="Challenges">
+  <h1>{m.meta.name} challenges</h1>
+  <p class="dim">Tick a challenge when it pops. Ticks are shared with the route page and stay in this browser.</p>
+  <div id="route" data-map={m.id} data-baseline={JSON.stringify(m.state.done)}></div>
+  {cats.map((cat) => (
+    <>
+      <h2>{cat}</h2>
+      <table>
+        <thead><tr><th></th><th>Challenge</th><th>What to do</th><th>XP</th><th>Reward</th><th>Route</th></tr></thead>
+        <tbody>
+          {m.challenges.filter((c) => c.category === cat).map((c) => (
+            <tr data-ch={c.id}>
+              <td><input type="checkbox" data-ch={c.id} data-xp={c.xp ?? 0} aria-label={`Done: ${c.name}`} /></td>
+              <td set:html={refLink(m, `challenge/${c.id}`)} />
+              <td>{c.summary}</td>
+              <td>{c.xp ? c.xp.toLocaleString('en') : ''}</td>
+              <td set:html={c.reward ? refLink(m, c.reward) : ''} />
+              <td>{where.has(c.id) ? <a href={`../#${where.get(c.id)!.anchor}`}>{where.get(c.id)!.run}</a> : <span class="dim">{c.crossMap ? 'cross-map' : ''}</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))}
+  <script>
+    import { initProgress } from '../../scripts/progress.ts';
+    initProgress(document.getElementById('route')!)();
+  </script>
+</Base>

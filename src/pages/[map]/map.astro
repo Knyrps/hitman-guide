@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapPanel from '../../components/MapPanel.astro';
+import { mapIds, loadMap, routeTexts, refsIn, TYPES } from '../../lib/data';
+export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
+const m = loadMap(Astro.params.map!);
+const routeRefs = [...new Set(routeTexts(m).flatMap((t) => refsIn(t.text)))];
+const types = [...new Set([...m.entities.values()].filter((e) => e.locations.length).map((e) => e.type))];
+---
+<Base title={`${m.meta.name} map`} mapId={m.id} section="Map">
+  <h1>{m.meta.name} map</h1>
+  <div class="types" id="types" data-route={JSON.stringify(routeRefs)}>
+    <label><input type="radio" name="show" value="route" checked /> Route pins only</label>
+    <label><input type="radio" name="show" value="types" /> By type:</label>
+    {types.map((t) => <label class={`t-${t}`} style="color:var(--c)"><input type="checkbox" value={t} /> {TYPES[t]}</label>)}
+  </div>
+  <MapPanel mapId={m.id} full />
+  <p class="small dim">Floor plans and pin positions from <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>. Click a pin for its glossary entry.</p>
+  <script>
+    import { initMap } from '../../scripts/map.ts';
+    const box = document.getElementById('types')!;
+    const route: string[] = JSON.parse(box.dataset.route!);
+    initMap(document.querySelector('.hgmap')!).then((mp) => {
+      const apply = () => {
+        const mode = (box.querySelector('input[name=show]:checked') as HTMLInputElement).value;
+        const on = new Set([...box.querySelectorAll<HTMLInputElement>('input[type=checkbox]:checked')].map((c) => c.value));
+        mp.setVisible(mode === 'route' ? route : mp.entities.filter((e) => on.has(e.type)).map((e) => e.id));
+      };
+      box.addEventListener('change', (e) => {
+        if ((e.target as HTMLInputElement).type === 'checkbox') (box.querySelector('input[value=types]') as HTMLInputElement).checked = true;
+        apply();
+      });
+      apply();
+      const f = new URLSearchParams(location.search).get('focus');
+      if (f) mp.focus(f);
+    });
+  </script>
+</Base>

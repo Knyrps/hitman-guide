@@ -1,0 +1,45 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import MapPanel from '../../../../components/MapPanel.astro';
+import { mapIds, loadMap, TYPES, url, card, refLink, refsIn, entityUrl } from '../../../../lib/data';
+export const getStaticPaths = () => mapIds().flatMap((map) =>
+  [...loadMap(map).entities.keys()].map((id) => ({ params: { map, type: id.split('/')[0], slug: id.split('/')[1] } })));
+const m = loadMap(Astro.params.map!);
+const id = `${Astro.params.type}/${Astro.params.slug}`;
+const e = m.entities.get(id)!;
+const c = card(m, e);
+const ch = e.challenge;
+// Back-links: every route step that references this entity or earns this challenge.
+const used = m.route.runs.flatMap((run) => run.steps
+  .filter((s) => refsIn([s.text, s.note, s.unverified].join(' ')).includes(id) || (ch && s.earns.includes(ch.id)))
+  .map((s) => ({ run: run.title.split(':')[0], title: s.title, href: url(`${m.id}/#${run.id}-${s.id}`) })));
+const rewardOf = m.challenges.filter((x) => x.reward === id);
+const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [])]).filter(Boolean))];
+---
+<Base title={e.name} mapId={m.id} section="Glossary">
+  <div class="crumbs"><a href={url(`${m.id}/glossary/`)}>Glossary</a> · {TYPES[e.type]}</div>
+  <h1>{e.name}</h1>
+  <p><span class={`badge t-${e.type}`}>{c.typeLabel}{e.kind ? ` · ${e.kind}` : ''}</span></p>
+  <div class="entry">
+    <div>
+      {e.image && <img class="hero" src={url(e.image)} alt={e.name} />}
+      {c.facts.length > 0 && <ul class="small dim">{c.facts.map((f) => <li>{f}</li>)}</ul>}
+      {e.wiki && <p class="small"><a href={`https://hitman.fandom.com/wiki/${encodeURIComponent(e.wiki.replace(/ /g, '_'))}`} rel="noreferrer">Hitman wiki page</a></p>}
+    </div>
+    <div>
+      {e.summary && <p>{e.summary}</p>}
+      {ch?.reward && <p>Reward: <Fragment set:html={refLink(m, ch.reward)} /></p>}
+      {rewardOf.map((x) => <p>Unlocked by <Fragment set:html={refLink(m, `challenge/${x.id}`)} /></p>)}
+      {notes.length > 0 && (<><h2>Map notes</h2><ul>{notes.map((n) => <li>{n}</li>)}</ul></>)}
+      {used.length > 0 && (<><h2>Used in the route</h2><ul>{used.map((u) => <li><a href={u.href}>{u.run}: {u.title}</a></li>)}</ul></>)}
+      {e.locations.length > 0 && (<><h2>On the map</h2><MapPanel mapId={m.id} /></>)}
+    </div>
+  </div>
+  {e.locations.length > 0 && (
+    <script define:vars={{ id }}>window.__hgFocus = id;</script>
+    <script>
+      import { initMap } from '../../../../scripts/map.ts';
+      initMap(document.querySelector('.hgmap')!).then((mp) => { mp.setVisible([(window as any).__hgFocus]); mp.focus((window as any).__hgFocus); });
+    </script>
+  )}
+</Base>

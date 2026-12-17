@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapPanel from '../../components/MapPanel.astro';
+import { mapIds, loadMap, render, SCOPES, sources, refLink } from '../../lib/data';
+export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
+const m = loadMap(Astro.params.map!);
+const ch = new Map(m.challenges.map((c) => [c.id, c]));
+const r = (t: string) => render(m, t);
+const slot = (v: string) => (v.includes('/') || v.includes('[[') ? r(v) : v);
+---
+<Base title={`${m.meta.name} route`} mapId={m.id} section="Route">
+  <div class="crumbs">{m.meta.region} · {m.meta.mission}</div>
+  <h1>{m.meta.name} route</h1>
+  <p set:html={r(m.route.intro)} />
+  <div class="toolbar" id="route" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}>
+    <div class="seg" role="radiogroup" aria-label="Scope">
+      {SCOPES.map((s, i) => (
+        <label><input type="radio" name="scope" value={s.id} checked={i === 0} />{s.label}</label>
+      ))}
+    </div>
+    <div class="xp">
+      <span id="xptext">Mastery {m.state.masteryLevel}/{m.meta.maxLevel}</span>
+      <div class="bar"><i id="xpbar"></i></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <ul class="small dim">
+        {m.route.rules.map((rule) => <li set:html={r(rule)} />)}
+      </ul>
+      {m.route.runs.map((run) => (
+        <details class="run" open data-scope={run.scope}>
+          <summary>{run.title}<span class="xpsum" data-runxp></span></summary>
+          <div class="inner">
+            {run.intro && <p set:html={r(run.intro)} />}
+            <dl class="loadout">
+              <dt>Start</dt><dd set:html={slot(run.loadout.start)} />
+              <dt>Suit</dt><dd>{run.loadout.suit}</dd>
+              <dt>Pistol</dt><dd set:html={slot(run.loadout.pistol)} />
+              <dt>Gear</dt><dd set:html={run.loadout.gear.map(slot).join(' · ')} />
+              <dt>Smuggled</dt><dd set:html={run.loadout.smuggle ? slot(run.loadout.smuggle) : 'None'} />
+            </dl>
+            {run.steps.map((s, i) => (
+              <section class="step" id={`${run.id}-${s.id}`}>
+                <h3>
+                  <span class="n">{i + 1}</span>{s.title}
+                  {s.save === 'hard' && <span class="tag hard">Hard save</span>}
+                  {s.save === 'save' && <span class="tag save">Save first</span>}
+                </h3>
+                <p set:html={r(s.text)} />
+                {s.note && <div class="callout" set:html={r(s.note)} />}
+                {s.unverified && <div class="callout unv"><b>Unverified.</b> <span set:html={r(s.unverified)} /></div>}
+                {s.earns.length > 0 && (
+                  <div class="earns">
+                    {s.earns.map((id) => (
+                      <label class="chk">
+                        <input type="checkbox" data-ch={id} data-xp={ch.get(id)!.xp ?? 0} />
+                        <span set:html={refLink(m, `challenge/${id}`)} />
+                        <span class="xpv">{ch.get(id)!.xp ? `+${ch.get(id)!.xp!.toLocaleString('en')}` : 'item'}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+                {s.sources.length > 0 && (
+                  <div class="srcs">Sources: {s.sources.map((k, j) => (<>{j > 0 && ', '}<a href={sources[k].url} rel="noreferrer">{sources[k].label}</a></>))}</div>
+                )}
+              </section>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+    <div class="mapcol"><MapPanel mapId={m.id} /></div>
+  </div>
+  <script>
+    import { initMap } from '../../scripts/map.ts';
+    import { initProgress } from '../../scripts/progress.ts';
+    const order = ['m20', 'unlocks', 'all'];
+    const bar = document.getElementById('route')!;
+    const mapP = initMap(document.querySelector('.hgmap')!);
+    const refresh = initProgress(bar);
+
+    function apply() {
+      const scope = (document.querySelector('input[name=scope]:checked') as HTMLInputElement).value;
+      localStorage.setItem('hg:scope', scope);
+      document.querySelectorAll<HTMLElement>('.run').forEach((el) => { el.hidden = order.indexOf(el.dataset.scope!) > order.indexOf(scope); });
+      const ids = new Set<string>();
+      document.querySelectorAll<HTMLElement>('.run:not([hidden]) a.ref[data-ref]').forEach((a) => ids.add(a.dataset.ref!));
+      mapP.then((mp) => mp.setVisible(ids));
+      refresh();
+    }
+    const saved = localStorage.getItem('hg:scope');
+    if (saved) (document.querySelector(`input[name=scope][value=${saved}]`) as HTMLInputElement | null)?.click();
+    document.querySelectorAll('input[name=scope]').forEach((i) => i.addEventListener('change', apply));
+    apply();
+    document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin) mapP.then((mp) => mp.focus(d.id)); });
+  </script>
+</Base>

@@ -1,0 +1,60 @@
+// One hover card for every entity link (a.ref[data-ref]) on the page. Data comes from /<map>/cards.json.
+type Card = { name: string; type: string; typeLabel: string; kind?: string; summary: string; image: string | null; facts: string[]; pin: boolean; url: string };
+const el = document.getElementById('hovercard')!;
+const src = document.body.dataset.cards;
+let cards: Record<string, Card> | null = null;
+let loading: Promise<void> | null = null;
+let hideT = 0, showT = 0, current: HTMLElement | null = null;
+
+const load = () => (loading ??= fetch(src!).then((r) => r.json()).then((j) => { cards = j; }));
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+function show(a: HTMLElement) {
+  const id = a.dataset.ref!;
+  const c = cards?.[id];
+  if (!c) return;
+  current = a;
+  const mapUrl = document.body.dataset.mapurl;
+  el.innerHTML =
+    (c.image ? `<img src="${c.image}" alt="">` : '') +
+    `<div class="body"><span class="badge t-${c.type}">${esc(c.typeLabel)}${c.kind && c.type !== 'challenge' ? ' · ' + esc(c.kind) : c.kind ? ' · ' + esc(c.kind) : ''}</span>` +
+    `<div class="name">${esc(c.name)}</div><div class="sum">${esc(c.summary)}</div>` +
+    (c.facts.length ? `<ul>${c.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '') +
+    `<div class="acts"><a href="${c.url}">Glossary entry</a>${c.pin ? `<a href="${mapUrl}?focus=${encodeURIComponent(id)}">Show on map</a>` : ''}</div></div>`;
+  const r = a.getBoundingClientRect();
+  el.classList.add('on');
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let left = r.left + window.scrollX;
+  left = Math.max(8 + window.scrollX, Math.min(left, window.scrollX + document.documentElement.clientWidth - w - 8));
+  let top = r.bottom + window.scrollY + 6;
+  if (r.bottom + h + 12 > window.innerHeight && r.top > h + 12) top = r.top + window.scrollY - h - 6;
+  el.style.left = `${left}px`; el.style.top = `${top}px`;
+  document.dispatchEvent(new CustomEvent('hg:ref', { detail: { id, pin: c.pin } }));
+}
+function hide() { el.classList.remove('on'); current = null; }
+
+if (src) {
+  const over = (e: Event) => {
+    const a = (e.target as HTMLElement).closest?.('a.ref[data-ref]') as HTMLElement | null;
+    if (!a) return;
+    clearTimeout(hideT); clearTimeout(showT);
+    showT = window.setTimeout(() => load().then(() => show(a)), 120);
+  };
+  const out = (e: Event) => {
+    if (!(e.target as HTMLElement).closest?.('a.ref[data-ref], #hovercard')) return;
+    clearTimeout(showT);
+    hideT = window.setTimeout(hide, 180);
+  };
+  document.addEventListener('mouseover', over);
+  document.addEventListener('focusin', over);
+  document.addEventListener('mouseout', out);
+  document.addEventListener('focusout', out);
+  el.addEventListener('mouseover', () => clearTimeout(hideT));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  // Touch: first tap opens the card, second tap follows the link.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest?.('a.ref[data-ref]') as HTMLElement | null;
+    if (a && matchMedia('(hover: none)').matches && current !== a) { e.preventDefault(); load().then(() => show(a)); }
+    else if (!a && !(e.target as HTMLElement).closest?.('#hovercard')) hide();
+  });
+}

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { mapIds, loadMap, url } from '../lib/data';
+const maps = mapIds().map((id) => loadMap(id));
+---
+<Base title="Maps">
+  <h1>Mastery guide</h1>
+  <p class="dim">Challenge routes per location. Pick a map.</p>
+  <table>
+    <thead><tr><th>Map</th><th>Mission</th><th>Mastery</th><th>XP still needed</th></tr></thead>
+    <tbody>
+      {maps.map((m) => (
+        <tr>
+          <td><a href={url(`${m.id}/`)}><b>{m.meta.name}</b></a></td>
+          <td>{m.meta.mission}</td>
+          <td>{m.state.masteryLevel}/{m.meta.maxLevel} <span class="dim small">as of {m.asOf}</span></td>
+          <td>{m.xpNeeded.toLocaleString('en')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Base>

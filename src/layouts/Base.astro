@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import { mapIds, loadMap, url } from '../lib/data';
+interface Props { title: string; mapId?: string; section?: string }
+const { title, mapId, section } = Astro.props;
+const maps = mapIds().map((id) => loadMap(id));
+const sections = [['', 'Route'], ['challenges/', 'Challenges'], ['unlocks/', 'Unlocks'], ['map/', 'Map'], ['glossary/', 'Glossary']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Hitman guide</title>
+  </head>
+  <body data-map={mapId} data-cards={mapId ? url(`${mapId}/cards.json`) : undefined} data-mapurl={mapId ? url(`${mapId}/map/`) : undefined}>
+    <div class="shell">
+      <aside class="side">
+        <a class="brand" href={url()}><b>47</b> · Mastery guide</a>
+        <button class="navtoggle" type="button" aria-label="Menu">Menu</button>
+        <nav aria-label="Maps">
+          <a href={url()} aria-current={!mapId ? 'page' : undefined}>All maps</a>
+          {maps.map((m) => (
+            <>
+              <a class="mapname" href={url(`${m.id}/`)}>{m.meta.name}</a>
+              {m.id === mapId && (
+                <div class="sub">
+                  {sections.map(([p, label]) => (
+                    <a href={url(`${m.id}/${p}`)} aria-current={section === label ? 'page' : undefined}>{label}</a>
+                  ))}
+                </div>
+              )}
+            </>
+          ))}
+        </nav>
+      </aside>
+      <main>
+        <slot />
+      </main>
+    </div>
+    <div id="hovercard" role="tooltip"></div>
+    <script>
+      import '../scripts/hovercard.ts';
+      document.querySelector('.navtoggle')?.addEventListener('click', () => document.querySelector('.side')?.classList.toggle('open'));
+    </script>
+  </body>
+</html>

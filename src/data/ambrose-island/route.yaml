@@ -1,0 +1,265 @@
+# Route for Ambrose Island. Text is Markdown; [[type/slug]] or [[type/slug|label]] links an entity (build fails on unknown ids).
+# scope: m20 = needed for mastery 20, unlocks = item unlocks on top, all = every remaining challenge.
+intro: >-
+  Three runs take you from mastery 10 to 20 with [[challenge/silent-assassin-suit-only]] and [[challenge/sniper-assassin]] on the way.
+  Challenges count the moment they pop, so save before each one, watch the popup, then load.
+  Classics and exit challenges only count when the mission ends.
+rules:
+  - "**save** means a normal save before something risky. **HARD SAVE** means its own slot that you never overwrite."
+  - "Cannon bug: if you save after starting to load the [[object/antique-cannon]] and then load that save, it will not fire. Save before touching it."
+  - "Steps marked *unverified* come from one source. Save before trying them."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Assassin, Suit Only"
+    scope: m20
+    intro: Stay in your suit. Knocking people out is fine if you hide them and nobody sees you.
+    loadout:
+      start: start/western-beach
+      suit: Any suit
+      pistol: item/ica19-chrome
+      gear: [item/titanium-crowbar, item/lethal-pills]
+      smuggle: null
+    steps:
+      - id: outhouse
+        title: Pirate Outhouse shortcut
+        earns: [shortcut-pirate-outhouse]
+        text: Use the [[item/titanium-crowbar|crowbar]] on the ladder at the [[shortcut/pirate-outhouse]], just outside the [[area/pirate-camp]].
+        sources: [gameranx-saso]
+      - id: crest-meal
+        title: "Crest: poisoned meal"
+        earns: [made-to-order, tasteless-traceless]
+        save: save
+        text: >-
+          In the [[poi/cooks-hut]] take the [[item/cooks-key]] and switch on the [[object/clock-radio]], then leave before the [[npc/cook|cook]] wakes.
+          Unlock the kitchen of the [[poi/beach-restaurant]], [[object/prepare-dish|prepare the dish]] and add the [[item/lethal-pills]].
+          Leave the kitchen but stay close: you must see [[target/noel-crest|Crest]] die for the challenge to pop. The cook has to serve it, not you. His guards treat it as an accident.
+          Without pills, use a [[item/lethal-poisonous-frog]].
+        sources: [wiki-made-to-order, gameranx-saso, forum-cook]
+      - id: akka-cell
+        title: "Akka: electrified cell"
+        earns: []
+        save: save
+        note: "[[challenge/jump-start]] is already done, so this kill gives no challenge XP. It is the safe accident kill for SASO."
+        text: >-
+          Enter the [[area/pirate-camp]] by the outhouse ladder, slip past the workers into the back shack and vault its window. Knock out the guard behind the green shipping crate and hide him in the tall grass.
+          Distract the guard in front of the [[area/hostage-hut]], climb the pipe behind [[area/akkas-hut]] into her office and take the [[item/cage-key]]. Drop out of the south window.
+          Behind the [[area/radar-tower]], pry the [[object/wooden-boards|boarded window]] of the hut and free [[npc/agent-smith]].
+          Turn the [[object/valve]] to spray the cells, hide in a crate, and switch on the [[object/car-battery-charger]] when [[target/akka|Akka]] steps into the empty cell.
+        sources: [gameranx-saso]
+      - id: satellite-quiet
+        title: "Satellite: quiet overload"
+        earns: []
+        note: "[[challenge/elegant-neutralization]] is already done. This just clears the objective without a trace."
+        text: >-
+          Enter the [[area/militia-cave]] from the north-west edge of the [[area/village]]. Vault the crate past the camera, knock out the resting guard and the patrolling guard and hide both.
+          At the [[object/satellite-uplink-control-unit]] switch off the [[object/generator]], pull the failsafe servers on both sides, then use the terminal.
+        sources: [gameranx-saso, wiki-satellite]
+      - id: exit-workshop
+        title: Exit by workshop boat
+        earns: [sail-away, silent-assassin-suit-only, suit-only]
+        text: >-
+          If a camera saw you, destroy the evidence. Leave unseen in the [[exit/workshop-boat]]. If the boat is not repaired you need a [[item/wrench]].
+        sources: [hitmaps, forum-boat]
+
+  - id: run-2
+    title: "Run 2: Sniper and cannon"
+    scope: m20
+    intro: >-
+      Everything happens at the [[object/antique-cannon]] on the upper ramparts of the [[area/colonial-ruins]].
+      A rifle shot from there at the [[object/signal-light-controls]] calls the meeting in the [[poi/meeting-area|meeting room]] above [[area/farahs-place]].
+    loadout:
+      start: start/western-beach
+      suit: Any suit
+      pistol: item/ica19-chrome
+      gear: [Any, Any]
+      smuggle: "[[item/sniper-rifle]] in the [[pickup/boat-cradle]] or [[pickup/food-storage]] pickup (it arrives in a briefcase)"
+    steps:
+      - id: rifle-to-cannon
+        title: Bring the rifle to the cannon
+        earns: []
+        text: >-
+          Collect the rifle at your pickup in the [[area/village]] and carry it to the [[area/colonial-ruins]], in its briefcase or openly as a [[disguise/militia-soldier]].
+          A disguise does not break [[challenge/sniper-assassin]].
+        sources: [wiki-militia, wiki-mission]
+      - id: cannon-prep
+        title: Collect cannon ammo (do not load yet)
+        earns: []
+        text: >-
+          A [[item/cannonball]] lies next to the cannon and another one floor below, together with a [[item/bag-of-gunpowder]] and a [[item/molotov-cocktail]].
+          The [[poi/cove-beach-chest]] holds more of both.
+        sources: [hitmaps, wiki-cannonball]
+      - id: trigger-meeting
+        title: Call the meeting
+        earns: []
+        save: hard
+        text: >-
+          **save "PRE"** at the cannon. Shoot the [[object/signal-light-controls]] on the [[area/radar-tower]] with the rifle.
+          **HARD SAVE "SUMMIT"** right after the shot. The targets leave the room for the [[poi/ruined-tower]] after a while, so be quick.
+        sources: [forum-sniper-light, gameranx-two-birds]
+      - id: branch-a
+        title: "Branch A: Sniper Assassin"
+        earns: [straight-shot, sniper-assassin, the-classics]
+        unverified: >-
+          No source confirms you can see into the [[poi/meeting-area|meeting room]] from the cannon. A forum post says the meeting is mostly indoors. Fallback: distance does not matter for [[challenge/sniper-assassin]], so a close rifle shot on each target while alone also counts.
+        text: >-
+          Headshot both targets in the [[poi/meeting-area|meeting room]] from the rampart. Clear the satellite with the quiet overload from Run 1 and exit unseen.
+          [[challenge/the-classics]] pops too once Run 1 is done.
+        sources: [wiki-sniper, wiki-classics, forum-indoors]
+      - id: branch-b
+        title: "Branch B: Two Birds (load SUMMIT)"
+        earns: [two-birds]
+        text: >-
+          Load the [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front of the [[object/antique-cannon]] and fire from the back while both targets are in the room.
+          If it will not fire, that is the save bug: load PRE and shoot the controls again without saving. Expect collateral damage. Then clear the satellite any way you like and exit.
+        sources: [wiki-two-birds, gameranx-two-birds, forum-cannon-bug]
+
+  - id: run-3
+    title: "Run 3: XP top-up"
+    scope: m20
+    intro: No classics here, so disguises and being seen do not matter. Stop as soon as the bar shows 20.
+    loadout:
+      start: start/western-beach
+      suit: Any
+      pistol: item/ica19-chrome
+      gear: [item/fiber-wire, item/titanium-crowbar]
+      smuggle: "[[item/remote-explosive]]"
+    steps:
+      - id: base-save
+        title: Base save
+        earns: []
+        save: hard
+        text: '**HARD SAVE "BASE"** right after the start. Later steps load from it.'
+      - id: coconut
+        title: Coconut to the face
+        earns: [get-it-yourself]
+        save: save
+        text: Pick up a [[item/coconut]], save, and throw it at [[npc/farah]] to knock her out. Load afterwards. It works even before you have talked to her.
+        sources: [wiki-get-it-yourself, hitmaps]
+      - id: canister
+        title: Rig the gas canister
+        earns: []
+        text: >-
+          Take a [[item/wrench]] and loosen the [[object/gas-canister]] at the [[poi/ruined-tower]] (the one on the same spot as the [[item/submarine-key]]). One shot at it works too. Knock out the guards there first.
+        sources: [hitmaps, wiki-kill-to-treasure, gameranx-kills]
+      - id: photo
+        title: Photograph Lance Hsu
+        earns: [picturesque]
+        text: >-
+          Get a [[item/rusty-key]] (a militia guard at the [[poi/prison-cell]] carries one), open the cell and take the [[item/photo-of-lance-hsu|photo]] of [[npc/lance-hsu]] with your camera.
+        sources: [wiki-picturesque, hitmaps]
+      - id: farah-photo
+        title: Give Farah the photo
+        earns: [irrefutable, a-kill-to-treasure, another-for-good-measure]
+        save: save
+        text: >-
+          Give the photo to [[npc/farah]]. You can skip her two fetch errands. She tells [[target/akka|Akka]], the [[area/radar-tower]] light goes on, and at the [[poi/ruined-tower]] Akka kicks [[target/noel-crest|Crest]] off the ledge, then lights a cigarette next to your canister.
+        sources: [wiki-irrefutable, wiki-kill-to-treasure]
+      - id: bridge
+        title: Rope Bridge fall
+        earns: [a-bridge-too-far, hold-my-hair]
+        save: save
+        text: >-
+          Load BASE. Loosen the [[object/wooden-boards|planks]] in the middle of the [[area/rope-bridge]] with the [[item/titanium-crowbar|crowbar]], then tamper with the [[object/antenna-console]] (shooting the laptop works). **save** here.
+          [[target/noel-crest|Crest]] comes to fix it, walks back over the bridge and falls through.
+        sources: [wiki-bridge, gameranx-kills]
+      - id: piano
+        title: Fiber wire on Crest
+        earns: [piano-man, versatile-assassin]
+        text: >-
+          Load the console save. Garrote Crest with the [[item/fiber-wire]] while he is alone on his way to the [[object/antenna-console]].
+          With [[challenge/straight-shot]], [[challenge/tasteless-traceless]] and [[challenge/hold-my-hair]] done, [[challenge/versatile-assassin]] pops.
+      - id: ingenuity
+        title: Boat engine fire
+        earns: [ingenuity]
+        text: >-
+          Load BASE. As an [[disguise/engineer]], repair the [[object/boat-engine]] in the [[area/workshop]] with a [[item/wrench]] and puncture the [[object/gasoline-drum]] with a [[item/screwdriver]].
+          Crest starts the engine himself and burns.
+        unverified: A Steam guide says you may have to get the worker out of the chair first.
+        sources: [gameranx-kills, steam-guide]
+      - id: hook
+        title: Hook kill (if you still need XP)
+        earns: [ill-always-know]
+        text: Take the [[item/hook]] from the wall near the [[area/hostage-hut]], or bring your own, and kill a target with it while they are alone.
+        sources: [wiki-hook, hitmaps]
+      - id: vent-bomb
+        title: Blow up the satellite
+        earns: [destructive-neutralization, back-down-to-earth]
+        text: >-
+          Open the [[object/vent]] in the [[area/colonial-ruins]] with a [[item/screwdriver]]; it sits directly above the [[object/satellite-uplink-control-unit]].
+          Drop your [[item/remote-explosive]] through and detonate. One explosion meets both challenges and clears the objective. An EMP cannot be dropped.
+        sources: [wiki-destructive, wiki-back-down, forum-vent, hitmaps]
+
+  - id: run-4
+    title: "Run 4: Item unlocks"
+    scope: unlocks
+    intro: The item challenges that mastery 20 does not give you. Save and load between them.
+    loadout:
+      start: start/western-beach
+      suit: Any
+      pistol: item/ica19-chrome
+      gear: [Any, Any]
+      smuggle: null
+    steps:
+      - id: maneki
+        title: Lucky cats
+        earns: [maneki-hitman]
+        text: >-
+          Shoot the figurines in order; each one makes the next appear: [[poi/lucky-cat-figurine-1|#1]], [[poi/lucky-cat-figurine-2|#2]], [[poi/lucky-cat-figurine-3|#3]], [[poi/lucky-cat-figurine-4|#4]], [[poi/lucky-cat-figurine-5|#5]].
+          Then go fishing at the pier; a giant cat rises from the water.
+        sources: [wiki-maneki, hitmaps]
+      - id: bloom
+        title: Flowers on the grave
+        earns: [bloom-where-you-are-planted]
+        text: >-
+          Give [[npc/gregory-m-yeager]] a [[item/poisonous-flower-emetic]], then drag his body, dead or alive, to [[poi/threepwoods-grave]].
+        sources: [wiki-bloom, hitmaps]
+      - id: braziers
+        title: Light the braziers
+        earns: [forged-in-fire]
+        text: >-
+          As a [[disguise/metal-worker]], carry a lit [[item/wooden-torch]] to all four [[object/brazier|braziers]]. Do not throw or swing the torch or it goes out. Shooting the metal part of one also lights it.
+        sources: [wiki-forged, hitmaps]
+      - id: durian
+        title: Durian for Akka
+        earns: [le-pew, rotten-fruit]
+        text: >-
+          Pick up a [[item/durian]] (or shoot down [[object/durians|a bunch]]) and poison [[target/akka|Akka]] with its fumes.
+        unverified: The sources do not say how the fruit has to be used on her. Try throwing it at her feet.
+        sources: [wiki-rotten-fruit, hitmaps]
+      - id: fire
+        title: Set Akka on fire
+        earns: [adding-fuel-to-the-fire]
+        text: >-
+          Spill the [[item/oil-canister]] where [[target/akka|Akka]] walks and ignite it. She has to burn: a lamp that falls on her and kills her outright does not count.
+        sources: [wiki-fuel, hitmaps]
+
+  - id: run-5
+    title: "Run 5: Everything else"
+    scope: all
+    intro: The remaining open challenges on this map.
+    loadout:
+      start: start/western-beach
+      suit: Any
+      pistol: item/ica19-chrome
+      gear: [Any, Any]
+      smuggle: null
+    steps:
+      - id: saber
+        title: Pirate saber kills
+        earns: [a-pirates-life-for-me]
+        text: >-
+          Wear [[disguise/the-buccaneer]] from the [[poi/cove-beach-chest]]. After lighting all braziers, dig up the [[object/treasure-chest]] at [[poi/threepwoods-grave]] with a [[item/shovel]] for [[item/jarls-pirate-saber]], and kill both targets with it.
+          There is no progress counter after the first kill.
+        sources: [wiki-pirates-life, hitmaps]
+      - id: hippie
+        title: Hippie meeting and submarine
+        earns: [hippie-ki-yay, 47-leagues-under-the-sea]
+        text: >-
+          Take the [[disguise/hippie]] outfit from [[npc/torres-piombo]] at the [[area/shrine]] and approach the [[area/pirate-camp]] over the bridge. Kill [[target/akka|Akka]] at the [[poi/ruined-tower]] meeting, take the [[item/submarine-key]] there and leave in the [[exit/submarine]] without changing clothes.
+        sources: [gameranx-kills, hitmaps]
+      - id: cross-map
+        title: Cross-map classics
+        earns: [a-tie-to-die-for, back-to-basics]
+        text: >-
+          [[challenge/a-tie-to-die-for]] and [[challenge/back-to-basics]] can be done on any main mission; pick the map where a suit-only run with no bodies found is easiest for you. The ×5, ×12 and ×17 tiers count runs on every map.
+        sources: [wiki-classics]
