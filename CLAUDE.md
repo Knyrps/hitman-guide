@@ -90,6 +90,8 @@ Result for Ambrose Island: six cameras, two evidence points (Militia Cave near t
 
 ## Other standing preferences
 
+- Every run declares its standing conditions in `status:` (shown on the rail at the map edge): other kills, being seen, bodies, cameras, clothes, weapon, exit, and `alive`, the people a later step still needs. Always fill in `alive`; he lost a challenge attempt by killing an NPC early (Gregory on Ambrose) because nothing on screen said to spare him.
+
 - Saves go by slot number, because the game cannot rename save slots. Slots 1 to 3 are a run's fixed saves (in the order listed in `saves:`, at most three per run), slots 4 and 5 alternate for throwaway saves before risky steps. The capital-letter names (SUMMIT, BASE) are labels in the guide only.
 
 - Push once per piece of work, after verifying locally. Every push to `main` runs the deploy workflow and uses his Actions budget. Do not ask before pushing; just do not push twenty times.

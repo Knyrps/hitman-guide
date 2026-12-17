@@ -42,10 +42,12 @@ const AT = /^[a-z]+\/[a-z0-9-]+(#\d+)?$/;
 // Standing conditions shown at the edge of the map at all times. Each value is "ok" (allowed), "no" (forbidden),
 // or a short text for a requirement ("[[disguise/metal-worker]] until brazier 4"). A run sets them once; a leg can
 // change some of them, and the change holds from that leg on.
-export const STATUS_KEYS = ['kills', 'seen', 'bodies', 'cameras', 'clothes', 'weapon', 'exit'] as const;
+export const STATUS_KEYS = ['alive', 'kills', 'seen', 'bodies', 'cameras', 'clothes', 'weapon', 'exit'] as const;
 const Status = z.object({
   kills: z.string(), seen: z.string(), bodies: z.string(), cameras: z.string(),
   clothes: z.string(), weapon: z.string(), exit: z.string(),
+  // People who must not die yet, because a later step needs them. "none" clears it.
+  alive: z.string(),
 }).partial().strict();
 const Leg = z.object({
   id: z.string(), do: z.string(), text: z.string().default(''), at: z.string().regex(AT).optional(), aim: z.string().regex(AT).optional(),
@@ -262,8 +264,8 @@ export function routeTexts(map: GuideMap) {
     if (run.loadout.smuggle) out.push({ where: `${run.id}/loadout`, text: run.loadout.smuggle });
     out.push({ where: `${run.id}/loadout suit`, text: run.loadout.suit });
     run.loadout.notes.forEach((n, i) => out.push({ where: `${run.id}/loadout note ${i + 1}`, text: n }));
-    for (const [k, v] of Object.entries(run.status)) if (v !== 'ok' && v !== 'no') out.push({ where: `${run.id}/status ${k}`, text: v });
-    for (const s of run.legs) for (const [k, v] of Object.entries(s.status ?? {})) if (v !== 'ok' && v !== 'no') out.push({ where: `${run.id}/${s.id}/status ${k}`, text: v });
+    for (const [k, v] of Object.entries(run.status)) if (!['ok', 'no', 'none'].includes(v)) out.push({ where: `${run.id}/status ${k}`, text: v });
+    for (const s of run.legs) for (const [k, v] of Object.entries(s.status ?? {})) if (!['ok', 'no', 'none'].includes(v)) out.push({ where: `${run.id}/${s.id}/status ${k}`, text: v });
     for (const s of run.legs) for (const k of ['text', 'note', 'unverified'] as const) {
       if (s[k]) out.push({ where: `${run.id}/${s.id}/${k}`, text: s[k]! });
     }

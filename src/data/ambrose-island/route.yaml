@@ -61,7 +61,7 @@ runs:
   - id: run-2
     title: "Run 2: Sniper and cannon"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: "the sniper rifle", exit: "any exit, in the sniper branch" }
+    status: { kills: "no", seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: "the sniper rifle", exit: "any exit, in the sniper branch", alive: "both targets, until the meeting" }
     goal: Blow up the satellite while you are in the cave anyway, then one setup at the cannon with two endings. First fire the cannon, then load and snipe both targets for [[challenge/sniper-assassin]].
     rules:
       - "Branch B (cannon) comes first and has no rules. Nothing in it needs the mission to end."
@@ -105,10 +105,10 @@ runs:
       - { id: light, at: "object/antique-cannon#0", aim: object/signal-light-controls, do: Shoot the Signal Light Controls,
           text: "One rifle shot at the controls on top of the [[area/radar-tower]] switches on the light and calls the meeting.", sources: [forum-sniper-light] }
       - { id: summit, at: "object/antique-cannon#0", do: "Save to slot 3 (SUMMIT)", save: summit, text: "Immediately after the shot. The targets leave the room for the [[poi/ruined-tower]] after a while, so be quick from here." }
-      - { id: b-fire, status: { kills: ok, seen: ok, weapon: "the cannon", exit: ok }, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch B: fire the cannon", earns: [two-birds],
+      - { id: b-fire, status: { alive: none, kills: ok, seen: ok, weapon: "the cannon", exit: ok }, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch B: fire the cannon", earns: [two-birds],
           text: "Load [[item/bag-of-gunpowder]] and [[item/cannonball]] into the front and fire from the back while both targets are in the room. If it will not fire, that is the save bug: load [[save/pre]] and shoot the controls again without saving. Nothing else in this branch needs the mission to end.",
           sources: [wiki-two-birds, gameranx-two-birds, forum-cannon-bug] }
-      - { id: a-snipe, status: { kills: "no", seen: "no", weapon: "the sniper rifle", exit: "any exit" }, load: summit, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch A: headshot both targets", earns: [straight-shot],
+      - { id: a-snipe, status: { alive: none, kills: "no", seen: "no", weapon: "the sniper rifle", exit: "any exit" }, load: summit, at: "object/antique-cannon#0", aim: poi/meeting-area, do: "Branch A: headshot both targets", earns: [straight-shot],
           text: "Scope the [[poi/meeting-area|meeting room]] above [[area/farahs-place]] and shoot each target in the head.",
           unverified: "No source confirms you can see into the room from here, and a forum post says the meeting is mostly indoors. Fallback: distance does not matter for [[challenge/sniper-assassin]], so a close rifle shot on each target while alone also counts.",
           sources: [wiki-sniper, forum-indoors] }
@@ -118,7 +118,7 @@ runs:
   - id: run-3
     title: "Run 3: Item unlocks"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/metal-worker]] until brazier 4", exit: ok }
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/metal-worker]] until brazier 4", exit: ok, alive: "[[npc/gregory-m-yeager]] until he has the flower, and [[target/akka|Akka]] until the last step" }
     goal: Five challenges that each unlock an item and together pay 14,000 XP, more than half of what you still need. XP you have to earn anyway, so it is earned here first.
     rules:
       - No rating matters. Being seen and bodies are fine.
@@ -152,13 +152,13 @@ runs:
       - { id: gregory, at: npc/gregory-m-yeager, do: Give Gregory the flower, text: "Talk to [[npc/gregory-m-yeager]] and hand it over, then knock him out.", sources: [wiki-bloom] }
       - { id: grave, at: poi/threepwoods-grave, do: Drag him to Threepwood's Grave, earns: [bloom-where-you-are-planted], quicksave: true,
           text: "Dead or alive. It is a long drag across the island; three flowers bloom around the grave when he arrives.", sources: [wiki-bloom, hitmaps] }
-      - { id: cat4, at: poi/lucky-cat-figurine-4, do: Shoot lucky cat 4, text: "On top of a house in the [[area/village]], next to a big blue bucket." }
+      - { id: cat4, at: poi/lucky-cat-figurine-4, status: { alive: "[[target/akka|Akka]] until the last step" }, do: Shoot lucky cat 4, text: "On top of a house in the [[area/village]], next to a big blue bucket." }
       - { id: cat5, at: poi/lucky-cat-figurine-5, do: Shoot lucky cat 5 and go fishing, earns: [maneki-hitman], text: "On the cliffside. Then fish at the pier this cat was facing; a giant cat rises from the water.",
           unverified: "Which pier it is, and whether you need to pick up a fishing rod first, is not described in my sources.", sources: [hitmaps, wiki-maneki] }
       - { id: akka-save, at: area/akkas-hut, do: "Save to slot 1 (AKKA)", save: akka, text: "Before you go near her." }
       - { id: durian-akka, at: area/akkas-hut, do: Poison Akka with the Durian, earns: [rotten-fruit], text: "Get its fumes onto [[target/akka|Akka]]. This does not kill her, so the next step still works afterwards.",
           unverified: "The sources do not say how the fruit has to be used on her. Try throwing it at her feet.", sources: [wiki-rotten-fruit] }
-      - { id: burn, at: area/akkas-hut, do: Set Akka on fire, earns: [adding-fuel-to-the-fire],
+      - { id: burn, at: area/akkas-hut, status: { alive: none }, do: Set Akka on fire, earns: [adding-fuel-to-the-fire],
           text: "Spill the [[item/oil-canister]] where she walks and ignite it with a shot. She has to burn: a lamp that falls on her and kills her outright does not count.", sources: [wiki-fuel] }
 
   - id: run-4
@@ -194,7 +194,7 @@ runs:
   - id: run-5
     title: "Run 5: XP top-up"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: ok }
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: ok, alive: "both targets and [[npc/farah]]" }
     goal: The pure XP challenges, cheapest first. After Runs 3 and 4 you only need the first two blocks here (the coconut and the bridge); everything after that is spare. Nothing needs the mission to end.
     rules:
       - No rating matters. Disguises, being seen and bodies are all fine.
@@ -246,7 +246,7 @@ runs:
   - id: run-6
     title: "Run 6: Everything else"
     scope: all
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: "the [[exit/submarine]]" }
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: "the [[exit/submarine]]", alive: "[[target/akka|Akka]] until the meeting" }
     goal: The remaining open challenges on this map.
     rules:
       - No rating matters.
@@ -263,6 +263,6 @@ runs:
     legs:
       - { id: hippie, at: npc/torres-piombo, do: Take the Hippie's clothes, text: "[[npc/torres-piombo]] sleeps in a tent at the [[area/shrine]].", sources: [gameranx-kills] }
       - { id: meet, at: poi/ruined-tower, status: { clothes: "[[disguise/hippie]] until you exit" }, do: Kill Akka at the meeting, earns: [hippie-ki-yay], text: "Dressed as the [[disguise/hippie]], approach the [[area/pirate-camp]] over the bridge and ask for the meeting. Kill her there and take the [[item/submarine-key]].", sources: [gameranx-kills, hitmaps] }
-      - { id: sub, at: exit/submarine, do: Leave in the submarine, earns: [47-leagues-under-the-sea], text: "Kill [[target/noel-crest|Crest]] and clear the satellite first, and do not change clothes.", sources: [hitmaps] }
+      - { id: sub, at: exit/submarine, status: { alive: none }, do: Leave in the submarine, earns: [47-leagues-under-the-sea], text: "Kill [[target/noel-crest|Crest]] and clear the satellite first, and do not change clothes.", sources: [hitmaps] }
       - { id: cross, status: { exit: ok }, do: Cross-map classics, earns: [a-tie-to-die-for, back-to-basics],
           text: "[[challenge/a-tie-to-die-for]] and [[challenge/back-to-basics]] can be done on any main mission; pick the map where a suit-only run with no bodies found is easiest. The ×5, ×12 and ×17 tiers count runs on every map.", sources: [wiki-classics] }
