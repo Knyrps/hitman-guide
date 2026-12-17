@@ -65,6 +65,7 @@ runs:
       - "Branch B (cannon) comes first and has no rules. Nothing in it needs the mission to end."
       - "Branch A (sniper) is the one you finish: kill both targets with the sniper rifle, kill nobody else, never get spotted. Disguises are allowed."
       - "Do not touch the cannon before the [[save/pre]] save."
+      - "Cameras: there are six [[object/camera|security cameras]] on the island and one [[object/destroy-evidence]] sits in the cave right on your route, so wiping the recordings is step 4."
     loadout:
       start: start/central-social-hub
       suit: Any suit
@@ -84,6 +85,10 @@ runs:
       - { id: rifle, at: pickup/food-storage, do: Pick the lock and collect the rifle, text: "The [[pickup/food-storage]] room is locked. Open it with your [[item/lockpick-mk-iii]] when nobody is looking. The rifle waits inside in a briefcase; carry it in the case, since taking the rifle out leaves the case on the floor.", sources: [wiki-mission, hitmaps] }
       - { id: disguise, at: disguise/militia-soldier, do: Take a Militia Soldier disguise,
           text: "Lure a lone soldier away with anything you can throw, knock him out and hide him. From now on you may carry the rifle openly, so the briefcase can stay behind, and you can walk the [[area/colonial-ruins]] freely.", sources: [wiki-militia, hitmaps] }
+      - { id: evidence, at: "object/destroy-evidence#0", do: Destroy the camera evidence,
+          text: "In the cave, between the disguise and the screwdriver. It wipes anything a [[object/camera|camera]] has recorded so far. Using it is suspicious in every disguise, so wait until nobody is looking.",
+          note: "A cheap precaution, not a requirement: the conditions of [[challenge/sniper-assassin]] do not mention recordings. You found on Whittleton Creek that destroying the evidence also switches all cameras off.",
+          unverified: "Whether the cameras also go dark on this map is not confirmed.", sources: [hitmaps] }
       - { id: screwdriver, at: "item/screwdriver#0", do: Take the screwdriver, text: "You do not own one, so this map pickup stays. It lies in the cave close to the satellite.", sources: [hitmaps, forum-vent] }
       - { id: cannon, at: "object/antique-cannon#0", do: Go to the cannon, text: "Upper ramparts of the [[area/colonial-ruins]], facing south. Do not interact with it yet.", sources: [wiki-two-birds] }
       - { id: ball, at: "item/cannonball#1", do: Pick up the cannonball, text: "It lies right beside the cannon.", sources: [hitmaps] }

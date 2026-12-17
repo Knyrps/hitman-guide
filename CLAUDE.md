@@ -51,6 +51,20 @@ Which loadout tools exist at all (Hitman wiki, List of Mastery Unlocks by Missio
 
 So a wrench or screwdriver in the loadout only exists through featured contracts or special rewards. There is no plain mastery unlock for either.
 
+## Planning step: camera evidence check (added 2026-12-17)
+
+Do this for every run where a recording can cost something. That always includes Silent Assassin and Silent Assassin, Suit Only runs; do it for other rated runs too when it is cheap.
+
+1. Find the evidence points on the map (HITMAPS group "Destroy Evidence") and the cameras (group "Camera"). After `npm run import` they are the entities `object/destroy-evidence` and `object/camera`.
+2. List which cameras the planned route passes.
+3. Measure the effort: how far the nearest evidence point is from the route, whether it lies in a hostile area, and what its HITMAPS note says (often "Suspicious in any disguise").
+4. Decide. If an evidence point is on or near the route, destroy the evidence first, as an early step. If it is a real detour, compare with shooting the few cameras on the route or simply staying out of their view, and say which you chose.
+5. Write the result into the run: one line in the run's rules, and a step if the evidence is destroyed.
+
+Facts he established in-game on Whittleton Creek: destroying the evidence disables all cameras, so if cameras must be shot for a challenge, shoot them before wiping the evidence; Silent Assassin only checks for evidence at mission end. Treat "cameras go dark" as unverified on any other map until he confirms it.
+
+Result for Ambrose Island: six cameras, two evidence points (Militia Cave near the satellite, floor 0; Pirate Camp near Akka's Hut, floor 1). Run 2 passes the cave one, so it is step 4 there. Runs 3 to 6 have no rating, so nothing is needed. Run 1 is finished.
+
 ## Other standing preferences
 
 - Push once per piece of work, after verifying locally. Every push to `main` runs the deploy workflow and uses his Actions budget. Do not ask before pushing; just do not push twenty times.

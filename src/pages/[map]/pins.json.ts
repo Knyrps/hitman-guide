@@ -5,7 +5,7 @@ export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }))
 
 // HITMAPS pins that are not glossary entities but help with moving around.
 const EXTRAS: Record<string, string[]> = {
-  Cameras: ['Camera', 'Destroy Evidence'], 'Hiding spots': ['Hiding Spot'], 'Locked doors': ['Locked Door'],
+  'Hiding spots': ['Hiding Spot'], 'Locked doors': ['Locked Door'],
   'Stairs and ladders': ['Stairwell', 'Ways Up/Down'], Passages: ['Passage'], 'Blend-in spots': ['Blend In'],
 };
 

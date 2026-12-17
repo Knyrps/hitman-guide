@@ -26,7 +26,7 @@ const TYPE = {
   'Disguise': 'disguise', 'Shortcut': 'shortcut', 'Location': 'poi',
   'Lethal Melee': 'item', 'Non-Lethal Melee': 'item', 'Explosive': 'item', 'Firearm': 'item',
   'Poison': 'item', 'Distraction': 'item', 'Misc Item': 'item', 'Intel': 'intel',
-  'Interaction': 'object', 'Sabotage': 'object',
+  'Interaction': 'object', 'Sabotage': 'object', 'Camera': 'object', 'Destroy Evidence': 'object',
 };
 
 for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2])) {
@@ -50,6 +50,7 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     const pin = { group: n.group, name: n.name, floor: n.level, y: +(+n.latitude).toFixed(2), x: +(+n.longitude).toFixed(2) };
     const type = n.type === 'Points of Interest' && ['Poison', 'Distraction'].includes(n.group) ? 'object' : TYPE[n.group];
     if (n.icon) pin.icon = n.icon;
+    if (['Camera', 'Destroy Evidence'].includes(n.group)) n.name = n.group;   // some camera pins have no name
     if (!type || !n.name) {
       if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, `public/img/icons/hitmaps/${n.icon}.webp`).catch(() => {});
       pins.push(pin); continue;
