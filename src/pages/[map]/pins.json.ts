@@ -25,10 +25,11 @@ export const GET = ({ params }: { params: { map: string } }) => {
       hm.pins.filter((p: any) => groups.includes(p.group)).map((p: any) => [p.floor, p.x, p.y, [p.name, p.action].filter(Boolean).join(' · ') || p.group, ico(p.icon && `hitmaps/${p.icon}`)])])),
     runs: m.route.runs.map((run) => ({
       id: run.id, title: run.title, scope: run.scope,
+      saves: run.saves.map((sv, i) => ({ id: sv.id, slot: i + 1, label: sv.name, captures: sv.captures.replace(/\[\[[^\]|]*\|?([^\]]*)\]\]/g, (_, l) => l || 'it') })),
       refs: [run.loadout.start].filter(pinned),
       legs: m.legs.get(run.id)!.map((l) => ({
         key: l.key, n: l.n, do: l.do, earns: l.earns, point: l.point ?? null, from: l.from ?? null, aim: l.aimPoint ?? null,
-        at: l.atId ?? null, aimAt: l.aimId ?? null, load: l.load ?? null, save: l.save ?? null,
+        at: l.atId ?? null, aimAt: l.aimId ?? null, load: l.load ?? null, save: l.save ?? null, quickSlot: l.quickSlot ?? null,
         refs: legRefs(l).filter(pinned),
       })),
     })),

@@ -71,6 +71,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
     <div class="playmap">
       <MapPanel mapId={m.id} full />
       <div class="xpchip" id="xpchip"></div>
+      <div class="slotbar" id="slotbar" aria-label="Save slots"></div>
     </div>
   </div>
 
@@ -271,7 +272,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         ($('openbrief') as HTMLButtonElement).hidden = !r;
         const list = $('leglist');
         list.innerHTML = '';
-        if (!r) { $('legcount').textContent = 'Open the overview to pick a run'; ($('legbar') as HTMLElement).style.width = '0'; ($('next') as HTMLButtonElement).disabled = ($('prev') as HTMLButtonElement).disabled = true; return; }
+        if (!r) { $('slotbar').innerHTML = ''; $('legcount').textContent = 'Open the overview to pick a run'; ($('legbar') as HTMLElement).style.width = '0'; ($('next') as HTMLButtonElement).disabled = ($('prev') as HTMLButtonElement).disabled = true; return; }
         st.leg = Math.max(0, Math.min(st.leg, r.legs.length - 1));
         const leg: Leg = r.legs[st.leg];
         document.querySelector<HTMLElement>(`.leg[data-key="${leg.key}"]`)!.hidden = false;
@@ -289,6 +290,39 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
           li.append(b); list.append(li);
         });
         if (st.phase === 'play') { mp.showLeg(leg); document.querySelector('.legscroll')!.scrollTo(0, 0); }
+        slots(r);
+      }
+
+      // The slot bar: what each of the five save slots holds at the current step, and which one this step uses.
+      function slots(r: Run) {
+        const bar = $('slotbar'), cur = r.legs[st.leg];
+        bar.innerHTML = '';
+        const box = (n: number, label: string, sub: string, cls: string, title: string, jump: number | null) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = `slot5 ${cls}`; b.title = title; b.disabled = jump === null;
+          b.innerHTML = `<span class="num">${n}</span><span class="lbl"></span><span class="sub"></span>`;
+          b.querySelector('.lbl')!.textContent = label; b.querySelector('.sub')!.textContent = sub;
+          if (jump !== null) b.addEventListener('click', () => { st.leg = jump; st.phase = 'play'; render(); });
+          bar.append(b);
+        };
+        for (let n = 1; n <= 3; n++) {
+          const sv = r.saves.find((s) => s.slot === n);
+          if (!sv) { box(n, 'not used', 'in this run', 'off', `Slot ${n} is not used in this run.`, null); continue; }
+          const made = r.legs.findIndex((l) => l.save === sv.id);
+          const now = cur.save === sv.id ? 'savenow' : cur.load === sv.id ? 'loadnow' : '';
+          const filled = made >= 0 && made <= st.leg;
+          box(n, sv.label, now === 'savenow' ? 'save here now' : now === 'loadnow' ? 'load this now' : filled ? `since step ${made + 1}` : `free until step ${made + 1}`,
+            `${filled ? 'filled' : 'empty'} ${now}`, sv.captures, made >= 0 ? made : null);
+        }
+        for (const n of [4, 5]) {
+          let last = -1;
+          r.legs.forEach((l, i) => { if (l.quickSlot === n && i <= st.leg) last = i; });
+          const now = cur.quickSlot === n;
+          const next = r.legs.findIndex((l, i) => l.quickSlot === n && i > st.leg);
+          box(n, 'quick', now ? 'save here now' : last >= 0 ? `from step ${last + 1}` : next >= 0 ? `free until step ${next + 1}` : 'not used',
+            `${last >= 0 ? 'filled' : next >= 0 ? 'empty' : 'off'} ${now ? 'savenow' : ''}`,
+            last >= 0 ? `Throwaway save made before step ${last + 1}: ${r.legs[last].do}` : 'Throwaway slot for saves before risky steps.', last >= 0 ? last : null);
+        }
       }
 
       const startRun = (id: string) => { st = { phase: 'brief', run: id, leg: 0, page: 0 }; render(); };
