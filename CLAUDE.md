@@ -90,6 +90,8 @@ Result for Ambrose Island: six cameras, two evidence points (Militia Cave near t
 
 ## Other standing preferences
 
+- Large items fill his hands (he hit this with the Oil Canister on Ambrose, 2026-12-17): while carrying one he cannot drag a body, and pulling out a weapon drops it. Plan the pickup of any large item as late as possible, directly before the step that uses it, and never before a body drag.
+
 - Every run declares its standing conditions in `status:` (shown on the rail at the map edge): other kills, being seen, bodies, cameras, clothes, weapon, exit, and `alive`, the people a later step still needs. Always fill in `alive`; he lost a challenge attempt by killing an NPC early (Gregory on Ambrose) because nothing on screen said to spare him.
 
 - Saves go by slot number, because the game cannot rename save slots. Slots 1 to 3 are a run's fixed saves (in the order listed in `saves:`, at most three per run), slots 4 and 5 alternate for throwaway saves before risky steps. The capital-letter names (SUMMIT, BASE) are labels in the guide only.
