@@ -5,7 +5,7 @@ import L from 'leaflet';
 type Loc = [number, number, number, string, (string | null)?];
 type Ent = { id: string; name: string; type: string; icon: string | null; locs: Loc[] };
 type Pt = { floor: number; x: number; y: number };
-export type Leg = { key: string; n: number; do: string; earns: string[]; point: Pt | null; from: Pt | null; aim: Pt | null; at: string | null; aimAt: string | null; load: string | null; save: string | null; quickSlot: number | null; refs: string[]; status: { key: string; state: 'ok' | 'no' | 'must'; html: string }[] };
+export type Leg = { key: string; n: number; do: string; earns: string[]; point: Pt | null; from: Pt | null; aim: Pt | null; at: string | null; aimAt: string | null; load: string | null; save: string | null; loadName: string | null; saveName: string | null; quickSlot: number | null; refs: string[]; status: { key: string; state: 'ok' | 'no' | 'must'; html: string }[] };
 export type Run = { id: string; title: string; scope: string; refs: string[]; legs: Leg[]; saves: { id: string; slot: number; label: string; captures: string }[] };
 type Pins = {
   floors: number[]; startFloor: number; bounds: [[number, number], [number, number]]; tiles: string[];

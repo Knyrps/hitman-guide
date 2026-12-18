@@ -84,7 +84,7 @@ export type Entity = {
   save?: { slot: number; label: string; captures: string; run: string; madeAt?: string; loadedBy: string[] };
 };
 export type Point = { floor: number; x: number; y: number };
-export type ResolvedLeg = z.infer<typeof Leg> & { now: Record<string, string>; quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
+export type ResolvedLeg = z.infer<typeof Leg> & { now: Record<string, string>; saveText?: string; quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
 export type GuideMap = ReturnType<typeof loadMap>;
 
 const wikiImages: Record<string, string> = exists('wiki-images.json')
@@ -180,27 +180,47 @@ export function loadMap(id: string) {
     let quick = 0;
     let now: Record<string, string> = { ...run.status };
     const out: ResolvedLeg[] = [];
-    run.legs.forEach((leg, i) => {
-      const where = `${run.id}/${leg.id}`;
+    // A leg that only makes a save is not a step of its own. It is folded into the next real step, which then
+    // shows "save first" as a divider. The save still remembers where it was made.
+    let pending: { id: string; text: string; at?: string } | null = null;
+    run.legs.forEach((raw) => {
+      const where = `${run.id}/${raw.id}`;
+      if (raw.save && !raw.earns.length && !raw.aim && !raw.load) {
+        if (pending) fail(`${where}: two saves in a row with no step between them`);
+        if (raw.status) fail(`${where}: put status on a real step, not on a save`);
+        pending = { id: raw.save, text: raw.text, at: raw.at };
+        return;
+      }
+      let leg = raw;
+      const fold = pending;
+      pending = null;
+      if (fold) {
+        if (leg.save) fail(`${where}: already makes a save, cannot also take ${fold.id}`);
+        leg = { ...leg, save: fold.id };
+      }
       for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
       for (const src of leg.sources) if (!sources[src]) fail(`${where}: unknown source ${src}`);
       now = { ...now, ...(leg.status ?? {}) };
-      const r: ResolvedLeg = { ...leg, now, key: `${run.id}-${leg.id}`, n: i + 1 };
+      const r: ResolvedLeg = { ...leg, now, key: `${run.id}-${leg.id}`, n: out.length + 1, saveText: fold?.text };
       if (leg.quicksave) r.quickSlot = QUICK_SLOTS[quick++ % QUICK_SLOTS.length];
       if (leg.load) {
         const sv = entities.get(`save/${leg.load}`)?.save ?? fail(`${where}: loads unknown save ${leg.load}`);
         sv.loadedBy.push(r.key);
         prev = savePoint.get(leg.load) ?? prev;
       }
+      // The save is made before this step: at the save's own place if it named one, otherwise where he stands.
+      if (leg.save) {
+        const sv = entities.get(`save/${leg.save}`)?.save ?? fail(`${where}: makes unknown save ${leg.save}`);
+        const at = fold?.at ? pick(fold.at, prev, where).p : undefined;
+        sv.madeAt = r.key; savePoint.set(leg.save, at ? { floor: at.floor, x: at.x, y: at.y } : prev);
+        if (at) prev = { floor: at.floor, x: at.x, y: at.y };
+      }
       r.from = prev;
       if (leg.at) { const { eid, p } = pick(leg.at, prev, where); r.point = { floor: p.floor, x: p.x, y: p.y }; r.atId = eid; prev = r.point; }
       if (leg.aim) { const { eid, p } = pick(leg.aim, r.point, where); r.aimPoint = { floor: p.floor, x: p.x, y: p.y }; r.aimId = eid; }
-      if (leg.save) {
-        const sv = entities.get(`save/${leg.save}`)?.save ?? fail(`${where}: makes unknown save ${leg.save}`);
-        sv.madeAt = r.key; savePoint.set(leg.save, r.point ?? prev);
-      }
       out.push(r);
     });
+    if (pending) fail(`${run.id}: the last leg is a save with no step after it`);
     legs.set(run.id, out);
   }
 
@@ -278,7 +298,7 @@ export function legRefs(leg: ResolvedLeg) {
     ...refsIn([leg.text, leg.note, leg.unverified].join(' '))].filter(Boolean) as string[])];
 }
 export const legTitle = (map: GuideMap, key: string) => {
-  for (const run of map.route.runs) for (const l of map.legs.get(run.id)!) if (l.key === key) return `${run.title.split(':')[0]}, leg ${l.n}: ${l.do}`;
+  for (const run of map.route.runs) for (const l of map.legs.get(run.id)!) if (l.key === key) return `${run.title.split(':')[0]}, step ${l.n}: ${l.do}`;
   return key;
 };
 
@@ -294,7 +314,7 @@ export function card(map: GuideMap, e: Entity) {
   }
   if (e.save) {
     facts.push(`Save slot ${e.save.slot} during ${e.save.run.split(':')[0]}`);
-    if (e.save.madeAt) facts.push(`Made at ${legTitle(map, e.save.madeAt)}`);
+    if (e.save.madeAt) facts.push(`Made before ${legTitle(map, e.save.madeAt)}`);
     facts.push(e.save.loadedBy.length ? `Loaded by ${e.save.loadedBy.length} leg${e.save.loadedBy.length > 1 ? 's' : ''}` : 'Safety save, nothing loads it');
   }
   const lvl = map.meta.mastery.find((m) => m.ref === e.id);

@@ -41,17 +41,17 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
       <div class="legscroll">
         {runs.map(({ run, legs }) => legs.map((l, i) => (
           <article class="leg" data-run={run.id} data-key={l.key} hidden>
+            {l.load && <div class="evt load"><span class="k">Load</span><span set:html={refLink(m, `save/${l.load}`)} /></div>}
+            {l.save && <div class="evt save"><span class="k">Save</span><span>to <span set:html={refLink(m, `save/${l.save}`)} />{l.saveText && <span class="why"> <Fragment set:html={r(l.saveText)} /></span>}</span></div>}
+            {l.quicksave && <div class="evt save"><span class="k">Save</span><span>to slot {l.quickSlot} <span class="why">in case this step goes wrong.</span></span></div>}
             <div class="fromto">
-              {l.load ? <>Load <span set:html={refLink(m, `save/${l.load}`)} />, then go to <b>{placeName(l.atId) ?? 'no fixed place'}</b></>
+              {l.load ? <>From the loaded save, go to <b>{placeName(l.atId) ?? 'no fixed place'}</b></>
                 : i === 0 || !legs[i - 1].atId ? <>Start at <b>{placeName(l.atId) ?? 'no fixed place'}</b></>
                 : legs[i - 1].atId === l.atId && legs[i - 1].point?.x === l.point?.x ? <>Stay at <b>{placeName(l.atId)}</b></>
                 : <>{placeName(legs[i - 1].atId)} → <b>{placeName(l.atId) ?? 'no fixed place'}</b></>}
             </div>
             <h2>{l.do}</h2>
             <div class="tags">
-              {l.load && <span class="tag load">Load <span set:html={refLink(m, `save/${l.load}`)} /> first</span>}
-              {l.quicksave && <span class="tag save">Save to slot {l.quickSlot} first</span>}
-              {l.save && <span class="tag hard">Save to <span set:html={refLink(m, `save/${l.save}`)} /></span>}
               {l.atId && <span class="tag" set:html={refLink(m, l.atId)} />}
               {l.aimId && <span class="tag">Aim at <span set:html={refLink(m, l.aimId)} /></span>}
             </div>
@@ -95,7 +95,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
             {items.length > 0 && <div class="small" style="margin-top:.3rem">Unlocks: <Fragment set:html={items.map((id) => refLink(m, ch.get(id)!.reward!)).join(', ')} /></div>}
             <details>
               <summary>All {legs.length} steps</summary>
-              <ol>{legs.map((l) => <li>{l.do}{l.earns.length > 0 && <span> ({l.earns.map((c) => ch.get(c)!.name).join(', ')})</span>}</li>)}</ol>
+              <ol>{legs.map((l) => <li>{l.load && <span class="dim">[load {m.entities.get(`save/${l.load}`)!.name}] </span>}{l.save && <span class="dim">[save to {m.entities.get(`save/${l.save}`)!.name}] </span>}{l.do}{l.earns.length > 0 && <span> ({l.earns.map((c) => ch.get(c)!.name).join(', ')})</span>}</li>)}</ol>
             </details>
             <button class="btn" type="button" data-startrun={run.id} style="margin-top:.5rem">Play this run</button>
           </div>
@@ -134,8 +134,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         <section class="wpage" data-page="saves" data-run={run.id} hidden>
           <div class="whead"><div class="kicker">Briefing 3 of 3 · Save plan</div><h2>{run.title}</h2></div>
           <div class="wbody">
-            <p class="dim">The game's save slots cannot be renamed, so the plan goes by slot number. Slots 1 to 3 are this run's fixed saves: do not overwrite them until the run is over. Slots 4 and 5 take turns for the throwaway saves before risky steps, so the previous one is always still there.</p>
-            {run.saves.length === 0 && <p>This run has no fixed saves. Steps tagged "Save to slot 4 first" or "slot 5" only need a save you can retry from.</p>}
+            <p class="dim">The game's save slots cannot be renamed, so the plan goes by slot number. Slots 1 to 3 are this run's fixed saves: do not overwrite them until the run is over. Slots 4 and 5 take turns for the throwaway saves before risky steps, so the previous one is always still there. Saves and loads are not steps; they appear as coloured dividers between the steps.</p>
+            {run.saves.length === 0 && <p>This run has no fixed saves, only throwaway saves to slot 4 or 5.</p>}
             {run.saves.map((sv) => {
               const e = m.entities.get(`save/${sv.id}`)!;
               return (
@@ -320,9 +320,15 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         const cut = finished ? r.legs.length : needed().get(r.id) ?? r.legs.length;
         if (finished) $('legcount').textContent += ' · already done';
         else if (cut < r.legs.length - 1) $('legcount').textContent += cut < 0 ? ' · this whole run is optional' : ` · optional after step ${cut + 1}`;
+        // Everything after a load, up to the next load, is one branch: those rows share an indent and a side line.
+        let branch = false;
+        const divider = (cls: string, kind: string, text: string) => { const d = document.createElement('li'); d.className = `evtrow ${cls}${branch && !cls.startsWith('load') ? ' inbranch' : ''}`; d.innerHTML = '<span class="k"></span><span class="t"></span>'; d.querySelector('.k')!.textContent = kind; d.querySelector('.t')!.textContent = text; list.append(d); };
         r.legs.forEach((l, i) => {
+          if (l.load) { branch = true; divider('load', 'Load', l.loadName ?? ''); }
+          if (l.save) divider('save', 'Save', `to ${(l.saveName ?? '').replace(/^S/, 's')}`);
+          if (l.quickSlot) divider('save quick', 'Save', `to slot ${l.quickSlot}`);
           const li = document.createElement('li');
-          li.className = (i === st.leg ? 'cur' : i < st.leg ? 'past' : '') + (i > cut ? ' spare' : '');
+          li.className = (i === st.leg ? 'cur' : i < st.leg ? 'past' : '') + (i > cut ? ' spare' : '') + (branch ? ' inbranch' : '');
           const b = document.createElement('button');
           b.type = 'button'; b.innerHTML = `<span class="n">${l.n}</span>`; b.append(l.do);
           b.addEventListener('click', () => { st.leg = i; st.phase = 'play'; render(); });

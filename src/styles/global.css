@@ -280,3 +280,24 @@ dialog.wiz::backdrop { background: #000a; backdrop-filter: blur(2px); }
 .stat a.ref { color: #fff; border-bottom-color: #fff8; font-weight: 700; }
 .stat a.ref .ico { display: none; }
 @media (max-width: 900px) { .statusrail { top: 5.4rem; max-width: 44px; } .stat .stxt { display: none; } .stat { padding: .25rem; } .stat .smark { display: none; } }
+
+/* saves and loads are events between steps, shown as dividers */
+.evt { display: flex; align-items: baseline; gap: .6rem; margin: 0 -1rem .7rem; padding: .5rem 1rem; font-size: .92rem; line-height: 1.35; border-top: 2px solid; border-bottom: 2px solid; }
+.evt + .evt { margin-top: -.7rem; border-top: 0; }
+.evt .k, .evtrow .k { font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .78rem; flex: none; }
+.evt .why { color: #ffffffb0; }
+.evt.save { background: #5a3410; border-color: #ff9f43; color: #fff; }
+.evt.load { background: #1e3a5f; border-color: #6ea8ff; color: #fff; }
+.evt a.ref { color: #fff; font-weight: 700; border-bottom-color: #fff8; }
+.leg .evt:first-child { margin-top: -1rem; border-top: 0; }
+.leglist li.evtrow { display: flex; align-items: center; gap: .6rem; margin: .3rem 0; padding: .38rem .6rem; border-radius: 6px; font-size: .85rem; font-weight: 600; color: #fff; }
+.leglist li.evtrow.save { background: #5a3410; border-left: 4px solid #ff9f43; }
+.leglist li.evtrow.load { background: #1e3a5f; border-left: 4px solid #6ea8ff; }
+.leglist li.evtrow.quick { background: #3a2a18; font-weight: 500; }
+
+/* a branch: the steps that follow a load, grouped under it */
+.leglist li.evtrow.load { margin-top: .7rem; margin-bottom: 0; border-radius: 6px 6px 0 0; }
+.leglist li.inbranch { margin: 0 0 0 0; border-left: 4px solid #6ea8ff; background: #1e3a5f33; padding-left: .2rem; }
+.leglist li.evtrow.inbranch { margin: 0; border-radius: 0; border-left: 4px solid #6ea8ff; box-shadow: inset 4px 0 #ff9f43; }
+.leglist li.inbranch + li:not(.inbranch) { margin-top: .7rem; }
+.leglist li.evtrow.inbranch { padding-left: .75rem; }
