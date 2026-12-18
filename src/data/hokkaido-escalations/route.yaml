@@ -1,0 +1,119 @@
+# Route for the two open Hokkaido escalations. Nobody has played them for this guide. Built on 2026-12-18.
+# Rules: every level's targets, objectives and complications were read from the contract files as kept by the Peacock project
+# (KOSUMOSU = The Meiko Incarnation, TUMBLEWEED = The Dexter Discordance; names from Peacock's static/EscalationCodenames.json;
+# complications from static/GameChangerProperties.json). Wording and routes from the Hitman wiki pages and ludo.guide parts 295
+# and 296 (one author, machine-condensed).
+# What the data adds: The Meiko Incarnation levels 3 to 5 fail on ANY kill (target or not) that is not by the katana, the Masamune,
+# the shuriken or an accident; level 5 fails a target kill made in any outfit but the Motorcyclist or the Ninja. The Dexter
+# Discordance fails the moment you change out of the Cowboy Suit; on level 3 Dexter must die by the Striker in that suit and two
+# targets must die from the Striker within one second.
+# Escalations cannot be saved, so there is no save, load or quick save. Kill and move on applies: no level forbids other kills
+# except levels 3 to 5 of The Meiko Incarnation, which forbid every kill not made by katana, shuriken or accident; there the steps
+# knock people out instead.
+intro: >-
+  Two escalation contracts on the map of Situs Inversus: [[challenge/the-meiko-incarnation]] (five levels, [[target/akira-nakamura]]
+  and the safe in the staff quarters, later [[target/shoudai-kurosawa]] and [[disguise/ninja|ninja]] rules) and [[challenge/the-dexter-discordance]]
+  (three levels in the [[disguise/cowboy-suit]], [[target/amos-dexter]] and the [[npc/trespassers|trespassers]] in your suite; it unlocks the
+  [[unlock/striker]]). 8,000 XP and one step each on the cross-map escalation tiers (your profile: 3 of 6 on the third tier, whose
+  reward is an item). Skipped: The Yuuma Tenacity (done), The Susumu Obsession (the wiki marks it HITMAN (2016) only and your
+  profile has no level for it), and one more that exists only on the Peacock server.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
+  - "Every level ends at an exit. You choose start and gear again on every level; your Hokkaido mastery is 20, so every start, pickup and loadout slot is open ([[challenge/the-dexter-discordance]] has only its own start at the bar)."
+runs:
+  - id: run-1
+    title: "Escalation 1: The Meiko Incarnation"
+    scope: m20
+    status: { kills: "Levels 1 and 2: allowed. Levels 3 to 5: only by katana, shuriken or accident, for everyone (game data); knock out instead.", seen: ok, bodies: "Never put [[target/akira-nakamura]] in a container: from level 2 that fails the level (wiki). Hide the others the steps name.", cameras: ok, clothes: "Level 5: both targets must die while you wear the [[disguise/motorcyclist-outfit]] or the [[disguise/ninja]] outfit.", weapon: "Levels 3 to 5: katana, shuriken or an accident only", exit: "[[exit/cable-car]] or [[exit/helicopter]]", alive: "[[target/akira-nakamura|Nakamura]] until you hold the diamonds (from level 2)" }
+    goal: "Level 1: [[target/akira-nakamura|Nakamura]] drawn into the [[poi/foyer-restrooms]]. Levels 2 to 5: [[target/akira-nakamura]] knocked out there, his outfit taken, the safe opened and [[target/akira-nakamura]] killed within 60 seconds; from level 3 [[target/shoudai-kurosawa|Kurosawa]] in the [[area/morgue|morgue]] by shuriken; on level 5 both in the motorcyclist's outfit, [[target/akira-nakamura]] by a remote accident."
+    rules:
+      - "Level 1: eliminate [[target/akira-nakamura]], any method, any outfit."
+      - "Level 2 adds the safe in the [[area/medical-staff-sleeping-quarters]] and the cascade: [[target/akira-nakamura]] must die within 60 seconds of taking its contents; killing him before, or dumping his unconscious body in a container, fails (wiki)."
+      - "Level 3 adds [[target/shoudai-kurosawa]] and [[disguise/ninja]] Style: anyone killed by anything but a katana, a shuriken or an accident fails the level (game data: this counts every kill, not only targets)."
+      - "Level 4 adds a Wild Card: a guard in front of the door of the sleeping quarters and a guard patrolling the whole [[area/morgue|morgue]] (wiki)."
+      - "Level 5 adds Biker [[disguise/ninja]]: both targets must die while you wear the Motorcyclist or the [[disguise/ninja]] outfit (game data), and a second Wild Card that changes the objectives (wiki). The written guide reads it as: [[target/akira-nakamura]] must die in an accident with an explosive (ludo.guide part 295); the game data still fails the level if he is not dead 60 seconds after you take the diamonds. The remote propane blast below meets both."
+    loadout:
+      start: start/tobias-riepers-suite
+      suit: "Mission default: the robe you start in"
+      pistol: item/krugermeier-2-2
+      gear: [item/shuriken, item/remote-breaching-charge]
+      smuggle: "[[item/lockpick-mk-iii]] in the [[pickup/staff-wardrobe]] stash (level 5: the [[item/disposable-scrambler]] there instead)"
+      notes:
+        - "Level 1 needs none of it. Level 2 is the written plan: lockpick and breaching charge (ludo.guide part 295). Levels 3 to 5 add the shuriken."
+        - "Level 5 opens the safe with the key of the sleeping guard in the [[area/guard-room]] under the [[area/helipad|helipad]] (wiki), so the stash can hold the scrambler for the door of the sleeping quarters."
+    legs:
+      - id: l1
+        at: exit/cable-car
+        do: "Level 1: Nakamura in the foyer restrooms"
+        text: "Take the [[item/scissors]] from your bathroom and go to the [[poi/foyer-restrooms]]. Close the door, kill the man inside and put him in a closet. Throw the scissors at the wall by the bonsai tree to draw [[target/akira-nakamura|Nakamura]] in, kill him in the empty stall and put him in its closet. Out by the [[exit/cable-car]]."
+        sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko]
+      - id: l2
+        at: exit/helicopter
+        do: "Level 2: the safe, Nakamura blown up within 60 seconds"
+        text: "As on level 1, but knock [[target/akira-nakamura|Nakamura]] out and leave him on the floor of the empty stall, not in the closet. Take his outfit and put the [[item/remote-breaching-charge]] on him. Take the lockpick from the [[pickup/staff-wardrobe]] stash, go into the [[area/medical-staff-sleeping-quarters]] (the Director's outfit opens it), pick the [[poi/staff-safe]] and take the bag of diamonds. Set off the charge at once: [[target/akira-nakamura]] dies. Out by the [[exit/helicopter]]."
+        note: "The man in the restrooms may die here; only [[target/akira-nakamura]] has to stay alive until the diamonds."
+        sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko, hokkaido-esc-peacock]
+      - id: l3
+        do: "Level 3: Kurosawa by shuriken, Nakamura by shuriken after the safe"
+        text: "In the [[poi/foyer-restrooms]] knock out the man inside (no kill now) and put him in a closet; knock out [[target/akira-nakamura|Nakamura]] and leave him on the floor of the empty stall; take his outfit. Go to the [[area/morgue|morgue]] and switch off the fusebox in the [[poi/stem-cell-stairwell]]: Kurosawa's colleague comes to look; knock him out. Kill [[target/shoudai-kurosawa|Kurosawa]] with a [[item/shuriken]]. Take the lockpick from the stash, open the [[poi/staff-safe]], take the diamonds and run back to the restrooms: kill [[target/akira-nakamura]] with a shuriken within 60 seconds. Out by the [[exit/cable-car]]."
+        unverified: "Whether 60 seconds are enough from the safe to the restrooms is not stated; the written plan does it this way (part 295), the wiki suggests leaving him where you can reach him in time. If it is too tight, use level 5's remote accident instead (charge and propane flask by his body)."
+        sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko, hokkaido-esc-peacock]
+      - id: l4
+        do: "Level 4: level 3 with two more guards"
+        text: "Level 3 step by step, plus: knock out the guard who now patrols the [[area/morgue|morgue]] when he stops in the [[poi/incinerator-room|Incinerator Room]] and hide him, before the fusebox; and knock out the guard who now stands in front of the door of the [[area/medical-staff-sleeping-quarters]] before you open the safe (leave him lying). Knock out, never kill: [[disguise/ninja]] Style still holds."
+        sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko]
+      - id: l5-prep
+        at: item/propane-flask
+        do: "Level 5: Nakamura out, key, scrambler, the flask by his body"
+        text: "As before: the man inside and [[target/akira-nakamura|Nakamura]] knocked out in the [[poi/foyer-restrooms]], [[target/akira-nakamura]] on the stall floor, his outfit on you. Take the [[item/disposable-scrambler]] from the stash. Knock out the sleeping guard in the [[area/guard-room]] under the [[area/helipad|helipad]] and take the safe key. Knock out the two Wild Card guards as on level 4. Carry the [[item/propane-flask]] (the one HITMAPS shows east of the [[area/morgue|morgue]]'s security room, on the [[area/morgue|morgue]] floor) to the restrooms, put it right next to [[target/akira-nakamura]] and stick the breaching charge a little way off, so the charge sets off the flask but does not hit him itself."
+        unverified: "The wiki gives this remote accident but not distances. If the charge kills him directly, it is not an accident and the level fails at once. The flask is a large item: carry it last, with no body to drag afterwards."
+        sources: [hokkaido-esc-wiki-meiko, hokkaido-esc-ludo-295, hokkaido-hitmaps]
+      - id: l5-kill
+        do: "Level 5: motorcyclist outfit, Kurosawa, the safe, the charge"
+        text: "To the [[area/morgue|morgue]]: fusebox, Kurosawa's colleague knocked out. In the [[poi/mortuary-coolers]] put on the [[disguise/motorcyclist-outfit]] where no one sees you, and kill [[target/shoudai-kurosawa|Kurosawa]] with a shuriken. Open the door of the [[area/medical-staff-sleeping-quarters]] with the scrambler, open the [[poi/staff-safe]] with the key, take the diamonds and set off the charge at once: [[target/akira-nakamura]] dies in the flask's blast, an accident, while you wear the motorcyclist's outfit. Back into the coolers, put the Director's outfit on again and leave by the [[exit/helicopter]]."
+        note: "The whole map is hostile in this outfit: keep it on only for the two kills (wiki)."
+        unverified: "That the door from the [[area/morgue|morgue]] side needs the scrambler is read from the written guide (part 290 re-enters with the master chip); if it opens for you, keep the scrambler."
+        sources: [hokkaido-esc-wiki-meiko, hokkaido-esc-ludo-295, hokkaido-esc-peacock]
+      - id: l5-exit
+        at: exit/helicopter
+        do: "Level 5 done"
+        earns: [the-meiko-incarnation]
+        text: "The exit pays [[challenge/the-meiko-incarnation]] and one step on the escalation tiers."
+        sources: [hokkaido-esc-peacock]
+
+  - id: run-2
+    title: "Escalation 2: The Dexter Discordance"
+    scope: unlocks
+    status: { kills: ok, seen: ok, bodies: "Hide each trespasser before you draw the next into your suite.", cameras: ok, clothes: "[[disguise/cowboy-suit]] only: any change fails the level", weapon: "Level 3: the [[item/striker]] for [[target/amos-dexter]] and for the double kill", exit: "[[exit/cable-car]]", alive: "none" }
+    goal: "Level 1: the Striker from [[target/amos-dexter]]'s suite and [[target/amos-dexter]] pushed off his balcony. Level 2: the same, then three people drawn into your suite one at a time and killed. Level 3: [[target/amos-dexter]] shot off his balcony with the Striker, two people knocked out, stacked in your bathroom and shot through with one Striker bullet."
+    rules:
+      - "Every level: retrieve the [[item/striker]] and kill [[target/amos-dexter]] while you wear the [[disguise/cowboy-suit]]; never change clothes (game data)."
+      - "Level 2 adds [[npc/trespassers]]: everyone who steps into your suite becomes a target; at least three must die, and all of them before you leave (wiki, game data). Keep Yuki Yamazaki out of your suite: if she becomes a trespasser and starts to flee, the level fails unless she dies within 45 seconds (game data)."
+      - "Level 3 adds: [[target/amos-dexter]] must die by the Striker, and two targets must die from the Striker within one second (one bullet through both)."
+    loadout:
+      start: start/bar
+      suit: "Start disguise: [[disguise/cowboy-suit]]"
+      pistol: item/ica19-silverballer
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "The only start is at the bar in the [[disguise/cowboy-suit]] (game data); the planning screen's start slot is fixed. The written plan brings the Silverballer (ludo.guide part 296); the wire and the coins keep the trespasser kills quiet."
+    legs:
+      - id: l1
+        at: area/amos-dexters-room
+        do: "Level 1: the Striker, Dexter over the railing"
+        text: "Run to [[target/amos-dexter|Dexter]], who is about to enter [[area/amos-dexters-room]], and walk in right behind him before the door closes; he sees through your outfit, so stay behind him. Go into his bathroom while the [[disguise/resort-staff|resort staff]] member by the TV is there; when she leaves, take the [[item/striker]]. [[target/amos-dexter]] stands at the railing of his balcony: push him over. Out by the [[exit/cable-car]]."
+        sources: [hokkaido-esc-ludo-296, hokkaido-esc-wiki-dexter]
+      - id: l2
+        at: area/47s-room
+        do: "Level 2: Dexter as before, three trespassers in your suite"
+        text: "[[target/amos-dexter]] and the Striker as on level 1. Then into [[area/47s-room]]: take the [[item/scissors]] from your bathroom and throw them so that one person nearby comes in; kill them with the wire and drag them out of sight. Repeat until three are dead. Out by the [[exit/cable-car]]."
+        note: "The written plan instead fires the Striker into the lit panel in the passage and shoots the guards who come (part 296); it works but anyone who runs in and out again must be hunted down. The wiki's quiet way avoids that."
+        sources: [hokkaido-esc-wiki-dexter, hokkaido-esc-ludo-296, hokkaido-esc-peacock]
+      - id: l3
+        do: "Level 3: Dexter by the Striker, two with one bullet"
+        earns: [the-dexter-discordance]
+        text: "Follow [[target/amos-dexter|Dexter]] in as before, take the Striker and close his doors; shoot him on the balcony with the Striker so he falls. In [[area/47s-room]] draw three people in one at a time with the scissors: knock out the first two and drag them into [[poi/47s-bathroom|your bathroom]], one on top of the other; kill the third with the wire. Close the bathroom door and the suite's front door and shoot through both sleepers with one Striker bullet. Out by the [[exit/cable-car]]: [[challenge/the-dexter-discordance]] and the [[unlock/striker]]."
+        note: "With two closed doors between the shot and the corridor, nobody hears it (wiki)."
+        sources: [hokkaido-esc-wiki-dexter, hokkaido-esc-ludo-296, hokkaido-esc-peacock]

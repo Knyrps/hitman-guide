@@ -1,0 +1,120 @@
+# Route for "Hokkaido Snow Festival". Nobody has played it for this guide. Built on 2026-12-18 from the synced profile (all 9
+# challenges open, location mastery 20), the game's challenge definitions as kept by the Peacock project, the Hitman wiki challenge
+# pages, HITMAPS node notes and one written guide (ludo.guide parts 298 and 299, machine-condensed, one author).
+# Planning notes that must not be lost:
+# - Saving works: the contract file has saving switched on. ludo.guide part 298's "saves are disabled" describes the old
+#   seasonal version.
+# - All five kills of Dmitri are branches from one save at the foyer restrooms, where nobody else comes in and his guard waits
+#   outside (part 298). The snowball challenges knock people down, so they come after his death in the last branch: a raised
+#   alarm before that could change his round.
+# - Staying Warm has no written route anywhere we looked (wiki page without walkthrough, forum only announces it). HITMAPS ties it
+#   to the two gasoline drums; the branch says so and is marked unverified.
+# - Yuki, Dexter and Portman are on this map (the challenge data names them), but nobody documents where they walk here.
+intro: >-
+  All nine challenges of the festive bonus mission are open: 17,000 XP and four unlocks in one run with one save. You prepare the
+  [[poi/foyer-restrooms]] (the car battery and a small icicle ready), where [[target/dmitri-fedorov|Dmitri]] comes in alone, and save. Then five branches kill him five ways:
+  drowned ([[challenge/cold-surprise]]), a small icicle ([[challenge/n-icicle-assassin]]), the car battery
+  ([[challenge/festival-shock]]), a hanging icicle shot down ([[challenge/cold-from-above]]) and burned at a gasoline drum
+  ([[challenge/staying-warm]], the [[unlock/the-krampus-little-helper-suit]]; no known route, an experiment). The last branch kills him again, knocks out [[npc/gardeners|the three gardeners]] and [[npc/yuki-yamazaki|Yuki]], [[npc/amos-dexter]] and [[npc/jason-portman]] with snowballs ([[challenge/in-your-face]], [[challenge/ice-to-meet-you]]) and leaves:
+  [[challenge/blood-in-the-snow]] and then [[challenge/snow-master]]. Location mastery is 20, so every start and pickup is open.
+  Left out: one challenge that exists only on the Peacock server.
+rules:
+  - "Kill challenges pop on the spot and stay earned after a load. [[challenge/blood-in-the-snow]] needs the mission end; [[challenge/snow-master]] follows once the other six are done."
+  - "Saving works in this mission (game data), although the written guide says otherwise."
+runs:
+  - id: run-1
+    title: "Run 1: Dmitri five ways, then snowballs"
+    scope: unlocks
+    status: { kills: ok, seen: ok, bodies: "Hide the two people of the restrooms and [[target/dmitri-fedorov|Dmitri]] in the closets: his guard waits outside the door.", cameras: ok, clothes: ok, weapon: any, exit: "[[exit/cable-car]]", alive: "[[target/dmitri-fedorov|Dmitri]] until each branch's kill; [[npc/yuki-yamazaki|Yuki]], [[npc/amos-dexter|Dexter]] and [[npc/jason-portman|Portman]] until their snowball" }
+    goal: "From the [[area/kitchen|kitchen]] as a chef: a small icicle and the car battery, the two people in the [[poi/foyer-restrooms]] removed, one save, five kills of [[target/dmitri-fedorov|Dmitri]] as branches, then the last one with the snowballs and the [[exit/cable-car]]."
+    rules:
+      - "No rating. Kill whoever is in the way and move on; hide only what the steps say, because [[target/dmitri-fedorov]]'s guard stands outside the restroom door."
+    loadout:
+      start: start/undercover-in-the-kitchen
+      suit: "Start disguise: chef"
+      pistol: item/krugermeier-2-2
+      gear: [item/modern-emetic-syringe, item/coin]
+      smuggle: null
+      notes:
+        - "The written route's loadout (ludo.guide part 298). The pistol shoots the hanging icicle and the gasoline drum; the syringe makes [[target/dmitri-fedorov]] throw up for the drowning; a coin draws the person off the toilet."
+    saves:
+      - { id: sf-restroom, name: RESTROOM, kind: hard, captures: "In the [[poi/foyer-restrooms]], both people in them dead and in the closets, the car battery on the floor inside the door, a small icicle in your pocket, [[target/dmitri-fedorov|Dmitri]] alive on his round." }
+    legs:
+      - id: icicle
+        at: item/icicle
+        marks: ["item/icicle#0", "item/icicle#1", "item/icicle#2", "item/icicle#3", "item/icicle#4"]
+        do: A small icicle from the garden
+        text: "Up to the [[area/garden]] and take one small [[item/icicle]] from the railing of the [[poi/garden-bridge]] or a lantern (the marked places)."
+        sources: [hokkaido-sf-ludo-299, hokkaido-sf-wiki-icicle, hokkaido-sf-hitmaps]
+      - id: battery
+        at: item/car-battery
+        do: The car battery from behind the sushi bar
+        text: "Take the [[item/car-battery]] from behind the sushi bar and carry it to the [[poi/foyer-restrooms]]; set it down just inside the door before you deal with the people there. It is a large item: drop it before any kill or drag."
+        note: "Fetched now so that branch 3 does not have to leave the restrooms (the written route fetches it beforehand too, ludo.guide part 299). Lying there it costs the other branches nothing."
+        sources: [hokkaido-sf-ludo-299, hokkaido-sf-hitmaps]
+      - id: restroom
+        do: Empty the foyer restrooms
+        text: "In the [[poi/foyer-restrooms]] shoot the man inside with the [[item/krugermeier-2-2]] and put him in the closet of the north stall. Put a coin in the south stall to draw out the person on the toilet, shoot them when they bend for it and put them in a closet."
+        sources: [hokkaido-sf-ludo-298]
+      - id: restroom-save
+        do: "Save to slot 1 (RESTROOM)"
+        save: sf-restroom
+      - id: drown
+        do: "Branch 1: syringe, then drown him in the toilet"
+        earns: [cold-surprise]
+        text: "Wait in the restrooms. When [[target/dmitri-fedorov|Dmitri]] comes in (his guard stays outside), stab him with the [[item/modern-emetic-syringe]]. He throws up in the south stall: drown him there and put him in the closet."
+        sources: [hokkaido-sf-ludo-298, hokkaido-sf-wiki-drown]
+      - id: stab
+        load: sf-restroom
+        do: "Branch 2: load slot 1, the small icicle"
+        earns: [n-icicle-assassin]
+        text: "When he comes in, kill him with the small [[item/icicle]] and put him in a closet before his guard looks in."
+        sources: [hokkaido-sf-ludo-299, hokkaido-sf-wiki-icicle, hokkaido-sf-peacock]
+      - id: shock
+        load: sf-restroom
+        do: "Branch 3: load slot 1, the car battery"
+        earns: [festival-shock]
+        text: "Pick up the [[item/car-battery]] by the door. When [[target/dmitri-fedorov|Dmitri]] comes in, knock him out with it, drag him next to a sink, turn the sink on so the water runs over, pick the battery up again and throw it into the water: he is electrocuted. Hide in the north stall until his guard has found him, then leave."
+        unverified: "The written route (ludo.guide part 299) gives the order but not the handling: dragging needs empty hands, so expect to drop the battery for the drag and pick it up again before the throw."
+        sources: [hokkaido-sf-ludo-299, hokkaido-sf-wiki-shock, hokkaido-sf-hitmaps]
+      - id: hanging
+        load: sf-restroom
+        aim: "object/icicle#0"
+        do: "Branch 4: load slot 1, shoot down a hanging icicle"
+        earns: [cold-from-above]
+        text: "Go to the [[area/garden]] and follow [[target/dmitri-fedorov|Dmitri]] with Instinct. When he stands at the railing next to the hospital side, right under a large hanging icicle, and the nearby handyman looks away, shoot the icicle's base with the pistol."
+        unverified: "HITMAPS puts its [[challenge/cold-from-above]] note on one of its four large icicles (the one marked); that this is the one over his stop at the railing (wiki: 'the railing next to the medical section') is read from that note, not stated. Look up from where he stops."
+        sources: [hokkaido-sf-ludo-298, hokkaido-sf-wiki-above, hokkaido-sf-hitmaps]
+      - id: fire
+        load: sf-restroom
+        marks: ["object/gasoline-drum#0", "object/gasoline-drum#1"]
+        do: "Branch 5: load slot 1, burn him at a gasoline drum"
+        earns: [staying-warm]
+        quicksave: true
+        text: "An experiment, not a known route. What is known: the game counts only his death by fire as an accident (game data: kill method 'burned in an accident'); HITMAPS puts its [[challenge/staying-warm]] note on the first marked gasoline drum and says a drum can be punctured with a screwdriver or shot, and a shot both punctures and ignites it. Find [[target/dmitri-fedorov|Dmitri]] with Instinct and watch his round. If he comes to stand by either marked drum, shoot the drum to spill the fuel and shoot the fuel to set it alight while he stands in it."
+        unverified: "No route for this challenge exists in any source we could reach: the wiki page has no walkthrough, the forum posts only announce it, and the written guide is older than the challenge. Where [[target/dmitri-fedorov|Dmitri]] walks is not documented, so whether he ever passes a drum is unknown. If he has not come near one after a full round, load slot 1 and go on: it is not part of [[challenge/snow-master]], so skipping costs 1,000 XP and the suit."
+        sources: [hokkaido-sf-hitmaps, hokkaido-sf-wiki-warm, hokkaido-sf-peacock]
+      - id: last-kill
+        load: sf-restroom
+        do: "Branch 6: load slot 1, drown him once more"
+        text: "Repeat branch 1: syringe, drowning, closet. From now on nothing needs to stay quiet."
+        sources: [hokkaido-sf-ludo-298]
+      - id: gardeners
+        at: area/garden
+        marks: ["object/make-snowball#0", "object/make-snowball#1", "object/make-snowball#2", "object/make-snowball#3", "object/make-snowball#4", "object/make-snowball#5"]
+        do: Three gardeners hit with snowballs
+        earns: [in-your-face]
+        text: "In the [[area/garden]] make a snowball at a snow pile (the marked places) and knock out the gardener on the east side; then the one near the centre; then the third. One snowball each."
+        sources: [hokkaido-sf-ludo-298, hokkaido-sf-wiki-face, hokkaido-sf-hitmaps]
+      - id: vips
+        do: Yuki, Dexter and Portman hit with snowballs
+        earns: [ice-to-meet-you]
+        text: "Carry a snowball at a time and knock down [[npc/yuki-yamazaki|Yuki]], [[npc/amos-dexter|Dexter]] and [[npc/jason-portman|Portman]] with it. If Yuki's bodyguards come for you, shoot them and move on."
+        unverified: "Where the three walk in this mission is not documented. In Situs Inversus Yuki walks the [[area/garden|garden]], the [[area/sakura-sushi|restaurant]] and the spa, [[npc/amos-dexter]] his room, the [[exit/cable-car|cable car]] and the Sakura bar, [[npc/jason-portman]] phones south of the [[area/foyer|foyer]] restrooms (wiki, ludo.guide part 293). Look there with Instinct first."
+        sources: [hokkaido-sf-wiki-meet, hokkaido-sf-peacock]
+      - id: exit
+        at: exit/cable-car
+        do: Out by the cable car
+        earns: [blood-in-the-snow, snow-master]
+        text: "Leave by the [[exit/cable-car]]. [[challenge/blood-in-the-snow]] pops, and with it [[challenge/snow-master]] if the five other parts are done."
+        sources: [hokkaido-sf-ludo-299, hokkaido-sf-peacock]

@@ -125,4 +125,21 @@ export default [
     id: 'colorado-escalations',
     hitmaps: { game: 'hitman', location: 'colorado', mission: 'freedom-fighters', variant: 'Professional' },
   },
+  {
+    id: 'hokkaido',
+    hitmaps: { game: 'hitman', location: 'hokkaido', mission: 'situs-inversus', variant: 'Professional' },
+  },
+  {
+    id: 'hokkaido-snow-festival',
+    hitmaps: { game: 'hitman', location: 'hokkaido', mission: 'hokkaido-snow-festival', variant: 'Standard' },
+  },
+  {
+    id: 'hokkaido-patient-zero',
+    hitmaps: { game: 'hitman', location: 'hokkaido', mission: 'patient-zero', variant: 'Standard' },
+  },
+  {
+    // The Meiko Incarnation and The Dexter Discordance play on the map of Situs Inversus, so they share its HITMAPS mission.
+    id: 'hokkaido-escalations',
+    hitmaps: { game: 'hitman', location: 'hokkaido', mission: 'situs-inversus', variant: 'Professional' },
+  },
 ];

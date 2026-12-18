@@ -1,0 +1,82 @@
+# Hokkaido, "Situs Inversus". Areas, objects, items, starts, pickups and exits come from HITMAPS (Professional variant).
+# This file adds the two targets, the people the route needs, the outfits HITMAPS has no node for, places the written guides name
+# that HITMAPS has no node for (no pin), his own gear and the unlocks.
+# Map pins only where HITMAPS has a node for the thing itself: people who walk a round have no pin (owner rule 2026-12-18).
+# Outfit access (which doors an outfit's RFID opens) only where a source says so: ludo.guide parts 276 to 279 and 334 to 337.
+# Sources: Hitman wiki (Situs Inversus and its challenge pages), HITMAPS notes, ludo.guide parts 267 to 294 and 334 to 337,
+# the game's challenge definitions as kept by the Peacock project.
+- { id: target/yuki-yamazaki, type: target, name: Yuki Yamazaki, wiki: Yuki Yamazaki, aliases: [Yuki, Yamazaki],
+    summary: "Target, a lawyer, with two bodyguards. Walks between her room, the garden, the restaurant and the spa; meets the Hospital Director in the garden about six minutes in and later stands on the garden bridge (ludo.guide part 291; wiki Expert Marksman). Wants fugu (HITMAPS intel). On an alarm she runs for the cable car, and the mission fails if she gets away (game data: 45 seconds once her escape starts)." }
+- { id: target/erich-soders, type: target, name: Erich Soders, wiki: Erich Soders, aliases: [Soders], pin: poi/erich-soders,
+    summary: "Target, on the operating table in the Operating Theater for the whole mission. His death is a set piece of the level (game data: the objective waits for the level's 'Soders dead' event), not a kill of a listed target, which is why sniper and katana rules do not look at him." }
+
+- { id: npc/akira-nakamura, type: npc, name: Akira Nakamura, wiki: Akira Nakamura, aliases: [Nakamura],
+    summary: "The Hospital Director. Starts in the foyer, meets Yuki Yamazaki, walks to the garden bridge and the Sakura bar. Can be lured into the restrooms by the foyer with thrown scissors (ludo.guide parts 282, 293)." }
+- { id: npc/amos-dexter, type: npc, name: Amos Dexter, wiki: Amos Dexter, aliases: [Dexter],
+    summary: "A VIP patient in a purple robe and cowboy hat, in the suite opposite yours. Walks his balcony, the cable car, the Sakura bar and the kitchen and back to his suite (wiki, The Dexter Discordance). Follow him through his door to get into his suite (ludo.guide part 284)." }
+- { id: npc/jason-portman, type: npc, name: Jason Portman, wiki: Jason Portman, aliases: [Portman],
+    summary: "A VIP patient waiting for his face operation; takes a phone call south of the foyer restrooms (ludo.guide part 293)." }
+- { id: npc/katashi-ito, type: npc, name: Katashi Ito, wiki: Katashi Ito,
+    summary: "The Curator, a morgue doctor with a neurochip, by the Mortuary Coolers. One dose from the remote sends him into Organ Storage and the guards out; the opposite dose sends him to the garden railing to jump (ludo.guide parts 283, 294)." }
+- { id: npc/morgue-bodyguard, type: npc, name: The bodyguard in the Morgue security room,
+    summary: "The lone guard in the security room of the morgue, the easiest Bodyguard outfit on the map (ludo.guide parts 281, 282)." }
+
+- { id: disguise/vip-patient, summary: "The hospital robe of the VIP patients. A spare one lies in the bathroom of Room Three next to your suite (HITMAPS; ludo.guide part 330). You start in it in your suite." }
+- { id: disguise/hospital-director, type: disguise, name: Hospital Director, wiki: Hospital Director (outfit),
+    summary: "Akira Nakamura's outfit. Access to every part of the facility except Amos Dexter's room and the ground floor of the hospital; it opens the KAI mainframe (ludo.guide parts 284, 336). Enforcers: the two guards in the clearing, one in the garage, one in the morgue (ludo.guide part 336)." }
+- { id: disguise/bodyguard, type: disguise, name: Bodyguard, wiki: Bodyguard (outfit),
+    summary: "Grey suits, red gloves and masks in the hospital. Everywhere outside the hospital except Amos Dexter's room; inside the hospital everywhere but the operating theater, life support, defibrillator power, Stem Cell Supply, the KAI mainframe and the Director's Office (ludo.guide part 337)." }
+- { id: disguise/chef, type: disguise, name: Chef, wiki: Chef (outfit),
+    summary: "Kitchen, bar and sushi bar. Not the morgue, the hospital, patient rooms or the foyer security room. Two chefs in the kitchen freezer can be lured into a corner one at a time (ludo.guide parts 284, 334)." }
+- { id: disguise/vip-patient-dexter, type: disguise, name: VIP Patient (Dexter), wiki: VIP Patient (Dexter) (outfit),
+    summary: "Amos Dexter's purple robe. Same access as a patient: foyer, restaurant, garden; no enforcers (ludo.guide part 334). Ice Cold Cowboy needs Yuki to die while you wear it." }
+- { id: disguise/ninja, type: disguise, name: Ninja, wiki: Ninja (outfit),
+    summary: "The start outfit on the mountain path. The whole map is hostile in it. Silent Ninja fails the moment you take it off (game data)." }
+- { id: disguise/surgeon, type: disguise, name: Surgeon, wiki: Surgeon (outfit),
+    summary: "The start outfit in the operating theater. Most of the hospital except the ground floor, the KAI mainframe and the Director's Office (ludo.guide part 336)." }
+- { id: disguise/handyman, type: disguise, name: Handyman, wiki: Handyman (outfit),
+    summary: "Staff outfit. The gas heater, the spa water supply and the dance mat's power supply are only unsuspicious in it (HITMAPS)." }
+- { id: disguise/motorcyclist-outfit, summary: "On a dead body in the Mortuary Coolers (HITMAPS). The whole map is a hostile area in it." }
+
+# Places the written guides name that HITMAPS has no node for (no pin).
+- { id: poi/foyer-restrooms, type: poi, name: Foyer restrooms, summary: "The restrooms north of the foyer with two stalls, a closet in each, and a lone patient inside. The Director and Jason Portman can be lured in with thrown scissors (ludo.guide parts 282, 293)." }
+- { id: poi/garden-pipe, type: poi, name: Garden pipe, summary: "At the west corner of the garden by a gasoline drum: a gap in the railing by the restaurant, down the pipe to a ledge and the window of the Medical Staff Sleeping Quarters (ludo.guide parts 281, 288)." }
+- { id: poi/mortuary-coolers, type: poi, name: Mortuary Coolers, summary: "The cold room of the morgue with the Curator, the motorcyclist's body and Refrigerator No. 2; Organ Storage opens off it (ludo.guide parts 283, 288)." }
+- { id: poi/incinerator-room, type: poi, name: Incinerator Room, summary: "Between the morgue and the Mortuary Coolers; the written routes hide here (ludo.guide parts 288, 289)." }
+- { id: poi/east-stairs, type: poi, name: East Stairs, summary: "Stairs from the morgue floor up to the ground floor of the hospital, with an outside door to the clearing (ludo.guide parts 288, 289)." }
+- { id: poi/west-stairs, type: poi, name: West Stairs, summary: "Stairs on the west side of the hospital up to the KAI mainframe on the top floor (ludo.guide part 284)." }
+- { id: poi/kitchen-freezer, type: poi, name: Kitchen Freezer, summary: "Off the kitchen: the fugu fish and a container. Hold the door open and throw something into a corner to draw one chef at a time (ludo.guide part 284; HITMAPS fugu node)." }
+- { id: poi/game-room, type: poi, name: Game Room, summary: "Next to the staff area: two staff members take turns on a dance mat (Doki Doki Pow Pow). Its power supply needs a screwdriver (ludo.guide part 283; HITMAPS)." }
+- { id: poi/garden-pool, type: poi, name: Garden pool, summary: "The pond in the garden right beside the RFID door into the hospital that the doctor uses to greet Jason Portman. It takes the five coins of Fortune Favors the Bald; the bald (Buddha) statue stands just inside that door to the right (Hitman Forum 27090 posts 205, 560, 597; wiki; HITMAPS note on the Lucky Coin). No pin: HITMAPS has no node for the pond." }
+- { id: poi/cable-car-platform, type: poi, name: Cable car platform, summary: "Where Yuki takes the Director she talks to; a push from here is a long fall (wiki Watch Your Back)." }
+- { id: poi/garden-bridge, type: poi, name: Garden bridge, summary: "The bridge in the middle of the garden. Yuki stands on it after talking to the Director (wiki Expert Marksman)." }
+
+# His own gear.
+- { id: item/krugermeier-2-2, type: item, name: Krugermeier 2-2, wiki: Krugermeier 2-2, summary: "Your small silenced pistol." }
+- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol; the written Silent Ninja route takes it." }
+- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle; it comes in a briefcase at an agency pickup." }
+- { id: item/lethal-poison-vial, type: item, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "Poisons the stem cells in Stem Cell Supply (ludo.guide part 291)." }
+- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Your garrote: the quickest silent kill from behind." }
+- { id: item/classic-coin, type: item, name: Classic Coin, wiki: Coin, summary: "Your second set of coins. Any coin counts for Fortune Favors the Bald (Hitman Forum 27090/588)." }
+- { id: item/electronic-key-hacker, type: item, name: Electronic Key Hacker, wiki: Electronic Key Hacker, summary: "Your reusable RFID opener. A forum player smuggles it into the restaurant restroom stash to open the door from the garden into the hospital for Fortune Favors the Bald (Hitman Forum 27090/560)." }
+- { id: item/coin, summary: "Three lie on the map on Professional (HITMAPS; a forum player counts five: two in your bathroom cabinet, two on Yuki's bed, one behind the restaurant bar, Hitman Forum 27090/574). You also own them as gear; one gear slot is not enough for five throws, so players bring two sets (Hitman Forum 27090/560)." }
+- { id: item/disposable-scrambler, summary: "Opens one RFID door the outfit you wear does not open (ludo.guide part 281). One lies in a cabinet on the map; you also own it as gear." }
+- { id: item/neurochip-remote-control, summary: "On a lower bunk in the Medical Staff Sleeping Quarters (HITMAPS; ludo.guide part 288). Changes the dose of the Curator's neurochip." }
+- { id: item/pack-of-cigarettes, summary: "Four on the map (HITMAPS). On Professional one lies in Amos Dexter's room. Put in Yuki's room, it replaces her empty pack and sends her to smoke on her balcony (ludo.guide part 284)." }
+- { id: item/wrench, summary: "One lies on the tool stand in the garage, one in a cabinet in the staff area (HITMAPS; ludo.guide part 330). You own none." }
+- { id: item/screwdriver, summary: "Two lie in the morgue area (HITMAPS; ludo.guide part 282). You own none." }
+- { id: object/gas-heater-lamp, summary: "On Yuki's balcony. Sabotaged with a wrench, it explodes when she lights a cigarette next to it (HITMAPS; ludo.guide part 284)." }
+- { id: object/sauna, summary: "Turned up from the controls in the Maintenance Room next door, the two men inside leave; Yuki goes in alone and the door can be blocked (wiki; ludo.guide part 288)." }
+- { id: object/donor-heart, summary: "Soders' replacement heart in Organ Storage. Destroying it kills him; it can also be shot through the door (ludo.guide part 289)." }
+
+# Unlocks.
+- { id: unlock/vip-patient-suit, type: unlock, name: VIP Patient (suit), wiki: VIP Patient,
+    summary: "The hospital robe you start in at your suite; on this map it is your suit. Reward of Kick Back Kimono, which makes it a suit for every mission." }
+- { id: unlock/polar-survival-suit, type: unlock, name: Polar Survival Suit, wiki: Polar Survival Suit, summary: "Reward of Ice Cold Cowboy." }
+- { id: unlock/the-cherry-blossom-baller, type: unlock, name: The Cherry Blossom Baller, wiki: The Cherry Blossom Baller, summary: "Pistol, reward of Hanami Hitman." }
+- { id: unlock/white-sunset, type: unlock, name: White Sunset, wiki: White Sunset, summary: "Suit, reward of Nothing but Clear KAIs." }
+- { id: item/lucky-coin, summary: "A golden coin; reward of Fortune Favors the Bald, which makes it a loadout item (wiki). HITMAPS pins it where the easter egg gives it." }
+
+# The restaurant the written guides name is the Sakura Sushi area of HITMAPS.
+- { id: area/sakura-sushi, aliases: [Restaurant] }
+- { id: poi/patient-zero, type: poi, name: Patient Zero (mission), summary: "The last mission of the Patient Zero campaign, on this map. It has its own unit in this guide." }
