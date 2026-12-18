@@ -1,0 +1,212 @@
+# Route for the two Marrakesh day escalations of the official game. Nobody has played them for this guide. Built on 2026-12-18.
+# Rules: every level's targets, required weapons, outfits, objectives and complications were read from the contract files as
+# kept by the Peacock project (IRIS = The Bahadur Dexterity, SALVIA = The Ignatiev Integrity; names from Peacock's
+# static/EscalationCodenames.json). Wording and routes from the Hitman wiki page of each and ludo.guide parts 190 to 192
+# (one author, machine-condensed; part 190's level 4 is cut off).
+# What the data adds to the wiki: in both escalations a target who dies any other way than the level asks fails it; the safe's
+# contents must be picked up and the level fails if they are destroyed (so no explosive on a safe); in The Bahadur Dexterity's
+# level 5 the one allowed change of outfit must be into the headmaster's, any other fails; in The Ignatiev Integrity the
+# container in the garage maintenance room must take Irfaan Haidar's body before it holds two others, and his body must not be
+# bagged; recorded by an extra camera, you have 120 seconds to destroy or erase the recording.
+# Order: no ranking was found for these two; The Bahadur Dexterity goes first because its first two levels stay out of doors.
+# Escalations cannot be saved, so no run here has a save, a load or a quick save.
+# Validation 2026-12-18: every level's objectives and complications re-read from the contract files and the game-changer
+# definitions (static/GameChangerProperties.json): the safe rule, the one-change rule (two changes allowed by the counter means
+# one), the container rule (Haidar's body must be among the first two hidden there, never bagged), 120 s for a recording, and
+# the same Big Brother camera set on levels 4 and 5 all hold. Both escalations stand on level 1 in the profile.
+intro: >-
+  Two escalation contracts on the map of A Gilded Cage, five levels each: [[challenge/the-bahadur-dexterity]] (the old
+  [[disguise/headmaster|headmaster]] with the battle axe, an [[disguise/elite-soldier|elite soldier]] burnt in the [[disguise/headmaster|headmaster]]'s outfit, a safe in the [[area/school|school]]) and
+  [[challenge/the-ignatiev-integrity]] (an [[disguise/elite-soldier|elite soldier]] burnt in the tunnel, a safe in the [[area/consulate|consulate]] [[area/garage|garage]], a second soldier
+  shot with a shotgun and hidden, extra cameras). One feat of 4,000 XP each, 8,000 XP in all, and a step each on the cross-map
+  escalation tiers. Both start in the [[area/school|school]] as an [[disguise/elite-soldier]], which goes everywhere these levels need.
+  Skipped: the six other day escalations of HITMAN (2016), among them The Kilie Agitation and The Lupei Sensitivity, and the
+  night escalation The Ataro Caliginosity: the wiki lists only these two (and The Cheveyo Calibration, which you have finished)
+  as available in HITMAN 2 and 3, and your profile shows a level for exactly these.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
+  - "A target who dies any other way than the level asks fails the level (game data). Other people may be knocked out or die; no level here has a rating."
+  - "Every level ends at an exit. You choose start and gear again on every level; your Marrakesh mastery is 20, so every start and pickup is open."
+  - "The map is A Gilded Cage with its usual people: [[npc/claus-hugo-strandberg|Strandberg]] and [[npc/reza-zaydan|Zaydan]] walk their rounds but are not targets."
+  - "Your profile shows both contracts on level 1."
+runs:
+  - id: run-1
+    title: "Escalation 1: The Bahadur Dexterity"
+    scope: m20
+    status: { kills: "Kill [[target/shahin-abdul-barr-maalouf|Maalouf]] only with the battle axe and [[target/mahbub-jalal-al-din-ganim|Ganim]] only while you wear the [[disguise/headmaster|headmaster]]'s outfit; others may be knocked out.", seen: ok, bodies: ok, cameras: ok, clothes: "From level 5: one change only, and it must be into the [[disguise/headmaster]] outfit.", weapon: "the [[item/battle-axe]] for [[target/shahin-abdul-barr-maalouf|Maalouf]]; any way for [[target/mahbub-jalal-al-din-ganim|Ganim]]", exit: "[[exit/bazaar-gates]]", alive: "every target until its level's step" }
+    goal: "The battle axe from the hidden corner behind the [[pickup/old-headmasters-terrace|Headmaster's Terrace]], [[target/shahin-abdul-barr-maalouf|Maalouf]] killed with it on his roof, then from level 2 [[target/mahbub-jalal-al-din-ganim|Ganim]] burnt in the oil below while you wear [[target/shahin-abdul-barr-maalouf|Maalouf]]'s outfit. Levels 3 to 5 add a safe in the [[area/school|school]]; the wild card moves the safe and the axe."
+    rules:
+      - "Level 1: eliminate [[target/shahin-abdul-barr-maalouf]] with the [[item/battle-axe]], any outfit."
+      - "Level 2 adds [[target/mahbub-jalal-al-din-ganim]], any method, while you wear the [[disguise/headmaster]] outfit. Kill [[target/shahin-abdul-barr-maalouf|Maalouf]] first: his outfit is the one you need."
+      - "Level 3 adds Break and Enter: open the safe in [[npc/reza-zaydan|Zaydan]]'s office in the [[area/school|school]] and take what is inside. If the contents are destroyed, the level fails: pick the lock, never blow it."
+      - "Level 4 adds Wild Card: the safe moves to the southernmost room of the [[area/school|school]]'s top floor and the axe to a couch in [[npc/reza-zaydan|Zaydan]]'s office."
+      - "Level 5 adds One Disguise Change. Your start outfit counts as worn; the one change must be into the [[disguise/headmaster]] outfit, any other fails (game data)."
+      - "If you played Run 2 of A Gilded Cage (the poisoned pipe for Pipe Dreams), that attempt at level 1 failed on purpose; the escalation is still on level 1 and starts here as planned."
+    loadout:
+      start: start/undercover-in-zaydans-compound
+      suit: "Start disguise: [[disguise/elite-soldier]]"
+      pistol: item/ica19-silverballer
+      gear: [item/lockpick-mk-iii, item/coin]
+      smuggle: null
+      notes:
+        - "The written route and the wiki both start in the [[area/school|school]] as an [[disguise/elite-soldier|elite soldier]]: allowed on the terrace and in the [[area/school|school]], and the right outfit to keep for level 5."
+        - "The pistol shoots the oil drum; the lockpick opens the safe from level 3; coins move the officer at [[npc/reza-zaydan|Zaydan]]'s office."
+    legs:
+      - id: l1-axe
+        at: "item/battle-axe#1"
+        do: "Level 1: the axe from the hidden corner"
+        text: "Out of the front of the [[area/school|school]] to the pipe that leads up to the hidden corner behind the [[pickup/old-headmasters-terrace|Headmaster's Terrace]]. Climb it and take the [[item/battle-axe]] from the air conditioner."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-bahadur, marrakesh-hitmaps]
+      - id: l1-kill
+        at: poi/headmaster
+        do: "Level 1: [[target/shahin-abdul-barr-maalouf|Maalouf]] with the axe"
+        text: "Follow the ledge round to his roof. When nobody looks, kill [[target/shahin-abdul-barr-maalouf|Maalouf]] with the axe, close up or thrown."
+        note: "His son, the [[disguise/shopkeeper|shopkeeper]] downstairs, must not see you on the stairs."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-bahadur, marrakesh-esc-peacock]
+      - id: l1-exit
+        at: exit/bazaar-gates
+        do: "Level 1: leave"
+        text: "Down to the street and out by the [[exit/bazaar-gates|Bazaar Entrance]] gate."
+        sources: [marrakesh-ludo-191]
+      - id: l2-drum
+        aim: "object/gasoline-drum#2"
+        do: "Level 2: shoot the oil drum below the corner"
+        text: "Up the pipe to the hidden corner as before. Below you two soldiers talk about [[npc/reza-zaydan|Zaydan]]'s prisoner; one is [[target/mahbub-jalal-al-din-ganim|Ganim]]. Shoot the [[object/gasoline-drum]] below so it leaks and leaves a puddle. Take the axe."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-bahadur, marrakesh-hitmaps]
+      - id: l2-maalouf
+        at: poi/headmaster
+        do: "Level 2: [[target/shahin-abdul-barr-maalouf|Maalouf]], then his outfit"
+        text: "Kill [[target/shahin-abdul-barr-maalouf|Maalouf]] with the axe as on level 1 and put on his [[disguise/headmaster]] outfit."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-bahadur]
+      - id: l2-ganim
+        do: "Level 2: [[target/mahbub-jalal-al-din-ganim|Ganim]] burns in the oil"
+        text: "Wait in the [[disguise/headmaster|headmaster]]'s outfit. When [[target/mahbub-jalal-al-din-ganim|Ganim]] smokes by the puddle and drops his cigarette, he sets himself on fire. If he only stands in it, shoot the puddle."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-bahadur, marrakesh-esc-peacock]
+      - id: l2-exit
+        at: exit/bazaar-gates
+        do: "Level 2: leave"
+        text: "Put the [[disguise/elite-soldier]] outfit on again if you like and leave by the [[exit/bazaar-gates|Bazaar Entrance]] gate."
+        sources: [marrakesh-ludo-191]
+      - id: l3-safe
+        do: "Level 3: the safe in Zaydan's office"
+        text: "Before you leave the [[area/school|school]]: up to the top floor. An officer guards [[npc/reza-zaydan|Zaydan]]'s office and sees through your outfit; throw a coin next to the blocked staircase on his left (your right) and slip in while he looks. Pick the safe's lock with the [[item/lockpick-mk-iii]] and take what is inside. Keep clear of [[npc/reza-zaydan|Zaydan]], the only other person who comes in."
+        note: "The written route instead lures the soldiers with remote explosives from the weapons room and opens the safe with a crowbar from the north-west corner; either works, but never an explosive on the safe itself."
+        sources: [marrakesh-esc-wiki-bahadur, marrakesh-ludo-191, marrakesh-esc-peacock]
+      - id: l3-rest
+        do: "Level 3: as level 2"
+        text: "Out of the [[area/school|school]] and on as on level 2: the drum, the axe, [[target/shahin-abdul-barr-maalouf|Maalouf]], his outfit, [[target/mahbub-jalal-al-din-ganim|Ganim]] in the fire."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-bahadur]
+      - id: l3-exit
+        at: exit/bazaar-gates
+        do: "Level 3: leave"
+        sources: [marrakesh-ludo-191]
+      - id: l4-safe
+        do: "Level 4: the moved safe"
+        text: "The wild card has moved the safe to the southernmost room of the [[area/school|school]]'s top floor. One officer walks the middle of that room and sees through you: pick the lock while his back is turned, and take the contents."
+        note: "The written route calls that room the computer room and opens the safe with a breaching charge; the game data fails the level if the contents are destroyed, so the lock is the safer way."
+        sources: [marrakesh-esc-wiki-bahadur, marrakesh-ludo-192, marrakesh-esc-peacock]
+      - id: l4-axe
+        do: "Level 4: the axe from Zaydan's office"
+        text: "The axe now lies on a couch in [[npc/reza-zaydan|Zaydan]]'s office. Draw the officer off as on level 3 and take it. You cannot climb the pipe with it: in the break room the written route drops it through the nearest hole in the floor and picks it up downstairs; then take the stairs out."
+        sources: [marrakesh-esc-wiki-bahadur, marrakesh-ludo-192]
+      - id: l4-drum
+        aim: "object/gasoline-drum#2"
+        do: "Level 4: puncture or shoot [[target/mahbub-jalal-al-din-ganim|Ganim]]'s drum"
+        text: "Take the screwdriver from the printing room on your way out. At [[target/mahbub-jalal-al-din-ganim|Ganim]]'s spot below the ledges let his talk start, then puncture the [[object/gasoline-drum]] with the screwdriver (or shoot it)."
+        sources: [marrakesh-ludo-192, marrakesh-esc-wiki-bahadur, marrakesh-hitmaps]
+      - id: l4-kills
+        at: poi/headmaster
+        do: "Level 4: [[target/shahin-abdul-barr-maalouf|Maalouf]], his outfit, [[target/mahbub-jalal-al-din-ganim|Ganim]] burns"
+        text: "By the street and the stairs to [[target/shahin-abdul-barr-maalouf|Maalouf]]'s roof. Throw the axe at him, put on his [[disguise/headmaster]] outfit and go down to wait at the foot of the stairs, against the container. [[target/mahbub-jalal-al-din-ganim|Ganim]] burns himself on his next smoke. When the son ends his talk and walks into a corner of his shop, leave."
+        sources: [marrakesh-ludo-192, marrakesh-esc-wiki-bahadur, marrakesh-esc-peacock]
+      - id: l4-exit
+        at: exit/bazaar-gates
+        do: "Level 4: leave"
+        sources: [marrakesh-ludo-192]
+      - id: l5
+        do: "Level 5: as level 4, one change only"
+        text: "As level 4 in the [[disguise/elite-soldier]] outfit you start in. Your one change is into the [[disguise/headmaster]] outfit after [[target/shahin-abdul-barr-maalouf|Maalouf]]'s death; do not change back, leave as the [[disguise/headmaster|headmaster]]. The feat comes at the exit."
+        sources: [marrakesh-ludo-192, marrakesh-esc-wiki-bahadur, marrakesh-esc-peacock]
+      - id: l5-exit
+        at: exit/bazaar-gates
+        earns: [the-bahadur-dexterity]
+        do: "Level 5: leave in the [[disguise/headmaster|headmaster]]'s outfit"
+        sources: [marrakesh-ludo-192]
+
+  - id: run-2
+    title: "Escalation 2: The Ignatiev Integrity"
+    scope: m20
+    status: { kills: "Kill [[target/jawwaad-reza|Jawwaad]] only by fire and [[target/irfaan-haidar|Haidar]] only with a shotgun; others may be knocked out.", seen: ok, bodies: "Put [[target/irfaan-haidar|Haidar]] into the container in the [[area/garage|garage]] maintenance room before it holds two other bodies; his body must not be found and bagged.", cameras: "From level 4: shoot the extra cameras before they see you, or destroy the recorder within two minutes of being recorded.", clothes: "Level 5: never change out of the outfit you start in.", weapon: "fire for [[target/jawwaad-reza|Jawwaad]], a shotgun for [[target/irfaan-haidar|Haidar]]", exit: "[[exit/bazaar-gates]]; on level 5 the [[exit/west-bazaar-gates|West Gate]]", alive: "every target until its level's step" }
+    goal: "From the [[area/shoe-shop]] down into the tunnel: [[target/jawwaad-reza|Jawwaad]] lured to the oil drum in its middle room and set alight; from level 2 the safe in the [[area/garage|garage]] office; from level 3 [[target/irfaan-haidar|Haidar]] knocked out, shot with your shotgun and hidden in the maintenance room's container; from level 4 the extra cameras shot first."
+    rules:
+      - "Level 1: eliminate [[target/jawwaad-reza]] in a fire, any outfit."
+      - "Level 2 adds Break and Enter: the safe in the small office of the [[area/consulate|consulate]] [[area/garage|garage]], next to the stairs up to the [[area/consulate|consulate]] and opposite the stairs to the tunnel. Pick the lock: if the contents are destroyed, the level fails."
+      - "Level 3 adds [[target/irfaan-haidar]], killed with a shotgun, and, once he is dead, Cleaner: his body into the container in the [[area/garage|garage]] maintenance room."
+      - "Level 4 adds Big Brother: extra cameras in the [[area/garage|garage]], the tunnel and the [[area/consulate|consulate]]. If one records you, destroy or erase the recording within two minutes; the recorder is in the security room on the [[area/consulate|consulate]]'s ground floor."
+      - "Level 5 adds No Disguise Change: keep the outfit you start in."
+    loadout:
+      start: start/undercover-in-zaydans-compound
+      suit: "Start disguise: [[disguise/elite-soldier]]"
+      pistol: item/ica19-silverballer
+      gear: [item/lockpick-mk-iii, item/coin]
+      smuggle: "[[item/enram-hv-covert]] at the [[pickup/consulate-parking-garage]] agency pickup (levels 3 to 5)"
+      notes:
+        - "The written route starts in the [[area/consulate|consulate]] [[area/garage|garage]], a start you only get from Floor It! on A Gilded Cage. The [[area/school|school]] start works on every level and is the one the wiki and the written route name for level 5, where you may not change clothes."
+        - "Your shotgun waits in the [[area/garage|garage]]'s storage room. Shotguns also lie on the table in the tunnel's middle room and in a crate near [[target/irfaan-haidar|Haidar]] (wiki)."
+    legs:
+      - id: l1-tunnel
+        do: "Level 1: to the tunnel through the shoe shop"
+        text: "Out of the [[area/school|school]] by the stairwell, along Market Street to the [[area/shoe-shop]] and down the tunnel entrance, keeping away from the guards."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-ignatiev]
+      - id: l1-kill
+        aim: "object/gasoline-drum#1"
+        do: "Level 1: [[target/jawwaad-reza|Jawwaad]] into the burning oil"
+        text: "In the tunnel's middle room [[target/jawwaad-reza|Jawwaad]] stands near an [[object/gasoline-drum]]. Shoot the drum's base: it leaks into a puddle and the noise brings him over. When he stands in the puddle, shoot the puddle to light it."
+        note: "The wiki's other way: switch the [[object/generator]] in that room off; when he comes to switch it on, it sparks and sets him alight."
+        sources: [marrakesh-ludo-190, marrakesh-esc-wiki-ignatiev, marrakesh-esc-peacock, marrakesh-hitmaps]
+      - id: l1-exit
+        at: exit/bazaar-gates
+        do: "Level 1: back through the tunnel and leave"
+        text: "Back up through the [[area/shoe-shop]] and out by the [[exit/bazaar-gates|Bazaar Entrance]] gate."
+        sources: [marrakesh-ludo-190]
+      - id: l2-safe
+        do: "Level 2: [[target/jawwaad-reza|Jawwaad]] as before, then the [[area/garage|garage]] safe"
+        text: "[[target/jawwaad-reza|Jawwaad]] as on level 1, then on through the tunnel into the [[area/consulate|consulate]] [[area/garage]]. The safe is in the small office by the stairs up to the [[area/consulate|consulate]]. Keep out of the camera above that office and of the [[disguise/elite-soldier|elite soldier]] who walks in now and then; pick the lock and take the contents."
+        sources: [marrakesh-ludo-190, marrakesh-esc-wiki-ignatiev, marrakesh-esc-peacock]
+      - id: l2-exit
+        at: exit/bazaar-gates
+        do: "Level 2: back through the tunnel and leave"
+        sources: [marrakesh-ludo-190]
+      - id: l3-haidar
+        at: pickup/consulate-parking-garage
+        do: "Level 3: [[target/irfaan-haidar|Haidar]] knocked out, shot, hidden"
+        text: "Through the tunnel to the [[area/garage]] first and take your shotgun from the [[pickup/consulate-parking-garage]] pickup. Throw a coin round the corner of the walls between the office and the maintenance room so that [[target/irfaan-haidar|Haidar]] comes alone; knock him out, drag him into the maintenance room, shoot him with the shotgun and put him straight into the container there."
+        note: "Do not put anyone else into that container before him. The wiki calls the room the maintenance room, the written route the storeroom by the APC; it is the one with the container next to the office. The written route also drops a pistol by its door as bait."
+        sources: [marrakesh-esc-wiki-ignatiev, marrakesh-ludo-190, marrakesh-esc-peacock]
+      - id: l3-rest
+        do: "Level 3: the safe, then [[target/jawwaad-reza|Jawwaad]] on the way out"
+        text: "Open the safe as on level 2, then back into the tunnel and [[target/jawwaad-reza|Jawwaad]] in the fire as on level 1."
+        sources: [marrakesh-ludo-190, marrakesh-esc-wiki-ignatiev]
+      - id: l3-exit
+        at: exit/bazaar-gates
+        do: "Level 3: leave"
+        sources: [marrakesh-ludo-190]
+      - id: l4-cameras
+        do: "Level 4: shoot the extra cameras as you meet them"
+        text: "Same plan as level 3, but shoot each extra camera before it sees you. The written route finds them by the tunnel closet, at the top of the locker room stairs, by the archway into the next hallway, on the wall by the metal shelves in the [[area/garage|garage]], above the weapons box near the red car, above the door out by the blue station wagon, and above the storeroom door."
+        note: "The written route lists these cameras for level 5 (its level 4 text is cut off). Levels 4 and 5 load the very same camera set in the game data, so the list holds for both. If one records you, run to the security room on the [[area/consulate|consulate]]'s ground floor and destroy the recorder within two minutes."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-ignatiev, marrakesh-esc-peacock]
+      - id: l4-exit
+        at: exit/bazaar-gates
+        do: "Level 4: leave"
+        sources: [marrakesh-ludo-191]
+      - id: l5
+        do: "Level 5: the same without changing clothes"
+        text: "As level 4, never changing out of the [[disguise/elite-soldier]] outfit: do not take [[target/irfaan-haidar|Haidar]]'s clothes. The written route lures [[target/jawwaad-reza|Jawwaad]] with the drum, then [[target/irfaan-haidar|Haidar]] with a coin by the storeroom door and the APC, knocks him out and shoots him in the room with the container, as on level 3. The feat comes at the exit."
+        sources: [marrakesh-ludo-191, marrakesh-esc-wiki-ignatiev, marrakesh-esc-peacock]
+      - id: l5-exit
+        at: exit/west-bazaar-gates
+        earns: [the-ignatiev-integrity]
+        do: "Level 5: leave by the West Gate"
+        sources: [marrakesh-ludo-191]

@@ -1,0 +1,332 @@
+# Route for "A Gilded Cage" (Marrakesh). Nobody has played it for this guide. Built on 2026-12-18 from the synced profile
+# (12 of 62 challenges open, mastery 20), the game's challenge definitions as kept by the Peacock project, the Hitman wiki
+# challenge pages, HITMAPS node notes, one written guide (ludo.guide parts 160 to 189, machine-condensed, one author) and two
+# Hitman Forum threads on sniping in Marrakesh.
+# Planning notes that must not be lost:
+# - Silent Assassin, Silent Assassin Suit Only and Suit Only are done; Sniper Assassin is the last classic, so Run 1 also pays
+#   The Classics. Sniper Assassin has no body-found condition; it fails on being spotted, on any non-target death and on a
+#   target death that is not a sniper-rifle kill (game data).
+# - Chameleon misses exactly the Fortune Teller, Waiter, Handyman and Food Vendor outfits (profile ids matched to the HITMAPS
+#   outfit list). The Food Vendor and Handyman come with starts, but a start outfit does not count.
+# - Your Luck is Running Out counts across playthroughs (scope "hit"); Looking Through Walls and Wishing Well count inside one.
+# - Public Sneaker in the game data: the protester's body hidden = success, the protester killed = failure.
+# - Seven Years of Bad Luck needs five targets: no mission and no official escalation on the day map has more than four (game
+#   data), so it is left out (see the intro).
+# - Pipe Dreams (validation, 2026-12-18): the game data counts any target killed by a poisoned shisha pipe, in any contract on
+#   the day map, escalations included (the wiki lists The Bahadur Dexterity among its missions). The headmaster, the only target
+#   of that escalation's level 1, has a shisha pipe on his terrace (HITMAPS). So it is planned as Run 2, a deliberately failed
+#   attempt at that level; the wiki's "only in a contract" covers story and bonus missions only.
+# - Validation 2026-12-18: Sniper Assassin's exact rule (game data) is in Run 1's rules; the roof is in the published route's
+#   outfit; the plate is poisoned before the well so that the shots there cannot disturb the delivery.
+intro: >-
+  Location mastery is 20, so this plan is only about the challenges still open: 12 of 62, of which eleven are planned here,
+  27,000 XP in three runs. Run 1 is [[challenge/sniper-assassin]] on a published route, rifle shots from the hidden corner by the
+  Headmaster's Terrace and from the market rooftops; it also pays [[challenge/the-classics]]. Run 2 is five minutes in the
+  escalation The Bahadur Dexterity: poison [[npc/shahin-abdul-barr-maalouf|the headmaster]]'s shisha pipe for
+  [[challenge/pipe-dreams]], then quit. Run 3 is the final sweep: the four outfits [[challenge/chameleon]] still lacks, the
+  beggar, the coins, the peepholes, [[npc/protester|the protester]] and the well, [[target/reza-zaydan|Zaydan]]'s poisoned lunch,
+  [[target/claus-hugo-strandberg|Strandberg]] on the massage table, and out in the [[exit/consulate-car]] for
+  [[challenge/floor-it]]. Left out: [[challenge/seven-years-of-bad-luck]] (five targets killed in five different accidents in the
+  [[disguise/fortune-teller]] outfit). No mission and no official escalation on this map has five targets (game data, Hitman
+  wiki), so it needs a contract made in Contracts Mode; the only contract posted for it that was found is set on the night map,
+  where the game data does not count it. Also skipped: the Elusive Targets (time-limited) and the Sarajevo Six contract The
+  Extractor (paid add-on; your profile shows none of its six contracts played). The bonus mission and the two official
+  escalations have their own units.
+rules:
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. Only the rating of Run 1 and the exit of Run 3 need the mission end."
+  - "Cameras: on Professional all three are inside the [[area/consulate|consulate]], with one recorder in its security room (ludo.guide part 174). Run 1 never goes in; Runs 2 and 3 are not rated."
+  - "You own no wrench or screwdriver; neither run needs one."
+runs:
+  - id: run-1
+    title: "Run 1: Sniper Assassin from the terrace and the rooftops"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: ok, cameras: "Stay out of the [[area/consulate|consulate]]: all its cameras are inside.", clothes: ok, weapon: "sniper rifle for both targets", exit: "[[exit/west-bazaar-gates]]", alive: "both targets until their step; everyone else for good" }
+    goal: "From the hidden corner behind the [[pickup/old-headmasters-terrace|Headmaster's Terrace]] the rifle takes [[target/reza-zaydan|Zaydan]] at a [[area/school|school]] window; from the rooftops over the market it takes [[target/claus-hugo-strandberg|Strandberg]] through the big windows of the [[area/consulate|consulate]]. [[challenge/sniper-assassin]] and [[challenge/the-classics]] pop at the [[exit/west-bazaar-gates|West Gate]]."
+    rules:
+      - "Both target kills with the rifle. The rating fails if anyone spots you, if anyone but a target witnesses a kill, if anyone else dies (the crowd included), or if a camera recording of you is still there at the end. A found body or an unconscious guard costs nothing (game data)."
+      - "Nobody else may die: knock people out, never kill them."
+      - "Camera check: the three cameras and the recorder are all inside the [[area/consulate|consulate]] (ludo.guide part 174). The route stays outside, so nothing needs doing."
+    loadout:
+      start: start/undercover-in-zaydans-compound
+      suit: "Start disguise: [[disguise/elite-soldier]]"
+      pistol: item/ica19-silverballer
+      gear: [item/coin]
+      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/old-headmasters-terrace]] agency pickup"
+      notes:
+        - "The written route starts in the [[area/school|school]] as an [[disguise/elite-soldier]], which is allowed on the terrace and in the [[area/shoe-shop|shoe shop]] (ludo.guide parts 173 and 184). The pickup puts the rifle on the terrace itself, so it costs no gear slot."
+        - "Coins only to turn a guard's head on the terrace. Nothing else is needed."
+    saves:
+      - { id: nest, name: NEST, kind: hard, captures: "In the hidden corner behind the [[pickup/old-headmasters-terrace|Headmaster's Terrace]] with the rifle out, the terrace guard asleep and hidden, nobody has seen you, both targets alive." }
+      - { id: roof, name: ROOF, kind: save, captures: "On the upper roof over the [[area/carpetshop-rooftop]] with the rifle out, [[target/reza-zaydan|Zaydan]] dead by the rifle, nobody has seen you." }
+    legs:
+      - id: start
+        at: start/undercover-in-zaydans-compound
+        do: Out of the school to the terrace
+        text: "Leave the [[area/school|school]] by the front. In this outfit the [[disguise/military-officer|officers]] (one at the [[area/school-entrance|school entrance]], one on the ground floor, two upstairs), two more soldiers inside and [[target/reza-zaydan|Zaydan]] himself see through you: keep your distance. Walk up the street from the [[area/school|school]]'s north-west corner towards the [[area/electronics-street]]; at its south end is the [[pickup/old-headmasters-terrace|Headmaster's Terrace]]."
+        sources: [marrakesh-ludo-184, marrakesh-ludo-173, marrakesh-ludo-162]
+      - id: guard
+        at: pickup/old-headmasters-terrace
+        do: Put the terrace guard to sleep
+        quicksave: true
+        text: "A soldier stands by the ledge on the south half of the terrace. When nobody else looks, knock him out from behind and hide him in the container on the terrace; a coin thrown past him turns his back to you. Take the briefcase from the [[pickup/old-headmasters-terrace]] pickup."
+        note: "The forum player put the headmaster to sleep instead of the soldier. Whoever stands where he can see the ledge must be asleep or looking away when you climb."
+        sources: [marrakesh-ludo-184, marrakesh-forum-sniping]
+      - id: nest
+        at: "item/battle-axe#1"
+        do: Over the ledge to the hidden corner
+        text: "Drop the briefcase, take the rifle out, climb the ledge on the terrace wall and follow it round the building, past the pipe that leads down into the [[area/school|school]] grounds, to the hidden corner where a [[item/battle-axe]] sticks in an air conditioner."
+        sources: [marrakesh-ludo-163, marrakesh-ludo-184, marrakesh-hitmaps]
+      - id: nest-save
+        do: "Save to slot 1 (NEST)"
+        save: nest
+      - id: zaydan
+        do: Shoot Zaydan at the window
+        text: "Watch the windows of the [[area/school|school]]'s top floor. When [[target/reza-zaydan|Zaydan]] comes up the stairs and looks out of a window, shoot him. If someone saw it, load slot 1."
+        note: "The other soldiers search the corner but cannot reach it. A forum player who used a loud rifle waited about ten seconds before climbing back; with the silenced rifle the search ended quickly."
+        sources: [marrakesh-ludo-184, marrakesh-forum-sniping, marrakesh-peacock]
+      - id: back
+        at: pickup/old-headmasters-terrace
+        do: Back to the terrace, rifle into the case
+        text: "Climb straight back along the ledge, put the rifle into the briefcase and walk down to the street with the case in your hand."
+        sources: [marrakesh-ludo-184, marrakesh-forum-sniping]
+      - id: roof
+        at: start/undercover-on-the-west-bazaar-rooftop
+        do: Up to the rooftop over the carpet shops
+        quicksave: true
+        text: "Across the [[area/market-square]] to its south-west corner and up to the [[area/carpetshop-rooftop]], then on up to the upper roof where the [[start/undercover-on-the-west-bazaar-rooftop]] start puts you. Put the case down and take the rifle out."
+        note: "The written route goes up in the outfit you wear, and the areas ludo.guide lists as closed to the [[disguise/elite-soldier]] (the [[area/consulate|consulate]]'s top floor, the café's Staff Only rooms, the [[area/rooftop|Lamp Store Rooftop]]) do not include these roofs. The forum player confirms the spot: \"climb up (the spot where you can start as [[disguise/handyman|handyman]]), wait for [[target/claus-hugo-strandberg|Claus]] to appear, shoot him\"."
+        unverified: "Nobody says who else is on these roofs. The forum player had to wait after his shot \"until Lady at the next roof calms down\"; that is the moment someone could spot you. If someone comes to look at you, wait in a corner until they leave, or load the quick save."
+        sources: [marrakesh-ludo-184, marrakesh-ludo-173, marrakesh-forum-sniping, marrakesh-hitmaps]
+      - id: roof-save
+        do: "Save to slot 2 (ROOF)"
+        save: roof
+      - id: strandberg
+        do: Shoot Strandberg through the consulate windows
+        text: "Look south across the [[area/consulate-square]] at the big windows of the [[area/consulate|consulate]]'s top floor, where [[area/strandbergs-office|his office]] is. When [[target/claus-hugo-strandberg|Strandberg]] shows himself in one of them, shoot him. If someone saw it, load slot 2."
+        unverified: "Both written sources only say to wait until he presents himself; neither says when or at which window, and the wiki and the forum have nothing more. Give him time: he moves about his office and the top floor. A third player confirms the shot through those windows from the ledges up to these roofs. Do not risk a miss: a shot near him can start the [[area/consulate|consulate]]'s evacuation, and then he heads for the underground [[area/garage|garage]] (evacuation plan intel, forum)."
+        sources: [marrakesh-ludo-184, marrakesh-forum-sniping, marrakesh-forum-evacuation, marrakesh-peacock]
+      - id: exit
+        at: exit/west-bazaar-gates
+        do: Down and out of the West Gate
+        earns: [sniper-assassin, the-classics]
+        text: "Drop the rifle, climb down and walk out of the [[exit/west-bazaar-gates|West Gate]]."
+        note: "Counts one step on the cross-map [[challenge/sniper-assassin]] tiers."
+        sources: [marrakesh-ludo-184, marrakesh-peacock]
+
+  - id: run-2
+    title: "Run 2: Pipe Dreams in The Bahadur Dexterity"
+    scope: m20
+    status: { kills: "Kill nobody yourself: [[npc/shahin-abdul-barr-maalouf|the headmaster]] dies by his own pipe.", seen: "Nobody may see you put the poison into the pipe.", bodies: ok, cameras: ok, clothes: ok, weapon: "lethal poison in [[npc/shahin-abdul-barr-maalouf|the headmaster]]'s [[object/shisha-pipe]]", exit: ok, alive: "[[npc/shahin-abdul-barr-maalouf|the headmaster]] until he smokes the poisoned pipe" }
+    goal: "Level 1 of the escalation The Bahadur Dexterity has one target, [[npc/shahin-abdul-barr-maalouf|the headmaster]] on his terrace, and he smokes a shisha pipe there. Poison it: his death pays [[challenge/pipe-dreams]]. The level then fails, because it wants him killed with the battle axe; quit and play it properly later in the escalation plan."
+    rules:
+      - "Escalations cannot be saved: no save in this run. A failed level costs nothing; the escalation stays on level 1."
+      - "Why here: no target of A Gilded Cage smokes a shisha pipe (wiki), but the game counts any contract target killed by a poisoned pipe on this map (game data), and the wiki lists The Bahadur Dexterity among the missions that carry [[challenge/pipe-dreams]]."
+    loadout:
+      start: start/undercover-in-zaydans-compound
+      suit: "Start disguise: [[disguise/elite-soldier]]"
+      pistol: item/ica19-silverballer
+      gear: [item/lethal-poison-vial, item/coin]
+      smuggle: null
+      notes:
+        - "Start and outfit as in Run 1: the [[disguise/elite-soldier]] may stand on the [[pickup/old-headmasters-terrace|Headmaster's Terrace]] (ludo.guide part 173). The escalation offers your usual starts and gear; your Marrakesh mastery is 20."
+        - "Coins to turn heads away from the pipe while you poison it."
+    legs:
+      - id: start
+        at: start/undercover-in-zaydans-compound
+        do: "Start level 1 of The Bahadur Dexterity"
+        text: "From the escalation menu start The Bahadur Dexterity (your profile has it on level 1) with this start. Leave the [[area/school|school]] by the front as in Run 1 and go up to the [[pickup/old-headmasters-terrace|Headmaster's Terrace]], where [[npc/shahin-abdul-barr-maalouf|the headmaster]] sits."
+        sources: [marrakesh-esc-peacock, marrakesh-esc-wiki-bahadur, marrakesh-ludo-173, marrakesh-ludo-191]
+      - id: poison
+        at: "object/shisha-pipe#0"
+        do: Lethal poison into his pipe
+        text: "Put the [[item/lethal-poison-vial]] into [[npc/shahin-abdul-barr-maalouf|the headmaster]]'s [[object/shisha-pipe]] when nobody looks: in this outfit it is suspicious (HITMAPS: suspicious unless you wear the [[disguise/waiter|waiter]]'s outfit). A coin thrown past the people on the terrace turns their heads."
+        sources: [marrakesh-hitmaps]
+      - id: smoke
+        at: poi/headmaster
+        do: He smokes and dies
+        earns: [pipe-dreams]
+        text: "Step back and wait. When he smokes the pipe he dies of the poison: [[challenge/pipe-dreams]] pops. The level then reports a failed objective; quit to the menu."
+        unverified: "No source says how often he smokes; HITMAPS only marks the pipe as his. Whether the official server keeps the challenge when the level fails is not documented either: in the game data it is earned by the kill itself, like every kill challenge, before the level's own check. If he never smokes, the only other way is a self-made contract in Contracts Mode."
+        sources: [marrakesh-hitmaps, marrakesh-peacock, marrakesh-esc-peacock, marrakesh-wiki-pipe-dreams]
+  - id: run-3
+    title: "Run 3: Final sweep"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/consulate-car]]", alive: "[[npc/zaki-diab]], [[npc/protester|the protester]], the [[disguise/food-vendor|food vendor]] at the West Gate and the sleeping [[disguise/waiter|waiter]] with [[target/reza-zaydan|Zaydan]]'s plate until their steps; [[npc/konny-engstrom|Konny]] until you have his outfit" }
+    goal: "From the [[start/school-alley|school alley]]: the [[disguise/military-officer|officer]]'s outfit, the five peepholes and the coins in the [[area/shoe-shop|shoe shop]]; then the market: the [[disguise/food-vendor|food vendor]], the [[disguise/handyman|handyman]]'s spare outfit, the beggar and his outfit, the fountain, a [[disguise/waiter|waiter]]'s outfit, [[npc/protester|the protester]], [[target/reza-zaydan|Zaydan]]'s poisoned lunch and the well. [[target/claus-hugo-strandberg|Strandberg]] dies on the massage table, and the [[exit/consulate-car|consulate car]] takes you out."
+    rules:
+      - "Nothing is rated. Being seen costs nothing but time, but a fight can kill you: quick save before the marked steps."
+      - "Wear the [[disguise/military-officer|officer]] outfit as your base. Each new outfit is put on and the [[disguise/military-officer|officer]]'s taken back where it fell, as the written route does it, except the [[disguise/waiter|waiter]]'s, which you keep on for [[npc/protester|the protester]] and the plate."
+      - "Both targets die before the [[exit/consulate-car]], which is the last step."
+      - "Coins: three from your gear, five from the [[area/shoe-shop|shoe shop]], two by the soda machine. The vendor and the beggar's shop give theirs back; the beggar keeps four and the fountain six. Two more lie by the blue car in the [[area/consulate|consulate]] [[area/garage|garage]] if you run short; the fountain's count is kept from one playthrough to the next."
+    loadout:
+      start: start/school-alley
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/coin, item/lockpick-mk-iii]
+      smuggle: "[[item/lethal-poison-vial]] at the [[pickup/shisha-caf-restroom]] agency pickup"
+      notes:
+        - "The lockpick opens the door to room 1D for the [[disguise/military-officer|officer]]; the pistol is the bait (ludo.guide parts 174 and 185)."
+        - "The vial is for [[target/reza-zaydan|Zaydan]]'s plate. The pickup is in the café restroom you pass on the way to the [[disguise/waiter|waiter]]. Emetic rat poison for [[npc/protester|the protester]] lies in the [[area/courtyard|Courtyard]] Storeroom."
+    saves:
+      - { id: officer, name: OFFICER, kind: hard, captures: "In the [[disguise/military-officer|officer]] outfit in the [[start/school-alley|school alley]], the [[disguise/military-officer|officer]] asleep, nobody alarmed, both targets alive." }
+      - { id: market, name: MARKET, kind: save, captures: "In the [[disguise/military-officer|officer]] outfit at the West Gate, peepholes and shoe-shop coins done, eight coins in your pocket, everyone in the market alive." }
+      - { id: consulate, name: CONSULATE, kind: save, captures: "In the [[disguise/military-officer|officer]] outfit outside the [[area/consulate|consulate]]. Every outfit, the beggar, the fountain, the well and [[npc/protester|the protester]] done; [[target/reza-zaydan|Zaydan]]'s poisoned plate handed over; [[target/claus-hugo-strandberg|Strandberg]] alive." }
+    legs:
+      - id: start
+        at: start/school-alley
+        do: Pistol down, door to room 1D picked
+        text: "Go through the door into the east half of the alley and turn round. Drop your pistol on the ground near the corner by the door to room 1D, then pick that door's lock with the [[item/lockpick-mk-iii]]."
+        sources: [marrakesh-ludo-174, marrakesh-ludo-185]
+      - id: officer
+        do: Lure the officer out, take his outfit
+        quicksave: true
+        text: "Stand to the right of the door and open it when the [[disguise/military-officer|officer]] inside comes closest. Throw a coin near the pistol. When he steps out to the pistol, knock him out and put on his [[disguise/military-officer]] outfit; leave his rifle. Pick up your pistol and the coin."
+        sources: [marrakesh-ludo-174, marrakesh-ludo-185]
+      - id: officer-save
+        do: "Save to slot 1 ([[disguise/military-officer|OFFICER]])"
+        save: officer
+      - id: peep-ground
+        at: "object/peep-hole#0"
+        marks: ["object/peep-hole#0", "object/peep-hole#4"]
+        do: Two peepholes on the ground floor
+        text: "Into the [[area/school|school]]. Look through the peephole in the south-east corner of the weapons room, under the alphabet poster, and the one in the north-east corner of the printing room, which looks into the [[area/detention-room]]. Each works from one side only."
+        sources: [marrakesh-ludo-177, marrakesh-hitmaps]
+      - id: peep-top
+        at: "object/peep-hole#3"
+        marks: ["object/peep-hole#1", "object/peep-hole#2", "object/peep-hole#3"]
+        do: Three peepholes upstairs
+        earns: [looking-through-walls]
+        text: "Upstairs, keeping out of [[target/reza-zaydan|Zaydan]]'s sight: the peephole on the west wall of the [[area/toilets]] between the mirrors, the one in the south-east corner of room 2B, and the one at the top of the blocked staircase, on the wall at the north side of the [[area/directors-office]]. The fifth pays [[challenge/looking-through-walls]]."
+        note: "The [[disguise/military-officer|officer]] outside the [[area/directors-office|director's office]] and the one at the computer room see through your outfit. You do not have to see anybody through a peephole for it to count (wiki)."
+        sources: [marrakesh-ludo-177, marrakesh-ludo-174, marrakesh-wiki-peepholes, marrakesh-hitmaps]
+      - id: shoe-shop
+        at: "item/coin#0"
+        do: Five coins in the shoe shop
+        text: "Out of the [[area/school|school]] and over to the [[area/shoe-shop]]. Take the five coins on the counter."
+        note: "The written route takes them as an [[disguise/elite-soldier]]; your [[disguise/military-officer|officer]] outfit has the same access there (ludo.guide part 173)."
+        sources: [marrakesh-ludo-176, marrakesh-ludo-173, marrakesh-hitmaps]
+      - id: gate
+        at: exit/west-bazaar-gates
+        do: To the West Gate
+        text: "Across the [[area/market-square]] to the [[exit/west-bazaar-gates|West Gate]]."
+      - id: market-save
+        do: "Save to slot 2 (MARKET)"
+        save: market
+      - id: vendor
+        at: exit/west-bazaar-gates
+        do: Three coins in the nook, the vendor's outfit
+        text: "A [[disguise/food-vendor|food vendor]] comes to smoke at the pipe that leads up to the [[pickup/west-bazaar-rooftops|West Bazaar rooftops]]. Between the shop there and the wall by the pipe is a nook: put a coin on the ground at its far end, one in the middle and one by the pipe. He follows them in; knock him out at the last one, put on the [[disguise/food-vendor]] outfit, then the [[disguise/military-officer|officer]]'s again. Pick up the three coins."
+        sources: [marrakesh-ludo-169, marrakesh-ludo-176]
+      - id: handyman
+        at: disguise/handyman
+        do: Card and handyman outfit on the rooftop
+        quicksave: true
+        text: "Up to the [[area/carpetshop-rooftop]]: take the [[item/courtyard-club-membership-card]] lying there, step over the short wall into the enclosed corner and put on the [[disguise/handyman]] outfit there, then the [[disguise/military-officer|officer]]'s again."
+        sources: [marrakesh-ludo-169, marrakesh-ludo-176, marrakesh-hitmaps]
+      - id: soda
+        at: "item/coin#1"
+        do: Two coins at the soda machine
+        text: "Down to [[area/courtyard|Courtyard]] Street and take the two coins by the soda machine. You hold ten now."
+        sources: [marrakesh-ludo-176, marrakesh-hitmaps]
+      - id: beggar
+        at: poi/fortune-teller
+        do: Five coins on the beggar's plate
+        earns: [begging-for-it]
+        text: "East to the west end of the [[area/electronics-street]], where [[npc/zaki-diab]] sits on the ground. Throw five coins onto his plate. He gets up and leaves, taking four; pick up the one he leaves behind."
+        note: "HITMAPS and the written route both say five coins; the wiki's text says four. Keep throwing until he stands up."
+        sources: [marrakesh-ludo-169, marrakesh-ludo-176, marrakesh-hitmaps, marrakesh-wiki-begging]
+      - id: teller
+        at: poi/fortune-tellers-hidden-stash
+        do: His shop, a coin, his outfit
+        earns: [a-tall-bald-stranger]
+        text: "Go ahead of him to his old shop at the west end of the [[area/lamp-street]]. Put a coin on the floor at the south end of the rack with the coloured cloth (or in the corner by the wastebasket) and stand by the container. He comes in, drops a weapon from his stash and goes for the coin: knock him out there, put him in the container and put on the [[disguise/fortune-teller]] outfit, then the [[disguise/military-officer|officer]]'s again. Pick up the coin."
+        sources: [marrakesh-ludo-169, marrakesh-ludo-176, marrakesh-hitmaps]
+      - id: rat-poison
+        at: "item/emetic-rat-poison#3"
+        do: Rat poison from the Courtyard Storeroom
+        text: "Take the [[item/emetic-rat-poison]] in the small storeroom ludo.guide calls the [[area/courtyard|Courtyard]] Storeroom, on the short street between [[area/courtyard|Courtyard]] Street and the café, near the soda machine."
+        sources: [marrakesh-ludo-176, marrakesh-hitmaps]
+      - id: fountain
+        do: Six coins into the café fountain
+        earns: [your-luck-is-running-out]
+        text: "Into the [[area/shisha-caf]] and throw your last six coins into its fountain."
+        note: "The count carries over from one playthrough to the next, so if you are short now, the rest can go in on any later visit."
+        sources: [marrakesh-ludo-176, marrakesh-wiki-fountain, marrakesh-peacock]
+      - id: vial
+        at: pickup/shisha-caf-restroom
+        do: The vial from the restroom pickup
+        text: "Show the card at the door of the [[area/sisha-sic-caf-courtyard|Courtyard Club]] and go into the restroom: the [[item/lethal-poison-vial]] waits in the toilet cistern ([[pickup/shisha-caf-restroom]])."
+        sources: [marrakesh-hitmaps, marrakesh-ludo-176]
+      - id: waiter
+        at: object/ice-machine
+        do: Ice machine, a waiter's outfit
+        quicksave: true
+        earns: [chameleon]
+        text: "Into the Staff Only room and switch on the [[object/ice-machine]] when nobody watches. Wait to the side; when a [[disguise/waiter|waiter]] comes in and the door closes, knock him out, hide him and put on the [[disguise/waiter]] outfit. Keep it on. It is the fourth missing outfit: [[challenge/chameleon]] pops."
+        note: "The Staff Only rooms are off limits to the [[disguise/military-officer|officer]] outfit (ludo.guide part 173), and switching the machine on is suspicious in any outfit but the [[disguise/waiter|waiter]]'s (HITMAPS): do it when nobody is in the room. One [[disguise/waiter|waiter]] at the back of the Staff Only area is an enforcer on Professional (ludo.guide part 170)."
+        sources: [marrakesh-ludo-170, marrakesh-ludo-173, marrakesh-ludo-176, marrakesh-hitmaps, marrakesh-peacock]
+      - id: protester
+        at: "object/water-bottle#2"
+        do: Rat poison into the protester's bottle
+        text: "Out of the café through the Staff Room's east door to the [[area/consulate-square]]. On its east side [[npc/protester|the protester]] shouts from a white van; his bottle stands at the back of the van. In the [[disguise/waiter|waiter]] outfit you may poison it openly (HITMAPS: suspicious in any other outfit): put the rat poison in."
+        sources: [marrakesh-ludo-176, marrakesh-wiki-public-sneaker]
+      - id: sneaker
+        do: Knock him out, into the container
+        earns: [public-sneaker]
+        text: "Go ahead to the [[area/consulate|consulate]]'s east parking area. In the corner behind the large truck stands a container. When he comes there to be sick, knock him out and put him in the container. Do not kill him: that fails it."
+        sources: [marrakesh-ludo-176, marrakesh-wiki-public-sneaker, marrakesh-peacock]
+      - id: plate
+        at: object/plate-of-food
+        do: Lethal poison on Zaydan's plate
+        quicksave: true
+        text: "Back to the small kitchen on the south side of the junction south of the square with the [[area/shoe-shop]], where a soldier keeps an eye on [[target/reza-zaydan|Zaydan]]'s plate. In the [[disguise/waiter|waiter]] outfit poisoning it is not suspicious: put the [[item/lethal-poison-vial]] on the [[object/plate-of-food]]."
+        sources: [marrakesh-hitmaps, marrakesh-ludo-183, marrakesh-ludo-184]
+      - id: radio
+        at: object/transistor-radio
+        do: Wake the waiter with the radio
+        text: "A [[disguise/waiter|waiter]] sleeps next to a radio in Plates Alley. Switch on the [[object/transistor-radio]]: he wakes up, takes the plate and carries it to the soldiers at the [[area/school|school]]. [[target/reza-zaydan|Zaydan]] eats and dies some minutes later; you need not watch."
+        note: "The written route follows the [[disguise/waiter|waiter]] to the soldiers to make sure he hands the plate over, and only then goes on. Do the same: nothing loud has happened in the market since the [[area/school|school]], so nothing should scare him off."
+        sources: [marrakesh-ludo-184, marrakesh-hitmaps]
+      - id: back-to-officer
+        at: object/ice-machine
+        do: The officer outfit back on
+        text: "Back to the Staff Only room of the café and put the [[disguise/military-officer|officer]]'s outfit on again."
+        sources: [marrakesh-ludo-176]
+      - id: well
+        do: Five bodies into the well
+        quicksave: true
+        earns: [wishing-well]
+        text: "Back past [[area/courtyard|Courtyard]] Street to the small [[area/courtyard|Courtyard]] with the well at its end. The written route finds four men of the printing crew and a soldier there, shoots the soldier and then the others before they can run, and drops all five into the well. Knocking people out works too: the game counts every body dropped into the well, five in one playthrough (game data). Then walk to the [[area/consulate|consulate]]."
+        note: "This comes after the plate on purpose: the shots set the area searching for a while, and the [[disguise/waiter|waiter]] with the plate must not be scared off before he hands it over."
+        unverified: "Two wells. The written route uses this one, where the printing crew stand (ludo.guide parts 162, 170, 176 and 178: \"Dump five bodies into the Well at the [[area/courtyard|Courtyard]]\"); HITMAPS marks the one on [[area/consulate|Consulate]] Street ([[poi/wishing-well]]) as the challenge well. No source says whether both count. Drop the first body and watch for the counter on screen; if none appears, load the quick save and do it at the [[poi/wishing-well]] instead, with five people from around there. Who stands here depends on the time: the printing crew walk the streets hanging posters."
+        sources: [marrakesh-ludo-176, marrakesh-ludo-178, marrakesh-ludo-170, marrakesh-ludo-162, marrakesh-hitmaps, marrakesh-wiki-well, marrakesh-peacock]
+      - id: consulate-save
+        do: "Save to slot 3 ([[area/consulate|CONSULATE]])"
+        save: consulate
+      - id: car-key
+        at: item/consulate-staff-car-key
+        do: The car keys from the staff office
+        text: "Into the [[area/consulate|consulate]] and to the staff office on the ground floor: take the [[item/consulate-staff-car-key]]."
+        sources: [marrakesh-ludo-179, marrakesh-hitmaps]
+      - id: konny
+        do: Konny's outfit in his office
+        quicksave: true
+        text: "In the north-east office [[npc/konny-engstrom|Konny]] waits with a guard nearby. Stand near the guard and wait for the wandering visitor; when the visitor turns to leave, drop your pistol and step outside. Once both have left, go in, knock out [[npc/konny-engstrom|Konny]], put him in the closet and put on the [[disguise/masseur]] outfit. When the guard comes back for the pistol, knock him out too and drag him behind the desk."
+        sources: [marrakesh-ludo-177, marrakesh-ludo-179]
+      - id: receptionist
+        at: intel/tablet-computer
+        do: Tablet, then the receptionist
+        text: "Read the [[intel/tablet-computer]] at the reception desk, then speak to the receptionist: she has [[target/claus-hugo-strandberg|Strandberg]] taken to the [[area/massage-room]]."
+        sources: [marrakesh-ludo-179, marrakesh-hitmaps]
+      - id: massage
+        at: poi/massage-table
+        do: Kill him on the massage table
+        text: "Up the south stairs to the top floor and into the [[area/massage-room]]. When he arrives, start the massage; when the game offers it, break his neck."
+        sources: [marrakesh-ludo-179, marrakesh-hitmaps]
+      - id: car
+        at: exit/consulate-car
+        do: Officer outfit back on, out in the staff car
+        earns: [floor-it]
+        text: "Down the lobby stairs and back to the north-east office for the [[disguise/military-officer|officer]]'s outfit, then down into the [[area/garage]] and drive off in the [[exit/consulate-car]]. If [[target/reza-zaydan|Zaydan]] has not eaten yet, wait by the car until his death is reported, then drive."
+        note: "[[challenge/floor-it|Floor It!]] also unlocks the [[unlock/consulate-parking-garage-start]]."
+        sources: [marrakesh-ludo-179, marrakesh-ludo-184, marrakesh-hitmaps]

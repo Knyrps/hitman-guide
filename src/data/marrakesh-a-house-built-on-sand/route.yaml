@@ -1,0 +1,340 @@
+# Route for the bonus mission "A House Built on Sand" (Marrakesh at night). Nobody has played it for this guide. Built on
+# 2026-12-18 from the synced profile (32 of 34 challenges open), the game's challenge definitions as kept by the Peacock project,
+# the Hitman wiki, HITMAPS node notes and one written guide (ludo.guide parts 196 to 203, machine-condensed, one author).
+# Planning notes that must not be lost:
+# - The night mission is its own location in the game data (LOCATION_MARRAKECH_NIGHT): its Versatile Assassin, the four
+#   universal kills, its Chameleon (7 outfits, only the Military Soldier counted so far) and its exits are separate from the
+#   day ones. Versatile Assassin and Chameleon keep their progress across playthroughs (scope "hit").
+# - License to Ill and Laughing Gas need both targets killed by the same set piece inside one playthrough; Pure Chemistry only
+#   counts when the blast comes within two seconds of Kong relighting the lamp (game data).
+# - Rooftop Rendezvous: the wiki says the carpet shop's rooftop, HITMAPS ties it to the rooftop of the meeting. Run 2 visits the
+#   meeting rooftop, Run 3 the carpet shop's; it is earned in Run 3.
+#   (Validation: ludo.guide lists it for the carpet-shop route of part 202, not for the meeting-rooftop route of part 201.)
+# - Validation 2026-12-18: exits follow the published routes again (Run 1 door near the well, Run 2 door on the street for
+#   Sneaking Away with a map crowbar); a rifle shot on a sleeping target counts for Sniper Assassin (game data checks only the
+#   weapon category); the handyman dying at the sabotaged phone is in the published route and harmless.
+# - There are no cameras on this mission (Hitman wiki, trivia).
+intro: >-
+  32 of the 34 challenges of this bonus mission are open: 58,000 XP in three runs. Run 1 is the suit-only rating on the
+  published route: [[npc/nimr-arif-bahar|the landlord]]'s invitation, [[target/kong-tuo-kwang|Kong]] drowned in the club's restroom and
+  [[target/matthieu-mendola|Mendola]] under the falling café sign, out through the [[exit/door-near-the-well]]. Run 2 is
+  [[challenge/sniper-assassin]]: four outfits, then from one save on the [[area/rooftop|meeting rooftop]] the gas lamp and the poisoned pipe as
+  branches, and on the main line both targets put to sleep by the pipe and shot with the rifle, out through the [[exit/door-on-the-street]]. Run 3 is the final sweep: the
+  last two outfits, the keys, and from one save the snails with the pool lights, the wire with the pay phone, and on the main
+  line the oil lamp with the crystal ball, out in the [[exit/delivery-truck]]. Location mastery is already 20. Skipped: the Elusive
+  Target The Entertainer (time-limited) and The Ataro Caliginosity, an escalation only a modded server offers; the official
+  night escalation, The Cheveyo Calibration, is already done.
+rules:
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings of Runs 1 and 2 and the exits need the mission end."
+  - "No cameras on this mission."
+  - "You own no wrench or screwdriver. Wrenches lie on the washing machine of the [[area/rooftop|meeting rooftop]] and in the club's restroom; a screwdriver lies in the maintenance room with the [[disguise/handyman|handyman]] outfit."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Assassin, Suit Only"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: "Hide [[target/kong-tuo-kwang|Kong]] and everyone you knock out. [[target/matthieu-mendola|Mendola]]'s death under the sign is an accident and may be found.", cameras: ok, clothes: "no", weapon: "rifle only for the sign", exit: "[[exit/door-near-the-well]]", alive: "nobody else is needed" }
+    goal: "The [[npc/nimr-arif-bahar|landlord]]'s invitation taken in the [[area/shoe-shop|Antiques Shop]], [[target/kong-tuo-kwang|Kong]] lured into the club's restroom with two coins and drowned, [[target/matthieu-mendola|Mendola]] killed by the café sign, shot down from the West Bazaar rooftops. The documents from his body, then out through the [[exit/door-near-the-well|door near the well]] with your crowbar, as the published route does."
+    rules:
+      - "Never change clothes. Knock people out, never kill them."
+      - "No cameras on this mission, so there is no evidence to destroy."
+    loadout:
+      start: start/consulate-plaza
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/coin, item/ica-titanium-crowbar]
+      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/rooftop]] agency pickup"
+      notes:
+        - "Coins for the Antiques Shop woman and for [[target/kong-tuo-kwang|Kong]]. The written route took a crowbar from a shop; yours opens the exit door and saves the detour."
+        - "The rifle only shoots the sign. It is the published route's choice; the pickup is on the West Bazaar rooftops, where you shoot from."
+    saves:
+      - { id: invitation, name: INVITATION, kind: hard, captures: "In your suit in front of the [[area/sisha-caf-courtyard|Courtyard Club]] with the [[npc/nimr-arif-bahar|landlord]]'s invitation, the [[npc/nimr-arif-bahar|landlord]] and the shop woman asleep in the shop's container, nobody has seen you, both targets alive." }
+      - { id: sign, name: SIGN, kind: save, captures: "On the West Bazaar rooftops with the rifle out, [[target/kong-tuo-kwang|Kong]] drowned and hidden in the restroom, nobody has seen you, [[target/matthieu-mendola|Mendola]] still walking." }
+    legs:
+      - id: start
+        at: start/consulate-plaza
+        do: Wait for the landlord outside the club
+        text: "Walk to the café and wait just outside the [[area/sisha-caf-courtyard|Courtyard Club]]. A man comes out and talks to the guards: [[npc/nimr-arif-bahar|the landlord]]. Listen until the story of the eviction starts; he then makes a call at the fountain and later walks to the [[area/shoe-shop|Antiques Shop]]."
+        sources: [marrakesh-ludo-199, marrakesh-hitmaps-ahbos]
+      - id: key
+        at: "item/antiques-shop-key#0"
+        do: The shop key from the counter
+        quicksave: true
+        text: "Go to the [[area/shoe-shop|Antiques Shop]]. A man sweeps outside; inside, a woman moves between the back corners and stops at the counter. South of the shop stands a [[object/forklift]]: when the woman is behind the counter, set off its alarm. The man goes to look; walk in, sneak to the counter and take the [[item/antiques-shop-key]]."
+        note: "The forklift alarm is suspicious in any outfit (HITMAPS): start it when nobody looks."
+        sources: [marrakesh-ludo-199, marrakesh-hitmaps-ahbos]
+      - id: landlord
+        do: The landlord in the back, his invitation
+        earns: [party-crasher]
+        text: "Open the back door with the key and hide behind the pallet and rugs in the south-west corner of the back area. When [[npc/nimr-arif-bahar|the landlord]] comes in through the back door and walks to the north end, knock him out from behind and put him in the container there. Take his [[item/shisha-caf-invitation]]."
+        sources: [marrakesh-ludo-199, marrakesh-ludo-200, marrakesh-hitmaps-ahbos]
+      - id: woman
+        do: The woman at the counter, through the door
+        text: "Put a coin on the floor a few feet from the door into the shop, take cover to the right and open the door. When the woman at the counter sees the coin and comes, grab her through the door, knock her out and put her in the container too. Pick up the coin."
+        sources: [marrakesh-ludo-200]
+      - id: invitation-save
+        do: "Save to slot 1 (INVITATION)"
+        save: invitation
+      - id: rent-due
+        do: Show the invitation at the club
+        earns: [mission-story-rent-due]
+        text: "Leave by the shop's front door, walk to the [[area/sisha-caf-courtyard|Courtyard Club]] and show the invitation to the bodyguards at the door."
+        sources: [marrakesh-ludo-200, marrakesh-peacock]
+      - id: kong
+        do: Two coins, Kong drowned in the restroom
+        quicksave: true
+        earns: [the-contractor, hold-my-hair, someone-could-hurt-themselves]
+        text: "Go to the club's restroom. Put a coin on the floor just outside its door and another in front of the toilet. After his phone call [[target/kong-tuo-kwang|Kong]] comes to the sink outside the restroom: take cover to the right of the door and open it. He picks up the first coin and sees the second; close the door when he stops, drown him in the toilet and put him in the container. Take your coins."
+        note: "The game files a drowning as an accident, so [[challenge/someone-could-hurt-themselves]] comes with [[challenge/hold-my-hair]]."
+        sources: [marrakesh-ludo-200, marrakesh-ludo-199, marrakesh-peacock]
+      - id: rifle
+        at: pickup/rooftop
+        do: Up the pipe to the rifle
+        text: "Out of the café, north to the pipe and up onto the West Bazaar rooftops. Take the briefcase from the [[pickup/rooftop]] pickup and the rifle out of it. Go to the north corner and look down at the café entrance."
+        sources: [marrakesh-ludo-200, marrakesh-hitmaps-ahbos]
+      - id: sign-save
+        do: "Save to slot 2 (SIGN)"
+        save: sign
+      - id: sign
+        aim: object/caf-sign
+        do: Shoot the F off the café sign
+        earns: [the-architect, dropping-the-f-bomb]
+        text: "When [[target/matthieu-mendola|Mendola]] stops under the lit sign over the café entrance, shoot the F of the [[object/caf-sign]]. It falls and kills him. Drop the rifle and climb down."
+        note: "An accident: his body may be found without costing the rating."
+        sources: [marrakesh-ludo-200, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: documents
+        do: The documents from his body
+        earns: [the-real-deal]
+        text: "Go near the café entrance, wait until the crowd has calmed down, and pick up the [[item/documents]] by his body."
+        sources: [marrakesh-ludo-200]
+      - id: exit
+        at: exit/door-near-the-well
+        do: Out through the door near the well
+        earns: [silent-assassin-suit-only, silent-assassin, suit-only]
+        text: "Walk to the [[area/courtyard]] with the well and open the [[exit/door-near-the-well]] with the [[item/ica-titanium-crowbar]] when nobody looks."
+        note: "This is the published route's exit (\"Go to the [[area/courtyard|Courtyard]] to leave the mission\"; it lists [[challenge/break-out]] among its challenges), which is already yours; the other crowbar door, for [[challenge/sneaking-away]], is the exit of Run 2, where the published sniper route uses it."
+        sources: [marrakesh-ludo-200, marrakesh-ludo-201, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+
+  - id: run-2
+    title: "Run 2: Sniper Assassin and the [[area/rooftop|meeting rooftop]]"
+    scope: m20
+    status: { kills: "Kill only the two targets: knock everyone else out.", seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: "on the main line, the sniper rifle for both targets; the branches use the lamp and the pipe", exit: "[[exit/door-on-the-street]]", alive: "both targets until the branches are loaded away" }
+    goal: "[[disguise/bodyguard]], [[disguise/food-vendor]], [[disguise/shopkeeper]] and [[disguise/waiter]] on the way, the [[area/rooftop|meeting rooftop]] cleared, then one save. Branches: the gas lamp for [[challenge/laughing-gas]] and lethal poison in the pipe for [[challenge/license-to-ill]]. Main line: sedative in the pipe, both targets asleep, one rifle shot each, in the [[disguise/bodyguard|bodyguard]]'s suit for [[challenge/escort-service]], out through the [[exit/door-on-the-street]] for [[challenge/sneaking-away]]."
+    rules:
+      - "On the main line both target kills with the rifle; a rifle shot on a target who is asleep counts like any other (game data: only the weapon's category is checked). The rating fails if anyone spots you, if anyone but a target witnesses a kill, or if anyone else dies. Found bodies, a found sleeping target included, cost nothing (game data); but a target who is woken runs off, so do not let either be found."
+      - "Each branch is loaded away before the main line, so its kills never count against the rating."
+    loadout:
+      start: start/consulate-plaza
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/sedative-poison-vial, item/lethal-poison-vial]
+      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/rooftop]] agency pickup"
+      notes:
+        - "This is the loadout the written route names for this run. Coins, scissors and the wrench come from the map."
+    saves:
+      - { id: meeting, name: MEETING, kind: hard, captures: "On the [[area/rooftop|meeting rooftop]] in the [[disguise/bodyguard]] outfit with the walkie-talkie and a wrench, the [[area/rooftop|rooftop]]'s [[disguise/bodyguard|bodyguard]] and [[disguise/waiter|waiter]] asleep in containers, both vials unused, nobody has seen you, both targets alive and apart." }
+    legs:
+      - id: bodyguards
+        at: intel/bad-snail
+        do: Two bodyguards at the well
+        quicksave: true
+        earns: [suit-up]
+        text: "Run to the [[area/courtyard]] with the well. Two of [[target/kong-tuo-kwang|Kong]]'s bodyguards are there, one sick in a corner and one watching him. Knock out the sick one from behind and put him in the container, leaving his gun on the ground. Take the [[item/scissors]] nearby, hide behind the well and throw them at the gun; when the other comes to look, knock him out too. Put on a [[disguise/bodyguard]] outfit and take the [[item/coin|coins]] lying nearby."
+        sources: [marrakesh-ludo-198, marrakesh-ludo-200, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: vendor
+        at: exit/west-bazaar-gates
+        do: Food vendor in the nook at the West Gate
+        text: "To the [[exit/west-bazaar-gates|West Gate]]. The [[disguise/food-vendor|food vendor]] who smokes there stops at the pipe up to the West Bazaar rooftops. In the nook between the shop and the wall by the pipe put a coin at the far end, one in the middle and one by the pipe; knock him out at the last one, put on the [[disguise/food-vendor]] outfit, then the [[disguise/bodyguard|bodyguard]]'s again. Take the coins."
+        sources: [marrakesh-ludo-197, marrakesh-ludo-200]
+      - id: shopkeeper
+        at: disguise/shopkeeper
+        do: Shopkeeper robe in the white trailer
+        text: "To the [[area/consulate-square]]: in the large white trailer put on the [[disguise/shopkeeper]] robe, then the [[disguise/bodyguard|bodyguard]]'s again."
+        sources: [marrakesh-ludo-197, marrakesh-ludo-200, marrakesh-hitmaps-ahbos]
+      - id: rooftop
+        at: poi/kong-and-mendola-meeting-spot
+        do: Clear the meeting rooftop, waiter outfit
+        quicksave: true
+        text: "Up through the north-east shop onto the [[area/rooftop|Lamp Store Rooftop]]. From its north-east part throw the [[item/scissors]] at the base of the container in the north-west part: the [[disguise/bodyguard|bodyguard]] from the south-west comes. Knock him out, put him in the container and take his [[item/walkie-talkie]]. Lure the [[disguise/waiter|waiter]] the same way with the [[item/wrench]] from the washing machine, knock him out, hide him, and put on the [[disguise/waiter]] outfit, then the [[disguise/bodyguard|bodyguard]]'s again. Keep the wrench."
+        note: "The written route speaks of three people up here but names only the [[disguise/bodyguard|bodyguard]] and the [[disguise/waiter|waiter]]. If a third person can see you, put them to sleep the same way before you save."
+        sources: [marrakesh-ludo-200, marrakesh-ludo-201, marrakesh-ludo-198, marrakesh-hitmaps-ahbos]
+      - id: meeting-save
+        do: "Save to slot 1 (MEETING)"
+        save: meeting
+      - id: lamp-prep
+        at: object/gas-heater-lamp
+        do: "Branch: wrench on the gas lamp, [[target/matthieu-mendola|Mendola]] escorted up"
+        earns: [mission-story-waiting-for-the-man]
+        text: "Sabotage the [[object/gas-heater-lamp]] in the south-west part of the [[area/rooftop|rooftop]] with the wrench. Go down to the streets, find [[target/matthieu-mendola|Mendola]], talk to him and walk him to the north-east shop. He goes up to the meeting."
+        sources: [marrakesh-ludo-201, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: lamp
+        aim: object/gas-heater-lamp
+        do: "Branch: call Kong, shoot the lamp from the West Bazaar rooftops"
+        earns: [laughing-gas]
+        text: "Up on the [[area/rooftop|rooftop]] again, call [[target/kong-tuo-kwang|Kong]] with the walkie-talkie. While he comes, go down to the West Gate, climb the pipe to the West Bazaar rooftops, take the rifle from the [[pickup/rooftop]] pickup and climb to a higher roof from where you see the lamp. After they greet each other they walk to a table: shoot the top of the lamp's base as they come close. Watch the popups, then load slot 1."
+        sources: [marrakesh-ludo-201, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: pipe-lethal
+        load: meeting
+        at: "object/shisha-pipe#10"
+        do: "Branch: lethal poison in their pipe"
+        earns: [license-to-ill, tasteless-traceless]
+        text: "Put the [[item/lethal-poison-vial]] into the [[object/shisha-pipe]] by the meeting table. Fetch [[target/matthieu-mendola|Mendola]] from the streets and walk him up, call [[target/kong-tuo-kwang|Kong]] on the walkie-talkie and walk away from the building. After their talk they smoke and die. Watch the popups, then load slot 1."
+        sources: [marrakesh-ludo-201, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: pipe-sedative
+        load: meeting
+        at: "object/shisha-pipe#10"
+        do: Sedative in the pipe
+        text: "Main line. Put the [[item/sedative-poison-vial]] into the same pipe."
+        sources: [marrakesh-ludo-201]
+      - id: case
+        at: pickup/rooftop
+        do: The rifle case to the stairs
+        quicksave: true
+        text: "Down, up the pipe at the West Gate to the West Bazaar rooftops and take the briefcase. You cannot climb down holding it: throw it down near the West Gate when nobody is around, climb down and pick it up. Back up to the [[area/rooftop|meeting rooftop]] and down the north-west stairs; put the case down at the first corner."
+        sources: [marrakesh-ludo-201, marrakesh-hitmaps-ahbos]
+      - id: escort
+        do: Walk Mendola up, call Kong
+        text: "Find [[target/matthieu-mendola|Mendola]] in the streets and walk him to the meeting. Call [[target/kong-tuo-kwang|Kong]] with the walkie-talkie and wait in the north-west stairwell. When Kong and his [[disguise/bodyguard|bodyguard]] arrive in the south-east part, go to the top of the north-east stairs, lure the [[disguise/bodyguard|bodyguard]] with a thrown object as before, knock him out and put him in the container."
+        sources: [marrakesh-ludo-201]
+      - id: asleep
+        do: Both asleep at the pipe
+        text: "Wait until [[target/kong-tuo-kwang|Kong]] has been handed the documents. Both smoke the pipe and fall asleep. Drag them away from the pipe and apart from each other."
+        note: "If one sees the other fall, a body-found mark can come up. For [[challenge/sniper-assassin]] that costs nothing (the game data has no body condition); the written route adds that it goes away once both are dead."
+        sources: [marrakesh-ludo-201]
+      - id: shots
+        do: One rifle shot each, in the bodyguard's suit
+        earns: [escort-service]
+        text: "Take the rifle out of the case, stand a few feet from one of them and shoot him in the head; then the other. Put both bodies in a container so nobody raises the alarm. You wear the [[disguise/bodyguard]] outfit for [[target/matthieu-mendola|Mendola]]'s shot, which pays [[challenge/escort-service]]."
+        sources: [marrakesh-ludo-201, marrakesh-peacock]
+      - id: crowbar
+        at: "item/crowbar#1"
+        do: Documents, a crowbar on the way
+        text: "Take the [[item/documents]] and leave the [[area/rooftop|rooftop]]. Walk south-east past the [[area/shoe-shop|Antiques Shop]] and pick up the [[item/crowbar]] HITMAPS shows just west of the exit door."
+        note: "Your own crowbar would need a gear slot, and both hold the vials. The written route takes a map crowbar early (\"get a Crowbar from a shop\"); this one lies next to the door, so you do not walk round with it."
+        sources: [marrakesh-ludo-200, marrakesh-ludo-201, marrakesh-hitmaps-ahbos]
+      - id: exit
+        at: exit/door-on-the-street
+        do: Out through the door on the street
+        earns: [sniper-assassin, sneaking-away]
+        text: "Open the [[exit/door-on-the-street]] south of the [[area/school-entrance|school]] with the crowbar when nobody looks."
+        note: "The published sniper route leaves here: \"proceed to the Exit near the School\", listing [[challenge/sneaking-away]] (requires a crowbar). Counts one step on the cross-map [[challenge/sniper-assassin]] tiers."
+        sources: [marrakesh-ludo-201, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+
+  - id: run-3
+    title: "Run 3: Final sweep"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/delivery-truck]]", alive: "both targets until the branch kills; on the main line [[target/kong-tuo-kwang|Kong]] until the lamp and [[target/matthieu-mendola|Mendola]] until the reading" }
+    goal: "The [[disguise/handyman|handyman]]'s and the [[disguise/fortune-teller|fortune teller]]'s outfits, the bodyguards' note, the [[area/carpetshop-rooftop|carpet-shop rooftop]] and its key, the back door into the club, the truck key: then from one save, the snails with the pool lights, the wire with the pay phone, and on the main line the oil lamp and the crystal ball, out in the [[exit/delivery-truck|delivery truck]]."
+    rules:
+      - "Nothing is rated. Quick save before the marked steps."
+      - "[[challenge/chameleon]] pops with the [[disguise/fortune-teller]] outfit only if Run 2 gave you the other four; [[challenge/versatile-assassin]] pops with the wire, its other parts come from Runs 1 and 2 (the game keeps them across playthroughs)."
+    loadout:
+      start: start/consulate-plaza
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/fiber-wire, item/lethal-poison-vial]
+      smuggle: null
+      notes:
+        - "The wire for [[challenge/piano-man]], the vial for the snails. Coins, the wrench and the screwdriver come from the map."
+    saves:
+      - { id: hub, name: HUB, kind: hard, captures: "In the [[disguise/waiter]] outfit in the [[area/sisha-caf-courtyard|Courtyard Club]], with the [[item/shisha-caf-key|shisha café key]], the [[item/delivery-truck-key|delivery truck key]], a wrench, the screwdriver, coins, the wire and the unused vial. The [[disguise/handyman|handyman]] and [[disguise/fortune-teller|fortune teller]] outfits worn once and left where you took them; both targets alive on their rounds." }
+    legs:
+      - id: note
+        at: intel/note-from-kongs-bodyguard
+        do: Read the bodyguard's note, take coins
+        text: "Take a few [[item/coin|coins]] on the way. Read the [[intel/note-from-kongs-bodyguard]] at the Staff Only door: the [[disguise/bodyguard|bodyguard]] who went carpet shopping has the key to the club's back door."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos]
+      - id: maintenance-key
+        at: item/maintenance-room-key
+        do: The maintenance room key
+        text: "At the north end of Cafe Street (East) a [[disguise/handyman|handyman]] works on a pay phone. Take the [[item/maintenance-room-key]] lying next to him."
+        sources: [marrakesh-ludo-202, marrakesh-ludo-197, marrakesh-hitmaps-ahbos]
+      - id: handyman
+        at: disguise/handyman
+        do: Handyman outfit and screwdriver
+        text: "To the maintenance room on Plates Street: put on the [[disguise/handyman]] outfit there and take the [[item/screwdriver]]. Back into your suit."
+        sources: [marrakesh-ludo-202, marrakesh-ludo-197, marrakesh-hitmaps-ahbos]
+      - id: teller
+        at: object/sit-down-as-fortune-teller
+        do: Fusebox, the fortune teller's outfit
+        quicksave: true
+        earns: [didnt-see-that-coming-did-you, chameleon]
+        text: "To the [[disguise/fortune-teller|fortune teller]]'s shop at the north end of Cafe Street (West). A woman vendor walks into the nook beside it now and then: lure her with a coin, knock her out and put her in the container there. Turn off the fusebox in the nook and step out; when [[npc/zaki-diab]] comes to look, knock him out, hide him and put on the [[disguise/fortune-teller]] outfit. Turn the fusebox on again. Back into your suit; leave his outfit here."
+        sources: [marrakesh-ludo-197, marrakesh-ludo-203, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: carpet-roof
+        at: area/carpetshop-rooftop
+        do: Carpet-shop rooftop, the club key
+        quicksave: true
+        earns: [rooftop-rendezvous]
+        text: "Up the pipe at the West Gate to the West Bazaar rooftops and on to the [[area/carpetshop-rooftop]]. On the upper roof throw a coin near a chair to draw one guard off; knock out the other, then the first as he picks up the coin. Hide both in a container and take the [[item/shisha-caf-key]] one of them carries."
+        note: "If [[challenge/rooftop-rendezvous]] already came on the [[area/rooftop|meeting rooftop]] in Run 2, nothing is lost here: you need the key anyway."
+        sources: [marrakesh-ludo-202, marrakesh-ludo-199, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: back-door
+        do: In through the Staff Only door
+        earns: [mission-story-gone-shopping]
+        text: "Back to the café and open the Staff Only door of the [[area/sisha-caf-courtyard|Courtyard Club]] with the key. Take the [[disguise/waiter]] outfit from the locker inside and put it on."
+        sources: [marrakesh-ludo-202, marrakesh-ludo-198, marrakesh-peacock]
+      - id: truck-key
+        at: item/delivery-truck-key
+        do: The delivery truck key
+        text: "Take the [[item/delivery-truck-key]] (HITMAPS marks it east of the café)."
+        note: "HITMAPS has the key at this spot; the written route takes it at the end without saying where. The truck stands on the [[area/consulate-square]]."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos]
+      - id: wrench
+        at: "item/wrench#5"
+        do: A wrench from the club
+        text: "Take the [[item/wrench]] in the club, near the restroom."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos]
+      - id: hub-save
+        do: "Save to slot 1 (HUB)"
+        save: hub
+      - id: snails
+        at: "object/snail-stand#2"
+        do: "Branch: lethal poison on the snail samples"
+        text: "Go to the snail stand just east of the café and wait for [[target/matthieu-mendola|Mendola]] to come to the [[disguise/food-vendor|food vendor]] there. When he has walked on, put the [[item/lethal-poison-vial]] on the [[object/snail-stand|snail samples]]; in the [[disguise/waiter|waiter]] outfit that is not suspicious. He eats them on his next visit."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos]
+      - id: pool
+        at: object/winch
+        do: "Branch: pool overflowing, lights down on Kong"
+        earns: [electric-boogie, snailed-it]
+        text: "Back into the club. Behind the bar use the panel that raises the water level: the [[object/reflection-pool]] overflows. Go into the restroom, climb the pipe to the [[object/winch]] and wait for [[target/kong-tuo-kwang|Kong]] to stop by the pool. Lower the [[object/caf-lights]]: they kill him and his [[disguise/bodyguard|bodyguard]]. Wait for [[target/matthieu-mendola|Mendola]] to eat the snails. Watch the popups, then load slot 1."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: wire
+        load: hub
+        do: "Branch: two coins, the wire in the restroom"
+        earns: [piano-man, versatile-assassin]
+        text: "Put a coin outside the club's restroom door and one in front of the toilet, as in Run 1. When [[target/kong-tuo-kwang|Kong]] has come in after the coins, garrote him with the [[item/fiber-wire]] and hide him in the container. [[challenge/versatile-assassin]] pops if Runs 1 and 2 gave you the drowning, the accident and the poison."
+        sources: [marrakesh-ludo-203, marrakesh-ludo-200, marrakesh-peacock]
+      - id: phone
+        at: "object/phonebooth#8"
+        do: "Branch: [[target/matthieu-mendola|Mendola]] and the sabotaged pay phone"
+        quicksave: true
+        earns: [phony-call]
+        text: "Fetch the [[disguise/handyman]] outfit from the maintenance room and put it on. Go into the coffee shop where [[area/vase-street|Vase Street]] meets the [[area/electronics-street]] and turn off the fusebox on its west wall: the [[disguise/handyman|handyman]] at the pay phone goes to fix it. Sabotage the [[object/phonebooth|pay phone]] at the north end of Cafe Street (East) with the screwdriver. When [[target/matthieu-mendola|Mendola]] comes to use it, it kills him. Watch the popups, then load slot 1."
+        note: "The written route: \"Sabotage the Pay Phone. The [[disguise/handyman|Handyman]] will attempt to fix it and die.\" Then, later: \"Matthieu will be killed by the Phone\". So the [[disguise/handyman|handyman]] usually dies there first; nothing here is rated, and the phone still kills [[target/matthieu-mendola|Mendola]] on his next call. If [[target/matthieu-mendola|Mendola]] uses it and lives, sabotage it again with the screwdriver."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: oil-lamp
+        load: hub
+        at: object/oil-lamp
+        do: Oil lamp off, gas valve open
+        earns: [pure-chemistry]
+        text: "Main line. When [[target/kong-tuo-kwang|Kong]] is on the far side of the club, go into the room next to the restroom, turn off the [[object/oil-lamp]] and open the [[object/gas-valve]] beside it with the wrench. Leave. He comes to relight the lamp and it blows up."
+        note: "The game counts it only if the blast follows his relighting within two seconds, which is what this trap does. If he dies some other way, load slot 1."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: reading
+        at: object/sit-down-as-fortune-teller
+        do: Fortune teller again, Mendola to a reading
+        earns: [mission-story-the-future-foretold]
+        text: "To the [[disguise/fortune-teller|fortune teller]]'s shop and into the [[disguise/fortune-teller]] outfit again. Overcharge the [[object/fog-machine]] on the floor, sit in the chair and answer the current client so that he leaves. Then go out, find [[target/matthieu-mendola|Mendola]] and bring him back for a reading."
+        sources: [marrakesh-ludo-203, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: crystal
+        at: object/sit-down-as-fortune-teller
+        do: Kill the client with the crystal ball
+        earns: [crystal-balls]
+        text: "When he starts talking, choose to kill the client: the crystal ball kills him behind the fog. Hide him in the closet nearby and take the [[item/documents]]."
+        sources: [marrakesh-ludo-203, marrakesh-hitmaps-ahbos, marrakesh-peacock]
+      - id: truck
+        at: exit/delivery-truck
+        do: Out in the delivery truck
+        earns: [truck-off]
+        text: "Walk to the [[area/consulate-square]] and drive off in the [[exit/delivery-truck]]."
+        sources: [marrakesh-ludo-202, marrakesh-hitmaps-ahbos]
