@@ -1,0 +1,212 @@
+# Route for the three Sapienza escalations of the official game. Nobody has played them for this guide. Built on 2026-12-18.
+# Rules: every level's targets, required weapons and outfits and complications were read from the contract files as kept by the
+# Peacock project (folders ARTEMISIA = The Szilassi Darkness, BEGONIA = The Eccleston Illumination, CHRYSANTEMUM = The Gladwyn
+# Simulacrum; names from Peacock's static/EscalationCodenames.json). Wording and routes from the Hitman wiki page of each.
+# Scope: Sapienza has more escalations in HITMAN (2016); the Hitman wiki lists only these three as also available in HITMAN 2
+# and 3, and the synced profile shows a level for exactly these three (all on level 1). The other eleven, and three that exist
+# only on a modded server, are skipped.
+# Escalations cannot be saved, so no run here has a save, a load or a quick save.
+intro: >-
+  Three escalation contracts on the map of World of Tomorrow, easiest first: [[challenge/the-szilassi-darkness]] (two rifle
+  shots from the [[start/ica-safe-house|safe house]] roof), [[challenge/the-gladwyn-simulacrum]] (three men in the villa, any method) and
+  [[challenge/the-eccleston-illumination]] (biolab guards, a laptop, and at last a katana in the [[disguise/plague-doctor|Plague Doctor]] outfit). Five
+  levels each, one feat of 4,000 XP per contract, 12,000 XP in all, and a step each on the cross-map escalation tiers.
+  Skipped: the eleven other Sapienza escalations of HITMAN (2016), among them The Hamartia Compulsion and The Scorpio
+  Directive, and three that only a modded server offers. The wiki lists only these three for HITMAN 2 and 3, and your profile
+  shows a level for exactly these three.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
+  - "Every level ends at an exit. You choose start and gear again on every level; your Sapienza mastery is 20, so every start and pickup is available."
+  - "The map is World of Tomorrow with its usual people: Caruso and De Santis walk their rounds but are not targets."
+  - "The profile shows all three contracts on level 1."
+runs:
+  - id: run-1
+    title: "Escalation 1: The Szilassi Darkness"
+    scope: m20
+    status: { kills: "Kill only the targets.", seen: ok, bodies: "Hide [[target/alberto-genovesi|Genovesi]] from the other tower guard.", cameras: ok, clothes: ok, weapon: "sniper rifle for every target", exit: "[[exit/harbor-boat]]", alive: "the fisherman next to Noce" }
+    goal: "Every level from the same place: the back of the [[start/ica-safe-house|safe house]], on the roof with the solar panels. [[target/alberto-genovesi]] on the watchtower by the [[area/car-crash-site|car crash site]], from level 2 [[target/sebastiano-noce]] on the harbour pier. The [[exit/harbor-boat|speedboat]] at the harbour is the nearest exit."
+    rules:
+      - "Level 1: eliminate [[target/alberto-genovesi]] with a sniper rifle, any disguise."
+      - "Level 2 adds [[target/sebastiano-noce]], same method."
+      - "Level 3 adds Speedy Exit: the speedboats are the only exits."
+      - "Level 4 adds Wild Card: both kills must be headshots with the rifle."
+      - "Level 5 adds Rapid Elimination Streak: after the first kill the second must follow within 30 seconds."
+    loadout:
+      start: start/ica-safe-house
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/coin, item/lockpick-mk-iii]
+      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/ica-safe-house]] agency pickup"
+      notes:
+        - "No rifle lies on the map; it must come in. The pickup is in the apartment you start in."
+    legs:
+      - id: l1
+        at: pickup/ica-safe-house
+        do: "Level 1: Genovesi from the safe house roof"
+        text: "Take the rifle, go to the back of the [[start/ica-safe-house|safe house]] onto the roof with the solar panels and find the watchtower by the [[area/car-crash-site|car crash site]]. Shoot [[target/alberto-genovesi|Genovesi]] when he has walked down the stairs inside, out of sight of the other guard at the top."
+        sources: [sapienza-esc-wiki-szilassi, sapienza-esc-peacock]
+      - id: l1-exit
+        at: exit/harbor-boat
+        do: "Level 1: leave"
+        text: "Down through the town to the harbour [[exit/harbor-boat|speedboat]]."
+        sources: [sapienza-esc-wiki-szilassi]
+      - id: l2
+        aim: exit/harbor-boat
+        do: "Level 2: Noce into the water"
+        text: "Same roof. [[target/sebastiano-noce|Noce]] stands at the back of the pier by the [[exit/harbor-boat|speedboat]]; shot there he falls into the water. First shoot the ground behind the other fisherman so he looks away, and mind the woman on the harbour. Then [[target/alberto-genovesi|Genovesi]] as on level 1. Either order works."
+        sources: [sapienza-esc-wiki-szilassi]
+      - id: l2-exit
+        at: exit/harbor-boat
+        do: "Level 2: leave"
+        sources: [sapienza-esc-wiki-szilassi]
+      - id: l3
+        do: "Level 3: the same, speedboats only"
+        text: "As level 2. The harbour boat is the quickest of the two speedboats from the [[start/ica-safe-house|safe house]]."
+        sources: [sapienza-esc-wiki-szilassi, sapienza-esc-peacock]
+      - id: l3-exit
+        at: exit/harbor-boat
+        do: "Level 3: leave by the harbour speedboat"
+        sources: [sapienza-esc-wiki-szilassi]
+      - id: l4
+        do: "Level 4: headshots only"
+        text: "As level 3, every kill a headshot. Wait for each man to stand still."
+        sources: [sapienza-esc-wiki-szilassi, sapienza-esc-peacock]
+      - id: l4-exit
+        at: exit/harbor-boat
+        do: "Level 4: leave by the harbour speedboat"
+        sources: [sapienza-esc-wiki-szilassi]
+      - id: l5
+        do: "Level 5: 30 seconds between the shots"
+        earns: [the-szilassi-darkness]
+        text: "Wait until [[target/alberto-genovesi|Genovesi]] puts his phone away and starts down the stairs; then shoot [[target/sebastiano-noce|Noce]] in the head and turn to the tower for the second headshot. The feat comes at the exit."
+        sources: [sapienza-esc-wiki-szilassi, sapienza-esc-peacock]
+      - id: l5-exit
+        at: exit/harbor-boat
+        do: "Level 5: leave by the harbour speedboat"
+        sources: [sapienza-esc-wiki-szilassi]
+
+  - id: run-2
+    title: "Escalation 2: The Gladwyn Simulacrum"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/seaplane]]", alive: "every target until its level's step" }
+    goal: "A [[disguise/gardener|gardener]], then a guard in the [[area/observatory|observatory]], then the golf coach. Any method, any outfit; the last two levels add 30 seconds between kills and landmines."
+    rules:
+      - "Level 1: eliminate [[target/filiberto-nucci]], any method, any disguise."
+      - "Level 2 adds [[target/alexis-caso]]."
+      - "Level 3 adds [[target/roberto-vargas]]."
+      - "Level 4 adds Rapid Elimination Streak: after the first kill the next must follow within 30 seconds; the clock stops when all are dead."
+      - "Level 5 adds Extreme Security: landmines in the villa [[area/garden|garden]], the outside paths and the [[area/ruins|ruins]]. The disarm device lies in the safe of the security room on the villa's top floor."
+    loadout:
+      start: start/undercover-in-mansion-garden
+      suit: "Start disguise: [[disguise/gardener]]"
+      pistol: item/ica19-silverballer
+      gear: [item/lockpick-mk-iii, item/emetic-poison-vial]
+      smuggle: null
+      notes:
+        - "The wiki's fastest start for [[target/filiberto-nucci|Nucci]]. Caruso, his guards and some gardeners see through the outfit; the wiki's alternative is the [[disguise/delivery-man]] outfit from the [[area/car-crash-site|car crash site]] and the watchtower into the villa."
+        - "The emetic vial is for [[target/roberto-vargas|Vargas]]' water on levels 4 and 5; the lockpick opens the safe on level 5."
+    legs:
+      - id: l1
+        do: "Level 1: Nucci over the railing"
+        text: "He strolls round the west side of the [[area/garden|garden]] and leans on a balcony railing to smoke. Push him over."
+        note: "The wiki's other way: shoot or wrench the lawn mower nearby to make it leak, and shoot it when he stands beside it."
+        sources: [sapienza-esc-wiki-gladwyn, sapienza-esc-peacock]
+      - id: l1-exit
+        at: exit/seaplane
+        do: "Level 1: leave"
+        text: "Down the [[area/observatory|observatory]] stairs and through the cave to the [[exit/seaplane]], or any other exit."
+        sources: [sapienza-ludo-117]
+      - id: l2
+        do: "Level 2: Caso alone in the observatory"
+        text: "[[target/filiberto-nucci|Nucci]] as before. [[target/alexis-caso|Caso]] goes in and out of the [[area/observatory]] on his own: climb in through the open bathroom window next to the locked door and take him inside. A camera hangs by that window: shoot it, or destroy a recorder first."
+        sources: [sapienza-esc-wiki-gladwyn]
+      - id: l2-exit
+        at: exit/seaplane
+        do: "Level 2: leave"
+      - id: l3
+        at: "object/water-bottle#0"
+        do: "Level 3: Vargas at the pool or the cliff"
+        text: "[[target/filiberto-nucci|Nucci]] and Caso as before. [[target/roberto-vargas|Vargas]] either joins Caruso's golf or goes straight to the cliff above the pier to phone De Santis, next to a guard, and walks round the pool where his water bottle stands. Poison the bottle, or deal with the guard at the cliff and kill him there alone."
+        sources: [sapienza-esc-wiki-gladwyn, sapienza-hitmaps]
+      - id: l3-exit
+        at: exit/seaplane
+        do: "Level 3: leave"
+      - id: l4
+        do: "Level 4: bring them together, then 30 seconds"
+        text: "The clock starts with the first kill, so prepare first. Put the [[item/emetic-poison-vial]] in [[target/roberto-vargas|Vargas]]' water: he goes to De Santis' bathroom, right by the corridor where [[target/alexis-caso|Caso]] walks alone. Knock out [[target/filiberto-nucci|Nucci]] and Caso beforehand and hide them close by, then kill the three one after another."
+        unverified: "The wiki's plan for two targets; with three, whether each kill restarts the 30 seconds or all must fall inside one window is not stated. Kill them back to back to be safe."
+        sources: [sapienza-esc-wiki-gladwyn, sapienza-esc-peacock]
+      - id: l4-exit
+        at: exit/seaplane
+        do: "Level 4: leave"
+      - id: l5
+        at: "object/destroy-evidence#0"
+        do: "Level 5: disarm device first, then as level 4"
+        earns: [the-gladwyn-simulacrum]
+        text: "Pick the safe in the security room on the villa's top floor (the room with the recorder) and equip the disarm device; or walk round the mines, which show in Instinct. Then the three as on level 4. The feat comes at the exit."
+        sources: [sapienza-esc-wiki-gladwyn, sapienza-esc-peacock]
+      - id: l5-exit
+        at: exit/seaplane
+        do: "Level 5: leave"
+
+  - id: run-3
+    title: "Escalation 3: The Eccleston Illumination"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: "Hide each target in the box by the generator.", cameras: ok, clothes: "[[disguise/lab-technician|Lab Technician]] for [[target/indro-pagnotto|Pagnotto]]; [[disguise/plague-doctor|Plague Doctor]] on level 5", weapon: "any until level 3; golf ball and knife on level 4; katana on level 5", exit: "[[exit/seaplane]]", alive: "every target until its level's step" }
+    goal: "Two biolab guards on the roof of the field lab, lured by its generator, and a laptop in the lab to hack for 20 seconds. Level 4 wants your own explosive golf ball and the amputation knife, level 5 the katana from the [[area/attic|attic]] in the [[disguise/plague-doctor|Plague Doctor]] outfit."
+    rules:
+      - "Level 1: eliminate [[target/indro-pagnotto]], any method, in the [[disguise/lab-technician]] outfit."
+      - "Level 2 adds Data Extraction: hack the laptop in the lab for 20 seconds; suspicious in any outfit."
+      - "Level 3 adds [[target/betoldo-velardo]], any method, any disguise."
+      - "Level 4 changes the methods: [[target/indro-pagnotto|Pagnotto]] with an explosive golf ball (still as [[disguise/lab-technician|Lab Technician]]), [[target/betoldo-velardo|Velardo]] with the amputation knife."
+      - "Level 5 adds Katana Plague: both with the katana while dressed as the [[disguise/plague-doctor]]; the katana may only be carried in that outfit. Two more guards stand by the generator and walk the roof."
+    loadout:
+      start: start/undercover-in-field-lab
+      suit: "Start disguise: [[disguise/lab-technician]]"
+      pistol: item/ica19-silverballer
+      gear: [item/explosive-golf-ball, item/lockpick-mk-iii]
+      smuggle: null
+      notes:
+        - "This start puts you next to the laptop and in the outfit the contract asks for. The wiki names it the easiest for the laptop."
+        - "Your own [[item/explosive-golf-ball]] saves the walk to the [[start/ica-safe-house|safe house]] on level 4; on the other levels the slot is free."
+    legs:
+      - id: l1
+        do: "Level 1: the generator on the roof"
+        text: "Go up to the roof of the field lab and turn off the generator when the second guard is not with [[target/indro-pagnotto|Pagnotto]]; he comes alone. Kill him and put him in the empty box by the generator. Watch for the technician at the [[area/virus-security-terminal|virus security terminal]] and the one who sometimes takes the stairs from the [[area/wine-cellar|wine cellar]]."
+        sources: [sapienza-esc-wiki-eccleston, sapienza-esc-peacock]
+      - id: l1-exit
+        at: exit/seaplane
+        do: "Level 1: leave by the seaplane"
+        sources: [sapienza-esc-wiki-eccleston]
+      - id: l2
+        do: "Level 2: the laptop first"
+        text: "At the start, wait for the woman who sees through your outfit to walk away from the station on your left the second time. As soon as she cannot see you, stop blending in and hack the laptop for 20 seconds. Then [[target/indro-pagnotto|Pagnotto]] as on level 1."
+        sources: [sapienza-esc-wiki-eccleston]
+      - id: l2-exit
+        at: exit/seaplane
+        do: "Level 2: leave by the seaplane"
+      - id: l3
+        do: "Level 3: Velardo by the generator too"
+        text: "Laptop and [[target/indro-pagnotto|Pagnotto]] as before. [[target/betoldo-velardo|Velardo]] walks between [[target/indro-pagnotto|Pagnotto]]'s spot and the break building: turn off the generator when he is the one nearby and put him in the same box. Or shoot near the door of the break building to bring him out and drop the stalactite above him."
+        sources: [sapienza-esc-wiki-eccleston]
+      - id: l3-exit
+        at: exit/seaplane
+        do: "Level 3: leave by the seaplane"
+      - id: l4
+        at: item/amputation-knife
+        do: "Level 4: golf ball and amputation knife"
+        text: "Laptop first. Fetch the [[item/amputation-knife]] from the lab under the [[area/observatory|observatory]] (trespassing for your outfit). Throw your [[item/explosive-golf-ball]] a few feet beside [[target/indro-pagnotto|Pagnotto]] rather than at him, so that he does not fly off the roof and get found; kill [[target/betoldo-velardo|Velardo]] with the knife. Knocking both out first and hiding them makes it calmer."
+        sources: [sapienza-esc-wiki-eccleston, sapienza-esc-peacock]
+      - id: l4-exit
+        at: exit/seaplane
+        do: "Level 4: leave by the seaplane"
+      - id: l5
+        at: item/katana
+        do: "Level 5: Plague Doctor and katana"
+        earns: [the-eccleston-illumination]
+        text: "Laptop first. Put on the [[disguise/plague-doctor]] outfit in the lab under the [[area/observatory|observatory]], and only then take the [[item/katana]] from the [[area/attic|attic]] of the villa. Subdue the extra guard by the generator when he is at the stairs to the locked door under the [[area/observatory|observatory]] and hide him there, so the box stays free. Kill both targets with the katana as before; after the katana is dropped, one of their uniforms gets you to the [[exit/seaplane|seaplane]]. The feat comes at the exit."
+        sources: [sapienza-esc-wiki-eccleston, sapienza-esc-peacock, sapienza-hitmaps]
+      - id: l5-exit
+        at: exit/seaplane
+        do: "Level 5: leave by the seaplane"
