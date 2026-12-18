@@ -23,10 +23,10 @@ runs:
       start: start/bbq-party
       suit: "Start disguise: [[disguise/server|Server]]"
       pistol: item/sieker-1
-      gear: [item/ica-briefcase, item/fiber-wire]
-      smuggle: null
+      gear: [item/fiber-wire, item/lockpick-mk-iii]
+      smuggle: "[[item/jaeger-7-lancer]] in the [[pickup/treehouse]] agency pickup"
       notes:
-        - "The briefcase is the suitcase the unlock asks for; thrown, it knocks out without killing. It fills your hands, and one left lying around gets carried off, so the steps say where to set it down."
+        - "A disguise start does not let you bring a briefcase, so the suitcase the unlock asks for comes from the agency pickup: the rifle arrives in a case. Unpack the rifle, leave it in the tree house and keep the empty case. Thrown, it knocks out without killing. It fills your hands, and one left lying around gets carried off, so the steps say where to set it down."
         - "The [[item/sieker-1]] (three darts) peels single people away from the party. The emetic for the food lies in the Wilsons' garage, so no gear slot goes to poison."
         - "The [[item/meaty-bone]] you own is the same item in the game's data as the one on the map, so it would count for [[challenge/whats-your-beef]] too. It stays at home because the map's bone lies in the house you work in."
     saves:
@@ -34,11 +34,13 @@ runs:
       - { id: toilet, name: TOILET, kind: hard, captures: "[[target/nolan-cassidy|Cassidy]] bent over the toilet, door shut, you beside him as a [[disguise/server|server]] with briefcase and fiber wire." }
       - { id: king, name: KING, kind: save, captures: "[[target/nolan-cassidy|Cassidy]] drowned and hidden, you in the [[disguise/bbq-owner|BBQ King]] outfit with the Meaty Bone, nobody knocked out with it yet." }
     legs:
-      - { id: start, at: start/bbq-party, do: Start at the party as a server, text: "You stand at the serving spot. Keep the briefcase in hand for now." }
+      - { id: start, at: start/bbq-party, do: Start at the party as a server, text: "You stand at the serving spot with empty hands. The briefcase comes two steps later." }
       - { id: bone, at: item/meaty-bone, do: Take the Meaty Bone, text: "Upstairs in the Wilsons' house, in the south-west room by the dog bowl. A [[disguise/server|server]] stands there; leave him alone for now.", sources: [forum-wc-beef, hitmaps-wc] }
       - { id: poison, at: "item/emetic-rat-poison#3", do: Take the rat poison, text: "In the Wilsons' garage. Look around the garage for a Propane Flask while you are there: one guide takes it from this garage, HITMAPS shows none.", sources: [hitmaps-wc, whittleton-creek-ludo-565] }
+      - { id: case, at: pickup/treehouse, do: Fetch the briefcase from the tree house,
+          text: "In the garden of the [[poi/house-for-sale]] next door. That yard is off limits to a [[disguise/server|server]], so go unseen. Climb up, open the case, leave the rifle lying in the tree house and take the empty case." }
       - { id: flask, at: "item/propane-flask#2", do: Fetch a Propane Flask, quicksave: true,
-          text: "Skip the walk if the garage had one. Otherwise the nearest pin is at the garage of the [[poi/house-for-sale]] next door. That yard is off limits to a [[disguise/server|server]], so go unseen. Set the briefcase down where you pick up the flask and come straight back for it after the next step.",
+          text: "Skip the walk if the garage had one. Otherwise the nearest pin is at the garage of the [[poi/house-for-sale]] next door. That yard is off limits to a [[disguise/server|server]], so go unseen. You cannot carry case and flask at once, so set the case down where you pick up the flask and come straight back for it after the next step.",
           unverified: "Sources disagree on where a flask lies: the Wilsons' garage (ludo.guide, three pages, perhaps a lower difficulty), the Schmidt kitchen (Steam guide), beside the Schmidt garage and in the Griswold back yard next to the two undercover garbage men (HITMAPS, Gamepressure). Take the first you find in that order.", sources: [hitmaps-wc, gp-wc-story, whittleton-creek-ludo-565, whittleton-creek-steam-guide] }
       - { id: grill, at: object/grill, do: Put the flask on the grill, text: "The party gets going. Fetch the briefcase.", sources: [hitmaps-wc, gp-wc-cassidy] }
       - { id: serve, at: object/serve-food-as-server, do: "Serve every guest, then poison the food", text: "Serve until nobody else walks up (one guide counts four people), then add the rat poison. [[target/nolan-cassidy|Cassidy]] only comes once the grill works and the guests have eaten; that takes from seconds to a few minutes.", sources: [gp-wc-cassidy, hitmaps-wc, whittleton-creek-ludo-547] }
