@@ -24,7 +24,7 @@ runs:
   - id: run-1
     title: "Escalation 1: The Szilassi Darkness"
     scope: m20
-    status: { kills: "Kill only the targets.", seen: ok, bodies: "Hide [[target/alberto-genovesi|Genovesi]] from the other tower guard.", cameras: ok, clothes: ok, weapon: "sniper rifle for every target", exit: "[[exit/harbor-boat]]", alive: "the fisherman next to Noce" }
+    status: { kills: ok, seen: ok, bodies: "Shoot [[target/alberto-genovesi|Genovesi]] where the other tower guard cannot see him fall.", cameras: ok, clothes: ok, weapon: "sniper rifle for every target; any other kill of a target fails the level", exit: "[[exit/harbor-boat]]", alive: "nobody else is needed" }
     goal: "Every level from the same place: the back of the [[start/ica-safe-house|safe house]], on the roof with the solar panels. [[target/alberto-genovesi]] on the watchtower by the [[area/car-crash-site|car crash site]], from level 2 [[target/sebastiano-noce]] on the harbour pier. The [[exit/harbor-boat|speedboat]] at the harbour is the nearest exit."
     rules:
       - "Level 1: eliminate [[target/alberto-genovesi]] with a sniper rifle, any disguise."
@@ -32,6 +32,7 @@ runs:
       - "Level 3 adds Speedy Exit: the speedboats are the only exits."
       - "Level 4 adds Wild Card: both kills must be headshots with the rifle."
       - "Level 5 adds Rapid Elimination Streak: after the first kill the second must follow within 30 seconds."
+      - "Each level's contract file fails the level if a target dies by anything but a sniper rifle (from level 4: a sniper-rifle headshot)."
     loadout:
       start: start/ica-safe-house
       suit: Any suit
@@ -95,7 +96,7 @@ runs:
       - "Level 1: eliminate [[target/filiberto-nucci]], any method, any disguise."
       - "Level 2 adds [[target/alexis-caso]]."
       - "Level 3 adds [[target/roberto-vargas]]."
-      - "Level 4 adds Rapid Elimination Streak: after the first kill the next must follow within 30 seconds; the clock stops when all are dead."
+      - "Level 4 adds Rapid Elimination Streak. The contract data: the first target kill starts a 30-second clock; each further target kill restarts it; the level fails if 30 seconds pass without the next target kill, and the clock stops when all three are dead. So kill 2 within 30 seconds of kill 1, and kill 3 within 30 seconds of kill 2. Preparation before the first kill is untimed."
       - "Level 5 adds Extreme Security: landmines in the villa [[area/garden|garden]], the outside paths and the [[area/ruins|ruins]]. The disarm device lies in the safe of the security room on the villa's top floor."
     loadout:
       start: start/undercover-in-mansion-garden
@@ -135,7 +136,7 @@ runs:
       - id: l4
         do: "Level 4: bring them together, then 30 seconds"
         text: "The clock starts with the first kill, so prepare first. Put the [[item/emetic-poison-vial]] in [[target/roberto-vargas|Vargas]]' water: he goes to De Santis' bathroom, right by the corridor where [[target/alexis-caso|Caso]] walks alone. Knock out [[target/filiberto-nucci|Nucci]] and Caso beforehand and hide them close by, then kill the three one after another."
-        unverified: "The wiki's plan for two targets; with three, whether each kill restarts the 30 seconds or all must fall inside one window is not stated. Kill them back to back to be safe."
+        note: "Each kill gives you a fresh 30 seconds for the next (contract data), but have all three ready before the first."
         sources: [sapienza-esc-wiki-gladwyn, sapienza-esc-peacock]
       - id: l4-exit
         at: exit/seaplane

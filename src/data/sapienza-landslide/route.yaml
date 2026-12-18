@@ -19,7 +19,7 @@ rules:
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings, [[challenge/guardian-assassin]] and the two exits need the mission end."
   - "[[target/marco-abiatti|Abiatti]]'s day changes with what you do: knocking out [[npc/salvatore-bravuomo]] keeps him at the harbour; rescheduling his meeting sends him to the graveyard."
   - "Cameras: two recorders, in the church basement and the secondary office of the town hall."
-  - "You own no wrench or screwdriver; screwdrivers lie by the stage and at the fireworks barge, a crowbar outside the safe house door and in the catacombs."
+  - "You own no wrench or screwdriver; screwdrivers lie by the stage and at the fireworks barge, a crowbar outside the safe house door and in the catacombs. You do own the [[item/remote-breaching-charge]], which the written guide uses on the bell (Run 3)."
 runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
@@ -78,11 +78,12 @@ runs:
   - id: run-2
     title: "Run 2: Sniper Assassin at the toilet cabins"
     scope: m20
-    status: { kills: "Kill only [[target/marco-abiatti|Abiatti]].", seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: "the rifle for the kill that stays; poison and drowning only on branches", exit: "[[exit/speedboat]]", alive: "[[target/marco-abiatti|Abiatti]] until the end" }
+    status: { kills: "Kill only [[target/marco-abiatti|Abiatti]].", seen: "no", bodies: ok, cameras: "Stay out of the five cameras (two at the church, three at the town hall); if one sees you, destroy a recorder before you leave.", clothes: ok, weapon: "the rifle for the kill that stays; poison and drowning only on branches", exit: "[[exit/speedboat]]", alive: "[[target/marco-abiatti|Abiatti]] until the end" }
     goal: "The [[npc/salvatore-bravuomo|lawyer]] is put to sleep so [[target/marco-abiatti|Abiatti]] stays at the harbour. Poison in his wine sends him to the toilet cabins by the Sanguine shop, where the rifle waits in its briefcase. From saves: the lethal vial for [[challenge/tasteless-traceless]] and a drowning for [[challenge/hold-my-hair]]; the main line knocks him out and shoots him in the head, which pays [[challenge/straight-shot]], [[challenge/sniper-assassin]] and, at the [[exit/speedboat|speedboat]], [[challenge/arrivederci]]."
     rules:
       - "Do not get spotted, and kill nobody else. Bodies do not matter for the rating."
-      - "Only the main line's kill is a rifle kill. The branches are loaded away."
+      - "Only the main line's kill is a rifle kill. The branches are loaded away: any kill of his that is not a rifle kill fails the rating (game data)."
+      - "Camera check: the rating also needs no recording at the mission end (game data). The written route does not touch a recorder; the cameras hang at the church and the town hall, away from the booths and the toilet cabins, and the [[npc/salvatore-bravuomo|lawyer]]'s restrooms lie on the square in front of the town hall. If a camera sees you, destroy the recorder in the church basement (through the catacombs)."
     loadout:
       start: start/promenade
       suit: Any suit
@@ -168,13 +169,13 @@ runs:
       start: start/promenade
       suit: Any suit
       pistol: item/ica19-silverballer
-      gear: [item/fiber-wire, item/lockpick-mk-iii]
+      gear: [item/fiber-wire, item/remote-breaching-charge]
       smuggle: null
       notes:
-        - "The wire turns the confession kill into [[challenge/piano-man]] as well. The lockpick opens the back door of the church."
-        - "The written guide drops the bell with a breaching charge on the winch. HITMAPS says the bell breaks with a crowbar, and one lies in the catacombs, so the charge stays home."
+        - "The wire turns the confession kill into [[challenge/piano-man]] as well."
+        - "The [[item/remote-breaching-charge]] drops the bell, as in the written guide. No lockpick: the route reaches the church through the catacombs and the basement; the [[disguise/church-staff|church staff]] carry the [[item/church-key]] if a church door is shut (HITMAPS)."
     saves:
-      - { id: church, name: CHURCH, kind: hard, captures: "In the church basement, six outfits worn once, the recorder destroyed, [[npc/father-francesco]] still on his balcony, [[target/marco-abiatti|Abiatti]] not yet at the church. A crowbar in your pocket." }
+      - { id: church, name: CHURCH, kind: hard, captures: "In the church basement, six outfits worn once, the recorder destroyed, [[npc/father-francesco]] still on his balcony, [[target/marco-abiatti|Abiatti]] not yet at the church. A crowbar from the catacombs and the breaching charge in your pocket." }
       - { id: booth, name: BOOTH, kind: save, captures: "As the [[disguise/priest]] by the confession booth, [[target/marco-abiatti|Abiatti]] just arrived." }
     legs:
       - id: bodyguard
@@ -200,6 +201,7 @@ runs:
       - id: priest
         at: poi/father-francesco
         do: "Branch line: take the priest's outfit"
+        earns: [changing-collar]
         text: "Up to the balcony where [[npc/father-francesco]] hides. When the [[disguise/church-staff|church staff]] man below turns his back, subdue the [[npc/father-francesco|priest]] and put on the [[disguise/priest]] outfit. Wait behind a pillar by the confession booth, out of sight of that man."
         sources: [sapienza-ludo-156, sapienza-ludo-154, sapienza-hitmaps-landslide]
       - id: booth-save
@@ -229,21 +231,21 @@ runs:
         load: church
         at: object/organ
         do: Play the organ to bring the priest down
-        text: "Main line. Pick the back door, subdue the [[disguise/church-staff|church staff]] man near it and hide him in the container; lure the one at the east door to the back with a thrown crowbar and hide him too. When [[target/marco-abiatti|Abiatti]] is taking pictures outside and walks to the entrance, play the [[object/organ]] and go down the basement stairs. [[npc/father-francesco]] runs into him."
+        text: "Main line. Up from the basement to the back entrance: subdue the [[disguise/church-staff|church staff]] man near it and hide him in the container; lure the one at the east door to the back with a thrown crowbar and hide him too. When [[target/marco-abiatti|Abiatti]] is taking pictures outside and walks to the entrance, play the [[object/organ]] and go down the basement stairs. [[npc/father-francesco]] runs into him."
         unverified: "Playing the organ is suspicious except as the [[npc/father-francesco|priest]] (HITMAPS); the guide does it in the [[disguise/bodyguard|bodyguard]] outfit with the area cleared. If you are seen, load slot 1."
         sources: [sapienza-ludo-156, sapienza-hitmaps-landslide]
       - id: threat
-        at: "object/church-bell#1"
+        at: poi/meeting-with-priest
         do: Knock him out when he threatens the priest
         quicksave: true
-        text: "After the confession both climb to the top of the tower. Hang on the ledge by the church pipe until his [[disguise/bodyguard|bodyguard]] leaves. When [[target/marco-abiatti|Abiatti]] threatens the [[npc/father-francesco|priest]] and the [[npc/father-francesco|priest]] raises his hands, subdue [[target/marco-abiatti|Abiatti]]. Knock the [[npc/father-francesco|priest]] out too and move him away from the bell."
+        text: "After the confession both climb to the top of the tower. Hang on the ledge by the church pipe until his [[disguise/bodyguard|bodyguard]] leaves. When [[target/marco-abiatti|Abiatti]] threatens the [[npc/father-francesco|priest]] and the [[npc/father-francesco|priest]] raises his hands, subdue [[target/marco-abiatti|Abiatti]]. Knock the [[npc/father-francesco|priest]] out too and move him away from the winch. Place the [[item/remote-breaching-charge]] on the winch of the bell."
         sources: [sapienza-ludo-156]
       - id: bell
         at: "object/church-bell#0"
         do: The bell on him
         earns: [higher-powers]
-        text: "Drag [[target/marco-abiatti|Abiatti]] down and lay him under the bell. Go back up and break the bell loose with the crowbar."
-        unverified: "The guide drags him downstairs and drops the bell with a breaching charge on the winch, detonated from outside. HITMAPS has the bell at the top and at the foot of the tower and says it breaks with a crowbar. Unknown: whether breaking it yourself makes you seen by his guard. If it fails, load the quick save and drop it by shooting the winch from below."
+        text: "Drag [[target/marco-abiatti|Abiatti]] down the tower and lay him under the bell; if his [[disguise/bodyguard|bodyguard]] gets in the way, the guide kills him (nothing here is rated). Walk out of the church and set off the charge: the bell falls on him."
+        note: "HITMAPS says the bell can also be broken loose with a crowbar from the top; the guide's charge lets you be outside when it falls."
         sources: [sapienza-ludo-156, sapienza-hitmaps-landslide, sapienza-peacock]
       - id: exit
         at: exit/town-gate
@@ -259,7 +261,7 @@ runs:
     goal: "The rest: the stage sabotage ([[challenge/mission-story-stage-fried]], [[challenge/the-gig-is-up]]), the speaker ([[challenge/crank-it-to-eleven]]), the fireworks ([[challenge/unsafe-distance]], [[challenge/mission-story-dynamite-smile]], [[challenge/going-out-with-a-bang]]), the graveyard ([[challenge/mission-story-cheat-sheet]], [[challenge/big-brother]], [[challenge/urine-for-it]]), each on a branch. The main line goes into the [[npc/salvatore-bravuomo|lawyer]]'s office as him for the pen and leaves in the pink car."
     rules:
       - "Nothing is rated. Every kill but the pen is a branch that is loaded away."
-      - "You are frisked on the way to the [[npc/salvatore-bravuomo|lawyer]]'s meeting: leave the pistol behind before you talk to the guards."
+      - "You are frisked on the way to the [[npc/salvatore-bravuomo|lawyer]]'s meeting: drop the pistol before you talk to the guards."
     loadout:
       start: start/promenade
       suit: Any suit
@@ -297,11 +299,10 @@ runs:
         sources: [sapienza-ludo-157, sapienza-hitmaps-landslide, sapienza-peacock]
       - id: speaker
         load: stage
-        at: object/loudspeaker
+        at: "object/loudspeaker#1"
         do: "Branch: drop the speaker on him"
         earns: [crank-it-to-eleven]
-        text: "Up the pipe from the patio outside the safe house and take the crowbar by its door. Down to the upper stage and find the east speaker above the back of the stage. When he stands under it, break the mounting. You are seen: watch the popup, then load slot 1."
-        unverified: "Which HITMAPS speaker is the east one is not marked; look for the one he stands under."
+        text: "Up the pipe from the patio outside the safe house and take the crowbar by its door. Down to the upper stage and find the east speaker above the back of the stage (HITMAPS marks it as the one for [[challenge/crank-it-to-eleven]]). When he stands under it, break the mounting. You are seen: watch the popup, then load slot 1."
         sources: [sapienza-ludo-157, sapienza-hitmaps-landslide]
       - id: barge
         load: stage
@@ -315,7 +316,7 @@ runs:
         do: Photographer outfit and the fireworks remote
         quicksave: true
         text: "At the toilet cabins by the Sanguine shop, subdue [[npc/photographer|the photographer]] and hide him. At the terrace shops cafe, the [[item/fireworks-remote-detonator]] lies on a crate by the entrance, watched by [[disguise/stage-crew|stage crew]]: thin them out first (the written guide makes the coffee drinker sick through the cafe kitchen) and take it when nobody looks. Then put on the [[disguise/photographer]] outfit."
-        unverified: "The guide's way to the remote is long and timing-heavy; picking it up is suspicious in any outfit. Save before you grab it."
+        note: "Picking the remote up is suspicious in any outfit (HITMAPS). The guide clears the cafe kitchen with a sink and a thrown screwdriver and makes the coffee drinker sick with rat poison in his glass; then it waits until the crew man by the remote turns his back. Quick-save before you grab it."
         sources: [sapienza-ludo-158, sapienza-hitmaps-landslide]
       - id: fireworks-save
         do: "Save to slot 2 (FIREWORKS)"
@@ -353,8 +354,8 @@ runs:
         at: "object/wire-plug#1"
         do: Make the outlet spark and wait
         earns: [urine-for-it]
-        text: "Into the north part of the graveyard: subdue the [[disguise/gardener|gardener]] there. By the [[object/generator]] on the east wall, shoot the outlet so it sparks. He comes to the rescheduled spot, walks to the east side to relieve himself on a grave, and the puddle reaches the outlet. Watch the popup, then load slot 3."
-        unverified: "Pieced from two parts of the guide (157 and 158); HITMAPS marks a wire plug there that needs a screwdriver in the [[disguise/gardener|gardener]] outfit. If shooting the outlet does not do it, take the [[disguise/gardener|gardener]]'s outfit and sabotage the plug with a screwdriver."
+        text: "Into the north part of the graveyard: subdue the [[disguise/gardener|gardener]] there. By the [[object/generator]] on the east wall (it is already on), shoot the outlet beside it so it sparks. He comes to the rescheduled spot, stands on the west wall, then near the centre, then walks to the east side to relieve himself on a grave, and the puddle reaches the outlet. Watch the popup, then load slot 3."
+        unverified: "The guide's two parts give the outlet shot (157) and his walk to it (158) separately. HITMAPS calls the thing by the generator a wire plug that needs a screwdriver in the [[disguise/gardener|gardener]] outfit. If the shot does not make it spark, take the [[disguise/gardener|gardener]]'s outfit and sabotage it with a screwdriver (one lies by the stage)."
         sources: [sapienza-ludo-157, sapienza-ludo-158, sapienza-hitmaps-landslide]
       - id: lawyer
         load: grave
@@ -364,7 +365,6 @@ runs:
         text: "Main line. Restrooms of the town hall square: rat poison from the bin into the guard's glass, subdue him at the toilet, take the [[item/toilet-door-key]] but not his outfit. Subdue [[npc/salvatore-bravuomo]] in the other toilet and hide him."
         sources: [sapienza-ludo-154, sapienza-hitmaps-landslide]
       - id: town-hall
-        at: "object/destroy-evidence#1"
         do: Three outfits in the town hall
         quicksave: true
         text: "Pick the back door of the town hall. Subdue the [[disguise/kitchen-assistant|kitchen assistant]] inside and hide him. Up the tower to the secondary office: subdue the guard and hide him, put his [[disguise/security]] outfit on and off. Up to the Hippie's apartment: subdue the man there and put his [[disguise/bohemian]] outfit on and off; hide him in the secondary office."
@@ -373,14 +373,14 @@ runs:
         at: object/pen
         do: As the lawyer, the pen
         earns: [i-object, mission-story-above-the-law, how-about-a-magic-trick]
-        text: "Leave the pistol in a container. Back in the restrooms put on the [[disguise/salvatore-bravuomo]] outfit and talk to the guards outside the tower; they frisk you and take you up. Sit in the chair: he sees through this outfit. When he stands by the [[object/pen]] on the desk and turns away, get up behind him and kill him with it. Hide him and leave through the tower."
+        text: "Drop the pistol out of sight first (the guide plays this with no pistol at all): you are frisked. Back in the restrooms put on the [[disguise/salvatore-bravuomo]] outfit and talk to the guards outside the tower; they frisk you and take you up. Sit in the chair: he sees through this outfit. When he stands by the [[object/pen]] on the desk and turns away, get up behind him and kill him with it. Hide him and leave through the tower."
         sources: [sapienza-ludo-154, sapienza-hitmaps-landslide, sapienza-peacock]
       - id: car-key
         at: item/car-key
         do: Car key from the food vendor's assistant
         earns: [chameleon]
         text: "Take the [[disguise/kitchen-assistant]] outfit from the town hall basement. At the south food vendor, wait until the assistant in red has talked to the waitress and moved to the south end, then poison his bottle. He goes sick to the restrooms; subdue him there and take the [[item/car-key]]. With his outfit [[challenge/chameleon|Chameleon]] is complete."
-        unverified: "[[challenge/chameleon|Chameleon]] pops only if Runs 2 and 3 gave their outfits. If not, check which are missing on the challenge screen and pick them up now: the guide's list is in this unit's comments."
+        note: "[[challenge/chameleon|Chameleon]] needs thirteen outfits (game data): Run 2 gives the [[disguise/waiter]], Run 3 the [[disguise/bodyguard]], both plumbers, the [[disguise/gardener]], the [[disguise/church-staff]] and the [[disguise/priest]], this run the rest. The game keeps them across playthroughs. If it does not pop, the challenge screen shows which are missing."
         sources: [sapienza-ludo-155, sapienza-hitmaps-landslide, sapienza-peacock]
       - id: exit
         at: exit/car

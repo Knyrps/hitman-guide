@@ -5,18 +5,20 @@
 # Planning notes:
 # - Purify the Spirits counts both drownings inside one playthrough, in the Super Fan outfit (game data). The first drowning is
 #   Craig's, which also pays True Fan (any kill of his in that outfit) and Hold My Hair; drowning counts as an accident too.
-# - Boom Beats Blah needs the mission end after his death, so it is the main line's end of the last run.
-# - Chameleon here needs 15 outfits; his profile has Bodyguard and Waiter. Progress is kept across playthroughs.
+# - Boom Beats Blah: the game data starts counting when Craig begins reading and stops when he stops; an explosion kill in that
+#   window, then the mission end. He reads only during the party in the first quarter hour (wiki), so it is a short run of its
+#   own (Run 4), not the end of the final sweep, which needs him alive much longer.
+# - Chameleon here needs 15 outfits (game data, names matched via HITMAPS); his profile has Bodyguard and Waiter. Progress is kept
+#   across playthroughs. Bohemian (Hippie's apartment) and Gardener (north end of the graveyard): ludo.guide part 320.
 # - The meeting starts at the stroke of midnight, about ten minutes in, or at once with the bell tower clockworks.
 intro: >-
-  18 challenges open, 46,000 XP in four runs. Run 1 is the suit-only rating with the pen behind the reading area. Run 2 is the
+  18 challenges open, 46,000 XP in five runs. Run 1 is the suit-only rating with the pen behind the reading area. Run 2 is the
   sniper rating from the bell tower at the meeting. Run 3 is the published [[disguise/super-fan|Super Fan]] line: both targets drowned in his
-  outfit, which unlocks the [[unlock/super-fan-suit]], and the meeting attended as [[target/craig-black|Craig]]. Run 4 is the final sweep: the critic's
-  invitation, poison, the wire, the meeting as [[target/brother-akram|Akram]], the crypt burial, and an explosion while [[target/craig-black|Craig]] reads, which unlocks the
-  [[unlock/explosive-pen]]. Location mastery is already 20. Nothing on this mission is time-limited or Peacock-only.
+  outfit, which unlocks the [[unlock/super-fan-suit]], and the meeting attended as [[target/craig-black|Craig]]. Run 4 is short: an explosion while [[target/craig-black|Craig]] reads, which unlocks the [[unlock/explosive-pen]]. Run 5 is the final sweep: the critic's
+  invitation, poison, the wire, the meeting as [[target/brother-akram|Akram]], the outfits, and the crypt burial last. Location mastery is already 20. Nothing on this mission is time-limited or Peacock-only.
 rules:
   - "Every mission end needs both targets dead and the virus taken from [[target/brother-akram|Akram]]. If [[target/craig-black|Craig]] gets the virus he leaves by the [[exit/town-gate]]: kill him before the meeting ends."
-  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and [[challenge/boom-beats-blah]] need the mission end."
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and [[challenge/boom-beats-blah]] need the mission end (game data)."
   - "Cameras: four at the church and morgue, two in the building with the hidden room, three at the town hall; recorders in the church basement, Rocco's apartment and the town hall. One destroyed switches off all, ludo.guide says; unverified here."
 runs:
   - id: run-1
@@ -216,12 +218,67 @@ runs:
         sources: [sapienza-ludo-325]
 
   - id: run-4
-    title: "Run 4: Final sweep"
+    title: "Run 4: Boom Beats Blah"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/harbor-boat]]", alive: "[[target/craig-black|Craig]] until the reading on the main line; the critic only sleeps" }
-    goal: "The critic's invitation ([[challenge/papers-please]]), the lethal vial in [[target/craig-black|Craig]]'s bottle on a branch ([[challenge/tasteless-traceless]]), the wire on [[target/brother-akram|Akram]] ([[challenge/piano-man]], completing [[challenge/versatile-assassin]]), the meeting in [[target/brother-akram|Akram]]'s clothes on a branch ([[challenge/and-the-footsteps-you-hear]]), the crypt and the grave on a branch ([[challenge/the-gravedigger]]), the outfit round for [[challenge/chameleon]], and last an explosion while [[target/craig-black|Craig]] reads ([[challenge/boom-beats-blah]], with the mission end)."
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "your remote explosive for [[target/craig-black|Craig]] while he reads; any for [[target/brother-akram|Akram]]", exit: "[[exit/harbor-boat]]", alive: "[[target/craig-black|Craig]] until he reads beside the charge" }
+    goal: "A short run for the [[unlock/explosive-pen]]: your own remote explosive goes down where [[target/craig-black|Craig]] reads to his guests, and goes off while he reads. Then [[target/brother-akram|Akram]] and the virus, and the mission end, which [[challenge/boom-beats-blah]] needs."
     rules:
-      - "Nothing is rated. [[target/craig-black|Craig]]'s death on the main line must come from an explosion while he reads, followed by the mission end."
+      - "The game data counts the kill only if he dies in an explosion while he is reading, and pays at the mission end. A blast while he signs books or walks about does not count, and the chance is gone for that playthrough."
+      - "Do it early: he is at the reading party in the church for roughly the first fifteen minutes (wiki), and the bell at midnight calls him to the graveyard."
+      - "Nothing is rated. This is a run of its own because the final sweep needs him alive far longer than his reading lasts."
+    loadout:
+      start: start/portico
+      suit: Any suit
+      pistol: item/krugermeier-2-2
+      gear: [item/ica-remote-explosive, item/lockpick-mk-iii]
+      smuggle: null
+      notes:
+        - "The challenge tile shows 47 with a remote explosive (wiki); a map [[item/propane-flask]] shot with the pistol is the alternative, three lie in the church shed (ludo.guide). The lockpick opens [[target/brother-akram|Akram]]'s doors."
+    saves:
+      - { id: boom, name: BOOM, kind: hard, captures: "In the reading area with the invitation, the charge lying where [[target/craig-black|Craig]] reads, [[target/craig-black|Craig]] away from it, both targets alive." }
+    legs:
+      - id: fan
+        do: Invitation from the Super Fan
+        quicksave: true
+        text: "Two soda cans on the beach, then into the sewer tunnels and pick up the brick between the beach entrance and the gate. At the junction with the container, toss the brick past the junction when [[npc/super-fan|the Super Fan]] comes to phone, subdue him, take his invitation and hide him."
+        sources: [sapienza-ludo-324, sapienza-ludo-322]
+      - id: charge
+        do: The charge where he reads
+        text: "Show the invitation and go into the reading area of the church. Watch [[target/craig-black|Craig]] with Instinct: note where he stands while he reads to the guests. When he leaves that spot to sign books behind the screen or to walk outside, put the [[item/ica-remote-explosive]] down there when nobody looks, and step back to the edge of the reading area."
+        unverified: "No written method: the challenge came in 2023, after the written guides; the only walkthrough found is a video whose description could not be read. Unknown: the exact spot where he reads and whether a charge can be put there unseen. If you are seen placing it, load the quick save and try while the guests look at him."
+        sources: [sapienza-wiki-boom, sapienza-ludo-320, sapienza-peacock]
+      - id: boom-save
+        do: "Save to slot 1 (BOOM)"
+        save: boom
+      - id: boom
+        do: Set it off while he reads
+        earns: [boom-beats-blah]
+        text: "When he stands at the charge and reads again, set it off. The challenge shows only at the mission end; if he was not reading at that moment, load slot 1."
+        sources: [sapienza-wiki-boom, sapienza-peacock]
+      - id: apartment
+        do: Into Akram's apartment
+        quicksave: true
+        text: "Take two coins in the reading area on the way out. Go to the building ludo.guide calls Building 5 and pick the apartment door. Subdue the woman inside. Pick the back door, loop behind it, throw the toy tank at the flower pot by the stairs and stun the guard who comes down with a soda can. Up the stairs: when [[target/brother-akram|Akram]] has left the kitchen and the other guard is at the stove, subdue that guard."
+        note: "After a blast in the church his guards may be alert: nothing here is rated, so if it turns into a fight, fight."
+        sources: [sapienza-ludo-324]
+      - id: akram
+        at: item/viral-weapon
+        do: Akram and the virus
+        text: "At the living room door throw a coin into the corner and shoot [[target/brother-akram|Akram]] in the head as he bends for it. Pick up the [[item/viral-weapon]] and leave the way you came."
+        sources: [sapienza-ludo-324, sapienza-hitmaps-author]
+      - id: exit
+        at: exit/harbor-boat
+        do: Leave by the speedboat
+        text: "Run to the [[exit/harbor-boat]]. [[challenge/boom-beats-blah]] and the [[unlock/explosive-pen]] come with the mission end."
+        sources: [sapienza-ludo-324, sapienza-peacock]
+
+  - id: run-5
+    title: "Run 5: Final sweep"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/harbor-boat]]", alive: "[[target/craig-black|Craig]] until the crypt on the main line; the critic only sleeps" }
+    goal: "The critic's invitation ([[challenge/papers-please]]), the lethal vial in [[target/craig-black|Craig]]'s bottle on a branch ([[challenge/tasteless-traceless]]), the wire on [[target/brother-akram|Akram]] ([[challenge/piano-man]], completing [[challenge/versatile-assassin]]), the meeting in [[target/brother-akram|Akram]]'s clothes on a branch ([[challenge/and-the-footsteps-you-hear]]), the outfit round for [[challenge/chameleon]], and last [[target/craig-black|Craig]] killed in the crypt and buried ([[challenge/the-gravedigger]])."
+    rules:
+      - "Nothing is rated. The main line ends with [[target/craig-black|Craig]] in the open grave and the speedboat."
     loadout:
       start: start/portico
       suit: Any suit
@@ -233,7 +290,7 @@ runs:
     saves:
       - { id: bottle, name: BOTTLE, kind: save, captures: "In the church as a [[disguise/waiter]] with the invitation, [[target/craig-black|Craig]]'s bottle not yet poisoned." }
       - { id: meet, name: MEET, kind: save, captures: "In [[disguise/brother-akram]], the virus in your pocket, [[target/brother-akram|Akram]] dead, the clockworks not yet started." }
-      - { id: crypt, name: CRYPT, kind: hard, captures: "In the crypt by the smoke machine with insecticide, the lamp repaired, [[target/craig-black|Craig]] on his way down." }
+      - { id: crypt, name: CRYPT, kind: save, captures: "In the crypt by the smoke machine with insecticide, the lamp repaired, [[target/craig-black|Craig]] on his way down." }
     legs:
       - id: fan
         at: pickup/sewers
@@ -266,10 +323,9 @@ runs:
         do: Wire on Akram, the virus, his outfit
         quicksave: true
         earns: [piano-man, versatile-assassin]
-        text: "Building 5: subdue the woman in the kitchen, lure the guard and take his outfit. Upstairs, knock out the guard who sees through it with the crowbar and garrote [[target/brother-akram|Akram]] in the bedroom with the [[item/fiber-wire]]. Hide him in the closet, take the [[item/viral-weapon]] and his [[disguise/brother-akram]] outfit."
+        text: "Building 5: subdue the woman in the kitchen, lure the guard and take his outfit. Upstairs, knock out the guard who sees through it with the crowbar and garrote [[target/brother-akram|Akram]] in the bedroom with the [[item/fiber-wire]]. Take his [[disguise/brother-akram]] outfit, hide him in the closet and take the [[item/viral-weapon]]."
         note: "[[challenge/versatile-assassin]] pops if Run 3 gave the drowning and the accident."
-        unverified: "The written route leaves [[target/brother-akram|Akram]]'s outfit; taking it here is for the meeting branch. If he lies in the closet in a way that the outfit cannot be taken, drag him out first."
-        sources: [sapienza-ludo-327, sapienza-ludo-322, sapienza-peacock]
+        sources: [sapienza-ludo-327, sapienza-ludo-326, sapienza-ludo-322, sapienza-peacock]
       - id: meet-save
         at: object/bell-tower-clockworks
         do: "Save to slot 2 (MEET)"
@@ -285,35 +341,29 @@ runs:
         load: meet
         do: Outfit round in the sewers and the town hall
         quicksave: true
-        text: "Put each outfit on once: in the sewer stairwell of the church restrooms shoot the camera, lure the red plumber with a thrown crowbar and take his outfit; take the green plumber's behind him. Destroy the recorder in the church basement. In the town hall (in through the ice cream shop), lure the kitchen assistant to the sink with a crowbar, the chef with a thrown object at the cake table, and in the back office open the lawyer's doors and lure him with a crowbar: three more outfits."
-        unverified: "The written guide's text ends here. Still missing then for [[challenge/chameleon]]: Bohemian, Gardener, SFX Crew, [[target/craig-black|Craig Black]], [[disguise/super-fan|Super Fan]] and [[disguise/church-staff|Church Staff]] if Runs 2 and 3 did not count them. The crypt branch below gives SFX Crew and [[target/craig-black|Craig Black]]; the Bohemian lives in the Hippie's apartment at the top of the town hall tower in Landslide, whether also here is not documented; a gardener works the graveyard (HITMAPS shredder and tractor there)."
+        text: "Put each outfit on once: in the sewer stairwell of the church restrooms shoot the camera, lure the red plumber with a thrown crowbar and take his outfit; take the green plumber's behind him. Destroy the recorder in the church basement. In the town hall (in through the ice cream shop), lure the kitchen assistant to the sink with a crowbar, the chef with a thrown object at the cake table, and in the back office open the lawyer's doors and lure him with a crowbar: three more outfits. Then up the tower to the Hippie's apartment for the Bohemian's outfit (the man living there)."
+        note: "[[challenge/chameleon]] needs fifteen outfits (game data); the profile already has [[disguise/bodyguard]] and [[disguise/waiter]]. Runs 2 and 3 give [[disguise/super-fan|Super Fan]], [[disguise/church-staff|Church Staff]] and [[target/craig-black|Craig]]'s; this run the housekeeper, [[disguise/brother-akram|Akram]]'s, both plumbers, kitchen assistant, chef, lawyer and Bohemian here, the SFX crew at the lamp, and the gardener (below). The game keeps them across playthroughs."
         sources: [sapienza-ludo-327, sapienza-ludo-328]
       - id: lamp
         at: object/lamp
-        do: SFX outfit and the crypt lamp
+        do: Gardener, SFX outfit and the crypt lamp
+        earns: [chameleon]
         quicksave: true
-        text: "Take the insecticide (sewer tunnels, by the boiler at the church restroom stairs). Make an SFX man sick on his way out of the crypt (rat poison in his water, or the guide's emetic syringe), subdue him where he throws up and take his outfit. In the crypt take the screwdriver by the basement door and repair the [[object/lamp]] while the guard is at the far side."
-        sources: [sapienza-ludo-325, sapienza-ludo-316, sapienza-hitmaps-author]
+        text: "The one gardener works the north end of the graveyard: lure him to the crypt, subdue him and put his outfit on and off (ludo.guide part 320). Take the insecticide (sewer tunnels, by the boiler at the church restroom stairs). Make an SFX man sick on his way out of the crypt (rat poison in his water, or the guide's emetic syringe), subdue him where he throws up and take his outfit. In the crypt take the screwdriver by the basement door and repair the [[object/lamp]] while the guard is at the far side."
+        sources: [sapienza-ludo-325, sapienza-ludo-316, sapienza-ludo-320, sapienza-hitmaps-author]
       - id: crypt-save
         at: object/smoke-machine
         do: "Save to slot 3 (CRYPT)"
         save: crypt
       - id: grave
         at: object/smoke-machine
-        do: "Branch: smoke machine, neck, the open grave"
+        do: "Smoke machine, neck, the open grave"
         earns: [the-gravedigger]
-        text: "When [[target/craig-black|Craig]] and his guard are both in the crypt, pour the insecticide into the [[object/smoke-machine]]; everyone falls asleep. Break [[target/craig-black|Craig]]'s neck, put on his outfit once and the guard's, then drag [[target/craig-black|Craig]] out to the open grave in the graveyard and dump him in it. Watch the popup, then load slot 3."
-        unverified: "ludo.guide part 325 is cut off right after the neck; the burial step is the wiki's objective text ('bury [[target/craig-black|Craig Black]] in the graveyard') and HITMAPS has no pin for the open grave. Expect a fight on the way up with his body; save before you leave the crypt."
+        text: "Main line. When [[target/craig-black|Craig]] and his guard are both in the crypt, pour the insecticide into the [[object/smoke-machine]]; everyone falls asleep. Break [[target/craig-black|Craig]]'s neck and put on his outfit once, then drag him out to the open grave in the graveyard and dump him in it."
+        unverified: "ludo.guide part 325 names the plan (kill him in the crypt, dump him in the open grave in the graveyard) but its text is cut off after the neck, so the way up with the body is not described, and HITMAPS has no pin for the open grave. Quick-save before you leave the crypt; if you are caught dragging him, load it and clear the way first."
         sources: [sapienza-ludo-325, sapienza-wiki-gravedigger, sapienza-hitmaps-author, sapienza-peacock]
-      - id: boom
-        load: crypt
-        do: An explosion while he reads
-        earns: [boom-beats-blah]
-        text: "Main line. Take a [[item/propane-flask]] from the coffin at the east corner of the crypt, carry it up and put it down by the reading desk while he is away. When he sits down to read, shoot the flask."
-        unverified: "No written method found: the challenge came in 2023 and the guides predate it; the forum names only a video. The game data wants any explosion that kills him while he reads, and the mission end. Unknown: whether a flask can be put close enough unseen; if not, your own remote explosive in a later attempt does the same."
-        sources: [sapienza-wiki-boom, sapienza-ludo-316, sapienza-peacock]
       - id: exit
         at: exit/harbor-boat
         do: Leave by the speedboat
-        text: "With the virus already in your pocket. [[challenge/boom-beats-blah]] pops at the end."
-        sources: [sapienza-peacock]
+        text: "With the virus already in your pocket, to the [[exit/harbor-boat]]."
+        sources: [sapienza-ludo-325]
