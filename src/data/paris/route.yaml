@@ -113,7 +113,7 @@ runs:
   - id: run-2
     title: "Run 2: Mr. Rieper at the auction"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "silenced pistol for both kills", exit: "none: quit when the last challenge has popped", alive: "[[target/dalia-margolis|Margolis]] until she has greeted you; [[target/viktor-novikov|Novikov]] until he stands on the stage" }
+    status: { kills: ok, seen: ok, bodies: "Put [[target/dalia-margolis|Margolis]] in the bathroom closet; any other body may be found.", cameras: ok, clothes: "no", weapon: "silenced pistol for both kills", exit: "none: quit when the last challenge has popped", alive: "[[target/dalia-margolis|Margolis]] until she has greeted you; [[target/viktor-novikov|Novikov]] until he stands on the stage" }
     goal: "The auction start puts you on the top floor in your suit with a pistol nobody has frisked. Her speech, her greeting, two ways to kill her, a shot at the stage from her bathroom window, and at the end the cape in the loft for [[challenge/like-mist]] and its suit."
     rules:
       - "Stay in the suit until the last step: [[challenge/a-break-from-the-auction]] only counts a pistol kill in your suit after she has greeted you as Mr. Rieper."
@@ -152,7 +152,7 @@ runs:
         at: "object/glass-of-champagne#2"
         do: "Branch: an Auction Staff outfit, then poison her glass"
         earns: [to-your-very-good-health]
-        text: "This is a branch, so the suit does not matter here. Get up and go into [[area/attic-storage]] next to the auction. Just inside, turn round and throw a coin at the foot of the window nearest the door: the [[disguise/auction-staff]] man standing nearby comes in. Close the door, subdue him, drag him away from the door and put on his outfit. Her glass stands at the reception on the balcony side of the [[area/auction-room]]; in this outfit pouring the [[item/lethal-poison-vial]] into it is not suspicious. Wait for her to come round and drink, watch the popup, then load."
+        text: "This is a branch, so the suit does not matter here. Get up and go into [[area/attic-storage]] next to the auction. Just inside, turn round and throw a coin at the foot of the window nearest the door: the [[disguise/auction-staff]] man standing nearby comes in. Close the door, snap his neck and put on his outfit. Her glass stands at the reception on the balcony side of the [[area/auction-room]]; in this outfit pouring the [[item/lethal-poison-vial]] into it is not suspicious. Wait for her to come round and drink, watch the popup, then load."
         note: "The lure into this room is from ludo.guide part 79 (done right after her greeting, as here). Poisoning this glass in that outfit is the wiki's first way and HITMAPS' note on this glass."
         unverified: "When she comes back to this glass after the greeting, phone call and suite is not stated anywhere; follow her with Instinct and wait. If she never drinks, load slot 1 and try once more. Her second glass, on the dresser of the [[area/voltaire-suite]], is published only inside the meeting with Helmut Kruger (ludo.guide part 68, wiki), which this plan does not set up."
         sources: [paris-ludo-79, paris-ludo-73, paris-hitmaps-nodes, paris-peacock, paris-wiki-health]
@@ -171,7 +171,7 @@ runs:
         at: pickup/top-floor-bathroom
         do: Shoot her when she comes into the bathroom
         earns: [a-break-from-the-auction]
-        text: "After her greeting she phones for a background check on Mr. Rieper, talks to [[npc/sophus-fatale]] in the suite and then comes into the bathroom alone. Shoot her and put her in the closet."
+        text: "After her greeting she phones for a background check on Mr. Rieper, talks to [[npc/sophus-fatale]] in the suite and then comes into the bathroom alone. Shoot her and put her in the closet: if she is found, [[target/viktor-novikov|Novikov]] may never walk onto the stage for the next step."
         note: "The written guide says she only comes into the bathroom on a playthrough in which she has greeted you."
         sources: [paris-ludo-72, paris-hitmaps, paris-wiki-break, paris-peacock]
       - id: stage
@@ -195,7 +195,7 @@ runs:
   - id: run-3
     title: "Run 3: Final sweep"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/basement]], or quit", alive: "both targets until their step; [[npc/max-decker]] until the meeting; [[npc/sophus-fatale]] can sleep" }
+    status: { kills: ok, seen: ok, bodies: "Hide only the bodies a step puts in a closet (the restroom [[target/viktor-novikov|Novikov]] visits, her suite); the rest may be found.", cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/basement]], or quit", alive: "both targets until their step; [[npc/max-decker]] until the meeting" }
     goal: "[[npc/kurt-donovan]] eats bad sushi and leaves you his outfit and his phone. From one save behind that: the speaker; both gas lamps, which go up one after the other from a save at the meeting in the [[area/pagoda-garden]], and the push into the river from the same save; the evacuation with the vase on the way. The main line then drowns and wires [[target/viktor-novikov|Novikov]] and wires [[target/dalia-margolis|Margolis]]."
     rules:
       - "Nothing here is rated. Be seen as little as you can anyway: a hunt for you costs time on every branch."
@@ -242,7 +242,7 @@ runs:
       - id: kurt
         at: "object/sink#4"
         do: Take Kurt's outfit and phone
-        text: "When [[target/viktor-novikov|Novikov]] and [[npc/kurt-donovan]] pass the [[area/kitchen]], [[npc/kurt-donovan]] tastes the sushi and comes to this restroom alone. Subdue him at the bowl, put on his outfit, take the [[item/bodyguards-phone]] and his pistol and hide him in the closet."
+        text: "When [[target/viktor-novikov|Novikov]] and [[npc/kurt-donovan]] pass the [[area/kitchen]], [[npc/kurt-donovan]] tastes the sushi and comes to this restroom alone. Snap his neck at the bowl, put on his outfit, take the [[item/bodyguards-phone]] and his pistol and put him in the closet: [[target/viktor-novikov|Novikov]] comes to this restroom later."
         sources: [paris-ludo-66, paris-ludo-70, paris-wiki-watch-your-step]
       - id: remote
         at: item/fireworks-remote-detonator
@@ -343,7 +343,7 @@ runs:
         at: "object/sink#0"
         do: Up the pipe into her bathroom
         quicksave: true
-        text: "Put [[npc/kurt-donovan]]'s outfit back on, climb the pipe on the patio to the top floor and get into the bathroom of the [[area/voltaire-suite]]. Let the sink overflow: the guard who stands in the suite comes to turn it off. Subdue him and put him in the closet. When [[target/dalia-margolis|Margolis]] and [[npc/sophus-fatale]] come back and he has stopped, run the sink again; he comes in, she leaves the room. Subdue him too."
+        text: "Put [[npc/kurt-donovan]]'s outfit back on, climb the pipe on the patio to the top floor and get into the bathroom of the [[area/voltaire-suite]]. Let the sink overflow: the guard who stands in the suite comes to turn it off. Snap his neck and put him in the closet, so that she does not find him when she comes back. When [[target/dalia-margolis|Margolis]] and [[npc/sophus-fatale]] come back and he has stopped, run the sink again; he comes in, she leaves the room. Snap his neck too."
         sources: [paris-ludo-71, paris-ludo-76]
       - id: wire-margolis
         at: area/voltaire-suite

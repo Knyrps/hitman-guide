@@ -29,14 +29,14 @@ runs:
   - id: run-1
     title: "Escalation 1: The Dubious Cohabitation"
     scope: m20
-    status: { kills: "no", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "sniper rifle, fired from the [[area/chawl|chawl]] building only", exit: "[[exit/main-street]], on every level", alive: "[[npc/kashmirian|the Kashmirian]] always on level 3, awake and unhurt; each target until you are in position" }
+    status: { kills: "Never touch [[npc/kashmirian|the Kashmirian]] on level 3; other kills are fine.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "sniper rifle, fired from the [[area/chawl|chawl]] building only", exit: "[[exit/main-street]], on every level", alive: "[[npc/kashmirian|the Kashmirian]] always on level 3, awake and unhurt; each target until you are in position" }
     goal: "A shooting gallery from the top of the [[area/chawl|chawl]]: one guard on the building site, then one in the tower, then one on the roof of the [[area/train-yard|train yard]]. The catch on level 3 is that the sniper who owns the spot may not be touched."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
       - "Level 1: eliminate [[target/hemant-laghari|Laghari]] from the [[area/chawl|chawl]] building, in an accident or with a sniper rifle. Level 2: also [[target/abdul-chabra|Chabra]], same rule. Level 3: also [[target/vivaan-dhar|Dhar]], from the [[area/chawl|chawl]] building with a sniper rifle, and do not pacify or eliminate [[npc/kashmirian|the Kashmirian]]."
       - "Never shoot the crane down on [[target/hemant-laghari|Laghari]]. The wiki says it does not count as an accident and fails the level."
       - "Stay inside the [[area/chawl|chawl]] until every kill notification has come. In the game's data a kill counts only while you are in the building at the moment the target dies; a target who dies after you have stepped out fails the level. That matters for the leaking canister, which kills on its own time. By this data the wiki's advice to leave while it leaks would fail the level."
-      - "On levels 1 and 2 [[npc/kashmirian|the Kashmirian]] may be knocked out. On level 3 make him leave instead."
+      - "On levels 1 and 2 [[npc/kashmirian|the Kashmirian]] may be knocked out or killed. On level 3 make him leave instead."
     loadout:
       start: start/chawls
       suit: Any suit
@@ -50,7 +50,7 @@ runs:
         - "The wiki's alternative needs no rifle slot: take his own silenced rifle from the tripod. Your own is the sure thing."
     legs:
       - { id: l1-spot, at: area/sniper-spot, do: "Level 1: take the Sniper Spot",
-          text: "Rules of level 1: eliminate [[target/hemant-laghari|Laghari]] from the [[area/chawl|chawl]] building, in an accident or with a sniper rifle. Go up to the [[area/sniper-spot]], subdue [[npc/kashmirian|the Kashmirian]] from behind and drag him a few steps back from the balcony.",
+          text: "Rules of level 1: eliminate [[target/hemant-laghari|Laghari]] from the [[area/chawl|chawl]] building, in an accident or with a sniper rifle. Go up to the [[area/sniper-spot]], snap [[npc/kashmirian|the Kashmirian]]'s neck from behind (allowed on levels 1 and 2) and drag him a few steps back from the balcony, out of view from the street.",
           sources: [wiki-dubious-cohabitation, ludo-mumbai-530, mumbai-esc-peacock-dubious] }
       - { id: l1-shot, at: area/sniper-spot, aim: target/hemant-laghari, do: "Level 1: shoot the guard on the building site",
           text: "Unpack the rifle. [[target/hemant-laghari|Laghari]] stands on the [[area/construction-site|construction site]] behind the building and smokes next to two oil drums. A headshot is enough. The accident version: shoot the drums until they explode while he smokes there.",
@@ -79,7 +79,7 @@ runs:
   - id: run-2
     title: "Escalation 2: The Divine Descendance"
     scope: m20
-    status: { kills: "no", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "level 2: an accident for the Holy Man; level 3: a loud gun for him, an accident for the citizen", exit: "a [[exit/tuk-tuk]] on levels 1 and 2, [[exit/boat]] on level 3", alive: "[[target/kafe-hudsa|Hudsa]] and [[target/lucky-parminder|Parminder]] each until his own prescribed death; on level 3 everyone else awake but one" }
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "level 2: an accident for the Holy Man; level 3: a loud gun for him, an accident for the citizen", exit: "a [[exit/tuk-tuk]] on levels 1 and 2, [[exit/boat]] on level 3", alive: "[[target/kafe-hudsa|Hudsa]] and [[target/lucky-parminder|Parminder]] each until his own prescribed death; on level 3 everyone else awake but one" }
     goal: "The Holy Man walks a loop through the streets, and a citizen stands on it. Level 1 is a poisoned plate; level 3 is the hard one, with a loud shot that nobody may trace and only one knockout to spend."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
@@ -121,22 +121,22 @@ runs:
           sources: [ludo-mumbai-531, wiki-divine-descendance] }
       - { id: l3-hudsa, at: "poi/radio-house#1", do: "Level 3: lure the Holy Man upstairs and shoot him",
           text: "When [[target/kafe-hudsa|Hudsa]] reaches the stack of trash bags at the corner below, throw the iron onto the balcony where it meets the metal stairs and pick it up again. He comes up and follows the coins inside. Go in, keep the door open, and when he bends for the last coin shoot him with the [[item/hwk21]], holster it and put him into the closet. Leave by the inside stairs and the south door.",
-          note: "Another worker of the district sometimes comes into this house. If he is in the way, he costs your one knockout, and the citizen's socket trap then no longer works: use the wiki's battery instead.",
+          note: "Another worker of the district sometimes comes into this house. If he is in the way, shoot him with the silenced pistol: a kill does not use up your one knockout.",
           unverified: "One written source, and it says itself that this part varies: the other worker may stand on the balcony, and the guard who comes for the shot may take either staircase. The wiki's own lure is the [[object/transistor-radio]] in the same house, switched on as he passes.",
           sources: [ludo-mumbai-531, ludo-mumbai-532, wiki-divine-descendance] }
       - { id: l3-guard, at: "object/fusebox#7", do: "Level 3: spend the one knockout on the Thug in the alley",
-          text: "Go to the alley off the [[area/shopping-district]] where two Thugs talk. Switch the [[object/fusebox]] off and hide behind the clutter further in. The Thug who stands there comes to switch it on: knock him out, and dump him in the container just north. That was your one pacification.",
+          text: "Go to the alley off the [[area/shopping-district]] where two Thugs talk. Switch the [[object/fusebox]] off and hide behind the clutter further in. The Thug who stands there comes to switch it on: shoot him with the silenced pistol (no grab: a subdue would be your one pacification) and dump him in the container just north. A kill is no pacification, so your one knockout stays spare.",
           sources: [ludo-mumbai-532, wiki-divine-descendance, hitmaps-mumbai] }
       - { id: l3-parminder, at: "object/wire-plug#0", aim: target/lucky-parminder, do: "Level 3: electrocute the citizen in the alley puddle",
           text: "Shoot the wall socket in the puddle with the silenced pistol. Wait until [[target/lucky-parminder|Parminder]] stands at the mouth of the alley, then switch the fusebox off. The moment he walks in, switch it on again: he crosses the puddle. Switch it off afterwards.",
-          note: "The trap has two sources, the written route and the wiki. The risk is who answers the fusebox: the wiki warns that the second Thug may come instead, whom you can no longer knock out. If the wrong man walks in, leave the fusebox off and wait. [[target/lucky-parminder|Parminder]] cannot be lured once he has walked north past the alley. Fallback without any knockout: a [[item/car-battery]] thrown into a puddle he walks through; the wiki calls it hard to do unseen, but being seen does not fail this level.",
+          note: "The trap has two sources, the written route and the wiki. The risk is who answers the fusebox: the wiki warns that the second Thug may come instead. If the wrong man walks in, leave the fusebox off and wait. [[target/lucky-parminder|Parminder]] cannot be lured once he has walked north past the alley. Fallback without any knockout: a [[item/car-battery]] thrown into a puddle he walks through; the wiki calls it hard to do unseen, but being seen does not fail this level.",
           sources: [ludo-mumbai-532, wiki-divine-descendance, hitmaps-mumbai] }
       - { id: l3-exit, at: exit/boat, do: "Level 3: leave by the boat", earns: [the-divine-descendance], text: "The contract is complete when you leave.", sources: [ludo-mumbai-532] }
 
   - id: run-3
     title: "Escalation 3: The Han Encasement"
     scope: m20
-    status: { kills: "no", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the crane, then electricity, then an explosion", exit: "[[exit/main-street-north]], on every level", alive: "[[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] until the cylinder hangs still above them; [[target/dev-bedi|Bedi]] until the other three are dead" }
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the crane, then electricity, then an explosion", exit: "[[exit/main-street-north]], on every level", alive: "[[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] until the cylinder hangs still above them; [[target/dev-bedi|Bedi]] until the other three are dead" }
     goal: "A concrete cylinder dropped on two guards, then a taser in a puddle, then a gas canister. On level 3 the kills must follow each other within 60 seconds, so everything is set up before the first one."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
@@ -188,7 +188,7 @@ runs:
   - id: run-4
     title: "Escalation 4: The Chameleon Anonymity"
     scope: m20
-    status: { kills: "no", seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "any; each kill in its named outfit", exit: "[[exit/main-street]], on every level", alive: "each target until you wear the outfit his death asks for" }
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "any; each kill in its named outfit", exit: "[[exit/main-street]], on every level", alive: "each target until you wear the outfit his death asks for" }
     goal: "Three guards in the [[area/mumbai-laundry|laundry]], each of whom must die while you wear a particular outfit, and those outfits burn out after 60 seconds. The trick is to knock the man out first and to change only for the kill."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
@@ -305,7 +305,7 @@ runs:
   - id: run-6
     title: "Escalation 6: The Raaz Algorithm"
     scope: m20
-    status: { kills: "no", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "the [[exit/tuk-tuk]] at the [[area/junkyard]], on every level", alive: "[[npc/vanya-shah|Vanya]] always; [[target/rima-shah|Rima]] until the tea or the cage" }
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "the [[exit/tuk-tuk]] at the [[area/junkyard]], on every level", alive: "[[npc/vanya-shah|Vanya]] always; [[target/rima-shah|Rima]] until the tea or the cage" }
     goal: "Three people in the middle of [[npc/vanya-shah|Vanya]]'s court. Level 1 is a bird cage and a cup of tea. Level 3 takes the servant's outfit away, forbids being seen, and leaves the roof walkways and the cages."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
@@ -350,7 +350,7 @@ runs:
           unverified: "One written source, and its text breaks off in the middle of this climb: after 'go to the left end of the railing' a passage is missing, and it resumes at the stack of pipes. The wiki confirms only that pipes outside the [[area/train-yard|train yard]] lead up to the walkways. No second written route for this level was found on the forum, the wiki or Steam. Walk the walkways on level 2, where your servant's outfit lets you look, and find this railing, the pipes and the stairs from above before you play level 3.",
           sources: [ludo-mumbai-532, ludo-mumbai-533, wiki-raaz-algorithm, mumbai-esc-peacock-raaz] }
       - { id: l3-bhatt, at: area/trainyard-walkways, do: "Level 3: clear the corner and stab the walkway guard",
-          text: "A guard leans on the railing at the corner. When he straightens up and walks off, subdue him from behind and leave him lying; the written route does the same to a second guard there. Then cross the short connecting walkway with the syringe out and stab [[target/daksh-bhatt|Bhatt]] as you reach him.",
+          text: "A guard leans on the railing at the corner. When he straightens up and walks off, snap his neck from behind and leave him lying; the written route does the same to a second guard there. Then cross the short connecting walkway with the syringe out and stab [[target/daksh-bhatt|Bhatt]] as you reach him.",
           sources: [ludo-mumbai-533] }
       - { id: l3-mallick, at: area/trainyard-walkways, do: "Level 3: draw the bodyguard up and leave the taser for him",
           text: "Back on the connecting walkway, drop the [[item/ica-remote-taser]] at your feet as [[target/ramesh-mallick|Mallick]] passes below and pick it up again. He comes up to look, sees the bodies and turns back. Put the taser down at the junction he has just passed and move away. On his way back he finds it and picks it up: press the trigger while it is in his hand.",
@@ -361,5 +361,5 @@ runs:
           unverified: "One written source for which cage; the wiki confirms she passes under one by the [[area/steam-pool]]. HITMAPS has six cages and none is tied to this spot, so this step has no marker. The wiki's other way is the [[item/colored-smoke]] signal, which calls her out of the [[area/train-yard|train yard]].",
           sources: [ludo-mumbai-533, wiki-raaz-algorithm, hitmaps-mumbai] }
       - { id: l3-exit, at: "exit/tuk-tuk#1", marks: ["pickup/old-tyre", "exit/tuk-tuk#1"], do: "Level 3: railing, carriage, window, tyre, Tuk-Tuk", earns: [the-raaz-algorithm],
-          text: "Vault the railing by the first guard you subdued, drop onto the carriage and to the ground, out by the broken window, coins from the [[pickup/old-tyre]] stash, and pay the driver at the [[area/junkyard]]. The contract is complete when you leave.",
+          text: "Vault the railing by the first guard you killed, drop onto the carriage and to the ground, out by the broken window, coins from the [[pickup/old-tyre]] stash, and pay the driver at the [[area/junkyard]]. The contract is complete when you leave.",
           sources: [ludo-mumbai-533, hitmaps-mumbai] }

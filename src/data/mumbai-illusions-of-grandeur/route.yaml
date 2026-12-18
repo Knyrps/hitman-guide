@@ -132,7 +132,7 @@ runs:
   - id: run-3
     title: "Run 3: Final sweep in a guard's outfit"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "none needed", alive: "[[target/basil-carnaby|Basil]] until slot 1 is saved, and on every branch until its own kill; [[npc/basils-bodyguard|his bodyguard]] awake until [[target/basil-carnaby|Basil]] is sick" }
+    status: { kills: ok, seen: ok, bodies: "Hide every body in and around the [[area/chawl]]: an alert there breaks his round.", cameras: ok, clothes: ok, weapon: "any", exit: "none needed", alive: "[[target/basil-carnaby|Basil]] until slot 1 is saved, and on every branch until its own kill; [[npc/basils-bodyguard|his bodyguard]] awake until [[target/basil-carnaby|Basil]] is sick" }
     goal: "Everything still open, with no rating to protect: the fiber wire, electricity and poison. All three hang on one save made in sight of his [[object/bottle-of-beer|bottle of beer]]."
     rules:
       - "Nothing is rated. A found body or a seen face costs nothing, but an alerted [[area/chawl]] breaks his round, so stay quiet until the save."
@@ -167,20 +167,20 @@ runs:
           text: "The bakery is one of the shops on the ground floor of the [[area/chawl]]. The [[item/emetic-rat-poison]] is under its sink, the coin on its table.",
           sources: [ludo-mumbai-534, ludo-mumbai-536, hitmaps-iog] }
       - { id: pump, at: object/water-pump, do: Lure a guard with the water pump and take his outfit, quicksave: true,
-          text: "Switch on the [[object/water-pump]] and step aside. One of the [[npc/chawl-guards|guards]] comes to switch it off: knock him out from behind, by hand or with the thrown battery. Dump him in the container next to it and put on the [[disguise/local-security]] outfit.",
+          text: "Switch on the [[object/water-pump]] and step aside. One of the [[npc/chawl-guards|guards]] comes to switch it off: snap his neck from behind. Dump him in the container next to it (an alerted [[area/chawl]] breaks [[target/basil-carnaby|Basil]]'s round) and put on the [[disguise/local-security]] outfit.",
           unverified: "Who answers the pump is told by one written source (ludo.guide part 536). Switching the pump on is suspicious in any outfit (HITMAPS), so do it when nobody looks. If a different person comes, load the quick save and wait for the guard to stand nearer.",
           sources: [ludo-mumbai-536, hitmaps-iog] }
       - { id: hallway, do: Go up and take the guard at the railing,
-          text: "Into the [[area/chawl]] by the south entrance and up to the second upper floor. Wait until [[target/basil-carnaby|Basil]] and [[npc/basils-bodyguard|his bodyguard]] walk toward the [[poi/east-apartment]], and follow at a distance. Past the stairs, in the short hallway, one of the [[npc/chawl-guards|guards]] leans on the railing: knock him out, hide him in the closet next to him and leave the battery there.",
+          text: "Into the [[area/chawl]] by the south entrance and up to the second upper floor. Wait until [[target/basil-carnaby|Basil]] and [[npc/basils-bodyguard|his bodyguard]] walk toward the [[poi/east-apartment]], and follow at a distance. Past the stairs, in the short hallway, one of the [[npc/chawl-guards|guards]] leans on the railing: snap his neck, hide him in the closet next to him and leave the battery there.",
           unverified: "One written source. Where exactly that guard stands is described only in the walkthrough's own room names.",
           sources: [ludo-mumbai-536, ludo-mumbai-535] }
       - { id: apartment, at: area/kashmirians-apartment, do: Clear Basil's apartment,
-          text: "Enter [[area/kashmirians-apartment|his apartment]] by the balcony door; pick it if it is locked. One of the [[npc/chawl-guards|guards]] is inside: knock him out from behind and put him into the closet.",
+          text: "Enter [[area/kashmirians-apartment|his apartment]] by the balcony door; pick it if it is locked. One of the [[npc/chawl-guards|guards]] is inside: snap his neck from behind and put him into the closet.",
           note: "One forum player found this apartment hostile even after sneaking in, in the suit. Treat it as trespassing in your guard's outfit too: stay out of the inside guard's sight until he is down.",
           sources: [ludo-mumbai-536, hitmaps-iog, mumbai-iog-forum-chawl] }
       - { id: bottle-save, at: "object/bottle-of-beer#0", do: "Save to slot 1 (BOTTLE)", save: bottle, text: "Use Instinct to see where [[target/basil-carnaby|Basil]] is on his round, and save before you touch the bottle." }
       - { id: wire, at: poi/east-apartment, do: "Branch: sick, then the fiber wire", earns: [piano-man],
-          text: "Put the [[item/emetic-rat-poison]] into his bottle. Go into the [[poi/east-apartment]] and wait by the closet. [[target/basil-carnaby|Basil]] drinks, turns sick and goes to that bathroom; [[npc/basils-bodyguard|his bodyguard]] follows and waits outside. Lay the coin by the closet, knock [[npc/basils-bodyguard|the bodyguard]] out when he comes for it and hide him. Go into the bathroom and garrote [[target/basil-carnaby|Basil]] while he is bent over. Watch the popup, then load.",
+          text: "Put the [[item/emetic-rat-poison]] into his bottle. Go into the [[poi/east-apartment]] and wait by the closet. [[target/basil-carnaby|Basil]] drinks, turns sick and goes to that bathroom; [[npc/basils-bodyguard|his bodyguard]] follows and waits outside. Lay the coin by the closet, snap [[npc/basils-bodyguard|the bodyguard]]'s neck when he comes for it and hide him. Go into the bathroom and garrote [[target/basil-carnaby|Basil]] while he is bent over. Watch the popup, then load.",
           note: "The wire needs him awake. Do not knock him out first. This branch leaves the battery where it lies.",
           unverified: "Two things rest on one written source. First, which bottle: HITMAPS names [[target/basil-carnaby|Basil]] as the drinker of the one on the counter in [[area/kashmirians-apartment|his own apartment]], where you saved, and marks the second bottle, in the [[poi/east-apartment]], only with a [[disguise/food-vendor]] standing by it; the walkthrough poisons 'the bottle on the counter' right after its save in his apartment, but also sees him drink in the other apartment. Use the one HITMAPS names, and watch with Instinct; that is what slot 1 is for. Second, the garrote in the bathroom: the walkthrough only says to use its wire 'instead of poison'. If he does not turn sick within one of his rounds, load slot 1 and poison the other bottle.",
           sources: [ludo-mumbai-536, hitmaps-iog, wiki-piano-man, mumbai-iog-peacock-challenges] }
