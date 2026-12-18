@@ -103,4 +103,17 @@ export default [
     id: 'marrakesh-escalations',
     hitmaps: { game: 'hitman', location: 'marrakesh', mission: 'a-gilded-cage', variant: 'Professional' },
   },
+  {
+    id: 'bangkok',
+    hitmaps: { game: 'hitman', location: 'bangkok', mission: 'club-27', variant: 'Professional' },
+  },
+  {
+    id: 'bangkok-the-source',
+    hitmaps: { game: 'hitman', location: 'bangkok', mission: 'the-source', variant: 'Standard' },
+  },
+  {
+    // The Arthin Occultation and The Somsak Equation play on the map of Club 27, so they share its HITMAPS mission.
+    id: 'bangkok-escalations',
+    hitmaps: { game: 'hitman', location: 'bangkok', mission: 'club-27', variant: 'Professional' },
+  },
 ];

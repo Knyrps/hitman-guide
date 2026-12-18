@@ -1,0 +1,357 @@
+# Route for "The Source" (Bangkok, Patient Zero). Nobody has played it for this guide. Built on 2026-12-18 from the synced
+# profile (17 of 19 challenges open; location mastery 20), the game's challenge definitions as kept by the Peacock project, the
+# Hitman wiki challenge pages, HITMAPS node notes and one written guide (ludo.guide parts 311 to 314, machine-condensed, one
+# author). No second written route was found (the forum only links videos).
+# Planning notes that must not be lost:
+# - Only Deadly Incense and Straight Shot are done. All four classics are open: Run 1 (suit only, both targets poisoned) also
+#   pays Silent Assassin and Purgatory; Run 2 (one Lancer bullet through both) pays Sniper Assassin, Two Birds and Penetrating
+#   Art together. Two Birds and Penetrating Art only count while you are inside "the other wing" (game data), i.e. the Emperor
+#   Suite, which is where the written route shoots from.
+# - Chameleon (game data) has 2 of 11 outfits: the Waiter and Hotel Security. Missing: Cult Initiate, Cult Bodyguard,
+#   Exterminator, Groundskeeper, Hotel Staff, Kitchen Staff, Recording Crew, Militia Soldier, Jordan Cross' Bodyguard (profile ids
+#   matched through Peacock's unlockables list; the two cult outfits and Jordan's bodyguard are the three ids that list does not
+#   name, matched by elimination against the wiki's eleven; the Club 27 Chameleon in the profile, which is complete, holds the
+#   bodyguard's id, and the two cult outfits do not exist there). The count carries over between playthroughs, so Runs 2 and 3
+#   each add some.
+# - Versatile Assassin here is this mission's own: Straight Shot is done; Tasteless (Run 1), drowning and fiber wire (Run 3,
+#   branch 1) and the accident (Run 3, branch 2) complete it.
+# - The guide's two unrated runs (ceremony, final sweep) were merged into one Run 3 with two branches from one save, because they
+#   need the same start and gear (owner rule 7) and both branches happen before the fire séance. Two Birds needs, in the data,
+#   only both targets killed by a sniper rifle while you are in the other wing; the one bullet is the wiki's wording.
+intro: >-
+  Location mastery is 20, so this plan is only about the challenges still open: 17 of 19, all of them planned, 42,000 XP in three
+  runs. Run 1 is [[challenge/silent-assassin-suit-only]] (with [[challenge/suit-only]] and [[challenge/silent-assassin]]): both
+  targets poisoned, which also pays [[challenge/purgatory]]. Run 2 is [[challenge/sniper-assassin]] from the Emperor Suite: one
+  bullet from the [[item/jaeger-7-lancer]] through [[target/sister-yulduz|Yulduz]] into [[target/oybek-nabazov|Nabazov]] pays
+  [[challenge/two-birds-with-one-sniper-rifle]] and [[challenge/penetrating-art]] with it. Run 3 is the final sweep: the last
+  outfits for [[challenge/chameleon]] and five militia put to sleep as the [[disguise/exterminator]], then two branches from one
+  save: [[target/sister-yulduz|Yulduz]] drowned and [[target/oybek-nabazov|Nabazov]] garrotted (loaded away), then the ceremony
+  attended in white robes while [[target/oybek-nabazov|Nabazov]] burns and [[target/sister-yulduz|Yulduz]] killed with an
+  exhibition knife, which completes [[challenge/versatile-assassin]]. Nothing is left out. The only starting location is the
+  [[start/hotel-front-terrace]] and the only agency pickup is [[pickup/47s-suite]]; the other HITMAPS pickups exist only in
+  Contracts Mode here.
+rules:
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. Only the ratings of Runs 1 and 2 need the mission end."
+  - "Cameras: thirteen, recorded in the [[area/security-room]] on the 1st floor of the north wing (HITMAPS). Run 2 shoots the recorder; Run 1 keeps out of the cameras' sight."
+  - "You own no wrench; every run takes the one that lies behind you at the start."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Assassin, Suit Only, both poisoned"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: "Hide [[target/sister-yulduz|Yulduz]] in the office and every sleeper in a closet or container. [[target/oybek-nabazov|Nabazov]] dies of his own drink.", cameras: "Keep out of the cameras' sight; shoot one before it sees you if it is on your way.", clothes: "no", weapon: "lethal poison for both: the glass for [[target/oybek-nabazov|Nabazov]], the syringe for [[target/sister-yulduz|Yulduz]]", exit: "[[exit/speedboat]]", alive: "everyone but the two targets, for good" }
+    goal: "In your suit, up to the [[poi/exhibition-hall]] on the top floor of the south wing: the pill jar from the bathroom, the room cleared of an initiate, two waiters and three guards, [[target/oybek-nabazov|Nabazov]]'s glass poisoned, and [[target/sister-yulduz|Yulduz]] stabbed with the syringe when she stops at the office door on her phone. [[challenge/silent-assassin-suit-only]], [[challenge/suit-only]], [[challenge/silent-assassin]] and [[challenge/purgatory]] in one run."
+    rules:
+      - "Never change clothes. Kill only the two targets, both with poison. Nobody may see you do anything illegal, and no recording of you may be left at the end."
+      - "Camera check: the written route does not mention cameras and stays on the top floor of the south wing; HITMAPS has none on that floor; the nearest are on the floor below, two of them by the south wing stairs. The recorder is far off in the north wing. Keep out of their sight on the stairs."
+    loadout:
+      start: start/hotel-front-terrace
+      suit: "Your suit (the mission's own default is the Casual Suit; any suit counts)"
+      pistol: item/krugermeier-2-2
+      gear: [item/modern-lethal-syringe, item/coin]
+      smuggle: null
+      notes:
+        - "The written route brings the Modern Lethal Syringe and coins (ludo.guide part 311). The wrench lies behind you at the start; the lethal pill jar is in the bathroom off the exhibition hall."
+    saves:
+      - { id: hall, name: HALL, kind: hard, captures: "In the bathroom off the exhibition hall, in your suit, the pill jar in your pocket, the initiate asleep in the closet, nobody has seen you, both targets alive." }
+      - { id: office, name: OFFICE, kind: save, captures: "Crouched left of the office doors in the [[poi/south-staff-room]], its two guards asleep in the container, [[target/oybek-nabazov|Nabazov]]'s glass poisoned, nobody has seen you, both targets upstairs." }
+    legs:
+      - id: start
+        at: "item/wrench#0"
+        do: Wrench, up to the exhibition
+        text: "Take the [[item/wrench]] that lies behind you on the [[start/hotel-front-terrace]] and go up to the exhibition hall on the top floor of the south wing."
+        sources: [bangkok-ludo-311, bangkok-ludo-313, bangkok-source-hitmaps]
+      - id: jar
+        at: "item/lethal-poison-pill-jar#1"
+        do: Pill jar from the bathroom; Jeff leaves
+        text: "In the bathroom off the exhibition hall take the [[item/lethal-poison-pill-jar]]. Your coming in starts the talk between [[npc/jeff|Jeff and his girlfriend]]; after it they leave the room and do not come back."
+        sources: [bangkok-ludo-311, bangkok-source-hitmaps]
+      - id: initiate
+        at: "object/piano#1"
+        do: Initiate lured to the coin, into the closet
+        quicksave: true
+        text: "Put a [[item/coin]] on the floor near the bathtub in the north-east corner and wait by the [[object/piano]]. When a [[disguise/cult-initiate|cult initiate]] comes for the coin, toss the wrench through the open doors and step behind the piano; as he goes through the doors, follow him, close them, put him to sleep at the coin and dump him in the closet. Pick up the wrench."
+        sources: [bangkok-ludo-311, bangkok-source-hitmaps]
+      - id: hall-save
+        do: "Save to slot 1 (HALL)"
+        save: hall
+      - id: waiters
+        do: Two waiters asleep, in the container
+        quicksave: true
+        text: "At the east end of the room are two [[disguise/waiter|waiters]], a woman and a man. Knock the woman by the window out with the wrench, then the man, and hide both in the container nearby."
+        sources: [bangkok-ludo-311]
+      - id: guard
+        at: "object/sound-system#1"
+        do: Sound system, the stairs guard asleep
+        text: "Turn off the [[object/sound-system]] under the stairs and wait by the open window: the guard who stands by the [[poi/south-staff-room]] comes to turn it back on. Put him to sleep from behind while he does, take his weapon and hide him under the stairs (not in the bathroom, where he can be seen)."
+        sources: [bangkok-ludo-311, bangkok-source-hitmaps]
+      - id: staff-room
+        at: object/laptop
+        do: The two guards in the south staff room
+        quicksave: true
+        text: "To the entrance of the [[poi/south-staff-room]]. If your timing is right, [[target/oybek-nabazov|Nabazov]] and [[target/sister-yulduz|Yulduz]] now go upstairs. Of the two guards inside, one stands still and one walks between a window and a table. When the walker has been to the window and turns back to the table, go in, put the standing one to sleep and hide him under the stairs; when the other looks at the [[object/laptop]], put him to sleep too. Both into the container; pick up their weapons."
+        sources: [bangkok-ludo-311, bangkok-source-hitmaps]
+      - id: glass
+        at: "object/glass-of-red-wine#2"
+        do: Pill jar into Nabazov's glass
+        text: "Put the lethal pills into [[target/oybek-nabazov|Nabazov]]'s [[object/glass-of-red-wine]] (HITMAPS marks this one as his), then go into the office and crouch left of its doors."
+        note: "The guide says only \"poison the Glass\" in this room. HITMAPS has [[target/oybek-nabazov|Nabazov]]'s own red wine glass here and [[target/sister-yulduz|Yulduz]]'s on the south side of the hall; she dies by the syringe, so the glass is his. He does drink from it: the same guide notes that with emetic in his glass near the bottom of the stairs he goes to the [[area/kitchen]] to be sick (part 314)."
+        sources: [bangkok-ludo-311, bangkok-source-hitmaps]
+      - id: office-save
+        do: "Save to slot 2 (OFFICE)"
+        save: office
+      - id: yulduz
+        do: Syringe into Yulduz at the doors
+        earns: [tasteless-traceless]
+        text: "When the two come back downstairs, [[target/sister-yulduz|Yulduz]] stops by the office doors with her phone. Open the doors, step left and behind her, and kill her with the [[item/modern-lethal-syringe]]. Drag her into the office and leave her there. A syringe kill counts as lethal poison: [[challenge/tasteless-traceless]]. If anyone saw it, load slot 2."
+        sources: [bangkok-ludo-311]
+      - id: oybek
+        do: Wait for Nabazov to drink
+        earns: [purgatory]
+        text: "Stay hidden until [[target/oybek-nabazov|Nabazov]] has drunk from his glass and died: [[challenge/purgatory]] pops with his death (two targets killed by poison)."
+        note: "A poisoned body that is found does not cost the rating: the guide's silent-assassin run on this map lets a target die of a poisoned drink in the open and still lists [[challenge/silent-assassin]] (part 314)."
+        unverified: "The written route is cut off after the syringe; when he drinks is not written down. Wait out of sight of his guards. If he never drinks it, the run still gives the ratings if you kill him unseen by other means, but not [[challenge/purgatory]]."
+        sources: [bangkok-ludo-311, bangkok-ludo-314, bangkok-peacock, bangkok-source-wiki-purgatory]
+      - id: exit
+        at: exit/speedboat
+        do: Out at the pier
+        earns: [silent-assassin-suit-only, suit-only, silent-assassin]
+        text: "Walk down to the pier and leave by the [[exit/speedboat]]."
+        note: "Counts one step on the cross-map [[challenge/silent-assassin]] and [[challenge/silent-assassin-suit-only]] tiers. This guide part ends before the exit; the pier is where all the guide's other runs on this mission leave, the silent-assassin one included (parts 313 and 314). Any exit ends the mission; HITMAPS notes no key for this boat here."
+        sources: [bangkok-ludo-313, bangkok-ludo-314, bangkok-source-hitmaps, bangkok-peacock]
+
+  - id: run-2
+    title: "Run 2: Sniper Assassin, one bullet through both"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: ok, cameras: "Shoot the recorder in the [[area/security-room]] before the shot.", clothes: ok, weapon: "one shot from the [[item/jaeger-7-lancer]] through both targets", exit: "[[exit/speedboat]]", alive: "everyone but the two targets, for good" }
+    goal: "As [[disguise/hotel-security]], the keycard and the recorder; the rifle from your suite; the bodyguard's outfit in the Emperor Suite; and one shot from its open window through [[target/sister-yulduz|Yulduz]] into [[target/oybek-nabazov|Nabazov]] when they stand together across the way. [[challenge/sniper-assassin]], [[challenge/two-birds-with-one-sniper-rifle]] and [[challenge/penetrating-art]] pop."
+    rules:
+      - "Both targets by the rifle. The rating fails if anyone spots you, if anyone else dies (knock out, never kill), or if a recording of you is left at the end. A found body costs nothing (game data)."
+      - "Camera check: the guide shoots the cellar camera at the start and says to ignore the others; for this rating that is not enough, because a recording left at the end fails it (game data). The recorder is in the [[area/security-room]] on the way to the Emperor Suite, so it is shot there."
+      - "[[challenge/two-birds-with-one-sniper-rifle]] and [[challenge/penetrating-art]] only count while you are inside the Emperor Suite's wing when the bullet hits, and any target killed before you enter it, or by anything but a rifle, fails Two Birds (game data). Shoot from its window, as the guide does."
+    loadout:
+      start: start/hotel-front-terrace
+      suit: "Your suit (it is changed for outfits on the way)"
+      pistol: item/krugermeier-2-2
+      gear: [item/coin]
+      smuggle: "[[item/jaeger-7-lancer]] at the [[pickup/47s-suite]] agency pickup"
+      notes:
+        - "The guide places the Jaeger 7 Lancer in your suite and brings the Krugermeier (ludo.guide part 313). Only the Lancer's bullet goes through both targets (ludo.guide part 314; the wiki's challenge tile shows its crosshair)."
+        - "Coins as spare lures; the wrench comes from the map."
+    saves:
+      - { id: window, name: WINDOW, kind: hard, captures: "At the open window of the Emperor Suite in the bodyguard's outfit, rifle out, the recorder destroyed, nobody has seen you, both targets alive across the way." }
+    legs:
+      - id: start
+        at: "item/wrench#0"
+        do: Wrench, into the cellar, camera shot
+        text: "Take the [[item/wrench]] behind you, go into the cellar by the [[area/northern-cellar-entry]] and shoot out the camera there with the [[item/krugermeier-2-2]]."
+        sources: [bangkok-ludo-313, bangkok-ludo-314, bangkok-source-hitmaps]
+      - id: security
+        at: area/staff-room
+        do: Guard asleep, Hotel Security outfit
+        quicksave: true
+        text: "Sneak to the [[area/staff-room]]. Throw the wrench to lure a guard to the toilet door, put him to sleep, drag him into the closet and put on his [[disguise/hotel-security]] outfit. Take the wrench again."
+        sources: [bangkok-ludo-313]
+      - id: keycard
+        at: "item/master-keycard#0"
+        do: Master keycard from the laundry room
+        text: "Take the [[item/master-keycard]] in the [[area/laundry-room]]; in this outfit it is not suspicious (HITMAPS)."
+        sources: [bangkok-ludo-313, bangkok-source-hitmaps]
+      - id: recorder
+        at: object/destroy-evidence
+        do: Shoot the recorder
+        quicksave: true
+        text: "Up to the [[area/security-room]] on the 1st floor of the north wing and shoot the recorder with the [[item/krugermeier-2-2]] when the guards inside look at their monitors."
+        unverified: "The guide's sniper route does not destroy the recorder (it says to ignore cameras), but this rating needs it gone (game data). The shot itself is from the guide's own silent-assassin runs (parts 312 and 219), where the Krugermeier draws nobody. If a guard turns to you, leave by the other door and try again later."
+        sources: [bangkok-ludo-312, bangkok-ludo-219, bangkok-peacock, bangkok-source-hitmaps]
+      - id: waiter
+        do: Waiter asleep by the north staff room window
+        text: "Up past the [[area/reception]] to the [[poi/exhibition-hall]] and into the [[poi/north-staff-room]]. Close the bathroom door, go to the east end of the room and knock out the [[disguise/waiter|waiter]] by the window with the wrench; dump her in the container nearby."
+        note: "Why: she stands where she would see you later; the guide does it before fetching the rifle."
+        sources: [bangkok-ludo-313]
+      - id: rifle
+        at: pickup/47s-suite
+        do: Rifle from your suite
+        text: "To [[area/47s-suite]] on the 2nd floor of the south wing (the keycard opens it) and take the briefcase from the [[pickup/47s-suite]] pickup."
+        sources: [bangkok-ludo-313, bangkok-source-hitmaps]
+      - id: bodyguard
+        do: Up to the Emperor Suite, the bodyguard's outfit
+        quicksave: true
+        text: "Back to the [[area/reception]] and up into the Emperor Suite. In its office, throw the wrench to lure the bodyguard who sits nearby, close the door, put him to sleep and put on his [[disguise/jordan-cross-bodyguard]] outfit."
+        note: "A new outfit for [[challenge/chameleon]]."
+        sources: [bangkok-ludo-313]
+      - id: window
+        do: Staff member asleep at the open window
+        text: "By the open window you will shoot from, knock out the female staff member with the briefcase and drag her into the container under the stairs. Open the case and take the rifle out."
+        sources: [bangkok-ludo-313]
+      - id: window-save
+        do: "Save to slot 1 (WINDOW)"
+        save: window
+      - id: shot
+        do: One bullet through both
+        earns: [two-birds-with-one-sniper-rifle, penetrating-art]
+        text: "Watch the [[poi/exhibition-hall]] floor across the way with Instinct. When [[target/oybek-nabazov|Nabazov]] and [[target/sister-yulduz|Yulduz]] stand together in line, shoot [[target/sister-yulduz|Yulduz]] in the head: the [[item/jaeger-7-lancer]] bullet goes on into [[target/oybek-nabazov|Nabazov]] and kills both. [[challenge/two-birds-with-one-sniper-rifle]] and [[challenge/penetrating-art]] pop at once. If anyone saw you, load slot 1."
+        note: "In the game data [[challenge/two-birds-with-one-sniper-rifle]] only needs both targets killed by a sniper rifle while you are in this wing; one bullet is the wiki's wording. So if only [[target/sister-yulduz|Yulduz]] dies, a quick second shot at [[target/oybek-nabazov|Nabazov]] from the same window still pays all three; if he gets away, load slot 1."
+        sources: [bangkok-ludo-314, bangkok-source-wiki-two-birds, bangkok-peacock]
+      - id: hide
+        do: Rifle down, up to the top floor
+        text: "Drop the rifle at once and run up to the top floor of the suite, out of the way of the guards who come looking. Wait there until things calm down."
+        sources: [bangkok-ludo-314]
+      - id: exit
+        at: exit/speedboat
+        do: Out at the pier
+        earns: [sniper-assassin]
+        text: "Down to the pier and out by the [[exit/speedboat]]: [[challenge/sniper-assassin]] pops."
+        note: "Counts one step on the cross-map [[challenge/sniper-assassin]] tiers."
+        sources: [bangkok-ludo-314, bangkok-source-hitmaps, bangkok-peacock]
+
+  - id: run-3
+    title: "Run 3: Final sweep, two branches"
+    scope: all
+    status: { kills: "Kill only the two targets (once in each branch); the militia only go to sleep.", seen: ok, bodies: "Branch 1: never leave a target's body where the guards find it before the branch is done.", cameras: ok, clothes: ok, weapon: "branch 1: drowning for [[target/sister-yulduz|Yulduz]], the fiber wire for [[target/oybek-nabazov|Nabazov]]; branch 2: fire for [[target/oybek-nabazov|Nabazov]], the exhibition knife for [[target/sister-yulduz|Yulduz]]", exit: "[[exit/speedboat]], at the end of branch 2", alive: "five militia (asleep, not dead); both targets until their step in each branch" }
+    goal: "One playthrough, two branches from one save. First every outfit still missing is put on, five militia go to sleep in the [[disguise/exterminator]] outfit, and the vodka, the rat poison and the [[item/circumcision-knife]] are in your pocket. Branch 1: [[target/sister-yulduz|Yulduz]] sick from her wine and drowned, the [[disguise/cult-bodyguard]] outfit, [[target/oybek-nabazov|Nabazov]] garrotted at his bowl; then load. Branch 2: vodka in his bowl, the ceremony in white robes while he burns, [[target/sister-yulduz|Yulduz]] knifed in the restricted area, out by the pier."
+    rules:
+      - "Not rated, but a fight costs time: quick save before the marked steps."
+      - "Militia: put to sleep only. A dead one does not count for [[challenge/at-ease-soldier]], and all five must be in this one playthrough (game data)."
+      - "Kill, feat and discovery challenges stay earned after a load, and [[challenge/chameleon]] keeps its count between playthroughs (game data), so branch 1 is loaded away once it has paid."
+      - "Both branches end before the fire séance: [[target/oybek-nabazov|Nabazov]] wets his hands at the bowl just before it, and the séance comes late in the mission (ludo.guide part 314: the guide waits at the pier for it). [[save/prep]] is made well before."
+      - "This run joins four of the guide's runs (parts 312, 313 and two from 314); the order is this guide's, each step's method is the guide's."
+    loadout:
+      start: start/hotel-front-terrace
+      suit: "Any suit"
+      pistol: item/krugermeier-2-2
+      gear: [item/ica-explosive-phone, item/fiber-wire]
+      smuggle: null
+      notes:
+        - "The Krugermeier, the ICA Explosive Phone and the fiber wire are what the guide brings for its sweep (part 314); the phone lures a [[disguise/cult-bodyguard|cult bodyguard]]. The militia are lured with the wrench, a dropped pistol and other things lying about, as in part 312."
+        - "The emetic poison is the rat poison by the basement exit; the vodka and the knife come from the map."
+    saves:
+      - { id: prep, name: PREP, kind: hard, captures: "In the [[disguise/hotel-security]] outfit in room 206, the [[disguise/cult-initiate]] robes lying there, rat poison, vodka, knife, keycard and wrench in your pocket, five militia asleep, every outfit but the robes and the [[disguise/cult-bodyguard]] worn, both targets alive." }
+      - { id: robes, name: ROBES, kind: hard, captures: "Branch 2: in the [[disguise/cult-initiate]] robes on the roof garden, vodka in the bowl, both targets alive before the séance." }
+    legs:
+      - id: start
+        at: "item/emetic-rat-poison#4"
+        do: Wrench, cellar camera, rat poison
+        text: "Take the [[item/wrench]] behind you, go into the cellar by the [[area/northern-cellar-entry]], shoot out the camera there with the [[item/krugermeier-2-2]] and take the [[item/emetic-rat-poison]] by the basement exit."
+        sources: [bangkok-ludo-314, bangkok-ludo-312, bangkok-source-hitmaps]
+      - id: security
+        at: area/staff-room
+        do: Guard asleep, Hotel Security outfit, keycard
+        quicksave: true
+        text: "In the [[area/staff-room]] throw the wrench to lure a guard to the toilet door, put him to sleep, hide him in the [[area/laundry-room]] closet and put on his [[disguise/hotel-security]] outfit. Take the wrench again and the [[item/master-keycard]] in the [[area/laundry-room]] (not suspicious in this outfit)."
+        sources: [bangkok-ludo-312, bangkok-ludo-313, bangkok-source-hitmaps]
+      - id: linen
+        at: disguise/kitchen-staff
+        do: Groundskeeper and Kitchen Staff outfits
+        quicksave: true
+        text: "Into the linen room: knock out the [[disguise/groundskeeper|groundskeeper]] with the wrench, dump him in the container and put on his [[disguise/groundskeeper]] outfit. Go to the long table and put on the [[disguise/kitchen-staff]] outfit lying there, then go back and put the [[disguise/hotel-security]] one on again. Both new outfits count for [[challenge/chameleon]] the moment you wear them."
+        sources: [bangkok-ludo-314, bangkok-source-hitmaps, bangkok-peacock]
+      - id: exterminator
+        at: area/stock-room
+        do: Exterminator and his helper asleep
+        quicksave: true
+        text: "Up to the [[area/stock-room]] and wait. When the [[disguise/exterminator|exterminator]] and the housekeeper who follows him come in, put both to sleep and hide them in the closet. Put on the [[disguise/hotel-staff]] outfit and take it off again; keep [[disguise/hotel-security]] on. Leave the [[disguise/exterminator]] outfit there for now."
+        unverified: "When the two come in is not written down. Wait out of sight; if somebody else comes in, let them leave first."
+        sources: [bangkok-ludo-312]
+      - id: vodka
+        at: item/vodka-bottle
+        do: Vodka bottle from the serving area
+        text: "To the serving area of the [[area/restaurant]] and take the [[item/vodka-bottle]]."
+        sources: [bangkok-ludo-314, bangkok-source-hitmaps]
+      - id: crew
+        at: disguise/recording-crew
+        do: Recording Crew outfit in room 207
+        text: "Up to room 207 ([[area/jackies-suite]]); open it with the keycard, put on the [[disguise/recording-crew]] outfit that lies there, then the [[disguise/hotel-security]] one again."
+        unverified: "The guide only says \"go to Room 207\"; HITMAPS has a keycard-locked door there. The [[item/master-keycard]] you carry opens keycard doors, as it opens room 206 in the guide's run."
+        sources: [bangkok-ludo-314, bangkok-ludo-312, bangkok-source-hitmaps]
+      - id: knife
+        at: item/circumcision-knife
+        do: Circumcision knife from the exhibition
+        text: "Up to the [[poi/exhibition-hall]] on the top floor of the south wing and take the [[item/circumcision-knife]] from its table when nobody looks. It is one of the two exhibition pieces [[challenge/weapon-of-choice]] accepts (game data, HITMAPS), and the one the guide takes for this kill (part 312)."
+        sources: [bangkok-ludo-312, bangkok-source-hitmaps, bangkok-source-wiki-weapon, bangkok-peacock]
+      - id: ext-outfit
+        at: area/stock-room
+        do: Exterminator outfit
+        text: "Back to the [[area/stock-room]] and put on the [[disguise/exterminator]] outfit."
+        sources: [bangkok-ludo-312]
+      - id: militia
+        at: area/delivery-area
+        do: Five militia asleep as the exterminator
+        earns: [at-ease-soldier]
+        quicksave: true
+        text: "In the [[disguise/exterminator]] outfit, one at a time: (1) crouch behind the crates on the north side of the [[area/delivery-area]], lure the guard by the No Entry sign into the south-west corner with a thrown item, put him to sleep, take his pistol and hide him in the container in the north-east corner. (2) At the door of the security hut in the restricted area, lure the guard inside out with an item and put him in its closet. (3) Drop the pistol north of the truck south of the Bug Swat van and shoot the truck: when the next guard looks at the pistol, put him to sleep and hide him in the closet. (4) The one near the [[exit/tuk-tuk]] the same way. (5) In the storage area, lay the pistol by the container, climb over the big bags, throw the wrench to draw an outside guard and put him to sleep when he finds the pistol; into the container. The fifth pays [[challenge/at-ease-soldier]]."
+        note: "These guards are [[target/sister-yulduz|Yulduz]]'s militia, the [[disguise/militia-soldier]] outfit. The game counts each different guard once, only while you wear the [[disguise/exterminator]] outfit."
+        sources: [bangkok-ludo-312, bangkok-source-wiki-at-ease, bangkok-peacock]
+      - id: militia-outfit
+        do: Militia Soldier outfit on and off
+        text: "Take the outfit of one of the militia you put to sleep, then put the [[disguise/hotel-security]] one back on (it lies in the [[area/stock-room]])."
+        note: "For [[challenge/chameleon]]; the guide takes the militia outfit in the restricted area (part 313)."
+        sources: [bangkok-ludo-313, bangkok-ludo-312]
+      - id: room-206
+        at: disguise/cult-initiate
+        do: To room 206, where the robes lie
+        text: "With the keycard into room 206, where the [[disguise/cult-initiate]] robes lie (HITMAPS). Leave them there for now."
+        sources: [bangkok-ludo-312, bangkok-source-hitmaps]
+      - id: prep-save
+        do: "Save to slot 1 (PREP)"
+        save: prep
+      - id: b1-glass
+        at: "object/glass-of-red-wine#3"
+        do: "Branch 1: robes on, rat poison into Yulduz's wine"
+        quicksave: true
+        text: "Put on the [[disguise/cult-initiate]] robes (they count for [[challenge/chameleon]]). Up to the [[poi/exhibition-hall]]: step into the bathroom off the hall so that [[npc/jeff|Jeff and his girlfriend]] have their talk and leave. Then put the rat poison into [[target/sister-yulduz|Yulduz]]'s [[object/glass-of-red-wine]] on the south side of the hall when she is not near, and go back into the bathroom and wait."
+        unverified: "Poisoning a drink is suspicious in the robes (HITMAPS); the guide does it in the [[disguise/waiter]] outfit, which lies in the [[area/staff-room]] in the cellar. Do it only when nobody looks, or fetch that outfit first."
+        sources: [bangkok-ludo-314, bangkok-ludo-311, bangkok-source-hitmaps]
+      - id: b1-drown
+        do: "Branch 1: Yulduz drowned at the toilet"
+        earns: [hold-my-hair]
+        text: "She drinks, feels sick and comes to this bathroom. When she bends over the toilet, drown her and put her in the closet: [[challenge/hold-my-hair]]."
+        sources: [bangkok-ludo-314]
+      - id: b1-bodyguard
+        do: "Branch 1: the cult bodyguard's outfit"
+        earns: [chameleon]
+        quicksave: true
+        text: "In the robes, go upstairs into the master bathroom, lay the [[item/ica-explosive-phone]] in the north-east corner and ring it to draw a bodyguard in. Put him to sleep and put on his [[disguise/cult-bodyguard]] outfit: the last missing outfit pays [[challenge/chameleon]], if Run 2 counted [[disguise/jordan-cross-bodyguard|Jordan's bodyguard]]."
+        note: "If the challenge does not pop, its progress shows how many outfits are still missing. The outfits of this run lie where you changed: [[disguise/hotel-staff]] and [[disguise/exterminator]] in the [[area/stock-room]], [[disguise/groundskeeper]] and [[disguise/kitchen-staff]] in the linen room, [[disguise/recording-crew]] in room 207; [[disguise/jordan-cross-bodyguard]] is in the office of the Emperor Suite."
+        sources: [bangkok-ludo-314, bangkok-ludo-313, bangkok-peacock]
+      - id: b1-garrote
+        at: object/fire-retardant-gel
+        do: "Branch 1: Nabazov garrotted at his bowl"
+        earns: [piano-man]
+        text: "Stand by the north door to the roof garden. [[target/oybek-nabazov|Nabazov]] comes to the bowl there; when he stops to use it, garrote him with the [[item/fiber-wire]] and dump him in the container nearby: [[challenge/piano-man]]."
+        note: "Do not poison his glass for this: he would go and be sick in the [[area/kitchen]] instead (ludo.guide part 314). If he is somewhere else when you are ready, a garrote anywhere unseen pays the same."
+        sources: [bangkok-ludo-314, bangkok-source-hitmaps, bangkok-peacock]
+      - id: load-prep
+        load: prep
+        at: disguise/cult-initiate
+        do: "Load slot 1 (PREP)"
+        text: "Load slot 1: back in room 206, both targets alive again, [[challenge/hold-my-hair]], [[challenge/piano-man]] and [[challenge/chameleon]] kept."
+      - id: b2-robes
+        at: object/fire-retardant-gel
+        do: "Branch 2: robes on, vodka into the bowl"
+        quicksave: true
+        text: "Put on the [[disguise/cult-initiate]] robes (the [[disguise/hotel-security]] outfit stays in room 206) and go up to the roof garden above the [[poi/exhibition-hall]]. When nobody looks, pour the vodka into the bowl by the north door of the garden, where [[target/oybek-nabazov|Nabazov]] wets his hands before the séance. Doing it is suspicious in any outfit."
+        sources: [bangkok-ludo-314, bangkok-source-hitmaps]
+      - id: robes-save
+        do: "Save to slot 2 (ROBES)"
+        save: robes
+      - id: ceremony
+        at: poi/cult-ceremony
+        do: "Branch 2: the ceremony; Nabazov burns"
+        earns: [inner-circle, divine-intervention, someone-could-hurt-themselves, versatile-assassin]
+        text: "In the robes, join the ceremony on the roof garden and blend in among the initiates: [[challenge/inner-circle]]. When [[target/oybek-nabazov|Nabazov]] lights the fire with vodka on his hands, he burns: [[challenge/divine-intervention]], and as an accident [[challenge/someone-could-hurt-themselves]]. That is the last of this mission's [[challenge/versatile-assassin]] ([[challenge/straight-shot]] was done before, [[challenge/tasteless-traceless]] in Run 1, [[challenge/hold-my-hair]] and [[challenge/piano-man]] in branch 1)."
+        note: "The guide's own run with the sabotaged bowl ends with \"when [[target/oybek-nabazov|Oybek]] sets himself aflame later, leave the mission\" and lists the accident among its challenges (part 314)."
+        unverified: "When the private ceremony for [[challenge/inner-circle]] takes place is not written down; the guide earns it while it waits in the robes on the roof garden before the target dies (part 313). If it has not popped when he burns, it came earlier: load slot 2 and stand among the initiates in the garden at once; the fire challenges stay earned."
+        sources: [bangkok-ludo-314, bangkok-ludo-313, bangkok-source-wiki-inner-circle, bangkok-source-wiki-divine, bangkok-source-hitmaps, bangkok-peacock]
+      - id: yulduz
+        at: poi/sister-yulduz-escort
+        do: "Branch 2: Yulduz knifed in the restricted area"
+        earns: [weapon-of-choice]
+        quicksave: true
+        text: "Back to room 206 for the [[disguise/hotel-security]] outfit. After his death [[target/sister-yulduz|Yulduz]] goes to the lounge and four militia escort her to the restricted area. Take cover at the south-east end of the white van there; lure the patrolling guard to a thrown item and knock him out with the wrench. Climb over the white bags, sneak up on [[target/sister-yulduz|Yulduz]] and kill her with the [[item/circumcision-knife]]: [[challenge/weapon-of-choice]]."
+        unverified: "Her four escorts see through most outfits; the guide does not say which outfit it wears here. If you are seen, load the quick save."
+        sources: [bangkok-ludo-313, bangkok-ludo-312, bangkok-source-wiki-weapon, bangkok-source-hitmaps, bangkok-peacock]
+      - id: exit
+        at: exit/speedboat
+        do: Out at the pier
+        text: "Climb back over the bags, leave the restricted area by its south entrance and go down to the pier and the [[exit/speedboat]]."
+        sources: [bangkok-ludo-313, bangkok-source-hitmaps]

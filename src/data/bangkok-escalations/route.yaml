@@ -1,0 +1,164 @@
+# Route for the two Bangkok escalations of the official game. Nobody has played them for this guide. Built on 2026-12-18.
+# Rules: every level's targets, required weapons, outfits, objectives and complications were read from the contract files as
+# kept by the Peacock project (GERANIUM = The Somsak Equation, DELPHINIUM = The Arthin Occultation; names from Peacock's
+# static/EscalationCodenames.json; complications from static/GameChangerProperties.json). Wording and routes from the Hitman wiki
+# page of each and ludo.guide parts 232 to 234 (one author, machine-condensed; Somsak level 2, Arthin level 1 and Arthin level 5
+# are cut off in it).
+# What the data adds to the wiki: in The Somsak Equation from level 4 a target's body that is hidden in a container, bagged or
+# carried out of the map fails the level; on level 5 any change of outfit fails it within two seconds. In The Arthin Occultation
+# every target must die while you wear the Groundskeeper outfit, Jariya Chansiri only by the hatchet (any other death of his fails
+# the level); on level 5 the Jordan Cross' Bodyguard, Hotel Security and one more guard outfit fail it the moment you put one on,
+# and the hatchet, once picked up, must not be dropped before you reach an exit.
+# Order: The Somsak Equation first; its route is written out in full for levels 3 to 5. Escalations cannot be saved, so no run
+# here has a save, a load or a quick save. Both stand on level 1 in the profile.
+intro: >-
+  Two escalation contracts on the map of Club 27, five levels each: [[challenge/the-somsak-equation]] (three [[area/kitchen|kitchen]] and hotel
+  staff, later all into the [[area/kitchen|kitchen]] freezer, in one outfit) and [[challenge/the-arthin-occultation]] (two hotel guards and a
+  guest, every kill in the [[disguise/groundskeeper]] outfit, one guard with the [[item/hatchet]]). One feat of 4,000 XP each,
+  8,000 XP in all, and a step each on the cross-map escalation tiers. Skipped: The Asya Attunement and The Caden Composition,
+  which the wiki lists for HITMAN (2016) only; your profile shows a level for exactly the two planned here.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
+  - "Every level ends at an exit. You choose start and gear again on every level; your Bangkok mastery is 20, so every start and pickup is open."
+  - "The map is Club 27 with its usual people: [[npc/jordan-cross|Jordan Cross]] and [[npc/ken-morgan|Ken Morgan]] walk their rounds but are not targets."
+runs:
+  - id: run-1
+    title: "Escalation 1: The Somsak Equation"
+    scope: m20
+    status: { kills: "Kill the level's targets; others only go to sleep.", seen: ok, bodies: "From level 4: every target's body into the [[area/kitchen|kitchen]] freezer room, never into a container.", cameras: ok, clothes: "Level 5: keep the outfit you start in.", weapon: any, exit: "[[exit/speedboat]]", alive: "every target until its step" }
+    goal: "Level 1: [[target/tharn-srisai|Tharn Srisai]] stabbed in his [[area/kitchen|kitchen]]. From level 2 the guide's route from the security hut: the [[area/kitchen|kitchen]] manager's office cleared, [[target/naruemon-thanom|Naruemon]] and [[target/phet-rardchawat|Phet]] garrotted in the [[poi/east-staff-room]] next to it, [[target/tharn-srisai|Tharn]] lured into the office and garrotted; on levels 4 and 5 all three dragged into the freezer room."
+    rules:
+      - "Level 1: eliminate [[target/tharn-srisai]], any method, any outfit."
+      - "Level 2 adds [[target/phet-rardchawat]] and the Wild Card: Phet leaves the birthday [[area/reception|reception]] at once, has a smoke in the delivery yard, uses the [[area/restaurant|restaurant]] restroom, then walks between the [[area/kitchen]] and the [[area/restaurant|restaurant]]'s outdoor entrance (wiki)."
+      - "Level 3 adds [[target/naruemon-thanom]], the housekeeper in the [[poi/east-staff-room]] between the [[area/kitchen]] and the delivery yard."
+      - "Level 4 adds the Freezer Room: every eliminated target into the [[area/kitchen|kitchen]] freezer room (off the pantry). A target's body hidden in a container, bagged by a guard or out of reach fails the level (game data)."
+      - "Level 5 adds No Disguise Change: any change of outfit fails the level (game data). The level 4 route already keeps one outfit."
+    loadout:
+      start: start/undercover-by-the-security-hut
+      suit: "Start disguise: [[disguise/hotel-security]]"
+      pistol: item/krugermeier-2-2
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "Levels 2 to 5: the guide's level 4 loadout, coins and the fiber wire, from the security hut (ludo.guide part 233)."
+        - "Level 1 only: start [[start/undercover-in-the-restaurant-kitchen]] with the [[item/modern-lethal-syringe]] instead of the fiber wire, as the guide does (part 232)."
+    legs:
+      - id: l1-kill
+        at: start/undercover-in-the-restaurant-kitchen
+        do: "Level 1: [[target/tharn-srisai|Tharn]] stabbed in the [[area/kitchen|kitchen]]"
+        text: "Start in the [[area/kitchen]] as [[disguise/kitchen-staff|kitchen staff]] with the [[item/modern-lethal-syringe]]. Walk up behind [[target/tharn-srisai|Tharn]], the head chef, when he has turned away and stab him."
+        note: "He sees through the [[area/kitchen|kitchen]] outfit (wiki): come from behind."
+        sources: [bangkok-ludo-232, bangkok-esc-wiki-somsak, bangkok-esc-peacock]
+      - id: l1-exit
+        at: exit/speedboat
+        do: "Level 1: leave"
+        text: "Out through the serving area and the [[area/restaurant]] to the pier and the [[exit/speedboat]]."
+        sources: [bangkok-ludo-232]
+      - id: l2-office
+        at: item/lead-pipe
+        do: "Level 2: lead pipe, to the [[area/kitchen|kitchen]] manager's office"
+        text: "Start at the security hut. Turn round at once and take the [[item/lead-pipe]]. Run into the [[area/reception]], up into the [[poi/east-staff-room]] and into the [[area/kitchen|kitchen]] manager's office."
+        sources: [bangkok-ludo-233]
+      - id: l2-clear
+        do: "Level 2: dishwasher and his friend asleep"
+        text: "Drop a [[item/coin]] a few feet inside the door, then open the double doors to the [[area/kitchen]] and toss a coin to the west side of the room: the dishwasher nearby comes in. Close the door, knock him out with the pipe and put him in the closet. Stand right of the door, open it and toss the pipe at your feet: his friend comes; pick the pipe up, close the door as he comes in, knock him out, closet."
+        sources: [bangkok-ludo-233]
+      - id: l2-room
+        do: "Level 2: the staff room and the pantry chefs"
+        text: "[[target/naruemon-thanom|Naruemon]], the housekeeper in the [[poi/east-staff-room]] next door, is no target on this level: put her to sleep from behind and leave her inside that room. Run into the pantry behind the shelving, toss a [[item/soda-can]] at the trash can to draw one chef, knock out the one in the corner while the other looks, then the other."
+        note: "The guide's route is for level 4, where [[target/naruemon-thanom|Naruemon]] is a target and is garrotted here. On level 2 she is nobody's target (game data: only [[target/tharn-srisai|Tharn]] and [[target/phet-rardchawat|Phet]]) and no rule of this level forbids a knockout or a kill, so sleep is simply the quiet choice; she only has to be out of the way of [[target/phet-rardchawat|Phet]]'s garrote."
+        sources: [bangkok-ludo-233, bangkok-esc-peacock]
+      - id: l2-phet
+        do: "Level 2: Phet garrotted in the staff room"
+        text: "Wait near where [[target/naruemon-thanom|Naruemon]] stood in the [[poi/east-staff-room]]. [[target/phet-rardchawat|Phet]] comes through it on his way back to the [[area/kitchen]]: close the doors and garrote him with the [[item/fiber-wire]]."
+        sources: [bangkok-ludo-233, bangkok-esc-wiki-somsak]
+      - id: l2-tharn
+        do: "Level 2: [[target/tharn-srisai|Tharn]] lured into the office, garrotted"
+        text: "Back in the [[area/kitchen|kitchen]] manager's office, lay a [[item/coin]] in line with the doors to the [[area/kitchen]], open them and toss another just inside. Stay left of the doors until [[target/tharn-srisai|Tharn]] sees the second coin, then go behind the desk; when he comes in to the first, close the doors and garrote him."
+        note: "If someone else comes for the coin first, put them to sleep and try again: timing decides who sees it."
+        sources: [bangkok-ludo-233]
+      - id: l2-exit
+        at: exit/speedboat
+        do: "Level 2: leave"
+        text: "Run to the pier and the [[exit/speedboat]]."
+        sources: [bangkok-ludo-233]
+      - id: l3
+        do: "Level 3: the same, [[target/naruemon-thanom|Naruemon]] garrotted"
+        text: "Play level 2's route again, with one change: walk up behind [[target/naruemon-thanom|Naruemon]] and garrote her instead of putting her to sleep, and drag her just inside the [[poi/southeast-staff-room]]. Then the pantry chefs, [[target/phet-rardchawat|Phet]], [[target/tharn-srisai|Tharn]], and out by the [[exit/speedboat]]."
+        note: "The guide's own level 3 starts in the [[area/kitchen|kitchen]] with the syringe and throws a cleaver at [[target/naruemon-thanom|Naruemon]]; its level 4 route is used here for every level from 2 on, so you learn one route."
+        sources: [bangkok-ludo-233, bangkok-esc-wiki-somsak]
+      - id: l4
+        do: "Level 4: the same, all three into the freezer"
+        text: "Level 3's route. After the last kill, drag [[target/tharn-srisai|Tharn]] into the freezer room off the pantry, then [[target/naruemon-thanom|Naruemon]] and [[target/phet-rardchawat|Phet]] from the [[poi/southeast-staff-room]] (through the room by the stairwell to the basement if the [[area/kitchen]] is busy), and lay them side by side. Never put a target into a closet or container. Then out by the [[exit/speedboat]]."
+        sources: [bangkok-ludo-233, bangkok-esc-wiki-somsak, bangkok-esc-peacock]
+      - id: l5
+        at: exit/speedboat
+        do: "Level 5: level 4 without changing clothes"
+        earns: [the-somsak-equation]
+        text: "Level 4's route exactly: it starts in the [[disguise/hotel-security]] outfit and never changes it. Out by the [[exit/speedboat]]: [[challenge/the-somsak-equation]] pops."
+        note: "Counts one step on the cross-map escalation tiers."
+        sources: [bangkok-ludo-233, bangkok-esc-wiki-somsak, bangkok-esc-peacock]
+
+  - id: run-2
+    title: "Escalation 2: The Arthin Occultation"
+    scope: m20
+    status: { kills: "Kill the level's targets; others only go to sleep.", seen: ok, bodies: ok, cameras: ok, clothes: "Every kill in the [[disguise/groundskeeper]] outfit; level 5: never put on a guard outfit.", weapon: "the [[item/hatchet]] for [[target/jariya-chansiri|Jariya]]; any way for the others", exit: "[[exit/speedboat]] (level 5: [[exit/tunnel]])", alive: "every target until its step" }
+    goal: "From the side garden as a [[disguise/groundskeeper]]: the doors by the delivery yard blown, the camera over the hatchet shot, [[target/jariya-chansiri|Jariya]] lured inside and killed with the [[item/hatchet]]; [[target/rand-chiravat|Rand]] stabbed at the railing above the cellar stairs; from level 4 [[target/thomas-craig|Thomas Craig]] pushed over his railing in the side garden."
+    rules:
+      - "Level 1: eliminate [[target/jariya-chansiri]] with the [[item/hatchet]] while you wear the [[disguise/groundskeeper]] outfit. Any other death of his fails the level (game data)."
+      - "Level 2 adds [[target/rand-chiravat]], any method, also in the [[disguise/groundskeeper]] outfit (game data: every target of this escalation)."
+      - "Level 3 adds Enhanced Enforcers: more people see through the [[disguise/groundskeeper]] outfit. The guide names three guests and both groundskeepers on the [[area/patio|patio]] and one at the bar near Rand (part 234); the wiki names a hotel staff member by the meditating guest, the groundskeepers in the side garden and on the [[area/patio|patio]], a guest by the outside bar and a [[disguise/waiter|waiter]] by the [[area/restaurant|restaurant]] entrance."
+      - "Level 4 adds [[target/thomas-craig]], any method, in the outfit."
+      - "Level 5 adds No Guarding (the [[disguise/hotel-security]] outfit, Jordan's bodyguards' and one more guard outfit in the data fail you the moment you wear one) and Sticky Hatchet (once picked up, dropping it, or putting it in a briefcase, fails the level until you reach an exit). Kill [[target/jariya-chansiri|Jariya]] last, close up, never thrown."
+    loadout:
+      start: start/undercover-in-the-side-garden
+      suit: "Start disguise: [[disguise/groundskeeper]]"
+      pistol: item/krugermeier-2-2
+      gear: [item/remote-breaching-charge, item/modern-lethal-syringe]
+      smuggle: null
+      notes:
+        - "The guide starts on the [[area/patio|patio]] as a [[disguise/groundskeeper|groundskeeper]] with the Krugermeier and a Remote Breaching Charge (part 233), and brings the Modern Lethal Syringe for [[target/rand-chiravat|Rand]] from level 2 (part 234). On level 1 the syringe slot can hold coins."
+        - "The coin for [[target/thomas-craig|Thomas Craig]] lies next to the start (HITMAPS)."
+    legs:
+      - id: l1-camera
+        aim: "object/camera#1"
+        do: "Level 1: round Jariya, the camera shot"
+        text: "Skip the opening scene and run east to the corner, then north the long way round [[target/jariya-chansiri|Jariya]], who sees through your outfit. Take cover at the tree closest to the [[item/hatchet]] and shoot out the camera above the door."
+        sources: [bangkok-ludo-233, bangkok-hitmaps]
+      - id: l1-doors
+        do: "Level 1: blow the doors, fire axe"
+        text: "Back towards the fountain and to the double doors north of it. Plant the [[item/remote-breaching-charge]] on them and set it off at once: it blows the doors into the [[poi/southeast-staff-room]]. Run north to the stack of kegs and drop the pistol. Take the [[item/fire-axe]] from its case in the [[poi/southeast-staff-room]]."
+        sources: [bangkok-ludo-233, bangkok-ludo-234]
+      - id: l1-kill
+        at: item/hatchet
+        do: "Level 1: Jariya lured in, killed with the hatchet"
+        text: "Toss the fire axe onto the rug just inside the open doors to bring [[target/jariya-chansiri|Jariya]] in. Take the [[item/hatchet]] from the cart by the doors and kill him with it when he is out of sight of others."
+        unverified: "The guide's level 1 breaks off just after the fire axe (\"a standing guard near the hatchet... shortly after you grab the axe\"); the rug lure is from its tips, and the wiki's way is a coin into the empty room next to the [[area/kitchen|kitchen]]'s storeroom. The guard by the hatchet must not see you take it: wait until he looks away."
+        sources: [bangkok-ludo-233, bangkok-ludo-234, bangkok-esc-wiki-arthin, bangkok-esc-peacock]
+      - id: l1-exit
+        at: exit/speedboat
+        do: "Level 1: leave"
+        text: "Drop the hatchet, pick up your pistol and go to the pier and the [[exit/speedboat]]."
+        sources: [bangkok-ludo-234]
+      - id: l2-rand
+        do: "Level 2: Rand stabbed at the railing"
+        text: "Level 1's route for [[target/jariya-chansiri|Jariya]]. Then drop the hatchet, run north into the [[poi/east-staff-room]], up through the [[area/reception]] and out to [[target/rand-chiravat|Rand]] on the [[area/terraces]] south of the bar. Wait at the top of the stairs down to the cellar entrance with the [[item/modern-lethal-syringe]] out; when he leans over the railing, stab him. Out by the [[exit/speedboat]]."
+        note: "He cannot be pushed over that railing (wiki, guide)."
+        sources: [bangkok-ludo-234, bangkok-esc-wiki-arthin]
+      - id: l3
+        do: "Level 3: the same, with more enforcers"
+        text: "Blow the doors first, go in, open the fire axe case, get the [[item/krugermeier-2-2]] ready and wait. When [[target/jariya-chansiri|Jariya]] walks north, follow him carefully to the tree and shoot out the camera, then back into the [[poi/southeast-staff-room]] to drop the pistol. The rest as on level 2: the [[area/patio|patio]]'s extra enforcers do not reach the [[poi/southeast-staff-room]], and the one at the bar near [[target/rand-chiravat|Rand]] is no problem. Out by the [[exit/speedboat]]."
+        sources: [bangkok-ludo-234, bangkok-esc-wiki-arthin]
+      - id: l4-craig
+        do: "Level 4: Thomas Craig over the railing"
+        text: "Pick up the [[item/coin]] near your start before blowing the doors. [[target/jariya-chansiri|Jariya]] and [[target/rand-chiravat|Rand]] as on level 3. Then upstairs and south to the outdoor entrance of the [[area/restaurant]], into its restroom area, and wait: an enforcing [[disguise/groundskeeper|groundskeeper]] at the planter outside the window walks off west. Climb out of the window, stop by the tree on [[target/thomas-craig|Thomas Craig]]'s right and toss the coin to the foot of the planter behind him and the woman. When she walks away and he turns back to the railing, push him over. Wait a few seconds before you move (a woman in the shed in the garden and a guard are close). Back in through the window, through the [[area/restaurant]] to the [[exit/speedboat]]."
+        sources: [bangkok-ludo-234, bangkok-esc-wiki-arthin]
+      - id: l5
+        at: exit/tunnel
+        do: "Level 5: Rand, Craig, then Jariya last, out by the cellar"
+        earns: [the-arthin-occultation]
+        text: "Coin first, then blow the doors, shoot the camera and keep the pistol on you. Kill [[target/rand-chiravat|Rand]] as before, then [[target/thomas-craig|Thomas Craig]] as on level 4. Last, [[target/jariya-chansiri|Jariya]]: lure him in with the fire axe, and only then pick up the [[item/hatchet]] and kill him with it close up, never thrown. From now on never drop it. Take the stairs to the cellar in the room next to where the hatchet lay and cross the cellar to the [[exit/tunnel]], going round the two guards by the stairwell through the laundromat and the rooms next to the [[area/laundry-room]]: [[challenge/the-arthin-occultation]] pops."
+        note: "Counts one step on the cross-map escalation tiers."
+        unverified: "The guide's level 5 is cut off after it starts preparing the cellar (a crowbar from the south storeroom, a guard put to sleep in the luggage room); the way out with the hatchet in hand is the wiki's. You may not wear [[disguise/hotel-security]] or a bodyguard's outfit on this level; the [[disguise/groundskeeper|groundskeeper]] outfit stays on throughout."
+        sources: [bangkok-ludo-234, bangkok-esc-wiki-arthin, bangkok-esc-peacock, bangkok-hitmaps]

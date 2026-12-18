@@ -1,0 +1,371 @@
+# Route for "Club 27" (Bangkok). Nobody has played it for this guide. Built on 2026-12-18 from the synced profile (12 of 60
+# challenges open, mastery 20), the game's challenge definitions as kept by the Peacock project, the Hitman wiki challenge pages,
+# HITMAPS node notes, one written guide (ludo.guide parts 207 to 231, machine-condensed, one author) and Hitman Forum threads.
+# Planning notes that must not be lost:
+# - Silent Assassin is done; Silent Assassin Suit Only, Suit Only and Sniper Assassin are open, so Runs 1 and 2 are the two
+#   classics runs and Run 2 also pays The Classics. Sniper Assassin has no body-found condition; it fails on being spotted, on
+#   any non-target death, on a target death that is not a sniper-rifle kill, and on a recording left at the end (game data).
+# - Looking Into the Distance kills a non-target, so it cannot ride on the Sniper Assassin run; it goes to the final sweep.
+# - Hide and Don't Seek (game data): success when Dexy's unconscious body is hidden; her death or any "spotted" before that
+#   fails it for the playthrough. So it is the first thing the final sweep does, as a branch that is loaded away again: Dexy is
+#   the one who fetches Jordan down to his cake (Hitman Forum bug reports 2963/772 and 19387), so she must be awake for it.
+# - Oops! I Did it Again! and I Believe I Can Fly both kill Ken: branches from one save, the Oops branch loaded away.
+# - Heeeere's Johnny needs four targets killed with an axe in the Hotel Staff outfit and all four bodies found (game data). No
+#   mission (2 targets each), neither official escalation (The Arthin Occultation and The Somsak Equation, at most 3 each) and
+#   not The Veteran (1) has four, so it is left out. The only four-target level in the data, Blood Lily level 5 (The Asya
+#   Attunement), is HITMAN (2016) only and its kills must be made as the Exterminator. The wiki points to a Contracts Mode
+#   contract (Featured and player contracts are outside this guide). Traditions of the Trade and Codename 47 are the
+#   Codename 47 chain, which starts in Chongqing and Santa Fortuna; left out until those are done.
+intro: >-
+  Location mastery is 20, so this plan is only about the challenges still open: 12 of 60, of which nine are planned here, 28,000
+  XP in three runs. Run 1 is [[challenge/silent-assassin-suit-only]] (with [[challenge/suit-only]]) on the published route:
+  [[target/ken-morgan|Ken]] eats a poisoned plate, [[target/jordan-cross|Jordan]] is lured out of the [[area/sound-booth]] and shot.
+  Run 2 is [[challenge/sniper-assassin]] from the balcony of [[start/47s-suite]] and a window of [[area/ken-morgans-suite]]; it
+  also pays [[challenge/the-classics]]. Run 3 is the final sweep: [[npc/dexy-barat|Dexy]] put to sleep and hidden (loaded away), [[target/jordan-cross|Jordan]] made to
+  push Ken out of a window (loaded away), Ken pushed off his balcony, the birthday cake poisoned, and [[npc/golfer|the golfer]] on the
+  far pier shot from room 207. Left out: [[challenge/heeeeres-johnny]] needs four targets killed with an axe; no mission, neither
+  of the two official escalations and not The Veteran on this map has four targets (game data, Hitman wiki), so it needs a
+  contract from Contracts Mode, which this guide does not cover. [[challenge/traditions-of-the-trade]] and [[challenge/codename-47]] are step 3 and the reward of the [[challenge/codename-47|Codename 47]] chain,
+  which only opens after The Red Dragon (Chongqing) and Say Hello to my Little Friend (Santa Fortuna); none of it is done yet.
+  Once both are, any drowned target in Bangkok pays [[challenge/traditions-of-the-trade]]. Also skipped: the Elusive Targets (time-limited) and
+  the Sarajevo Six contract The Veteran (paid add-on; your profile shows none of its challenges done). The Source and the two
+  official escalations have their own units.
+rules:
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. Only the ratings of Runs 1 and 2 need the mission end."
+  - "Cameras on Professional: thirteen, all recorded in the [[area/security-room]] on the 1st floor of the north wing (ludo.guide part 219). Run 1 shoots the few on its way, Run 2 shoots the recorder, Run 3 is not rated."
+  - "You own no wrench or screwdriver; Run 1 uses the wrench that lies behind the [[area/sound-booth]]."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Assassin, Suit Only"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: "Hide [[target/jordan-cross|Jordan]] and the guard you put to sleep. [[target/ken-morgan|Ken]] drops where the poison takes him; the published route keeps the rating.", cameras: "Shoot the camera at the [[area/reception-roof]] door, the one in the north wing and the one by the cellar door before they see you.", clothes: "no", weapon: "lethal poison for [[target/ken-morgan|Ken]], a pistol shot to the head for [[target/jordan-cross|Jordan]]", exit: "[[exit/tunnel]]", alive: "everyone but the two targets, for good" }
+    goal: "From the pier, poison the plate [[target/ken-morgan|Ken]] tastes first at the [[area/restaurant]] counter, cross the [[area/reception-roof]] and climb the north pipe into the Emperor Suite. There [[target/jordan-cross|Jordan]] is lured out of the [[area/sound-booth]], put to sleep and shot, and hidden in a closet. Out through the staff door to the [[exit/tunnel]]: [[challenge/silent-assassin-suit-only]] and [[challenge/suit-only]] pop."
+    rules:
+      - "Never change clothes. Kill only the two targets. Nobody may see you do anything illegal, and no recording of you may be left at the end."
+      - "Camera check: the recorder is in the [[area/security-room]], far off the route and in a guarded room (ludo.guide part 219). The route instead shoots the three cameras it passes, each before it sees you, as the written route does."
+      - "The written route is the guide's Master route; it says the same steps give the rating on every difficulty. Where Professional differs (fewer guards and cameras), the steps only get easier."
+    loadout:
+      start: start/riverside-landing
+      suit: 47's Signature Suit
+      pistol: item/krugermeier-2-2
+      gear: [item/lethal-poison-vial, item/coin]
+      smuggle: null
+      notes:
+        - "The written route takes exactly this: Krugermeier, lethal poison vial and coins, and starts at the pier (ludo.guide part 227)."
+        - "The Krugermeier is quiet enough for the cameras on the way; the wrench and a pool ball come from the map."
+    saves:
+      - { id: plate, name: PLATE, kind: hard, captures: "At the [[area/reception-roof]] door on the 2nd floor, in your suit, [[target/ken-morgan|Ken]]'s plate poisoned, nobody has seen you, both targets alive." }
+      - { id: booth, name: BOOTH, kind: save, captures: "In the Emperor Suite by the [[area/cross-bathroom|bathroom]], one guard asleep in the closet, wrench and coin ready, nobody has seen you, [[target/jordan-cross|Jordan]] alive." }
+    legs:
+      - id: start
+        at: start/riverside-landing
+        do: Up from the pier to the restaurant
+        text: "Run up the stairs from the pier, turn right, go south and left into the [[area/restaurant]] to the serving counter with the five plates."
+        sources: [bangkok-ludo-227]
+      - id: plate
+        at: "object/dish#2"
+        do: Lethal poison into Ken's first plate
+        quicksave: true
+        text: "Crouch to the south end of the counter. Toss a [[item/coin]] into the south-east corner of the serving area; when the chef in the back has turned to it, put the [[item/lethal-poison-vial]] into the plate [[target/ken-morgan|Ken]] tastes first. The written route calls it the one on the right of the three in the middle; HITMAPS marks it as his cycle 1. Leave at once: he dies of it on his next round."
+        note: "[[target/ken-morgan|Ken]] tastes one plate per round, each time the one left of the last (HITMAPS, ludo.guide part 221), so the wrong plate only delays his death. The forum player names the same kill for this rating."
+        sources: [bangkok-ludo-227, bangkok-ludo-221, bangkok-hitmaps, bangkok-forum-intended]
+      - id: roof-door
+        at: area/reception-roof
+        do: To the Reception Roof, camera shot
+        text: "Up the [[area/restaurant]] stairs, through the lounges, up the main stairs to the 2nd floor and to the east door of the [[area/reception-roof]]. When nobody is near, open it, go in and shoot the camera above you with the [[item/krugermeier-2-2]]. Take the [[item/fire-extinguisher]] that stands inside."
+        sources: [bangkok-ludo-227]
+      - id: plate-save
+        do: "Save to slot 1 (PLATE)"
+        save: plate
+      - id: skylights
+        do: Past the groundskeepers on the roof
+        quicksave: true
+        text: "Go west to the corner of the skylight. Throw the extinguisher between the south-west corner of the skylight and the left groundskeeper to break up the two. When the near one has stopped smoking and turned his back, sneak north to the north-west corner of the north-east skylight; when he smokes again, sneak west to the next door and into the north wing."
+        sources: [bangkok-ludo-227, bangkok-ludo-228]
+      - id: north-wing
+        do: North wing camera, room 202
+        text: "Take the [[item/pool-ball]] from the table and step on so that room 202 cannot see you. Shoot the camera in the corner to your right: a crew member goes upstairs to look at it. At the door of room 202 wait until the two men by the TV turn their backs, sneak into the bedroom and put the man inside to sleep."
+        note: "The guide names one of the men by the TV as Neil."
+        sources: [bangkok-ludo-227]
+      - id: pipe
+        do: Up the north pipe into the Emperor Suite
+        text: "From the balcony of room 202 climb the north pipe up to the Emperor Suite and stop on its balcony. Find the two guards who walk in and out of the [[area/cross-bathroom|bathroom]]; when they have gone out and come back and the left one looks ahead, sneak in."
+        note: "The forum player describes the same way in: the drain pipe and the bathroom of the suite."
+        sources: [bangkok-ludo-227, bangkok-ludo-228, bangkok-forum-intended]
+      - id: wrench
+        at: "item/wrench#3"
+        do: Wrench from behind the sound booth
+        text: "Through the other door to the back of the [[area/sound-booth]] and take the [[item/wrench]] from the crates there. Sneak back into the [[area/cross-bathroom|bathroom]]."
+        sources: [bangkok-ludo-228, bangkok-hitmaps]
+      - id: guard
+        at: area/cross-bathroom
+        do: Put one guard to sleep, into the closet
+        quicksave: true
+        text: "Wait by the toilet in the south-east corner for the two guards. When they leave and the second is on his way out, toss the pool ball to bring him back; as he passes the tub, put him to sleep from behind and dump him in the closet. Pick up the ball and his pistol, and put a [[item/coin]] on the floor between the rug and the door."
+        sources: [bangkok-ludo-228]
+      - id: booth-save
+        do: "Save to slot 2 (BOOTH)"
+        save: booth
+      - id: jordan
+        at: area/sound-booth
+        do: Lure Jordan out, sleep, headshot, closet
+        text: "When [[target/jordan-cross|Jordan]] goes into the [[area/sound-booth]] and starts recording, open the door and toss the wrench just outside it. Take cover left of the door. When he comes out, sees the coin and goes for it, grab him through the door and put him to sleep. Shoot him in the head and dump him in the closet. If anyone saw it, load slot 2."
+        sources: [bangkok-ludo-228]
+      - id: back-down
+        do: Back down the pipe and over the roof
+        quicksave: true
+        text: "Back to the balcony and down the pipe into the bedroom of room 202; watch the man called Neil, his friend and the crew who patrols outside. Sneak back to the [[area/reception-roof]]: the sitting crew may notice you, but they do not spot you. On the roof go to the north-west skylight corner; when the groundskeeper smokes, move to the north-east corner, and when he is in the middle, looks round and smokes again, sneak south and out through the roof door to the 2nd floor."
+        sources: [bangkok-ludo-228]
+      - id: staff-door
+        do: Down to the patio and in at the staff door
+        text: "Back through the lounges and the [[area/restaurant]] and outside, down the stairs to the lower [[area/patio]] and north to the staff door. Wait by it facing the guard who stands inside; when he turns his head left, open it and go in, then close it. Lay the guard's pistol on the floor in the south-west corner."
+        sources: [bangkok-ludo-228]
+      - id: cellar-guards
+        do: Lure one guard, shoot the camera
+        quicksave: true
+        text: "Behind the pillar, wait until the two hallway guards by the basement door stand together, then toss the pool ball at the metal carts by the hallway door. When one walks to the pistol, put him to sleep from behind and drag him to the north-east corner. Pick up both pistols and the ball, and shoot the camera by the other guard with the [[item/krugermeier-2-2]]."
+        sources: [bangkok-ludo-228]
+      - id: exit
+        at: exit/tunnel
+        do: Ball at the last guard, out
+        earns: [silent-assassin-suit-only, suit-only]
+        text: "Throw the pool ball to stun the last guard and run through the door to the exit: the emergency door of the [[exit/tunnel]] at the end of this hallway. A woman on the [[area/terraces]] above may come to look at the broken camera; finish quickly and she does not matter."
+        note: "Counts one step on the cross-map [[challenge/silent-assassin-suit-only]] tiers. The guide calls this way out the Basement Exit: an emergency exit door at the north end of the north-south hallway just east of the pier entrance (part 208), guarded by two men on Master (part 219), which is where HITMAPS has its only cellar exit, the [[exit/tunnel]]."
+        sources: [bangkok-ludo-228, bangkok-ludo-208, bangkok-ludo-219, bangkok-hitmaps, bangkok-peacock]
+
+  - id: run-2
+    title: "Run 2: Sniper Assassin from 47's balcony and Ken's suite"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: ok, cameras: "Shoot the recorder in the [[area/security-room]] before the first shot.", clothes: ok, weapon: "sniper rifle for both targets", exit: "[[exit/speedboat]]", alive: "both targets until their step; everyone else for good" }
+    goal: "In the [[disguise/hotel-security]] outfit from the security hut: the master keycard, the recorder, then [[target/ken-morgan|Ken]] shot from the balcony of [[start/47s-suite]] and [[target/jordan-cross|Jordan]] from a window of [[area/ken-morgans-suite]] that looks onto the Emperor Suite. [[challenge/sniper-assassin]] and [[challenge/the-classics]] pop at the [[exit/speedboat]]."
+    rules:
+      - "Both target kills with the rifle. The rating fails if anyone spots you, if anyone but a target dies (knock out, never kill), or if a recording of you is left at the end. A found body costs nothing (game data)."
+      - "Camera check: the recorder is on the route (the [[area/security-room]] on the 1st floor), so it is destroyed early, as the written route does; that clears every recording."
+    loadout:
+      start: start/undercover-by-the-security-hut
+      suit: "Start disguise: [[disguise/hotel-security]]"
+      pistol: item/krugermeier-2-2
+      gear: [item/coin]
+      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/47s-suite]] agency pickup"
+      notes:
+        - "The written route takes the Krugermeier, coins and the Sieger 300 Ghost placed in your suite, and starts at the security hut (ludo.guide part 228). The rifle in the smuggled slot leaves both gear slots free; only coins are needed."
+    saves:
+      - { id: balcony, name: BALCONY, kind: hard, captures: "On the balcony of [[start/47s-suite]] with the rifle out, the recorder destroyed, master keycard in your pocket, nobody has seen you, both targets alive." }
+      - { id: window, name: WINDOW, kind: save, captures: "At the open window of [[area/ken-morgans-suite]] that looks onto the Emperor Suite, rifle out, the suite's staff asleep, [[target/ken-morgan|Ken]] dead by the rifle, nobody has seen you." }
+    legs:
+      - id: start
+        at: start/undercover-by-the-security-hut
+        do: Down to the laundry room
+        text: "From the security hut run down into the cellar to the [[area/laundry-room]]."
+        sources: [bangkok-ludo-228]
+      - id: keycard
+        at: "item/master-keycard#0"
+        do: Take the master keycard
+        text: "Take the [[item/master-keycard]]. In the [[disguise/hotel-security]] outfit picking it up is not suspicious (HITMAPS)."
+        sources: [bangkok-ludo-228, bangkok-hitmaps, bangkok-forum-intended]
+      - id: recorder
+        at: object/destroy-evidence
+        do: Shoot the recorder in the Security Room
+        quicksave: true
+        text: "Up to the [[area/security-room]] on the 1st floor of the north wing. A guard in it sees through your outfit. Put [[item/soda-can|soda cans]] on the east desk and toss one into the north-west corner to send him there; hide behind the backpacks, and when both guards face their monitors and he has reached the corner, shoot the recorder with the [[item/krugermeier-2-2]]. Its shot draws nobody; leave by the east door."
+        sources: [bangkok-ludo-219, bangkok-ludo-228]
+      - id: suite
+        at: pickup/47s-suite
+        do: Rifle from the pickup, out on the balcony
+        text: "To [[start/47s-suite]] in the south wing, open its door with the keycard, take the rifle from the briefcase at the [[pickup/47s-suite]] pickup and go out on the balcony."
+        sources: [bangkok-ludo-228, bangkok-hitmaps]
+      - id: balcony-save
+        do: "Save to slot 1 (BALCONY)"
+        save: balcony
+      - id: ken
+        do: Shoot Ken on the terraces
+        text: "Watch the [[area/terraces]] below. When [[target/ken-morgan|Ken]] stops at their south-west corner, shoot him. If anyone saw it, load slot 1."
+        sources: [bangkok-ludo-228, bangkok-peacock]
+      - id: to-morgan
+        at: area/ken-morgans-suite
+        do: Rifle away, up to Ken's suite
+        text: "Put the rifle back into the briefcase and run up to [[area/ken-morgans-suite]] before anyone else gets there. Go to its [[area/morgans-bathroom|bathroom]] and drop the briefcase behind the bathtub."
+        sources: [bangkok-ludo-228]
+      - id: staff
+        do: Put the suite's staff to sleep
+        quicksave: true
+        text: "Three housekeepers work in the north stairs room. Open the bathroom door, stand by it and toss a [[item/coin]] near the bathtub: the first comes in; put her to sleep and hide her in the closet. Put the one who patrols past the piano to sleep, go to the top floor and put the Stalker to sleep (leave him there). When the patroller has passed again, put the staff member cleaning the window to sleep and drag him up to the top floor; then the patroller near the piano, also dragged upstairs."
+        note: "Sleep is fine for this rating; only deaths of others and being spotted fail it."
+        sources: [bangkok-ludo-228, bangkok-ludo-229, bangkok-peacock]
+      - id: window
+        do: Rifle at the window over the Emperor Suite
+        text: "Take the briefcase to the open window that looks onto the Emperor Suite and take the rifle out."
+        sources: [bangkok-ludo-229]
+      - id: window-save
+        do: "Save to slot 2 (WINDOW)"
+        save: window
+      - id: jordan
+        do: Shoot Jordan on his stairs
+        text: "Find [[target/jordan-cross|Jordan]] with Instinct. When he starts down the stairs from his top floor, aim through the window at the left side: at the diamond decoration above the leftmost yellow rose, which puts you close to his head when he appears. Shoot him there. If anyone saw it, load slot 2."
+        sources: [bangkok-ludo-229]
+      - id: exit
+        at: exit/speedboat
+        do: Rifle down, out at the pier
+        earns: [sniper-assassin, the-classics]
+        text: "Drop the rifle and run down to the pier and the [[exit/speedboat]]."
+        note: "Counts one step on the cross-map [[challenge/sniper-assassin]] tiers. On Professional the boat needs no key (HITMAPS)."
+        sources: [bangkok-ludo-229, bangkok-hitmaps, bangkok-peacock]
+
+  - id: run-3
+    title: "Run 3: Final sweep"
+    scope: all
+    status: { kills: "Kill [[npc/julian|Julian]] and [[npc/golfer|the golfer]], nobody else.", seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: any, exit: "[[exit/tunnel]]", alive: "[[npc/dexy-barat|Dexy]] for good, and awake after the load of slot 1: she fetches [[target/jordan-cross|Jordan]] to his cake; [[target/ken-morgan|Ken]] until his balcony; [[target/jordan-cross|Jordan]] until the cake" }
+    goal: "From [[start/47s-suite]]: a [[disguise/hotel-staff]] outfit by room service, [[npc/dexy-barat|Dexy]] made sick and hidden through room 202 and the north pipe (then loaded away, so she can fetch [[target/jordan-cross|Jordan]] to his cake later), the [[disguise/exterminator]] outfit, [[npc/julian|Julian]] in room 207, then [[target/ken-morgan|Ken]] twice from one save (pushed out of a window by [[target/jordan-cross|Jordan]], then off his own balcony), the poisoned birthday cake, [[npc/golfer|the golfer]] from the balcony of [[area/jackies-suite]], and out by the [[exit/tunnel]]."
+    rules:
+      - "Not rated, but nobody may spot you until [[npc/dexy-barat|Dexy]] is hidden: being spotted before that fails [[challenge/hide-and-dont-seek]] for the playthrough (game data). After that, a fight still costs time: quick save before the marked steps."
+      - "[[npc/dexy-barat|Dexy]] is hidden as a branch and loaded away again: when the topper is on the cake, a crew member calls her and she leads [[target/jordan-cross|Jordan]] down to the party (Hitman Forum bug reports). With her asleep in a closet he would most likely never come."
+      - "[[npc/dexy-barat|Dexy]] must not die: emetic poison only, then sleep."
+      - "Large items: none. The rifle stays in its briefcase at the [[pickup/47s-suite]] until [[npc/golfer|the golfer]]."
+    loadout:
+      start: start/47s-suite
+      suit: 47's Signature Suit
+      pistol: item/krugermeier-2-2
+      gear: [item/emetic-poison-vial, item/lethal-poison-vial]
+      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/47s-suite]] agency pickup"
+      notes:
+        - "Emetic for [[npc/dexy-barat|Dexy]]'s wine, lethal for [[target/jordan-cross|Jordan]]'s cake. The rifle waits in your own suite, next to the balcony of room 207, for [[npc/golfer|the golfer]]."
+        - "The master keycard for room 207 comes from the [[area/laundry-room]], which the run passes anyway."
+    saves:
+      - { id: wine, name: WINE, kind: hard, captures: "In the [[disguise/recording-crew]] outfit on the top floor of the Emperor Suite, nobody has seen you, [[npc/dexy-barat|Dexy]] awake with her wine untouched, both targets alive." }
+      - { id: suite, name: SUITE, kind: hard, captures: "In the [[disguise/hotel-staff]] outfit, [[npc/dexy-barat|Dexy]] awake, [[area/ken-morgans-suite]] cleaned, the [[disguise/exterminator]] outfit lying in the [[area/stock-room]], [[npc/julian|Julian]] dead, both targets alive, [[target/jordan-cross|Jordan]] upstairs." }
+      - { id: cake, name: CAKE, kind: save, captures: "In the [[disguise/kitchen-staff]] outfit behind the divider in the [[area/birthday-reception|Molly Blue Lounge]], the topper on the cake, [[target/ken-morgan|Ken]] dead off his balcony, [[npc/golfer|the golfer]] shot, [[target/jordan-cross|Jordan]] on his way down." }
+    legs:
+      - id: start
+        at: object/telephone
+        do: Room service, Hotel Staff outfit
+        text: "In your suit, call room service on the [[object/telephone]] in [[start/47s-suite]]. When the attendant comes into the bedroom or bathroom, put them to sleep, hide them and put on the [[disguise/hotel-staff]] outfit."
+        note: "[[challenge/ordering-in]] is already done; the call is only for the outfit."
+        sources: [bangkok-ludo-217, bangkok-forum-intended, bangkok-hitmaps]
+      - id: room-202
+        do: Room 202, crew outfit, up the pipe
+        text: "Up to room 202 on the 2nd floor of the north wing. Wait in the main room for the two crew by the TV to turn their backs, go into the bedroom, put the crew member there to sleep, drag him to the balcony and put on his [[disguise/recording-crew]] outfit. Climb the north pipe into the Emperor Suite and go up to its top floor."
+        unverified: "The guide does not say which outfit it walks to room 202 in. The [[disguise/hotel-staff]] outfit is allowed in the hotel rooms (ludo.guide part 217); if guards on the way turn you back, take Run 1's way over the [[area/reception-roof]] instead."
+        sources: [bangkok-ludo-231, bangkok-ludo-227, bangkok-ludo-217]
+      - id: wine-save
+        do: "Save to slot 1 (WINE)"
+        save: wine
+      - id: dexy-wine
+        at: "object/glass-of-white-wine#4"
+        do: Emetic poison into Dexy's wine
+        text: "[[npc/dexy-barat|Dexy]]'s glass of white wine stands on the top floor (HITMAPS). When nobody looks, put the [[item/emetic-poison-vial]] into it; in this outfit the act is suspicious, so check the room first. Wait for her to drink."
+        sources: [bangkok-ludo-231, bangkok-hitmaps]
+      - id: dexy
+        do: Follow Dexy, sleep, into a closet
+        earns: [hide-and-dont-seek]
+        text: "When she goes off to be sick, follow her, put her to sleep where nobody sees it and drag her into a closet. Hiding her pays [[challenge/hide-and-dont-seek]]. Take her safe combination if you like ([[challenge/memory-loss]] is done)."
+        unverified: "The guide says only \"poison Dexy's glass of wine\" and then \"follow Dexy, subdue her\"; it does not name the poison, but the follow-and-subdue fits emetic, and she must live. Where she goes to be sick is not written down, so follow her and pick a moment with nobody near. If you are spotted before she is hidden, the challenge fails for this playthrough: load slot 1."
+        sources: [bangkok-ludo-231, bangkok-wiki-hide, bangkok-peacock]
+      - id: load-wine
+        load: wine
+        do: "Load slot 1 (WINE)"
+        text: "Load slot 1: [[npc/dexy-barat|Dexy]] awake again with her wine, [[challenge/hide-and-dont-seek]] kept. She is needed later: she is the one who brings [[target/jordan-cross|Jordan]] down to his cake."
+        sources: [bangkok-forum-cake-bug, bangkok-forum-cake-dexy]
+      - id: back
+        do: Down the pipe, Hotel Staff again
+        text: "Back down the north pipe to room 202 and put the [[disguise/hotel-staff]] outfit on again."
+        sources: [bangkok-ludo-231]
+      - id: exterminator
+        at: area/stock-room
+        do: Exterminator and his helper asleep
+        quicksave: true
+        text: "Down to the [[area/stock-room]] on the ground floor and wait. When [[npc/exterminator|the exterminator]] and the housekeeper who follows him come in, put both to sleep and hide them in the closet. Leave the [[disguise/exterminator]] outfit lying there; keep the [[disguise/hotel-staff]] one on."
+        unverified: "When the two come in is not written down; HITMAPS has his schedule as intel. Wait out of sight; if a third person comes in, let them leave first."
+        sources: [bangkok-ludo-227, bangkok-ludo-217]
+      - id: keycard
+        at: "item/master-keycard#0"
+        do: Master keycard in the laundry room
+        text: "Down into the cellar to the [[area/laundry-room]] and take the [[item/master-keycard]] (not suspicious in this outfit). The [[disguise/kitchen-staff]] outfit lies in the linen room next to it; leave it for later."
+        sources: [bangkok-ludo-223, bangkok-ludo-215, bangkok-hitmaps]
+      - id: julian
+        at: area/jackies-suite
+        do: Room 207, Julian killed
+        quicksave: true
+        text: "Up to room 207 ([[area/jackies-suite]]) on the 2nd floor of the south wing and in with the keycard while [[npc/jackie-carrington|Jackie]] is out. [[npc/julian|Julian]] lies asleep on the bedroom floor: shoot him in the head with the [[item/krugermeier-2-2]] and leave the body where it lies. Go."
+        note: "Insurance for [[npc/golfer|the golfer]], cheap in an unrated run. One forum player's recipe is \"kill [[npc/julian|Julian]], make [[npc/jackie-carrington|Jackie]] see his dead body, wait till the body is taken away in a body bag\", and the guide shoots the crew member in that room just before the golf shot."
+        unverified: "Whether [[npc/julian|Julian]]'s death matters at all is disputed: two other players saw [[npc/golfer|the golfer]] come out about ten minutes into the mission without it, and a third says waiting in the room is enough. Doing it now costs little and lets the time run while you do the rest. Check with Instinct that [[npc/jackie-carrington|Jackie]] is not in the suite before you shoot."
+        sources: [bangkok-ludo-221, bangkok-forum-golfer, bangkok-forum-golfer-time, bangkok-wiki-julian]
+      - id: clean
+        at: area/ken-morgans-suite
+        do: Clean Ken's suite
+        text: "Up to [[area/ken-morgans-suite]]. Clean the mess on the floor by a couch with the mop in the main room, the spill on the desk in the [[area/morgans-office|office]], pick up the two [[item/soda-can|soda cans]] between office and bathroom, and clean the counter in the [[area/morgans-bathroom|bathroom]]."
+        note: "The wiki says to wait for him to point the messes out; the guide cleans most of them first and leaves one for him. Either way he walks the suite and ends up on the balcony."
+        sources: [bangkok-ludo-231, bangkok-ludo-223, bangkok-wiki-on-the-house]
+      - id: suite-save
+        do: "Save to slot 2 (SUITE)"
+        save: suite
+      - id: mookjai
+        do: "Branch: Mrs. Mookjai sends Jordan down"
+        text: "Down to the [[area/stock-room]], put on the [[disguise/exterminator]] outfit, find [[npc/mookjai|Mrs. Mookjai]] on the ground floor and talk to her: she clears the Emperor Suite and brings [[target/jordan-cross|Jordan]] down. Back in the [[area/stock-room]], put the [[disguise/hotel-staff]] outfit on again."
+        sources: [bangkok-ludo-227, bangkok-ludo-222]
+      - id: oops
+        at: area/ken-morgans-suite
+        do: "Branch: Ken led past Jordan, Jordan pushes him"
+        earns: [oops-i-did-it-again]
+        text: "Find [[target/ken-morgan|Ken]] outside and talk to him when [[target/jordan-cross|Jordan]] is near the ground floor, then lead Ken to the [[area/reception]] where [[target/jordan-cross|Jordan]] sees him. The two have it out and go up to [[area/ken-morgans-suite]] to talk. Go up by the [[area/restaurant]] stairs (out of [[npc/mookjai|Mrs. Mookjai]]'s way) and into the office. When both are in the suite, watch: as they argue by the open window, [[target/jordan-cross|Jordan]] pushes Ken out. [[challenge/oops-i-did-it-again]] pops."
+        unverified: "Only one written source has this scene, and it does not say how long [[target/jordan-cross|Jordan]] stays near the ground floor; if Ken reaches the [[area/reception]] unseen by him, load slot 2 and talk to Ken later."
+        sources: [bangkok-ludo-227, bangkok-wiki-oops, bangkok-peacock]
+      - id: load-suite
+        load: suite
+        at: area/ken-morgans-suite
+        do: "Load slot 2 (SUITE)"
+        text: "Load slot 2: [[target/ken-morgan|Ken]] alive again, [[target/jordan-cross|Jordan]] upstairs, [[challenge/oops-i-did-it-again]] kept."
+      - id: lead-ken
+        do: Lead Ken up to his suite
+        text: "In the [[disguise/hotel-staff]] outfit, wait outside for [[target/ken-morgan|Ken]], talk to him and lead him up to [[area/ken-morgans-suite]]. Follow him round while he inspects it; clean whatever he still points at."
+        sources: [bangkok-ludo-223, bangkok-ludo-231, bangkok-wiki-on-the-house]
+      - id: otis
+        do: Otis lured off and asleep
+        quicksave: true
+        text: "After [[target/ken-morgan|Ken]] has looked at the [[area/morgans-office|office]], stand in its east doorway and, as he and [[npc/otis-kaplan|Otis]] leave and before the door closes, toss a [[item/soda-can]] into the south-west corner. Otis comes to look: loop behind him and put him to sleep when he reaches the can, and hide him. The other staff and guards have gone to the top floor by now."
+        sources: [bangkok-ludo-223]
+      - id: balcony
+        do: Push Ken off his balcony
+        earns: [i-believe-i-can-fly]
+        quicksave: true
+        text: "When he steps out onto the balcony at the south-east corner, follow him and push him over the railing: [[challenge/i-believe-i-can-fly]]."
+        note: "Game data: only a push while he is on that balcony counts."
+        sources: [bangkok-ludo-223, bangkok-ludo-231, bangkok-wiki-on-the-house, bangkok-peacock]
+      - id: rifle
+        at: pickup/47s-suite
+        do: Rifle case from your suite
+        text: "Still in the [[disguise/hotel-staff]] outfit, down one floor to [[start/47s-suite]] and pick up the briefcase at the [[pickup/47s-suite]] pickup. Carry it closed: a rifle in your hands is illegal in this outfit, the case is not. Room 207 is along the same corridor."
+        note: "Do this before the change of outfit: [[disguise/kitchen-staff]] may not go into the rooms of the south wing, your own included (ludo.guide part 215)."
+        sources: [bangkok-hitmaps, bangkok-ludo-215]
+      - id: golfer
+        at: area/jackies-suite
+        do: Shoot the golfer from Jackie's balcony
+        earns: [looking-into-the-distance]
+        text: "Into room 207 with the keycard, open the case there and take the rifle out on the balcony of its main room. Look west towards the big temple, then right: on the island in the middle of the river is a pier with a golf bag at its end. When [[npc/golfer|the man in the white jacket]] comes out and takes a club from the bag, shoot him. A scream and \"Fore!\" tell you it worked."
+        note: "By now the mission has run far longer than the ten minutes after which two players saw him come out."
+        unverified: "Nobody documents the trigger: two players saw him about ten minutes in, one says [[npc/julian|Julian]]'s body must be found and bagged first (done earlier in this run). One player shot him five times from saves without a pop, then shot him once without reloading and saw the challenge when the mission ended; so if it does not pop at once, finish the run without loading an earlier save, and it should be counted at the exit. If he has not come yet, leave the rifle in its case, do the cake first and come back in the [[disguise/hotel-staff]] outfit from the linen room."
+        sources: [bangkok-ludo-221, bangkok-forum-golfer, bangkok-forum-golfer-time, bangkok-wiki-distance, bangkok-peacock]
+      - id: kitchen-staff
+        do: Kitchen Staff outfit, cake topper
+        text: "Put the rifle down in room 207. Down to the linen room in the cellar and put on the [[disguise/kitchen-staff]] outfit. Up the east staff stairs into the [[area/kitchen]]; hide behind the glass fridges by the south-east door until the chef who sees through your outfit has moved off, and take the [[item/cake-topper]]."
+        sources: [bangkok-ludo-224, bangkok-ludo-231, bangkok-hitmaps]
+      - id: topper
+        at: "object/cake#1"
+        do: Topper on the cake
+        text: "Up to the [[area/birthday-reception|Molly Blue Lounge]] on the 2nd floor and put the topper on the cake. Hide behind the divider in the north-east corner of the room."
+        sources: [bangkok-ludo-224, bangkok-hitmaps]
+      - id: cake-save
+        do: "Save to slot 3 (CAKE)"
+        save: cake
+      - id: cake
+        at: "object/cake#0"
+        do: Lethal poison into the cake
+        earns: [have-your-cake]
+        text: "When [[target/jordan-cross|Jordan]] reaches this floor, put the [[item/lethal-poison-vial]] into the cake and go back behind the divider. Stay there until he has eaten and died: [[challenge/have-your-cake]]."
+        note: "The guide warns: if you leave the floor, he does not die until you come back up. [[npc/dexy-barat|Dexy]] is awake in this playthrough (slot 1 was loaded away): a crew member calls her when the topper is on, and she leads [[target/jordan-cross|Jordan]] down (Hitman Forum bug report)."
+        unverified: "Two forum reports say the party sometimes stalls: [[npc/dexy-barat|Dexy]] stops at the entrance of the Emperor Suite and both go back to their routine. One player blamed her standing in his way; the other had killed [[target/ken-morgan|Ken]] first, as this run does. If he has not come after a long wait, load slot 3 once; if he still does not come, finish the run without the cake and do the cake steps alone in a later short run, with [[target/ken-morgan|Ken]] alive."
+        sources: [bangkok-ludo-224, bangkok-hitmaps, bangkok-peacock, bangkok-forum-cake-bug, bangkok-forum-cake-dexy]
+      - id: exit
+        at: exit/tunnel
+        do: Out by the cellar
+        text: "Go down into the cellar and leave by the [[exit/tunnel]], as the guide does after the cake."
+        sources: [bangkok-ludo-224, bangkok-hitmaps]
