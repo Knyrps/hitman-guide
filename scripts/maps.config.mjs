@@ -4,4 +4,8 @@ export default [
     id: 'ambrose-island',
     hitmaps: { game: 'hitman2', location: 'ambrose-island', mission: 'shadows-in-the-water', variant: 'Professional' },
   },
+  {
+    id: 'ambrose-island-mutiny',
+    hitmaps: { game: 'hitman2', location: 'ambrose-island', mission: 'mutiny-assignment', variant: 'Standard' },
+  },
 ];

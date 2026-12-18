@@ -22,7 +22,7 @@ const sections = [['', 'Play'], ['challenges/', 'Challenges'], ['unlocks/', 'Unl
           <a href={url()} aria-current={!mapId ? 'page' : undefined}>All maps</a>
           {maps.map((m) => (
             <>
-              <a class="mapname" href={url(`${m.id}/`)}>{m.meta.name}</a>
+              <a class="mapname" href={url(`${m.id}/`)}>{m.meta.name}<small>{m.meta.mission}</small></a>
               {m.id === mapId && (
                 <div class="sub">
                   {sections.map(([p, label]) => (

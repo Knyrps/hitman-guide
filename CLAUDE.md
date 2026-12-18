@@ -91,11 +91,20 @@ Result for Ambrose Island: six cameras, two evidence points (Militia Cave near t
 
 ## Ambrose Island, mission "Shadows in the Water": finished 2026-12-18
 
-This covers the mission "Shadows in the Water" only (his correction). The location has other content with its own challenges, such as the Special Assignment "The Mutiny"; none of that is planned or recorded yet. When speaking of completion, name the mission, not the location.
+This covers the mission "Shadows in the Water" only (his correction). The location has other content with its own challenges, such as the Special Assignment "Mutiny Assignment", which has its own section below. When speaking of completion, name the mission, not the location.
 
 He played all five runs. Every challenge of that mission is done, mastery 20 is reached, and all six challenge items are unlocked. Only the eight cross-map classics remain open there (the tiers at 5, 12 and 17, A Tie to Die For, Back to Basics).
 
 What his run confirmed, because the challenges popped: the early satellite blast in the cave did not stop the meeting; Akka still grants the Hippie a meeting when Crest is already dead; one kill with the hook as the Hippie gives Hippie Ki-Yay and I'll Always Know together. He did not report how the steps marked unverified went in detail (which pier, how the durian was used, the single shot on the gas canister, the prison cell lock), so those warnings stay in the route.
+
+## Ambrose Island, Special Assignment "Mutiny Assignment": planned 2026-12-18, not played
+
+Lives in the app as its own unit `ambrose-island-mutiny` (same location, own challenges; location mastery is shared and already 20, so the plan has no XP goal).
+
+- The challenge list in `challenges.yaml` is PROVISIONAL: no recording yet, the wiki has no list. Names come from HITMAPS notes and Hitman Forum posts; XP is unknown and left out. Replace it from his recording.
+- Run order deviates from the golden rules on purpose: Pacifist first (it unlocks the Madame Serafine's Hut start, which removes the treasure hunt from every later run), then Sniper Assassin before the suit-only run, because the sniper run tests the flag meeting and the gas tank that the suit-only run wants for Zui.
+- Open questions his play will answer: does the Sleeping Soup put Spoon to sleep; where the flag meeting happens and how long; whether the gas tank kill counts as an accident; whether voodoo kills count as accidents; whether kill challenges pop immediately in this mission.
+- The Elusive Target version "The Mutiny" runs until 2026-12-24; starting it unlocks The Buccaneer Suit with Gloves.
 
 ## Other standing preferences
 
@@ -117,5 +126,5 @@ What his run confirmed, because the challenges popped: the early satellite blast
 - Icons: one generic icon per link type. Never a separate symbol per item.
 - Use real in-game map names only; never invent area names.
 - Mark anything not confirmed by a source as unverified, and cite sources.
-- Whittleton Creek is on hold. He will supply a challenge-screen recording for every map; wait for those before adding maps.
+- He supplies a challenge-screen recording for every map; wait for a map's recording before adding it. Whittleton Creek's arrived 2026-12-18 (main mission done by him; he says the location has no side missions for him, only escalations, which may be planned too).
 - Every mention of an item, place, person, disguise, challenge or save in guide text must be a `[[type/slug]]` reference. `npm run check` enforces this.

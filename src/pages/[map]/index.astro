@@ -90,7 +90,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         <p class="small dim" id="ovxp"></p>
         {runs.map(({ run, legs, earns, xp: total, items }) => (
           <div class="runcard" data-run={run.id} data-scope={run.scope}>
-            <h3><span>{run.title} <span class="optbadge" hidden></span></span><span class="meta">{legs.length} steps · {total.toLocaleString('en')} XP{items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}</span></h3>
+            <h3><span>{run.title} <span class="optbadge" hidden></span></span><span class="meta">{legs.length} steps{total ? ` · ${total.toLocaleString('en')} XP` : ''}{items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}</span></h3>
             <div set:html={r(run.goal)} />
             {items.length > 0 && <div class="small" style="margin-top:.3rem">Unlocks: <Fragment set:html={items.map((id) => refLink(m, ch.get(id)!.reward!)).join(', ')} /></div>}
             <details>
