@@ -192,13 +192,14 @@ runs:
           unverified: "How often she comes to the bar is not documented. If she does not show, call her with the meeting instead.", sources: [wiki-pirates-life, wiki-satellite] }
 
   - id: run-5
-    title: "Run 5: XP top-up"
+    title: "Run 5: Final sweep"
     scope: m20
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: ok, alive: "both targets and [[npc/farah]]" }
-    goal: The pure XP challenges, cheapest first. After Runs 3 and 4 you only need the first two blocks here (the coconut and the bridge); everything after that is spare. Nothing needs the mission to end.
+    goal: Everything that is still open on this map, in one run, cheapest first. The app marks where the part you need for mastery 20 ends; everything after that is optional. Only the very last branch ends the mission.
     rules:
       - No rating matters. Disguises, being seen and bodies are all fine.
-      - Stop as soon as the bar shows mastery 20.
+      - "The last branch leaves by the [[exit/submarine]], which needs both targets dead and the satellite neutralised."
+      - "Two classics are not routed here: [[challenge/a-tie-to-die-for]] and [[challenge/back-to-basics]] can be done on any main mission, so they wait for the map where a suit-only run with no bodies found is easiest."
     loadout:
       start: start/central-social-hub
       suit: Any
@@ -242,27 +243,8 @@ runs:
       - { id: engine, at: object/boat-engine, do: Repair the boat engine, text: "With the wrench.", unverified: "A Steam guide says you may have to get the worker out of the chair first.", sources: [gameranx-kills, steam-guide] }
       - { id: drum, at: "object/gasoline-drum#0", do: Puncture the gasoline drum, earns: [ingenuity], text: "With the screwdriver. Crest comes to start the engine himself and burns.", sources: [gameranx-kills] }
       - { id: hook, load: base, at: item/hook, do: "Optional: hook kill", earns: [ill-always-know], text: "Only if you still need XP. Take the hook from the wall near the [[area/hostage-hut]] and kill a target with it while they are alone.", sources: [wiki-hook] }
-
-  - id: run-6
-    title: "Run 6: Everything else"
-    scope: all
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, exit: "the [[exit/submarine]]", alive: "[[target/akka|Akka]] until the meeting" }
-    goal: The remaining open challenges on this map.
-    rules:
-      - No rating matters.
-      - "The [[exit/submarine]] exit needs both targets dead and the satellite neutralised."
-    loadout:
-      start: start/central-social-hub
-      suit: Any
-      pistol: item/ica19-chrome
-      gear: [item/remote-explosive, item/lethal-pills]
-      smuggle: null
-      notes:
-        - "The explosive clears the satellite quickly; the pills are a spare for [[target/noel-crest|Crest]]. Any way of killing him works here."
-    saves: []
-    legs:
-      - { id: hippie, at: npc/torres-piombo, do: Take the Hippie's clothes, text: "[[npc/torres-piombo]] sleeps in a tent at the [[area/shrine]].", sources: [gameranx-kills] }
-      - { id: meet, at: poi/ruined-tower, status: { clothes: "[[disguise/hippie]] until you exit" }, do: Kill Akka at the meeting, earns: [hippie-ki-yay], text: "Dressed as the [[disguise/hippie]], approach the [[area/pirate-camp]] over the bridge and ask for the meeting. Kill her there and take the [[item/submarine-key]].", sources: [gameranx-kills, hitmaps] }
-      - { id: sub, at: exit/submarine, status: { alive: none }, do: Leave in the submarine, earns: [47-leagues-under-the-sea], text: "Kill [[target/noel-crest|Crest]] and clear the satellite first, and do not change clothes.", sources: [hitmaps] }
-      - { id: cross, status: { exit: ok }, do: Cross-map classics, earns: [a-tie-to-die-for, back-to-basics],
-          text: "[[challenge/a-tie-to-die-for]] and [[challenge/back-to-basics]] can be done on any main mission; pick the map where a suit-only run with no bodies found is easiest. The ×5, ×12 and ×17 tiers count runs on every map.", sources: [wiki-classics] }
+      - { id: hippie, load: base, at: npc/torres-piombo, status: { alive: "[[target/akka|Akka]] until the meeting" }, do: Take the Hippie's clothes, text: "[[npc/torres-piombo]] sleeps in a tent at the [[area/shrine]]. This is the last branch, and the only one that ends the mission.", sources: [gameranx-kills] }
+      - { id: meet, at: poi/ruined-tower, status: { clothes: "[[disguise/hippie]] until you exit", exit: "the [[exit/submarine]]", alive: none }, do: Kill Akka at the meeting, earns: [hippie-ki-yay], text: "Dressed as the [[disguise/hippie]], approach the [[area/pirate-camp]] over the bridge and ask for the meeting. Kill her there and take the [[item/submarine-key]].", sources: [gameranx-kills, hitmaps] }
+      - { id: crest-any, do: Kill Crest any way you like, text: "He has to be dead before you can leave. Your [[item/fiber-wire]] works if [[challenge/piano-man]] is already done, or simply shoot him. Do not change clothes." }
+      - { id: sat, at: object/satellite-uplink-control-unit, do: Neutralise the satellite, text: "Also required for the exit. Four pistol shots into the monitor destroy it; the quiet overload at the terminal works too. The cave is hostile ground for these clothes.", sources: [wiki-destructive, wiki-satellite] }
+      - { id: sub, at: exit/submarine, do: Leave in the submarine, earns: [47-leagues-under-the-sea], text: "Still in the clothes you took at the [[area/shrine]].", sources: [hitmaps] }
