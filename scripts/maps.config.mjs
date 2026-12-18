@@ -186,4 +186,8 @@ export default [
     id: 'new-york-escalations',
     hitmaps: { game: 'hitman2', location: 'new-york', mission: 'golden-handshake', variant: 'Professional' },
   },
+  {
+    id: 'haven-island',
+    hitmaps: { game: 'hitman2', location: 'haven-island', mission: 'the-last-resort', variant: 'Professional' },
+  },
 ];

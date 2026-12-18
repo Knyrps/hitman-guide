@@ -1,0 +1,246 @@
+# Route for "Embrace of the Serpent" (Santa Fortuna special assignment). Nobody has played it for this guide. Built on 2026-12-18
+# from the synced profile (all 18 challenges open; the mission is owned through the HITMAN 2 Expansion, Steam app 1829590), the
+# game's challenge definitions and contract file as kept by the Peacock project, the Hitman wiki, HITMAPS node notes, ludo.guide
+# parts 471 to 474 (one author, machine-condensed) and the Hitman Forum.
+# Planning notes that must not be lost:
+# - The mission has a second objective: pick up Blair's black book in the Shaman's hut (contract file). Every run takes it.
+# - Classics are two runs as the golden rules say. No written route does Silent Assassin, Suit Only with an accident; Run 1 joins
+#   two published pieces: the guard clearing that the Master-difficulty suit-only/sniper note describes (ludo.guide part 474: wrench
+#   on the truck guard, bodies hidden in the tunnel past the bridge, the Hut Path guards in the foliage) and the suit-only coconut
+#   kill of part 473 (Blair knocked out and dragged under the coconut tree). The join is ours and is marked.
+#   Part 473 dumps the knocked-out guards over the rail and into the sacred pool, which kills them; Run 1 hides them instead.
+#   Game data: an unconscious body that is found does not cost Silent Assassin; only a murdered one does, and a coconut death is
+#   an accident.
+# - Run 2 is the sniper run with the same clearing; the rifle case from the pickup doubles as the lure case (part 474).
+# - Run 3 is part 474's Shaman run: the blessing, the sacred pool, the chef's outfit, one save at the stew and four branches for
+#   the fiber wire, the drowning, the lethal stew and the snake trap. Versatile Assassin (scope "hit") keeps its list across
+#   playthroughs, so the accident of Run 1 and the headshot of Run 2 count towards it.
+# - Escalations cannot be played here; this mission has none. Its Elusive Target version does not exist.
+intro: >-
+  The special assignment of the HITMAN 2 Expansion, which your profile owns. All 18 challenges are open: 43,000 XP in three runs.
+  Run 1 is [[challenge/silent-assassin-suit-only]] (with [[challenge/silent-assassin]] and [[challenge/suit-only]]): the guards
+  on the road knocked out and hidden, the black book, the gate key, and [[target/blair-reddington|Blair]] knocked out and killed
+  by the coconuts. Run 2 is [[challenge/sniper-assassin]] on the same clearing, which completes [[challenge/the-classics]]. Run 3
+  is [[npc/taita|the Shaman]]'s run from the [[start/village-bar]]: the blessing, the sacred pool, the chef's outfit, and four branches from one
+  save at the stew (fiber wire, drowning, lethal stew, snake trap), which completes [[challenge/versatile-assassin]]. Left out:
+  one bone knock-out challenge in the game data with a name key that exists only on the Peacock server. Runs 1 and 2 count one
+  step each on the cross-map [[challenge/silent-assassin-suit-only|Silent Assassin, Suit Only]] and [[challenge/sniper-assassin|Sniper Assassin]] tiers (your profile: 6 of 12 and 5 of 12); this
+  mission is not on the lists of A Tie to Die For and Back to Basics. The Codename 47 challenge also counts here once The Red
+  Dragon is done; see the main mission's unit.
+rules:
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings need the mission end."
+  - "Every run must pick up the [[item/black-book]] in the [[area/shaman-hut]]: it is the mission's second objective (game data)."
+  - "Mastery 20 (shared with the main mission): every start, agency pickup and stash is open to you."
+  - "Cameras: none on the [[area/jungle|jungle]] routes these runs walk (HITMAPS shows the location's cameras only in the village, the [[area/mansion|mansion]], the cave system and the fields)."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Assassin, Suit Only"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: "Knocked-out people may be found; never kill one. Hide them where the steps say.", cameras: ok, clothes: "no", weapon: "the coconuts for [[target/blair-reddington|Blair]]", exit: "[[exit/pickup-truck]] (car key from the truck guard)", alive: "everyone but [[target/blair-reddington|Blair]], for good: knock out, never kill" }
+    goal: "In the suit: the road guards and the [[poi/hut-path]] guards knocked out with a thrown wrench and the briefcase lure, the chef knocked out for the [[item/black-book]], the gate key ([[challenge/have-you-checked-your-pockets]]), then [[target/blair-reddington|Blair]] knocked out and killed by the coconuts in the middle of the camp ([[challenge/ive-got-a-deadly-bunch-of-coconuts]], an accident). Out by the truck: [[challenge/silent-assassin-suit-only]], [[challenge/silent-assassin]], [[challenge/suit-only]], [[challenge/the-poacher]], [[challenge/someone-could-hurt-themselves]]."
+    rules:
+      - "Never change clothes. Kill only [[target/blair-reddington|Blair]]. Nobody may see you do anything illegal. Game data: a found unconscious body does not fail it; a found murdered one would, the coconut death is an accident."
+      - "The guard clearing is the published Master-difficulty plan (ludo.guide part 474) with the moves of part 473; the coconut kill is part 473's suit-only finish. Part 473 dumps the knocked-out guards into the river and the sacred pool, which kills them: here they are hidden instead."
+    loadout:
+      start: start/village-hostel
+      suit: "47's Signature Suit"
+      pistol: item/krugermeier-2-2
+      gear: [item/ica-briefcase, item/coin]
+      smuggle: null
+      notes:
+        - "Exactly part 473's loadout (Krugermeier and a briefcase, [[start/village-hostel|Village Hostel]] start) plus coins. The wrench comes from the gas station."
+    saves:
+      - { id: e1-road, name: ROAD, kind: hard, captures: "At the truck on the [[area/jungle|jungle]] road with the car key, the truck guard knocked out and hidden in the tunnel, the [[item/wrench]] and the briefcase with you, nobody has seen you." }
+      - { id: e1-camp, name: CAMP, kind: hard, captures: "In the [[poi/hut-encampment]] with the [[item/black-book]] and the [[item/jungle-gate-key]], every road and path guard and the chef knocked out and hidden, [[target/blair-reddington|Blair]] on his round." }
+    legs:
+      - id: wrench
+        at: "item/wrench#0"
+        do: Gas station, the wrench
+        text: "From the [[start/village-hostel]] go to the gas station on the way out of the village and take the [[item/wrench]] (and the can of sauce if you like a second throw)."
+        sources: [sfe-ludo-473, sfe-ludo-474, sfe-hitmaps]
+      - id: truck
+        at: item/car-key
+        do: The truck guard by the railing
+        text: "Go through the tunnel to the truck where two guards talk; one walks off. When the one who stays goes to the railing to look, knock him out from behind (or throw the wrench at him), take the car key and hide him in the tunnel past the bridge."
+        note: "The written routes dump this guard over the railing, which kills him; for this run he stays alive."
+        sources: [sfe-ludo-473, sfe-ludo-474, sfe-hitmaps]
+      - id: road-save
+        do: "Save to slot 1 (ROAD)"
+        save: e1-road
+      - id: north
+        do: "North Path guards: the briefcase in the road, the wrench by the rock"
+        text: "From the tunnel go to the south end of the guard rail on the east side: a muddy track leads to the [[poi/north-path]], guarded by two men. Put the briefcase on the yellow middle stripe near the large puddle, throw the wrench between the puddle and the rock wall, and step back into the tunnel. When one guard comes to the briefcase, knock him out and hide him in the tunnel; set the case down again and repeat for the second."
+        unverified: "Part 473 notes that the first guard may call the second over. If both come at once, load slot 1. The hiding place for this pair is part 474's 'the tunnel past the bridge'."
+        quicksave: true
+        sources: [sfe-ludo-473, sfe-ludo-474]
+      - id: hut-path
+        do: "Hut Path guards: same trick by the crates"
+        text: "Take the briefcase to the white road stripe near the north end of the long puddle by the crates at the entrance of the [[poi/hut-path]]. Throw the wrench at the foot of a standing crate and go behind the truck. Knock out each guard who comes to the briefcase and drag him into the foliage nearby; repeat until both are gone. Left in the [[area/jungle|jungle]] now: [[target/blair-reddington|Blair]], his two guards, one path guard and the chef."
+        sources: [sfe-ludo-473, sfe-ludo-474]
+      - id: book
+        at: item/black-book
+        do: The chef out, the black book
+        text: "When [[target/blair-reddington|Blair]] leaves the camp on his round, go up the [[poi/hut-path]], round the foliage behind the chef, knock him out and drag him into the [[area/shaman-hut]]. Take the [[item/black-book]] from its south corner."
+        sources: [sfe-ludo-473, sfe-ludo-471, sfe-hitmaps]
+      - id: gate
+        at: item/jungle-gate-key
+        do: The gate guard's key
+        earns: [have-you-checked-your-pockets]
+        text: "Go to the gate to the [[area/coca-plantation|Coca Fields]] Path, slip through, knock out [[npc/gate-guard|the guard]] there and take the [[item/jungle-gate-key]]. Hide him in the foliage."
+        note: "Part 473 does this after [[target/blair-reddington|Blair]] is down; here it comes first, so that he does not lie unconscious while you are away."
+        sources: [sfe-ludo-473, sfe-ludo-472, sfe-hitmaps]
+      - id: camp-save
+        do: "Save to slot 2 (CAMP)"
+        save: e1-camp
+      - id: blair
+        at: "object/coconuts#3"
+        do: Blair and his guards out, under the coconut tree
+        earns: [ive-got-a-deadly-bunch-of-coconuts, someone-could-hurt-themselves, the-poacher]
+        text: "Wait in the hut. When [[target/blair-reddington|Blair]] and his two guards come back to the camp, come out and quickly knock out the guards, then [[target/blair-reddington|Blair]]. Drag the two guards into the [[area/shaman-hut]], out of sight. Drag [[target/blair-reddington|Blair]] under the coconut tree in the middle of the camp, step back and shoot the coconuts down onto him."
+        note: "Game data: the coconut death is an accident, so his body may be found. The knock-outs, the drag and the coconuts are part 473's; it then dumps the guards into the sacred pool, which kills them, so here they go into the hut instead (where part 473 also left the chef)."
+        unverified: "This run joins two written pieces and nobody has published it as one: part 473's suit-only knock-outs and coconut kill (which it does not claim as [[challenge/silent-assassin]], because it kills the guards) and part 474's Master clearing for [[challenge/silent-assassin-suit-only]]. Whether one guard sees the knock-out of the other on Professional is not stated. If anyone turns to you, load slot 2 and try when the second guard looks away."
+        sources: [sfe-ludo-473, sfe-ludo-472, sfe-peacock, sfe-hitmaps]
+      - id: exit
+        at: exit/pickup-truck
+        do: Out by the truck
+        earns: [silent-assassin-suit-only, silent-assassin, suit-only]
+        text: "Back down the [[poi/hut-path]] to the road and drive off in the truck with its key."
+        sources: [sfe-ludo-473]
+
+  - id: run-2
+    title: "Run 2: Sniper Assassin"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: "the rifle for [[target/blair-reddington|Blair]]", exit: "[[exit/pickup-truck]]", alive: "everyone but [[target/blair-reddington|Blair]], for good: knock out, never kill" }
+    goal: "The rifle case from the [[pickup/village-construction-building]] as the lure, the road and path guards knocked out as in Run 1, the [[item/black-book]], then [[target/blair-reddington|Blair]] shot in the head: [[challenge/sniper-assassin]], [[challenge/straight-shot]] and [[challenge/the-classics]]."
+    rules:
+      - "Kill only [[target/blair-reddington|Blair]], and only with the rifle. Nobody may see you do anything illegal. Found bodies do not matter (game data)."
+      - "Published as one line (ludo.guide part 474, Master difficulty): 'Bring out the rifle when all guards are clear.' Where to shoot from is not written down; the step names a candidate and marks it."
+    loadout:
+      start: start/village-hostel
+      suit: "47's Signature Suit"
+      pistol: item/krugermeier-2-2
+      gear: [item/coin]
+      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/village-construction-building]] agency pickup, in its briefcase"
+      notes:
+        - "The case the rifle comes in replaces the empty briefcase of Run 1 as the lure (ludo.guide part 474: 'Get the briefcase, then the gas station')."
+    saves:
+      - { id: e2-clear, name: CLEAR, kind: hard, captures: "On the [[area/jungle|jungle]] road with the rifle case, the car key, every road and path guard and the chef knocked out and hidden, the [[item/black-book]] taken, [[target/blair-reddington|Blair]] on his round." }
+    legs:
+      - id: case
+        at: pickup/village-construction-building
+        do: The rifle case, then the wrench
+        text: "From the [[start/village-hostel]] pick up the rifle case at the [[pickup/village-construction-building]], then the [[item/wrench]] in the gas station."
+        sources: [sfe-ludo-474, sfe-hitmaps]
+      - id: clear
+        at: item/black-book
+        do: "Run 1's clearing, the chef, the book"
+        text: "Do Run 1's steps 2 to 5 with the rifle case as the lure: the truck guard (keep the car key), the [[poi/north-path]] pair, the [[poi/hut-path]] pair, the chef, and take the [[item/black-book]]. Knock out, never kill. Knock each guard out before he reaches the case."
+        unverified: "Part 474's Master line ('Get the briefcase ... Bring out the rifle when all guards are clear') does not say whether the case holds the rifle when it lies on the road as the lure. If a guard picks the case up, he may carry the rifle off to a weapons box: load the quick save. Fallback: lure with a coin instead and keep the case with you."
+        quicksave: true
+        sources: [sfe-ludo-474, sfe-ludo-473]
+      - id: clear-save
+        do: "Save to slot 1 (CLEAR)"
+        save: e2-clear
+      - id: shot
+        do: Rifle out, Blair in the head
+        earns: [straight-shot]
+        text: "Take the rifle out of the case and shoot [[target/blair-reddington|Blair]] in the head where nobody sees you do it. Game data: [[challenge/sniper-assassin]] needs the target killed by a sniper rifle, no other kill, nobody who spots you, no recording; found bodies do not matter. Where he stands still on his round (ludo.guide part 472): over the pot of stew in the [[poi/hut-encampment]] at the start, and on the [[poi/hut-path]] for a phone call."
+        unverified: "No written source gives a firing spot, and HITMAPS has no sniper node for this mission. The only report is a player who did this challenge 'sneaking on the cliffs with a sniper' (Hitman Forum, post 141 of the unlocks thread), in a street soldier's outfit. Pick your spot on the spot; if a guard sees the shot, load slot 1."
+        sources: [sfe-ludo-472, sfe-ludo-474, sfe-forum-sniper, sfe-peacock]
+      - id: exit
+        at: exit/pickup-truck
+        do: Drop the rifle, out by the truck
+        earns: [sniper-assassin, the-classics]
+        text: "Drop the rifle and drive off in the truck."
+        note: "[[challenge/the-classics]] pops with the fourth classic."
+        sources: [sfe-ludo-474]
+
+  - id: run-3
+    title: "Run 3: The Shaman's blessing, then the stew four ways"
+    scope: all
+    status: { kills: ok, seen: ok, bodies: "Hide the bodies the steps name: [[target/blair-reddington|Blair]] must stay on his round until the branches.", cameras: ok, clothes: "[[disguise/barman]], then [[disguise/shaman]], then [[disguise/chef]]", weapon: any, exit: "any, after the last branch", alive: "[[target/blair-reddington|Blair]] until each branch's kill" }
+    goal: "From the [[start/village-bar]]: [[npc/taita|the Shaman]] made sick at the bar for his outfit, [[target/blair-reddington|Blair]]'s hunt blessed ([[challenge/what-a-sham]]), a guard into the sacred pool ([[challenge/authentic-spa-day]]), the camp cleared, the chef's outfit, the snake trap plugged. One save at the stew, four branches: emetic stew and the fiber wire ([[challenge/piano-man]]), emetic stew and drowning ([[challenge/hold-my-hair]]), lethal stew ([[challenge/perhaps-a-little-too-spicy]], [[challenge/tasteless-traceless]], [[challenge/versatile-assassin]]), and last the snake trap ([[challenge/my-anaconda-dont-want-none]])."
+    rules:
+      - "No rating. Kill whoever is in the way and move on; hide the bodies the steps name, because an alarm can break [[target/blair-reddington|Blair]]'s round."
+      - "Part 474 knocks [[npc/taita|the Shaman]] and the camp people out; nothing later needs them, so here they are garroted. Garroting someone who is not a target does not count for [[challenge/piano-man]] (that needs a target)."
+    loadout:
+      start: start/village-bar
+      suit: "47's Signature Suit"
+      pistol: item/krugermeier-2-2
+      gear: [item/emetic-poison-vial, item/fiber-wire]
+      smuggle: "[[item/ica-proximity-explosive]] in the [[pickup/jungle]] stash"
+      notes:
+        - "Part 474 brings emetic and lethal vials and smuggles the wire. Here the wire takes the second gear slot and the stash holds the mine for the snake trap (part 473 plugs the trap with a proximity explosive). The lethal poison is a lethal flower from the [[area/jungle|jungle]]; the stew's emetic is the [[item/emetic-rat-poison]] by the bar (part 474)."
+    saves:
+      - { id: e3-stew, name: STEW, kind: hard, captures: "At the pot in the [[poi/hut-encampment]] as the [[disguise/chef]], the [[item/emetic-rat-poison]] and a lethal flower with you, the mine in a snake trap, the camp guards hidden, [[target/blair-reddington|Blair]] on the [[poi/hut-path]] on his phone, about to come back." }
+    legs:
+      - id: barman
+        at: start/village-bar
+        do: Fusebox, the barman's outfit
+        text: "At the [[start/village-bar]]: talk to the man by the parked [[object/scooter|scooter]] outside, then turn off the fusebox. Garrote the [[disguise/barman|barman]] who comes to fix it with the [[item/fiber-wire]], put on his [[disguise/barman]] outfit and put him in the container."
+        sources: [sfe-ludo-474, sfe-hitmaps]
+      - id: shaman
+        do: Emetic in the Shaman's bottle, his outfit in the restroom
+        text: "Inside, put the [[item/emetic-poison-vial]] into [[npc/taita|the Shaman]]'s bottle, take the coins from the counter and wait in the restroom. When he comes in sick, garrote him, put on his [[disguise/shaman]] outfit and put him in the container outside. Take the [[item/emetic-rat-poison]] nearby."
+        sources: [sfe-ludo-474]
+      - id: bless
+        at: object/cloud-serpent-altar
+        do: "Talk to Blair, follow him, bless the hunt"
+        earns: [what-a-sham]
+        text: "Out to the [[area/jungle]]. Take a lethal flower on the way (one grows at the south end of the short path between the Idol Altar Path and the Center Path) and the [[item/ica-proximity-explosive]] from the [[pickup/jungle]] stash. Talk to [[target/blair-reddington|Blair]], follow him to the idol altar and perform the blessing."
+        sources: [sfe-ludo-474, sfe-ludo-472, sfe-hitmaps]
+      - id: pool
+        at: object/sacred-pool
+        do: A guard into the sacred pool
+        earns: [authentic-spa-day]
+        text: "Go to the camp, into the [[poi/outhouse]] first. When the guard at the sacred pool is alone, garrote him and dump his body into the pool."
+        note: "Part 474 hides this guard in a container; part 473 dumps knocked-out guards into the pool for this challenge."
+        sources: [sfe-ludo-474, sfe-ludo-473, sfe-hitmaps]
+      - id: camp
+        at: area/shaman-hut
+        do: Hut guards out, the book, the chef's outfit
+        text: "Into the [[area/shaman-hut]]: garrote the guard at the table or behind the divider and hide him; draw the sleeping guard over with a coin, garrote him, hide him, and take the [[item/black-book]]. Turn off the radio to bring the chef in, garrote him behind the divider and put on his [[disguise/chef]] outfit."
+        sources: [sfe-ludo-474, sfe-hitmaps]
+      - id: trap
+        marks: [object/snake-trap]
+        do: The mine into a snake trap
+        text: "While [[target/blair-reddington|Blair]] is on the [[poi/hut-path]] (he has already checked the traps on this round), put the [[item/ica-proximity-explosive]] into one of the three marked snake traps. Go back to the pot."
+        unverified: "Part 473 plugs 'the trap by the tunnel gap' with a proximity mine and waits by the truck; which marked trap that is, is not said. A guard or the chef checking the trap would set it off: none of the sources says they do."
+        sources: [sfe-ludo-473, sfe-ludo-472, sfe-hitmaps]
+      - id: stew-save
+        do: "Save to slot 1 (STEW)"
+        save: e3-stew
+      - id: wire
+        at: object/stew
+        do: "Branch 1: emetic stew, the fiber wire in the outhouse"
+        earns: [piano-man]
+        text: "Put the [[item/emetic-rat-poison]] into the stew. When [[target/blair-reddington|Blair]] comes, tell him the food is ready and walk towards the pool. He tastes it, gets sick and goes to the [[poi/outhouse]]: garrote him there with the [[item/fiber-wire]] when his guards do not look."
+        sources: [sfe-ludo-474]
+      - id: wire-reload
+        load: e3-stew
+        do: "Load slot 1 (STEW)"
+      - id: drown
+        do: "Branch 2: emetic stew, drown him"
+        earns: [hold-my-hair]
+        text: "The same once more, but drown [[target/blair-reddington|Blair]] in the [[poi/outhouse]]."
+        sources: [sfe-ludo-474]
+      - id: drown-reload
+        load: e3-stew
+        do: "Load slot 1 (STEW)"
+      - id: lethal
+        at: object/stew
+        do: "Branch 3: the lethal flower in the stew"
+        earns: [perhaps-a-little-too-spicy, tasteless-traceless, versatile-assassin]
+        text: "Put the lethal flower into the stew. [[target/blair-reddington|Blair]] tastes it and dies."
+        note: "[[challenge/versatile-assassin]] pops if Runs 1 and 2 have already paid the accident and the headshot."
+        sources: [sfe-ludo-474, sfe-peacock]
+      - id: lethal-reload
+        load: e3-stew
+        do: "Load slot 1 (STEW)"
+      - id: trap-kill
+        marks: [object/snake-trap]
+        do: "Branch 4: leave the stew, wait for the trap"
+        earns: [my-anaconda-dont-want-none]
+        text: "Leave the pot alone. [[target/blair-reddington|Blair]] eats, walks his round and checks his traps: the mine goes off in his face. Then leave by any exit (the [[exit/village-bus-stop]] is closest)."
+        note: "Game data: [[target/blair-reddington|Blair]] must die by an explosion while the level reports him close to a trap with a bomb in it."
+        sources: [sfe-ludo-473, sfe-peacock]
