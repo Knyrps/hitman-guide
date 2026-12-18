@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { mapIds, loadMap, unitInfo, url } from '../lib/data';
 const maps = mapIds().map((id) => ({ ...loadMap(id), ...unitInfo(id) }));
-const open = (m: (typeof maps)[number]) => m.challenges.filter((c) => !m.state.done.includes(c.id)).length;
+// Only the mission's own challenges: the cross-map tiers (×5, ×12, ...) sit in every list and are left out here.
+const own = (m: (typeof maps)[number]) => m.challenges.filter((c) => !c.crossMap);
+const open = (m: (typeof maps)[number]) => own(m).filter((c) => !m.state.done.includes(c.id)).length;
 const games = [...new Set(maps.map((m) => m.game))];
 const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
 ---
@@ -24,7 +26,7 @@ const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['ex
               <td>{m.meta.mission}</td>
               <td>{m.state.masteryLevel}/{m.meta.maxLevel} <span class="dim small">as of {m.asOf}</span></td>
               <td>{m.xpNeeded.toLocaleString('en')}</td>
-              <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {m.challenges.length}</span></> : <span class="dim">all done</span>}</td>
+              <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {own(m).length}</span></> : <span class="dim">all done</span>}</td>
             </tr>
           ))}
         </tbody>
