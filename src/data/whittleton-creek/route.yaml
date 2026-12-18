@@ -46,14 +46,14 @@ runs:
       - { id: invite, at: object/serve-food-as-server, do: Serve Cassidy,
           text: "He walks either to [[npc/richard-wilson]] or to your table. If he talks to Richard first, let them finish: that talk is what later sends Richard to his laptop. Then offer him a plate. He turns sick and heads for the house.",
           unverified: "Whether the talk comes before or after he is served differs between the wiki and ludo.guide. If he is served first and runs off sick, Richard may stay at the grill; the outfit step below has the fallback for that.", sources: [gp-wc-cassidy, whittleton-creek-wiki-richard, whittleton-creek-ludo-547] }
-      - { id: follow, at: poi/wilsons-bathroom, do: Be in the bathroom with him,
+      - { id: follow, at: area/wilson-property, do: Be in the bathroom with him,
           text: "He goes into the Wilsons' house to throw up. Run ahead of him, or climb in through the bathroom window once he is inside. The room has a closet for the body and a window people can look through, so stay out of its line.",
           unverified: "No source names the floor. HITMAPS shows wash basins on both floors of the house; on the ground floor a closet and a climb-through window lie right beside them, which fits the closet and window the guides mention. Follow him and you cannot miss it.", sources: [wiki-wc-buffet, gp-wc-cassidy, whittleton-creek-steam-guide, whittleton-creek-ludo-565, hitmaps-wc] }
-      - { id: toilet-save, at: poi/wilsons-bathroom, do: "Save to slot 2 (TOILET)", save: toilet, text: "Door shut, him over the bowl." }
-      - { id: throw, at: poi/wilsons-bathroom, do: Knock him out with the briefcase, earns: [welcome-to-business-class],
+      - { id: toilet-save, do: "Save to slot 2 (TOILET)", save: toilet, text: "Door shut, him over the bowl." }
+      - { id: throw, do: Knock him out with the briefcase, earns: [welcome-to-business-class],
           text: "Step back, aim at his head, throw. The rule in the game's data is: a target knocked out with a briefcase while you wear the [[disguise/server]] outfit. A hit from behind with the briefcase in your hand counts the same, so do that if the room is too small to throw. Hold nothing else.", sources: [whittleton-creek-peacock, wiki-another-life] }
-      - { id: wire, load: toilet, at: poi/wilsons-bathroom, do: Garrote him, earns: [piano-man], text: "With the [[item/fiber-wire]].", sources: [gp-wc-cassidy, whittleton-creek-ludo-565] }
-      - { id: drown, load: toilet, at: poi/wilsons-bathroom, do: Drown him and hide the body, earns: [a-buffet-to-you-sir, hold-my-hair, versatile-assassin],
+      - { id: wire, load: toilet, do: Garrote him, earns: [piano-man], text: "With the [[item/fiber-wire]].", sources: [gp-wc-cassidy, whittleton-creek-ludo-565] }
+      - { id: drown, load: toilet, do: Drown him and hide the body, earns: [a-buffet-to-you-sir, hold-my-hair, versatile-assassin],
           text: "Use the toilet prompt, then put him in the closet. [[challenge/versatile-assassin]] pops here because the wire kill is already in.", sources: [wiki-wc-buffet, gp-wc-cassidy, whittleton-creek-ludo-565] }
       - { id: richard, at: "object/generator#2", do: Take the BBQ King outfit, quicksave: true,
           text: "After the talk with [[target/nolan-cassidy|Cassidy]], [[npc/richard-wilson]] goes to a laptop in the kitchen corner next to the garage. Go into the garage, shut its door and start the generator; he comes to switch it off. Knock him out there, put him in the garage container and take his outfit. His wife Susan sees through the outfit, so keep out of her sight. If he still stands at the grill, dart him and subdue him where he throws up.",
@@ -64,7 +64,7 @@ runs:
           unverified: "The game data lists the 27 guests by id, not by name, so who exactly is on it is not known. If a hit does not move the counter, that person is not a guest; pick another.", sources: [forum-wc-beef, whittleton-creek-peacock, whittleton-creek-wiki-troutt] }
       - { id: change, at: area/wilson-property, do: Change back to the server outfit, text: "It lies where you undressed Richard. From here on there are no more loads in this run." }
       - { id: s1, at: item/meaty-bone, do: "Server 1: upstairs at the Wilsons'", text: "Knock him out and hide him in the closet of the bedroom next door.", sources: [wiki-wc-sleepy, whittleton-creek-ludo-558] }
-      - { id: s2, at: disguise/server, do: "Servers 2 and 3: the West property", text: "One at the muffin van outside, one in the kitchen. Ring the doorbell to pull [[npc/helen-west]] away from the kitchen. The two gardeners in her back yard are undercover guards, so do it out of their sight. Take every muffin you pass: HITMAPS shows three in her kitchen and one in the box at the van.", sources: [wiki-wc-sleepy, whittleton-creek-ludo-558, hitmaps-wc] }
+      - { id: s2, at: area/west-property, do: "Servers 2 and 3: the West property", text: "One at the muffin van outside, one in the kitchen. Ring the doorbell to pull [[npc/helen-west]] away from the kitchen. The two gardeners in her back yard are undercover guards, so do it out of their sight. Take every muffin you pass: HITMAPS shows three in her kitchen and one in the box at the van.", sources: [wiki-wc-sleepy, whittleton-creek-ludo-558, hitmaps-wc] }
       - { id: s4, at: "object/transistor-radio#0", do: "Server 4: the muffin stand", earns: [sleepy-cake], text: "Turn on the radio, knock him out when he switches it off, hide him in the bushes. The game's rule only fails this if [[npc/helen-west]] is harmed.", sources: [wiki-wc-sleepy, hitmaps-wc, whittleton-creek-ludo-558, whittleton-creek-peacock] }
       - { id: stuffed, at: "object/food-plate#2", do: Feed the agent eight muffins, earns: [stuffed],
           text: "Put a muffin on the second tray at the [[area/muffin-stand]], wait until the [[npc/real-estate-agent|real estate agent]] has eaten it, and repeat until he has had eight. If he stops coming, alternate between the two trays as one guide does. He then leaves the stand.",
@@ -97,8 +97,8 @@ runs:
       - { id: sculpture, name: SCULPTURE, kind: hard, captures: "[[target/janus]] coming down to the basement by himself, [[npc/gunther-mueller|Gunther]] knocked out and hidden, you in the basement with a newspaper." }
     legs:
       - { id: start, at: start/suburb-sign, do: Start at the suburb sign as a gardener, text: "" }
-      - { id: dale, at: "item/newspaper#2", do: Take the package errand from the mailman, text: "Talk to [[npc/mailman|Dale Anderson]] on [[area/mapletree-ln]] and accept the [[item/package]]. He cannot hand it over once he is knocked out.", sources: [wiki-wc-dale, gp-wc-story] }
-      - { id: mailman, at: "item/newspaper#2", do: Knock him out and wear his outfit, earns: [become-the-mailman],
+      - { id: dale, at: area/mapletree-ln, do: Take the package errand from the mailman, text: "Talk to [[npc/mailman|Dale Anderson]] on [[area/mapletree-ln]] and accept the [[item/package]]. He cannot hand it over once he is knocked out.", sources: [wiki-wc-dale, gp-wc-story] }
+      - { id: mailman, do: Knock him out and wear his outfit, earns: [become-the-mailman],
           text: "Out of sight. He drops four newspapers; take them, then change back to [[disguise/gardener]]. Putting the start outfit on again is also what makes it count for [[challenge/chameleon]].", note: "The one disguise known to be missing for [[challenge/chameleon]].", sources: [wiki-wc-rounds, whittleton-creek-ludo-557] }
       - { id: paper5, at: "item/newspaper#0", do: Pick up the fifth newspaper, text: "On the grass in front of the Griswold house.", sources: [hitmaps-wc, wiki-wc-rounds] }
       - { id: rounds-save, at: "object/mailbox#6", do: "Save to slot 1 (ROUNDS)", save: rounds, text: "Before the first delivery." }
@@ -144,7 +144,7 @@ runs:
       - { id: snail, at: item/package, do: Package into Batty's mailbox, earns: [snail-mail, friendly-neighborhood-hitman],
           text: "Put it in his mailbox and ring his doorbell.", sources: [wiki-wc-batty, wiki-wc-dale] }
       - { id: lawsuit, at: intel/lawsuit-documents, do: Take the lawsuit papers and the shovel, text: "From his garden shed while he walks to the front. Clue 6.", sources: [wiki-wc-detective, hitmaps-wc] }
-      - { id: priceless, at: area/batty-property, do: Steal the package from his table, earns: [priceless], quicksave: true,
+      - { id: priceless, do: Steal the package from his table, earns: [priceless], quicksave: true,
           text: "Wait until [[npc/james-batty|Batty]] has set it on the table in his back yard, then take it; he does not treat that as a crime. When he finds it gone he walks off to the creek at the edge of his garden. A guide gives exactly that as the challenge.",
           unverified: "Sources split. The guide and the wiki's page on him: the theft and his reaction. A player in 2021: it popped when he knocked [[npc/james-batty|Batty]] out as he fetched the package. The wiki's challenge page: knock him out with the package. So steal, wait for his reaction, and if nothing pops, hit him with the package.", sources: [wiki-wc-batty, whittleton-creek-ludo-561, whittleton-creek-ludo-558, whittleton-creek-steam-priceless] }
       - { id: cigar, at: item/cigar-box, do: Dig up the cigar box, text: "Behind [[target/nolan-cassidy|Cassidy's]] house in the [[area/protected-reservoir]], with the shovel. Clue 7.", sources: [wiki-wc-detective, hitmaps-wc] }

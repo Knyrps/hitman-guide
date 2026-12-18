@@ -52,10 +52,10 @@ runs:
       - { id: volunteer, at: target/basil-carnaby, do: Volunteer for his act,
           text: "[[target/basil-carnaby|Basil]] comes out, performs for the crowd and asks for a volunteer. Step forward. He leads you into the [[area/chawl]] and up the stairs, with [[npc/basils-bodyguard|his bodyguard]] behind.",
           sources: [wiki-basil, ludo-mumbai-537, hitmaps-iog] }
-      - { id: ask, at: poi/sniper-spot-stairs, do: Follow him up until he asks for your money, earns: [wrong-person-to-ask],
+      - { id: ask, do: Follow him up until he asks for your money, earns: [wrong-person-to-ask],
           text: "He stops at the [[poi/sniper-spot-stairs|stairs below the Sniper Spot]] and tells you to empty your pockets. The popup comes at that moment: the game's condition is his request itself, not your answer.",
           sources: [wiki-wrong-person, wiki-basil, ludo-mumbai-537, mumbai-iog-peacock-challenges] }
-      - { id: knock, at: poi/sniper-spot-stairs, do: Refuse and knock out both,
+      - { id: knock, do: Refuse and knock out both,
           text: "Refuse, and take a few steps up the stairs so that [[npc/basils-bodyguard|the bodyguard]] turns his back to you. Throw the briefcase at his head. Then knock out [[target/basil-carnaby|Basil]] at once, before he raises the alarm: by hand, or pick the case up and throw it again.",
           note: "[[target/basil-carnaby|Basil]] sees the knockout. That costs nothing: in the game's rating a witness who is a target and dies is not counted. [[npc/basils-bodyguard|The bodyguard]] must not see you, and he must stay alive.",
           unverified: "Where to stand and how fast [[target/basil-carnaby|Basil]] reacts come from one written source (ludo.guide part 537); the forum, the wiki and Steam have no second account of this knockout. Fallback: load slot 1 and try again with the throw made from higher up the stairs. If it keeps failing, do not volunteer: in the suit you may walk the [[area/chawl]], so wait at these stairs for his round and throw from behind when the two arrive; the feat then moves to Run 2.",
@@ -108,11 +108,11 @@ runs:
     legs:
       - { id: start, at: start/outside-chawl, do: Start outside the chawl in your suit, text: "Carry the briefcase closed.", sources: [ludo-mumbai-537] }
       - { id: queue-save, at: target/basil-carnaby, do: "Save to slot 1 (QUEUE)", save: queue, text: "At the front entrance of the [[area/chawl]], before his act begins." }
-      - { id: volunteer, at: poi/sniper-spot-stairs, do: Volunteer and follow him upstairs,
+      - { id: volunteer, do: Volunteer and follow him upstairs,
           text: "As in Run 1. [[target/basil-carnaby|Basil]] stops at the [[poi/sniper-spot-stairs|stairs below the Sniper Spot]] and asks for your money.",
           note: "If [[challenge/wrong-person-to-ask]] did not come in Run 1, it pops here.",
           sources: [ludo-mumbai-537, wiki-basil] }
-      - { id: knock, at: poi/sniper-spot-stairs, do: Refuse and knock out both,
+      - { id: knock, do: Refuse and knock out both,
           text: "Refuse, step up the stairs, throw the briefcase at [[npc/basils-bodyguard|the bodyguard]]'s head, then knock out [[target/basil-carnaby|Basil]] at once.",
           unverified: "Where to stand comes from one written source (ludo.guide part 537), as in Run 1. Fallback: load slot 1. By now you know from Run 1 which position worked.",
           sources: [ludo-mumbai-537] }
@@ -170,7 +170,7 @@ runs:
           text: "Switch on the [[object/water-pump]] and step aside. One of the [[npc/chawl-guards|guards]] comes to switch it off: knock him out from behind, by hand or with the thrown battery. Dump him in the container next to it and put on the [[disguise/local-security]] outfit.",
           unverified: "Who answers the pump is told by one written source (ludo.guide part 536). Switching the pump on is suspicious in any outfit (HITMAPS), so do it when nobody looks. If a different person comes, load the quick save and wait for the guard to stand nearer.",
           sources: [ludo-mumbai-536, hitmaps-iog] }
-      - { id: hallway, at: poi/east-apartment, do: Go up and take the guard at the railing,
+      - { id: hallway, do: Go up and take the guard at the railing,
           text: "Into the [[area/chawl]] by the south entrance and up to the second upper floor. Wait until [[target/basil-carnaby|Basil]] and [[npc/basils-bodyguard|his bodyguard]] walk toward the [[poi/east-apartment]], and follow at a distance. Past the stairs, in the short hallway, one of the [[npc/chawl-guards|guards]] leans on the railing: knock him out, hide him in the closet next to him and leave the battery there.",
           unverified: "One written source. Where exactly that guard stands is described only in the walkthrough's own room names.",
           sources: [ludo-mumbai-536, ludo-mumbai-535] }
