@@ -152,7 +152,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
             {legs.filter((l) => l.load && !run.saves.some((sv) => sv.id === l.load)).length > 0 && (
               <p class="small">This run also loads saves from earlier runs: <Fragment set:html={[...new Set(legs.filter((l) => l.load && !run.saves.some((sv) => sv.id === l.load)).map((l) => l.load!))].map((id) => refLink(m, `save/${id}`)).join(', ')} />. Play those runs first.</p>
             )}
-            <p class="small dim">Challenges count the moment they pop, so loading a save afterwards keeps them.</p>
+            {(run.saves.length > 0 || legs.some((l) => l.quickSlot)) && <p class="small dim">Challenges count the moment they pop, so loading a save afterwards keeps them.</p>}
           </div>
         </section>
         <section class="wpage" data-page="debrief" data-run={run.id} hidden>
