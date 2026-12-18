@@ -151,6 +151,17 @@ He ran Peacock's "Progress Transfer" once and uploaded the resulting profile JSO
 - Order he asked for: from the first HITMAN map onward (ICA Facility, Paris, Sapienza, Marrakesh, Bangkok, Colorado, Hokkaido, Hawke's Bay, Miami, Santa Fortuna, then the rest in game order). Skip Elusive Targets, Arcade, Freelancer, Sniper Assassin maps, Featured Contracts and Peacock-only challenges.
 - Chameleon, from the profile: Mumbai is missing exactly the Metal Worker; Whittleton is missing the Mailman and three outfits that are not start outfits; Sgail is missing five, among them the Entertainer.
 
+## Where work stopped on 2026-12-18 (he was near his usage limit; all agents were stopped)
+
+Pick up here, in this order. His priorities when he stopped: markers and bugs first, then one finished map live.
+
+1. Marker audit, unfinished. Done and pushed for: mumbai, mumbai-illusions-of-grandeur, mumbai-escalations, whittleton-creek, whittleton-creek-bitter-pill, whittleton-creek-escalations, isle-of-sgail, isle-of-sgail-escalations (plus paris*, audited by its validator). NOT yet audited: ambrose-island-mutiny, ica-facility-freeform-training, ica-facility-the-final-test, ica-facility-escalations. The auditing agent gave no final report, so the audited units have not had a second look either.
+2. Sapienza: all five units are written but NOT validated and therefore NOT committed (`src/data/sapienza*` and `public/maps/sapienza*` are untracked files in the working tree; lost if the container is reclaimed, in which case replan from the profile). Both validators were stopped early. Validate (one for `sapienza`, one for the four other units), then commit and push. Known weak points: the suit-only route of World of Tomorrow rests on one Master-difficulty guide; sources disagree on whether the telescope kill counts for Sniper Assassin; "Boom Beats Blah" in The Author has no written method.
+3. Marrakesh: its planner was stopped; whatever lies in `src/data/marrakesh*` is partial. Restart from the brief.
+4. Then on in story order: Bangkok, Colorado, Hokkaido, Hawke's Bay, Miami, Santa Fortuna, New York, Haven Island, Dubai, Dartmoor, Berlin, Chongqing, Mendoza, Carpathian Mountains.
+
+The profile export script (`scripts/peacock-sync.sh`) works end to end on his machine (NixOS, Proton); its output matched the hand-made export exactly. The step that closes the game was fixed after his last run (Proton names the process `hitman3.exe` in lowercase) and has not yet run for real.
+
 ## Other standing preferences
 
 - Large items fill his hands (he hit this with the Oil Canister on Ambrose, 2026-12-17): while carrying one he cannot drag a body, and pulling out a weapon drops it. Plan the pickup of any large item as late as possible, directly before the step that uses it, and never before a body drag.
