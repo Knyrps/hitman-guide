@@ -1,0 +1,188 @@
+# Route for Another Life (Whittleton Creek). Built on 2026-12-18 from two independent passes: a planner who worked from the
+# sources without a draft, and a fact-checker who attacked a separate draft. Where they disagreed the safer reading is used
+# and the step is marked. Nothing here has been played for this guide.
+intro: >-
+  Mastery is 20 and every classic, exit and mission story is done, so these three runs only collect the 27 open challenges, 47,000 XP in all. None of the runs needs an exit: every challenge here pops on the spot and stays earned after a load. Run 1 brings both item unlocks.
+rules:
+  - "Pops survive a load. Half-filled counters may not, so never load in the middle of a counted challenge ([[challenge/whats-your-beef]], [[challenge/sleepy-cake]], [[challenge/doing-the-rounds]])."
+  - "Check the premise once: after the first pop of Run 1, look at the challenge in the pause menu after loading. If it is gone, stop and tell Claude."
+  - "Large items fill your hands: propane flask, rake, shovel, a briefcase. Pick each up right before its use."
+runs:
+  - id: run-1
+    title: "Run 1: Beef and Business Class"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/server]], later [[disguise/bbq-owner]]", exit: "none needed", alive: "[[target/nolan-cassidy|Cassidy]] until the bathroom, [[npc/richard-wilson]] awake until [[target/nolan-cassidy|Cassidy]] is served, [[npc/helen-west]] always, the [[npc/real-estate-agent|real estate agent]]" }
+    goal: "[[target/nolan-cassidy|Cassidy]] alone over a toilet with you as a [[disguise/server|server]] next to him. One save there pays five challenges and the first unlock; the party pays the second."
+    rules:
+      - "Never knock out or kill [[npc/helen-west]]."
+      - "[[challenge/whats-your-beef]] and [[challenge/sleepy-cake]] are counted: once you start one, finish it without loading."
+    loadout:
+      start: start/bbq-party
+      suit: "Start disguise: [[disguise/server|Server]]"
+      pistol: item/sieker-1
+      gear: [item/ica-briefcase, item/fiber-wire]
+      smuggle: null
+      notes:
+        - "The briefcase is the suitcase the unlock asks for; thrown, it knocks out without killing. It fills your hands, and one left lying around gets carried off, so the steps say where to set it down."
+        - "The [[item/sieker-1]] (three darts) peels single people away from the party. The emetic for the food lies in the Wilsons' garage, so no gear slot goes to poison."
+    saves:
+      - { id: grill, name: GRILL, kind: save, captures: "Grill running, guests served, food poisoned, [[target/nolan-cassidy|Cassidy]] just walking into the garden. Briefcase in your hand." }
+      - { id: toilet, name: TOILET, kind: hard, captures: "[[target/nolan-cassidy|Cassidy]] bent over the toilet, door shut, you beside him as a [[disguise/server|server]] with briefcase and fiber wire." }
+      - { id: king, name: KING, kind: save, captures: "[[target/nolan-cassidy|Cassidy]] drowned and hidden, you in the [[disguise/bbq-owner|BBQ King]] outfit with the Meaty Bone, nobody knocked out with it yet." }
+    legs:
+      - { id: start, at: start/bbq-party, do: Start at the party as a server, text: "You stand at the serving spot. Keep the briefcase in hand for now." }
+      - { id: bone, at: item/meaty-bone, do: Take the Meaty Bone, text: "Upstairs in the Wilsons' house, in the south-west room by the dog bowl. A [[disguise/server|server]] stands there; leave him alone for now.", sources: [forum-wc-beef, hitmaps-wc] }
+      - { id: poison, at: "item/emetic-rat-poison#3", do: Take the rat poison, text: "In the Wilsons' garage.", sources: [hitmaps-wc] }
+      - { id: flask, at: "item/propane-flask#2", do: Fetch a Propane Flask, quicksave: true,
+          text: "Beside the [[poi/house-for-sale]], a few steps south of the party. That yard is off limits to a [[disguise/server|server]], so go unseen. Set the briefcase down where you pick up the flask and come straight back for it after the next step.",
+          unverified: "That this flask can be reached unseen is inferred from the map. The guides use the one in the Griswold back yard.", sources: [hitmaps-wc, gp-wc-story] }
+      - { id: grill, at: object/grill, do: Put the flask on the grill, text: "The party gets going. Fetch the briefcase.", sources: [hitmaps-wc, gp-wc-cassidy] }
+      - { id: serve, at: object/serve-food-as-server, do: "Serve every guest, then poison the food", text: "Serve until nobody else walks up, then add the rat poison. [[target/nolan-cassidy|Cassidy]] only comes once the grill works and the guests have eaten; that takes from seconds to a few minutes.", sources: [gp-wc-cassidy, hitmaps-wc] }
+      - { id: grill-save, at: object/serve-food-as-server, do: "Save to slot 1 (GRILL)", save: grill, text: "When he walks into the garden." }
+      - { id: invite, at: object/serve-food-as-server, do: Serve Cassidy, text: "Let him finish talking to [[npc/richard-wilson]] first; that talk is what later frees Richard from the grill. Then offer him a plate.", sources: [gp-wc-cassidy] }
+      - { id: follow, at: poi/wilsons-bathroom, do: Follow him to the bathroom,
+          text: "He goes into the Wilsons' house to throw up. Get in before the door shuts, or climb in through the window.",
+          unverified: "No guide names the room. The map suggests the ground-floor bathroom on the south side. Just follow him.", sources: [wiki-wc-buffet, gp-wc-cassidy] }
+      - { id: toilet-save, at: poi/wilsons-bathroom, do: "Save to slot 2 (TOILET)", save: toilet, text: "Door shut, him over the bowl." }
+      - { id: throw, at: poi/wilsons-bathroom, do: Throw the briefcase at him, earns: [welcome-to-business-class],
+          text: "Step back, aim at his head, throw. You must still be dressed as a [[disguise/server|server]].",
+          unverified: "If the throw does nothing while he is bent over, load slot 1 and hit him on his way into the house, out of the guests' sight.", sources: [wiki-another-life] }
+      - { id: wire, load: toilet, at: poi/wilsons-bathroom, do: Garrote him, earns: [piano-man], text: "With the [[item/fiber-wire]].", sources: [gp-wc-cassidy] }
+      - { id: drown, load: toilet, at: poi/wilsons-bathroom, do: Drown him and hide the body, earns: [a-buffet-to-you-sir, hold-my-hair, versatile-assassin],
+          text: "Use the toilet prompt, then put him in the closet. [[challenge/versatile-assassin]] pops here because the wire kill is already in.", sources: [wiki-wc-buffet, gp-wc-cassidy] }
+      - { id: richard, at: start/bbq-party, do: Take the BBQ King outfit, quicksave: true,
+          text: "After the talk with [[target/nolan-cassidy|Cassidy]], [[npc/richard-wilson]] goes to a laptop in the kitchen corner; subdue him there when nobody looks. If he still stands at the grill, dart him and subdue him where he throws up. His wife Susan sees through the outfit, so keep out of her sight.",
+          unverified: "His walk to the laptop is from the wiki. The dart on him is the usual emetic behaviour, not checked here.", sources: [wiki-another-life] }
+      - { id: king-save, at: start/bbq-party, do: "Save to slot 3 (KING)", save: king, text: "Before the first hit." }
+      - { id: beef, at: area/wilson-property, do: Knock out three party guests with the bone, earns: [whats-your-beef],
+          text: "From behind, one at a time. The couple wandering the upstairs rooms are the easy two; for the third, dart a guest and hit him where he throws up. Do not load in between: if something goes wrong, load slot 3 and start the count again.",
+          unverified: "Guests in the garden and in the house count. Whether the upstairs [[disguise/server|server]] counts is not documented, so do not rely on him.", sources: [forum-wc-beef] }
+      - { id: change, at: area/wilson-property, do: Change back to the server outfit, text: "It lies where you undressed Richard. From here on there are no more loads in this run." }
+      - { id: s1, at: item/meaty-bone, do: "Server 1: upstairs at the Wilsons'", text: "Knock him out and hide him in a container next door.", sources: [wiki-wc-sleepy] }
+      - { id: s2, at: disguise/server, do: "Servers 2 and 3: the West property", text: "One at the muffin van outside, one in the kitchen. Ring the doorbell to pull [[npc/helen-west]] away from the kitchen. Take at least two muffins from her kitchen.", sources: [wiki-wc-sleepy] }
+      - { id: s4, at: "object/transistor-radio#0", do: "Server 4: the muffin stand", earns: [sleepy-cake], text: "Turn on the radio, knock him out when he comes over, hide him in the bushes.", sources: [wiki-wc-sleepy, hitmaps-wc] }
+      - { id: stuffed, at: "object/food-plate#2", do: Feed the agent eight muffins, earns: [stuffed],
+          text: "Keep putting muffins on the second tray at the [[area/muffin-stand]] until the [[npc/real-estate-agent|real estate agent]] has eaten eight: seven lie at the stand, the rest come from the kitchen.",
+          note: "[[challenge/friendly-neighborhood-hitman]] still needs [[challenge/snail-mail]]; that comes in Run 2.", sources: [wiki-wc-stuffed, hitmaps-wc] }
+
+  - id: run-2
+    title: "Run 2: Janus' best and last day"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/gardener]], later [[disguise/janus-bodyguard]]", exit: "none needed", alive: "[[target/janus]] and [[npc/gunther-mueller|Gunther]] on the main line, the [[npc/mailman]] until he has given you the package, the [[npc/nurse]], [[npc/helen-west]], [[npc/james-batty]]" }
+    goal: "Give [[target/janus]] his perfect day on the main line and kill him five ways on branches. The clue hunt and the package run fill the waiting time."
+    rules:
+      - "Every kill of [[target/janus]] is a branch. On the main line he lives through all seven parts of [[challenge/elderly-assistance]]."
+      - "[[challenge/master-detective]] needs all nine clues in this one playthrough. Read the microfilm before you pick up the surveillance tape, or it does not count."
+      - "[[npc/gunther-mueller|Gunther]] takes away any cigarettes he sees. He has to be out of the way before you swap the pack."
+    loadout:
+      start: start/suburb-sign
+      suit: "Start disguise: [[disguise/gardener]]"
+      pistol: item/ica19-chrome
+      gear: [item/lockpick-mk-iii, item/titanium-crowbar]
+      smuggle: "[[item/lethal-poison-vial]] in the [[pickup/janus-kitchen]] stash"
+      notes:
+        - "The poison waits two steps from the samovar and the plate. One dose is enough for both poison kills because of the load in between."
+        - "Your own crowbar opens the manhole. The lockpick is for the garden gate, the Griswold basement and [[npc/james-batty|Batty]]'s shed."
+        - "The [[disguise/gardener]] start outfit is the one allowed to fill mole holes, so that part comes first."
+    saves:
+      - { id: rounds, name: ROUNDS, kind: save, captures: "Five newspapers in your pockets, none delivered." }
+      - { id: kitchen, name: KITCHEN, kind: save, captures: "In [[target/janus]]' kitchen with the poison, tea and plate untouched, gramophone not played, [[target/janus]] and [[npc/gunther-mueller|Gunther]] on their normal round." }
+      - { id: sculpture, name: SCULPTURE, kind: hard, captures: "[[target/janus]] in front of the hammer and sickle, [[npc/gunther-mueller|Gunther]] knocked out, you behind him with a newspaper." }
+    legs:
+      - { id: start, at: start/suburb-sign, do: Start at the suburb sign as a gardener, text: "" }
+      - { id: dale, at: "item/newspaper#2", do: Take the package errand from the mailman, text: "Talk to [[npc/mailman|Dale Anderson]] on [[area/mapletree-ln]] and accept the [[item/package]]. He cannot hand it over once he is knocked out.", sources: [wiki-wc-dale, gp-wc-story] }
+      - { id: mailman, at: "item/newspaper#2", do: Knock him out and wear his outfit, earns: [become-the-mailman],
+          text: "Out of sight. Take his four newspapers, then change back to [[disguise/gardener]].", note: "One of the four disguises missing for [[challenge/chameleon]].", sources: [wiki-wc-rounds] }
+      - { id: paper5, at: "item/newspaper#0", do: Pick up the fifth newspaper, text: "On the grass in front of the Griswold house.", sources: [hitmaps-wc, wiki-wc-rounds] }
+      - { id: rounds-save, at: "object/mailbox#6", do: "Save to slot 1 (ROUNDS)", save: rounds, text: "Before the first delivery." }
+      - { id: rounds, at: "object/mailbox#6", do: Deliver five newspapers, earns: [doing-the-rounds],
+          text: "Five mailboxes must hold a paper at the same moment. Use boxes of houses on the outer edge, where nobody lives, and stay behind the [[npc/jogger|jogger]]: she empties every flagged box she passes.", sources: [wiki-wc-rounds] }
+      - { id: holes, load: rounds, at: "object/mole-hole#0", do: Fill the six mole holes, text: "In [[target/janus|Janus']] back garden, through the gate. Four newspapers, the shovel lying there and the baseball do it. Keep one newspaper.", sources: [hitmaps-wc, wiki-wc-elderly] }
+      - { id: yellow, at: "object/mole-hole#0", do: Tell the guard in yellow, text: "He calls [[target/janus]] out to look at the filled holes. Part 6 of 7.", sources: [wiki-wc-elderly] }
+      - { id: ducks, at: exit/garbage-truck, do: Scare the ducks, text: "Throw something at the ducks next to the [[npc/nurse]] by the creek. He leaves for the health check. If there are no ducks, reload a save.", sources: [wiki-wc-elderly] }
+      - { id: truck, at: object/garbage-truck, do: Clear the garbage truck, quicksave: true, text: "Knock out the two garbage men, the bodyguard reading on the [[pickup/bench|bench]] and the man on the porch, and hide them. The reader carries [[intel/an-old-diary|Janus' diary]], clue 1.", sources: [wiki-wc-sweet, wiki-wc-detective] }
+      - { id: robe, at: disguise/arkian-robe, do: Put on the Arkian Robe, text: "Upstairs in the West house; ring the doorbell and slip in behind [[npc/helen-west]]. Wear it once: clue 2. Take the loose [[disguise/server]] outfit downstairs with you by putting it on, and two muffins from the kitchen.", sources: [wiki-wc-detective, hitmaps-wc] }
+      - { id: tunnel, at: disguise/janus-bodyguard, do: Go through the tunnel, quicksave: true,
+          text: "Griswold basement stairs (lockpick), then the book in [[pickup/hansons-basement|Hanson's basement]] opens the secret door. In the tunnel change into [[disguise/janus-bodyguard]]. The [[disguise/server|server]] outfit now lies in the tunnel, where the truck branch needs it. Take the pack of cigarettes from the bushes of the Hanson yard on the way.",
+          unverified: "Two undercover men watch the Griswold yard; go over the fence out of their view.", sources: [hitmaps-wc, wiki-wc-sweet, wiki-wc-elderly] }
+      - { id: basement, at: intel/janus-old-photograph, do: Look at the old photograph, text: "In the basement. Knock out the lone guard there and hide him. Clue 3.", sources: [gp-wc-story, wiki-wc-detective] }
+      - { id: film, at: item/hidden-microfilm, do: Take the hidden microfilm, text: "Upstairs. [[npc/gunther-mueller|Gunther]], [[target/janus]] and the guard in the upstairs corridor see through your outfit.", sources: [hitmaps-wc, gp-wc-story] }
+      - { id: vial, at: pickup/janus-kitchen, do: Take the poison from the milk jug, text: "" }
+      - { id: kitchen-save, at: pickup/janus-kitchen, do: "Save to slot 2 (KITCHEN)", save: kitchen, text: "Before you touch tea, plate or gramophone." }
+      - { id: tea, at: object/cup-of-tea, do: Poison the tea, earns: [tea-time], text: "Wait for him to pour and drink. One lap of his round.", sources: [hitmaps-wc, gp-wc-janus] }
+      - { id: cookie, load: kitchen, at: "object/food-plate#0", do: Poisoned muffin on his plate, earns: [monster-cookie], text: "Put a muffin on the plate, poison it, wait.", sources: [hitmaps-wc, gp-wc-janus] }
+      - { id: rake, load: kitchen, at: object/gramophone, do: Rake at the foot of the stairs, earns: [raking-it-in],
+          text: "Fetch the [[item/rake]] from the driveway west of the West house, place it (do not drop it) at the bottom of the stairs, then turn on the gramophone. [[target/janus]] walks down first and steps on it.",
+          unverified: "The published route. The first person over the rake takes it, so if [[npc/gunther-mueller|Gunther]] walks ahead, load and place it further along.", sources: [wiki-rake, steam-wc-rake] }
+      - { id: clean, load: kitchen, at: object/cup-of-tea, do: Clean tea and a clean muffin, text: "Pour the tea and put a muffin on the plate, both without poison. Parts 4 and 5 when he gets to them.", sources: [wiki-wc-elderly] }
+      - { id: gramo, at: object/gramophone, do: Play the gramophone and hide, text: "He comes up and tells his story: part 1, and clue 4. Then he walks down to his Soviet things with [[npc/gunther-mueller|Gunther]]. Go ahead of them.", sources: [wiki-wc-elderly, wiki-wc-memorabilia] }
+      - { id: gunther, at: object/hammer-sickle-sculpture, do: Knock out Gunther, text: "From behind, while [[target/janus]] looks at an artefact. Wear his outfit for a moment: a [[challenge/chameleon]] candidate.",
+          unverified: "The wiki says [[target/janus]] stops at a random artefact. If it is not the sculpture, load slot 2 and play the gramophone again.", sources: [wiki-wc-memorabilia] }
+      - { id: sculpture-save, at: object/hammer-sickle-sculpture, do: "Save to slot 3 (SCULPTURE)", save: sculpture, text: "He stands in front of it." }
+      - { id: impale, at: object/hammer-sickle-sculpture, do: Impale him, earns: [memorabilia], text: "Use the prompt.", sources: [wiki-wc-memorabilia, hitmaps-wc] }
+      - { id: paper, load: sculpture, at: object/hammer-sickle-sculpture, do: Hit him with the newspaper, earns: [breaking-news], text: "A hit from behind, not a throw: thrown newspapers no longer knock out.", sources: [wiki-newspaper] }
+      - { id: manhole, at: "object/manhole#2", do: Drag him to the manhole, quicksave: true, earns: [wet-bandit],
+          text: "Through the tunnel, changing to [[disguise/server]] at the pile, through [[pickup/hansons-basement|Hanson's basement]] and across the Griswold yard. Open the manhole with your crowbar, quicksave, dump him, then load that quicksave.",
+          unverified: "Whether an unconscious target counts is not documented. If nothing pops, load, snap his neck first and dump him again. Being seen does not matter: this whole branch gets loaded away.", sources: [hitmaps-wc] }
+      - { id: recycle, at: object/garbage-truck, do: Compress him in the garbage truck, earns: [sweet-recycling],
+          text: "A few steps further. Dump him in the back and press the button on the creek side, still dressed as a [[disguise/server|server]].", sources: [wiki-wc-sweet, hitmaps-wc] }
+      - { id: smoke, load: sculpture, at: object/empty-pack-of-cigarettes, do: Swap the cigarettes, text: "Back on the main line with [[npc/gunther-mueller|Gunther]] out of the way: replace the empty pack by his oxygen tank. Part 3 when he smokes.", sources: [wiki-wc-elderly] }
+      - { id: projector, at: object/microfilm-projector, do: Read the microfilm, text: "In the Wilsons' attic. Clue 5. This has to happen before you touch the surveillance tape.", sources: [wiki-wc-detective] }
+      - { id: snail, at: item/package, do: Package into Batty's mailbox, earns: [snail-mail, friendly-neighborhood-hitman],
+          text: "Put it in his mailbox and ring his doorbell.", sources: [wiki-wc-batty, wiki-wc-dale] }
+      - { id: lawsuit, at: intel/lawsuit-documents, do: Take the lawsuit papers and the shovel, text: "From his garden shed while he walks to the front. Clue 6.", sources: [wiki-wc-detective, hitmaps-wc] }
+      - { id: priceless, at: area/batty-property, do: Steal the package from his table, earns: [priceless], quicksave: true,
+          text: "Wait until [[npc/james-batty|Batty]] has set it on the table in his back yard, then take it and watch him.",
+          unverified: "The wiki contradicts itself. One page says the theft sends him off in shock, another says to knock him out with the package. If the theft pops nothing, hit him with it.", sources: [wiki-wc-batty] }
+      - { id: cigar, at: item/cigar-box, do: Dig up the cigar box, text: "Behind [[target/nolan-cassidy|Cassidy's]] house in the [[area/protected-reservoir]], with the shovel. Clue 7.", sources: [wiki-wc-detective, hitmaps-wc] }
+      - { id: letter, at: "object/generator#3", do: Get Janus' letter, earns: [pickpocket],
+          text: "Start the generator in [[target/nolan-cassidy|Cassidy]]'s garage and knock out whoever comes. If it is [[npc/spencer-green]] and he still carries the letter, the challenge pops now. Otherwise take the letter from the kitchen counter. Clue 8. Put on a [[disguise/cassidy-bodyguard]] outfit.",
+          note: "If it does not pop here, it is step 2 of Run 3.", sources: [wiki-wc-pickpocket, wiki-wc-detective] }
+      - { id: tape, at: item/surveillance-tape, do: Take the surveillance tape, text: "In [[target/nolan-cassidy|Cassidy]]'s kitchen. Only now.", sources: [wiki-wc-detective] }
+      - { id: video, at: object/video-player, do: Play the tape in the Lewinsky attic, earns: [master-detective], text: "Up the scaffolding at the back, through the window, up the attic ladder. Clue 9.", sources: [gp-wc-story, wiki-wc-detective] }
+      - { id: wait, at: area/janus-property, do: Wait for the last parts, earns: [elderly-assistance],
+          text: "Still open at this point: the health check by the [[npc/nurse|nurse]] (part 2), then his visit to [[npc/helen-west]] (part 7), which only happens after the check. It pops when he has finished talking to her.", sources: [wiki-wc-elderly] }
+
+  - id: run-3
+    title: "Run 3: Final sweep"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: "shoot them, never wipe them", clothes: ok, weapon: "any; the rifle for the last shot", exit: "none needed", alive: "both targets until the shot, [[npc/spencer-green]] until you have the letter" }
+    goal: "The house tour, the last outfits, and at the very end one bullet through both targets."
+    rules:
+      - "All twelve cameras must be shot. Do not wipe the evidence and do not use the security console: either one switches the cameras off instead, and then the meeting never happens."
+      - "The meeting changes both routines for good, so it is the last thing in the run."
+    loadout:
+      start: start/whittleton-creek
+      suit: Any suit
+      pistol: item/ica19-chrome
+      gear: [item/lockpick-mk-iii, item/emetic-poison-vial]
+      smuggle: "[[item/jaeger-7-lancer]] in the [[pickup/treehouse]] agency pickup"
+      notes:
+        - "Only rifles with piercing rounds can do it. Players confirm the Jaeger 7 Lancer and the Druzhina 34 for this exact challenge; you own both. Your silenced Jaeger 7 Green Eye has the same perk on paper but nobody has confirmed it here."
+        - "The rifle waits in the tree house you have to shoot from. It is loud, which no longer matters for the last shot."
+        - "The emetic vial is for the agent's muffin."
+    saves:
+      - { id: tour, name: TOUR, kind: save, captures: "In the [[poi/house-for-sale|house for sale]] as the broker, muffin on the plate, bedroom door open, [[target/nolan-cassidy|Cassidy]] not fetched yet." }
+      - { id: cams, name: CAMS, kind: save, captures: "Eleven cameras shot, one left, both targets on their normal rounds." }
+      - { id: lineup, name: LINEUP, kind: hard, captures: "In the tree house with the rifle, [[target/nolan-cassidy|Cassidy]] just entering [[target/janus]]' back yard." }
+    legs:
+      - { id: start, at: start/whittleton-creek, do: Start at the bus stop, text: "" }
+      - { id: spencer, at: "object/generator#3", do: Knock out Spencer Green, earns: [pickpocket],
+          text: "Straight to [[target/nolan-cassidy|Cassidy]]'s garage. Start the generator, shut the garage door, knock him out when he comes and pick up the letter. Skip this if it popped in Run 2.", note: "Wear his outfit once, then a [[disguise/cassidy-bodyguard]] outfit: both are [[challenge/chameleon]] candidates.", sources: [wiki-wc-pickpocket] }
+      - { id: cams-c, at: "object/camera#4", do: Shoot Cassidy's seven cameras, quicksave: true, text: "Four on the ground floor, three upstairs, inside and outside. Keep away from the evidence point in the house.", sources: [hitmaps-wc, wiki-wc-scope] }
+      - { id: agent, at: "object/transistor-radio#0", do: Get the broker's outfit, text: "At the [[area/muffin-stand]]: radio on, knock out the [[disguise/server|server]], wear his outfit, put a muffin with the emetic on the tray. The [[npc/real-estate-agent|real estate agent]] goes off to throw up; knock him out there and take his outfit and house key.", sources: [gp-wc-story, hitmaps-wc] }
+      - { id: plate, at: "object/food-plate#4", do: Prepare the house, text: "In the [[poi/house-for-sale]]: a muffin on the plate, pick the master bedroom door upstairs, and wear the [[disguise/plumber]] outfit from the man in the kitchen once.", sources: [hitmaps-wc, wiki-wc-presentation] }
+      - { id: tour-save, at: "object/food-plate#4", do: "Save to slot 1 (TOUR)", save: tour, text: "Before you fetch him." }
+      - { id: tour, at: poi/house-for-sale, do: Show Cassidy all eleven rooms, earns: [extensive-presentation, just-a-bite],
+          text: "Meet [[target/nolan-cassidy|Cassidy]] on [[area/stonybrook-rd]] and lead him in. Start a new talk in each room: living room, kitchen, garage, bathroom; upstairs hallway, master bedroom, small bedroom, office, bathroom; the attic (climb up and talk from there, he stays below); the basement last. His bodyguard eats the muffin on the way. The back yard does not count.", sources: [wiki-wc-presentation, gp-wc-story, hitmaps-wc] }
+      - { id: cams-j, load: tour, at: "object/camera#0", do: Shoot four of Janus' five cameras, quicksave: true,
+          text: "Through the tunnel as in Run 2, dressed as [[disguise/janus-bodyguard]]. On the way wear whatever the [[challenge/chameleon]] counter still lacks.", sources: [hitmaps-wc] }
+      - { id: outfits, at: area/construction-site, do: Wear the missing outfits, earns: [chameleon],
+          text: "The counter stands at 16 of 20 and only the [[npc/mailman|mailman]] is known to be missing. The other three are among: [[disguise/cassidy-bodyguard]], [[disguise/janus-bodyguard]], [[disguise/construction-worker]], [[disguise/gunther-mueller]], [[disguise/plumber]], [[disguise/police-deputy]], [[disguise/politicians-assistant]], [[disguise/sheriff-masterson]], [[disguise/spencer-green]]. Watch the counter after each. A start outfit only counts once you have put it on again.",
+          unverified: "Which three are missing cannot be read from the recording.", sources: [wiki-another-life] }
+      - { id: cams-save, at: pickup/treehouse, do: "Save to slot 2 (CAMS)", save: cams, text: "One camera left." }
+      - { id: last, at: "object/camera#3", do: Shoot the last camera and get to the tree house, text: "Then straight to the [[poi/tree-house]] and take the rifle out of its case. [[target/nolan-cassidy|Cassidy]] needs a while to walk over from the east side.", sources: [wiki-wc-scope, hitmaps-wc] }
+      - { id: lineup-save, at: pickup/treehouse, do: "Save to slot 3 (LINEUP)", save: lineup, text: "When he enters the back yard." }
+      - { id: shot, at: pickup/treehouse, aim: poi/janus-backyard, do: One bullet through both, earns: [unreasonable-scope],
+          text: "They talk for a while and then walk off at an angle. Wait until one stands behind the other from where you are, and fire once. Not lined up: load slot 3 and wait again. Players needed several loads.",
+          unverified: "If the bullet stops in the first body, the rifle is the problem: load slot 2 and try the other confirmed rifle next time.", sources: [steam-wc-scope, wiki-wc-scope] }

@@ -107,9 +107,26 @@ Lives in the app as its own unit `ambrose-island-mutiny` (same location, own cha
 - Still unverified, each marked in the route: lockpick on Farah's office and the Food Storage door, stash use from the Washed Up start, whether the soup sleep drops Spoon's piece, the whole sniper route (one viewer comment), the exact Master of Poppets condition, cannon aiming.
 - The Elusive Target version "The Mutiny" runs until 2026-12-24; starting it unlocks The Buccaneer Suit with Gloves.
 
-## Whittleton Creek: in progress 2026-12-18
+## Whittleton Creek, mission "Another Life": planned 2026-12-18, not played
 
-Recording read: 27 of 94 challenges open on "Another Life" (list in `player.yaml`), all classics done there, mastery 20. Map data imported (`src/data/whittleton-creek/`, `map.yaml.wip` until entities and route exist; rename to `map.yaml` to activate). Older HITMAPS maps use plan corners instead of a 1000-unit plan; the importer and `map.ts` handle both. Agent reports for the main mission, the five escalations and "A Bitter Pill" are in the session scratchpad and have to be merged into the route.
+Recording read: 27 of 94 challenges open (list in `player.yaml`), all classics, exits and stories done, mastery 20. Three runs, 47,000 XP, no exit needed in any of them:
+
+1. Beef and Business Class (BBQ Party start as Server): Cassidy over the Wilsons' toilet is the hub. Both item unlocks (Orange Pinstripe Briefcase, Meat Fork), Piano Man, A Buffet to You Sir, Hold My Hair, Versatile Assassin, Sleepy Cake, Stuffed.
+2. Janus' best and last day (Suburb Sign start as Gardener): Elderly Assistance on the main line, five Janus kills and knockouts on branches, Master Detective, the mailman challenges, Snail Mail, Priceless.
+3. Final sweep (bus stop): Pickpocket, the house tour, Chameleon, and Unreasonable Scope last.
+
+Built from two independent agent passes (planner without a draft, fact-checker against a draft). Corrections that came out of it and must not be lost: Cassidy only comes to the party after the grill has a Propane Flask and the guests are served; Memorabilia and Raking it In hang on the gramophone walk, so they are branches from a save made before the gramophone; tea and plate are single spots, so the poison kills are branches; thrown newspapers no longer knock out; the mailman must hand over the package before he is knocked out; the microfilm must be read before the surveillance tape is picked up; cameras must be shot, never wiped, or the meeting for Unreasonable Scope never happens; only the Jaeger 7 Lancer and Druzhina 34 are player-confirmed to pierce for it.
+
+Side content, researched and NOT yet in the app: five escalations (The McCallister Ransack, The Batty Tranquility, The Nolan Disinfection, The Covert Dispersal, The O'Leary Conflagration; the "CLEARY COMPL" tile in his recording was the O'Leary one, his correction) and the Special Assignment "A Bitter Pill" (21 challenges). Escalations cannot be saved in, give one 4,000 XP feat each, and count toward the cross-map "Escalation Track 2" tiers, which do unlock items. Reports: session scratchpad `debate/whittleton-side.md`.
+
+Technical: older HITMAPS maps give plan corners instead of a 1000-unit plan; the importer writes real bounds and `map.ts` shifts its zoom levels by the plan scale.
+
+## Queue (recordings read by agents on 2026-12-18, nothing in the app yet)
+
+- Isle of Sgail, "The Ark Society": mastery 9 of 20. Assassination 5/20, Discovery 4/10, Feats 9/32, Classics 5/16 (Sniper Assassin, Silent Assassin Suit Only and Suit Only open). Six escalations, no Special Assignment. Reports: `debate/sgail-status.md`, `debate/sgail-side.md`. The draft's suit-only and sniper routes were invented by the agent and need a route check.
+- Mumbai, "Chasing a Ghost": mastery 20. Assassination 14/33, Discovery 11/15, Feats 19/40, Targets 3/4, Classics 5/21. Special Assignment "Illusions of Grandeur" (16 challenges) and six escalations all open. Report: `debate/mumbai-status.md`.
+- The scratchpad does not survive the session. If it is gone, redo the research from the recordings.
+- His profile level in the recordings is 356.
 
 ## Other standing preferences
 

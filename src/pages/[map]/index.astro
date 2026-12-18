@@ -248,7 +248,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
           r.legs.forEach((l, i) => {
             const open = l.earns.filter((c) => !d.has(c) && !seen.has(c));
             if (!open.length) return;
-            const must = sc === 'all' || running < left + BUFFER || (sc === 'unlocks' && open.some((c) => keep.has(c)));
+            const must = sc === 'all' || (left > 0 && running < left + BUFFER) || (sc === 'unlocks' && open.some((c) => keep.has(c)));
             open.forEach((c) => { seen.add(c); running += xpOf[c] ?? 0; });
             if (must) cut = i;
           });
@@ -301,6 +301,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
       }
       function showAllPins() { const ids = new Set<string>(); runs().forEach((r) => r.legs.forEach((l) => l.refs.forEach((i) => ids.add(i)))); mp.setVisible(ids); }
 
+      let keptTop: number | null = null;   // where the step list sat on screen when one of its rows was clicked
       function panel(r: Run | null) {
         $('runname').textContent = r ? r.title : 'No run selected';
         ($('openbrief') as HTMLButtonElement).hidden = !r;
@@ -331,10 +332,17 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
           li.className = (i === st.leg ? 'cur' : i < st.leg ? 'past' : '') + (i > cut ? ' spare' : '') + (branch ? ' inbranch' : '');
           const b = document.createElement('button');
           b.type = 'button'; b.innerHTML = `<span class="n">${l.n}</span>`; b.append(l.do);
-          b.addEventListener('click', () => { st.leg = i; st.phase = 'play'; render(); });
+          b.addEventListener('click', () => { st.leg = i; st.phase = 'play'; keptTop = list.getBoundingClientRect().top; render(); });
           li.append(b); list.append(li);
         });
-        if (st.phase === 'play') { mp.showLeg(leg); document.querySelector('.legscroll')!.scrollTo(0, 0); }
+        // Next and Back show the new card from its top. A click in the step list keeps the list where it is, so the
+        // row under the cursor stays under the cursor even when the card above it changes height.
+        if (st.phase === 'play') {
+          mp.showLeg(leg);
+          const sc = document.querySelector('.legscroll')!;
+          if (keptTop !== null) sc.scrollTop += list.getBoundingClientRect().top - keptTop; else sc.scrollTo(0, 0);
+        }
+        keptTop = null;
         slots(r);
         rail(leg);
       }
