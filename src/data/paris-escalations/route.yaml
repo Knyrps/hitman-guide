@@ -1,0 +1,356 @@
+# Route for the four Paris escalations of the official game. Nobody has played them for this guide. Built on 2026-12-18.
+# Rules: every level's objectives, target ids, required outfit or weapon ids, complications, timers and fail events were read from
+# its contract file as kept by the Peacock project (the game's own data: 16 level files in the folders GOOSEFOOT, JUNIPER, TORENIA
+# and BAMBOO, plus the complication definitions). Those files hold conditions and text keys, not the on-screen sentences, so the
+# wording of each rule is the Hitman wiki's, which quotes the game; where the data says more than the wiki, the rule says so.
+# Routes: the wiki walkthrough of each escalation and one written guide (ludo.guide parts 80 to 83, machine-condensed).
+# Scope decision (confirmed by the lead on 2026-12-18): Paris has 19 escalations in HITMAN (2016), but only these four exist in
+# HITMAN 2 and 3. The other 15 are playable in the current game only on a modded server, and the owner plays without mods.
+# Escalations cannot be saved, so no run here has a save, a load or a quick save.
+intro: >-
+  Four escalation contracts on the map of The Showstopper, ordered easiest first: [[challenge/the-teague-temptation]] and [[challenge/the-videl-cataclysm]] with five levels each, [[challenge/the-corky-commotion]] and [[challenge/the-kotti-paradigm]] with three. Each pays one feat of 4,000 XP when its last level is done, 16,000 XP in all, and the clown contract also unlocks [[unlock/a-new-bat]]. Each is a step on the cross-map escalation tiers, which unlock items. Escalations cannot be saved: no save, no load, no quick save, and a passed level cannot be played again without resetting the contract. Skipped: the fifteen other Paris escalations of HITMAN (2016), among them The Holmwood Disturbance and The Mandelbulb Requiem. The Hitman wiki lists only these four as available in HITMAN 2 and 3, your profile shows a level for exactly these four, and the rest can only be opened on a modded server. Also skipped: the Christmas escalation that exists only on that server.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. The one way back is to reset the contract to level 1. Read a level through before you start it."
+  - "Every level ends at an exit. On most levels the exit is open from the start; where the contract file opens it only after the objectives, the run says so."
+  - "You choose start and gear again on every level. Your Paris mastery is 20, so every start and stash is available, except where a level takes the pickups away."
+  - "The palace is the one from The Showstopper: three cameras in the [[area/av-center]] on Professional, the recorder in the cellar security room, the same guards and staff. Novikov and Margolis walk their rounds but are not targets."
+  - "The profile shows all four contracts on level 1, so each run starts at its first level."
+runs:
+  - id: run-1
+    title: "Escalation 1: The Teague Temptation"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: "no", clothes: ok, weapon: "a push for [[target/courtland-aupry|Aupry]], the [[item/letter-opener]] for [[target/benoit-lagarde|LaGarde]]", exit: "[[exit/basement]], on every level", alive: "both targets until their own step; nobody may be knocked out from level 4" }
+    goal: "Two guards in the [[area/av-center]], reached at once from the [[disguise/tech-crew]] start. The same handful of moves carries all five levels, which is why this one comes first."
+    rules:
+      - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract."
+      - "Level 1: eliminate [[target/courtland-aupry]] in a fall accident, any disguise. The contract file counts his death only if it comes from a push over a railing; any other death of his fails the level. Push him awake from level 1 on."
+      - "Level 2 adds Big Brother: additional security cameras are present; if recorded by a security camera, delete the evidence within two minutes. In the data a recording starts a 120-second clock that only erasing or destroying the recorder stops."
+      - "Level 3 adds [[target/benoit-lagarde]], to be eliminated with a [[item/letter-opener]], any disguise. Any other death of his fails the level."
+      - "Level 4 adds No Pacifications: pacify anyone, and you will fail the mission. That includes subduing by hand."
+      - "Level 5 adds No Disguise Change: keep the outfit you were wearing on mission start, or you will fail the mission."
+      - "The exit is open from the start on every level."
+    loadout:
+      start: start/undercover-in-av-center
+      suit: "Start disguise: [[disguise/tech-crew]]"
+      pistol: item/ica19-chrome
+      gear: [item/coin, item/lockpick-mk-iii]
+      smuggle: null
+      notes:
+        - "The outfit belongs on this floor. The [[disguise/security-guard]] outfit is no help: both targets see through it."
+        - "The pistol destroys the recorder and then serves as bait: the partner picks it up and carries it off."
+        - "Coins bring [[target/courtland-aupry|Aupry]] to the railing."
+    legs:
+      - id: l1-recorder
+        at: object/destroy-evidence
+        do: "Level 1: shoot the recorder first"
+        text: "Rules of level 1: eliminate [[target/courtland-aupry]] in a fall accident, any disguise, no complication. Go down the staff stairs to the cellar and shoot the recorder through the door of the security room from the store room beside it. Level 1 does not demand it; it is the habit the later levels need."
+        sources: [paris-esc-ludo-82, paris-ludo-66, paris-esc-peacock-teague]
+      - id: l1-bump
+        do: "Level 1: split the pair"
+        text: "Back in the [[area/av-center]], go to its north-east corner and drop the pistol. Wait until [[target/courtland-aupry|Aupry]] and his partner walk east, run west round the gallery and bump into [[target/courtland-aupry|Aupry]] so that he stops. The partner walks on alone, finds the pistol and carries it away."
+        note: "Keep out of the three camera corners while you do this."
+        sources: [paris-esc-ludo-82, paris-esc-wiki-teague]
+      - id: l1-push
+        do: "Level 1: push him over the railing"
+        text: "[[target/courtland-aupry|Aupry]] goes back to the south side and stands at the railing above the [[area/catwalk]]; a coin at the railing brings him there if he lingers. Step behind him and push."
+        note: "The wiki also allows knocking him out and dumping him over. Do not: the contract file asks for a push, and level 4 forbids the knockout anyway."
+        sources: [paris-esc-ludo-82, paris-esc-wiki-teague, paris-esc-peacock-teague]
+      - id: l1-exit
+        at: exit/basement
+        do: "Level 1: leave through the cellar"
+        text: "Down the staff stairs and out by the cellar door."
+        sources: [paris-esc-ludo-82]
+      - id: l2-all
+        do: "Level 2: the same, under more cameras"
+        text: "Rules of level 2: as level 1, plus Big Brother. New cameras watch the outside of the palace, the cellar entrances, the west corridor of the cellar, the [[area/catwalk]] hall and, from the loft, the gallery where [[target/courtland-aupry|Aupry]] walks. Shoot the recorder first, exactly as on level 1, then bump, push and leave."
+        note: "In the data the clock starts only when the recorder reports a recording and stops when it is erased or destroyed. The Hitman wiki says a patch made every camera go dark whichever recording station is destroyed (said of Sapienza), and you saw cameras go dark after the recorder on Whittleton Creek."
+        unverified: "Your rule: cameras going dark is confirmed by you only on Whittleton Creek, and nobody states it for the extra cameras of this complication. If a two-minute clock appears after the recorder is already gone, nothing can stop it and the level fails; on the retry play it the other way round: keep out of every camera, push, and shoot the recorder on your way out, which the wiki says takes well under two minutes from the gallery."
+        sources: [paris-esc-ludo-82, paris-esc-wiki-teague, paris-esc-peacock-rules]
+      - id: l2-exit
+        at: exit/basement
+        do: "Level 2: leave through the cellar"
+        text: "As before."
+        sources: [paris-esc-ludo-82]
+      - id: l3-opener
+        at: "item/letter-opener#1"
+        do: "Level 3: recorder, then the letter opener"
+        text: "Rules of level 3: [[target/courtland-aupry]] in a fall accident, [[target/benoit-lagarde]] with a [[item/letter-opener]], any disguise, Big Brother. After the recorder, fetch the [[item/letter-opener]] from the dining table of the room on the north side of the gallery, the one that overlooks the bar on the [[area/terrace]]. Two people take their break in the corridor outside it. Pocket it at once: carrying it openly is illegal in your outfit."
+        sources: [paris-esc-wiki-teague, paris-esc-ludo-82, paris-hitmaps]
+      - id: l3-aupry
+        do: "Level 3: bump both, push Aupry"
+        text: "Drop the pistol and bump [[target/courtland-aupry|Aupry]] as before. Then bump into [[target/benoit-lagarde|LaGarde]] as he comes out of the restroom, which resets his walk. Push [[target/courtland-aupry|Aupry]] over the railing."
+        sources: [paris-esc-ludo-82]
+      - id: l3-lagarde
+        do: "Level 3: LaGarde in the bathroom"
+        text: "[[target/benoit-lagarde|LaGarde]] goes into the nearby bathroom to smoke. Follow him in, use the [[item/letter-opener]] from behind and put him in the closet there."
+        sources: [paris-esc-wiki-teague, paris-esc-ludo-82, paris-esc-peacock-teague]
+      - id: l3-exit
+        at: exit/basement
+        do: "Level 3: leave through the cellar"
+        text: "As before."
+        sources: [paris-esc-ludo-82]
+      - id: l4-all
+        do: "Level 4: the same, hands off everyone else"
+        text: "Rules of level 4: as level 3, plus No Pacifications. Nothing in the plan knocks anyone out: the pair is split by a bump, [[target/courtland-aupry|Aupry]] is pushed awake, [[target/benoit-lagarde|LaGarde]] is stabbed. Do not throw anything at a head, and do not subdue the two on their break."
+        sources: [paris-esc-wiki-teague, paris-esc-ludo-82, paris-esc-peacock-rules]
+      - id: l4-exit
+        at: exit/basement
+        do: "Level 4: leave through the cellar"
+        text: "As before."
+        sources: [paris-esc-ludo-82]
+      - id: l5-all
+        do: "Level 5: the same, in the same clothes"
+        earns: [the-teague-temptation]
+        text: "Rules of level 5: as level 4, plus No Disguise Change. Stay in the [[disguise/tech-crew]] outfit from start to exit. Recorder, opener, bump, push, bathroom. The feat is awarded when the level ends at the exit."
+        note: "The wiki's tip for this level: shoot the recorder from the south corridor of the cellar instead of stepping into the room."
+        sources: [paris-esc-wiki-teague, paris-esc-ludo-82, paris-esc-peacock-rules, paris-esc-peacock-feats]
+      - id: l5-exit
+        at: exit/basement
+        do: "Level 5: leave through the cellar"
+        text: "The contract is complete when you leave."
+        sources: [paris-esc-ludo-82]
+
+  - id: run-2
+    title: "Escalation 2: The Videl Cataclysm"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "the named outfit, once, for 60 seconds", weapon: "any", exit: "[[exit/main-gates]] or [[exit/basement]]", alive: "every target until you wear the named outfit" }
+    goal: "A relay on the middle floor: put the targets to sleep first, then dress, kill and undress inside one minute. Level 5 turns the man whose clothes you borrowed into a target."
+    rules:
+      - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract."
+      - "Level 1: eliminate [[target/christophe-nightlinglam]], any method, disguised as a [[disguise/security-guard]]. Killed in any other outfit, the level fails."
+      - "Level 2 adds Hot Disguise: the [[disguise/security-guard]] disguise can be worn once and for 60 seconds only. In the data the clock stops when you change into something else or reach an exit, putting the outfit on a second time fails, and a separate fail condition is named for the outfit being used up while a target is still alive. So: one wearing, every target of the level dies in it, then change."
+      - "Level 3 adds [[target/fabrice-sansouci]], same outfit, same clock: both must die inside the one minute."
+      - "Level 4 adds Wild Card: some things have been moved, removed or added. It is one extra bodyguard near each target."
+      - "Level 5 changes the objectives: eliminate [[target/eric-hebert]] and [[target/alain-rocheleau]], any method, disguised as [[disguise/auction-staff]], and that outfit can be worn once and for 60 seconds only."
+      - "From level 2 the exits open only when the targets are dead."
+    loadout:
+      start: start/undercover-in-av-center
+      suit: "Start disguise: [[disguise/tech-crew]]"
+      pistol: item/ica19-chrome
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "Every target and the lone guard in the [[area/dining-room]] are on this floor."
+        - "A sleeping target dies fastest by a neck snap or a pistol shot; the wire is for the one who is awake."
+    legs:
+      - id: l1-guard
+        at: area/dining-room
+        do: "Level 1: put the guard in the Dining Room to sleep"
+        text: "Rules of level 1: eliminate [[target/christophe-nightlinglam]], any method, as a [[disguise/security-guard]]; no complication. Run into the [[area/dining-room]] on the south side and subdue [[target/alain-rocheleau]], who stands there alone. On the way, shoot the two cameras over the doors that lead toward the [[area/entrance-hall]], from just inside the room next to the gallery. Put the uniform on."
+        sources: [paris-esc-ludo-80, paris-esc-wiki-videl, paris-esc-peacock-videl]
+      - id: l1-kill
+        at: object/piano
+        do: "Level 1: the piano and the wire"
+        text: "Go to the piano room and push the pin of the [[object/piano]]. [[target/christophe-nightlinglam|Nightlinglam]] comes over from the next room. Stand left of the door, close it behind him and use the [[item/fiber-wire]]. Hide him in the closet."
+        sources: [paris-esc-ludo-80, paris-esc-wiki-videl]
+      - id: l1-exit
+        at: exit/main-gates
+        do: "Level 1: out by the front"
+        text: "Down the main stairs of the [[area/entrance-hall]] and over the [[area/red-carpet]]."
+        sources: [paris-esc-ludo-80]
+      - id: l2-sleep
+        at: object/piano
+        do: "Level 2: put target and guard to sleep before you dress"
+        text: "Rules of level 2: as level 1, plus Hot Disguise for the [[disguise/security-guard]] outfit: once, 60 seconds. Subdue [[target/alain-rocheleau|the guard]] and leave his uniform on him. Lure [[target/christophe-nightlinglam|Nightlinglam]] with the [[object/piano]], subdue him (do not kill) and lay him in the closet."
+        sources: [paris-esc-ludo-81, paris-esc-wiki-videl, paris-esc-peacock-rules]
+      - id: l2-relay
+        at: area/dining-room
+        do: "Level 2: dress, run, kill, change"
+        text: "Take the uniform in the [[area/dining-room]]; the clock starts. Run to the closet, snap [[target/christophe-nightlinglam|Nightlinglam]]'s neck and put on his clothes at once, which stops the clock."
+        note: "Do not take the uniform off before he is dead: the contract file fails the level if the outfit is used up while a target lives."
+        sources: [paris-esc-wiki-videl, paris-esc-ludo-81, paris-esc-peacock-rules, paris-esc-peacock-videl]
+      - id: l2-exit
+        at: exit/main-gates
+        do: "Level 2: out by the front"
+        text: "The exit opens with his death."
+        sources: [paris-esc-ludo-81, paris-esc-peacock-videl]
+      - id: l3-sleep
+        do: "Level 3: three sleepers"
+        text: "Rules of level 3: [[target/christophe-nightlinglam]] and [[target/fabrice-sansouci]], any method, as a [[disguise/security-guard]], once and for 60 seconds. Subdue [[target/alain-rocheleau|the guard]]. Take the [[item/letter-opener]] from the room next to the gallery and drop it where [[target/fabrice-sansouci|Sansouci]] sees it from his chair by the storage room; a coin then draws him into that room. Subdue him and hide him there. Then [[target/christophe-nightlinglam|Nightlinglam]] with the [[object/piano]], as before."
+        sources: [paris-esc-ludo-81, paris-esc-wiki-videl]
+      - id: l3-relay
+        at: area/dining-room
+        do: "Level 3: one minute for two"
+        text: "Dress in the [[area/dining-room]]. [[target/fabrice-sansouci|Sansouci]] lies on the way to the piano room: shoot him in the head as you pass, run on, snap [[target/christophe-nightlinglam|Nightlinglam]]'s neck and change into his clothes."
+        unverified: "The written route does this in the order given and the wiki confirms that the second target lies on the path between the two rooms. Unknown: how many seconds the run takes; nobody states it. Walk it once before you dress. If it is too long, drag [[target/fabrice-sansouci|Sansouci]] closer to the piano room first."
+        sources: [paris-esc-ludo-81, paris-esc-wiki-videl, paris-esc-peacock-rules]
+      - id: l3-exit
+        at: exit/main-gates
+        do: "Level 3: out by the front"
+        text: "As before."
+        sources: [paris-esc-ludo-81]
+      - id: l4-all
+        do: "Level 4: two more sleepers"
+        text: "Rules of level 4: as level 3, plus Wild Card. An extra bodyguard stands near each target. After the cameras, lure the first with the [[item/letter-opener]], subdue him, take his shotgun and drag him into the [[area/dining-room]]. Deal with the other the same way when you reach the piano room. Then everything as on level 3: three sleepers, dress, shot, neck, change."
+        sources: [paris-esc-ludo-81, paris-esc-wiki-videl, paris-esc-peacock-videl]
+      - id: l4-exit
+        at: exit/main-gates
+        do: "Level 4: out by the front"
+        text: "As before."
+        sources: [paris-esc-ludo-81]
+      - id: l5-hebert
+        at: area/library
+        do: "Level 5: Hébert into the Library"
+        text: "Rules of level 5: eliminate [[target/eric-hebert]] and [[target/alain-rocheleau]], any method, as [[disguise/auction-staff]]; that outfit once and for 60 seconds; the extra bodyguards stay. Fetch a fire extinguisher from the catering area on this floor. When [[target/eric-hebert|Hébert]] stands at the window by the lower guest stairs, throw it into the [[area/library]] next to him; he walks in to look. Close the doors and subdue him."
+        note: "An [[disguise/auction-staff]] man already stands in the [[area/library]]. Subdue him first and leave his clothes on: your one wearing must be the one in which both targets die."
+        sources: [paris-esc-ludo-81, paris-esc-wiki-videl, paris-esc-peacock-videl]
+      - id: l5-relay
+        at: area/dining-room
+        do: "Level 5: dress, kill both, change"
+        earns: [the-videl-cataclysm]
+        text: "Take [[target/eric-hebert|Hébert]]'s clothes; the clock starts. Kill him where he lies, run to the [[area/dining-room]], use the [[item/fiber-wire]] on [[target/alain-rocheleau|Rocheleau]] from behind and put on his uniform before the minute is over. The feat is awarded when the level ends at the exit."
+        sources: [paris-esc-wiki-videl, paris-esc-ludo-81, paris-esc-peacock-rules, paris-esc-peacock-feats]
+      - id: l5-exit
+        at: exit/basement
+        do: "Level 5: down the staff stairs and out through the cellar"
+        text: "The contract is complete when you leave."
+        sources: [paris-esc-ludo-81]
+
+  - id: run-3
+    title: "Escalation 3: The Corky Commotion"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "[[item/a-new-bat]], and never out of your reach", exit: "[[exit/north-gates]] or [[exit/basement]]", alive: "[[target/helmut-kruger|Kruger]], always: he is to be knocked out, not killed" }
+    goal: "A clown with a bat. Nothing has to stay quiet, so the only ways to lose are to die, to change clothes, to lose the bat or to kill the model. It pays the one item of this unit."
+    rules:
+      - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract."
+      - "Level 1: pacify [[target/helmut-kruger]] with [[item/a-new-bat]]. Complications: agency pickups are not available; if you change your starting disguise at any point you will immediately fail the mission."
+      - "In the data the knockout counts only with the bat and in the clown outfit; knocking him out any other way fails the level, killing him fails it, and so does the bat getting out of your reach."
+      - "Level 2 adds: pop five balloons."
+      - "Level 3 adds: pacify ten guards of your own choice with [[item/a-new-bat]]."
+      - "The exit is open from the start on every level."
+    loadout:
+      start: start/palace-garden
+      suit: "The Clown Suit; the contract puts you in it"
+      pistol: item/krugermeier-2-2
+      gear: [item/coin, item/lockpick-mk-iii]
+      smuggle: null
+      notes:
+        - "The bat comes with the contract on top of your loadout, the wiki says."
+        - "The wiki recommends this pistol for the balloons: its rounds are so quiet that few people react. Its other suggestion is one of your accurate ICA19 pistols for the long shots."
+        - "No smuggled item: the contract removes the agency pickups."
+    legs:
+      - id: l1-kruger
+        at: area/three-lions-fountain
+        do: "Level 1: knock Kruger out by the fountain"
+        text: "Rules of level 1: pacify [[target/helmut-kruger]] with [[item/a-new-bat]]; no agency pickups; no change of clothes. On his round he leaves [[area/the-grand-hall]] to salute the statue next to your start and passes the [[area/three-lions-fountain]] on the way. Wait there, let him come and swing the bat from behind when the guard and the strolling guest look elsewhere."
+        note: "The wiki's quieter ways: lure him out of [[area/the-grand-hall]] through the doors to [[area/the-north-garden]] with a noise and close the doors, or throw the bat to draw him round the fountain. A thrown bat must be picked up again at once. The contract allows a single start, and that start puts you in the clown outfit (game data), so there is no suit to choose; the wiki adds that the bat comes on top of your loadout."
+        sources: [paris-esc-wiki-corky, paris-esc-ludo-81, paris-esc-peacock-corky, paris-esc-peacock-corky-start]
+      - id: l1-exit
+        at: exit/north-gates
+        do: "Level 1: out by the nearest gate"
+        text: "The gates on the front are a short run from the garden. The written route goes down the staff stairs to the cellar door instead."
+        sources: [paris-esc-ludo-81, paris-hitmaps]
+      - id: l2-balloons
+        do: "Level 2: five balloons round the bar"
+        text: "Rules of level 2: as level 1, plus pop five balloons. Eleven red balloons hang about the palace; five are near your start. One on top of the statue you start at. One in the tree in the middle of the VIP car park, visible from just right of your start. Then bump [[npc/valerie-st-clair]] or her assistant so that they leave the corridor beside the bar: one balloon hangs in that corridor, one left of the bar seen through its door, and one south of [[area/the-south-garden]] seen through the corridor window."
+        sources: [paris-esc-wiki-corky, paris-esc-ludo-82, paris-esc-peacock-corky]
+      - id: l2-kruger
+        at: area/three-lions-fountain
+        do: "Level 2: Kruger, as before"
+        text: "Then the bat for [[target/helmut-kruger|Kruger]] at the fountain."
+        sources: [paris-esc-wiki-corky]
+      - id: l2-exit
+        at: exit/north-gates
+        do: "Level 2: out by the nearest gate"
+        text: "As before."
+        sources: [paris-esc-ludo-81]
+      - id: l3-balloons
+        do: "Level 3: balloons and Kruger first"
+        text: "Rules of level 3: as level 2, plus pacify ten guards of your own choice with [[item/a-new-bat]]. Do the five balloons and [[target/helmut-kruger|Kruger]] first, while the palace is calm."
+        sources: [paris-esc-wiki-corky, paris-esc-peacock-corky]
+      - id: l3-guards
+        do: "Level 3: ten guards in the gardens"
+        earns: [the-corky-commotion]
+        text: "Ten guards who stand apart from the crowd: two by the shed in [[area/the-north-garden]], two who patrol its north side, one on the [[area/pier]] and five in the [[area/pagoda-garden]] south of it, two pairs and a single man. Split each pair with a coin and take them one at a time from behind; crates stand by the shed and on the north patrol for the bodies. The feat is awarded when the level ends at the exit."
+        note: "Only knockouts with the bat on guards count (game data). Each swing must be with the bat in your hands, and it must never be left behind."
+        unverified: "The list of ten is the wiki's and gives no order. The written guide fights guards in the cellar instead and calls the level harder since HITMAN 2 because guards shoot better. Unknown: how the CICADA men in the [[area/pagoda-garden]] react to a clown on their ground before you reach them. If a firefight starts, run, let it cool down and come back; no rule is broken by being seen."
+        sources: [paris-esc-wiki-corky, paris-esc-ludo-82, paris-esc-peacock-corky, paris-esc-peacock-feats]
+      - id: l3-exit
+        at: exit/helicopter
+        do: "Level 3: leave"
+        text: "The [[exit/helicopter]] stands in [[area/the-north-garden]], closest to where you finish. Any exit will do."
+        note: "HITMAPS lists no requirement for this exit (it does for the [[exit/speedboat]]: its key). If the prompt is missing anyway, run to the front gates; nothing is lost but time."
+        sources: [paris-hitmaps]
+
+  - id: run-4
+    title: "Escalation 4: The Kotti Paradigm"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "47's Signature Suit at every kill", weapon: "[[item/battle-axe]] only", exit: "[[exit/main-gates]]", alive: "everyone awake: no knockouts at all" }
+    goal: "Designed by a speedrunner as a ghost run with an axe. Your briefcase takes most of the sting out of it, says the wiki; level 3 is still the hardest level of this unit, which is why it comes last."
+    rules:
+      - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract."
+      - "Level 1: eliminate [[target/liza-mckenzie]] with a [[item/battle-axe]] in 47's Signature Suit. Complication: No Pacifications, pacify anyone and you will fail the mission."
+      - "The contract file checks the outfit by its id: it must be 47's Signature Suit itself, not the tuxedo and not another suit, and it only matters at the moment of each kill. A target who dies any other way fails the level."
+      - "Level 2 adds [[target/sheikh-salman-al-ghazali]], same weapon and suit, and No Agility: if you vault, hang, scale or climb down, you will fail the mission. No railings, no windows, no pipes, no ledges; stairs and doors only."
+      - "Level 3 adds [[target/hailey-brennan]], same weapon and suit, and Super Enforcers: most patrolling guards can see through all Paris disguises and 47's suits."
+      - "The exit is open from the start on every level."
+    loadout:
+      start: start/palace-garden
+      suit: "47's Signature Suit"
+      pistol: item/ica19-chrome
+      gear: [item/ica-briefcase, item/lockpick-mk-iii]
+      smuggle: null
+      notes:
+        - "The briefcase is the wiki's tip for the current game: with the axe inside you are a guest with a case instead of a man with an axe."
+        - "The lockpick opens the door from the [[area/gift-shop]] to the car park on level 2, which is the only way round without climbing."
+        - "Pick the suit by name on the planning screen. The game offers others; the contract accepts one."
+    legs:
+      - id: l1-axe
+        at: "item/battle-axe#0"
+        do: "Level 1: the axe behind the Gift Shop counter"
+        text: "Rules of level 1: [[target/liza-mckenzie]] with a [[item/battle-axe]] in 47's Signature Suit; no pacifications. Walk close to [[target/liza-mckenzie|McKenzie]] and [[npc/valerie-st-clair]] so that their talk starts (a bump ends it sooner). Go to the [[area/gift-shop]], take the [[item/battle-axe]] from the floor behind the counter, where nobody sees you, and put it in the briefcase."
+        sources: [paris-esc-wiki-kotti, paris-esc-ludo-83, paris-esc-peacock-kotti]
+      - id: l1-mckenzie
+        at: "item/iago-invitation#0"
+        do: "Level 1: McKenzie in the restroom"
+        text: "After the talk she goes into the restroom by the [[area/gift-shop]] to phone. Wait behind the sign at its entrance, follow her in, close the door, take the axe out and kill her. Leave the axe and walk away."
+        note: "Possible witnesses, says the wiki: a photographer with a model who pass the restrooms once, and a guard who stops at the doorway. The closed door settles all three."
+        sources: [paris-esc-wiki-kotti, paris-esc-ludo-83]
+      - id: l1-exit
+        at: exit/main-gates
+        do: "Level 1: out over the red carpet"
+        text: "Through the [[area/entrance-hall]] and out by the front."
+        sources: [paris-esc-ludo-83]
+      - id: l2-mckenzie
+        at: "item/iago-invitation#0"
+        do: "Level 2: McKenzie as before, and pick the car park door"
+        text: "Rules of level 2: [[target/liza-mckenzie]] and [[target/sheikh-salman-al-ghazali]] with a [[item/battle-axe]] in 47's Signature Suit; no pacifications; no agility. Kill [[target/liza-mckenzie|McKenzie]] as on level 1 and keep the axe in the case this time. Pick the lock of the [[area/gift-shop]] door that leads out to the VIP car park."
+        sources: [paris-esc-ludo-83, paris-esc-wiki-kotti]
+      - id: l2-climb
+        at: object/destroy-evidence
+        do: "Level 2: by stairs to the middle floor"
+        text: "From the car park take the stairs down to the cellar, never stepping over anything. Go through the [[area/locker-room]] and the north hallway, shoot the recorder on the way, and climb the staff stairs beside the [[area/basement-kitchen]] to the middle floor, past the technician at the top."
+        sources: [paris-esc-ludo-83, paris-esc-wiki-kotti]
+      - id: l2-sheikh
+        at: target/sheikh-salman-al-ghazali
+        do: "Level 2: the Sheikh at his desk"
+        text: "Go round the gallery clockwise behind the two patrolling guards to the piano room and pick the door into the [[area/living-quarters]]. Hide behind the desk. [[target/sheikh-salman-al-ghazali|The Sheikh]] stops at it for a phone call: kill him with the axe, drag him into the closet of his bathroom and put on his robes for the way out."
+        note: "The wiki waits in his bathroom instead and switches on the clock radio when he walks by. Either way he must die before he reaches the stairs to the top floor: at the auction he stands still in a full room. The gallery is trespassing for the suit whether or not the axe is in the case, so the case changes nothing here; both written routes simply time the two patrolling guards. If they block the way, wait in the rooms on the right side of the corridor until they have passed, as the wiki describes. If the lockpick will not open the door to the [[area/living-quarters]], the written route's Palace Master Key lies in the store room on the east side of the cellar, which you pass."
+        sources: [paris-esc-ludo-83, paris-esc-wiki-kotti, paris-esc-peacock-kotti]
+      - id: l2-exit
+        at: exit/main-gates
+        do: "Level 2: down the main stairs as the Sheikh"
+        text: "Changing clothes after the kills breaks no rule. Leave by the front."
+        sources: [paris-esc-wiki-kotti, paris-esc-ludo-83]
+      - id: l3-two
+        at: target/sheikh-salman-al-ghazali
+        do: "Level 3: the first two as on level 2"
+        text: "Rules of level 3: all three targets with a [[item/battle-axe]] in 47's Signature Suit; no pacifications; no agility; super enforcers. Kill [[target/liza-mckenzie|McKenzie]] and [[target/sheikh-salman-al-ghazali|the Sheikh]] exactly as before and put on the [[disguise/sheikh]] outfit. Leave your suit in the piano room and carry the axe to the staff stairs: set the case down partway down the flight toward the cellar."
+        sources: [paris-esc-ludo-83, paris-esc-wiki-kotti]
+      - id: l3-laptop
+        at: object/iago-auction-laptop
+        do: "Level 3: sabotage the laptop as the Sheikh"
+        text: "Walk up the private stairs to the top floor; the outfit is not frisked. Stop just below the top until the guard in front has moved to the middle, then crouch into [[area/cicada-security-control]] and take the [[item/laptop-dongle]] from the desk beside the seated bodyguard. Go through the [[area/voltaire-suite]] and the [[area/auction-room]] to the [[area/auction-office]], look at the laptop and plug the dongle in when [[target/hailey-brennan|Brennan]] is not watching."
+        sources: [paris-esc-ludo-83, paris-esc-wiki-kotti, paris-hitmaps]
+      - id: l3-brennan
+        do: "Level 3: back into the suit, and Brennan on the stairs"
+        earns: [the-kotti-paradigm]
+        text: "Go down again, put your suit back on in the piano room and return to the staff stairs behind the patrol. Take the axe and wait near the ground-floor landing. [[target/hailey-brennan|Brennan]] panics over the laptop and a bodyguard leads her from the balcony down these stairs toward the [[area/pier]]; he walks faster than she does and a gap opens. Kill her in that gap. The feat is awarded when the level ends at the exit."
+        note: "The wiki: his pace is much quicker than hers, and a gap has opened by the time they reach the stairs you came up by; the written route waits on the same staff stairs. Both routes make the climb as the [[disguise/sheikh]] on this level, with super enforcers on, so keep away from the patrolling guards anyway. The wiki's other way needs no outfit: go up the guest stairs with [[target/liza-mckenzie|McKenzie]]'s invitation, pass the axe over the frisk by throwing it ahead, cross the loft without stepping over anything and take her on the office balcony after a coin. That way is longer and has more chances to vault by mistake."
+        sources: [paris-esc-wiki-kotti, paris-esc-ludo-83, paris-esc-peacock-kotti, paris-esc-peacock-feats]
+      - id: l3-exit
+        at: exit/basement
+        do: "Level 3: down the same stairs and out through the cellar"
+        text: "The contract is complete when you leave."
+        sources: [paris-esc-ludo-83]

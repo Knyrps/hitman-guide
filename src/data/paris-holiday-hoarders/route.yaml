@@ -1,0 +1,213 @@
+# Route for the bonus mission "Holiday Hoarders" (Paris). Nobody has played it for this guide. Built on 2026-12-18 from the
+# synced profile (9 of 10 challenges open, only 'Tis the Season done), the game's challenge definitions as kept by the Peacock
+# project, HITMAPS node notes, the Hitman wiki, one written route (ludo.guide parts 84 and 85, machine-condensed, cut off before
+# the propane kill) and two Hitman Forum posts on Keeping the Magic Alive.
+# Planning notes that must not be lost:
+# - Saving works: the contract file has saving switched on. The written guide's "no saves" describes an older version.
+# - Ho Ho Ho counts two accident kills inside one playthrough and Gift and Take one kill with the present, both in a Santa outfit
+#   (the game data accepts two outfit ids: Santa's on the map and the Santa 47 suit that 'Tis the Season dropped);
+#   The Gift That Keeps on Giving counts two poison kills and then a chimney exit, all inside one playthrough.
+# - Validation 2026-12-18: propane deaths are accidents (wiki), so the propane blast of Oh, Deer pays Ho Ho Ho as well when Santa's
+#   outfit is worn. A Steam guide does exactly that; ludo.guide part 85 subdues Santa "but do not take his disguise yet" for it.
+#   Ho Ho Ho therefore moved from Run 1 (where the accident on Harry was unsourced) to the end of Run 2.
+# - Santa's Little Helper fails the moment a burglar steals anything or a target dies, and all twelve items must be on you at once.
+# - Oh, Deer only counts after the game has registered the two as mourning, and both must die in the same propane blast
+#   (second death within 0.1 seconds; any propane flask, the generic item id).
+# - St. 47 asks for 'Tis the Season, Santa's Little Helper, Bad 47, Oh, Deer and Ho Ho Ho; it pops with the last of them.
+intro: >-
+  Nine of the ten challenges of this mission are open, 31,000 XP, and four of them unlock something: [[unlock/the-cozy-christmas-suit]], the [[unlock/explosive-xmas-gift]], [[unlock/little-helper-47]] and [[unlock/lil-flashy]]. Two runs. Run 1 is played in your own [[unlock/santa-47|Santa 47]] suit and takes the wrapped bomb and the two poison kills with the chimney exit from one save. Run 2 is the final sweep: beat the burglars to all twelve items, hit [[target/marv-gonif|Marv]] with bricks, then put on Santa's outfit and blow both up with one propane flask when they gather empty-handed, which pays [[challenge/oh-deer]], [[challenge/ho-ho-ho]] and [[challenge/st-47]] at once, and wrap six items for the elf outfit. Saving works in this mission. Location mastery is already 20. The two location-wide Paris challenges that could also be earned here (the cape feat that unlocks the [[disguise/vampire-magician]] suit, and the vase) are planned in The Showstopper.
+rules:
+  - "Kill and feat challenges pop on the spot and stay earned after a load. Only [[challenge/the-gift-that-keeps-on-giving]] needs a mission end, and only by a chimney."
+  - "The palace is staffed as in The Showstopper: the same guards, cooks and guests, the same restricted floors, the same cameras in the [[area/av-center]] and the same recorder in the cellar security room."
+  - "Nothing in this mission is rated. Being seen costs time, not challenges."
+  - "The twelve wanted items: [[item/fireworks-remote-detonator]], [[item/circumcision-knife]], [[item/saber]], [[item/branson-md-2-microphone]], [[item/cowboy-bust]] and [[item/bust]] for [[target/harry-bagnato|Harry]]; [[item/coconut]], [[item/apricot]], [[item/cannonball]], [[item/toy-tank]], [[item/battle-axe]] and [[item/shuriken]] for [[target/marv-gonif|Marv]]. Each steals them in that order."
+  - "The [[item/coconut]] and the [[item/toy-tank]] break if their carrier is knocked out, the wiki warns."
+runs:
+  - id: run-1
+    title: "Run 1: Two jobs for Santa"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "the present on line 1, syringes on line 2", exit: "[[exit/study-chimney]] or [[exit/dining-room-chimney]]", alive: "both targets until the save in the [[area/museum]]" }
+    goal: "Dressed as Santa from the start. One save with both burglars alive, then two lines: the wrapped bomb, and two syringes with the way out through a fireplace."
+    rules:
+      - "Stay in the [[unlock/santa-47|Santa 47]] suit. The kill challenges check your outfit at the moment of the kill, and the fireplaces only take Santa."
+      - "[[challenge/the-gift-that-keeps-on-giving]] counts two poison kills inside one playthrough and then the chimney. Finish the line before you load."
+      - "A syringe needs a victim who is awake."
+      - "[[challenge/ho-ho-ho]] is not played here: Run 2 gets it from the propane blast of [[challenge/oh-deer]]."
+    loadout:
+      start: start/main-entrance
+      suit: "[[unlock/santa-47|Santa 47]], your own suit"
+      pistol: item/ica19-chrome
+      gear: [item/modern-lethal-syringe, item/lethal-syringe-mk-ii]
+      smuggle: null
+      notes:
+        - "Two syringes are the two poison kills. Any kill of the class poison on a target counts (game data), and a syringe is one."
+        - "Worn from the start, this suit is treated like your ordinary one: guest areas are open, and the auction too with an invitation (ludo.guide part 85)."
+        - "You own the suit: [[challenge/tis-the-season]] is done in your profile, and in the game data it drops the Santa suit whose id [[challenge/gift-and-take]] and [[challenge/ho-ho-ho]] accept."
+    saves:
+      - { id: museum, name: MUSEUM, kind: hard, captures: "In the [[area/museum]] by the [[item/cannonball]], [[item/explosive-xmas-gift]] in your pocket, both burglars alive, [[target/marv-gonif|Marv]] not yet here." }
+    legs:
+      - id: start
+        at: start/main-entrance
+        do: Start at the front door as Santa
+        text: "Before you go in, walk left along the front of the palace to the present by the south side and open it: it holds an [[item/explosive-xmas-gift]]."
+        sources: [paris-hh-hitmaps]
+      - id: museum
+        at: item/cannonball
+        do: Wait in the museum by the cannonball
+        text: "Through the [[area/entrance-hall]] into the [[area/museum]]. The [[item/cannonball]] lies by the model ship. [[target/marv-gonif|Marv]] takes the [[item/coconut]] and the [[item/apricot]] in the cellar first and then comes up here for it."
+        sources: [paris-hh-hitmaps, paris-hh-ludo-84, paris-hh-wiki-magic]
+      - id: museum-save
+        at: item/cannonball
+        do: "Save to slot 1 (MUSEUM)"
+        save: museum
+        text: "Before he arrives."
+      - id: gift
+        at: item/cannonball
+        aim: item/cannonball
+        do: "Line 1: the wrapped bomb"
+        earns: [gift-and-take]
+        text: "When [[target/marv-gonif|Marv]] bends over the [[item/cannonball]], subdue him from behind, lay the [[item/explosive-xmas-gift]] beside him, walk to the door and set it off. Watch the popup, then load."
+        note: "The game data wants a target killed by this item while you wear a Santa outfit, nothing else. You may also just leave the present by the cannonball and set it off when he reaches for it."
+        sources: [paris-hh-peacock, paris-hh-hitmaps, paris-hh-wiki]
+      - id: syringe-marv
+        load: museum
+        at: item/cannonball
+        aim: item/cannonball
+        do: "Line 2: syringe for Marv"
+        text: "This time use the [[item/modern-lethal-syringe]] from behind while he is busy with the [[item/cannonball]], and drag him out of sight."
+        sources: [paris-hh-forum-252, paris-hh-peacock]
+      - id: syringe-harry
+        do: "Line 2: syringe for Harry"
+        quicksave: true
+        text: "Find [[target/harry-bagnato|Harry]] with Instinct: he works the middle floor and then the top floor ([[item/fireworks-remote-detonator]] in the [[area/av-center]], [[item/circumcision-knife]] in the [[area/library]], then the loft). Use the [[item/lethal-syringe-mk-ii]] from behind. A forum player caught him in the big room on the middle floor that looks out on the [[exit/helicopter]], closed its doors and used the needle there."
+        sources: [paris-hh-forum-252, paris-hh-peacock, paris-hh-wiki-magic]
+      - id: chimney
+        at: exit/study-chimney
+        do: Leave through a fireplace
+        earns: [the-gift-that-keeps-on-giving]
+        text: "Two fireplaces on the middle floor are exits for Santa: one in the [[area/dining-room]], one in the study on the other side. Either counts."
+        note: "The game data checks the exit only after the second poison kill has been counted, so do not leave before both are dead."
+        sources: [paris-hh-hitmaps, paris-hh-peacock, paris-hh-wiki]
+
+  - id: run-2
+    title: "Run 2: Final sweep"
+    scope: m20
+    status: { kills: "no", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "bricks for [[target/marv-gonif|Marv]], one propane flask for both", exit: "any, or quit", alive: "both targets until the toast; nobody else needs to die" }
+    goal: "Knock both burglars out before they have stolen anything, collect all twelve items yourself, give [[target/marv-gonif|Marv]] three bricks, take Santa's outfit, let the two gather empty-handed for their toast and blow them up with one flask. Then six of the items go into presents."
+    rules:
+      - "Until [[challenge/santas-little-helper]] has popped: no dead target, and no item in a burglar's hands. Subdue them, never kill."
+      - "All twelve items must be on you at the same moment. A dropped item is taken off the count again (game data), so do not set the [[item/saber]] or the [[item/battle-axe]] down before the pop."
+      - "Open five presents as you pass them; the plan names those that lie on the way."
+      - "The blast must happen in Santa's outfit: then one flask pays [[challenge/oh-deer]] and [[challenge/ho-ho-ho]], and [[challenge/st-47]] pops with them."
+    loadout:
+      start: start/undercover-in-av-center
+      suit: "Start disguise: [[disguise/tech-crew]]"
+      pistol: item/ica19-chrome
+      gear: [item/coin, item/lockpick-mk-iii]
+      smuggle: null
+      notes:
+        - "[[target/harry-bagnato|Harry]] and his first item are a few steps from this start; that is why both written routes begin here."
+        - "The pistol is for the recorder and the flask."
+    saves:
+      - { id: sleepers, name: SLEEPERS, kind: save, captures: "Both burglars asleep and hidden, [[item/fireworks-remote-detonator]] in your pocket, nothing stolen." }
+      - { id: twelve, name: TWELVE, kind: hard, captures: "[[challenge/santas-little-helper]] popped, all twelve items on you, both burglars still asleep where you hid them." }
+      - { id: toast, name: TOAST, kind: hard, captures: "[[challenge/bad-47]] popped, you wear Santa's outfit in the cellar stairwell to the exit, a leaking [[item/propane-flask]] lies on the tarp in the [[area/wine-tasting-room]], both burglars awake and on their rounds." }
+    legs:
+      - id: harry
+        at: item/fireworks-remote-detonator
+        do: Take the remote and subdue Harry
+        text: "Pick up the [[item/fireworks-remote-detonator]] from the table in the [[area/av-center]] first. Leave the gallery by the room on its south side so the cameras do not see you. [[target/harry-bagnato|Harry]] is outside the next room: subdue him, take his crowbar and hide him in that room."
+        sources: [paris-hh-ludo-85, paris-hh-steam-ohdeer, paris-hh-hitmaps]
+      - id: marv
+        at: area/wine-tasting-room
+        do: Subdue Marv in the cellar
+        text: "Straight down the staff stairs. If you are quick, [[target/marv-gonif|Marv]] is still in the hallway outside the staff room or in the [[area/wine-tasting-room]] and has not taken the [[item/coconut]] yet: subdue him, take his crowbar and hide him behind the door of the middle room of the [[area/wine-cellars]]."
+        note: "If he already carries the [[item/coconut]] or the [[item/apricot]], it may break when he drops it, and with it [[challenge/santas-little-helper]]: load and be faster (Steam guide)."
+        sources: [paris-hh-ludo-85, paris-hh-steam-ohdeer]
+      - id: sleepers-save
+        at: area/wine-cellars
+        do: "Save to slot 1 (SLEEPERS)"
+        save: sleepers
+        text: "Now nobody races you."
+      - id: cellar-items
+        at: item/coconut
+        do: "Cellar: recorder, coconut, apricot, a brick present"
+        text: "Shoot the recorder through the security room door. Take the [[item/coconut]] from the counter of the staff room and the [[item/apricot]] from the counter of the [[area/basement-kitchen]]. A present in the cellar holds a [[item/brick]]: open it (present 1 of 5) and keep the brick."
+        sources: [paris-hh-ludo-85, paris-hh-ludo-84, paris-hh-hitmaps]
+      - id: library
+        at: item/circumcision-knife
+        do: "Middle floor: knife and an Auction Staff outfit"
+        text: "Up the staff stairs again and into the [[area/library]]. The [[item/circumcision-knife]] lies on the map boxes in its north-west corner, by the Christmas tree. Close the doors, subdue the [[disguise/auction-staff]] man, hide him and put on his outfit."
+        sources: [paris-hh-ludo-85, paris-hh-hitmaps]
+      - id: ground-items
+        at: item/shuriken
+        do: "Ground floor: shuriken, cannonball, toy tank"
+        text: "The [[item/shuriken]] sticks in a dress in the backstage corridor west of the [[area/kitchen]]. The [[item/cannonball]] lies by the model ship in the [[area/museum]], the [[item/toy-tank]] on the counter just inside the [[area/gift-shop]]. Poison the sushi in the [[area/kitchen]] with the rat poison lying there and take the [[disguise/cicada-bodyguard]] outfit from Novikov's bodyguard in the restroom next door, as in The Showstopper: the loft needs it."
+        note: "Presents on this floor that lie near your way: one beside the [[area/dressing-room]] and one in the corridor of the restrooms by the [[area/gift-shop]] (present 2 of 5)."
+        sources: [paris-hh-ludo-85, paris-hh-ludo-84, paris-hh-hitmaps]
+      - id: loft-items
+        at: item/cowboy-bust
+        do: "Top floor: cowboy bust, saber, bust, microphone"
+        quicksave: true
+        earns: [share-the-love]
+        text: "Go to the [[area/museum-directors-office]] on the middle floor and climb the scaffold to the loft. The [[item/cowboy-bust]] stands on a table by a large blue vase in the room at the top. The [[item/saber]] sticks in a moose head just south-east of [[area/cicada-security-control]]; the [[item/bust]] is on its main table, to be taken when the bodyguard there walks off. The [[item/branson-md-2-microphone]] lies on the heap of junk at the north end of the connecting hallway of the loft. Presents on this leg: one in the storage room in front of the office (3 of 5) and three in the loft, of which you need two; the fifth one opened pops [[challenge/share-the-love]]."
+        sources: [paris-hh-ludo-85, paris-hh-ludo-84, paris-hh-hitmaps]
+      - id: axe
+        at: "item/battle-axe#0"
+        do: Battle axe from the ice sculpture
+        earns: [santas-little-helper]
+        text: "Through the [[area/auction-room]] and down the drain pipe on its balcony to the ground. The [[item/battle-axe]] sticks in the ice sculpture on the long food table on the east side of the [[area/bar]]. It is the twelfth item."
+        note: "If nothing pops, an item has left your inventory on the way: the count only holds what you carry."
+        sources: [paris-hh-ludo-85, paris-hh-ludo-84, paris-hh-peacock]
+      - id: twelve-save
+        at: "item/battle-axe#0"
+        do: "Save to slot 2 (TWELVE)"
+        save: twelve
+        text: "After the popup."
+      - id: bricks
+        at: "item/brick#0"
+        do: Three bricks for Marv
+        earns: [bad-47]
+        text: "Fetch more bricks: the written route finds three by a hallway door near the security room, and one lies outside by the cellar door. Drag [[target/marv-gonif|Marv]] to the north hallway of the cellar and throw a crowbar toward the staff room so that someone comes, finds him and wakes him. Wait in the middle room of the [[area/wine-cellars]]. When he is alone again, knock him out with a [[item/brick]]. Do it three times in all."
+        note: "He was first put down by hand, which does not count. The challenge counts three knockouts of him with a brick (game data), thrown or in the hand. The written route drops the [[item/saber]] and the [[item/battle-axe]] first (after the pop they are no longer needed on you)."
+        unverified: "One written route (ludo.guide part 85), machine-condensed. Unknown: how long he takes to be found and woken each time, and whether he runs for cover afterwards (the route says to follow him if he does). Quick save before each brick."
+        sources: [paris-hh-ludo-85, paris-hh-peacock, paris-hh-hitmaps]
+      - id: wake
+        do: Let both be woken
+        text: "Have [[target/marv-gonif|Marv]] found and woken once more the same way, and drag [[target/harry-bagnato|Harry]] from his hiding place on the middle floor to where staff pass. With every item gone they search the whole palace, give up and gather for a toast. That takes a long time: use it for the next two steps."
+        unverified: "A Steam guide knocks both out at the very start and still has them give up and meet for the toast later, but it does not say how they get up again; HITMAPS says only that they meet after a failed robbery. Unknown: whether being found and woken is needed or whether they rise on their own. If neither shows up for a long while, check with Instinct whether they are still lying down and get them found. Slot 2 is the way back."
+        sources: [paris-hh-steam-ohdeer, paris-hh-hitmaps, paris-hh-ludo-85]
+      - id: santa
+        at: item/santa-11th
+        do: Take Santa's outfit
+        text: "[[npc/santa]] wanders between eleven fixed stops and jingles as he goes; listen for the bells and use Instinct. Two stops are in the cellar: the [[area/locker-room]] by the fire axe and the [[area/wine-tasting-room]]. Wait for him there out of sight, subdue him from behind, hide him and put on his outfit."
+        note: "ludo.guide part 85 subdues him in the [[area/locker-room]] early and writes \"do not take his disguise yet\"; the Steam guide takes it now and says you may change out of it near the end and back in for the blast. In the cellar the staff may take offence at Santa: keep out of sight."
+        sources: [paris-hh-steam-ohdeer, paris-hh-ludo-85, paris-hh-hitmaps, paris-hh-wiki-santa]
+      - id: flask
+        at: "item/propane-flask#1"
+        do: A leaking flask on the tarp
+        text: "Take the [[item/propane-flask]] from the hallway between the [[area/wine-cellars]] and the staff room and throw it once so that it leaks. Pick it up again, carry it into the [[area/wine-tasting-room]] and set it down on the white painter's tarp on the floor, a little off its middle. Then wait in the stairwell to the [[exit/basement]] exit next door, out of sight."
+        note: "It fills your hands: nothing else to carry or drag until it is down. If either burglar sees you, they panic and scatter and need time to calm down (Steam guide)."
+        sources: [paris-hh-steam-ohdeer, paris-hh-wiki-propane, paris-hh-hitmaps]
+      - id: toast-save
+        at: exit/basement
+        do: "Save to slot 3 (TOAST)"
+        save: toast
+        text: "In the stairwell, in Santa's outfit, flask in place."
+      - id: propane
+        at: exit/basement
+        aim: poi/meeting-spot
+        do: Shoot the flask when both stand on the tarp
+        earns: [oh-deer, ho-ho-ho, st-47]
+        text: "When both have come in for their toast and stand on the tarp, shoot the flask or the floor next to it. One blast, both dead, in Santa's outfit: that is [[challenge/oh-deer]] and [[challenge/ho-ho-ho]] together, and [[challenge/st-47]] with them."
+        note: "Game data: [[challenge/oh-deer]] counts only once the two are registered as mourning their failed night, with any propane flask, and wants the second death within a tenth of a second of the first; [[challenge/ho-ho-ho]] wants each of them killed in an accident while you wear one of the two Santa outfits, and a propane death is an accident (wiki). If they go out to the [[area/three-lions-fountain]] after the toast they come back to the tarp (Steam guide); the fountain is HITMAPS' place for the same blast, with a flask standing there, but the guide calls it very tricky. If only one of the two pops, your outfit was not counted: load slot 3 and check what you wear."
+        sources: [paris-hh-steam-ohdeer, paris-hh-hitmaps, paris-hh-peacock, paris-hh-wiki, paris-hh-wiki-propane, paris-hh-wiki-santa, paris-hh-peacock-unlocks]
+      - id: presents
+        do: Wrap six of the items
+        text: "Empty presents are large open boxes under Christmas trees and glow in Instinct. Six are active on each start: two on the ground floor (possible places: the room between the [[area/bar]] and the restrooms, the back of the [[area/bar]], [[area/the-grand-hall]], the room before the [[area/catwalk]]), two on the middle floor (the [[area/dining-room]], the room next to the [[area/museum-owners-study]], outside the [[area/living-quarters]], the [[area/library]]) and two on the top floor (the [[area/auction-room]], the [[area/voltaire-suite]], the [[area/auction-office]], by [[area/cicada-security-control]]). Put one of the twelve items into each."
+        sources: [paris-hh-forum-245, paris-hh-forum-252, paris-hh-hitmaps, paris-hh-wiki-magic]
+      - id: elf
+        do: Put on the Little Helper outfit
+        earns: [keeping-the-magic-alive]
+        text: "When the sixth present is filled, confetti falls and the box offers a change of clothes. Put the [[disguise/little-helper-47]] outfit on. Then leave by any exit or quit."
+        sources: [paris-hh-forum-245, paris-hh-forum-252, paris-hh-peacock, paris-hh-wiki-magic]

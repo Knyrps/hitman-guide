@@ -1,0 +1,85 @@
+# Paris, "The Showstopper". Areas, objects, items, starts, pickups and exits come from HITMAPS (Professional variant).
+# This file adds the two targets, the people around them, outfits, his own gear and the unlocks, and gives some imported
+# pins a summary. Sources: Hitman wiki (The Showstopper and its challenge pages), HITMAPS notes, ludo.guide parts 60 to 79,
+# the game's challenge definitions as kept by the Peacock project.
+- { id: target/viktor-novikov, type: target, name: Viktor Novikov, wiki: Viktor Novikov, aliases: [Novikov],
+    summary: "Target. Stays on the ground floor with his bodyguard Kurt Donovan: dressing room, Grand Hall, bar, catwalk. Takes the stage near the end of the show (about minute 19). Fireworks bring him out to the garden side below the auction balcony." }
+- { id: target/dalia-margolis, type: target, name: Dalia Margolis, wiki: Dalia Margolis, aliases: [Margolis],
+    summary: "Target. Runs the IAGO auction on the top floor, shadowed by Sophus Fatale: Auction Room, the reception on the balcony, the Voltaire Suite, the hallway outside the Auction Office. Fireworks bring her out to the auction balcony for a smoke." }
+
+- { id: npc/kurt-donovan, type: npc, name: Kurt Donovan, wiki: Kurt Donovan,
+    summary: "Novikov's personal bodyguard. Samples the sushi in the ground-floor kitchen; with an emetic in it he goes to the nearby restroom alone. Carries the Bodyguard's Phone that calls the evacuation (Code 17)." }
+- { id: npc/sophus-fatale, type: npc, name: Sophus Fatale,
+    summary: "Margolis' bodyguard. Follows her into the Voltaire Suite; a running sink pulls him into the bathroom." }
+- { id: npc/max-decker, type: npc, name: Max Decker, wiki: Max Decker, pin: object/talk-to-max-decker,
+    summary: "Novikov's FSB contact. Waits in the lounge on the terrace; after his phone call with Novikov a CICADA bodyguard can escort him to the pavilion in the Pagoda Garden." }
+- { id: npc/sebastian-sato, type: npc, name: Sebastian Sato, wiki: Sebastian Sato, pin: poi/sebastian-sato,
+    summary: "The designer. He shares the stage with Novikov at the end of the show." }
+- { id: npc/tech-crew-member, type: npc, name: The technician at the rack case, pin: object/rack-case,
+    summary: "A Tech Crew man in the AV Center. Switching the rack case off brings him to it." }
+
+- { id: disguise/cicada-bodyguard, type: disguise, name: CICADA Bodyguard, wiki: CICADA Bodyguard (outfit),
+    summary: "Black suit. Goes almost everywhere, may escort Max Decker and carry weapons. Novikov and several CICADA men see through it." }
+- { id: disguise/palace-staff, summary: "The outfit of the Undercover in Kitchen start. Ground floor and basement, may poison food and drink and tend the bar." }
+- { id: disguise/tech-crew, type: disguise, name: Tech Crew, wiki: Tech Crew (outfit), pin: start/undercover-in-av-center, summary: "Works the AV Center above the catwalk." }
+- { id: disguise/auction-staff, type: disguise, name: Auction Staff, wiki: Auction Staff (outfit), summary: "Blue vest. Serves the upper floors; one stands alone in the Library." }
+- { id: disguise/vampire-magician, summary: "Lies at the foot of the covered statue in the Attic Chamber, the north-east tower room. Putting it on unseen while you are compromised completes Like Mist (HITMAPS note)." }
+
+- { id: area/av-center, type: area, name: AV Center, pin: start/undercover-in-av-center, summary: "The gallery above the catwalk, one floor up. Two guards walk round it, three cameras watch its corners, and the Fireworks Remote Detonator lies on a table here." }
+- { id: area/voltaire-suite, summary: "Margolis' private rooms on the top floor, with a bathroom (hidden stash in the cistern) whose window faces the catwalk hall. A guard stands in the suite." }
+- { id: area/attic-chamber, summary: "North-east tower room of the attic. The Vampire Magician outfit lies here." }
+- { id: area/museum-directors-office, summary: "Middle floor, front of the palace, behind the storage room with the vase. The safe room of the evacuation: both targets stand under its chandelier." }
+- { id: poi/terminal-velocity, summary: "The spot on the auction balcony where the push prompt appears once the fireworks run and Margolis has stepped to the railing above Novikov." }
+- { id: poi/the-seine-river, summary: "The railing in the Pagoda Garden. Novikov walks to it alone after his meeting with Max Decker." }
+
+- { id: object/rack-case, summary: "In the AV Center. Switched off, it brings the technician over." }
+- { id: object/gas-heater-lamp, summary: "Loosen the valve with a wrench (suspicious in any outfit); it then explodes when shot or when someone lights a cigarette beside it. The one on the auction balcony is Margolis', the two in the pavilion of the Pagoda Garden are Novikov's." }
+- { id: object/speaker, summary: "Hang over the catwalk hall. The mounting breaks with a crowbar; its supports can also be shot (HITMAPS)." }
+- { id: object/winch, summary: "Each winch drops the chandelier next to it. Releasing one is suspicious in any outfit; it also drops when shot or blown up." }
+- { id: object/sushi-plate, summary: "In the ground-floor kitchen. Kurt Donovan samples the one nearest the bar." }
+- { id: object/glass-of-champagne, summary: "Margolis drinks from two glasses: one at the reception on the auction balcony, one in the Voltaire Suite." }
+- { id: object/destroy-evidence, summary: "The camera recorder in the basement security room. It can be shot through the door from the hallway." }
+- { id: item/vase-challenge, summary: "The large red and white vase in the storage room in front of the Museum Director's Office. Shooting it is noticed by the guards in the room." }
+- { id: item/fireworks-remote-detonator, summary: "On a table in the AV Center. Starts the fireworks ahead of schedule." }
+- { id: item/bodyguards-phone, type: item, name: Bodyguard's Phone, wiki: Bodyguard's Phone, summary: "Carried by Kurt Donovan. Calls Code 17, the evacuation of both targets to the Museum Director's Office." }
+- { id: item/emetic-rat-poison, summary: "One in the pantry beside the basement kitchen (Professional), more in the ground-floor kitchen." }
+
+- { id: item/ica19-chrome, type: item, name: ICA19 Chrome, wiki: ICA19 Chrome, summary: "Your silenced pistol." }
+- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick Mk III, summary: "Your lockpick." }
+- { id: item/lethal-poison-vial, type: item, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "One dose for a glass." }
+- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Your garrote." }
+- { id: item/ica-remote-explosive, type: item, name: ICA Remote Explosive, wiki: ICA Remote Explosive, summary: "Your remote charge." }
+
+- { id: unlock/vampire-magician-suit, type: unlock, name: Vampire Magician (suit), wiki: Vampire Magician (suit), summary: "Reward of Like Mist. A suit for every mission; unlike the outfit on this map it does not count for the Vampire Magician challenges." }
+
+# Area names that HITMAPS stores with line breaks, written on one line.
+- { id: area/attic-chamber, name: "Attic Chamber" }
+- { id: area/attic-storage, name: "Attic Storage" }
+- { id: area/auction-catering-area, name: "Auction Catering Area" }
+- { id: area/auction-office, name: "Auction Office" }
+- { id: area/auction-room, name: "Auction Room" }
+- { id: area/basement-kitchen, name: "Basement Kitchen" }
+- { id: area/catering-delivery-area, name: "Catering Delivery Area" }
+- { id: area/cicada-security-control, name: "CICADA Security Control" }
+- { id: area/dining-room, name: "Dining Room" }
+- { id: area/dressing-room, name: "Dressing Room" }
+- { id: area/entrance-hall, name: "Entrance Hall" }
+- { id: area/event-unloading-area, name: "Event Unloading Area" }
+- { id: area/fashion-show-unloading-area, name: "Fashion Show Unloading Area" }
+- { id: area/gift-shop, name: "Gift Shop" }
+- { id: area/living-quarters, name: "Living Quarters" }
+- { id: area/locker-room, name: "Locker Room" }
+- { id: area/museum-directors-office, name: "Museum Director's Office" }
+- { id: area/museum-owners-study, name: "Museum Owner's Study" }
+- { id: area/pagoda-garden, name: "Pagoda Garden" }
+- { id: area/parking-area, name: "Parking Area" }
+- { id: area/red-carpet, name: "Red Carpet" }
+- { id: area/the-grand-hall, name: "The Grand Hall" }
+- { id: area/the-north-garden, name: "The North Garden" }
+- { id: area/the-south-garden, name: "The South Garden" }
+- { id: area/the-west-garden, name: "The West Garden" }
+- { id: area/three-lions-fountain, name: "Three Lions Fountain" }
+- { id: area/vip-parking, name: "VIP Parking" }
+- { id: area/voltaire-suite, name: "Voltaire Suite" }
+- { id: area/wine-cellars, name: "Wine Cellars" }
+- { id: area/wine-tasting-room, name: "Wine Tasting Room" }
