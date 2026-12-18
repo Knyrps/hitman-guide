@@ -89,6 +89,12 @@ Facts he established in-game on Whittleton Creek: destroying the evidence disabl
 
 Result for Ambrose Island: six cameras, two evidence points (Militia Cave near the satellite, floor 0; Pirate Camp near Akka's Hut, floor 1). Run 2 passes the cave one, so it is step 4 there. Runs 3 to 6 have no rating, so nothing is needed. Run 1 is finished.
 
+## Ambrose Island: finished 2026-12-18
+
+He played all five runs. Every challenge that belongs to the map is done, mastery 20 is reached, and all six challenge items are unlocked. Only the eight cross-map classics remain open there (the tiers at 5, 12 and 17, A Tie to Die For, Back to Basics).
+
+What his run confirmed, because the challenges popped: the early satellite blast in the cave did not stop the meeting; Akka still grants the Hippie a meeting when Crest is already dead; one kill with the hook as the Hippie gives Hippie Ki-Yay and I'll Always Know together. He did not report how the steps marked unverified went in detail (which pier, how the durian was used, the single shot on the gas canister, the prison cell lock), so those warnings stay in the route.
+
 ## Other standing preferences
 
 - Large items fill his hands (he hit this with the Oil Canister on Ambrose, 2026-12-17): while carrying one he cannot drag a body, and pulling out a weapon drops it. Plan the pickup of any large item as late as possible, directly before the step that uses it, and never before a body drag.
