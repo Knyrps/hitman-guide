@@ -41,6 +41,18 @@ Scopes: `m20` (mastery 20 only), `unlocks` (plus item unlocks), `all` (every cha
 2. Run `npm run import` to fetch floor plans, pins and images.
 3. Write `map.yaml`, `entities.yaml`, `challenges.yaml` and `route.yaml` in `src/data/<map>/`, and add the map to `player.yaml`.
 
+## Profile export script
+
+`scripts/peacock-sync.sh` is a one-off helper, unrelated to the build. It exports a HITMAN profile as JSON through a local [Peacock](https://github.com/thepeacockproject/Peacock) server and the [ZHMModSDK](https://github.com/OrfeasZ/ZHMModSDK), then removes everything again. Running the game against a private server and loading mods is against the game's licence terms; using it is your own decision and risk. Never commit the exported JSON.
+
+```sh
+scripts/peacock-sync.sh -extract-cleanly   # install, start server and game, wait for the sync, export, wipe
+scripts/peacock-sync.sh -install           # only download and install, start nothing
+scripts/peacock-sync.sh -wipe              # stop the server, remove everything, verify
+```
+
+Ctrl+C during `-extract-cleanly` also wipes. After a wipe two steps stay manual: remove any `WINEDLLOVERRIDES` launch option and run Steam's "Verify integrity of game files". `-h` lists the environment overrides (work directory, Retail path, port, output file, download URLs).
+
 ## Credits
 
 Floor plans, pin positions and item images come from [HITMAPS](https://www.hitmaps.com). Character, disguise and challenge images come from the [Hitman wiki](https://hitman.fandom.com). HITMAN is a trademark of IO Interactive.

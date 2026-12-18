@@ -43,4 +43,51 @@ export default [
     id: 'isle-of-sgail-escalations',
     hitmaps: { game: 'hitman2', location: 'isle-of-sgail', mission: 'ark-society', variant: 'Professional' },
   },
+  {
+    id: 'ica-facility-freeform-training',
+    hitmaps: { game: 'hitman', location: 'ica-facility', mission: 'freeform-training', variant: 'Standard' },
+  },
+  {
+    id: 'ica-facility-the-final-test',
+    hitmaps: { game: 'hitman', location: 'ica-facility', mission: 'the-final-test', variant: 'Standard' },
+  },
+  {
+    // The Snorrason Ascension plays on the map of The Final Test, so it shares that HITMAPS mission.
+    id: 'ica-facility-escalations',
+    hitmaps: { game: 'hitman', location: 'ica-facility', mission: 'the-final-test', variant: 'Standard' },
+  },
+  {
+    id: 'paris',
+    hitmaps: { game: 'hitman', location: 'paris', mission: 'the-showstopper', variant: 'The Showstopper - Professional' },
+  },
+  {
+    id: 'paris-holiday-hoarders',
+    hitmaps: { game: 'hitman', location: 'paris', mission: 'holiday-hoarders', variant: 'Standard' },
+  },
+  {
+    // The four escalations play on the map of The Showstopper, so they share its HITMAPS mission.
+    id: 'paris-escalations',
+    hitmaps: { game: 'hitman', location: 'paris', mission: 'the-showstopper', variant: 'The Showstopper - Professional' },
+  },
+  {
+    id: 'sapienza',
+    hitmaps: { game: 'hitman', location: 'sapienza', mission: 'world-of-tomorrow', variant: 'Professional' },
+  },
+  {
+    id: 'sapienza-the-icon',
+    hitmaps: { game: 'hitman', location: 'sapienza', mission: 'the-icon', variant: 'Standard' },
+  },
+  {
+    id: 'sapienza-landslide',
+    hitmaps: { game: 'hitman', location: 'sapienza', mission: 'landslide', variant: 'Standard' },
+  },
+  {
+    id: 'sapienza-the-author',
+    hitmaps: { game: 'hitman', location: 'sapienza', mission: 'the-author', variant: 'Standard' },
+  },
+  {
+    // The escalations play on the map of World of Tomorrow, so they share its HITMAPS mission.
+    id: 'sapienza-escalations',
+    hitmaps: { game: 'hitman', location: 'sapienza', mission: 'world-of-tomorrow', variant: 'Professional' },
+  },
 ];

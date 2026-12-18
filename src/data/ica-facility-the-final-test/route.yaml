@@ -1,0 +1,188 @@
+# Route for "The Final Test" (ICA Facility, the Cuban airfield). Built on 2026-12-18 from his synced profile (20 of the 29
+# challenges open), the game's own challenge data (Peacock), HITMAPS node notes, the Hitman wiki, gamepressure (2016) and
+# ludo.guide parts 44 to 50. Three passes by one agent: research, plan, hostile fact-check. Nobody has played it for this guide.
+# What the fact-check changed: Hammer Time moved into the suit-only run, because the game data asks for hammer knockouts and
+# a neck snap and a forum player describes exactly that on the wiki's suit-only route; the chess move and the slides stay on
+# the main line (never only inside a branch) because Mission Stories - ICA Facility counts them; the roof kills come before
+# the vodka and the slides because they need Knight's untouched routine; the vodka is delivered before anything loud.
+intro: >-
+  The location has no mastery to earn: its hidden track ends at level 4 and you are there. So this plan is about the 20 open challenges of this mission, 36,000 XP, and one item, the [[unlock/lockpick]]. Two runs. Run 1 takes the two open classic ratings and [[challenge/hammer-time]] in one mission end. Run 2 is the final sweep: every other challenge pops on the spot, so the six kills are branches from four saves and are loaded away. The loadout is fixed by the game (pistol, [[item/fiber-wire|fiber wire]], five coins), there is one start and one exit, and HITMAPS shows no camera on this map. Skipped: nothing of this mission. The escalation played on this map has its own unit; the Contract Creation tutorial and the VR variant have no challenges.
+rules:
+  - "Saving works in this mission as far as the game data shows: its contract file has no switch against it, exactly like the Paris main mission, while every level of the escalation has saving switched off. Kill, outfit and story challenges pop on the spot and stay earned after a load; [[challenge/suit-only]], [[challenge/silent-assassin-suit-only]] and [[challenge/hammer-time]] need the mission end."
+  - "Check the premise once: after the first pop inside a branch of Run 2, load and look at the challenge in the pause menu. If it is gone, stop and tell Claude."
+  - "[[challenge/master-assassin]] wants eleven challenges in the game data: the eight assassinations and all three classic ratings. It pops with whichever comes last, so it needs both runs."
+  - "[[challenge/nash-zdarove]] dies for a whole playthrough the moment you are spotted, even before you hold the bottle. A load to a save made before that restores it."
+  - "[[challenge/silent-assassin-suit-only]] of this mission is on the game's list for the cross-map tiers; your counter goes from 5 to 6 for [[challenge/saso-x12]] and [[challenge/saso-x17]]."
+  - "[[challenge/discover-cuba]] stands at 4 of 9 in your profile. The profile stores only internal codes, so which four you have is unknown; the plan walks all nine and the counter in the challenge menu tells you what is missing."
+  - "No gear of yours can be brought. The plain [[unlock/lockpick]] is the one tool of the location you do not own yet."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Assassin, Suit Only, with the hammer"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: "no", cameras: ok, clothes: "no", weapon: "the [[item/hammer|hammer]] only: no coin, no pistol, no bare hands", exit: "[[exit/exit-location|the exit at the start]]", alive: "everyone but [[target/jasper-knight|Knight]]; him until he is knocked out in the [[area/war-room]]" }
+    goal: "Up the drainpipe behind the building to the windows of the [[area/war-room]], in your training gear. [[npc/cilas-netzke|Netzke]] and the escort are knocked out with the [[item/hammer|hammer]] and put away, [[target/jasper-knight|Knight]] is knocked out with the [[item/hammer|hammer]] and his neck snapped in the restroom. One mission end pays the two open ratings and [[challenge/hammer-time]]."
+    rules:
+      - "Never change clothes. Kill only [[target/jasper-knight|Knight]]."
+      - "For [[challenge/hammer-time]] the game data allows exactly this: every knockout with a [[item/hammer|hammer]], in the hand or thrown, and the only kill a neck snap on a man already knocked out. A bare-handed subdue, a shot or the [[item/fiber-wire|fiber wire]] ends it for this playthrough."
+      - "Do not throw a coin or anything else as a lure. The data fails the challenge when someone starts to look for a noise within two seconds of you letting go of an item other than the [[item/hammer|hammer]]; players put it as 'no coins'. Throwing the [[item/hammer|hammer]] itself is free. Laying something down quietly is harmless as long as you then do nothing for two seconds."
+      - "The data does not ask for a single knockout. It only forbids the wrong ones, so every person you can walk past instead of knocking out is one risk less."
+      - "If the last rule cannot be kept at the checkpoint, keep the ratings and let [[challenge/hammer-time]] go: it then costs one replay of this same route at the very end, when being seen no longer matters."
+      - "Cameras: HITMAPS lists none on this map, so there is no evidence to deal with."
+    loadout:
+      start: start/starting-location
+      suit: "Training gear, the outfit the mission starts in"
+      pistol: item/ica19
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "Fixed by the game: pistol, [[item/fiber-wire|fiber wire]] and five coins. None of them is used in this run."
+        - "The tool of the run is a [[item/hammer]] from a crate a few steps left of where you stand."
+    saves:
+      - { id: fence, name: FENCE, kind: save, captures: "Hammer in hand, still outside the fence, nobody alerted." }
+      - { id: ledge, name: LEDGE, kind: hard, captures: "Hanging under the windows of the [[area/war-room]], unseen, hammer in your pocket, nobody touched or only the [[npc/checkpoint-guard]] in his container." }
+      - { id: alone, name: ALONE, kind: hard, captures: "In the [[poi/war-room-restroom]]: [[npc/cilas-netzke|Netzke]] and [[npc/moses-butusov|Butusov]] in the container, hammer back in your hand, [[target/jasper-knight|Knight]] still out at the railing." }
+    legs:
+      - { id: start, at: start/starting-location, do: Start on the parking lot, text: "South of the airfield. Everything inside the fence is off limits in your training gear.", sources: [ica-gp-infiltration, ica-hitmaps-final-test] }
+      - { id: hammer, at: "item/hammer#0", do: Take the hammer left of the start, text: "On a small crate west of the guard shack at the gate, before the fence.", sources: [ica-forum-hammer, ica-ludo-44, ica-hitmaps-final-test] }
+      - { id: fence-save, at: poi/west-fence-gap, do: "Save to slot 1 (FENCE)", save: fence, text: "At the stretch of fence without barbed wire." }
+      - { id: vault, at: poi/west-fence-gap, do: Vault the fence and wait for the mechanics to leave,
+          text: "Two mechanics talk on the other side; when they are done they walk into the hangar. Vault and crouch behind the cars.",
+          sources: [ica-wiki-final-test-walkthrough, ica-gp-infiltration] }
+      - { id: checkpoint, at: npc/checkpoint-guard, do: Get past the western gatehouse without a coin,
+          text: "One security guard stands at the booth and a soldier walks up to him now and then. Wait until the soldier has gone. Then go over the boom barrier, crouched, and keep the booth between you and the yard.",
+          note: "Two forum players say the knockouts on the way to the pipe are not needed, and one of them calls them the riskier choice. If the guard has to go, two ways keep [[challenge/hammer-time]] alive. One: throw the [[item/hammer|hammer]] at his head while the booth hides him from the yard, pick it up and put him into the container beside the booth. Two: HITMAPS shows a transistor radio at the booth; switching it on is suspicious in your training gear, so do it unseen, and it brings him over without anything being thrown. Then the [[item/hammer|hammer]] from behind and the container.",
+          unverified: "Still unknown, and only a video or the game can settle it: where exactly the guard looks when you cross the barrier. No written source describes passing him with neither a coin nor a knockout; the forum posts only say it can be done, and the wiki's own suit-only route lures him behind the booth with a coin and subdues him by hand, which ends [[challenge/hammer-time]] for certain (a bare-handed knockout). Also unknown: whether a [[item/hammer|hammer]] throw there goes unseen, and whether a coin still trips the rule at all in the current game (the game's own coin challenge on the yacht now listens for a thrown item, this one still for a dropped one). Do not rely on that. Slot 1 is for this step. If nothing works, take the wiki's way: the two ratings are untouched and only [[challenge/hammer-time]] moves to a replay.",
+          sources: [ica-forum-hammer, ica-wiki-final-test-walkthrough, ica-gp-disguises, ica-hitmaps-final-test, ica-peacock-challenges] }
+      - { id: round, at: npc/pipe-sentry, do: Go round the back to the north-west corner,
+          text: "All the way along the west side, behind the stacks of crates, to the far corner of the building. A soldier stands guard near the pipe: stay behind the boxes and go round him, as the wiki says.",
+          note: "The route also shows you the [[area/loading-area]] for [[challenge/discover-cuba]].",
+          sources: [ica-wiki-final-test-walkthrough, ica-forum-hammer] }
+      - { id: pipe, at: "poi/north-west-pipe#0", do: Climb the pipe and hang from the ledge, text: "Up the pipe, hang, and shimmy along to the windows. Do not pass an open window while [[npc/moses-butusov|the escort]] is walking back into the room: the wiki names that as the moment you get seen.", sources: [ica-wiki-final-test-walkthrough, ica-gp-infiltration, ica-hitmaps-final-test] }
+      - { id: ledge-save, at: "poi/north-west-pipe#1", do: "Save to slot 2 (LEDGE)", save: ledge, text: "Hanging under the restroom window. If the game will not save while you hang, save at the foot of the pipe instead, behind the crates." }
+      - { id: netzke, at: poi/war-room-restroom, do: Knock Netzke out at the sink,
+          text: "Only three people ever enter these rooms: [[target/jasper-knight|Knight]], [[npc/moses-butusov|his escort]] and [[npc/cilas-netzke]]. [[npc/cilas-netzke|Netzke]] comes into the restroom and leans over the sink. Climb in through the restroom window, hit him from behind with the [[item/hammer|hammer]] in your hand and put him into the container.",
+          note: "The wiki subdues him by hand at this spot; the [[item/hammer|hammer]] is the only change. A forum player knocks him out in the main room instead, when he stands there alone with his back turned, and drags him in here.",
+          sources: [ica-wiki-final-test-walkthrough, ica-forum-hammer] }
+      - { id: escort, at: target/jasper-knight, do: Knock out the escort as Knight walks out, quicksave: true,
+          text: "[[npc/moses-butusov|Butusov]] stands with his back to the windows. When [[target/jasper-knight|Knight]] starts for the door to the railing, throw the [[item/hammer|hammer]] at the back of [[npc/moses-butusov|Butusov]]'s head, climb in, pick the [[item/hammer|hammer]] up first and drag him into the same container. Be quick: [[target/jasper-knight|Knight]] stays outside for a few seconds only.",
+          note: "The container takes two bodies. The wiki gives this throw and also a second way, climbing in behind the escort as he follows [[target/jasper-knight|Knight]]; with the [[item/hammer|hammer]] in your hand that is a blow from behind. His rifle falls where he falls. A forum player reports that a gun lying in this room gets noticed, so do not leave it in the open: carry it into the restroom, lay it down there without throwing it and wait two seconds before you do anything else.",
+          unverified: "The wiki warns that the timing must be precise so that [[target/jasper-knight|Knight]] does not see it. Nobody states how many seconds you have. The quick save in slot 4 is made for this; if he turns round, load it. Second way from the forum: when [[npc/cilas-netzke|Netzke]] was knocked out in the main room, his pistol can come to lie where [[target/jasper-knight|Knight]] sees it, and the escort then carries it away to the weapon crate downstairs, which leaves you alone with [[target/jasper-knight|Knight]] without a second knockout. One player reports it; do not count on it.",
+          sources: [ica-wiki-final-test-walkthrough, ica-forum-hammer] }
+      - { id: alone-save, at: poi/war-room-restroom, do: "Save to slot 3 (ALONE)", save: alone, text: "Back in the restroom, door closed." }
+      - { id: knight, at: target/jasper-knight, do: "Hammer, drag, neck snap", earns: [],
+          text: "[[target/jasper-knight|Knight]] comes back in and looks at his papers with his back to the restroom. Walk up, knock him out with the [[item/hammer|hammer]], drag him into the restroom and snap his neck there. Leave him on the floor: the container is full, and the wiki leaves him in the same place.",
+          note: "A neck snap on a man you knocked out is the one kill the data of [[challenge/hammer-time]] accepts, and it is an unseen kill for the rating.",
+          sources: [ica-wiki-final-test-walkthrough, ica-wiki-hammer-time, ica-forum-hammer, ica-peacock-challenges] }
+      - { id: exit, at: exit/exit-location, do: Leave the way you came, earns: [silent-assassin-suit-only, suit-only, hammer-time],
+          text: "Out of the restroom window, down the pipe, round the west side, over the fence and to the car at the start. All three pop at the mission end.",
+          note: "If [[challenge/hammer-time]] stays shut, a coin or a bare hand slipped in somewhere. Play this route once more after Run 2; nothing is rated then and being seen costs nothing.",
+          sources: [ica-wiki-final-test-walkthrough, ica-peacock-challenges, ica-peacock-classics] }
+
+  - id: run-2
+    title: "Run 2: Final sweep"
+    scope: m20
+    status: { kills: ok, seen: "no", bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/exit-location|the exit]], last of all", alive: "[[target/jasper-knight|Knight]] on the main line until the [[area/radio-room]]; [[npc/cilas-netzke|Netzke]] until you take his uniform; [[npc/moses-butusov|Butusov]] always" }
+    goal: "Everything else in one playthrough. Four saves, six kills on branches: the pistol from the hangar floor, spotlight and rifle from the roof beams, the toilet after the vodka, and the projector twice. The stories stay on the main line and end with the [[unlock/lockpick]]."
+    rules:
+      - "Kills are allowed only inside a branch that is loaded away afterwards."
+      - "Nothing is rated. But do not get spotted before the vodka stands on the tray, or [[challenge/nash-zdarove]] is gone for this playthrough."
+      - "On the main line nobody dies before the last step. Every kill is a branch: watch the popup, then load."
+      - "The order is fixed by what each scene needs: the pistol and the roof kills need [[target/jasper-knight|Knight]]'s untouched routine, so they come first; the toast needs [[npc/cilas-netzke|Netzke]] awake; the uniform of [[npc/cilas-netzke|Netzke]] comes last because it ends both."
+      - "The chess move and the slides are done on the main line, before the save of their scene. In the game data [[challenge/mission-stories-ica-facility]] keeps its count across playthroughs, so this is a precaution only: nobody has shown whether a story popped inside a branch is still counted after the load."
+      - "You wear three uniforms in turn. Only the last, [[disguise/kgb-officer]], is new for [[challenge/chameleon]], which then stands at 4 of 4."
+    loadout:
+      start: start/starting-location
+      suit: "Training gear, the outfit the mission starts in"
+      pistol: item/ica19
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "Fixed by the game: pistol, [[item/fiber-wire|fiber wire]] and five coins."
+        - "Picked up on the way: a soldier's rifle, a [[item/crowbar]] on the [[area/hangar-roof]], [[item/projector-slides]], [[item/vodka-bottle]] and [[item/emetic-rat-poison]] on the ground floor."
+    saves:
+      - { id: hangar, name: HANGAR, kind: save, captures: "In the [[area/jet-hangar]] as [[disguise/airfield-security]], pistol holstered, [[target/jasper-knight|Knight]] not yet at the railing, nobody suspicious." }
+      - { id: beam, name: BEAM, kind: save, captures: "Crouched in the [[poi/roof-beams]] as a [[disguise/soviet-soldier]] with rifle and crowbar, above the railing, [[target/jasper-knight|Knight]] in the [[area/war-room]]." }
+      - { id: toast, name: TOAST, kind: hard, captures: "In the [[area/war-room]] as a [[disguise/soviet-soldier]]: vodka on the tray, queen moved, rat poison in your pocket, glasses clean, [[target/jasper-knight|Knight]] and [[npc/cilas-netzke|Netzke]] not yet at the desk." }
+      - { id: slides, name: SLIDES, kind: hard, captures: "At the power switch outside the [[area/office]]: slides on the projector, [[target/jasper-knight|Knight]] and [[npc/cilas-netzke|Netzke]] in front of the screen, power still on." }
+    legs:
+      - { id: start, at: start/starting-location, do: Start on the parking lot, text: "Go left to the fence, as in Run 1.", sources: [ica-hitmaps-final-test] }
+      - { id: guard, at: npc/checkpoint-guard, do: Take the checkpoint guard's uniform, quicksave: true,
+          text: "Vault at the [[poi/west-fence-gap]], let the two mechanics walk off, and wait until the soldier has left the booth. Throw a coin to the dark edge behind the [[poi/western-gatehouse]], subdue the [[npc/checkpoint-guard]] there, put him into the container beside it and put on [[disguise/airfield-security]].",
+          note: "You have worn this uniform before, so nothing pops. It is needed for one kill and for walking the grounds.",
+          sources: [ica-wiki-final-test-walkthrough, ica-gp-disguises, ica-gp-infiltration] }
+      - { id: hangar, at: area/jet-hangar, do: Walk into the jet hangar,
+          text: "Round the west side of the building, which shows you the [[area/loading-area]], and in on the ground floor. Keep away from the southern main entrance, where guards see through this uniform. Stand on the hangar floor where you can see the railing of the upper walkway.",
+          note: "A mechanic who works alone in the room south of the north-west entrance is the reason the guides call that entrance quiet. It exists only when the two mechanics at the fence have finished their talk, which they have.",
+          sources: [ica-gp-infiltration, ica-wiki-airplane-mechanic, ica-wiki-final-test-walkthrough] }
+      - { id: hangar-save, at: area/jet-hangar, do: "Save to slot 1 (HANGAR)", save: hangar, text: "Before the pistol comes out." }
+      - { id: pistol, at: area/jet-hangar, aim: poi/walkway-railing, do: "Branch: the pistol as a security guard", earns: [indiscriminate-security],
+          text: "[[target/jasper-knight|Knight]] steps out of the [[area/war-room]] now and then and leans on the railing for a few seconds. Draw the [[item/ica19]] and shoot him in the head from below. Watch the popup, then load.",
+          note: "The data asks for a kill on the target with any pistol while you wear this uniform; where you stand does not matter. The uniform is not allowed upstairs, which is why the shot comes from the hangar floor.",
+          unverified: "No guide takes this shot from below; the one written route knocks [[target/jasper-knight|Knight]] out upstairs as a soldier, fetches this uniform and shoots him in the restroom. That he stands at this railing, on the walkway that overlooks the hangar and right under the spotlight that can be dropped on him, is in the wiki; that he can be hit there from the hangar floor is the assumption, and no written source or map note confirms the line of fire. If there is no line of fire, skip the branch and take the kill at the end of the run instead: knock him out in the [[area/radio-room]], fetch this uniform from where you left it, come back and shoot him.",
+          sources: [ica-peacock-challenges, ica-wiki-final-test-walkthrough, ica-ludo-48, ica-wiki-airfield-security] }
+      - { id: generator, load: hangar, at: object/floodlights, do: Soldier's uniform and rifle at the generator,
+          text: "Load slot 1. Walk round the outside to the east side, vault into the [[poi/generator-yard]] and switch the generator off when nobody looks. One soldier comes to switch it on. Wait behind the stack of boards, subdue him from behind at the generator, put him into the container there, put on [[disguise/soviet-soldier]] and take his [[item/shashka-a33]].",
+          note: "The uniform makes the rifle on your back ordinary. If anyone does react to it, put it down; the escort and every other soldier carry the same rifle.",
+          sources: [ica-wiki-final-test-walkthrough, ica-gp-disguises, ica-ludo-46, ica-ludo-47, ica-hitmaps-final-test] }
+      - { id: roof, at: area/hangar-roof, do: Up to the roof and take the crowbar,
+          text: "Through the window into the [[poi/east-stairway]] and up to the top. On the [[area/hangar-roof]] a [[item/crowbar]] lies on the second group of crates east of the western stairs. Keep clear of the soldier who patrols the east balconies of the upper floor; he is one of those who see through the uniform.",
+          sources: [ica-ludo-47, ica-ludo-45, ica-gp-disguises, ica-hitmaps-final-test] }
+      - { id: beams, at: poi/roof-beams, do: Scale up into the roof beams, text: "The way up is beside the [[item/crowbar|crowbar]]. Climb into the alcove with the two spotlights and crouch.", sources: [ica-ludo-49, ica-wiki-final-test-walkthrough, ica-hitmaps-final-test] }
+      - { id: beam-save, at: poi/roof-beams, do: "Save to slot 2 (BEAM)", save: beam, text: "Before he comes out." }
+      - { id: spotlight, at: poi/roof-beams, aim: poi/walkway-railing, do: "Branch: the spotlight", earns: [a-light-headache],
+          text: "When [[target/jasper-knight|Knight]] stops at the railing, break the mounting of the leftmost [[object/spotlight]] with the [[item/crowbar|crowbar]]. Watch the popup, then load.",
+          note: "HITMAPS ties the challenge to this one spotlight and says its mounting needs a [[item/crowbar|crowbar]]. One written route shoots the top of the spotlight with the pistol instead; if the [[item/crowbar|crowbar]] prompt does not appear, try that.",
+          sources: [ica-hitmaps-final-test, ica-wiki-final-test-walkthrough, ica-ludo-49] }
+      - { id: rifle, load: beam, at: poi/roof-beams, aim: poi/walkway-railing, do: "Branch: the rifle as a soldier", earns: [sweeping-snow-in-siberia],
+          text: "Load slot 2. When he stands at the railing again, shoot him from above with the [[item/shashka-a33]]. Watch the popup, then load.",
+          note: "The data asks for a kill on the target with an assault rifle while you wear the soldier's uniform, nothing else. The written route does it quietly, on the knocked-out target in the restroom; from a save the loud way costs nothing.",
+          sources: [ica-peacock-challenges, ica-ludo-49] }
+      - { id: slides-pickup, load: beam, at: item/projector-slides, do: Take the slides at the reception, earns: [a-slide-show],
+          text: "Load slot 2, leave the rifle on your back, the [[item/crowbar|crowbar]] where you like, and go down to the ground floor. The red folder lies on the counter of the [[area/hangar-reception]]; in this uniform taking it is not suspicious.",
+          sources: [ica-hitmaps-final-test, ica-wiki-final-test-walkthrough, ica-gp-knight] }
+      - { id: vodka, at: item/vodka-bottle, do: Vodka from the kitchen and rat poison next door,
+          text: "The bottle stands on the table in the [[poi/kitchen]], where a security guard cooks. The [[item/emetic-rat-poison]] is on a shelf on the east side of the [[poi/recreation-room]] beside it.",
+          sources: [ica-gp-knight, ica-ludo-45, ica-ludo-47, ica-hitmaps-final-test] }
+      - { id: tray, at: object/serving-tray, do: Put the vodka on the tray, earns: [nash-zdarove],
+          text: "Up the [[poi/west-stairway]] and into the [[area/war-room]]. Put the bottle on the tray on the desk. It pops there, provided nobody has spotted you anywhere on the main line of this playthrough, from the fence to this desk.",
+          note: "From here on being spotted costs nothing any more.",
+          sources: [ica-hitmaps-final-test, ica-wiki-final-test-walkthrough, ica-peacock-challenges] }
+      - { id: chess, at: object/chess-game, do: Move the queen, earns: [mission-story-to-fallen-comrades],
+          text: "At [[target/jasper-knight|Knight]]'s board: one prompt moves the queen to G3 and solves his puzzle. Not suspicious in this uniform. He drinks only after he has seen the solved board, so the next two steps have to be quick.",
+          sources: [ica-wiki-final-test-walkthrough, ica-hitmaps-final-test, ica-gp-knight] }
+      - { id: toast-save, at: object/serving-tray, do: "Save to slot 3 (TOAST)", save: toast, text: "At the desk, before the poison." }
+      - { id: drown, at: "object/vodka-glass#1", do: "Branch: sick, then drowned", earns: [sick-to-his-stomach, drowning-his-sorrows],
+          text: "When nobody is in the room, poison the left glass, which is [[target/jasper-knight|Knight]]'s. Step into the [[poi/war-room-restroom]]. He comes back with [[npc/cilas-netzke|Netzke]], looks at the board, drinks, and goes off to be sick: the first popup. Drown him at the toilet: the second. Then load.",
+          note: "He drinks only with the officer, so [[npc/cilas-netzke|Netzke]] must be up and about. If you poison both glasses the two men go to two different toilets, says gamepressure.",
+          unverified: "The sources disagree on the toilet. The wiki's walkthrough, its page on [[target/jasper-knight|Knight]] and ludo.guide send him into the [[poi/war-room-restroom]], three against one; gamepressure, written in 2016, sends him to the toilet on the ground floor near the [[poi/recreation-room]]. Nothing newer than these settles it. Follow him instead of waiting in one of them if he turns the other way.",
+          sources: [ica-wiki-final-test-walkthrough, ica-wiki-knight, ica-gp-knight, ica-ludo-47, ica-hitmaps-final-test] }
+      - { id: projector, load: toast, at: object/overhead-projector, do: Read the note and put the slides on the projector, earns: [mission-story-safe-conduct],
+          text: "Load slot 3 and leave the glasses alone. In the [[area/office]] on the same floor, read the [[intel/note-for-kgb-high-command]] on a desk in its east part, then lay the slides on the projector. [[npc/cilas-netzke|Netzke]] sees them and fetches [[target/jasper-knight|Knight]] and his escort.",
+          note: "Laying the slides on the projector is what completes the story: the wiki's page on [[target/jasper-knight|Knight]] says so, HITMAPS says it for the 2016 game, and the one guide written for the current game lists it as its own 1,000 XP step. The note is for the last scene of the run: every written route reads it before speaking to [[target/jasper-knight|Knight]] as the officer. In this uniform reading it is not suspicious.",
+          sources: [ica-hitmaps-final-test, ica-wiki-final-test-walkthrough, ica-wiki-knight, ica-ludo-48, ica-gp-knight, ica-peacock-challenges] }
+      - { id: slides-save, at: object/turn-off-on-projector, do: "Save to slot 1 (SLIDES)", save: slides, text: "At the switch on the balcony outside, once both men stand in front of the screen. Slot 1 is free again: its old save is spent." }
+      - { id: slide-mistake, at: object/turn-off-on-projector, do: "Branch: switch it on yourself", earns: [a-slide-mistake],
+          text: "Switch the power off when no soldier looks at you. [[target/jasper-knight|Knight]] walks to the projector and bends over it. Switch the power on at that moment. Watch the popup, then load.",
+          note: "[[npc/cilas-netzke|Netzke]] sets off for this same switch as soon as the screen goes dark. If he gets there first you get the other challenge instead, which is the next branch anyway: load and do the one that is still missing.",
+          sources: [ica-hitmaps-final-test, ica-wiki-final-test-walkthrough, ica-ludo-49, ica-peacock-challenges] }
+      - { id: proxy, load: slides, at: object/turn-off-on-projector, do: "Branch: let Netzke switch it on", earns: [death-by-proxy, master-assassin],
+          text: "Load slot 1. Switch the power off and walk away from the switch. [[npc/cilas-netzke|Netzke]] comes out and switches it on while [[target/jasper-knight|Knight]] leans over the projector. Watch the popups, then load.",
+          note: "[[challenge/master-assassin]] pops with the last of its eleven. That is here if Run 1 brought both ratings and every branch before this one popped; otherwise it comes with whatever is still missing.",
+          sources: [ica-wiki-death-by-proxy, ica-gp-knight, ica-hitmaps-final-test, ica-peacock-challenges] }
+      - { id: colonel, load: slides, at: poi/war-room-restroom, do: Take Netzke's uniform at the sink, earns: [you-are-the-colonel-now, chameleon],
+          text: "Load slot 1 and leave the switch alone. Put the rifle down, go to the [[poi/war-room-restroom]] and wait. When [[npc/cilas-netzke|Netzke]] leans over the sink, close the door, subdue him, put him into the container and put on [[disguise/kgb-officer]].",
+          note: "Nobody sees through this uniform and it opens every room.",
+          sources: [ica-wiki-final-test-walkthrough, ica-ludo-47, ica-gp-disguises, ica-wiki-kgb-officer] }
+      - { id: radio, at: area/radio-room, do: Lead Knight to the radio room, earns: [mission-story-final-terms, mission-stories-ica-facility],
+          text: "Talk to [[target/jasper-knight|Knight]] and walk ahead of him, not too fast, to the [[area/radio-room]] on the east side of the same floor. He goes to the radio. The story pops, and with it the fourth of four: the [[unlock/lockpick]] is yours.",
+          note: "If the second popup does not come, open the challenge in the menu and see which story it still lacks; the first of the four was done before this plan.",
+          sources: [ica-wiki-final-test-walkthrough, ica-gp-knight, ica-wiki-mission-stories, ica-wiki-kgb-officer, ica-peacock-challenges] }
+      - { id: garrote, at: area/radio-room, do: Garrote Knight at the radio, quicksave: true,
+          text: "While he faces the radio, use the [[item/fiber-wire|fiber wire]]. A soldier patrols the balcony outside and can see in through the glass: wait until he walks south before you move the body.",
+          note: "This kill pays nothing. It is there so that the playthrough ends properly at the exit. If the pistol branch at the start had no line of fire, this is where its fallback goes instead.",
+          sources: [ica-gp-knight, ica-wiki-final-test-walkthrough] }
+      - { id: tour, at: area/hangar-gate, do: Walk the areas still missing, earns: [discover-cuba],
+          text: "Down the eastern stairs to the [[area/locker-room]] on the ground floor, through the [[area/jet-hangar]] and out on the north side to the [[area/hangar-gate]]. The run has already crossed the [[area/loading-area]], the [[area/hangar-reception]], the [[area/hangar-roof]], the [[area/office]], the [[area/war-room]] and the [[area/radio-room]]. It pops with the ninth.",
+          note: "If it does not pop, the challenge menu shows the count; walk into the middle of whichever of the nine you only skirted.",
+          sources: [ica-wiki-discover-cuba, ica-hitmaps-final-test, ica-peacock-challenges] }
+      - { id: exit, at: exit/exit-location, do: Leave by the exit, text: "Back to the car at the start. Nothing pops here; the playthrough is simply closed.", sources: [ica-gp-infiltration] }

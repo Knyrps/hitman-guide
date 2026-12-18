@@ -1,0 +1,50 @@
+# Route for "Freeform Training" (ICA Facility, the yacht). One challenge is open in his profile of 2026-12-18:
+# Initiate's First Speedrun, added on 25 February 2026. Built from the game's challenge data (Peacock), the Hitman wiki
+# (challenge page, Kalvin Ritter's routine) and the Hitman Forum (one player's route with a time, the bug reports, the patch
+# note of June 2026). No written guide covers this challenge yet; the fact-check could only compare the forum route with the
+# wiki's description of the target's routine, and they agree.
+# Validation, 2026-12-18: the game data confirms 120 seconds from the end of the intro cutscene to the mission end, and that
+# any change of outfit fails it. The speedrun.com leaderboard for this mission (Any% 5.2 s, Silent Assassin suit only 9.8 s)
+# shows the target is within pistol reach of the start, so the direct shot is now tried first and the forum route is the
+# fallback inside the same attempt. The line of fire itself is still unverified: the leaderboard has no route text.
+intro: >-
+  Thirteen of the fourteen challenges of this mission are done. The one left is [[challenge/initiates-first-speedrun]]: finish within two minutes in your training gear. It pays 2,000 XP and the [[unlock/tactical-turtleneck-with-gloves]] suit. The location has no mastery left to earn, so this single short run is the whole plan. Skipped: Guided Training and Arrival, the scripted first visit, which have no challenges; the escalation on the yacht, The Einarsson Inception, which your profile shows as completed.
+rules:
+  - "The clock: 120 seconds from the end of the opening cutscene to the mission end. The game data has no other condition except that you never change clothes."
+  - "Being seen, alarms and a found body cost nothing. There is no rating to protect."
+  - "A patch in June 2026 (version 3.270) fixed a fault that kept the challenge shut when the mission ended at 1:47 or later. If your game is older than that, 1:46 is the real limit."
+  - "Do not save and load inside the attempt; nobody knows how the clock treats a load. A failed attempt costs a minute: restart."
+runs:
+  - id: run-1
+    title: "Run 1: Initiate's First Speedrun"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "[[item/ica19]]", exit: "[[exit/car]] inside two minutes", alive: "none" }
+    goal: "Shoot [[target/kalvin-ritter|Ritter]] from the dock and press the exit button of the red car. First try it straight from the start, where he stands in the open on deck 2; if you get no line on him, wake him by stepping onto the yacht and shoot him on his way down to the bartender, which one player did in about 1:13."
+    rules:
+      - "Never change clothes, not even for a second."
+      - "Run the whole time. The clock allows one try at the direct shot and, if that fails, the longer way in the same attempt."
+      - "After the shot go straight to the car. Do not wait to see what the guards do."
+    loadout:
+      start: start/starting-location
+      suit: "Training gear, the outfit the mission starts in"
+      pistol: item/ica19
+      gear: [item/fiber-wire]
+      smuggle: null
+      notes:
+        - "Fixed by the game: the silenced pistol and the [[item/fiber-wire|fiber wire]]. The items on the crate at the start are not needed."
+    legs:
+      - { id: start, at: start/starting-location, do: Start on the dock, text: "The clock starts when the opening cutscene ends. The red car, your exit, is a few steps south of you.", sources: [ica-peacock-challenges, ica-wiki-speedrun, ica-hitmaps-freeform] }
+      - { id: direct, at: start/starting-location, aim: target/kalvin-ritter, do: Try the shot from the dock at once, earns: [],
+          text: "[[target/kalvin-ritter|Ritter]] starts on the south side of deck 2, the end of the yacht nearest to you, busy with his phone, his bodyguard beside him. Draw the [[item/ica19]], aim at his head from the dock and shoot. If he drops, go to the next but one step.",
+          note: "Why this should work: the leaderboard of speedrun.com lists finished runs of this mission in 5.2 seconds, and unseen suit-only runs in 9.8 seconds. In that time nobody boards a yacht; the target has to be within pistol reach of the start.",
+          unverified: "The leaderboard gives times, not a description. Unknown: the exact place to stand and whether railing or awning hide his head from where you start; move a few steps along the dock to open the angle. Nothing is lost by trying: if you have no line within ten seconds, go on to the next step in the same attempt.",
+          sources: [ica-speedrun-leaderboard, ica-wiki-ritter, ica-hitmaps-freeform] }
+      - { id: board, do: "Only if the direct shot failed: up the ramp onto the yacht and straight off again",
+          text: "Past the guards, up the ramp, turn, back down. This is only to set [[target/kalvin-ritter|Ritter]] moving: he does not leave deck 2 until you are on board. Then go past the parked car of the visitor toward the red car and watch the yacht. He always walks down to the bartender on deck 1; before he reaches him you have a line of fire from the dock. Shoot him in the head.",
+          note: "The wiki gives the same trigger in its own words: he walks down to the [[area/bar]] on deck 1 once you reach deck 1 or come close to its stairs, or after two minutes, which would be too late. The player's words for the spot: 'past Norfolk car, more towards the exit vehicle'. He says running up and off again spooks the guards but does not make them shoot.",
+          unverified: "One player describes this, without a picture. Unknown: how far up you must go before he starts, the exact place to stand, and how long the gap stays open. If he has not moved by the time you are back on the dock, go a few steps further in, to the foot of the stairs. If you find no line from the dock, shoot him from the ramp and run for the car; the challenge does not care that the guards fire at you, but whether the exit button works while they do is not confirmed by anyone.",
+          sources: [ica-forum-speedrun, ica-wiki-ritter, ica-hitmaps-freeform] }
+      - { id: exit, at: exit/car, do: Press the exit button of the red car, earns: [initiates-first-speedrun],
+          text: "At once. The challenge pops at the mission end if the clock shows less than two minutes and you still wear your training gear.",
+          note: "One player reported in February 2026, on two consoles, that the challenge stayed shut after a run inside the time, each time after he had shot his way on board with the guards still searching; another player had it pop normally. The June patch names one cause, an end time of 1:47 or later. A fast run without a firefight on board is safe either way, and the direct shot is the fastest there is.",
+          sources: [ica-forum-speedrun, ica-forum-speedrun-bug, ica-forum-patch-3270, ica-peacock-challenges] }

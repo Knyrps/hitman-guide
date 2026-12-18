@@ -96,9 +96,19 @@ const flat = (v: unknown): string[] => (Array.isArray(v) ? v.flatMap(flat) : v &
 const inventory = exists('inventory.yaml') ? read('inventory.yaml') : null;
 const owned = new Set(inventory ? flat({ ...inventory, notOwned: [], mastery: [] }).map((n) => n.replace(/ \?$/, '').toLowerCase()) : []);
 
+// Locations in the order the story visits them. A unit id starts with its location's id (longest match wins);
+// units of one location are alphabetical, which puts the main mission first, with the escalations last.
+const STORY_ORDER = ['ica-facility', 'paris', 'sapienza', 'marrakesh', 'bangkok', 'colorado', 'hokkaido', 'hawkes-bay', 'miami',
+  'santa-fortuna', 'mumbai', 'whittleton-creek', 'ambrose-island', 'isle-of-sgail', 'new-york', 'haven-island', 'dubai',
+  'dartmoor', 'berlin', 'chongqing', 'mendoza', 'carpathian-mountains'];
+const storyRank = (id: string) => {
+  const i = STORY_ORDER.findIndex((l) => id === l || id.startsWith(l + '-'));
+  return i < 0 ? STORY_ORDER.length : i;
+};
 export function mapIds(): string[] {
   return fs.readdirSync(DATA, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && exists(`${d.name}/map.yaml`)).map((d) => d.name);
+    .filter((d) => d.isDirectory() && exists(`${d.name}/map.yaml`)).map((d) => d.name)
+    .sort((x, y) => storyRank(x) - storyRank(y) || +x.endsWith('-escalations') - +y.endsWith('-escalations') || x.localeCompare(y));
 }
 
 const cache = new Map<string, any>();

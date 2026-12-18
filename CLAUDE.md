@@ -140,11 +140,21 @@ One validator agent per plan read every step, researched each `unverified` marke
 - Sgail: Run 5 now starts in the Kitchens as Chef (published route), Warehouse is the alternative. Six escalations are in the app as `isle-of-sgail-escalations` (order Quimby, Scarlett, Aelwin, Marinello, Rafael, Babayeva).
 - `npm run check` now also fails on references to entities that do not exist (a validator's edit had broken one page without the check noticing).
 
+## His synced profile, 2026-12-18 (replaces recordings)
+
+He ran Peacock's "Progress Transfer" once and uploaded the resulting profile JSON (then removed all modding again). It holds, for every challenge the game data knows: completed or not and its internal state (counters, and lists such as which disguises or areas already count), plus mastery level and XP per location and the level reached in each escalation. It is PRIVATE: it lives only in the session scratchpad (`profile/profile.json`), must never be committed, and its ids must not appear in this public repo. If the scratchpad is gone, ask him for the file again.
+
+- Not an importer: he wants it used once for planning, not built into the app.
+- `profile/status.py` in the scratchpad joins it with Peacock's challenge definitions into one status file per location (`profile/status/<LOCATION>.md`); `profile/PIPELINE.md` is the brief for planning a location from it (research, plan, hostile fact-check, build), followed by a separate validation pass before the push.
+- Open challenges per location on 2026-12-18 (whole location, side content included): Paris 52, Sapienza 127, Marrakesh 56, Bangkok 40, Colorado 30, Hokkaido 54, ICA Facility 22, Hawke's Bay 16, Miami 62, Santa Fortuna 47, Mumbai 57, Whittleton Creek 54, Isle of Sgail 54, New York 6, Haven 51, Dubai 17, Dartmoor 41, Berlin 52, Chongqing 39, Mendoza 51, Carpathian Mountains 3, Ambrose Island 0 plus the Mutiny Assignment's 19. Mastery below 20: ICA Facility 4, Hawke's Bay 5, Isle of Sgail 9, Haven 10, Berlin 10, Chongqing 16, Mendoza 9.
+- Order he asked for: from the first HITMAN map onward (ICA Facility, Paris, Sapienza, Marrakesh, Bangkok, Colorado, Hokkaido, Hawke's Bay, Miami, Santa Fortuna, then the rest in game order). Skip Elusive Targets, Arcade, Freelancer, Sniper Assassin maps, Featured Contracts and Peacock-only challenges.
+- Chameleon, from the profile: Mumbai is missing exactly the Metal Worker; Whittleton is missing the Mailman and three outfits that are not start outfits; Sgail is missing five, among them the Entertainer.
+
 ## Other standing preferences
 
 - Large items fill his hands (he hit this with the Oil Canister on Ambrose, 2026-12-17): while carrying one he cannot drag a body, and pulling out a weapon drops it. Plan the pickup of any large item as late as possible, directly before the step that uses it, and never before a body drag.
 
-- Status values: `kills`, `seen`, `bodies`, `cameras`, `clothes` take "no" or ok (anything else renders badly on the rail for kills, bodies and cameras); `weapon`, `exit` and `alive` take free text. Detail belongs in the run's rules.
+- Status values: every key takes "no", ok, or the run's own sentence. Use ok/"no" only when the standard text is true for the run ("Kill only the targets" was wrong for a Mumbai run where a third party shoots two targets and he must not; he caught it, 2026-12-18). For `kills`, `seen`, `bodies` and `cameras` an own sentence is shown as written, so make it a full instruction; `clothes`, `weapon`, `exit` and `alive` get their label in front ("Wear: ...").
 
 - Every run declares its standing conditions in `status:` (shown on the rail at the map edge): other kills, being seen, bodies, cameras, clothes, weapon, exit, and `alive`, the people a later step still needs. Always fill in `alive`; he lost a challenge attempt by killing an NPC early (Gregory on Ambrose) because nothing on screen said to spare him.
 
@@ -164,5 +174,6 @@ One validator agent per plan read every step, researched each `unverified` marke
 - Mark anything not confirmed by a source as unverified, and cite sources.
 - He supplies a challenge-screen recording for every map; wait for a map's recording before adding it. Whittleton Creek's arrived 2026-12-18 (main mission done by him; he says the location has no side missions for him, only escalations, which may be planned too).
 - Side content (escalations, Special Assignments, bonus missions) on any location: assume he has done none of it unless he says otherwise, and research it from the sources; no recording is needed for it (his rule, 2026-12-18).
+- Subagents run on Opus (his instruction, 2026-12-18: "stop just blindly dumping fable into the subagents. use opus"). Pass `model: "opus"` on every Agent call for this project.
 - Cross-checking (his request, 2026-12-18): before a map's plan goes in, have independent agents work on it with different biases (a planner who has not seen the draft, a fact-checker who attacks it) and settle the disagreements as lead.
 - Every mention of an item, place, person, disguise, challenge or save in guide text must be a `[[type/slug]]` reference. `npm run check` enforces this.

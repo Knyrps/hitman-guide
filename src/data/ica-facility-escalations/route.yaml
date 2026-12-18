@@ -1,0 +1,110 @@
+# Route for the escalation "The Snorrason Ascension" (ICA Facility, on the map of The Final Test). His profile of 2026-12-18
+# shows it at level 1, not completed. Built from the contract files of all five levels as kept by the Peacock project (the
+# game's own data: objectives, kill conditions, complications, saving switched off), the Hitman wiki page of the escalation
+# and ludo.guide part 50. The second escalation of the location, The Einarsson Inception on the yacht, is completed.
+# Fact-check result: levels 1 and 2 follow the wiki (generator, soldier's uniform, restroom); levels 3 to 5 follow the wiki's
+# level-5 order (mechanic's uniform first, escort killed, his uniform taken, then Netzke), because that one order satisfies
+# every rule of the last three levels and is learned once. Escalations cannot be saved: no save, no load, no quick save.
+# Validation, 2026-12-18: every level's objectives and complications were read again from the contract files and the
+# complication definitions and match the rules below word for word in substance (level 1 Netzke, pistol, Soviet Soldier;
+# level 2 the safe; level 3 Butusov, any method, Airplane Mechanic; level 4 bodies hidden within 90 seconds; level 5 no
+# pacifications). The official game still offers it: his profile entry for it came from the official server's own list
+# (Peacock's transfer only writes what that list returns; removed escalations are absent from his profile), and Hitman Forum
+# topic 7674 names it among the legacy escalations carried into HITMAN 3. New from the data: the safe objective is met by
+# picking up a vodka bottle of the kitchen's kind, so the kitchen bottle may do; unconfirmed, offered as a try on level 2.
+intro: >-
+  One escalation is open here, five levels on the airfield of The Final Test. It pays no XP and no item; the game data and the wiki agree on that. The official game still lists it. What it gives is the feat [[challenge/the-snorrason-ascension]] and one step on the cross-map escalation tiers of the HITMAN 1 locations, where your profile stands at 3 completed and the next tier needs 6. Saving is switched off in the contract, so there is no save anywhere in this plan, and every level has to end at the exit. The loadout is fixed: pistol, [[item/fiber-wire|fiber wire]], five coins. Skipped: The Einarsson Inception, the yacht escalation, which your profile shows as completed.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again."
+  - "[[target/cilas-netzke]] must die by a pistol while you wear [[disguise/soviet-soldier]]. In the contract file any other death of his, by any hand, fails the level."
+  - "From level 3 [[target/moses-butusov]] must die while you wear [[disguise/airplane-mechanic]], by any method. Any other death of his fails the level."
+  - "[[npc/jasper-knight|Knight]] is not a target here. Nothing forbids touching him, but he is never needed dead."
+  - "Level 2 adds the [[poi/safe]]: take the [[item/vodka-bottle|vodka bottle]] out of it. If its content is destroyed the level fails, so no explosives near it."
+  - "Level 4 adds: every dead body hidden within 90 seconds. Level 5 adds: nobody may be knocked out, by hand or by any object."
+  - "Every level ends at the exit and the feat is awarded when the fifth ends there."
+runs:
+  - id: run-1
+    title: "Escalation: The Snorrason Ascension"
+    scope: m20
+    status: { kills: "no", seen: ok, bodies: ok, cameras: ok, clothes: "the uniform each target demands, at the moment he dies", weapon: "[[item/ica19]] for [[target/cilas-netzke|Netzke]]", exit: "[[exit/exit-location|the exit]], on every level", alive: "[[target/cilas-netzke|Netzke]] until you wear the soldier's uniform; [[target/moses-butusov|Butusov]] until you wear the mechanic's; [[npc/jasper-knight|Knight]] always" }
+    goal: "Everything happens in one room, the restroom of the [[area/war-room]]: both targets walk into it, it has a container for two bodies, and the wiki says nobody else ever enters. Levels 1 and 2 need only the soldier's uniform from the generator. From level 3 the order turns round: mechanic's uniform first, the escort dies in it, and his uniform is the soldier's uniform for [[target/cilas-netzke|Netzke]]."
+    rules:
+      - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract."
+      - "Kill only the targets of the level. From level 4 each body goes into the container within 90 seconds."
+      - "Check your outfit before every kill. The wrong uniform at that moment fails the level."
+      - "On level 5 keep your hands off everybody: no subdue, no thrown [[item/hammer|hammer]] or crowbar at a head. Throwing an item onto the floor as a lure is allowed."
+    loadout:
+      start: start/starting-location
+      suit: "Training gear, the outfit the contract starts in"
+      pistol: item/ica19
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "Fixed by the contract on every level: pistol, [[item/fiber-wire|fiber wire]] and five coins."
+        - "From level 2 pick up the [[item/crowbar]] at the [[poi/east-fence-gap]] on your way in. It opens the safe and it is the thing you throw to lure the escort."
+    legs:
+      - { id: l1-generator, at: object/floodlights, do: "Level 1: soldier's uniform at the generator",
+          text: "Rules of level 1: eliminate [[target/cilas-netzke]] with a pistol, dressed as a [[disguise/soviet-soldier]]. Go right from the start, vault at the [[poi/east-fence-gap]], go north and vault into the [[poi/generator-yard]]. Switch the generator off unseen, wait behind the stack of boards, subdue the [[npc/generator-soldier|soldier who comes]], put him into the container there and take his uniform.",
+          sources: [ica-wiki-snorrason, ica-peacock-snorrason, ica-ludo-46, ica-gp-disguises] }
+      - { id: l1-up, at: poi/war-room-restroom, do: "Level 1: up to the restroom of the War Room",
+          text: "Through the window into the [[poi/east-stairway]], up one floor, west through the [[area/office]] into the [[area/war-room]] and into its restroom. The uniform is allowed in all of these. Keep away from the soldier who patrols the east balconies; he sees through it.",
+          sources: [ica-ludo-47, ica-gp-disguises, ica-wiki-soviet-soldier] }
+      - { id: l1-netzke, at: poi/war-room-restroom, do: "Level 1: shoot Netzke at the sink",
+          text: "[[target/cilas-netzke|Netzke]] walks a round from the [[area/radio-room]] through the [[area/war-room]] and the [[area/office]] and comes into this restroom from time to time. When he leans over the sink, close the door, shoot him in the head with the [[item/ica19]] and put him into the container.",
+          note: "The wiki names a faster and harder way: up the [[poi/north-east-pipe]] from the generator and straight into the [[area/radio-room]], where his round starts, with a locker for the body. The uniform is not allowed in that room and a soldier patrols outside its glass wall.",
+          sources: [ica-wiki-snorrason, ica-peacock-snorrason, ica-wiki-final-test-walkthrough] }
+      - { id: l1-exit, at: exit/exit-location, do: "Level 1: leave by the exit", text: "Put on his [[disguise/kgb-officer]] uniform for the walk out if you like: nobody sees through it. The outfit only matters at the moment of the kill.", sources: [ica-wiki-snorrason, ica-wiki-kgb-officer] }
+
+      - { id: l2-crowbar, at: "item/crowbar#0", do: "Level 2: take the crowbar, then the generator as before",
+          text: "Rules of level 2: as level 1, and break into the [[poi/safe]] and steal its contents. The [[item/crowbar|crowbar]] lies on the crates beside the [[poi/east-fence-gap]]. Then the generator, the uniform and the way up exactly as on level 1.",
+          sources: [ica-wiki-snorrason, ica-peacock-snorrason, ica-ludo-44, ica-hitmaps-final-test] }
+      - { id: l2-netzke, at: poi/war-room-restroom, do: "Level 2: Netzke at the sink, as before", text: "Pistol, head, container.", sources: [ica-wiki-snorrason] }
+      - { id: l2-clear, at: npc/jasper-knight, do: "Level 2: empty the room",
+          text: "Knocking people out is still allowed. From the corner of the restroom, open the door and throw the [[item/crowbar|crowbar]] onto the floor in front of the container. [[npc/jasper-knight|Knight]] sends [[target/moses-butusov|Butusov]] to look: subdue him at the [[item/crowbar|crowbar]] and put him into the container with [[target/cilas-netzke|Netzke]]. Pick the [[item/crowbar|crowbar]] up. When [[npc/jasper-knight|Knight]] comes back from the railing and bends over his papers, subdue him too and drag him into the restroom.",
+          note: "The written route for this level skips the clearing and opens the safe in the seconds [[npc/jasper-knight|Knight]] spends at the railing. That is faster and tighter; the wiki warns that the [[item/crowbar|crowbar]] is loud and must not be used near anyone.",
+          sources: [ica-ludo-50, ica-ludo-48, ica-wiki-snorrason] }
+      - { id: l2-safe, at: poi/safe, do: "Level 2: break the safe open and take the vodka",
+          text: "The safe stands behind [[npc/jasper-knight|Knight]]'s desk. Break it open with the [[item/crowbar|crowbar]] and take the bottle; the objective ticks when you pick it up.",
+          note: "Quiet alternative from the wiki: the key of the safe lies in the [[area/radio-room]]. In [[target/cilas-netzke|Netzke]]'s uniform you may walk in and fetch it.",
+          unverified: "Two things are open. One: no source says where in the [[area/radio-room]] the key lies, and the exact place of the safe behind the desk is from the wiki's words only, not from a map pin. Two, worth one try on this level: in the contract file the objective is fulfilled by picking up a [[item/vodka-bottle|vodka bottle]] of the very kind that stands on the table in the [[poi/kitchen]] in the mission; the file does not ask that it come out of the safe. Whether the kitchen bottle is there in the escalation and ticks the objective is not reported by any player. In the soldier's uniform the kitchen is open to you: pick the bottle up and watch the objective. If it ticks, the safe is not needed on any level; if not, nothing is lost.",
+          sources: [ica-wiki-snorrason, ica-peacock-snorrason, ica-peacock-challenges, ica-hitmaps-final-test, ica-ludo-50] }
+      - { id: l2-exit, at: exit/exit-location, do: "Level 2: leave by the exit", text: "Out the way you came, or in the officer's uniform through the building.", sources: [ica-wiki-snorrason] }
+
+      - { id: l3-mechanic, at: disguise/airplane-mechanic, do: "Level 3: crowbar, then the mechanic's uniform in the locker room",
+          text: "Rules of level 3: as level 2, and eliminate [[target/moses-butusov]] by any method, dressed as an [[disguise/airplane-mechanic]]. Take the [[item/crowbar|crowbar]], go in by the [[poi/east-fence-gap]] and the [[poi/generator-yard]], leave the generator alone and climb through the window. Sneak north through the storage room into the [[area/locker-room]]: the uniform lies on a bench in its north-west corner, and two security guards stand talking in the room.",
+          note: "This is the order the wiki gives for level 5. It is used from level 3 on, so that the last level is one you have already played twice.",
+          sources: [ica-wiki-snorrason, ica-ludo-50, ica-ludo-48, ica-wiki-airplane-mechanic, ica-hitmaps-final-test] }
+      - { id: l3-up, at: "poi/west-stairway#0", do: "Level 3: across to the west stairs and up",
+          text: "Cross the ground floor along the south edge of the [[area/jet-hangar]], away from the mechanics at the jet, who see through the uniform, and take the [[poi/west-stairway]] up to the [[area/war-room]]. Go straight into its restroom.",
+          unverified: "Probably allowed, not proven. The wiki's ejector-seat route sends you up to [[npc/jasper-knight|Knight]] in this uniform to talk to him, its page on him says the same, and ludo.guide lists only the roofs and the [[area/radio-room]] as closed to mechanics and walks into the [[area/war-room]]. Against that stands gamepressure (2016): mechanics may not enter the officer's quarters. No source states it for the current game in so many words. So look at the minimap when you reach the door: if the room shows as trespassing, cross it only while [[npc/jasper-knight|Knight]] and [[target/moses-butusov|Butusov]] are out at the railing and stay inside the restroom. Fallback: the [[poi/north-west-pipe]] outside leads to the restroom window without crossing the room.",
+          sources: [ica-ludo-50, ica-ludo-46, ica-gp-infiltration, ica-wiki-final-test-walkthrough, ica-wiki-knight] }
+      - { id: l3-butusov, at: poi/war-room-restroom, do: "Level 3: lure Butusov in and garrote him",
+          text: "From the corner of the restroom, throw the [[item/crowbar|crowbar]] onto the floor in front of the container. [[npc/jasper-knight|Knight]] sends [[target/moses-butusov|Butusov]] to check. When he stands at the [[item/crowbar|crowbar]], use the [[item/fiber-wire|fiber wire]] from behind, put him into the container and take his uniform: he is a soldier, so you are now dressed for [[target/cilas-netzke|Netzke]]. Pick the [[item/crowbar|crowbar]] up.",
+          note: "The wiki warns that once in a while [[target/cilas-netzke|Netzke]] comes to look instead. You wear the wrong uniform for him then: stay hidden, let him leave and throw again.",
+          sources: [ica-wiki-snorrason, ica-ludo-50, ica-peacock-snorrason] }
+      - { id: l3-netzke, at: poi/war-room-restroom, do: "Level 3: Netzke at the sink",
+          text: "Wait in the restroom in the soldier's uniform. When [[target/cilas-netzke|Netzke]] leans over the sink, close the door, pistol to the head, and into the same container. It takes both.",
+          sources: [ica-wiki-snorrason, ica-wiki-final-test-walkthrough] }
+      - { id: l3-safe, at: poi/safe, do: "Level 3: Knight down, then the safe",
+          text: "When [[npc/jasper-knight|Knight]] bends over his papers, subdue him and drag him into the restroom. Break the safe open and take the bottle.",
+          sources: [ica-ludo-50, ica-wiki-snorrason] }
+      - { id: l3-exit, at: exit/exit-location, do: "Level 3: leave by the exit", text: "As before.", sources: [ica-wiki-snorrason] }
+
+      - { id: l4-all, at: poi/war-room-restroom, do: "Level 4: the same, with each body in the container at once",
+          text: "Rules of level 4: as level 3, and hide all dead bodies within 90 seconds or the level fails. Play level 3 again step for step. Both kills happen an arm's length from the container, so the only thing to change is the order of your hands: body in first, uniform and crowbar after.",
+          note: "The clock in the game data starts with any kill and stops when the game reports all bodies hidden; it then starts again with the next kill. Whether a man who is only knocked out counts for that report is not stated anywhere, so keep the order of level 3: [[npc/jasper-knight|Knight]] is subdued after both kills, when no clock is running.",
+          sources: [ica-wiki-snorrason, ica-peacock-snorrason, ica-peacock-gamechangers] }
+      - { id: l4-exit, at: exit/exit-location, do: "Level 4: leave by the exit", text: "As before.", sources: [ica-wiki-snorrason] }
+
+      - { id: l5-kills, at: poi/war-room-restroom, do: "Level 5: both kills as before, and touch nobody else",
+          text: "Rules of level 5: as level 4, and pacify anyone and the level fails. Mechanic's uniform, west stairs, restroom, crowbar on the floor, [[item/fiber-wire|fiber wire]] for [[target/moses-butusov|Butusov]], his uniform, pistol for [[target/cilas-netzke|Netzke]] at the sink: none of that knocks anyone out. Do not subdue [[npc/jasper-knight|Knight]] this time.",
+          note: "The wiki explains why the order must be this one on this level: no soldier's uniform lies about, the generator soldier may not be knocked out, so the only clean source of the uniform is the dead escort.",
+          sources: [ica-wiki-snorrason, ica-peacock-snorrason, ica-peacock-gamechangers, ica-ludo-50] }
+      - { id: l5-safe, at: poi/safe, do: "Level 5: the safe while Knight is at the railing",
+          text: "Put on [[target/cilas-netzke|Netzke]]'s uniform; both targets are dead, so the outfit no longer matters, and nobody sees through this one. Wait in the [[area/war-room]] until [[npc/jasper-knight|Knight]] walks out to the railing, break the safe open at once, take the bottle and leave the room.",
+          note: "The wiki's quiet way is the key from the [[area/radio-room]], which the officer's uniform lets you fetch.",
+          unverified: "[[npc/jasper-knight|Knight]] stays outside for a few seconds only and he cannot be knocked out on this level. The written route opens the safe in exactly that gap, but nobody gives the seconds, and nobody says what he does if he hears or sees the [[item/crowbar|crowbar]] at work. If the gap is too short, fetch the key instead. Where the key lies in the [[area/radio-room]] is not described by any source. If the bottle from the [[poi/kitchen]] ticked the objective on level 2, take that one here and leave the safe shut.",
+          sources: [ica-ludo-50, ica-wiki-snorrason, ica-wiki-kgb-officer] }
+      - { id: l5-exit, at: exit/exit-location, do: "Level 5: leave by the exit", earns: [the-snorrason-ascension],
+          text: "Walk out in the officer's uniform. The feat is awarded as the contract ends.",
+          sources: [ica-peacock-snorrason, ica-peacock-escalation-track, ica-wiki-snorrason] }

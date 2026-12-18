@@ -6,7 +6,8 @@ export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }))
 const m = loadMap(Astro.params.map!);
 const ch = new Map(m.challenges.map((c) => [c.id, c]));
 const r = (t: string) => render(m, t);
-const slot = (v: string) => (v.includes('/') || v.includes('[[') ? r(v) : v);
+// A run may bring fewer than two gear items (some missions fix the loadout); an empty slot is shown as such.
+const slot = (v?: string) => (!v ? 'Empty' : v.includes('/') || v.includes('[[') ? r(v) : v);
 const xp = (n?: number) => (n ? `+${n.toLocaleString('en')}` : 'item');
 const runs = m.route.runs.map((run, i) => {
   const legs = m.legs.get(run.id)!;
@@ -124,7 +125,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
             <p class="dim">Set this on the planning screen. One smuggled item, two gear slots, one concealed weapon.</p>
             <div class="slots">
               {[['Starting location', run.loadout.start], ['Suit', run.loadout.suit], ['Concealed weapon', run.loadout.pistol],
-                ['Gear 1', run.loadout.gear[0]], ['Gear 2', run.loadout.gear[1]], ['Smuggled item', run.loadout.smuggle ?? 'None']].map(([k, v]) => (
+                ['Gear 1', run.loadout.gear[0] ?? 'Empty'], ['Gear 2', run.loadout.gear[1] ?? 'Empty'], ['Smuggled item', run.loadout.smuggle ?? 'None']].map(([k, v]) => (
                 <div class="slot"><div class="k">{k}</div><div set:html={slot(v)} />{lockNote(v) && <div class="lock">{lockNote(v)}</div>}</div>
               ))}
             </div>
@@ -373,7 +374,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
             + `<svg class="smark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${mark.replace(/\.500/g, '.5')}</svg>`
             + `<span class="stxt"></span>`;
           const t = d.querySelector('.stxt')!;
-          if (s.state === 'must') t.innerHTML = `${def.must}: ${s.html}`; else t.textContent = s.state === 'ok' ? def.ok : def.no;
+          // A run's own wording: with a label where the line has one ("Wear: ..."), otherwise the text stands alone.
+          if (s.state === 'must') t.innerHTML = def.must ? `${def.must}: ${s.html}` : s.html; else t.textContent = s.state === 'ok' ? def.ok : def.no;
           box.append(d);
         }
       }
