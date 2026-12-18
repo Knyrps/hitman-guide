@@ -1,0 +1,191 @@
+# Route for the Special Assignment "Illusions of Grandeur" (Mumbai). Nobody has played it for this guide. Built on 2026-12-18
+# from two agent reports: the status and first draft, and a fact-check that attacked that draft. Where they disagreed the
+# fact-check is used: three runs instead of two; nothing is done to a knocked-out Basil that needs him awake (the fiber wire
+# works only on a conscious person, and the syringe is doubtful), so the wire and the poison moved to a disguised last run
+# built on the bottle of beer; electricity is a Car Battery in a sink puddle, not a taser; every Wire Plug needs a screwdriver,
+# which he does not own, so none is used. The fact-check left the rifle's slot open (agency pickup or briefcase in the gear):
+# here it is the gear, because no agency pickup is near the chawl and the briefcase is the knockout tool anyway.
+intro: >-
+  Location mastery is already 20, so this plan is only about the 16 challenges of this mission, 47,000 XP in all; none of them unlocks an item. Three runs: the suit-only rating with two kills on branches, the sniper rating with the same opening, and a final sweep in a guard's outfit built around [[target/basil-carnaby|Basil]]'s [[object/bottle-of-beer|bottle of beer]]. Saving works in a Special Assignment, so every kill has a save in front of it. The tower and the construction site are closed here, and [[target/basil-carnaby|Basil]] is the only target.
+rules:
+  - "Kill and feat challenges pop on the spot and stay earned after a load. The five classic ratings need the mission end."
+  - "The universal kill challenges (headshot, accident, poison, fiber wire) are entries of this mission, separate from the main mission: your challenge screen lists both sets. There is no drowning challenge here."
+  - "Cameras: HITMAPS lists three, all in the [[area/train-yard]], with one evidence point there. No run goes near it, so there is nothing to wipe. One walkthrough mentions a camera on the [[area/yellow-skywalk]] on Master difficulty only."
+  - "You own no screwdriver and no wrench. Nothing here needs one: the electric kill is a [[item/car-battery]] in a puddle, and the knockouts are done by hand or with a thrown object."
+  - "In your starting suit you are allowed inside the [[area/chawl]]. Guard checkpoints still count as trespassing if you walk through them, and once you refuse [[target/basil-carnaby|Basil]] his money the balcony becomes a trespassing zone."
+  - "One-run alternative for all four ratings: the written route of Runs 1 and 2 is in fact a single run, in the suit, ending with the rifle shot. It is the most fragile combination and gives up the accident kill, so the plan keeps two runs."
+  - "Whether this mission's ratings count toward the cross-map tiers is not confirmed. Look at your counters after Run 1 and Run 2 and tell Claude."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Assassin, Suit Only"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no", weapon: "briefcase for the knockout, the fall for the kill", exit: "[[exit/main-street]]", alive: "everyone but [[target/basil-carnaby|Basil]]; him until slot 2 is saved; [[npc/basils-bodyguard|his bodyguard]] always" }
+    goal: "[[target/basil-carnaby|Basil]] picks you out of the crowd and walks you to the one quiet place on his round. That pays a feat. Two kills are taken on branches from a save, and the kept one is a fall, which is an accident and a named kill at once."
+    rules:
+      - "Never change clothes. Kill only [[target/basil-carnaby|Basil]]; [[npc/basils-bodyguard|his bodyguard]] is knocked out and hidden."
+      - "Camera check: none on this route. Stay at the [[area/chawl]] and the [[area/central-square]]."
+      - "The briefcase fills your hands. Leave it lying while you drag, and fetch it afterwards."
+      - "Both branches are loaded away before the kept kill, so their noise does not touch the rating."
+    loadout:
+      start: start/outside-chawl
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/ica-briefcase, item/remote-breaching-charge]
+      smuggle: "[[item/ica-remote-explosive]] in the [[pickup/pottery-market]] stash"
+      notes:
+        - "The briefcase is the written route's tool: thrown at the head, it knocks [[npc/basils-bodyguard|the bodyguard]] out from a few steps away. It is empty in this run."
+        - "The [[item/remote-breaching-charge]] is what the one written source used for the explosion kill. The [[item/ica-remote-explosive]] is the second try if the charge does not kill."
+        - "The stash lies among the pottery stalls on the street between the start and the [[area/chawl]]. HITMAPS shows no locked door beside it."
+        - "The pistol is only for the headshot branch."
+    saves:
+      - { id: crowd, name: CROWD, kind: save, captures: "Standing in the crowd on the [[area/central-square]] in your suit, explosive collected, [[target/basil-carnaby|Basil]] not yet asked for a volunteer." }
+      - { id: stairs, name: STAIRS, kind: hard, captures: "At the [[area/sniper-spot]]: [[npc/basils-bodyguard|the bodyguard]] in the container, [[target/basil-carnaby|Basil]] knocked out on the floor beside it, briefcase back in your hand, nobody alerted, [[challenge/wrong-person-to-ask]] popped." }
+    legs:
+      - { id: start, at: start/outside-chawl, do: Start outside the chawl in your suit, text: "The default start, and the only one this route is written for.", sources: [hitmaps-iog, ludo-mumbai-537] }
+      - { id: stash, at: pickup/pottery-market, do: Take the explosive from the stash, text: "On the street toward the [[area/chawl]].", sources: [hitmaps-iog] }
+      - { id: crowd-save, at: target/basil-carnaby, do: "Save to slot 1 (CROWD)", save: crowd, text: "At the front entrance of the [[area/chawl]], before his act begins." }
+      - { id: volunteer, at: target/basil-carnaby, do: Volunteer for his act,
+          text: "[[target/basil-carnaby|Basil]] comes out, performs for the crowd and asks for a volunteer. Step forward. He leads you into the [[area/chawl]] and up the stairs, with [[npc/basils-bodyguard|his bodyguard]] behind.",
+          sources: [wiki-basil, ludo-mumbai-537, hitmaps-iog] }
+      - { id: ask, at: poi/sniper-spot-stairs, do: Follow him up until he asks for your money, earns: [wrong-person-to-ask],
+          text: "He stops at the [[poi/sniper-spot-stairs|stairs below the Sniper Spot]] and tells you to empty your pockets. The popup comes at that moment.",
+          sources: [wiki-wrong-person, wiki-basil, ludo-mumbai-537] }
+      - { id: knock, at: poi/sniper-spot-stairs, do: Refuse and knock out both,
+          text: "Refuse, and take a few steps up the stairs so that [[npc/basils-bodyguard|the bodyguard]] turns his back to you. Throw the briefcase at his head. Then knock out [[target/basil-carnaby|Basil]] at once, before he raises the alarm: by hand, or pick the case up and throw it again.",
+          note: "[[target/basil-carnaby|Basil]] sees the knockout. The written route keeps its rating all the same: he is the target and he dies. [[npc/basils-bodyguard|The bodyguard]] must not see you.",
+          unverified: "One written source (ludo.guide part 537), no second one found for the suit. Fallback: load slot 1 and try again with the throw made from higher up the stairs. If it keeps failing, do not volunteer: in the suit you may walk the [[area/chawl]], so wait at these stairs for his round and throw from behind when the two arrive; the feat then moves to Run 2.",
+          sources: [ludo-mumbai-537, wiki-basil] }
+      - { id: hide, at: area/sniper-spot, do: Hide the bodyguard and bring Basil up,
+          text: "Drag [[npc/basils-bodyguard|the bodyguard]] up the stairs and put him into the container at the [[area/sniper-spot]]. Drag [[target/basil-carnaby|Basil]] up and lay him beside it; do not put him in. Then fetch the briefcase.",
+          sources: [ludo-mumbai-537] }
+      - { id: stairs-save, at: area/sniper-spot, do: "Save to slot 2 (STAIRS)", save: stairs, text: "Before anything is done to him." }
+      - { id: headshot, at: area/sniper-spot, do: "Branch: pistol headshot", earns: [straight-shot, the-illusionist],
+          text: "One silenced shot to the head of the sleeping [[target/basil-carnaby|Basil]]. Watch both popups, then load.",
+          unverified: "A headshot on a knocked-out target counts by the general rule; no source says it for this mission. If [[challenge/straight-shot]] does not pop, the rifle shot of Run 2 is the next chance: the walkthrough lists it there.",
+          sources: [ludo-mumbai-537] }
+      - { id: explode, load: stairs, at: area/sniper-spot, do: "Branch: the explosion", earns: [keep-calm-and-explode],
+          text: "Drop the [[item/remote-breaching-charge]] on [[target/basil-carnaby|Basil]], go down the stairs out of its reach and detonate. Watch the popup, then load.",
+          unverified: "One written source (ludo.guide part 536), which did it in a bathroom of the [[area/chawl]]. If the charge only throws him about, load slot 2 and use the [[item/ica-remote-explosive]] from the stash the same way.",
+          sources: [ludo-mumbai-536, wiki-keep-calm] }
+      - { id: dump, load: stairs, at: area/sniper-spot, do: "Kept: over the railing", earns: [lets-have-a-little-basil-hunt, someone-could-hurt-themselves],
+          text: "Load slot 2. Drag [[target/basil-carnaby|Basil]] to the balcony railing of the [[area/sniper-spot]] and dump him over when the prompt appears. Then look at the rating bar: no body found, not spotted.",
+          unverified: "Nobody has published this dump. The wiki says dumping him from a high place counts for the named challenge; that the fall is an accident, and that a body found after an accident does not cost the rating, are general rules. If no prompt appears, or the bar shows a witness or a found body: load slot 2, snap his neck, put him into the container with [[npc/basils-bodyguard|the bodyguard]] and leave. The three ratings still come, and the fall moves to Run 3.",
+          sources: [wiki-basil-hunt, ludo-mumbai-537] }
+      - { id: exit, at: exit/main-street, do: Leave by Main Street, earns: [silent-assassin-suit-only, silent-assassin, suit-only],
+          text: "Down the stairs and out of the front of the [[area/chawl]]. The balcony is a trespassing zone since you refused him, so move when no guard looks. Leave the briefcase behind.",
+          note: "Afterwards look at your suit-only counter (5 of 12 before this run) and tell Claude whether it moved.",
+          sources: [ludo-mumbai-537, hitmaps-iog] }
+
+  - id: run-2
+    title: "Run 2: Sniper Assassin"
+    scope: m20
+    status: { kills: "no", seen: "no", bodies: ok, cameras: "no", clothes: ok, weapon: "[[item/sieger-300-ghost]] for the kill", exit: "[[exit/main-street]]", alive: "everyone but [[target/basil-carnaby|Basil]]; him until the rifle is unpacked" }
+    goal: "The opening of Run 1 once more, this time with the rifle inside the briefcase you throw. A knocked-out target shot from one step away counts as a sniper kill."
+    rules:
+      - "Kill only [[target/basil-carnaby|Basil]], only with the rifle, and never be spotted. A found body costs nothing here."
+      - "A rifle in your hands is illegal in every outfit. It stays in the briefcase until both men are down and hidden from the stairs."
+      - "Camera check: none on this route."
+    loadout:
+      start: start/outside-chawl
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/sieger-300-ghost, item/ica-briefcase]
+      smuggle: null
+      notes:
+        - "This is the written route's own loadout. With a briefcase in the other gear slot the rifle starts packed inside it, and the case is the knockout tool as well."
+        - "The usual way, a rifle at an agency pickup, does not fit here: the nearest pickup, [[pickup/rooftop-north]], is a detour across the roofs to the south, and you would then carry two cases."
+        - "The pistol is not needed."
+    saves:
+      - { id: queue, name: QUEUE, kind: save, captures: "Standing in the crowd on the [[area/central-square]] in your suit with the closed briefcase, [[target/basil-carnaby|Basil]] not yet asked for a volunteer." }
+      - { id: rifle, name: RIFLE, kind: hard, captures: "At the [[area/sniper-spot]]: [[npc/basils-bodyguard|the bodyguard]] in the container, [[target/basil-carnaby|Basil]] knocked out beside it, rifle still packed, nobody alerted." }
+    legs:
+      - { id: start, at: start/outside-chawl, do: Start outside the chawl in your suit, text: "Carry the briefcase closed.", sources: [ludo-mumbai-537] }
+      - { id: queue-save, at: target/basil-carnaby, do: "Save to slot 1 (QUEUE)", save: queue, text: "At the front entrance of the [[area/chawl]], before his act begins." }
+      - { id: volunteer, at: poi/sniper-spot-stairs, do: Volunteer and follow him upstairs,
+          text: "As in Run 1. [[target/basil-carnaby|Basil]] stops at the [[poi/sniper-spot-stairs|stairs below the Sniper Spot]] and asks for your money.",
+          note: "If [[challenge/wrong-person-to-ask]] did not come in Run 1, it pops here.",
+          sources: [ludo-mumbai-537, wiki-basil] }
+      - { id: knock, at: poi/sniper-spot-stairs, do: Refuse and knock out both,
+          text: "Refuse, step up the stairs, throw the briefcase at [[npc/basils-bodyguard|the bodyguard]]'s head, then knock out [[target/basil-carnaby|Basil]] at once.",
+          unverified: "One written source (ludo.guide part 537). Fallback: load slot 1. By now you know from Run 1 which position worked.",
+          sources: [ludo-mumbai-537] }
+      - { id: hide, at: area/sniper-spot, do: Hide the bodyguard and bring Basil up,
+          text: "[[npc/basils-bodyguard|The bodyguard]] into the container at the [[area/sniper-spot]], [[target/basil-carnaby|Basil]] on the floor beside it. Fetch the briefcase.",
+          sources: [ludo-mumbai-537] }
+      - { id: rifle-save, at: area/sniper-spot, do: "Save to slot 2 (RIFLE)", save: rifle, text: "Before the rifle comes out." }
+      - { id: shot, at: area/sniper-spot, do: Unpack the rifle and shoot him in the head,
+          text: "Take the [[item/sieger-300-ghost]] out of the case, one shot to the head of the sleeping [[target/basil-carnaby|Basil]], and put the rifle down at once. Dump his body into the container.",
+          note: "If [[challenge/straight-shot]] did not come in Run 1, it pops here.",
+          sources: [ludo-mumbai-537, wiki-sniper] }
+      - { id: exit, at: exit/main-street, do: Leave by Main Street, earns: [sniper-assassin, the-classics],
+          text: "Leave rifle and case, go down and out of the front of the [[area/chawl]] unseen. [[challenge/the-classics]] pops because Run 1 brought the other three.",
+          note: "Afterwards look at your sniper counter (4 of 5 before this run, unless the main mission's Run 2 came first) and tell Claude whether it moved.",
+          sources: [ludo-mumbai-537, hitmaps-iog] }
+
+  - id: run-3
+    title: "Run 3: Final sweep in a guard's outfit"
+    scope: m20
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "none needed", alive: "[[target/basil-carnaby|Basil]] until slot 1 is saved, and on every branch until its own kill; [[npc/basils-bodyguard|his bodyguard]] awake until [[target/basil-carnaby|Basil]] is sick" }
+    goal: "Everything still open, with no rating to protect: the fiber wire, electricity and poison. All three hang on one save made in sight of his [[object/bottle-of-beer|bottle of beer]]."
+    rules:
+      - "Nothing is rated. A found body or a seen face costs nothing, but an alerted [[area/chawl]] breaks his round, so stay quiet until the save."
+      - "[[target/basil-carnaby|Basil]] sees through the [[disguise/local-security]] outfit. Keep your distance and stay behind him."
+      - "The [[item/car-battery]] fills your hands. Put it down before every drag and pick it up afterwards."
+      - "The branches are in this order on purpose: the ones that pop and load first, the poison last. No exit is needed; quit to the menu after the last popup."
+    loadout:
+      start: start/outside-chawl
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/fiber-wire, item/lethal-poison-vial]
+      smuggle: "[[item/lockpick-mk-iii]] in the [[pickup/pottery-market]] stash"
+      notes:
+        - "Your own [[item/fiber-wire]] and [[item/lethal-poison-vial]] replace the walkthrough's trip to the [[area/train-yard]] for a measuring tape and a jar of pills."
+        - "HITMAPS shows three locked doors on the second upper floor of the [[area/chawl]], two of them at [[area/kashmirians-apartment|Basil's apartment]]. The lockpick is for those. Fallback: the [[item/apartment-key]], carried by [[npc/basils-bodyguard|his bodyguard]] and by [[target/basil-carnaby|Basil]]."
+        - "The emetic and a coin lie in the bakery on the ground floor of the [[area/chawl]], on your way, so neither needs a slot."
+        - "The walkthrough also picks up a wrench to throw at one guard. You own none and need none: your hands or the [[item/car-battery]] do the same."
+        - "Untested shortcut for the electric kill: your ICA Remote Taser in the sink puddle instead of the battery. The fact-check found no source for it, so the battery stays the plan."
+    saves:
+      - { id: bottle, name: BOTTLE, kind: hard, captures: "In [[disguise/local-security]] outfit on the second upper floor of the [[area/chawl]], both guards there hidden, rat poison, coin, wire and vial on you, battery lying in the hallway, [[target/basil-carnaby|Basil]]'s bottle untouched and he not yet sick." }
+    legs:
+      - { id: start, at: start/outside-chawl, do: Start outside the chawl in your suit,
+          text: "Go to the stash first.",
+          note: "If the main mission's spaghetti-can challenge is still open: a can lies in the small open shop to the right of this start, and the wiki says a knockout of [[target/basil-carnaby|Basil]] at the front of the [[area/chawl]] counts. That is a public knockout, so do it in a separate short attempt, not here.",
+          sources: [hitmaps-iog, wiki-mumbai-expirate] }
+      - { id: stash, at: pickup/pottery-market, do: Take the lockpick from the stash, text: "On the street toward the [[area/chawl]].", sources: [hitmaps-iog] }
+      - { id: battery, at: "item/car-battery#5", do: Fetch a car battery,
+          text: "HITMAPS shows the nearest one by the [[area/barber-shop]], south of the [[area/chawl]]. The walkthrough takes the one in the east restrooms of the [[area/textile-district]], a little further on.",
+          sources: [hitmaps-iog, ludo-mumbai-536] }
+      - { id: bakery, at: "item/emetic-rat-poison#7", do: Take rat poison and a coin in the bakery,
+          text: "The bakery is one of the shops on the ground floor of the [[area/chawl]]. The [[item/emetic-rat-poison]] is under its sink, the coin on its table.",
+          sources: [ludo-mumbai-534, ludo-mumbai-536, hitmaps-iog] }
+      - { id: pump, at: object/water-pump, do: Lure a guard with the water pump and take his outfit, quicksave: true,
+          text: "Switch on the [[object/water-pump]] and step aside. One of the [[npc/chawl-guards|guards]] comes to switch it off: knock him out from behind, by hand or with the thrown battery. Dump him in the container next to it and put on the [[disguise/local-security]] outfit.",
+          unverified: "One written source (ludo.guide part 536). Switching the pump on is suspicious in any outfit, so do it when nobody looks. If a different person comes, load the quick save and wait for the guard to stand nearer.",
+          sources: [ludo-mumbai-536, hitmaps-iog] }
+      - { id: hallway, at: poi/east-apartment, do: Go up and take the guard at the railing,
+          text: "Into the [[area/chawl]] by the south entrance and up to the second upper floor. Wait until [[target/basil-carnaby|Basil]] and [[npc/basils-bodyguard|his bodyguard]] walk toward the [[poi/east-apartment]], and follow at a distance. Past the stairs, in the short hallway, one of the [[npc/chawl-guards|guards]] leans on the railing: knock him out, hide him in the closet next to him and leave the battery there.",
+          unverified: "One written source. Where exactly that guard stands is described only in the walkthrough's own room names.",
+          sources: [ludo-mumbai-536, ludo-mumbai-535] }
+      - { id: apartment, at: area/kashmirians-apartment, do: Clear Basil's apartment,
+          text: "Enter [[area/kashmirians-apartment|his apartment]] by the balcony door; pick it if it is locked. One of the [[npc/chawl-guards|guards]] is inside: knock him out from behind and put him into the closet.",
+          sources: [ludo-mumbai-536, hitmaps-iog] }
+      - { id: bottle-save, at: "object/bottle-of-beer#0", do: "Save to slot 1 (BOTTLE)", save: bottle, text: "Use Instinct to see where [[target/basil-carnaby|Basil]] is on his round, and save before you touch the bottle." }
+      - { id: wire, at: poi/east-apartment, do: "Branch: sick, then the fiber wire", earns: [piano-man],
+          text: "Put the [[item/emetic-rat-poison]] into his bottle. Fetch the battery, carry it into the [[poi/east-apartment]], set it down near the bathroom and wait by the closet. [[target/basil-carnaby|Basil]] drinks, turns sick and goes to that bathroom; [[npc/basils-bodyguard|his bodyguard]] follows and waits outside. Lay the coin by the closet, knock [[npc/basils-bodyguard|the bodyguard]] out when he comes for it and hide him. Go into the bathroom and garrote [[target/basil-carnaby|Basil]] while he is bent over. Watch the popup, then load.",
+          note: "The wire needs him awake. Do not knock him out first.",
+          unverified: "One written source, and its text and HITMAPS disagree on which of the two bottles on this floor is his: HITMAPS names him at the one in [[area/kashmirians-apartment|his own apartment]], the walkthrough reads as if it were the one in the [[poi/east-apartment]]. Watch with Instinct which one he drinks from before you spend the poison; that is what slot 1 is for.",
+          sources: [ludo-mumbai-536, hitmaps-iog, wiki-piano-man] }
+      - { id: shock, load: bottle, at: "object/sink#0", do: "Branch: the sink and the battery", earns: [energetic-guy],
+          text: "Load slot 1 and repeat the branch up to the bathroom door. This time subdue [[target/basil-carnaby|Basil]] in the bathroom, drag him to the [[object/sink]] and overflow it. Step out of the water, fetch the battery and throw it into the puddle he lies in. Watch the popup, then load.",
+          note: "The walkthrough closes and opens the bathroom door once before the throw. It gives no reason; do the same.",
+          unverified: "One written source (ludo.guide part 536). If the puddle does not reach him, drag him closer to the sink and throw again.",
+          sources: [ludo-mumbai-536, wiki-energetic, hitmaps-iog] }
+      - { id: push, load: bottle, at: poi/east-apartment, do: "Only if the fall of Run 1 failed: push him off the balcony", earns: [lets-have-a-little-basil-hunt, someone-could-hurt-themselves],
+          text: "Load slot 1 and poison nothing. Wait by the closet in the [[poi/east-apartment]]. [[target/basil-carnaby|Basil]] talks to [[npc/basils-bodyguard|his bodyguard]], drinks and steps out onto the balcony. Climb out of the open window and push him over. Then load. Skip this step if both challenges came in Run 1.",
+          unverified: "One written source (ludo.guide part 536).",
+          sources: [ludo-mumbai-536, wiki-basil-hunt] }
+      - { id: poison, load: bottle, at: "object/bottle-of-beer#0", do: "Last: lethal poison in his bottle", earns: [tasteless-traceless, better-than-earl-grey, versatile-assassin],
+          text: "Load slot 1 and pour the [[item/lethal-poison-vial]] into his bottle. Leave the apartment and wait. He drinks and dies. That ends the plan for this mission: quit to the menu, or walk out by [[exit/main-street]].",
+          note: "[[challenge/versatile-assassin]] pops here if the headshot, the accident and the fiber wire all came before. If one is missing, it pops with that one.",
+          unverified: "That one lethal poison kill gives both poison challenges comes from one walkthrough's list. If [[challenge/better-than-earl-grey]] does not pop, the other sourced way is tea: as a [[disguise/food-vendor]] ([[start/slums]] start) serve him at the [[object/serve-tea-as-a-food-vendor|tea stand by the chawl]] with poison in the cup.",
+          sources: [ludo-mumbai-536, wiki-earl-grey, hitmaps-iog] }

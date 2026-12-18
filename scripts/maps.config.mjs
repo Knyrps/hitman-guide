@@ -29,4 +29,13 @@ export default [
     id: 'whittleton-creek-escalations',
     hitmaps: { game: 'hitman2', location: 'whittleton-creek', mission: 'another-life', variant: 'Professional' },
   },
+  {
+    id: 'mumbai-illusions-of-grandeur',
+    hitmaps: { game: 'hitman2', location: 'mumbai', mission: 'illusions-of-grandeur', variant: 'Professional' },
+  },
+  {
+    // The six escalations play on the Chasing a Ghost map, so they share its HITMAPS mission.
+    id: 'mumbai-escalations',
+    hitmaps: { game: 'hitman2', location: 'mumbai', mission: 'chasing-a-ghost', variant: 'Professional' },
+  },
 ];

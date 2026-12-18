@@ -1,0 +1,48 @@
+# Mumbai, Special Assignment "Illusions of Grandeur". Objects, items, starts, pickups and exits come from HITMAPS.
+# HITMAPS has no area pins for the chawl in this mission, so the four areas below carry the coordinates of the same areas
+# on the Chasing a Ghost map (same plan, same bounds). People, outfits and his own gear are added by hand.
+# Sources: Hitman wiki (Illusions Of Grandeur, Basil Carnaby, the challenge pages), HITMAPS notes, ludo.guide parts 534 to 537.
+- { id: target/basil-carnaby, type: target, name: Basil Carnaby, wiki: Basil Carnaby, aliases: [Basil, Carnaby],
+    locations: [{ floor: 0, x: 194.75, y: -113.53 }],
+    summary: "The only target. A hypnotist with a street act. One written round: his act at the front of the chawl, up to the stairs below the Sniper Spot, the east apartment, his own apartment where he drinks from a bottle of beer, down to a tea stand at the south corner, the courtyard, and back to the front. He sees through the Local Security and Bollywood Bodyguard outfits." }
+- { id: npc/basils-bodyguard, type: npc, name: Basil's bodyguard, pin: target/basil-carnaby, aliases: [personal guard],
+    summary: "A Bollywood Bodyguard who walks with Basil everywhere and carries the Apartment Key. Not a target: knock him out at most." }
+- { id: npc/chawl-guards, type: npc, name: Chawl guards, locations: [{ floor: 0, x: 181.75, y: -111.31 }],
+    summary: "Local Security. One written source counts one on the first upper floor, one leaning on a railing outside Basil's apartment and one inside it, and one who answers the water pump outside." }
+
+- { id: disguise/local-security, type: disguise, name: Local Security, wiki: Local Security (outfit), pin: object/water-pump,
+    summary: "Worn by the guards of the chawl. No clothes pile in this mission: it comes off a guard. Basil himself sees through it." }
+- { id: disguise/food-vendor, summary: "A clothes pile on the ground floor below the Foreman Office, and the outfit of the Slums start. Needed to serve Basil tea at the stand by the chawl." }
+
+- { id: area/chawl, type: area, name: Chawl, kind: Area, icon: area, locations: [{ floor: 0, x: 189.31, y: -117.06 }],
+    summary: "The apartment block at the south-west side of the Central Square. Under lockdown, but in your starting suit you are allowed in; guard checkpoints still count as trespassing if you walk through them." }
+- { id: area/central-square, type: area, name: Central Square, kind: Area, icon: area, locations: [{ floor: 0, x: 200.28, y: -110.28 }],
+    summary: "The square in front of the chawl. Basil performs here in front of a crowd." }
+- { id: area/sniper-spot, type: area, name: Sniper Spot, kind: Area, icon: area, locations: [{ floor: 3, x: 193.22, y: -114.25 }],
+    summary: "The top floor of the chawl, with a balcony. The Kashmirian is not here in this mission. One written route hides bodies in a container up here." }
+- { id: area/kashmirians-apartment, type: area, name: Kashmirian's Apartment, kind: Area, icon: area, locations: [{ floor: 2, x: 189.75, y: -123.56 }],
+    summary: "The apartment at the south corner of the second upper floor. In this mission it is Basil's own; HITMAPS puts his bottle of beer here. Locked doors, one guard inside." }
+
+- { id: poi/sniper-spot-stairs, type: poi, name: Stairs below the Sniper Spot, locations: [{ floor: 2, x: 193.4, y: -115.6 }],
+    summary: "Where Basil takes his volunteer and asks him to empty his pockets. No residents here. The game has no name for the place; the pin is approximate." }
+- { id: poi/east-apartment, type: poi, name: East apartment, locations: [{ floor: 2, x: 194.6, y: -119.2 }],
+    summary: "The apartment at the east corner of the second upper floor, the one you start in at the Chawls start of the main mission. The game has no name for it. Its bathroom has the sink; Basil comes here on his round and when he is sick." }
+
+- { id: object/bottle-of-beer, summary: "Two bottles on the second upper floor. HITMAPS names Basil as the drinker of the one in his own apartment at the south corner. Poisoning it is suspicious in any outfit." }
+- { id: object/sink, summary: "The one in the bathroom of the east apartment can be overflowed, which leaves a puddle on the floor." }
+- { id: object/water-pump, summary: "Outside the chawl. Switched on, it brings a Local Security guard over to switch it off. Suspicious in any outfit." }
+- { id: object/serve-tea-as-a-food-vendor, name: Tea stand by the chawl, summary: "At the south corner of the chawl. A Food Vendor can serve Basil tea here, poisoned or not." }
+- { id: item/car-battery, summary: "Thrown into a puddle it electrocutes whoever lies or stands in it. Thrown at a head it knocks out. It fills your hands. Seven on the map; the nearest to the chawl lies by the Barber Shop." }
+- { id: item/emetic-rat-poison, summary: "One lies under the sink of the bakery on the ground floor of the chawl, another upstairs. For the bottle of beer." }
+- { id: item/expired-can-of-spaghetti-sauce, summary: "One lies in the small open shop to the right of the Outside Chawl start. Knocks out in the hand or thrown." }
+- { id: item/apartment-key, summary: "Opens Basil's apartment. Carried by his bodyguard and by Basil himself." }
+- { id: item/coin, summary: "One lies on the table in the bakery on the ground floor of the chawl." }
+
+- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol." }
+- { id: item/ica-briefcase, type: item, name: ICA Briefcase, wiki: ICA Briefcase, summary: "Your own briefcase. Thrown, it knocks a person out without killing. It fills your hands." }
+- { id: item/remote-breaching-charge, type: item, name: Remote Breaching Charge, wiki: Remote Breaching Charge, summary: "Your remote charge. One written route drops it on the knocked-out target and detonates it." }
+- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle. Illegal to carry in any outfit. In a gear slot it starts packed in your briefcase." }
+- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Loadout garrote, concealable. It only works on someone who is awake." }
+- { id: item/lethal-poison-vial, type: item, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "Loadout poison, one dose." }
+- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick Mk III, summary: "Your lockpick. HITMAPS shows three locked doors on the second upper floor of the chawl." }
+- { id: item/ica-remote-explosive, type: item, name: ICA Remote Explosive, wiki: ICA Remote Explosive, summary: "Your remote explosive. The second try for the explosion kill; it may sit in a hidden stash." }
