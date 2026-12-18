@@ -82,6 +82,7 @@ Environment overrides:
   PEACOCK_SYNC_NIX_NODE_PKG    nix package providing node (default nodejs_24)
   PEACOCK_SYNC_POLL_INTERVAL   seconds between polls (default 5)
   PEACOCK_SYNC_SERVER_TIMEOUT  seconds to wait for the server port (default 600)
+  PEACOCK_SYNC_KEEP_GAME=1     after the export, do not close the game; wait for you to close it
 
 Mods and private servers are against the game's licence terms: your decision, your risk.
 EOF
@@ -220,18 +221,48 @@ resolve_retail_for_wipe() {
 
 # ------------------------------------------------------------- processes ----
 
-game_running() {
-  if have pgrep; then
-    pgrep -f -- "$GAME_PATTERN" >/dev/null 2>&1
-    return
-  fi
-  local f
-  for f in /proc/[0-9]*/cmdline; do
-    [[ $f == "/proc/$$/cmdline" || $f == "/proc/$BASHPID/cmdline" ]] && continue
-    if tr '\0' ' ' <"$f" 2>/dev/null | grep -Eq -- "$GAME_PATTERN"; then return 0; fi
+signal_game() { # SIGNAL
+  local pid
+  for pid in $(game_pids); do
+    log "  signal $1 to pid $pid"
+    kill "-$1" "$pid" 2>/dev/null || true
   done
-  return 1
 }
+
+# Ask the game to quit, give it 30 seconds, then end what is left.
+close_game() {
+  local waited=0
+  log "closing the game (asking it to quit)"
+  signal_game TERM
+  while game_running && ((waited < 30)); do sleep 1; ((waited += 1)); done
+  if game_running; then
+    log "the game did not quit within 30s: ending it"
+    signal_game KILL
+    sleep 2
+  fi
+}
+
+# Prints the pids of the game's own processes: those whose program name (argv[0], or the kernel's short name)
+# is the game executable. A process that merely mentions the executable in its arguments (a shell, an editor,
+# a search) does not count; Steam's launch wrappers end by themselves once the game is gone.
+# PEACOCK_SYNC_GAME_PATTERN, if set, is matched against argv[0] instead.
+game_pids() {
+  local d pid arg0 comm
+  for d in /proc/[0-9]*; do
+    pid=${d#/proc/}
+    [[ $pid == "$$" || $pid == "$BASHPID" ]] && continue
+    arg0=$({ tr '\0' '\n' <"$d/cmdline" | head -n 1; } 2>/dev/null || true)   # a process may vanish while we look
+    comm=$(cat "$d/comm" 2>/dev/null || true)
+    if [[ -n ${PEACOCK_SYNC_GAME_PATTERN:-} ]]; then
+      [[ $arg0 =~ $GAME_PATTERN ]] && printf '%s\n' "$pid"
+    elif [[ $arg0 =~ (^|[\\/])HITMAN3\.exe$ || $comm == HITMAN3.exe ]]; then
+      printf '%s\n' "$pid"
+    fi
+  done
+  return 0
+}
+
+game_running() { [[ -n $(game_pids) ]]; }
 
 proc_starttime() { # field 22 of /proc/PID/stat (comm may contain spaces)
   local s
@@ -632,6 +663,29 @@ sys.exit(0 if v not in (None, "", False) else 1)' "$1" >/dev/null 2>&1
   fi
 }
 
+# Presses "Sync Now" for the owner: the transfer page only posts to this local address with the profile's id, and
+# the id is the name of the file Peacock writes once the game has connected. Until the game has connected in this
+# server session Peacock answers with an error ("connect to Peacock first"); then we simply try again next round.
+SYNC_ASKED=""
+try_sync() {
+  local f id resp
+  for f in "$PEACOCK_DIR"/userdata/users/*.json; do
+    [[ -f $f ]] || continue
+    id=$(basename -- "$f" .json)
+    [[ $id =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]] || continue
+    profile_is_synced "$f" && continue
+    resp=$(curl -sS -m 120 -X POST -H 'Content-Type: application/json' -d '{}' \
+      "http://localhost:$PORT/_wf/sync-progress?gv=h3&user=$id" 2>/dev/null || true)
+    if [[ $resp == *'"success":true'* ]]; then
+      log "transfer requested for profile $id: Peacock reports success"
+    elif [[ $SYNC_ASKED != *"$id"* ]]; then
+      SYNC_ASKED+=" $id"
+      log "profile $id found; Peacock is not ready to transfer yet (${resp:-no answer}). Retrying each round."
+    fi
+  done
+  return 0
+}
+
 find_synced_profile() { # prints the newest synced profile JSON, if any
   local dir=$PEACOCK_DIR/userdata/users f best=''
   [[ -d $dir ]] || return 1
@@ -682,11 +736,12 @@ $TAG   1. Open the SDK panel with the key left of 1 (the ~ / ^ key).
 $TAG   2. Enable the "OnlineTools" mod.
 $TAG   3. In OnlineTools choose "Old Patcher Settings".
 $TAG   4. Set the address to   localhost:$PORT   and apply.
-$TAG   5. Let the game connect to Peacock (reach the main menu). You may then close it.
-$TAG  In a browser:
-$TAG   6. Open   http://localhost:$PORT/ui/transfer
-$TAG   7. Choose HITMAN 3, your profile, "Sync Now", and confirm.
-$TAG  This script notices the synced profile by itself. Ctrl+C aborts and wipes.
+$TAG   5. Let the game connect to Peacock (reach the main menu). Leave it open.
+$TAG  That is all. As soon as the game has connected, this script asks Peacock for
+$TAG  the transfer itself, exports the profile, closes the game and wipes.
+$TAG  Only if nothing happens for a few minutes, do it by hand in a browser:
+$TAG   http://localhost:$PORT/ui/transfer  ->  HITMAN 3, your profile, "Sync Now".
+$TAG  Ctrl+C aborts and wipes.
 $TAG =========================================================
 
 EOF
@@ -742,14 +797,21 @@ do_extract() {
       fi
     fi
     server_pid_if_ours >/dev/null || die "the Peacock server is no longer running; see $SERVER_LOG"
+    try_sync
     ((ticks += 1))
     ((ticks % 12 == 0)) && log "still waiting for the sync ($((ticks * POLL))s) ..."
     sleep "$POLL"
   done
   log "PROFILE EXPORTED: $EXPORTED ($(wc -c <"$EXPORTED") bytes)"
 
+  # The profile is out, so the game has no further use here. Close it ourselves, so that the wipe never runs
+  # under a game that still has the mod loaded. PEACOCK_SYNC_KEEP_GAME=1 leaves closing to the owner.
   if game_running; then
-    log "please close the game now; waiting until no game process is left"
+    if [[ ${PEACOCK_SYNC_KEEP_GAME:-0} == 1 ]]; then
+      log "please close the game now; waiting until no game process is left"
+    else
+      close_game
+    fi
   fi
   while ((quiet < 2)); do
     if game_running; then quiet=0; else ((quiet += 1)); fi
