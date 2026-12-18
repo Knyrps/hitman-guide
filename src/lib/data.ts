@@ -109,6 +109,18 @@ const storyRank = (id: string) => {
   const i = STORY_ORDER.findIndex((l) => id === l || id.startsWith(l + '-'));
   return i < 0 ? STORY_ORDER.length : i;
 };
+// Which game a location came with (as the game's own campaign menu groups them) and what kind of content a unit is.
+const GAME_FROM = [['hawkes-bay', 'HITMAN 2'], ['dubai', 'HITMAN 3']] as const;
+// The tutorial location has two story missions; every other location has one, the unit named like the location.
+const STORY_UNITS = new Set(['ica-facility-freeform-training', 'ica-facility-the-final-test']);
+export function unitInfo(id: string) {
+  const rank = storyRank(id);
+  let game = 'HITMAN';
+  for (const [first, g] of GAME_FROM) if (rank >= STORY_ORDER.indexOf(first)) game = g;
+  const kind: 'story' | 'escalations' | 'extra' =
+    id.endsWith('-escalations') ? 'escalations' : id === STORY_ORDER[rank] || STORY_UNITS.has(id) ? 'story' : 'extra';
+  return { game, kind };
+}
 export function mapIds(): string[] {
   return fs.readdirSync(DATA, { withFileTypes: true })
     // A unit counts once all four of its files exist, so a half-written one does not break the build.

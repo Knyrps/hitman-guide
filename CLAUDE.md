@@ -163,6 +163,10 @@ Pick up here, in this order. His priorities when he stopped: markers and bugs fi
 
 The profile export script (`scripts/peacock-sync.sh`) works end to end on his machine (NixOS, Proton); its output matched the hand-made export exactly. The step that closes the game was fixed after his last run (Proton names the process `hitman3.exe` in lowercase) and has not yet run for real.
 
+## Agents in parallel
+
+Two maps may be worked on in parallel (his word, 2026-12-18 late evening; before that it was one). Still Opus for every agent. Agents sharing the checkout append to the shared files with small edits and do not build at the same time.
+
 ## Kill and move on when the run allows it
 
 Fastest clean-up when the run allows it (his rule, 2026-12-18): in a run that does not need Silent Assassin, Sniper Assassin, "kill only targets", "bodies not found" or any other condition a death or a found body would break, do not write "knock out and hide". Write the quickest way: shoot or otherwise kill the person and move on, and skip hiding unless a found body would break something this run still needs (a challenge condition, a scripted scene, a person who must stay calm for a later step). Being searched for is not a reason. Keep knock-outs only where the step needs the person alive (an outfit is the same either way) or the run's conditions forbid the kill; escalation level rules count as conditions. The status rail (kills, bodies, seen) must match.

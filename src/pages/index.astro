@@ -1,24 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
-import { mapIds, loadMap, url } from '../lib/data';
-const maps = mapIds().map((id) => loadMap(id));
+import { mapIds, loadMap, unitInfo, url } from '../lib/data';
+const maps = mapIds().map((id) => ({ ...loadMap(id), ...unitInfo(id) }));
 const open = (m: (typeof maps)[number]) => m.challenges.filter((c) => !m.state.done.includes(c.id)).length;
+const games = [...new Set(maps.map((m) => m.game))];
+const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
 ---
 <Base title="Maps">
   <h1>Mastery guide</h1>
   <p class="dim">Challenge routes per location. Pick a map.</p>
-  <table>
-    <thead><tr><th>Map</th><th>Mission</th><th>Mastery</th><th>XP still needed</th><th>Unfinished challenges</th></tr></thead>
-    <tbody>
-      {maps.map((m) => (
-        <tr>
-          <td><a href={url(`${m.id}/`)}><b>{m.meta.name}</b></a></td>
-          <td>{m.meta.mission}</td>
-          <td>{m.state.masteryLevel}/{m.meta.maxLevel} <span class="dim small">as of {m.asOf}</span></td>
-          <td>{m.xpNeeded.toLocaleString('en')}</td>
-          <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {m.challenges.length}</span></> : <span class="dim">all done</span>}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <p class="kindfilter">
+    {kinds.map(([k, label]) => <label><input type="checkbox" data-kind={k} checked /> {label}</label>)}
+  </p>
+  {games.map((g) => (
+    <section class="game">
+      <h2>{g}</h2>
+      <table>
+        <thead><tr><th>Map</th><th>Mission</th><th>Mastery</th><th>XP still needed</th><th>Unfinished challenges</th></tr></thead>
+        <tbody>
+          {maps.filter((m) => m.game === g).map((m) => (
+            <tr data-kind={m.kind}>
+              <td><a href={url(`${m.id}/`)}><b>{m.meta.name}</b></a></td>
+              <td>{m.meta.mission}</td>
+              <td>{m.state.masteryLevel}/{m.meta.maxLevel} <span class="dim small">as of {m.asOf}</span></td>
+              <td>{m.xpNeeded.toLocaleString('en')}</td>
+              <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {m.challenges.length}</span></> : <span class="dim">all done</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+  <script is:inline>
+    (() => {
+      const KEY = 'hitman-guide:kinds';
+      const boxes = [...document.querySelectorAll('.kindfilter input')];
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+      const apply = () => {
+        const on = Object.fromEntries(boxes.map((b) => [b.dataset.kind, b.checked]));
+        for (const tr of document.querySelectorAll('tr[data-kind]')) tr.hidden = !on[tr.dataset.kind];
+        // A game with nothing left to show loses its heading and table too.
+        for (const s of document.querySelectorAll('section.game')) s.hidden = !s.querySelector('tr[data-kind]:not([hidden])');
+        try { localStorage.setItem(KEY, JSON.stringify(on)); } catch {}
+      };
+      for (const b of boxes) { if (b.dataset.kind in saved) b.checked = saved[b.dataset.kind]; b.addEventListener('change', apply); }
+      apply();
+    })();
+  </script>
 </Base>
