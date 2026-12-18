@@ -70,10 +70,13 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     e.locations.push({ floor: n.level, x: pin.x, y: pin.y, ...(n.target ? { action: n.target } : {}), ...(notes.length ? { notes } : {}) });
   }
 
+  // Newer maps use a 1000 x 1000 plan; older ones give the corners of the plan in map coordinates.
+  const [tlLat, tlLng, brLat, brLng] = ['topLeftCoordinateLatitude', 'topLeftCoordinateLongitude', 'bottomRightCoordinateLatitude', 'bottomRightCoordinateLongitude'].map((k) => +mission[k]);
+  const bounds = Math.abs(tlLat) < 5000 ? [[Math.min(tlLat, brLat), Math.min(tlLng, brLng)], [Math.max(tlLat, brLat), Math.max(tlLng, brLng)]] : [[0, 0], [1000, 1000]];
   const out = {
     source: `https://www.hitmaps.com/games/${h.game}/${h.location}/${h.mission}`,
     floors, startFloor: mission.startingFloorNumber, tileType: mission.tileType,
-    bounds: [[0, 0], [1000, 1000]], center: [+mission.mapCenterLatitude, +mission.mapCenterLongitude],
+    bounds, center: [+mission.mapCenterLatitude, +mission.mapCenterLongitude],
     entities: Object.values(entities).sort((a, b) => a.id.localeCompare(b.id)), pins,
   };
   await fs.writeFile(`src/data/${map.id}/hitmaps.json`, JSON.stringify(out, null, 1));

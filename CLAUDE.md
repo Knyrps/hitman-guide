@@ -99,12 +99,17 @@ What his run confirmed, because the challenges popped: the early satellite blast
 
 ## Ambrose Island, Special Assignment "Mutiny Assignment": planned 2026-12-18, not played
 
-Lives in the app as its own unit `ambrose-island-mutiny` (same location, own challenges; location mastery is shared and already 20, so the plan has no XP goal).
+Lives in the app as its own unit `ambrose-island-mutiny` (same location, own challenges; location mastery is already 20, so the plan has no XP goal).
 
-- The challenge list in `challenges.yaml` is PROVISIONAL: no recording yet, the wiki has no list. Names come from HITMAPS notes and Hitman Forum posts; XP is unknown and left out. Replace it from his recording.
-- Run order deviates from the golden rules on purpose: Pacifist first (it unlocks the Madame Serafine's Hut start, which removes the treasure hunt from every later run), then Sniper Assassin before the suit-only run, because the sniper run tests the flag meeting and the gas tank that the suit-only run wants for Zui.
-- Open questions his play will answer: does the Sleeping Soup put Spoon to sleep; where the flag meeting happens and how long; whether the gas tank kill counts as an accident; whether voodoo kills count as accidents; whether kill challenges pop immediately in this mission.
+- The challenge list in `challenges.yaml` is PROVISIONAL (20 entries): no recording yet, the wiki has no challenge page. No source gives XP. Replace it from his recording.
+- The first version of the plan (pushed without a cross-check) was wrong in several places. Two agents then worked on it independently, one planning from scratch and one attacking the draft; their reports are summarised in the route's comments and sources. Main corrections: a fifth unique challenge "Master of Poppets" exists (all three targets by doll at the same moment); flag plus oil tank is the player-confirmed suit-only Silent Assassin route (Stockton's cigarette lights the puddle; he owns no wrench, so the valve is shot); Pacifist means no kills at all; the fake ring in the hole isolates Stockton; Zui and Spoon treat him as a trespasser in their huts in any outfit.
+- Run order: Pacifist first (the treasure hunt must be played once and it unlocks the Madame Serafine's Hut start), then suit-only Silent Assassin, Sniper Assassin, final sweep.
+- Still unverified, each marked in the route: lockpick on Farah's office and the Food Storage door, stash use from the Washed Up start, whether the soup sleep drops Spoon's piece, the whole sniper route (one viewer comment), the exact Master of Poppets condition, cannon aiming.
 - The Elusive Target version "The Mutiny" runs until 2026-12-24; starting it unlocks The Buccaneer Suit with Gloves.
+
+## Whittleton Creek: in progress 2026-12-18
+
+Recording read: 27 of 94 challenges open on "Another Life" (list in `player.yaml`), all classics done there, mastery 20. Map data imported (`src/data/whittleton-creek/`, `map.yaml.wip` until entities and route exist; rename to `map.yaml` to activate). Older HITMAPS maps use plan corners instead of a 1000-unit plan; the importer and `map.ts` handle both. Agent reports for the main mission, the five escalations and "A Bitter Pill" are in the session scratchpad and have to be merged into the route.
 
 ## Other standing preferences
 
@@ -127,4 +132,6 @@ Lives in the app as its own unit `ambrose-island-mutiny` (same location, own cha
 - Use real in-game map names only; never invent area names.
 - Mark anything not confirmed by a source as unverified, and cite sources.
 - He supplies a challenge-screen recording for every map; wait for a map's recording before adding it. Whittleton Creek's arrived 2026-12-18 (main mission done by him; he says the location has no side missions for him, only escalations, which may be planned too).
+- Side content (escalations, Special Assignments, bonus missions) on any location: assume he has done none of it unless he says otherwise, and research it from the sources; no recording is needed for it (his rule, 2026-12-18).
+- Cross-checking (his request, 2026-12-18): before a map's plan goes in, have independent agents work on it with different biases (a planner who has not seen the draft, a fact-checker who attacks it) and settle the disagreements as lead.
 - Every mention of an item, place, person, disguise, challenge or save in guide text must be a `[[type/slug]]` reference. `npm run check` enforces this.

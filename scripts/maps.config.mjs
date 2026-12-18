@@ -8,4 +8,8 @@ export default [
     id: 'ambrose-island-mutiny',
     hitmaps: { game: 'hitman2', location: 'ambrose-island', mission: 'mutiny-assignment', variant: 'Standard' },
   },
+  {
+    id: 'whittleton-creek',
+    hitmaps: { game: 'hitman2', location: 'whittleton-creek', mission: 'another-life', variant: 'Professional' },
+  },
 ];

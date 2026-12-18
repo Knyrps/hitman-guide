@@ -16,8 +16,12 @@ export async function initMap(root: HTMLElement) {
   const data: Pins = await (await fetch(root.dataset.pins!)).json();
   const css = getComputedStyle(document.documentElement);
   const color = (t: string) => css.getPropertyValue(`--c-${t}`).trim() || '#fff';
+  // Plans come in different scales (1000 units across, or about 200 on older maps). Zoom levels shift with the scale.
+  const [[b0, b1], [b2, b3]] = data.bounds;
+  const zo = Math.log2(1000 / (b2 - b0)), padY = (b2 - b0) * 0.2, padX = (b3 - b1) * 0.2;
   const map = L.map(root.querySelector('.canvas') as HTMLElement, {
-    crs: L.CRS.Simple, minZoom: 0, maxZoom: 5, zoomSnap: 0.25, attributionControl: false, maxBounds: [[-200, -200], [1200, 1200]],
+    crs: L.CRS.Simple, minZoom: zo, maxZoom: 5 + zo, zoomSnap: 0.25, attributionControl: false,
+    maxBounds: [[b0 - padY, b1 - padX], [b2 + padY, b3 + padX]],
   });
   const overlays = data.floors.map((_, i) => L.imageOverlay(data.tiles[i], data.bounds));
   const layer = L.layerGroup().addTo(map);
@@ -100,8 +104,8 @@ export async function initMap(root: HTMLElement) {
     }
   }
 
-  function fitPts(pts: [number, number][], maxZoom = 3) {
-    if (pts.length === 1) map.setView(pts[0], Math.max(Math.min(map.getZoom(), 3.5), 2.5));
+  function fitPts(pts: [number, number][], maxZoom = 3 + zo) {
+    if (pts.length === 1) map.setView(pts[0], Math.max(Math.min(map.getZoom(), 3.5 + zo), 2.5 + zo));
     else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom });
   }
 
@@ -117,7 +121,8 @@ export async function initMap(root: HTMLElement) {
     return true;
   }
 
-  map.fitBounds([[300, 300], [640, 640]]);
+  const all = data.entities.flatMap((e) => e.locs.map((l) => [l[2], l[1]] as [number, number]));
+  map.fitBounds(all.length ? L.latLngBounds(all).pad(0.05) : data.bounds);
   draw();
   return {
     focus,
