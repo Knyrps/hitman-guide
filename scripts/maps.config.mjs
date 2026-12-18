@@ -116,4 +116,13 @@ export default [
     id: 'bangkok-escalations',
     hitmaps: { game: 'hitman', location: 'bangkok', mission: 'club-27', variant: 'Professional' },
   },
+  {
+    id: 'colorado',
+    hitmaps: { game: 'hitman', location: 'colorado', mission: 'freedom-fighters', variant: 'Professional' },
+  },
+  {
+    // The Farley Crescendo plays on the map of Freedom Fighters, so it shares its HITMAPS mission.
+    id: 'colorado-escalations',
+    hitmaps: { game: 'hitman', location: 'colorado', mission: 'freedom-fighters', variant: 'Professional' },
+  },
 ];
