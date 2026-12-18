@@ -36,7 +36,7 @@ export const GET = ({ params }: { params: { map: string } }) => {
         at: l.atId ?? null, aimAt: l.aimId ?? null, load: l.load ?? null, save: l.save ?? null, quickSlot: l.quickSlot ?? null,
         loadName: l.load ? m.entities.get(`save/${l.load}`)!.name : null, saveName: l.save ? m.entities.get(`save/${l.save}`)!.name : null,
         status: STATUS_KEYS.filter((k) => l.now[k] && l.now[k] !== 'none').map((k) => ({ key: k, state: l.now[k] === 'ok' || l.now[k] === 'no' ? l.now[k] : 'must', html: l.now[k] === 'ok' || l.now[k] === 'no' ? '' : render(m, l.now[k]) })),
-        refs: legRefs(l).filter(pinned),
+        refs: legRefs(l).filter(pinned), marks: l.marks,
       })),
     })),
   }));

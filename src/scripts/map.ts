@@ -5,7 +5,7 @@ import L from 'leaflet';
 type Loc = [number, number, number, string, (string | null)?];
 type Ent = { id: string; name: string; type: string; icon: string | null; locs: Loc[] };
 type Pt = { floor: number; x: number; y: number };
-export type Leg = { key: string; n: number; do: string; earns: string[]; point: Pt | null; from: Pt | null; aim: Pt | null; at: string | null; aimAt: string | null; load: string | null; save: string | null; loadName: string | null; saveName: string | null; quickSlot: number | null; refs: string[]; status: { key: string; state: 'ok' | 'no' | 'must'; html: string }[] };
+export type Leg = { key: string; n: number; do: string; earns: string[]; point: Pt | null; from: Pt | null; aim: Pt | null; at: string | null; aimAt: string | null; load: string | null; save: string | null; loadName: string | null; saveName: string | null; quickSlot: number | null; refs: string[]; marks: string[]; status: { key: string; state: 'ok' | 'no' | 'must'; html: string }[] };
 export type Run = { id: string; title: string; scope: string; refs: string[]; legs: Leg[]; saves: { id: string; slot: number; label: string; lastLoad: number; captures: string }[] };
 type Pins = {
   floors: number[]; startFloor: number; bounds: [[number, number], [number, number]]; tiles: string[];
@@ -74,12 +74,14 @@ export async function initMap(root: HTMLElement) {
     for (const e of data.entities) {
       const isHot = hot.has(e.id);
       if (!visible.has(e.id) && !isHot) continue;
-      for (const [f, x, y, note] of e.locs) {
+      for (const [i, [f, x, y, note]] of e.locs.entries()) {
         const here = f === floor;
+        // Marked = one of the places this step is about. Everything else the text mentions keeps a small pin.
+        const marked = !!leg && (leg.marks.includes(e.id) || leg.marks.includes(`${e.id}#${i}`));
         // The destination and aim of the current leg are drawn by drawLeg at their exact location.
         if (leg && (e.id === leg.at || e.id === leg.aimAt)) continue;
         if (!here && !(isHot || visible.size <= 60)) continue;
-        const m = L.marker([y, x], { icon: pin(e.icon, e.type, (here ? '' : 'ghost ') + (isHot ? 'hot ' : '') + (leg ? 'ref' : ''), leg && !here ? f : undefined), zIndexOffset: isHot ? 400 : leg ? 200 : 0 }).addTo(layer);
+        const m = L.marker([y, x], { icon: pin(e.icon, e.type, (here ? '' : 'ghost ') + (isHot ? 'hot ' : '') + (marked ? 'ref' : ''), marked && !here ? f : undefined), zIndexOffset: isHot ? 400 : marked ? 300 : 0 }).addTo(layer);
         m.bindTooltip(tip(e.name, note, here ? undefined : f), { className: 'hgtip', direction: 'top' });
         m.on('click', () => { if (here) root.dispatchEvent(new CustomEvent('hg:pin', { detail: e.id })); else { floor = f; draw(); } });
       }
@@ -145,9 +147,11 @@ export async function initMap(root: HTMLElement) {
       if (l.point) pts.push([l.point.y, l.point.x]);
       if (l.from && l.point && l.from.floor === l.point.floor) pts.push([l.from.y, l.from.x]);
       if (l.aim) pts.push([l.aim.y, l.aim.x]);
-      // A step that names several places (five tapes, six mole holes) shows them all, whatever floor they are on.
-      const named = l.refs.flatMap((id) => (id === l.at || id === l.aimAt ? [] : (byId.get(id)?.locs ?? []).map((q) => [q[2], q[1]] as [number, number])));
-      if (named.length <= 14) pts.push(...named);
+      // A step about several places (five tapes, six mole holes) shows all of them, whatever floor they are on.
+      for (const k of l.marks) {
+        const [id, n] = k.split('#'); const locs = byId.get(id)?.locs ?? [];
+        for (const q of n === undefined ? locs : locs.slice(+n, +n + 1)) pts.push([q[2], q[1]]);
+      }
       fitPts(pts, 3.5);
       map.invalidateSize();
       if (cap) {

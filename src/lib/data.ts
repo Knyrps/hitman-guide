@@ -51,6 +51,10 @@ const Status = z.object({
 }).partial().strict();
 const Leg = z.object({
   id: z.string(), do: z.string(), text: z.string().default(''), at: z.string().regex(AT).optional(), aim: z.string().regex(AT).optional(),
+  // The places this one step is about, when there are several (five tapes, six mole holes): entity ids, or "id#n" for
+  // one of an entity's locations. Only these and the destination are highlighted on the map; other places the text
+  // merely mentions stay small.
+  marks: z.array(z.string().regex(AT)).default([]),
   earns: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
   note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
   status: Status.optional(),
@@ -320,7 +324,7 @@ export function routeTexts(map: GuideMap) {
 }
 /** Every entity a leg touches: its destination, its aim, the saves it makes or loads, and the refs in its text. */
 export function legRefs(leg: ResolvedLeg) {
-  return [...new Set([leg.atId, leg.aimId, leg.save && `save/${leg.save}`, leg.load && `save/${leg.load}`,
+  return [...new Set([leg.atId, leg.aimId, ...leg.marks.map((k) => k.split('#')[0]), leg.save && `save/${leg.save}`, leg.load && `save/${leg.load}`,
     ...refsIn([leg.text, leg.note, leg.unverified].join(' '))].filter(Boolean) as string[])];
 }
 export const legTitle = (map: GuideMap, key: string) => {
