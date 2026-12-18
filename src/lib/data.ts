@@ -107,7 +107,8 @@ const storyRank = (id: string) => {
 };
 export function mapIds(): string[] {
   return fs.readdirSync(DATA, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && exists(`${d.name}/map.yaml`)).map((d) => d.name)
+    // A unit counts once all four of its files exist, so a half-written one does not break the build.
+    .filter((d) => d.isDirectory() && ['map', 'entities', 'challenges', 'route'].every((f) => exists(`${d.name}/${f}.yaml`))).map((d) => d.name)
     .sort((x, y) => storyRank(x) - storyRank(y) || +x.endsWith('-escalations') - +y.endsWith('-escalations') || x.localeCompare(y));
 }
 

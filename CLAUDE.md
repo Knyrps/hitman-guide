@@ -119,7 +119,7 @@ Built from two independent agent passes (planner without a draft, fact-checker a
 
 Side content, IN THE APP since 2026-12-18 as two more units: `whittleton-creek-bitter-pill` (three runs, 21 challenges; XP given only where two sources agree) and `whittleton-creek-escalations` (one run per escalation, legs grouped by level, no saves anywhere). Escalation units reuse the main mission's map data under their own id. Background: five escalations (The McCallister Ransack, The Batty Tranquility, The Nolan Disinfection, The Covert Dispersal, The O'Leary Conflagration; the "CLEARY COMPL" tile in his recording was the O'Leary one, his correction) and the Special Assignment "A Bitter Pill" (21 challenges). Escalations cannot be saved in, give one 4,000 XP feat each, and count toward the cross-map "Escalation Track 2" tiers, which do unlock items. Reports: session scratchpad `debate/whittleton-side.md`.
 
-Technical: older HITMAPS maps give plan corners instead of a 1000-unit plan; the importer writes real bounds and `map.ts` shifts its zoom levels by the plan scale.
+Technical: the floor plan's place in map coordinates is HITMAPS' `boundingBoxTopLeft`/`boundingBoxBottomRight`. Until 2026-12-18 the importer used `topLeftCoordinate`/`bottomRightCoordinate` (the pan limits), which put the plan in the wrong place under the pins on every map except Ambrose: on Mumbai half the pins sat in the water, on Sgail all of them on empty black, and nobody noticed until he looked (the earlier "looks aligned" check on Whittleton was by eye and wrong). After importing a map, verify alignment objectively: render each floor's SVG and count how many of that floor's pins land on a drawn pixel (script `score.cjs` in the session scratchpad did this); nearly all must. `map.ts` derives its zoom shift from how far the pins spread.
 
 ## Queue (recordings read by agents on 2026-12-18, nothing in the app yet)
 
@@ -169,6 +169,7 @@ He ran Peacock's "Progress Transfer" once and uploaded the resulting profile JSO
 - A free gear slot: judge per run what helps that run most. Rank the lockpick above coins: NPCs can be distracted with almost anything lying around, a locked door cannot be opened with it (his correction, 2026-12-17). Still no automatic default; if a run truly has no door to open, pick what it needs.
 - Agency pickups and stashes can sit behind locked doors. Before planning a pickup, look for HITMAPS locked-door pins right next to it and plan how the door gets opened. On Ambrose the Food Storage pickup (and the durian beside it) is in a locked room: Village Master Key, Cook's Key, or a lockpick.
 
+- Map markers: no marker is better than a wrong one (his rule, 2026-12-18; he found the Mumbai Holy Man pinned in the water although he roams the slums). Pin a step or an entity only where a source gives the place (a HITMAPS node, or a position a guide names that maps onto one). A person who roams, a spot nobody documents, or "somewhere in this district" gets NO pin: leave `at`/`pin` out and say in the text where to look. Never use an area's centre point as a stand-in for a thing inside that area.
 - Icons: one generic icon per link type. Never a separate symbol per item.
 - Use real in-game map names only; never invent area names.
 - Mark anything not confirmed by a source as unverified, and cite sources.

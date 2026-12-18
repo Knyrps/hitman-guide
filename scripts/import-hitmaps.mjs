@@ -71,9 +71,12 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     e.locations.push({ floor: n.level, x: pin.x, y: pin.y, ...(n.target ? { action: n.target } : {}), ...(notes.length ? { notes } : {}) });
   }
 
-  // Newer maps use a 1000 x 1000 plan; older ones give the corners of the plan in map coordinates.
-  const [tlLat, tlLng, brLat, brLng] = ['topLeftCoordinateLatitude', 'topLeftCoordinateLongitude', 'bottomRightCoordinateLatitude', 'bottomRightCoordinateLongitude'].map((k) => +mission[k]);
-  const bounds = Math.abs(tlLat) < 5000 ? [[Math.min(tlLat, brLat), Math.min(tlLng, brLng)], [Math.max(tlLat, brLat), Math.max(tlLng, brLng)]] : [[0, 0], [1000, 1000]];
+  // Where the floor plan sits in map coordinates. HITMAPS gives this as the image's bounding box. (The other pair,
+  // topLeftCoordinate/bottomRightCoordinate, is only the area the viewer may pan in: using it stretches the plan
+  // under the pins, which is how every older map ended up offset until 2026-12-18.)
+  const box = ['boundingBoxTopLeftLatitude', 'boundingBoxTopLeftLongitude', 'boundingBoxBottomRightLatitude', 'boundingBoxBottomRightLongitude'].map((k) => parseFloat(mission[k]));
+  if (box.some((v) => !Number.isFinite(v))) throw new Error(`${map.id}: HITMAPS gives no bounding box for the floor plan`);
+  const bounds = [[Math.min(box[0], box[2]), Math.min(box[1], box[3])], [Math.max(box[0], box[2]), Math.max(box[1], box[3])]];
   const out = {
     source: `https://www.hitmaps.com/games/${h.game}/${h.location}/${h.mission}`,
     floors, startFloor: mission.startingFloorNumber, tileType: mission.tileType,

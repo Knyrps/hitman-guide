@@ -16,9 +16,13 @@ export async function initMap(root: HTMLElement) {
   const data: Pins = await (await fetch(root.dataset.pins!)).json();
   const css = getComputedStyle(document.documentElement);
   const color = (t: string) => css.getPropertyValue(`--c-${t}`).trim() || '#fff';
-  // Plans come in different scales (1000 units across, or about 200 on older maps). Zoom levels shift with the scale.
+  // Plans come in different scales (1000 units across, or about 200 on older maps).
   const [[b0, b1], [b2, b3]] = data.bounds;
-  const zo = Math.log2(1000 / (b2 - b0)), padY = (b2 - b0) * 0.2, padX = (b3 - b1) * 0.2;
+  // The zoom shift follows how far the pins spread, not the size of the plan image: on some maps the image is much
+  // larger than the playable area. Ambrose Island (pins about 300 units apart) is the reference with a shift of 0.
+  const lats = data.entities.flatMap((e) => e.locs.map((l) => l[2])), lngs = data.entities.flatMap((e) => e.locs.map((l) => l[1]));
+  const spread = lats.length ? Math.max(Math.max(...lats) - Math.min(...lats), Math.max(...lngs) - Math.min(...lngs)) : b2 - b0;
+  const zo = Math.log2(300 / Math.max(spread, 1)), padY = (b2 - b0) * 0.2, padX = (b3 - b1) * 0.2;
   const map = L.map(root.querySelector('.canvas') as HTMLElement, {
     crs: L.CRS.Simple, minZoom: zo, maxZoom: 5 + zo, zoomSnap: 0.25, attributionControl: false,
     maxBounds: [[b0 - padY, b1 - padX], [b2 + padY, b3 + padX]],
