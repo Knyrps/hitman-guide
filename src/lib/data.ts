@@ -147,13 +147,28 @@ export function loadMap(id: string) {
 
   // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
   for (const run of route.runs) {
-    if (run.saves.length > FIXED_SLOTS) fail(`${run.id}: ${run.saves.length} fixed saves, but only slots 1 to ${FIXED_SLOTS} are reserved for them`);
-    run.saves.forEach((sv, i) => {
+    // Slot assignment. Each fixed save gets a slot of its own as long as there are unused ones. Only when a run has
+    // more fixed saves than slots is a slot reused, and then only one whose save is spent: its last load lies before
+    // the new save is made. A save that nothing loads (a safety net), or that another run loads, never counts as spent.
+    const madeAt = (id: string) => run.legs.findIndex((l) => l.save === id);
+    const lastLoad = (id: string) => {
+      const elsewhere = route.runs.some((o) => o !== run && o.legs.some((l) => l.load === id));
+      const idx = run.legs.map((l, i) => (l.load === id ? i : -1)).filter((i) => i >= 0);
+      return elsewhere || !idx.length ? Infinity : Math.max(...idx);
+    };
+    const holder: (string | null)[] = Array(FIXED_SLOTS).fill(null);
+    const ordered = [...run.saves].sort((a, b) => madeAt(a.id) - madeAt(b.id));
+    for (const sv of ordered) {
+      if (madeAt(sv.id) < 0) fail(`${run.id}: save ${sv.id} is declared but no leg makes it`);
+      let slot = holder.indexOf(null);
+      if (slot < 0) slot = holder.findIndex((h) => lastLoad(h!) < madeAt(sv.id));
+      if (slot < 0) fail(`${run.id}: no free slot for save ${sv.id}. All ${FIXED_SLOTS} fixed slots still hold a save that is loaded later or is a safety net.`);
+      holder[slot] = sv.id;
       entities.set(`save/${sv.id}`, {
-        id: `save/${sv.id}`, type: 'save', name: `Slot ${i + 1} (${sv.name})`, aliases: [sv.name], kind: run.title.split(':')[0],
-        summary: sv.captures, locations: [], save: { slot: i + 1, label: sv.name, captures: sv.captures, run: run.title, loadedBy: [] },
+        id: `save/${sv.id}`, type: 'save', name: `Slot ${slot + 1} (${sv.name})`, aliases: [sv.name], kind: run.title.split(':')[0],
+        summary: sv.captures, locations: [], save: { slot: slot + 1, label: sv.name, captures: sv.captures, run: run.title, loadedBy: [] },
       });
-    });
+    }
   }
 
   // Resolve every leg to a point on the map. "#n" picks a location; otherwise the one nearest the previous leg.

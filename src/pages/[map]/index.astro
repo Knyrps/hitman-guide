@@ -381,13 +381,16 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
           bar.append(b);
         };
         for (let n = 1; n <= 3; n++) {
-          const sv = r.saves.find((s) => s.slot === n);
-          if (!sv) { box(n, 'not used', 'in this run', 'off', `Slot ${n} is not used in this run.`, null); continue; }
-          const made = r.legs.findIndex((l) => l.save === sv.id);
+          // A slot can hold more than one save over a run (reused once the earlier one is spent): show the one that
+          // is in it at this step, or the next one that will be.
+          const here = r.saves.filter((s) => s.slot === n).map((s) => ({ s, made: r.legs.findIndex((l) => l.save === s.id) })).sort((a, b) => a.made - b.made);
+          if (!here.length) { box(n, 'not used', 'in this run', 'off', `Slot ${n} is not used in this run.`, null); continue; }
+          const { s: sv, made } = [...here].reverse().find((h) => h.made <= st.leg) ?? here[0];
           const now = cur.save === sv.id ? 'savenow' : cur.load === sv.id ? 'loadnow' : '';
           const filled = made >= 0 && made <= st.leg;
-          box(n, sv.label, now === 'savenow' ? 'save here now' : now === 'loadnow' ? 'load this now' : filled ? `since step ${made + 1}` : `free until step ${made + 1}`,
-            `${filled ? 'filled' : 'empty'} ${now}`, sv.captures, made >= 0 ? made : null);
+          const spent = filled && !now && sv.lastLoad >= 0 && st.leg > sv.lastLoad;
+          box(n, sv.label, now === 'savenow' ? 'save here now' : now === 'loadnow' ? 'load this now' : spent ? 'no longer needed' : filled ? `since step ${made + 1}` : `free until step ${made + 1}`,
+            `${spent ? 'spent' : filled ? 'filled' : 'empty'} ${now}`, sv.captures + (spent ? ' Nothing loads it any more, so this slot may be overwritten.' : ''), made >= 0 ? made : null);
         }
         for (const n of [4, 5]) {
           let last = -1;
