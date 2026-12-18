@@ -232,13 +232,16 @@ signal_game() { # SIGNAL
 # Ask the game to quit, give it 30 seconds, then end what is left.
 close_game() {
   local waited=0
-  log "closing the game (asking it to quit)"
+  log "closing the game (asking it to quit); game processes found: $(game_pids | tr '\n' ' ')"
   signal_game TERM
   while game_running && ((waited < 30)); do sleep 1; ((waited += 1)); done
   if game_running; then
     log "the game did not quit within 30s: ending it"
     signal_game KILL
     sleep 2
+  fi
+  if game_running; then
+    warn "the game is STILL running (pids: $(game_pids | tr '\n' ' ')). Close it by hand; waiting."
   fi
 }
 
@@ -247,16 +250,25 @@ close_game() {
 # a search) does not count; Steam's launch wrappers end by themselves once the game is gone.
 # PEACOCK_SYNC_GAME_PATTERN, if set, is matched against argv[0] instead.
 game_pids() {
-  local d pid arg0 comm
+  local d pid arg0 comm exe all
   for d in /proc/[0-9]*; do
     pid=${d#/proc/}
     [[ $pid == "$$" || $pid == "$BASHPID" ]] && continue
     arg0=$({ tr '\0' '\n' <"$d/cmdline" | head -n 1; } 2>/dev/null || true)   # a process may vanish while we look
     comm=$(cat "$d/comm" 2>/dev/null || true)
     if [[ -n ${PEACOCK_SYNC_GAME_PATTERN:-} ]]; then
-      [[ $arg0 =~ $GAME_PATTERN ]] && printf '%s\n' "$pid"
-    elif [[ $arg0 =~ (^|[\\/])HITMAN3\.exe$ || $comm == HITMAN3.exe ]]; then
-      printf '%s\n' "$pid"
+      if [[ $arg0 =~ $GAME_PATTERN ]]; then printf '%s\n' "$pid"; fi
+      continue
+    fi
+    # 1. The program name is the game executable. Under Wine/Proton argv[0] may also hold the arguments.
+    if [[ ${arg0,,} =~ (^|[\\/])hitman3\.exe($|[[:space:]]) || ${comm,,} == hitman3.exe ]]; then
+      printf '%s\n' "$pid"; continue
+    fi
+    # 2. A Wine process (by its real binary) that was started for the game executable.
+    exe=$(readlink "$d/exe" 2>/dev/null || true); exe=${exe##*/}
+    if [[ $exe == wine* || $exe == proton* ]]; then
+      all=$({ tr '\0' ' ' <"$d/cmdline"; } 2>/dev/null || true)
+      if [[ ${all,,} =~ (^|[\\/[:space:]])hitman3\.exe ]]; then printf '%s\n' "$pid"; fi
     fi
   done
   return 0
@@ -806,6 +818,11 @@ do_extract() {
 
   # The profile is out, so the game has no further use here. Close it ourselves, so that the wipe never runs
   # under a game that still has the mod loaded. PEACOCK_SYNC_KEEP_GAME=1 leaves closing to the owner.
+  if ! game_running; then
+    warn "no game process found. If the game is still open, this script cannot see it: close it by hand NOW,"
+    warn "before the wipe below removes the mod files it has loaded. Waiting 15 seconds."
+    sleep 15
+  fi
   if game_running; then
     if [[ ${PEACOCK_SYNC_KEEP_GAME:-0} == 1 ]]; then
       log "please close the game now; waiting until no game process is left"
