@@ -24,4 +24,9 @@ export default [
     id: 'whittleton-creek-bitter-pill',
     hitmaps: { game: 'hitman2', location: 'whittleton-creek', mission: 'a-bitter-pill', variant: 'Professional' },
   },
+  {
+    // The five escalations play on the Another Life map, so they share its HITMAPS mission.
+    id: 'whittleton-creek-escalations',
+    hitmaps: { game: 'hitman2', location: 'whittleton-creek', mission: 'another-life', variant: 'Professional' },
+  },
 ];

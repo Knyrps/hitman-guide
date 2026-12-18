@@ -1,0 +1,72 @@
+# Whittleton Creek, Special Assignment "A Bitter Pill". Objects, items, starts, pickups and exits come from HITMAPS.
+# HITMAPS has no area pins for this mission, so the areas below carry the coordinates of the same areas on the
+# Another Life map (same plan, same bounds). People, outfits and his own gear are added by hand.
+# Sources: Hitman wiki (A Bitter Pill, its walkthrough and challenge pages), HITMAPS notes, ludo.guide parts 578 to 581.
+- { id: target/galen-vholes, type: target, name: Galen Vholes, wiki: Galen Vholes, aliases: [Vholes],
+    locations: [{ floor: 1, x: 107.6, y: -123.2 }],
+    summary: "The only target. Runs his clinic in the old Schmidt house. Starts upstairs, answers the front door when the sheriff rings, lets the deputies in, phones on the back porch and looks out of his window toward the tree house. In a lockdown he goes down to the basement and stands outside the vault." }
+
+- { id: npc/mailman, type: npc, name: Dale Anderson, wiki: Dale Anderson, aliases: [mailman],
+    locations: [{ floor: 0, x: 50.75, y: -41.16 }],
+    summary: "The mailman. Starts at the end of Mapletree Ln. by the road work and walks his round; on it he goes up to the front door of the West house. He has an appointment with Vholes once the round is done." }
+- { id: npc/clinic-aide, type: npc, name: Clinic Aide, locations: [{ floor: 0, x: 115.78, y: -129.25 }],
+    summary: "Two of them, plain clothes, in fact armed guards. One mops the ground floor, one is outside at the front and later sits on the couch in the consultation office. Both carry the house key. Only they come to look when the security system is switched off." }
+- { id: npc/sheriff-masterson, type: npc, name: Sheriff Masterson, locations: [{ floor: 0, x: 119.28, y: -126.88 }],
+    summary: "Rings Vholes' doorbell early in the mission; Vholes then lets the police into the house. Later he comes into the office for water." }
+- { id: npc/deputies, type: npc, name: Deputies, locations: [{ floor: 0, x: 121.5, y: -127.5 }],
+    summary: "Four stand outside the house at the start. Once Vholes has let them in, two stand at the top of the stairs and one wanders the back yard near the basement door. They do not react to the security system." }
+- { id: npc/vholes-gardeners, type: npc, name: Vholes' gardeners, locations: [{ floor: 0, x: 99.5, y: -124.5 }],
+    summary: "Two gardeners work on his property and carry the Public Shed Key. Vholes will likely notice their bodies from his window." }
+
+- { id: disguise/mailman, type: disguise, name: Mailman, wiki: Mailman (outfit), locations: [{ floor: 0, x: 59.78, y: -67.56 }],
+    summary: "Worn by Dale Anderson. Needed for the consultation. No enforcers at Vholes' house." }
+- { id: disguise/gardener, type: disguise, name: Gardener, wiki: Gardener (outfit), pin: start/suburb-sign,
+    summary: "The outfit of the Suburb Sign start. Allowed in Vholes' back yard, with no enforcers there." }
+- { id: disguise/police-deputy, type: disguise, name: Police Deputy, wiki: Police Deputy (outfit), locations: [{ floor: 0, x: 100.5, y: -129.5 }],
+    summary: "Counts for I Am the Law. It fools only Vholes: the other three deputies and the sheriff see through it." }
+- { id: disguise/sheriff-masterson, type: disguise, name: Sheriff Masterson, wiki: Sheriff Masterson (outfit), locations: [{ floor: 0, x: 119.28, y: -126.88 }],
+    summary: "The sheriff's uniform. Counts for I Am the Law as well." }
+
+- { id: area/schmidt-property, type: area, name: Schmidt Property, kind: Area, icon: area,
+    locations: [{ floor: -1, x: 111, y: -125.44 }, { floor: 0, x: 111.38, y: -125.75 }, { floor: 1, x: 112.38, y: -125.13 }, { floor: 2, x: 111, y: -124.81 }],
+    summary: "The house that is for sale in Another Life. Here it is Vholes' home and clinic, with a laser grid around it and no cameras." }
+- { id: area/vault, type: area, name: Vault, kind: Area, icon: area, locations: [{ floor: -1, x: 101.13, y: -124.59 }],
+    summary: "In Vholes' basement. Its door has a keycard reader; the fusebox of the security system is inside." }
+- { id: area/west-property, type: area, name: West Property, kind: Area, icon: area, locations: [{ floor: 0, x: 67.16, y: -66.66 }],
+    summary: "Helen West's house. The mailman walks up to its front door on his round." }
+- { id: area/janus-property, type: area, name: Janus Property, kind: Area, icon: area, locations: [{ floor: 0, x: 66.81, y: -91.13 }],
+    summary: "Cameras outside and inside. No run here goes onto it." }
+- { id: area/cassidy-property, type: area, name: Cassidy Property, kind: Area, icon: area, locations: [{ floor: 0, x: 153.16, y: -83.13 }],
+    summary: "Cameras outside and inside. No run here goes onto it." }
+- { id: area/muffin-stand, type: area, name: Muffin Stand, kind: Area, icon: area, locations: [{ floor: 0, x: 110.56, y: -57.88 }],
+    summary: "On the street between the bus stop and the houses. The Bench pickup is beside it." }
+
+- { id: poi/tree-house, type: poi, name: Tree house, locations: [{ floor: 1, x: 94.91, y: -120.22 }],
+    summary: "In Vholes' garden, reached by a ladder. He can be seen at his window from here. The agency pickup it holds in Another Life does not exist in this mission." }
+- { id: poi/consultation-office, type: poi, name: Consultation office, locations: [{ floor: 1, x: 107.6, y: -123.7 }],
+    summary: "The upstairs bedroom turned into Vholes' office: desk with the stethoscope, the chair for the patient, the pen, and the water cooler by one of its doors." }
+- { id: poi/upstairs-bathroom, type: poi, name: Upstairs bathroom, locations: [{ floor: 1, x: 116.8, y: -130.75 }],
+    summary: "On the upper floor of Vholes' house. Where he goes to throw up; a drainpipe outside leads up to it." }
+
+- { id: object/fusebox, summary: "In the vault in Vholes' basement. Switching it off turns off the laser grid and completes Cellar Door. Suspicious in any outfit; an aide comes to switch it back on." }
+- { id: object/water-cooler, summary: "By a door of the consultation office. Shot or opened with a screwdriver it leaks a puddle of Atlantide water." }
+- { id: object/wire-plug, summary: "The power socket on the floor beside the water cooler. Shot or opened with a screwdriver it electrifies the puddle." }
+- { id: object/gasoline-drum, summary: "The red barrel behind Vholes' house. Punctured with a screwdriver or shot, it leaks a puddle that burns when shot." }
+- { id: object/pen, summary: "In the consultation office. The kill prompt appears when Vholes stands in front of you while you sit in the patient's chair." }
+- { id: object/be-part-of-the-meeting, summary: "The patient's chair in the consultation office. Sitting down as the Mailman completes Second Opinion." }
+- { id: object/mailbox, summary: "The one in front of Vholes' house draws him out once he has answered the door to the sheriff, if it holds any item." }
+- { id: object/vacuum-cleaner, summary: "One stands on the upper floor of Vholes' house, left of the stairs. Switched on, it pulls the aide out of the office." }
+- { id: object/doorbell, summary: "Every house has one. As the Mailman, ringing Vholes' bell brings him to the door for your appointment." }
+- { id: item/vault-keycard, summary: "On the table by the stairs on the ground floor of Vholes' house. Opens the vault door." }
+- { id: item/stethoscope, summary: "On the desk in the consultation office. A garrote: the wiki calls it a Fiber Wire variant." }
+- { id: item/newspaper, summary: "Several lie around the streets. Any item in Vholes' mailbox draws him out; a newspaper is the harmless choice." }
+
+- { id: item/ica19-chrome, type: item, name: ICA19 Chrome, wiki: ICA19 Chrome, summary: "Your silenced pistol." }
+- { id: item/ica-briefcase, type: item, name: ICA Briefcase, wiki: ICA Briefcase, summary: "Your own briefcase. Thrown, it knocks a person out without killing. It fills your hands." }
+- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick Mk III, summary: "Your lockpick. Every locked door of Vholes' house otherwise needs the Vholes House Key." }
+- { id: item/electronic-key-hacker, type: item, name: Electronic Key Hacker, wiki: Electronic Key Hacker, summary: "Opens keycard readers. The wiki walkthrough recommends it for the vault door." }
+- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Loadout garrote, concealable. The sure way to Piano Man." }
+- { id: item/modern-emetic-syringe, type: item, name: Modern Emetic Syringe, wiki: Modern Emetic Syringe, summary: "One dose. The victim walks to the nearest toilet to throw up." }
+- { id: item/modern-lethal-syringe, type: item, name: Modern Lethal Syringe, wiki: Modern Lethal Syringe, summary: "One dose, used from behind. A poison kill." }
+- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle. Illegal to carry in any outfit; it waits in a briefcase at an agency pickup." }
+- { id: item/ica-remote-explosive, type: item, name: ICA Remote Explosive, wiki: ICA Remote Explosive, summary: "Your remote explosive. Fits in a mailbox." }

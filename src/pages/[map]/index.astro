@@ -134,8 +134,10 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         <section class="wpage" data-page="saves" data-run={run.id} hidden>
           <div class="whead"><div class="kicker">Briefing 3 of 3 · Save plan</div><h2>{run.title}</h2></div>
           <div class="wbody">
+            {run.saves.length === 0 && !legs.some((l) => l.quickSlot) ? <p>This run cannot be saved. There is no save, no load and no quick save anywhere in it; see the run's rules.</p> : <>
             <p class="dim">The game's save slots cannot be renamed, so the plan goes by slot number. Slots 1 to 3 are this run's fixed saves: do not overwrite them until the run is over. Slots 4 and 5 take turns for the throwaway saves before risky steps, so the previous one is always still there. Saves and loads are not steps; they appear as coloured dividers between the steps.</p>
             {run.saves.length === 0 && <p>This run has no fixed saves, only throwaway saves to slot 4 or 5.</p>}
+            </>}
             {run.saves.map((sv) => {
               const e = m.entities.get(`save/${sv.id}`)!;
               return (
