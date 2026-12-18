@@ -5,14 +5,14 @@
 - { id: target/dawood-rangan, type: target, name: Dawood Rangan, wiki: Dawood Rangan, pin: area/rangans-office, aliases: [Rangan, Dawood],
     summary: "Target. Film producer. Stays on the upper floors of his tower unless a meeting calls him out." }
 - { id: target/maelstrom, type: target, name: The Maelstrom, wiki: Wazir Kale, pin: area/tea-shops, aliases: [Maelstrom, Wazir Kale],
-    summary: "Target. Wazir Kale, leader of the Crows. Walks the streets unmarked and looks different in every playthrough. He is marked once you have seen him at a meeting or hold his picture." }
+    summary: "Target. Wazir Kale, leader of the Crows. Walks the streets unmarked and looks different in every playthrough. He is marked once you have seen him at a meeting or hold his picture. Killing him unmarked counts all the same." }
 
 - { id: npc/kashmirian, type: npc, name: Karan Dhar, wiki: Karan Dhar, pin: area/sniper-spot, aliases: [Kashmirian],
     summary: "The Kashmirian, a hired sniper at the Sniper Spot in the chawl. He has a contract on Rangan and one on Vanya. He leaves when his rifle is taken or when somebody else kills his mark." }
 - { id: npc/rima-shah, type: npc, name: Rima Shah, pin: area/vanya-shahs-carriage, aliases: [Rima],
     summary: "Vanya's attendant. Walks with her, also to the meeting under the rowboat. Not a target." }
 - { id: npc/mike, type: npc, name: Mike, wiki: Mike, pin: area/fifth-floor,
-    summary: "Vanya's mole, held at the edge of the unfinished floor of the tower. Rangan questions him and in the end throws him off. He runs once Rangan and the guards beside him are gone." }
+    summary: "Vanya's mole, held at the edge of the unfinished floor of the tower. Rangan questions him and in the end throws him off. He runs for good once Rangan is dead and the guard at the start of his walkway is gone." }
 - { id: npc/neha, type: npc, name: Neha, pin: object/glass-of-red-wine,
     summary: "The Maelstrom's old love. Lives in the house on the hill with the flag pole on its roof." }
 - { id: npc/painter, type: npc, name: Soham Hussain, pin: object/place-item, aliases: [painter],
@@ -23,17 +23,17 @@
 - { id: disguise/holy-man, type: disguise, name: Holy Man, wiki: Holy Man (outfit), pin: area/metal-workers-district,
     summary: "Worn by the one Holy Man who walks a loop through the streets. Gives access to nothing, but two challenges ask for it." }
 - { id: disguise/bollywood-bodyguard, type: disguise, name: Bollywood Bodyguard, wiki: Bollywood Bodyguard (outfit), pin: area/rangans-bathroom,
-    summary: "Rangan's own guards. The only outfit allowed on the Fourth Floor. A walkthrough finds one in Rangan's Bathroom." }
+    summary: "Rangan's own guards. Allowed in the whole tower and on the construction site; the only outfit allowed on the Fourth Floor. A clothes pile lies in Rangan's Bathroom only on Casual; otherwise it comes off a bodyguard, for example the one a running sink lures into that bathroom." }
 - { id: disguise/local-security, summary: "A clothes pile in the chawl, one floor below the start apartment. Allowed on the construction site and in the lower floors of the tower." }
 - { id: disguise/food-vendor, summary: "A clothes pile on the ground floor below the Foreman's Office. Needed to serve and poison tea openly." }
-- { id: disguise/metal-worker, summary: "Two clothes piles: one upstairs by the Foreman's Office, one upstairs in the Metal Worker's District. The Metal Forge start begins in it." }
+- { id: disguise/metal-worker, summary: "Two clothes piles: one upstairs by the Foreman's Office, one upstairs in the Metal Worker's District. The Metal Forge start begins in it, but an outfit you start in does not count for Chameleon or Become a Metal Worker: put it on from a pile." }
 - { id: disguise/queens-guard, summary: "Vanya's guards. Two clothes piles: one by the Shopping District, one in the Mumbai Laundry. Gets you into the laundry and the train yard." }
-- { id: disguise/thug, summary: "A member of the Crows. The Hills start begins in it." }
+- { id: disguise/thug, summary: "A member of the Crows. Allowed on all their ground: the hill, the Crows' Back Alley, Rooftop, Guard Post and Hideout and their flats in the slums. Some Thugs see through it. The Hills start begins in it; one clothes pile lies west of the Slum Alley." }
 
 - { id: poi/nehas-house, type: poi, name: Neha's house, pin: object/glass-of-red-wine,
     summary: "The house on the hill. Table with two wine glasses outside by the kitchen door, flag pole on the roof. The game has no area name for it." }
-- { id: poi/vanyas-basin, type: poi, name: Vanya's wash basin, pin: area/train-yard,
-    summary: "A basin in a side room of the train yard where Vanya washes her face, with bushes next to it. Not the Steam Pool. The game has no name for it and HITMAPS has no pin; the pin here only marks the train yard." }
+- { id: poi/vanyas-basin, type: poi, name: Vanya's wash basin, locations: [{ floor: 0, x: 173.3, y: -155.8 }],
+    summary: "A water basin on the side of the train yard, between the wagons, where Vanya washes her face alone; bushes next to it. Trespassing in any outfit. Not the Steam Pool. The game has no name for it and HITMAPS has no pin: the pin here marks the wagon with the camera recorder (Security Room), through which two walkthroughs reach it." }
 
 - { id: object/kick-ladder, name: Hill ladder, summary: "The ladder between the Junkyard and the hill. It hangs folded up: shoot it down from below, or kick it down from above." }
 - { id: object/glass-of-red-wine, summary: "Two glasses on the table outside Neha's house. The Maelstrom drinks from the one farther from the house when the flag calls him. Poisoning it is suspicious in any outfit." }
@@ -51,7 +51,7 @@
 - { id: object/camera, summary: "All cameras are at the tower and in the train yard. None covers the hill, the Junkyard or the Crows' buildings by the water." }
 - { id: object/destroy-evidence, summary: "Two recorders: the Security Room in the tower and the Security Room in the train yard. Both are suspicious in any outfit." }
 
-- { id: item/brick, summary: "Knocks out when thrown. One lies next to the flag pole, several on the construction site. Thrown into a forge it colours the smoke like the Colored Smoke does." }
+- { id: item/brick, summary: "Knocks out when thrown. One lies next to the flag pole, several on the construction site. Thrown into a forge it colours the smoke like the Colored Smoke does. Hard Hat counts a brick knockout only on twelve fixed people of the construction site." }
 - { id: item/colored-smoke, summary: "Lies in a guarded room of the Crows' Hideout. The official way to send the smoke signal; a plain brick does the same." }
 - { id: item/lever, summary: "For the Rail Switch. The nearest to the switch lies in the north-east of the Junkyard. It fills your hands." }
 - { id: item/beak-staff, summary: "Lethal in the hand and thrown. Illegal to carry and too big to hide." }

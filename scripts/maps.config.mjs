@@ -38,4 +38,9 @@ export default [
     id: 'mumbai-escalations',
     hitmaps: { game: 'hitman2', location: 'mumbai', mission: 'chasing-a-ghost', variant: 'Professional' },
   },
+  {
+    // The six escalations play on the Ark Society map, so they share its HITMAPS mission.
+    id: 'isle-of-sgail-escalations',
+    hitmaps: { game: 'hitman2', location: 'isle-of-sgail', mission: 'ark-society', variant: 'Professional' },
+  },
 ];
