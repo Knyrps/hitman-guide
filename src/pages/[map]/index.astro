@@ -39,7 +39,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
         <div class="row small dim"><span id="legcount"></span><button class="btn ghost" id="openbrief" type="button">Briefing</button></div>
         <div class="progress"><i id="legbar"></i></div>
       </header>
-      <div class="legscroll">
+      {/* The step's card stays in view; only the step list below it scrolls. */}
+      <div class="legcard">
         {runs.map(({ run, legs }) => legs.map((l, i) => (
           <article class="leg" data-run={run.id} data-key={l.key} hidden>
             {l.load && <div class="evt load"><span class="k">Load</span><span set:html={refLink(m, `save/${l.load}`)} /></div>}
@@ -65,6 +66,8 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
             )}
           </article>
         )))}
+      </div>
+      <div class="legscroll">
         <ol class="leglist" id="leglist"></ol>
       </div>
       <div class="legnav">
@@ -338,12 +341,15 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
           b.addEventListener('click', () => { st.leg = i; st.phase = 'play'; keptTop = list.getBoundingClientRect().top; render(); });
           li.append(b); list.append(li);
         });
-        // Next and Back show the new card from its top. A click in the step list keeps the list where it is, so the
-        // row under the cursor stays under the cursor even when the card above it changes height.
         if (st.phase === 'play') {
           mp.showLeg(leg);
-          const sc = document.querySelector('.legscroll')!;
-          if (keptTop !== null) sc.scrollTop += list.getBoundingClientRect().top - keptTop; else sc.scrollTo(0, 0);
+          // The card always starts at its top. The list keeps its place when one of its rows was clicked;
+          // after Next or Back it moves only as far as needed to show the current row.
+          document.querySelector('.legcard')!.scrollTo(0, 0);
+          // (The card above may have changed height, which moves the list on screen: scroll by that much, so the
+          // clicked row stays under the cursor.)
+          if (keptTop === null) list.querySelector('li.cur')?.scrollIntoView({ block: 'nearest' });
+          else document.querySelector('.legscroll')!.scrollTop += list.getBoundingClientRect().top - keptTop;
         }
         keptTop = null;
         slots(r);

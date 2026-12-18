@@ -181,7 +181,9 @@ a.ref .ico { opacity: .9; }
 .legpanel header { padding: .7rem 1rem .6rem; border-bottom: 1px solid var(--line); }
 .legpanel header .runname { font-weight: 650; }
 .legpanel header .row { display: flex; gap: .6rem; align-items: center; justify-content: space-between; }
-.legscroll { overflow: auto; padding: 1rem; flex: 1; }
+/* The card takes the room it needs, up to a bit more than half the column, and scrolls by itself beyond that. */
+.legcard { overflow: auto; padding: 1rem 1rem .4rem; flex: 0 1 auto; max-height: 58%; border-bottom: 1px solid var(--line); }
+.legscroll { overflow: auto; padding: 0 1rem 1rem; flex: 1; min-height: 6rem; }
 .legnav { display: flex; gap: .5rem; padding: .7rem 1rem; border-top: 1px solid var(--line); }
 .btn { background: var(--panel2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: .5rem .9rem; font: inherit; cursor: pointer; }
 .btn:hover { border-color: var(--dim); }
@@ -195,7 +197,7 @@ a.ref .ico { opacity: .9; }
 .leg .tags .tag { font-size: .75rem; padding: .2rem .5rem; }
 .tag.load { background: #2b4d7a; color: #fff; }
 .tag a.ref { color: inherit; border: 0; }
-.leglist { margin: 1.2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.leglist { margin: .4rem 0 0; padding: 0; list-style: none; }
 .leglist li button { display: flex; gap: .5rem; width: 100%; text-align: left; background: none; border: 0; color: var(--dim); padding: .3rem .2rem; font: inherit; font-size: .88rem; cursor: pointer; border-radius: 6px; }
 .leglist li button:hover { background: var(--panel2); color: var(--text); }
 .leglist li.cur button { color: var(--text); font-weight: 600; }
