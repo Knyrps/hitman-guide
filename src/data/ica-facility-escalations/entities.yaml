@@ -5,26 +5,24 @@
 # Sources: Hitman wiki page of the escalation, the contract files of all five levels as kept by the Peacock project,
 # ludo.guide part 50.
 
-- { id: npc/jasper-knight, type: npc, name: Jasper Knight, wiki: Jasper Knight, aliases: [Knight],
-    locations: [{ floor: 1, x: 87.06, y: -88.6 }],
-    summary: "The target of the mission, but NOT a target here. Stays on the upper floor with one soldier as escort: mostly in the War Room at his chessboard and papers, now and then out to the railing above the jet to smoke, and into the Office when slides are shown. He drinks vodka only with the KGB officer and only once his chess puzzle is solved." }
+- { id: npc/jasper-knight, type: npc, name: Jasper Knight, wiki: Jasper Knight, aliases: [Knight], pin: object/chess-game,
+    summary: "The target of the mission, but NOT a target here. Stays on the upper floor with one soldier as escort: mostly in the War Room at his chessboard (the pin) and papers, now and then out to the railing above the jet to smoke, and into the Office when slides are shown. He drinks vodka only with the KGB officer and only once his chess puzzle is solved." }
 - { id: target/cilas-netzke, type: target, name: Cilas Netzke, wiki: Cilas Netzke, aliases: [Netzke],
-    locations: [{ floor: 1, x: 88.4, y: -87.2 }],
     summary: "The KGB officer, the only man in that uniform. Walks between the Radio Room, the War Room, the open Office and the lower roof, and goes into the War Room restroom to lean over the sink. He restores the power when the projector goes dark. Not a target in the mission; the target of the escalation." }
-- { id: target/moses-butusov, type: target, name: Moses Butusov, aliases: [Butusov], pin: npc/jasper-knight,
+- { id: target/moses-butusov, type: target, name: Moses Butusov, aliases: [Butusov],
     summary: "The soldier who escorts Knight everywhere. Stands in the War Room with his back to the windows. Knight sends him to look when something makes a noise in the restroom. Second target of the escalation from level 3." }
-- { id: npc/checkpoint-guard, type: npc, name: Checkpoint guard, locations: [{ floor: 0, x: 81.4, y: -102.9 }],
-    summary: "The single airfield security guard at the western gatehouse, just inside the fence. A soldier walks up to him from time to time. The classic source of the Airfield Security uniform; a container for his body stands beside the booth." }
+- { id: npc/checkpoint-guard, type: npc, name: Checkpoint guard, pin: object/transistor-radio,
+    summary: "The single airfield security guard at the western gatehouse, just inside the fence (the pin is the radio in his booth). A soldier walks up to him from time to time. The classic source of the Airfield Security uniform; a container for his body stands beside the booth." }
 - { id: npc/generator-soldier, type: npc, name: Soldier at the generator, pin: object/floodlights,
-    summary: "The soldier who comes to switch the generator back on in the narrow yard on the east side. The classic source of the Soviet Soldier uniform and of a rifle." }
-- { id: npc/pipe-sentry, type: npc, name: Sentry under the War Room, locations: [{ floor: 0, x: 86.3, y: -86.6 }],
+    summary: "The soldier who comes to the floodlight switch (the pin) to switch the generator back on in the narrow yard on the east side. The classic source of the Soviet Soldier uniform and of a rifle." }
+- { id: npc/pipe-sentry, type: npc, name: Sentry under the War Room,
     summary: "A soldier who stands guard at the north-west corner of the building, close to the pipe. Stay behind the crates when you go round him." }
 
 - { id: disguise/soviet-soldier, type: disguise, name: Soviet Soldier, wiki: Soviet Soldier (outfit), pin: object/floodlights,
     summary: "Access to every floor except the Radio Room. Some soldiers see through it: the ones at the north entrance of the hangar and the one who patrols the east balconies on the upper floor are named in the guides. Needed to take the slides and to touch the chessboard without suspicion." }
-- { id: disguise/airfield-security, type: disguise, name: Airfield Security, wiki: Airfield Security (outfit), pin: npc/checkpoint-guard,
+- { id: disguise/airfield-security, type: disguise, name: Airfield Security, wiki: Airfield Security (outfit), pin: object/transistor-radio,
     summary: "The black uniform. Good for the grounds and the ground floor only; guards at the southern main entrance see through it. Needed for one pistol kill." }
-- { id: disguise/kgb-officer, type: disguise, name: KGB Officer, wiki: KGB Officer (outfit), pin: target/cilas-netzke,
+- { id: disguise/kgb-officer, type: disguise, name: KGB Officer, wiki: KGB Officer (outfit),
     summary: "Worn by Cilas Netzke alone. Access to the whole map and nobody sees through it. Needed to lead Knight to the Radio Room. The challenge text calls it the KGB Colonel." }
 - { id: disguise/airplane-mechanic, summary: "Lies on a bench in the Locker Room, where two security guards talk. Ground floor and upper floor, but not the Radio Room or the roofs; the other mechanics see through it. He has worn it before." }
 
@@ -34,27 +32,27 @@
     summary: "Right of the start, marked by a light. A crowbar lies on the crates beside it. From here the way leads north to the generator yard." }
 - { id: poi/generator-yard, type: poi, name: generator yard, locations: [{ floor: 0, x: 102, y: -99.84 }],
     summary: "The narrow fenced passage on the east side of the building. A second low fence leads in; a window leads from it to the east stairs." }
-- { id: poi/western-gatehouse, type: poi, name: western gatehouse, locations: [{ floor: 0, x: 80.8, y: -101.6 }],
+- { id: poi/western-gatehouse, type: poi, name: western gatehouse, pin: object/transistor-radio,
     summary: "The checkpoint booth with the boom barrier on the west side. Its windows can be climbed through, and it hides whoever stands behind it from the yard." }
 - { id: poi/north-west-pipe, type: poi, name: pipe at the north-west corner, locations: [{ floor: 0, x: 85.37, y: -85.72 }, { floor: 1, x: 85.44, y: -85.72 }],
     summary: "A drainpipe on the outside wall behind the building. It leads up to a ledge under the War Room windows; the restroom window is one of them." }
 - { id: poi/north-east-pipe, type: poi, name: pipe at the north-east corner, locations: [{ floor: 0, x: 101.13, y: -85.69 }, { floor: 1, x: 101.13, y: -85.72 }, { floor: 2, x: 101.16, y: -85.78 }],
     summary: "A drainpipe from the generator side up to the Radio Room window and on to the roof." }
-- { id: poi/war-room-restroom, type: poi, name: War Room restroom, locations: [{ floor: 1, x: 86.8, y: -91.2 }],
+- { id: poi/war-room-restroom, type: poi, name: War Room restroom, locations: [{ floor: 1, x: 86.63, y: -91.66 }],
     summary: "The private bathroom of the War Room: sink, toilet, a body container and a box of rat poison. The wiki says nobody but Netzke, Knight and his escort ever goes in." }
 - { id: poi/walkway-railing, type: poi, name: railing above the jet, locations: [{ floor: 1, x: 90, y: -94.28 }],
     summary: "Where Knight leans and smokes for a few seconds when he steps out of the War Room. The leftmost spotlight in the roof beams hangs straight above this spot." }
 - { id: poi/roof-beams, type: poi, name: roof beams, locations: [{ floor: 3, x: 91.81, y: -94.88 }],
     summary: "The scaffold under the hangar ceiling, reached by scaling up from the Hangar Roof. From its alcove you look down on two spotlights and on the railing." }
-- { id: poi/kitchen, type: poi, name: kitchen, locations: [{ floor: 0, x: 92.3, y: -98.1 }],
+- { id: poi/kitchen, type: poi, name: kitchen, pin: item/vodka-bottle,
     summary: "Ground floor, west of the reception. A security guard cooks at a pot; the vodka stands on the table." }
-- { id: poi/recreation-room, type: poi, name: recreation room, locations: [{ floor: 0, x: 90.53, y: -101 }],
+- { id: poi/recreation-room, type: poi, name: recreation room, locations: [{ floor: 0, x: 90.53, y: -101.28 }],
     summary: "South-west of the kitchen. Rat poison on a shelf on its east side." }
 - { id: poi/west-stairway, type: poi, name: west stairway, locations: [{ floor: 0, x: 86.94, y: -96.53 }, { floor: 1, x: 86.5, y: -96.65 }, { floor: 2, x: 86, y: -96.37 }],
     summary: "The stairs on the west side, from the ground floor past the War Room up to the Hangar Roof. A soldier stands at the top of the first flight." }
 - { id: poi/east-stairway, type: poi, name: east stairway, locations: [{ floor: 0, x: 100.34, y: -96.84 }, { floor: 1, x: 100.34, y: -98.09 }],
     summary: "The stairs on the east side, reached through a window from the generator yard." }
-- { id: poi/safe, type: poi, name: safe in the War Room, pin: area/war-room,
+- { id: poi/safe, type: poi, name: safe in the War Room,
     summary: "Exists only in the escalation. Behind Knight's desk; holds a vodka bottle. Opens with a crowbar or with the key from the Radio Room." }
 
 - { id: object/floodlights, summary: "The generator in the yard on the east side. Switching it off darkens the floodlights and brings one soldier to switch it on again. Suspicious in any outfit, so do it unseen." }

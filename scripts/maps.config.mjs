@@ -90,4 +90,17 @@ export default [
     id: 'sapienza-escalations',
     hitmaps: { game: 'hitman', location: 'sapienza', mission: 'world-of-tomorrow', variant: 'Professional' },
   },
+  {
+    id: 'marrakesh',
+    hitmaps: { game: 'hitman', location: 'marrakesh', mission: 'a-gilded-cage', variant: 'Professional' },
+  },
+  {
+    id: 'marrakesh-a-house-built-on-sand',
+    hitmaps: { game: 'hitman', location: 'marrakesh', mission: 'a-house-built-on-sand', variant: 'Standard' },
+  },
+  {
+    // The Bahadur Dexterity and The Ignatiev Integrity play on the map of A Gilded Cage, so they share its HITMAPS mission.
+    id: 'marrakesh-escalations',
+    hitmaps: { game: 'hitman', location: 'marrakesh', mission: 'a-gilded-cage', variant: 'Professional' },
+  },
 ];
