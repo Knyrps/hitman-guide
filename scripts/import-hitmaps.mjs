@@ -61,7 +61,8 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     const desc = n.notes.find((t) => t.type === 'description')?.text;
     let image;
     if (n.image && !n.image.includes('/hitmaps-custom/')) {
-      image = `img/hitmaps/${path.basename(new URL(n.image).pathname)}`;
+      // Some HITMAPS file names contain an encoded space; a literal % in a served file name breaks the link.
+      image = `img/hitmaps/${path.basename(new URL(n.image).pathname).replace(/%20/g, '')}`;
       await download(n.image, `public/${image}`).catch(() => { image = undefined; });
     }
     if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, `public/img/icons/hitmaps/${n.icon}.webp`).catch(() => {});
