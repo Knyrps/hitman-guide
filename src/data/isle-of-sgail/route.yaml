@@ -428,7 +428,7 @@ runs:
       - { id: wrench, load: r6-block, at: "item/wrench#5", do: "Take the wrench in the Back Stage", status: { alive: "Both sisters and [[npc/constant|the Constant]]" },
           text: "Load slot 1 for the last time and leave the council alone. This outfit is allowed down here. The [[area/back-stage]] lies under the effigy; two [[disguise/custodian|Custodians]] work in it. Take the [[item/wrench|wrench]], which lies near the stairs up to the [[area/vip-lounge]], and touch nothing else.",
           sources: [wiki-sgail-nowyoudont, gp-sgail-story, hitmaps-sgail] }
-      - { id: powder, at: object/antique-cannon, do: "Bring gunpowder and a cannonball to the cannon", quicksave: true,
+      - { id: powder, at: object/antique-cannon, marks: ["item/bag-of-gunpowder#1", "item/cannonball#2", "object/antique-cannon"], do: "Bring gunpowder and a cannonball to the cannon", quicksave: true,
           text: "Still in [[npc/jebediah-block]]'s outfit, which is allowed in more places than the next one. A [[item/bag-of-gunpowder|bag of gunpowder]] lies in the [[area/hidden-tunnel]] by the [[area/warehouse]], a [[item/cannonball|cannonball]] in the [[area/crypt]]. Carry them to the cannon on the [[area/terrace]], one at a time, and lay them down next to it. Do not load it yet.",
           unverified: "The wiki bars this outfit from the [[area/warehouse]]; whether the tunnel beside it is included is not listed. The cannon and the [[area/crypt]] are on ground it may walk.",
           sources: [wiki-sgail-boom, wiki-sgail-block, hitmaps-sgail] }
@@ -446,7 +446,7 @@ runs:
       - { id: show, load: r6-stage, at: object/money-pit, do: "Run the ceremony as planned", earns: [the-greatest-show], status: { alive: "Both sisters and [[npc/constant|the Constant]]" },
           text: "Load slot 2. No [[item/wrench|wrench]], no cannon. Light the [[object/money-pit]], wait for her, start the ceremony, light the effigy. She climbs out at the end. This is the main line.",
           sources: [gp-sgail-story] }
-      - { id: tokens, at: "item/commemorative-token#21", do: "Collect 30 tokens in one go", earns: [magpie],
+      - { id: tokens, at: "item/commemorative-token#21", marks: ["item/commemorative-token#2", "item/commemorative-token#3", "item/commemorative-token#4", "item/commemorative-token#5", "item/commemorative-token#7", "item/commemorative-token#8", "item/commemorative-token#10", "item/commemorative-token#11", "item/commemorative-token#12", "item/commemorative-token#13", "item/commemorative-token#14", "item/commemorative-token#16", "item/commemorative-token#17", "item/commemorative-token#18", "item/commemorative-token#19", "item/commemorative-token#20", "item/commemorative-token#21", "item/commemorative-token#22", "item/commemorative-token#23", "item/commemorative-token#24"], do: "Collect 30 tokens in one go", earns: [magpie],
           text: "All 30 have to be picked up in this one playthrough, and no load until the counter is full. Begin with the cage of seven by the [[area/crypt]]: release the winch above it or shoot it down. Take the [[disguise/initiate]] by the [[area/upper-courtyard]] for his two tokens and his outfit. Then the single tokens of the two courtyards, and the cage of three in the [[area/lower-courtyard]]. The map shows every pin.",
           note: "HITMAPS notes that some tokens of the big cage sometimes cannot be picked up. It shows more than 30 in all, so there is slack.",
           sources: [hitmaps-sgail, wiki-sgail-lies, sgail-peacock] }
@@ -459,14 +459,14 @@ runs:
           unverified: "The recording does not show which outfits and areas are missing, and the game does not list them.",
           sources: [wiki-ark-society, sgail-peacock] }
       - { id: end-save, do: "Save to slot 1 (END)", save: r6-end, text: "The last hub. Slot 1 is free again: its old save is spent." }
-      - { id: eggs, at: "item/imperial-filigree-egg#0", do: "Branch: knock out six people with the eggs", earns: [egg-on-your-face], status: { alive: "Both sisters and [[npc/constant|the Constant]]" },
+      - { id: eggs, at: "item/imperial-filigree-egg#0", marks: ["item/imperial-filigree-egg"], do: "Branch: knock out six people with the eggs", earns: [egg-on-your-face], status: { alive: "Both sisters and [[npc/constant|the Constant]]" },
           text: "Five eggs stand in the [[area/gallery]] and one by the [[area/raider-room]]. They are legal to pick up as a [[disguise/custodian]] only. Six knockouts with an egg in one playthrough, in any outfit, no load in between. Then load.",
           unverified: "The item text says it looks fragile, and the wiki speaks of pieces of a broken one. Whether an egg survives a hit or a throw is not written anywhere. If it breaks, the six eggs are exactly the six knockouts and none may miss: after the first hit, look whether the egg can be picked up again.",
           sources: [hitmaps-sgail, wiki-sgail-custodian, sgail-wiki-egg, sgail-peacock] }
       - { id: solo, load: r6-end, at: disguise/entertainer, do: "Branch: kill three musicians as an Entertainer", earns: [going-solo], status: { kills: ok },
           text: "Load slot 1. Put on the [[disguise/entertainer]] outfit from the [[area/closet]]; it is the one the challenge calls Musician. The musicians play in a trance and do not react to anything. Kill three. Then load.",
           sources: [wiki-sgail-entertainer, hitmaps-sgail] }
-      - { id: gate, load: r6-end, at: "object/portcullis#1", do: "Branch: kill three people with a portcullis", earns: [access-denied], status: { kills: ok },
+      - { id: gate, marks: ["object/portcullis"], load: r6-end, at: "object/portcullis#1", do: "Branch: kill three people with a portcullis", earns: [access-denied], status: { kills: ok },
           text: "Load slot 1. Two gates can be dropped: one at the [[area/main-gate]], one by the [[area/patrons-lounge]]. Lay knocked-out people under one and drop it, or catch people walking through. Three in all in one playthrough, no load in between. Then load.",
           unverified: "No source describes where the prompt to drop the gate is. The challenge counts every kill the gate makes, so people who lie under it should count like people who walk; nobody reports having tried.",
           sources: [hitmaps-sgail, sgail-peacock] }

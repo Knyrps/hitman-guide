@@ -170,7 +170,7 @@ runs:
           sources: [wiki-mumbai-han, ludo-mumbai-533] }
       - { id: l2-drop, at: object/crane, do: "Level 2: drop the cylinder", text: "As on level 1: align, wait until it hangs still, drop.", sources: [wiki-mumbai-han] }
       - { id: l2-exit, at: exit/main-street-north, do: "Level 2: leave by Main Street - North", text: "On the way out, watch where and when [[target/dev-bedi|Bedi]] stops to smoke. You need that on level 3.", sources: [hitmaps-mumbai] }
-      - { id: l3-prepare, at: object/crane, do: "Level 3: coins, lock, and align the crane without dropping",
+      - { id: l3-prepare, at: object/crane, marks: ["pickup/construction-site", "object/crane"], do: "Level 3: coins, lock, and align the crane without dropping",
           text: "Rules of level 3: eliminate [[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] with the crane, [[target/hemant-laghari|Laghari]] in an electrocution accident and [[target/dev-bedi|Bedi]] in an explosion; the crane container is locked; when you eliminate your first target you must eliminate another within 60 seconds, and the countdown stops when all are dead. Take the coins, pick the container and move the cylinder over the two men. Do not drop it yet.",
           unverified: "Aligning before the first kill is this guide's ordering, made for the 60 seconds. The one written route simply repeats level 2 and trusts the timing. If the cylinder will not stay in place while you are away, play it in the written order.",
           sources: [wiki-mumbai-han, ludo-mumbai-533, mumbai-esc-peacock-han, mumbai-esc-peacock-complications] }
@@ -332,7 +332,7 @@ runs:
       - { id: l1-tea, at: object/cup-of-tea, aim: target/rima-shah, do: "Level 1: poison the tea",
           text: "At the tea tray at the back of the [[area/train-yard|train yard]], serve the tea and pour the [[item/lethal-poison-vial]] in. The servant who normally serves it sees through your outfit, so do it while he is away. [[target/rima-shah|Rima]] tastes the tea before [[npc/vanya-shah|Vanya]] drinks; you need not stay.",
           sources: [wiki-raaz-algorithm, ludo-mumbai-532, hitmaps-mumbai] }
-      - { id: l1-exit, at: "exit/tuk-tuk#1", do: "Level 1: out by the window, coins from the tyre, Tuk-Tuk",
+      - { id: l1-exit, at: "exit/tuk-tuk#1", marks: ["pickup/old-tyre", "exit/tuk-tuk#1"], do: "Level 1: out by the window, coins from the tyre, Tuk-Tuk",
           text: "Sneak through the bushes to the broken window and climb out, go through the shipping container in front of you, take the coins from the [[pickup/old-tyre]] stash and walk to the [[exit/tuk-tuk]] at the [[area/junkyard]]. Wait there until [[target/rima-shah|Rima]] is dead, then pay.",
           sources: [ludo-mumbai-532, hitmaps-mumbai] }
       - { id: l2-two, at: object/cup-of-tea, do: "Level 2: cage and tea as before, unseen", status: { seen: "no" },
@@ -342,7 +342,7 @@ runs:
           text: "Take the stairs near the tea tray up to the [[area/trainyard-walkways]]. [[target/daksh-bhatt|Bhatt]] sees through your outfit, so stay behind him. He stops at a junction of the walkways above the carriage: stab him there with the syringe.",
           note: "The wiki's ways: push him over the edge at the one corner where he stands at it; or knock out the servant in the bedroom of [[area/vanya-shahs-carriage]] and throw something on the floor there while he is above the hole in its roof, so that he comes down to you.",
           sources: [ludo-mumbai-532, wiki-raaz-algorithm] }
-      - { id: l2-exit, at: "exit/tuk-tuk#1", do: "Level 2: over the railing, window, tyre, Tuk-Tuk",
+      - { id: l2-exit, at: "exit/tuk-tuk#1", marks: ["pickup/old-tyre", "exit/tuk-tuk#1"], do: "Level 2: over the railing, window, tyre, Tuk-Tuk",
           text: "Run on to the last crate before the corner. A guard ahead stops at that corner and leans on the railing. When he does, vault the railing, drop onto the roof of the carriage and down to the ground, and leave by the broken window as on level 1. Wait at the [[exit/tuk-tuk]] until [[target/rima-shah|Rima]] is dead.",
           sources: [ludo-mumbai-532] }
       - { id: l3-climb, at: area/trainyard-walkways, do: "Level 3: from the train up to the walkways", status: { seen: "no", clothes: "no" },
@@ -360,6 +360,6 @@ runs:
           text: "Go to the next crate to the north-west and look south-east: a bird cage hangs there. When [[npc/vanya-shah|Vanya]] and [[target/rima-shah|Rima]] leave the [[area/audience-area]], [[target/rima-shah|Rima]] walks ahead and stops under it. Find the chain with Instinct and shoot it.",
           unverified: "One written source for which cage; the wiki confirms she passes under one by the [[area/steam-pool]]. HITMAPS has six cages and none is tied to this spot, so this step has no marker. The wiki's other way is the [[item/colored-smoke]] signal, which calls her out of the [[area/train-yard|train yard]].",
           sources: [ludo-mumbai-533, wiki-raaz-algorithm, hitmaps-mumbai] }
-      - { id: l3-exit, at: "exit/tuk-tuk#1", do: "Level 3: railing, carriage, window, tyre, Tuk-Tuk", earns: [the-raaz-algorithm],
+      - { id: l3-exit, at: "exit/tuk-tuk#1", marks: ["pickup/old-tyre", "exit/tuk-tuk#1"], do: "Level 3: railing, carriage, window, tyre, Tuk-Tuk", earns: [the-raaz-algorithm],
           text: "Vault the railing by the first guard you subdued, drop onto the carriage and to the ground, out by the broken window, coins from the [[pickup/old-tyre]] stash, and pay the driver at the [[area/junkyard]]. The contract is complete when you leave.",
           sources: [ludo-mumbai-533, hitmaps-mumbai] }

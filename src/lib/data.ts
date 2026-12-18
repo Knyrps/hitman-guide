@@ -246,6 +246,13 @@ export function loadMap(id: string) {
         if (at) prev = { floor: at.floor, x: at.x, y: at.y };
       }
       r.from = prev;
+      // Every marked place must exist and have the location it names; a wrong id would silently highlight nothing.
+      for (const k of leg.marks) {
+        const [mid, n] = k.split('#');
+        const me = entities.get(mid) ?? fail(`${where}: marks ${mid} does not exist`);
+        if (!me.locations.length) fail(`${where}: marks ${mid} has no location on the map`);
+        if (n !== undefined && !me.locations[+n]) fail(`${where}: marks ${k} names a location that entity does not have`);
+      }
       if (leg.at) { const { eid, p } = pick(leg.at, prev, where); r.point = { floor: p.floor, x: p.x, y: p.y }; r.atId = eid; prev = r.point; }
       if (leg.aim) { const { eid, p } = pick(leg.aim, r.point, where); r.aimPoint = { floor: p.floor, x: p.x, y: p.y }; r.aimId = eid; }
       out.push(r);

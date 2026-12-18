@@ -78,8 +78,12 @@ export async function initMap(root: HTMLElement) {
         const here = f === floor;
         // Marked = one of the places this step is about. Everything else the text mentions keeps a small pin.
         const marked = !!leg && (leg.marks.includes(e.id) || leg.marks.includes(`${e.id}#${i}`));
-        // The destination and aim of the current leg are drawn by drawLeg at their exact location.
-        if (leg && (e.id === leg.at || e.id === leg.aimAt)) continue;
+        // The destination and aim of the current leg are drawn by drawLeg at their exact location. Other locations
+        // of the same thing are still drawn when the step marks them (six mole holes: one is the destination).
+        if (leg && (e.id === leg.at || e.id === leg.aimAt)) {
+          const isPoint = (q: Pt | null) => !!q && q.floor === f && q.x === x && q.y === y;
+          if (!marked || isPoint(leg.point) || isPoint(leg.aim)) continue;
+        }
         if (!here && !(isHot || visible.size <= 60)) continue;
         const m = L.marker([y, x], { icon: pin(e.icon, e.type, (here ? '' : 'ghost ') + (isHot ? 'hot ' : '') + (marked ? 'ref' : ''), marked && !here ? f : undefined), zIndexOffset: isHot ? 400 : marked ? 300 : 0 }).addTo(layer);
         m.bindTooltip(tip(e.name, note, here ? undefined : f), { className: 'hgtip', direction: 'top' });
