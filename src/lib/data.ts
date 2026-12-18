@@ -119,7 +119,7 @@ export function unitInfo(id: string) {
   for (const [first, g] of GAME_FROM) if (rank >= STORY_ORDER.indexOf(first)) game = g;
   const kind: 'story' | 'escalations' | 'extra' =
     id.endsWith('-escalations') ? 'escalations' : id === STORY_ORDER[rank] || STORY_UNITS.has(id) ? 'story' : 'extra';
-  return { game, kind };
+  return { game, kind, location: STORY_ORDER[rank] ?? id };
 }
 export function mapIds(): string[] {
   return fs.readdirSync(DATA, { withFileTypes: true })

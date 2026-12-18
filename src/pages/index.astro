@@ -2,34 +2,44 @@
 import Base from '../layouts/Base.astro';
 import { mapIds, loadMap, unitInfo, url } from '../lib/data';
 const maps = mapIds().map((id) => ({ ...loadMap(id), ...unitInfo(id) }));
+type M = (typeof maps)[number];
 // Only the mission's own challenges: the cross-map tiers (×5, ×12, ...) sit in every list and are left out here.
-const own = (m: (typeof maps)[number]) => m.challenges.filter((c) => !c.crossMap);
-const open = (m: (typeof maps)[number]) => own(m).filter((c) => !m.state.done.includes(c.id)).length;
-const games = [...new Set(maps.map((m) => m.game))];
+const own = (m: M) => m.challenges.filter((c) => !c.crossMap);
+const open = (m: M) => own(m).filter((c) => !m.state.done.includes(c.id)).length;
+const groupBy = <T,>(xs: T[], key: (x: T) => string) => [...new Set(xs.map(key))].map((k) => [k, xs.filter((x) => key(x) === k)] as const);
 const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
+const kindLabel: Record<string, string> = { story: 'Story', escalations: 'Escalations', extra: 'Extra mission' };
 ---
 <Base title="Maps">
   <h1>Mastery guide</h1>
-  <p class="dim">Challenge routes per location. Pick a map.</p>
+  <p class="dim">Challenge routes per location. Pick a mission.</p>
   <p class="kindfilter">
     {kinds.map(([k, label]) => <label><input type="checkbox" data-kind={k} checked /> {label}</label>)}
   </p>
-  {games.map((g) => (
+  {groupBy(maps, (m) => m.game).map(([g, inGame]) => (
     <section class="game">
       <h2>{g}</h2>
-      <table>
-        <thead><tr><th>Map</th><th>Mission</th><th>Mastery</th><th>XP still needed</th><th>Unfinished challenges</th></tr></thead>
-        <tbody>
-          {maps.filter((m) => m.game === g).map((m) => (
-            <tr data-kind={m.kind}>
-              <td><a href={url(`${m.id}/`)}><b>{m.meta.name}</b></a></td>
-              <td>{m.meta.mission}</td>
-              <td>{m.state.masteryLevel}/{m.meta.maxLevel} <span class="dim small">as of {m.asOf}</span></td>
-              <td>{m.xpNeeded.toLocaleString('en')}</td>
-              <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {own(m).length}</span></> : <span class="dim">all done</span>}</td>
+      <table class="maplist">
+        <thead><tr><th>Mission</th><th>Kind</th><th>Unfinished challenges</th></tr></thead>
+        {groupBy(inGame, (m) => m.location).map(([, units]) => (
+          <tbody class="loc">
+            <tr class="lochead">
+              <th colspan="3">
+                <span class="locname">{units[0].meta.name}</span>
+                <span class="dim small">Mastery {units[0].state.masteryLevel}/{units[0].meta.maxLevel}
+                  {units[0].xpNeeded > 0 && <> · {units[0].xpNeeded.toLocaleString('en')} XP still needed</>}
+                  {' '}· {units.reduce((n, m) => n + open(m), 0)} unfinished · as of {units[0].asOf}</span>
+              </th>
             </tr>
-          ))}
-        </tbody>
+            {units.map((m) => (
+              <tr data-kind={m.kind}>
+                <td><a href={url(`${m.id}/`)}><b>{m.meta.mission}</b></a></td>
+                <td class="dim">{kindLabel[m.kind]}</td>
+                <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {own(m).length}</span></> : <span class="dim">all done</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
     </section>
   ))}
@@ -42,8 +52,8 @@ const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['ex
       const apply = () => {
         const on = Object.fromEntries(boxes.map((b) => [b.dataset.kind, b.checked]));
         for (const tr of document.querySelectorAll('tr[data-kind]')) tr.hidden = !on[tr.dataset.kind];
-        // A game with nothing left to show loses its heading and table too.
-        for (const s of document.querySelectorAll('section.game')) s.hidden = !s.querySelector('tr[data-kind]:not([hidden])');
+        // A location or a game with nothing left to show disappears with its heading.
+        for (const s of document.querySelectorAll('tbody.loc, section.game')) s.hidden = !s.querySelector('tr[data-kind]:not([hidden])');
         try { localStorage.setItem(KEY, JSON.stringify(on)); } catch {}
       };
       for (const b of boxes) { if (b.dataset.kind in saved) b.checked = saved[b.dataset.kind]; b.addEventListener('change', apply); }
