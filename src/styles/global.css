@@ -156,7 +156,18 @@ a.ref .ico { opacity: .9; }
 .ref-save, .t-save { --c: #ff9f43; }
 .pin img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 2px #000c); }
 .pin i { display: block; width: 14px; height: 14px; margin: 4px; border-radius: 50%; border: 2px solid #000; }
+.pin .pb { display: block; width: 100%; height: 100%; }
 .pin.ghost { opacity: .45; }
+/* Where the current step happens (big) and what it aims at (hot): the same dark disc, with a white ring. */
+.pin.big .pb, .pin.hot .pb { box-sizing: border-box; padding: 4px; border-radius: 50%; background: #0d0f12; border: 2.5px solid #fff; box-shadow: 0 0 0 2px #0d0f12, 0 2px 8px #000c; }
+.pin.big .pb img, .pin.hot .pb img { filter: none; }
+/* Places the current step names. */
+.pin.ref .pb { box-sizing: border-box; padding: 4px; border-radius: 50%; background: #0d0f12; border: 2.5px solid var(--pc, #fff); box-shadow: 0 0 0 2px #0d0f12, 0 2px 6px #000c; }
+.pin.ref .pb img { filter: none; }
+.pin.ref .pb i { margin: 3px auto; }
+.pin.ref.ghost { opacity: 1; }
+.pin.ref.ghost .pb { border-style: dashed; background: #0d0f12cc; }
+.pin .fl { position: absolute; right: -7px; top: -7px; min-width: 16px; height: 16px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; background: #fff; color: #111; font: 700 10px/16px system-ui, sans-serif; text-align: center; box-shadow: 0 1px 3px #000a; }
 .pin.hot img { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #fff8); }
 .pin.small { opacity: .8; }
 .pin.big::after { content: ""; position: absolute; inset: -7px; border: 2px solid #fff; border-radius: 50%; animation: pulse 1.6s infinite; }

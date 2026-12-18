@@ -46,10 +46,13 @@ export async function initMap(root: HTMLElement) {
   });
   const tip = (name: string, note: string, f?: number) =>
     `<b>${name}</b>${f !== undefined ? ` <i>(floor ${f})</i>` : ''}${note ? `<br>${note}` : ''}`;
-  const pin = (icon: string | null | undefined, type: string, cls = '') =>
+  // `ref` pins are the places the current step talks about: larger, on a dark disc with a ring in the type's colour,
+  // so they stand out against the light floor plan. A pin on another floor carries that floor's number.
+  const pin = (icon: string | null | undefined, type: string, cls = '', otherFloor?: number) =>
     L.divIcon({
-      className: `pin ${cls}`, iconSize: cls.includes('big') ? [34, 34] : [22, 22],
-      html: icon ? `<img src="${icon}" alt="">` : `<i style="background:${color(type)}"></i>`,
+      className: `pin ${cls}`, iconSize: cls.includes('big') ? [34, 34] : cls.includes('ref') ? [32, 32] : [22, 22],
+      html: `<span class="pb" style="--pc:${color(type)}">${icon ? `<img src="${icon}" alt="">` : `<i style="background:${color(type)}"></i>`}</span>`
+        + (otherFloor !== undefined ? `<b class="fl">${otherFloor}</b>` : ''),
     });
 
   function draw() {
@@ -76,7 +79,7 @@ export async function initMap(root: HTMLElement) {
         // The destination and aim of the current leg are drawn by drawLeg at their exact location.
         if (leg && (e.id === leg.at || e.id === leg.aimAt)) continue;
         if (!here && !(isHot || visible.size <= 60)) continue;
-        const m = L.marker([y, x], { icon: pin(e.icon, e.type, (here ? '' : 'ghost ') + (isHot ? 'hot' : '')), zIndexOffset: isHot ? 400 : 0 }).addTo(layer);
+        const m = L.marker([y, x], { icon: pin(e.icon, e.type, (here ? '' : 'ghost ') + (isHot ? 'hot ' : '') + (leg ? 'ref' : ''), leg && !here ? f : undefined), zIndexOffset: isHot ? 400 : leg ? 200 : 0 }).addTo(layer);
         m.bindTooltip(tip(e.name, note, here ? undefined : f), { className: 'hgtip', direction: 'top' });
         m.on('click', () => { if (here) root.dispatchEvent(new CustomEvent('hg:pin', { detail: e.id })); else { floor = f; draw(); } });
       }
@@ -142,6 +145,9 @@ export async function initMap(root: HTMLElement) {
       if (l.point) pts.push([l.point.y, l.point.x]);
       if (l.from && l.point && l.from.floor === l.point.floor) pts.push([l.from.y, l.from.x]);
       if (l.aim) pts.push([l.aim.y, l.aim.x]);
+      // A step that names several places (five tapes, six mole holes) shows them all, whatever floor they are on.
+      const named = l.refs.flatMap((id) => (id === l.at || id === l.aimAt ? [] : (byId.get(id)?.locs ?? []).map((q) => [q[2], q[1]] as [number, number])));
+      if (named.length <= 14) pts.push(...named);
       fitPts(pts, 3.5);
       map.invalidateSize();
       if (cap) {
