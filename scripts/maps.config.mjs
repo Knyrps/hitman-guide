@@ -12,4 +12,16 @@ export default [
     id: 'whittleton-creek',
     hitmaps: { game: 'hitman2', location: 'whittleton-creek', mission: 'another-life', variant: 'Professional' },
   },
+  {
+    id: 'isle-of-sgail',
+    hitmaps: { game: 'hitman2', location: 'isle-of-sgail', mission: 'ark-society', variant: 'Professional' },
+  },
+  {
+    id: 'mumbai',
+    hitmaps: { game: 'hitman2', location: 'mumbai', mission: 'chasing-a-ghost', variant: 'Professional' },
+  },
+  {
+    id: 'whittleton-creek-bitter-pill',
+    hitmaps: { game: 'hitman2', location: 'whittleton-creek', mission: 'a-bitter-pill', variant: 'Professional' },
+  },
 ];

@@ -124,13 +124,15 @@ Technical: older HITMAPS maps give plan corners instead of a 1000-unit plan; the
 ## Queue (recordings read by agents on 2026-12-18, nothing in the app yet)
 
 - Isle of Sgail, "The Ark Society": mastery 9 of 20. Assassination 5/20, Discovery 4/10, Feats 9/32, Classics 5/16 (Sniper Assassin, Silent Assassin Suit Only and Suit Only open). Six escalations, no Special Assignment. Reports: `debate/sgail-status.md`, `debate/sgail-side.md`. The draft's suit-only and sniper routes were invented by the agent and need a route check.
-- Mumbai, "Chasing a Ghost": mastery 20. Assassination 14/33, Discovery 11/15, Feats 19/40, Targets 3/4, Classics 5/21. Special Assignment "Illusions of Grandeur" (16 challenges) and six escalations all open. Report: `debate/mumbai-status.md`.
+- Mumbai, "Chasing a Ghost": IN THE APP since 2026-12-18 (four runs, 32 open challenges, 87,000 XP; written by an agent from the fact-checked plan, reviewed by the lead). Its recording tabs are location-wide, so they include the 16 challenges of "Illusions of Grandeur" and the escalation feats. Still to add: Illusions of Grandeur (three runs drafted) and six escalations (order from the fact-check: Divine Descendance and Dubious Cohabitation easy, Han Encasement moderate, Hirani, Chameleon and Raaz hard). Reports: `debate/mumbai-status.md`, `debate/mumbai-skeptic.md`.
 - The scratchpad does not survive the session. If it is gone, redo the research from the recordings.
 - His profile level in the recordings is 356.
 
 ## Other standing preferences
 
 - Large items fill his hands (he hit this with the Oil Canister on Ambrose, 2026-12-17): while carrying one he cannot drag a body, and pulling out a weapon drops it. Plan the pickup of any large item as late as possible, directly before the step that uses it, and never before a body drag.
+
+- Status values: `kills`, `seen`, `bodies`, `cameras`, `clothes` take "no" or ok (anything else renders badly on the rail for kills, bodies and cameras); `weapon`, `exit` and `alive` take free text. Detail belongs in the run's rules.
 
 - Every run declares its standing conditions in `status:` (shown on the rail at the map edge): other kills, being seen, bodies, cameras, clothes, weapon, exit, and `alive`, the people a later step still needs. Always fill in `alive`; he lost a challenge attempt by killing an NPC early (Gregory on Ambrose) because nothing on screen said to spare him.
 
