@@ -142,4 +142,13 @@ export default [
     id: 'hokkaido-escalations',
     hitmaps: { game: 'hitman', location: 'hokkaido', mission: 'situs-inversus', variant: 'Professional' },
   },
+  {
+    id: 'hawkes-bay',
+    hitmaps: { game: 'hitman2', location: 'hawkes-bay', mission: 'nightcall', variant: 'Professional' },
+  },
+  {
+    // The Mills Reverie has its own HITMAPS mission: the Halloween version of the Nightcall map.
+    id: 'hawkes-bay-escalations',
+    hitmaps: { game: 'hitman2', location: 'hawkes-bay', mission: 'the-mills-reverie', variant: 'Standard' },
+  },
 ];

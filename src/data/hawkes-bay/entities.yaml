@@ -1,0 +1,67 @@
+# Hawke's Bay, "Nightcall". Areas, objects, map items, starts, pickups and exits come from HITMAPS (Professional variant).
+# This file adds the target, the people the route needs, the two outfits, the rooms the written guide names that HITMAPS has no
+# node for (no pin), his own gear, and cleaner names for some HITMAPS nodes.
+# Map pins only where HITMAPS has a node for the thing itself: Alma, Orson and the guards walk rounds and get no pin.
+# Sources: Hitman wiki (Nightcall, Alma Reynard, challenge pages), HITMAPS notes, ludo.guide parts 354 to 361 (one author,
+# machine-condensed), the game's challenge and contract definitions as kept by the Peacock project.
+- { id: target/alma-reynard, type: target, name: Alma Reynard, wiki: Alma Reynard, aliases: [Reynard],
+    summary: "The only target. Not on the map when the mission starts: she, Orson Mills and all the guards arrive in a cutscene the moment you use the Password Dongle on the computer in her office (wiki; HITMAPS 'Triggers the next objective'; game data: the kill objective opens with the intel event). Then: a phone call in the living area, tea (honey or sugar, chosen at random), the walk-in closet, teeth in the bathroom, the TV news, a smoke on the balcony, bed; about 15 minutes later she wakes for a call and a smoke on the east balcony (wiki). On an alarm she is escorted to the panic room (wiki)." }
+- { id: npc/orson-mills, type: npc, name: Orson Mills, wiki: Orson Mills, aliases: [Orson],
+    summary: "Alma's partner; not a target. Arrives with her, makes her tea, showers in the bathroom while she brushes her teeth, drinks whiskey in the bedroom and goes to bed with her (wiki; ludo.guide parts 356, 359)." }
+
+- { id: disguise/tactical-wetsuit, type: disguise, name: Tactical Wetsuit, wiki: Tactical Wetsuit,
+    summary: "The suit of this mission. In it the whole map is a hostile area and every guard is an enforcer (ludo.guide part 356)." }
+- { id: disguise/bodyguard, type: disguise, name: Bodyguard, wiki: Bodyguard (outfit),
+    summary: "The only other outfit on the map, worn by every guard. The quickest one is the guard outside the garage door, dumped in the closet inside the garage (ludo.guide part 356)." }
+
+# HITMAPS area names carry line breaks; plain names here.
+- { id: area/almas-bedroom, name: "Alma's Bedroom" }
+- { id: area/boat-house, name: Boat House }
+- { id: area/panic-room, summary: "Behind the painting in Alma's office (the Hidden Mechanism opens it). Holds the camera recorder, the Password Dongle, the Lockpick, a katana, three shurikens, pistols, a shotgun and a frag grenade (ludo.guide parts 355, 356)." }
+# Starts renamed so the ordinary words "beach" and "office" in the text are not read as the starts.
+- { id: start/beach, name: Beach (start), summary: "Mastery 3. On the beach near the house, a short walk from the Beach Shack pickup (wiki; ludo.guide part 360)." }
+- { id: start/office, name: Office (start), summary: "Mastery 5. Inside the house, upstairs, next to Alma's office and the panic room (wiki)." }
+- { id: start/boat, summary: "Mastery 1. The default start, by boat, a good walk from the house (wiki)." }
+- { id: exit/boat, summary: "Your boat at the south-east end of the beach. Guards must not be too close (HITMAPS). Using it once after patch 3.300 is what makes the Car exit appear (HITMAPS)." }
+- { id: exit/car, summary: "The militia SUV north of the garage. Needs the Car Key; appears only after the Boat exit has been used once since patch 3.300 (HITMAPS). Pays Dry Getaway." }
+- { id: pickup/beach-shack, summary: "Agency pickup for a large item in a briefcase, inside an old boat house on the beach. Mastery 4 (wiki)." }
+- { id: pickup/garbage-container, summary: "Hidden stash for a small item behind the house. Mastery 2 (wiki)." }
+
+# Rooms the written guide names that HITMAPS has no node for (no pin).
+- { id: poi/walk-in-closet, type: poi, name: Walk-In Closet, summary: "Upstairs between the stairs and the bathroom; a hiding place the written routes use to wait for Alma and Orson (ludo.guide parts 357, 360)." }
+- { id: poi/lower-bathroom, type: poi, name: Lower Bathroom, summary: "Ground floor, north-west side. The scissors lie on a shelf at its south-west corner, an Emetic Rat Poison on the shelf above the washing machines; Alma comes here to be sick after emetic tea (ludo.guide parts 354, 355, 359)." }
+- { id: poi/study, type: poi, name: Study, summary: "Ground floor, next to the Lower Bathroom, with a closet (ludo.guide parts 354, 359)." }
+- { id: poi/storage-room, type: poi, name: Storage Room, summary: "Ground floor, south-west of the garage: the Expired Cans of Spaghetti Sauce and an Emetic Rat Poison on its shelves, a locked cabinet by the outside door (ludo.guide part 354)." }
+- { id: poi/kitchen, type: poi, name: Kitchen, summary: "The south-west corner of the living area: the honey and the sugar for Alma's tea, the kitchen knife and the cleaver (ludo.guide parts 355, 359; HITMAPS)." }
+- { id: poi/terrace, type: poi, name: Terrace, summary: "Upstairs, off Alma's bedroom; one guard stands there (ludo.guide parts 357, 360)." }
+- { id: poi/bedroom-skylight, type: poi, name: Bedroom skylight, summary: "On the roof, above Alma's bed. Shot through it while she sleeps (wiki Mr. Sandman; ludo.guide part 360)." }
+- { id: poi/truck, type: poi, name: Militia truck, summary: "The pickup truck on the beach by the grave being dug, with kerosene canisters in the back; shot, they explode and draw the guards (ludo.guide parts 357, 360). HITMAPS pins the canisters." }
+
+# Map items and objects: summaries from HITMAPS and ludo.guide.
+- { id: item/password-dongle, summary: "On the table in the panic room. Needed for the computer in Alma's office, which brings Alma home (HITMAPS; ludo.guide part 355)." }
+- { id: object/search-computer, name: Computer, aliases: [Search Computer], summary: "In Alma's office. Needs the Password Dongle. Using it plays a cutscene, and Alma, Orson Mills and the guards arrive (HITMAPS 'Triggers the next objective'; wiki Alma Reynard)." }
+- { id: item/lockpick, summary: "On the table in the panic room on Professional (ludo.guide part 355)." }
+- { id: item/lethal-poison-pill-jar, summary: "In the locked cabinet on the west side of the upstairs bathroom; a lockpick opens it (HITMAPS; ludo.guide parts 355, 359)." }
+- { id: item/emetic-rat-poison, summary: "Two: on the shelves of the Storage Room, and on the shelf above the washing machines in the Lower Bathroom (ludo.guide part 354)." }
+- { id: item/scissors, summary: "On a shelf at the south-west corner of the Lower Bathroom; the only pair on the map (ludo.guide part 355; wiki)." }
+- { id: item/expired-can-of-spaghetti-sauce, summary: "Three on the west shelves of the Storage Room. Thrown at a head it knocks out; thrown on the floor it draws attention (ludo.guide parts 354, 357, 360)." }
+- { id: item/car-key, summary: "Inside a cabinet in the Storage Room by the outside door (HITMAPS); the same corner as the locked cabinet with the folding knife. Needed for the Car exit." }
+- { id: item/katana, summary: "On the south wall of the panic room (ludo.guide part 355). Counts for Deadly Ninja." }
+- { id: item/shuriken, summary: "Three on the south wall of the panic room (ludo.guide part 355). Count for Deadly Ninja." }
+- { id: item/hx-7-tactical-bartoli-12g-bartoli-75s-kalmer-1-tranquilizer-hackl-9s-covert, name: Panic room guns, summary: "On the south wall of the panic room: HX-7 and Tactical Bartoli 12G (Casual and Professional only), Bartoli 75S, Kalmer 1 tranquilizer, Hackl 9S Covert (HITMAPS; ludo.guide part 355)." }
+- { id: object/honey, summary: "In the kitchen. Takes poison; Alma eats it with her tea if she picks the honey (HITMAPS; ludo.guide part 359)." }
+- { id: object/sugar, summary: "In the kitchen, next to the honey. Takes poison; Alma uses it if she picks the sugar (HITMAPS; ludo.guide part 359)." }
+- { id: object/fish-tank, summary: "The aquarium on the ground floor by the pool entrance. Shoot it while someone stands right in front: the water knocks them out (wiki Waterbender; ludo.guide part 357)." }
+- { id: object/destroy-evidence, name: Camera recorder, summary: "In the panic room; it records the three cameras outside the house on Professional (ludo.guide part 356)." }
+- { id: object/camera, summary: "Professional: three outside the house, at the south-east corner and two at the north-east corner (ludo.guide part 356). The recorder is in the panic room." }
+- { id: object/window-blinds, summary: "Wall panels close the blinds; the written routes close them all before Alma comes home so the guards cannot see in (ludo.guide parts 357, 359)." }
+- { id: object/fuel-canisters, summary: "In the back of the militia truck on the beach; they appear once you are in the house. Shot, they explode and draw the guards (HITMAPS; ludo.guide part 357)." }
+- { id: object/hidden-mechanism, name: Panic room painting, aliases: [Hidden Mechanism], summary: "The large painting by the exercise equipment in Alma's office; it opens the panic room (HITMAPS; ludo.guide part 357)." }
+
+# His own gear.
+- { id: item/kalmer-1-tranquilizer, type: item, name: Kalmer 1 - Tranquilizer, wiki: Kalmer 1 - Tranquilizer, summary: "Your tranquilizer pistol: a dart knocks out, it does not kill." }
+- { id: item/krugermeier-2-2, type: item, name: Krugermeier 2-2, wiki: Krugermeier 2-2, summary: "Your small silenced pistol." }
+- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle; the written route takes it at the Beach Shack pickup (ludo.guide part 360)." }
+- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick, summary: "Your lockpick." }
+- { id: item/lethal-poison-vial, type: item, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "Your lethal poison: one dose for the honey or the sugar (ludo.guide part 359)." }
+- { id: item/coin, summary: "One on a table on the outdoor patio and one on the beach on Professional (HITMAPS). You also own them as gear." }
