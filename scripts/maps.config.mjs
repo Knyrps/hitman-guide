@@ -151,4 +151,39 @@ export default [
     id: 'hawkes-bay-escalations',
     hitmaps: { game: 'hitman2', location: 'hawkes-bay', mission: 'the-mills-reverie', variant: 'Standard' },
   },
+  {
+    id: 'miami',
+    hitmaps: { game: 'hitman2', location: 'miami', mission: 'finish-line', variant: 'Professional' },
+  },
+  {
+    id: 'miami-a-silver-tongue',
+    hitmaps: { game: 'hitman2', location: 'miami', mission: 'a-silver-tongue', variant: 'Professional' },
+  },
+  {
+    // The six escalations play on the map of The Finish Line, so they share its HITMAPS mission.
+    id: 'miami-escalations',
+    hitmaps: { game: 'hitman2', location: 'miami', mission: 'finish-line', variant: 'Professional' },
+  },
+  {
+    id: 'santa-fortuna',
+    hitmaps: { game: 'hitman2', location: 'santa-fortuna', mission: 'three-headed-serpent', variant: 'Professional' },
+  },
+  {
+    id: 'santa-fortuna-embrace-of-the-serpent',
+    hitmaps: { game: 'hitman2', location: 'santa-fortuna', mission: 'embrace-of-the-serpent', variant: 'Professional' },
+  },
+  {
+    // The six open escalations play on the map of Three-Headed Serpent, so they share its HITMAPS mission.
+    id: 'santa-fortuna-escalations',
+    hitmaps: { game: 'hitman2', location: 'santa-fortuna', mission: 'three-headed-serpent', variant: 'Professional' },
+  },
+  {
+    id: 'new-york',
+    hitmaps: { game: 'hitman2', location: 'new-york', mission: 'golden-handshake', variant: 'Professional' },
+  },
+  {
+    // The Dalton Dissection plays on the map of Golden Handshake, so it shares that HITMAPS mission.
+    id: 'new-york-escalations',
+    hitmaps: { game: 'hitman2', location: 'new-york', mission: 'golden-handshake', variant: 'Professional' },
+  },
 ];
