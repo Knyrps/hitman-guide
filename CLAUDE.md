@@ -186,6 +186,10 @@ Each step only starts counting after the previous one is done. All open in his p
 6. Codename 47 (4,000 XP, The Codename 47 Suit) completes after all five.
 Do this as one "chain" pass (one agent: plan the four added steps as a short extra run in each unit, with a note that the order across maps is fixed), validated like the rest.
 
+## Exits need every target dead
+
+An exit only works once every target of the mission is dead (he hit this on Santa Fortuna Run 2, 2026-12-19). A run or branch that ends at an exit must have killed all targets before it; a challenge that needs the exit itself (an exit challenge, a rating, "complete the mission") therefore needs all targets dead in that playthrough. Runs that only collect challenges which stay earned without finishing end with "end the mission from the pause menu", not with an exit. Santa Fortuna fixed; an audit of all other units for the same mistake was started the same day.
+
 ## No coin in a gear slot
 
 Gear slots never hold a coin when a real tool is owned and missing (his words, 2026-12-19: "the coins are A DISTRACTION. you can distract WITH ANYTHING."). The lockpick goes in first; the second slot gets what the run needs (poison, wire, hacker, crowbar). A coin is the last filler only, and steps that throw one must work with a coin from the map or any item at hand. Exception: loadouts the game or a contract fixes. Applied to all units on 2026-12-19: 51 runs had the coin swapped for the Lockpick Mk III. Still open: about 43 runs carry lockpick plus coin; the coin there is the filler and could be replaced run by run with a tool the route can use.
