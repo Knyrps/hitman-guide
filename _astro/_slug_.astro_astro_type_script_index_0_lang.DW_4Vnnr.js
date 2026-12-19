@@ -1,0 +1,1 @@
+import{t as e}from"./map.D-grgz4p.js";var t=document.querySelector(`.hgmap`);t.addEventListener(`hg:pin`,e=>{location.href=`${t.dataset.glossary}${e.detail}/`}),e(t).then(e=>{e.setVisible([window.__hgFocus]),e.focus(window.__hgFocus)});
