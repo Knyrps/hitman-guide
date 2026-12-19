@@ -19,10 +19,12 @@
 #   street food comes last.
 # - Chameleon (scope "hit") keeps its list across playthroughs: Run 2 adds the Hippo Whisperer, Run 3 the Chef, Run 4 the
 #   Submarine Crew, which completes it.
-# - Say Hello to my Little Friend cannot be planned: it only becomes active once The Red Dragon (Chongqing) is done, and the profile
-#   shows it open. When it is done, the gold idol of Run 2 is the tool: pacify the Shaman with it (wiki).
+# - Say Hello to my Little Friend is Run 5 (added 2026-12-19 in the Codename 47 chain pass): step 2 of the chain, it only counts once
+#   The Red Dragon (Chongqing, Run 1 there) is done (game data: it waits for a chain-active event, sent by the game; Hitman
+#   Forum t/19883). Its own short run so the cross-map order stays clear: shop key, gold idol, the Shaman lured by his radio and
+#   knocked out with the idol (wiki; HITMAPS: the idol is a non-lethal melee item).
 intro: >-
-  Location mastery is 20, so this plan is only about the challenges still open: 20 of the 21 open, 51,000 XP in four runs. Run 1 is
+  Location mastery is 20, so this plan is only about the challenges still open: all 21, 53,000 XP in five runs. Run 1 is
   [[challenge/silent-assassin-suit-only]] on the written suit-only route (rifle from the [[pickup/village-construction-building]]):
   [[target/andrea-martinez|Andrea]] in her [[area/meeting-room]], [[target/rico-delgado|Rico]] at the hippo pool,
   [[target/jorge-franco|Franco]] in [[area/francos-hut]]; it also pays [[challenge/suit-only]] and [[challenge/the-classics]]. Run 2
@@ -34,8 +36,9 @@ intro: >-
   four guards into the river, [[npc/meat-enthusiast|the meat enthusiast]], the [[disguise/hippie|Hippie]] at the cave system, the bloodstained bricks, the band and the street food.
   Run 1 also pays the cross-map classic [[challenge/back-to-basics]] ([[challenge/silent-assassin-suit-only]] with every target
   killed by a sniper rifle; open in your profile, it unlocks the [[unlock/rifle-case]]): all three kills of the route are rifle
-  shots, which is exactly its condition in the game data. Left out: [[challenge/say-hello-to-my-little-friend]] (it only becomes
-  active after The Red Dragon in Chongqing, which your profile shows open), the Elusive Target The Revolutionary, and A Tie to Die
+  shots, which is exactly its condition in the game data. Run 5 is [[challenge/say-hello-to-my-little-friend]], step 2 of the
+  Codename 47 chain: play it only after The Red Dragon in Chongqing (Run 1 there); [[npc/taita|the Shaman]] knocked out with
+  the gold idol. Left out: the Elusive Target The Revolutionary, and A Tie to Die
   For (the same with every target killed by fiber wire; no written route for it here). Run 1 counts one step on the cross-map [[challenge/silent-assassin-suit-only|Silent Assassin, Suit Only]] tiers (your profile: 6 of 12).
   [[poi/embrace-of-the-serpent|Embrace of the Serpent]] and the escalations have their own units.
 rules:
@@ -463,3 +466,59 @@ runs:
         text: "Take the [[item/lethal-poison-vial]] from the [[pickup/hostel]] stash. At the [[object/food-stand]] by the bar, poison the large pot when nobody looks, walk off and wait for someone to eat and die. Then leave at the [[exit/village-bus-stop]]."
         note: "HITMAPS: the pot is suspicious unless you wear the Barman's, the Chef's or the [[disguise/mansion-staff|mansion staff]]'s outfit, so it must be unseen. Game data: only this food stand counts, and only for one particular person (one NPC id); the HITMAPS pin names the man who eats there, Charles J. Taylor, and the written route waits for 'the target' to die (part 451). If someone else eats it and dies, it does not pop and your one dose is spent: do this step again in a later playthrough."
         sources: [sf-ludo-451, sf-wiki-local-cuisine, sf-hitmaps, sf-peacock]
+
+  - id: run-5
+    title: "Run 5: Codename 47, step 2: Say Hello to my Little Friend"
+    scope: unlocks
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the [[item/gold-idol]] for [[npc/taita|the Shaman]]", exit: "[[exit/village-bus-stop]]", alive: "[[npc/taita|the Shaman]]: knocked out with the idol, never killed" }
+    goal: "Only after The Red Dragon (Chongqing). From the [[start/village-bus-stop]]: the [[item/shop-key]] from [[npc/shopkeeper|the shopkeeper]], the [[item/gold-idol]] from the closed shop, and [[npc/taita|the Shaman]] knocked out with it at his hut: [[challenge/say-hello-to-my-little-friend]]. Out by the bus."
+    rules:
+      - "Counts only after step 1 of the chain: The Red Dragon in Chongqing (Run 1 of the Chongqing plan) must be done before you start this mission. Game data: the challenge only listens after the game sends its chain 'active' signal; when in the mission that comes is not in the data, and that it needs the step before is the forum's (Hitman Forum t/19883: each challenge needs the one before; posts 22 to 27). If you got The Red Dragon in the same sitting, start this mission fresh afterwards."
+      - "Game data: [[npc/taita|the Shaman]] knocked out by the [[item/gold-idol]] itself, in a strike or a throw (HITMAPS: the idol can be thrown or used in close combat to knock someone out). Any Santa Fortuna mission counts (wiki; forum); this one is used because its map is planned here."
+      - "Open the shop with the key only: a picked or blasted door makes the idol disappear (wiki; ludo.guide part 451). So no lockpick in this loadout."
+      - "No rating: kill and move on, as long as [[npc/taita|the Shaman]] lives until the idol hits him."
+    loadout:
+      start: start/village-bus-stop
+      suit: "47's Signature Suit"
+      pistol: item/krugermeier-2-2
+      gear: [item/coin]
+      smuggle: null
+      notes:
+        - "No lockpick on purpose (the shop door). The coin is a spare lure for [[npc/taita|the Shaman]] if his radio does not bring him."
+    saves:
+      - { id: s5-hut, name: HUT, kind: hard, captures: "Inside [[npc/taita|the Shaman]]'s hut behind the dividing wall, the [[item/gold-idol]] in your pocket, the radio switched off, [[npc/taita|the Shaman]] not yet back." }
+    legs:
+      - id: shop-key
+        at: item/shop-key
+        do: The shopkeeper's key
+        text: "Walk into the village. [[npc/shopkeeper|The shopkeeper]] drinks by the bar and sometimes goes to pee in the bushes: shoot him there, out of sight, and take the [[item/shop-key]] from his body."
+        note: "The same step as Run 2: HITMAPS says the key is carried by [[npc/shopkeeper|the shopkeeper]]; written routes knock him out or poison his bottle, and he drops it either way."
+        sources: [sf-wiki-secret-tunnel, sf-hitmaps]
+      - id: idol
+        at: item/gold-idol
+        do: Open the shop with the key, take the gold idol
+        text: "The closed shop is east of the [[area/drummers-apartment]]. Open it with the [[item/shop-key]] and take the [[item/gold-idol]] from the table when nobody looks: in your suit picking it up is suspicious (HITMAPS: unsuspicious only in the [[disguise/shaman]] outfit)."
+        sources: [sf-wiki-secret-tunnel, sf-ludo-451, sf-hitmaps]
+      - id: radio
+        at: "object/transistor-radio#3"
+        do: Up to the Shaman's hut, his radio off
+        text: "Take the path up into the [[area/jungle|jungle]] to [[npc/taita|the Shaman]]'s hut by the [[start/shamans-hut]]. Go in, turn off the radio and wait behind the dividing wall."
+        note: "Run 2 lures him the same way: he comes in to turn the radio back on (ludo.guide part 453)."
+        unverified: "Whether he is still at his hut when you arrive from the village is not written down; in Run 4 a street soldier on the [[area/jungle|jungle]] road goes off to fetch him once you walk close to their talk, so keep away from those two. If he is not there, wait out of sight by the hut."
+        sources: [sf-ludo-453, sf-ludo-457, sf-hitmaps]
+      - id: hut-save
+        do: "Save to slot 1 (HUT)"
+        save: s5-hut
+      - id: knock
+        at: "object/transistor-radio#3"
+        do: The Shaman knocked out with the gold idol
+        earns: [say-hello-to-my-little-friend]
+        text: "When [[npc/taita|the Shaman]] comes to turn the radio on, step out behind him and knock him out with the [[item/gold-idol]] in your hand (or throw it at his head). [[challenge/say-hello-to-my-little-friend]] pops."
+        unverified: "Whether a strike and a throw both count is not stated anywhere: the game data only asks for a knock-out by this item. Strike first; if nothing pops, load slot 1 and throw it."
+        sources: [sf-c47-wiki, sf-c47-peacock, sf-hitmaps, sf-c47-forum]
+      - id: exit
+        at: exit/village-bus-stop
+        do: Back down and out by the bus
+        text: "Walk back down to the village and leave at the [[exit/village-bus-stop]]. The challenge is already earned; the exit only ends the mission cleanly."
+        note: "Next in the chain: step 3, Traditions of the Trade in Bangkok (Run 4 of the Bangkok plan), which only counts after this one."
+        sources: [sf-hitmaps, sf-c47-forum]
