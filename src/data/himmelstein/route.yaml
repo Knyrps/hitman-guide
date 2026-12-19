@@ -1,0 +1,60 @@
+# The Last Yardbird (Sniper Assassin, Himmelstein). Built 2026-12-19 from the game data kept by the Peacock project (contract,
+# challenge and global challenge files, scoring code), the Hitman wiki, Shacknews (Kevin Tucker, 2018) and the Polish Steam guide
+# 2506106167 (spotles). Nobody has played this plan for the guide.
+# Facts from the game data that shape it:
+# - The contract has "EnableSaving": false. No save, no load, no quick save anywhere.
+# - The Silent Assassin rating of this mode is the global challenge 029c4971 (GlobalChallenges.json, contract type "sniper"). It
+#   fails on: the ambient turning to combat, combat starting, targets escaping (an evacuation), a crowd evacuation, a murdered body
+#   seen by someone who is not a target, and any kill of a non-target. Missed shots cost nothing (penalty 0) and do not fail it.
+#   A body seen by a bodyguard is not on that list, but the Hantu Port Steam guide (cineas) reports that a target noticing a body
+#   voided the rating there, so the plan treats every found body as a risk.
+# - The three main-target kills are the primary objectives. The bodyguards' objective (also marked primary) completes when each
+#   bodyguard is dead or has escaped, or on the game's "all targets down" event; the 15-minute timer stops once the main targets are
+#   dead (MainTargetsDead). How the mission then ends with bodyguards alive is not in the data or the sources (see the last step).
+# - Validated 2026-12-19 against the game data and the sources named in sources.yaml; no source gives a spot-by-spot Silent
+#   Assassin route for this map, so the quiet-shot step keeps its marker.
+# His profile (2026-12-18): rifle level 3 (230,032 points earned here in earlier plays), Sleeping with the Fishes done, the locked
+# Steam achievement is Silent Sniper. The other 27 challenges are listed in challenges.yaml but not planned: no achievement of his
+# needs them (Perfectionist-style "all challenges" exists only for the other two sniper maps in his list).
+intro: >-
+  A Sniper Assassin mission: you lie at one fixed spot above the mansion with one rifle and fifteen minutes to kill three main targets, with fifteen [[target/bodyguards|bodyguards]] as extra targets. Of what is still open here, only the Steam achievement Silent Sniper, "complete The Last Yardbird as Silent Assassin", is on your list, so this unit is one short run; the 27 open challenges are listed on the challenge page but planned in no run on purpose, because no locked achievement of yours needs them. Sniper Assassin has no location mastery: the mode's levels belong to the rifle, 20 levels earned with the mission score on the game's own uneven table (70,000,000 points for level 20; yours is level 3 with 230,032). Challenges here give no XP, and no achievement needs a rifle level, so this unit has no XP goal. Sniper missions cannot be saved: the game data turns saving off, so a mistake means restarting from the planning screen, which costs only a few minutes here. The mode lost its co-op part with HITMAN 3 (the wiki marks the two co-op characters as HITMAN 2 only); single player is all there is. There is no floor plan in this unit: HITMAPS draws these maps in a format the importer cannot read, so no step has a marker. Open the HITMAPS map (link on the map page) to see the hiding spots.
+rules:
+  - "No saving in this mode. If the rating breaks, quit and start again."
+  - "What breaks Silent Assassin here (game data): combat, an evacuation or anyone escaping, a crowd panicking and fleeing, a body of someone you shot seen by a guest or staff member, and killing anyone who is not a target. Missed shots do not matter. The written guides add that a bodyguard who finds a body can cost the rating too, so keep every body out of sight."
+  - "Shots that land near people make them walk over to look. That is how you move a target to a better spot, and it is also how you draw a witness to a body. Shoot the ground only where nobody can then see a body."
+runs:
+  - id: run-1
+    title: "Run 1: Silent Sniper"
+    scope: m20
+    status: { kills: "Targets only: the three main targets, and [[target/bodyguards|bodyguards]] only if a body could be found otherwise. Never a guest, the wedding party or staff.", seen: "You cannot be spotted at your post. What counts is that no alarm, no combat and no evacuation starts.", bodies: "No body of someone you shot may be seen by a guest or staff member; keep them out of sight of the [[target/bodyguards|bodyguards]] too.", cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/sieger-300-ghost]] the mode issues.", exit: "None: the mission is over once the main targets are dead (see the last step).", alive: "every guest and staff member" }
+    goal: "Kill [[target/dorian-lang]], [[target/doris-lee]] and [[target/guillaume-maison]] with no alarm and no body seen, for the Silent Assassin rating and the achievement Silent Sniper."
+    rules:
+      - "The main way is three quiet headshots, each at a moment when nobody else looks and the body drops out of sight. The fallback is the [[object/chandelier]], which kills all three at once but in front of other people."
+      - "Leave the [[target/bodyguards|bodyguards]] alone unless one of them is about to find a body: every extra shot is another chance to be noticed."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "The mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes:
+        - "Sniper Assassin has no loadout screen of the usual kind and none of your inventory can be brought. You get the [[item/sieger-300-ghost]] with unlimited standard rounds and a few body-piercing and shockwave rounds (Polish Steam guide); your rifle level 3 adds only a bigger magazine and a faster reload."
+        - "Standard rounds are all you need for this run."
+    legs:
+      - { id: watch, do: "Watch the three main targets before you shoot",
+          text: "Let the first minute run. [[target/dorian-lang]] arrives by limousine with his daughter, [[target/doris-lee]] by helicopter, and [[target/guillaume-maison]] lives in the mansion. The guides list where bodies disappear on this map: bushes, water, over ledges, the attic window and the roof skylight (Shacknews; Polish Steam guide). The HITMAPS map marks 56 hiding spots. For each main target, pick a place on his or her path where a body would fall into one of those and where no guest stands close.",
+          sources: [himmelstein-wiki, himmelstein-shacknews, himmelstein-steam-pl, himmelstein-hitmaps] }
+      - { id: three-shots, do: "Three quiet headshots",
+          text: "Take each main target with a headshot when he or she stands alone at the edge of a hiding place. A shot into the ground nearby stops a walking target or makes it step over to look; the nearest person usually goes. Take the next one only when the previous body is out of sight. Any order works: the time bonus does not matter for this achievement.",
+          unverified: "No source describes a Silent Assassin route for this map spot by spot; Shacknews ('Targets count as being hidden if players can shoot them in such a way that their bodies fall into bushes, water, or over any ledges') and the Polish guide give only the hiding places and the luring trick; the Polish guide only adds that Silent Sniper usually comes together with the score achievement. In the game data a body seen by a bodyguard (a target) does not end the rating by itself, but a bodyguard who finds one may start an evacuation, which does. If a guest or staff member sees a body, or anyone starts to run, the rating is gone: restart. Fallback: the next step.",
+          sources: [himmelstein-shacknews, himmelstein-steam-pl, himmelstein-peacock-sa] }
+      - { id: chandelier, do: "Fallback: drop the chandelier on all three",
+          earns: [heavy-burden],
+          text: "If the quiet shots keep failing, start again and touch nothing. With 4:12 left on the clock all three main targets stand on the top floor of the mansion under the [[object/chandelier]]; shoot its chain and it kills all three. Do not shoot the chandelier earlier, or they meet somewhere else. This also pays [[challenge/heavy-burden]].",
+          unverified: "The kill is sourced (Shacknews: 'with 4:12 remaining on the clock, all three main targets will be on the top floor of the mansion standing under the elaborate chandelier'; the Polish guide says about five minutes before the end). Whether the rating survives is not: in the game data the rating fails on a murdered body seen by a non-target, and crushed victims are accident deaths, but people stand around in that room and a crowd fleeing (crowd evacuation) or an evacuation of the [[target/bodyguards|bodyguards]] would end it. No source reports a Silent Assassin result with the chandelier.",
+          sources: [himmelstein-shacknews, himmelstein-steam-pl, himmelstein-peacock-challenges] }
+      - { id: finish, do: "End the mission",
+          text: "With the three main targets dead the clock stops (Polish Steam guide; game data: the timer objective succeeds on MainTargetsDead), and the rating is decided when the contract ends: it holds unless something on the list in the rules has happened by then. The achievement Silent Sniper pops with the Silent Assassin rating on the results screen.",
+          unverified: "The sources do not say how the mission ends with [[target/bodyguards|bodyguards]] still alive: whether the game offers an exit once the main targets are dead or waits. In the game data their objective completes when each one is dead or has escaped. If no exit is offered, do not quit from the pause menu (that abandons the contract, and an abandoned contract has no rating): kill the remaining [[target/bodyguards|bodyguards]] the same way, one at a time with a headshot where the body drops out of sight, and nobody watching.",
+          note: "Results from earlier plays do not unlock it: a Hitman Forum player who moved his progress across platforms in 2026 reports that the three sniper Silent Assassin achievements (and the two 1,000,000-point ones) did not pop from old results and had to be played again, while the all-challenge ones did.",
+          sources: [himmelstein-steam-pl, himmelstein-peacock-contract, himmelstein-peacock-sa, himmelstein-forum-sa] }

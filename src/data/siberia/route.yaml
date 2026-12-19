@@ -1,0 +1,164 @@
+# Crime and Punishment (Sniper Assassin, Perm-14). Built 2026-12-19; nobody has played it for the guide.
+# Sources: game data kept by the Peacock project (contract CRIMEANDPUNISHMENT.json: saving off, objectives, scoring constants;
+# _CAGED_CHALLENGES.json: every challenge condition; GlobalChallenges.json: the sniper Silent Assassin rating; components/
+# scoreHandler.ts: how the final score is put together), the Hitman wiki (mission and challenge pages), and three Steam guides:
+# "Siberia - Crime and Punishment guide [ONLY TEXT!]" (2240287899, with its comments), "Siberia Feats" (1820367418, the ducks,
+# crows, bottles and rats one by one) and spotles' Polish guide to all three sniper maps (2506106167). TrueAchievements,
+# PSNProfiles, XboxAchievements and TrueSteamAchievements refused automated access (403) and were not used.
+# His profile (2026-12-18): rifle level 3 (360,225 points), Foam Party, Fusil for Everyone and Cold War done, 24 open.
+# Grouping: the two main targets can die only once per playthrough, and four challenges decide how. Fire with both asleep (This is
+# Fine) / Khabko by the battery inside a no-shooting run (Shocking Violence, Hold Your Fire) / both under the star (Collapse of the
+# Union) / quiet hidden headshots (Pink Mist, Hidden Tiger). Four fates, four runs; the rest hangs on whichever run has room. The
+# score run is last, when the multiplier is highest.
+intro: >-
+  A Sniper Assassin mission: one fixed spot above the Perm-14 prison, the [[item/druzhina-34-ica-arctic]] and fifteen minutes to kill [[target/roman-khabko]] and [[target/vitaly-reznikov]], with fifteen [[target/siberian-tigers]] as optional extra targets; starting a prison riot is an optional objective. Sniper Assassin has no location mastery: its levels belong to the rifle, earned with the mission score on the game's own uneven table (70,000,000 points for level 20; yours is level 3 with 360,225), challenges give no XP, and no achievement needs a rifle level, so this unit has no XP goal. Three Steam achievements are locked: Never Knew What Hit Them (Silent Assassin), In a League of Their Own (a score above 1,000,000) and Capital Punishment (all 27 challenges; 24 are still open). Four runs cover it, one for each way the two main targets can die. The game turns saving off in this mode: no save, load or quick save anywhere. The mode's co-op part is gone since HITMAN 3. This unit has no floor plan (HITMAPS draws these maps in a format the importer cannot read), so no step has a marker; the HITMAPS map linked on the map page shows ducks, crows, rats and hiding spots.
+rules:
+  - "No saving. A challenge counts only if it is finished inside one playthrough, but once earned it stays earned even if that run then fails."
+  - "Each challenge adds its value to this mission's score multiplier for good: yours is 1.24 now and reaches 3.0 with all 27. That is why the score run comes last."
+  - "Shots that land near people make them come and look. That is the main tool for moving targets."
+  - "Once both main targets are dead the clock stops (Polish guide); the remaining [[target/siberian-tigers]] can be dealt with at leisure."
+runs:
+  - id: run-1
+    title: "Run 1: Riot and fire"
+    scope: m20
+    status: { kills: "Neither main target by your hand: the fire must kill both. Anyone else any time.", seen: ok, bodies: ok, cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica-arctic]] the mode issues.", exit: "None: the mission ends once the targets are dealt with.", alive: "[[target/roman-khabko]] and [[target/vitaly-reznikov]] until the main building burns" }
+    goal: "Lower the flag, destroy [[target/roman-khabko]]'s clothes, drug both main targets asleep in the main building, then free the prisoners building by building so that the riot burns the main building with both inside and spreads everywhere; the main gate last."
+    rules:
+      - "This run pays up to eight challenges: [[challenge/false-flag]], [[challenge/where-are-my-pants]], [[challenge/frothy-blanket]], [[challenge/this-is-fine]], [[challenge/burning-down-the-house]], [[challenge/instigator]], [[challenge/the-great-escape]], and [[challenge/in-the-cut]] if the fire counts as hiding the bodies (see that step)."
+      - "Do not open the main gate before the last step (Steam guide 2240287899)."
+      - "Keep [[npc/carlton-smith]] locked in: he is not needed."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "The mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes:
+        - "None of your inventory can be brought into Sniper Assassin. The mode issues the [[item/druzhina-34-ica-arctic]]: unlimited standard rounds, a few wall-piercing, body-piercing and shockwave rounds, Marksman slow-time aim. Your level 3 adds only a bigger magazine and a faster reload."
+    legs:
+      - { id: flag, do: "Lower the flag", earns: [false-flag],
+          text: "Shoot the mechanism at the base of the [[object/flag]] on top of the main building (the one with the Soviet star). [[target/roman-khabko]]'s release starts: he walks to the main building to meet the warden.", sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: pants, do: "Shoot Khabko's clothes", earns: [where-are-my-pants],
+          text: "[[object/khabko-clothes|His clothes]] lie on a desk on the ground floor of the leftmost building, or on the upper floor of the building by the main gate. Shooting them gets him to the main building faster.",
+          unverified: "The guide gives both places as alternatives; the entity note says both have to be shot, which is the reading of the Steam guide's 'both of them' in its section on [[challenge/this-is-fine]]. Shoot whatever clothes you find in both places.",
+          sources: [siberia-steam-text] }
+      - { id: pills, do: "Spike their drink",
+          text: "Before [[target/roman-khabko]] arrives, shoot the [[object/sedative-pills]] in the right-most window of the main building's upper floor. The two meet there, drink and fall asleep: [[target/roman-khabko]] on the floor, [[target/vitaly-reznikov]] in a chair. Their guards stay with them; that does not matter.",
+          note: "This drink does not count for [[challenge/prison-food]]: a 2024 comment under the guide says only poisoned food does. That feat is in Run 4.",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: gates, do: "Open the gates, not the main one",
+          text: "Free the prisoners section by section: shoot the panels that open the inner gates (all visible except the main gate's), and shoot the padlock of the tower in the middle. Leave the main gate, the box at the bottom right and the gate behind the leftmost building closed for now. Prisoners pour out and riot.",
+          unverified: "The two sources differ on the order for [[challenge/instigator]]. The guide says open every gate but the main one; a 2024 comment by a player who tried dozens of times says it only worked when he did not pre-open the gate behind the main building, did not shoot the bottom right box, opened the middle tower padlock, led the riot to the left fence, let the prisoners set the fire themselves and opened that fence only once it burned, then hit the main gate button. This step follows the comment.",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: buildings, do: "Every building on fire", earns: [frothy-blanket, burning-down-the-house],
+          text: "Five buildings must burn. The bottom-most one: shoot the explosive stuff piled outside it. The leftmost one: flammable material on its upper floor. The security building in the centre: shoot the lock of the door at its base. The building to the right of the main building: the [[object/gasoline-tanks]] on the truck bed. As soon as a fire starts, guards come running with [[object/fire-extinguishers]]; shoot one in a guard's hands while he sprays: that is [[challenge/frothy-blanket]] (the top right building has two guards on its roof doing this). The main building comes next.",
+          note: "The wiki calls [[challenge/frothy-blanket]] impossible; both Steam guides describe it working, and in the game data it completes on the explosion of a carried extinguisher, with no kill needed.",
+          sources: [siberia-steam-text, siberia-steam-pl, siberia-peacock-challenges, siberia-wiki-challenges] }
+      - { id: main-fire, do: "Let the riot burn the main building", earns: [this-is-fine, in-the-cut, instigator],
+          text: "With both main targets asleep inside, open the gate behind the leftmost building: the riot reaches the main building and sets it on fire (shooting the canisters on its upper floor is optional; the prisoners do it). Both burn: [[challenge/this-is-fine]]. A body in a burning building counts as hidden, which the guide gives as the easiest way to [[challenge/in-the-cut]]. With the riot in every part of the prison, [[challenge/instigator]] pops.",
+          unverified: "That the fire pays [[challenge/in-the-cut]] is the guide's statement, not seen in a player result. If it does not pop, Run 4 pays it. If [[challenge/instigator]] does not pop, the comment's order in the gates step is the one to try in a later attempt.",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: escape, do: "The main gate last", earns: [the-great-escape],
+          text: "Now shoot the [[object/main-gate-panel]] behind the door of the building next to the main gate (yellow in Instinct). The prisoners break out. Then finish the [[target/siberian-tigers]] any way, or end the mission.",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+
+  - id: run-2
+    title: "Run 2: Not a single shot at a target"
+    scope: m20
+    status: { kills: "All seventeen targets, none by a bullet: battery, faucet, icicle, lamp, extinguisher, explosion, fire, or rioting prisoners for the last few.", seen: ok, bodies: ok, cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica-arctic]] the mode issues, aimed only at objects.", exit: "None: the mission ends once the targets are dealt with.", alive: "Every target until something other than a bullet can kill him" }
+    goal: "[[target/roman-khabko]] and two guards by the car battery at the start, then every other target by the environment, with the rats, ten lamps and an icicle on the way."
+    rules:
+      - "[[challenge/hold-your-fire]] (game data): every one of the 17 targets must die; a target death filed as your murder (any kill by your shot) fails it at once, as does a mercenary escaping. Accidents and kills by rioting prisoners count. This is the hardest challenge of the map and no source plans it target by target; expect several attempts. The other challenges of the run pop along the way and stay earned even if it fails."
+      - "No rating to keep."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "The mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Standard rounds, shot only at objects. Shockwave rounds hitting a person probably count as a shot; do not use them near targets."]
+    legs:
+      - { id: battery, do: "Khabko and two guards by the battery", earns: [shocking-violence, electric-boogaloo],
+          note: "The English guide does it the other way round: open the [[object/faucet]] first, then shoot the battery when [[target/roman-khabko]] stands in the wet with the two guards. Both guides report three electrocuted.",
+          text: "Right at the start, shoot the [[object/car-battery]]. [[target/roman-khabko]] beats a prisoner to death with it and throws it down near a water hose. When he walks over and stands with two guards in the wet, open the [[object/faucet]] a little to the left near the barrack with a shot: all three are electrocuted, which pays [[challenge/shocking-violence]] and [[challenge/electric-boogaloo]] together.",
+          sources: [siberia-steam-pl, siberia-steam-text] }
+      - { id: icicle, do: "One guard under an icicle", earns: [shanked],
+          text: "Wait until a guard stands under one of the [[object/icicles]]; the one outside the leftmost building is away from other eyes. Shoot the icicle.", sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: rats, do: "The six rats", earns: [snitches-get-stitches],
+          text: "One on a barrel next to the kitchen building where the food can be poisoned; one inside that kitchen (it only comes out when there is food and the cook is away); one near the padlock by the main building, which only appears a few seconds after you shoot the [[object/gasoline-tanks]] in the middle window of the building to the left; three under the truck with the [[object/gasoline-tanks]] on its bed, front, side and back, a few seconds after you shoot those tanks.",
+          note: "The tanks start fires. A target who dies in one is a kill without a shot, which suits this run.",
+          sources: [siberia-steam-feats] }
+      - { id: reznikov, do: "Reznikov by an extinguisher",
+          text: "Bring [[target/vitaly-reznikov]] near one of the [[object/fire-extinguishers]]: there is one outside the left side of the main building, or he comes to look when the bottom building burns, where extinguishers lie on the ground. Shoot the extinguisher. (This is how [[challenge/foam-party]], already yours, was done.)",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: rest, do: "The remaining guards without a shot", earns: [black-site, hold-your-fire],
+          text: "Every guard left must die by the environment. The guide's list: a building set on fire while they are inside, [[object/fire-extinguishers]] they carry or stand next to, explosive barrels, water tanks shot into puddles and then the cables or sockets, electric boxes next to lamps, and the [[object/small-lamps]] dropped on them. Shoot all ten small lamps over the course of the run: that pays [[challenge/black-site]], and a lamp falling on a guard kills him.",
+          unverified: "No source gives a target-by-target plan for [[challenge/hold-your-fire]]; the guide calls it self-explanatory and lists only the methods above. Game data: the challenge fails only when a target's death is filed as a murder (kill context 4, which is what a kill by your shot is); accidents and deaths caused by someone else (kill context 'not 47', such as rioting prisoners) still count toward the 17, and a mercenary escaping fails it. So for the last few guards a riot is allowed: open the inner gates as in Run 1 (never the main gate) and let the prisoners do it. No player source confirms this in play. If one guard can only be reached with a bullet, the challenge is lost for this attempt: finish the run for the others and repeat it.",
+          sources: [siberia-steam-text, siberia-peacock-challenges] }
+
+  - id: run-3
+    title: "Run 3: The star, collectibles and the hunt"
+    scope: m20
+    status: { kills: "No [[target/siberian-tigers|mercenary]] before combat has started; both main targets only by the star.", seen: ok, bodies: ok, cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica-arctic]] the mode issues.", exit: "None: the mission ends once the targets are dealt with.", alive: "every one of the [[target/siberian-tigers]] until combat starts" }
+    goal: "Shoot the ducks, crows and bottles while nothing is happening, drop the Soviet star on both main targets, then start combat without having killed a mercenary and hunt all fifteen."
+    rules:
+      - "[[challenge/tiger-hunter]] (game data): a mercenary dying before combat starts fails it, whoever kills him, and so does one escaping. So no riot and no fire in this run: prisoners or flames could kill one too early."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "The mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Body-piercing and shockwave rounds are for the hunt at the end."]
+    legs:
+      - { id: collect, do: "Ducks, crows and bottles", earns: [lullaby-of-birdland, a-feat-for-crows, na-zdorovje],
+          text: "Ducks: on a fuse box on the leftmost building; on the shelf in its top right window; in a trash can in the lower left yard where [[target/roman-khabko]] lifts weights; on a desk in the upper left window of the main building; in the window on its roof; on the chair behind its doors (shoot them open); under a desk in the right window of the left side of the building with the red writing by the main gate; on that building's chimney; on the big factory chimney with the red light; in the burning barrel behind the prisoner in section 2. Crows: on the radio tower to the left by the light; on the light post between the toilet and the cook; on top of the big middle tower with the bluish light; on the first silo right of the main building; on the chimney with the painting; on the big electricity pylon; on the antenna of the red-writing building; on the sign of the main gate. Bottles: vodka by the fire barrel in the lower left yard; vodka in the left window of the guard tower in the middle below the main building; wine in the warden's office, top right window of the main building; beer in the top right window of the building with the painting; vodka on the table of section 5.",
+          note: "The guide says shots near people draw them over; these are all objects, so shoot when nobody stands right next to one.",
+          sources: [siberia-steam-feats, siberia-hitmaps] }
+      - { id: flag, do: "Lower the flag and hurry Khabko",
+          text: "Shoot the base of the [[object/flag]] (already yours from Run 1) and then [[object/khabko-clothes|his clothes]] so that [[target/roman-khabko]] walks to the main building quickly.", sources: [siberia-steam-text] }
+      - { id: star, do: "Drop the star on both", earns: [collapse-of-the-union, wish-upon-a-star],
+          text: "The two main targets meet and greet in the main building and then come out. When they are one step outside the main entrance, shoot the [[object/soviet-star]]: both are crushed, which pays [[challenge/collapse-of-the-union]] and [[challenge/wish-upon-a-star]].",
+          unverified: "The English guide does it this way without a riot. The Polish guide starts a riot while [[target/roman-khabko]] walks over and has the two discuss it at the entrance. If they do not come out together within a few minutes, that is the fallback, but a riot puts [[challenge/tiger-hunter]] at risk for this attempt.",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: hunt, do: "Start combat, then all fifteen mercenaries", earns: [tiger-hunter],
+          text: "If the star kill in front of the main entrance has not already set off the evacuation, kill a prisoner or worker in plain sight of mercenaries (a civilian: minus 3,000 points). That is the Polish guide's way for the same two kinds of challenge on Himmelstein: 'kill the main targets first, then the bodyguards; it is enough that the kill is visible and the evacuation starts', and 'kill anyone, as long as the kill is seen'. Then kill the [[target/siberian-tigers]], the ones running for an exit first. Body-piercing rounds go through walls and people.",
+          unverified: "Shown for Himmelstein, not for this map. Game data: [[challenge/tiger-hunter]] fails if a mercenary dies before combat starts, whoever kills him, or if one escapes. If a mercenary dies first, this challenge goes to a repeat of this run.",
+          sources: [siberia-peacock-challenges, siberia-steam-pl] }
+
+  - id: run-4
+    title: "Run 4: Silent Assassin and the million"
+    scope: m20
+    status: { kills: "Targets only, every one with a headshot. No prisoner, cook or worker.", seen: "You cannot be spotted at your post. What counts is that no alarm, combat or evacuation starts.", bodies: "Every target's body must be hidden: snow pile, worker camp toilet, a fall behind a roof edge. Nobody may see one.", cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica-arctic]] the mode issues: standard rounds for kills, shockwave rounds only to push a dead body.", exit: "None: the mission ends once the targets are dealt with.", alive: "every prisoner and worker; [[npc/carlton-smith]] stays locked in" }
+    goal: "Poison [[target/roman-khabko]]'s food and shoot him where he vomits, then every target with a headshot into a hiding place, three of them in worker camp toilets: the Silent Assassin rating (Never Knew What Hit Them) and a score above 1,000,000 (In a League of Their Own). Capital Punishment pops with the last open challenge."
+    rules:
+      - "What breaks Silent Assassin (game data): combat, an evacuation or anyone escaping, a crowd fleeing, a body of someone you shot seen by a non-target, and any kill of a non-target. No riot in this run: it is optional for the mission, and a target killed by a prisoner would also fail [[challenge/hidden-tiger]]."
+      - "Score (game data): every headshot is worth 1,500 plus 500 more than the one before, every hidden target body 2,000 plus 1,000 more than the one before, Silent Assassin adds 50,000, and a time bonus of up to 50,000 falls from the first kill to zero at fifteen minutes. The subtotal is multiplied by the challenge multiplier and doubled for Silent Assassin. Seventeen hidden headshots make 263,500 (more with kill streaks); with the Silent Assassin 50,000, the multiplier the first three runs leave (2.58, or 2.67 if [[challenge/in-the-cut]] already came in Run 1) and the doubling, that is about 1,620,000 without any time bonus. At your multiplier of today (1.24) the same run would come to only about 780,000, so the earlier runs are what makes the million safe. A Hitman Forum player reports about 2,400,000 as his Silent Assassin ceiling here."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "The mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Standard rounds for every kill. Shockwave rounds push a body that did not land out of sight (both guides)."]
+    legs:
+      - { id: food, do: "Poison Khabko's food", earns: [prison-food],
+          text: "At the start, look up the courtyard from [[target/roman-khabko]]'s barrack to the last barrack, where a prisoner cooks behind a window. Shoot the [[object/rat-poison]] on the shelf beside him. The cook serves the food, [[target/roman-khabko]] eats and goes to a toilet to vomit.", sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: toilets-start, do: "A guard in a toilet by Khabko's barrack",
+          text: "Two [[object/worker-camp-toilets]] stand just above and just below [[target/roman-khabko]]'s barrack, and a guard's routine brings a guard to one of them a few seconds into the mission. Headshoot him inside; the toilet closes on him. Leave the other toilet empty: the poisoned [[target/roman-khabko]] goes to it (the English guide: poisoning his food makes him 'go to the second toilet').",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: khabko, do: "Khabko while he vomits",
+          text: "Headshoot [[target/roman-khabko]] in the second worker camp toilet while he vomits: hidden at once, and the second body in a worker camp toilet. The English guide gives this toilet as part of its way to [[challenge/porcelain-king]] and the vomiting kill as a way to [[challenge/in-the-cut]].",
+          sources: [siberia-steam-text] }
+      - { id: toilet-three, do: "A third toilet, bottom right", earns: [porcelain-king],
+          text: "The third worker camp toilet is in the bottom right part of the map and a guard's routine leads him there; or bring one closer with shots near it. If the body does not drop inside, push it with a shockwave round.", sources: [siberia-steam-text] }
+      - { id: reznikov, do: "Reznikov into a snow pile", earns: [in-the-cut],
+          text: "Headshoot [[target/vitaly-reznikov]] while he walks next to one of the [[object/snow-piles]]. Both main targets hidden pays [[challenge/in-the-cut]], if Run 1 has not already. The clock stops now.", sources: [siberia-steam-text] }
+      - { id: tigers, do: "All fifteen mercenaries, headshot and hidden", earns: [hidden-tiger, pink-mist],
+          text: "The guide's spots, all from [[challenge/cold-war]]: the guard patrolling the bottom-most border passes many [[object/snow-piles]]; one guard relieves himself in front of a pile in the middle of the map; a guard at the bottom right takes a break in front of a pile by a burning bin; the guard who welcomes the pilot stands in front of a pile until the pilot arrives; all three guards on the watchtowers can be shot over the rail into a pile below (on the tower with a civilian, first draw the civilian to the right and the guard to the back). Guards on the top-most buildings can be shot over the edge. The two in the toilets already count. Hide every one; the last pays [[challenge/hidden-tiger]], and with all seventeen by headshot [[challenge/pink-mist]].",
+          unverified: "Fifteen hidden kills without a single sighting is the long part; no source checks that every mercenary passes a hiding place. A body a guard walks up to may start a search, and the [[challenge/hidden-tiger]] count fails if anyone but you kills one. If the rating is gone, the challenges of this run still count when they pop; repeat the run for the achievements.",
+          sources: [siberia-steam-text, siberia-steam-pl] }
+      - { id: finish, do: "Results screen",
+          text: "On the results screen look for the Silent Assassin rating (Never Knew What Hit Them) and a total above 1,000,000 (In a League of Their Own). Capital Punishment pops with the last of the 27 challenges.",
+          unverified: "The score estimate is computed from the game's scoring rules as Peacock implements them, not from a player's result. If it falls short, repeat this run: the multiplier is then higher. Whether a challenge earned during the run already counts in its own multiplier is not settled for the official servers (in Peacock's copy of the scoring it does: a challenge adds its multiplier item the moment it completes, and the multiplier is read at the results screen); the estimate does not rely on it. A Hitman Forum player reports about 2,400,000 as his Silent Assassin ceiling on this map with all challenges.",
+          sources: [siberia-peacock-scoring, siberia-peacock-sa, siberia-steam-text, siberia-forum-score] }
