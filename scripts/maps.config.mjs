@@ -236,4 +236,13 @@ export default [
     id: 'chongqing-escalations',
     hitmaps: { game: 'hitman3', location: 'chongqing', mission: 'end-of-an-era', variant: 'Professional' },
   },
+  {
+    id: 'mendoza',
+    hitmaps: { game: 'hitman3', location: 'mendoza', mission: 'the-farewell', variant: 'Professional' },
+  },
+  {
+    // The open escalations play on the map of The Farewell, so they share its HITMAPS mission.
+    id: 'mendoza-escalations',
+    hitmaps: { game: 'hitman3', location: 'mendoza', mission: 'the-farewell', variant: 'Professional' },
+  },
 ];
