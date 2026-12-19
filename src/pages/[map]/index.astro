@@ -27,7 +27,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
   `<label class="chk"><input type="checkbox" data-ch="${id}" data-xp="${ch.get(id)!.xp ?? 0}">${refLink(m, `challenge/${id}`)}<span class="xpv">${ch.get(id)!.xp ? xp(ch.get(id)!.xp) : ''}</span>${unlocks(id)}</label>`).join('');
 ---
 <Base title={`${m.meta.name}`} mapId={m.id} section="Play" play>
-  <div class="play" id="play" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}
+  <div class:list={["play", { nomap: !m.hasMap }]} id="play" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}
        data-xp={JSON.stringify(Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])))}
        data-keep={JSON.stringify(m.challenges.filter((c) => c.reward || c.category === 'The Classics').map((c) => c.id))}>
     <aside class="legpanel">
@@ -77,6 +77,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
     </aside>
     <div class="playmap">
       <MapPanel mapId={m.id} full />
+      {!m.hasMap && <div class="nomapnote"><b>No map for this mission</b><p>HITMAPS offers it only as a tiled map, which this guide cannot draw. Every step says in words where to look. The interactive map is on <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>.</p></div>}
       <div class="xpchip" id="xpchip"></div>
       <div class="slotbar" id="slotbar" aria-label="Save slots"></div>
       <div class="statusrail" id="statusrail" aria-label="Conditions that hold right now"></div>

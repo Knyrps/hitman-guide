@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadAchievements } from '../lib/data';
+const { asOf, list } = loadAchievements();
+const groups = [
+  ['plan', 'A step in the guide pays it'],
+  ['doubt', 'Planned, but it may not pop'],
+  ['manual', 'No route needed'],
+  ['blocked', 'Cannot be planned'],
+] as const;
+---
+<Base title="Achievements" section="Achievements">
+  <h1>Steam achievements</h1>
+  <p class="dim">The {list.length} achievements that were still locked on {asOf}, and where the guide pays each. An achievement pops when the last challenge behind it completes.</p>
+  {groups.map(([state, title]) => list.some((a) => a.state === state) && (
+    <section class="game">
+      <h2>{title} <span class="dim small">{list.filter((a) => a.state === state).length}</span></h2>
+      <table class="achlist">
+        <thead><tr><th>Achievement</th><th>Where</th></tr></thead>
+        <tbody>
+          {list.filter((a) => a.state === state).map((a) => (
+            <tr>
+              <td><b>{a.name}</b><div class="dim small">{a.text}</div></td>
+              <td>
+                {a.links.map((l) => <div><a href={l.href}>{l.label}</a>{l.done && <span class="dim small"> · already done</span>}</div>)}
+                {a.note && <div class="small" style="margin-top:.25rem">{a.note}</div>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</Base>

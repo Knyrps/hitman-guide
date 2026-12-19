@@ -8,6 +8,9 @@ const types = [...new Set([...m.entities.values()].filter((e) => e.locations.len
 ---
 <Base title={`${m.meta.name} map`} mapId={m.id} section="Map">
   <h1>{m.meta.name} map</h1>
+  {!m.hasMap ? (
+    <p>This mission has no map in the guide: HITMAPS offers it only as a tiled map, which cannot be drawn here. The interactive map is on <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>.</p>
+  ) : (<>
   <div class="toolbar" id="mapbar">
     <div class="seg" role="radiogroup" aria-label="Scope">
       {SCOPES.map((s, i) => <label><input type="radio" name="scope" value={s.id} checked={i === 0} />{s.label}</label>)}
@@ -67,4 +70,5 @@ const types = [...new Set([...m.entities.values()].filter((e) => e.locations.len
       if (q.get('floor')) mp.setFloor(+q.get('floor')!);
     });
   </script>
+  </>)}
 </Base>

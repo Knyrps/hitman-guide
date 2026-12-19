@@ -104,13 +104,15 @@ const owned = new Set(inventory ? flat({ ...inventory, notOwned: [], mastery: []
 // units of one location are alphabetical, which puts the main mission first, with the escalations last.
 const STORY_ORDER = ['ica-facility', 'paris', 'sapienza', 'marrakesh', 'bangkok', 'colorado', 'hokkaido', 'hawkes-bay', 'miami',
   'santa-fortuna', 'mumbai', 'whittleton-creek', 'ambrose-island', 'isle-of-sgail', 'new-york', 'haven-island', 'dubai',
-  'dartmoor', 'berlin', 'chongqing', 'mendoza', 'carpathian-mountains'];
+  'dartmoor', 'berlin', 'chongqing', 'mendoza', 'carpathian-mountains',
+  // The three maps of the Sniper Assassin game mode, after the story.
+  'himmelstein', 'singapore', 'siberia'];
 const storyRank = (id: string) => {
   const i = STORY_ORDER.findIndex((l) => id === l || id.startsWith(l + '-'));
   return i < 0 ? STORY_ORDER.length : i;
 };
 // Which game a location came with (as the game's own campaign menu groups them) and what kind of content a unit is.
-const GAME_FROM = [['hawkes-bay', 'HITMAN 2'], ['dubai', 'HITMAN 3']] as const;
+const GAME_FROM = [['hawkes-bay', 'HITMAN 2'], ['dubai', 'HITMAN 3'], ['himmelstein', 'Sniper Assassin']] as const;
 // The tutorial location has two story missions; every other location has one, the unit named like the location.
 const STORY_UNITS = new Set(['ica-facility-freeform-training', 'ica-facility-the-final-test']);
 export function unitInfo(id: string) {
@@ -118,7 +120,8 @@ export function unitInfo(id: string) {
   let game = 'HITMAN';
   for (const [first, g] of GAME_FROM) if (rank >= STORY_ORDER.indexOf(first)) game = g;
   const kind: 'story' | 'escalations' | 'extra' =
-    id.endsWith('-escalations') ? 'escalations' : id === STORY_ORDER[rank] || STORY_UNITS.has(id) ? 'story' : 'extra';
+    id.endsWith('-escalations') ? 'escalations'
+    : game !== 'Sniper Assassin' && (id === STORY_ORDER[rank] || STORY_UNITS.has(id)) ? 'story' : 'extra';
   return { game, kind, location: STORY_ORDER[rank] ?? id };
 }
 export function mapIds(): string[] {
@@ -277,6 +280,8 @@ export function loadMap(id: string) {
     id, meta, entities, challenges, route, legs, state, asOf: player.asOf as string,
     floors: hm.floors as number[], startFloor: hm.startFloor as number, tileType: hm.tileType as string,
     bounds: hm.bounds, hitmapsUrl: hm.source as string,
+    // Some units have no floor plan (HITMAPS offers the Sniper Assassin maps only as tiles): no map is drawn for them.
+    hasMap: (hm.floors as number[]).length > 0,
     xpNeeded: state.xpToNextLevel + Math.max(0, meta.maxLevel - state.masteryLevel - 1) * meta.xpPerLevel,
   };
   cache.set(id, result);
@@ -379,4 +384,32 @@ export function card(map: GuideMap, e: Entity) {
     kind: e.kind && !TYPES[e.type].toLowerCase().startsWith(e.kind.toLowerCase()) ? e.kind : undefined, summary: e.summary ?? note ?? '',
     image: e.image ? url(e.image) : null, icon: iconFile(e) ? url(`img/icons/${iconFile(e)}.webp`) : null, facts, pin: e.locations.length > 0, url: entityUrl(map.id, e.id),
   };
+}
+
+// Steam achievements still locked, each resolved to the steps that pay it. A wrong unit, run or challenge id fails the build.
+const AchievementIn = z.object({
+  name: z.string(), text: z.string(), state: z.enum(['plan', 'doubt', 'blocked', 'manual']), note: z.string().optional(),
+  where: z.array(z.object({ map: z.string(), challenge: z.string().optional(), run: z.string().optional() }).strict()),
+}).strict();
+export function loadAchievements() {
+  const raw = read('achievements.yaml');
+  const have = new Set(mapIds());
+  const list = z.array(AchievementIn).parse(raw.achievements).map((a) => ({
+    ...a,
+    // A unit that is not in the guide yet is skipped, so the page can be published before every unit exists.
+    links: a.where.filter((w) => have.has(w.map)).map((w) => {
+      const m = loadMap(w.map);
+      const run = w.run ? m.route.runs.find((r) => r.id === w.run) : m.route.runs.find((r) => r.legs.some((l) => l.earns.includes(w.challenge!)));
+      if (!run) throw new Error(`achievements.yaml: ${a.name}: nothing in ${w.map} matches ${w.run ?? w.challenge}`);
+      const legs = m.legs.get(run.id)!;
+      const leg = w.challenge ? legs.find((l) => l.earns.includes(w.challenge!))! : legs[0];
+      const ch = w.challenge ? m.challenges.find((c) => c.id === w.challenge) : undefined;
+      return {
+        href: legUrl(m.id, run.id, leg.id),
+        label: `${m.meta.name}, ${m.meta.mission}: ${run.title.split(':')[0]}${ch ? `, step ${leg.n} (${ch.name})` : ''}`,
+        done: ch ? m.state.done.includes(ch.id) : false,
+      };
+    }),
+  }));
+  return { asOf: raw.asOf as string, list };
 }

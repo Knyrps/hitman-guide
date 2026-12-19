@@ -331,3 +331,14 @@ section.game h2 { margin: 1.6rem 0 .4rem; }
 .maplist .lochead th { text-align: left; text-transform: none; letter-spacing: 0; padding-top: 1.1rem; border-bottom: 1px solid var(--line); }
 .maplist .locname { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-right: .8rem; }
 .maplist tbody.loc tr[data-kind] td:first-child { padding-left: 1.4rem; }
+
+/* units without a floor plan: the step panel gets the room, the map area carries a note and the status rail */
+.play.nomap { grid-template-columns: minmax(400px, 46%) minmax(0, 1fr); }
+.play.nomap .hgmap .canvas, .play.nomap .hgmap .floors, .play.nomap .mapcap { visibility: hidden; }
+.nomapnote { position: absolute; inset: auto 1.2rem 5.5rem auto; max-width: 320px; z-index: 600; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; }
+.nomapnote p { margin: .3rem 0 0; color: var(--dim); font-size: .9rem; }
+/* no location mastery and no saving in the sniper mode: the XP chip and the save slots would only mislead */
+.play.nomap .xpchip, .play.nomap .slotbar { display: none; }
+.nomapnote { bottom: 1.2rem; }
+
+.achlist th:nth-child(1), .achlist td:nth-child(1) { width: 38%; }

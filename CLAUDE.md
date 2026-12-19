@@ -169,7 +169,7 @@ The profile export script (`scripts/peacock-sync.sh`) works end to end on his ma
 - Paid by map plans: Perfectionist (Suit Only + Silent Assassin on The Icon, A House Built on Sand or Landslide: Run 1 of those units, already live), Honorary Member (Sgail mastery 20), Null and Void (Haven mastery 20), Warehouse Veteran, Followed the Trails (all areas), Last Call, Partied Out, Bird Art (Berlin; a planner found it there, confirm when planning Berlin), Hack the Planet, Console Cowboy, Future Shock (Chongqing), Vineyard Virtuoso, Master the Terroir (all areas), Rich Harvest (all mission stories), Ripe for the Picking (Mendoza), Family Feud, Upstairs Downstairs (Dartmoor), Keep Your Eyes Peeled (Dubai).
 - Sniper Assassin game mode, not in the story order, to be planned as own units after the story maps: The Last Yardbird (Silent Sniper), The Pen and the Sword (Hawkeye, Seven Figures, Pure Poetry), Crime and Punishment (Never Knew What Hit Them, In a League of Their Own, Capital Punishment).
 - No route needed, one note each: A New Profile (complete a Featured Contract), The Creative Assassin (contract creation tutorial).
-An achievements overview page in the app (each achievement linked to the step that pays it) was offered to him; build it once the remaining maps exist.
+The achievements page exists: src/pages/achievements.astro, data in src/data/achievements.yaml (each entry names a unit plus a challenge or a run; the page links the step; an entry whose unit does not exist yet is shown without a link). Keep it in step when runs are renumbered.
 
 ### How achievements pop (Hitman Forum thread 5125, found during the Dartmoor validation)
 
@@ -223,3 +223,7 @@ Fastest clean-up when the run allows it (his rule, 2026-12-18): in a run that do
 - Subagents run on Opus (his instruction, 2026-12-18: "stop just blindly dumping fable into the subagents. use opus"). Pass `model: "opus"` on every Agent call for this project.
 - Cross-checking (his request, 2026-12-18): before a map's plan goes in, have independent agents work on it with different biases (a planner who has not seen the draft, a fact-checker who attacks it) and settle the disagreements as lead.
 - Every mention of an item, place, person, disguise, challenge or save in guide text must be a `[[type/slug]]` reference. `npm run check` enforces this.
+
+## Units without a floor plan (Sniper Assassin maps)
+
+himmelstein, singapore (Hantu Port) and siberia have a hand-written hitmaps.json with no floors: HITMAPS offers them only as tiles. `hasMap` on the loaded map is false; the play view then hides the map canvas, the XP chip and the save slots and shows a note with the HITMAPS link, the Map section is left out of the navigation, and the home page lists them in their own group "Sniper Assassin" without a mastery line. They are not in scripts/maps.config.mjs (the importer would fail on them).

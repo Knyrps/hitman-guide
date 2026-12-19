@@ -20,7 +20,8 @@ const sections = [['', 'Play'], ['challenges/', 'Challenges'], ['unlocks/', 'Unl
         <a class="brand" href={url()}><b>47</b> · Mastery guide</a>
         <button class="navtoggle" type="button" aria-label="Menu">Menu</button>
         <nav aria-label="Maps">
-          <a href={url()} aria-current={!mapId ? 'page' : undefined}>All maps</a>
+          <a href={url()} aria-current={!mapId && section !== 'Achievements' ? 'page' : undefined}>All maps</a>
+          <a href={url('achievements/')} aria-current={section === 'Achievements' ? 'page' : undefined}>Achievements</a>
           {maps.map((m, i) => (
             <>
               {/* A location can hold several missions: its name is shown once, the missions under it. */}
@@ -28,7 +29,7 @@ const sections = [['', 'Play'], ['challenges/', 'Challenges'], ['unlocks/', 'Unl
               <a class:list={["mapname", { other: m.meta.name !== here }]} href={url(`${m.id}/`)} aria-current={m.id === mapId && !section ? 'page' : undefined}>{m.meta.mission}</a>
               {m.id === mapId && (
                 <div class="sub">
-                  {sections.map(([p, label]) => (
+                  {sections.filter(([p]) => p !== 'map/' || m.hasMap).map(([p, label]) => (
                     <a href={url(`${m.id}/${p}`)} aria-current={section === label ? 'page' : undefined}>{label}</a>
                   ))}
                 </div>

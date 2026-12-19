@@ -9,6 +9,7 @@ const open = (m: M) => own(m).filter((c) => !m.state.done.includes(c.id)).length
 const groupBy = <T,>(xs: T[], key: (x: T) => string) => [...new Set(xs.map(key))].map((k) => [k, xs.filter((x) => key(x) === k)] as const);
 const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
 const kindLabel: Record<string, string> = { story: 'Story', escalations: 'Escalations', extra: 'Extra mission' };
+const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindLabel[m.kind]);
 ---
 <Base title="Maps">
   <h1>Mastery guide</h1>
@@ -26,15 +27,15 @@ const kindLabel: Record<string, string> = { story: 'Story', escalations: 'Escala
             <tr class="lochead">
               <th colspan="3">
                 <span class="locname">{units[0].meta.name}</span>
-                <span class="dim small">Mastery {units[0].state.masteryLevel}/{units[0].meta.maxLevel}
+                <span class="dim small">{units[0].hasMap && <>Mastery {units[0].state.masteryLevel}/{units[0].meta.maxLevel}
                   {units[0].xpNeeded > 0 && <> · {units[0].xpNeeded.toLocaleString('en')} XP still needed</>}
-                  {' '}· {units.reduce((n, m) => n + open(m), 0)} unfinished · as of {units[0].asOf}</span>
+                  {' '}· </>}{units.reduce((n, m) => n + open(m), 0)} unfinished · as of {units[0].asOf}</span>
               </th>
             </tr>
             {units.map((m) => (
               <tr data-kind={m.kind}>
                 <td><a href={url(`${m.id}/`)}><b>{m.meta.mission}</b></a></td>
-                <td class="dim">{kindLabel[m.kind]}</td>
+                <td class="dim">{label(m)}</td>
                 <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {own(m).length}</span></> : <span class="dim">all done</span>}</td>
               </tr>
             ))}
