@@ -93,6 +93,9 @@ export type GuideMap = ReturnType<typeof loadMap>;
 
 const wikiImages: Record<string, string> = exists('wiki-images.json')
   ? JSON.parse(fs.readFileSync(path.join(DATA, 'wiki-images.json'), 'utf8')) : {};
+// Pictures of people and disguises found by scripts/import-people-images.mjs: { unit: { entityId: file } }.
+const peopleImages: Record<string, Record<string, string>> = exists('people-images.json')
+  ? JSON.parse(fs.readFileSync(path.join(DATA, 'people-images.json'), 'utf8')) : {};
 export const sources: Record<string, { label: string; url: string }> = read('sources.yaml');
 const player = read('player.yaml');
 // Everything he owns, flattened to a set of names, so a loadout can never list gear he does not have.
@@ -165,6 +168,7 @@ export function loadMap(id: string) {
   for (const e of entities.values()) {
     if (!TYPES[e.type]) fail(`entity ${e.id}: unknown type ${e.type}`);
     if (!e.image && e.wiki && wikiImages[e.wiki]) e.image = wikiImages[e.wiki];
+    if (!e.image && peopleImages[id]?.[e.id]) e.image = peopleImages[id][e.id];
   }
   for (const m of meta.mastery) if (!entities.has(m.ref)) fail(`mastery ${m.level}: ${m.ref} does not exist`);
 

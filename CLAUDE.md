@@ -243,3 +243,7 @@ Done and live. 40 units changed, 17 unchanged, 76 changes, each on quoted eviden
 ## A Tie to Die For: Hawke's Bay Run 3 (planned and validated 2026-12-19)
 
 Game data (GLOBAL/_CLASSICS_CHALLENGES.json): start in a suit and never change; every target by fiber wire; ANY knock-out of anyone fails it; no death he is responsible for besides the targets; no witness, no murdered body seen, no recording; exit required; counts on the main missions Paris to Mendoza plus Untouchable (not the ICA Facility); reward the Fiber Wire Red Tie, no XP. Back to Basics is the same with sniper kills and no knock-out rule. The wire works only on a standing target from behind; on a sleeping target the prompt is the pillow.
+
+## Pictures of people and disguises (2026-12-19)
+
+`node scripts/import-people-images.mjs` fills src/data/people-images.json ({ unit: { entityId: file } }); the loader uses it when an entity has no image of its own. Disguises come from the HITMAPS disguise list of the location (matched by name), people from the lead image of their own wiki page. A person's picture is kept only when the page is that person (not an outfit or escalation page). Coverage after the first run: disguises 313 of 316, targets 139 of 311, other people 124 of 194; the rest are mostly escalation targets, who have no wiki page. Run it again after adding units.
