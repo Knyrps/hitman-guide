@@ -199,4 +199,18 @@ export default [
     id: 'dubai-escalations',
     hitmaps: { game: 'hitman3', location: 'dubai', mission: 'on-top-of-the-world', variant: 'Professional' },
   },
+  {
+    id: 'dartmoor',
+    hitmaps: { game: 'hitman3', location: 'dartmoor', mission: 'death-in-the-family', variant: 'Professional' },
+  },
+  {
+    // The Dartmoor Garden Show has its own HITMAPS mission (one floor, one variant).
+    id: 'dartmoor-garden-show',
+    hitmaps: { game: 'hitman3', location: 'dartmoor', mission: 'the-dartmoor-garden-show', variant: 'Standard' },
+  },
+  {
+    // The four open escalations play on the map of Death in the Family, so they share its HITMAPS mission.
+    id: 'dartmoor-escalations',
+    hitmaps: { game: 'hitman3', location: 'dartmoor', mission: 'death-in-the-family', variant: 'Professional' },
+  },
 ];

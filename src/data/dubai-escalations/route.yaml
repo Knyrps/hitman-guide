@@ -1,0 +1,202 @@
+# Route for the four Dubai escalations still open for him. Nobody has played them for this guide. Built on 2026-12-19.
+# Rules: every level's targets, kill conditions, starts, loadouts and complications were read from the contract files as kept by
+# the Peacock project (DUBAI/ESCALATION: VINE = The Phoenix Ascension, ANGELICA = The Sebastian Principle, SINBAD = The Sinbad
+# Stringent, LUNARIA = The Greed Enumeration; names from static/EscalationCodenames.json; complications from
+# static/GameChangerProperties.json). Routes from the Hitman wiki pages of the escalations, each with a walkthrough per level.
+# What the data adds to the wiki:
+# - The Phoenix Ascension: Lucy Waller knocked out with anything but the shovel, or killed, fails the level. Zana Kazem killed
+#   before he is knocked out fails it. Naadim Yacoub killed, hidden in a container, bagged or carried off the map before he lies in
+#   the maintenance storage room fails it; once he lies there the objective is complete.
+# - The Sebastian Principle: fixed start and fixed loadout on every level (level 1 fiber wire and coin, later also an ICA19);
+#   level 2 accepts only an accident; level 3 only a sniper rifle kill, a shot from out of bounds fails it, and the escape is done
+#   once the helicopter key is picked up.
+# - The Sinbad Stringent: fixed Art Crew start, restricted loadout and No Disguise Changes on all three levels (the wiki's "any
+#   disguise" on level 3 is the target's method row; the contract keeps the rule). A box hit by a gun fails levels 1 and 2, not 3.
+# - The Greed Enumeration: Greed Master listens for the game's 30-coin event and pops when that level ends; Greed Grandmaster for
+#   the all-coins event (60). The escalation is complete in your profile, so it has to be played again from level 1: the Hitman
+#   wiki (Escalation Contracts) says the level can be reset to one from the menu, the game's planning request has a "reset
+#   escalation" flag (Peacock's server code implements it), and a forum player replayed Greed after finishing it. On levels 2 and 3
+#   every target kill counts only in The Rapacious Suit (each target's disguise condition); the contract does not put you in it.
+# Order: the two short base-game escalations first, The Sinbad Stringent (two long box hunts), then the Greed replay last.
+# Escalations cannot be saved, so there is no save, load or quick save. Kill and move on applies where a level allows it; the
+# levels that forbid kills, knock-outs or being spotted say so in their own status.
+intro: >-
+  Four escalation contracts on the map of On Top of the World, 20,000 XP: [[challenge/the-phoenix-ascension]] (a shovel, an
+  assassin knocked out and then killed, a guard dragged into a storeroom), [[challenge/the-sebastian-principle]] (the introduction
+  escalation: one man killed three ways), [[challenge/the-sinbad-stringent]] (hanging boxes hit with kitchen knives, then
+  [[target/marcus-stuyvesant]] with a knife), and a replay of The Greed Enumeration, which your profile shows complete but without
+  its two top coin feats, [[challenge/greed-master]] and [[challenge/greed-grandmaster]]: every coin of every target, none spent.
+  You own its pack (Seven Deadly Sins Act 1, which your profile lists). No Dubai escalation counts on a cross-map escalation tier.
+  Skipped: The Asmodeus Waltz (complete in your profile), the Elusive Target of this location (time-limited) and the location's
+  escalations that exist only on the Peacock server.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
+  - "Every level ends at an exit. Dubai mastery is 20, so every start, pickup and loadout slot is open where a level lets you choose."
+  - "Shortcuts: your profile has all four shortcut challenges done (the [[shortcut/atrium-lobby-door]] and the three ladders), so they should stand open; HITMAPS: the door opens only from the hallway side, the ladders only from above with a crowbar."
+runs:
+  - id: run-1
+    title: "Escalation 1: The Phoenix Ascension"
+    scope: all
+    status: { kills: "Never kill [[target/lucy-waller|Waller]] or [[target/naadim-yacoub|Yacoub]]; [[target/zana-kazem|Kazem]] only after he is knocked out. Others: ok.", seen: ok, bodies: "Hide [[target/lucy-waller|Waller]] in the bushes; never put [[target/naadim-yacoub|Yacoub]] in a container before he lies in the storeroom.", cameras: ok, clothes: ok, weapon: "the [[item/shovel]] for [[target/lucy-waller|Waller]]; bare hands for the others", exit: "[[exit/atrium-elevator]]", alive: "[[target/lucy-waller|Waller]] and [[target/naadim-yacoub|Yacoub]] for good; [[target/zana-kazem|Kazem]] until he is knocked out" }
+    goal: "From the [[start/atrium-lobby]] in your suit: [[target/lucy-waller]] knocked out with the shovel in the [[area/garden]] and hidden in the bushes; from level 2 [[target/zana-kazem]] lured to the corner of the railing, knocked out and thrown over it; on level 3 first [[target/naadim-yacoub]] knocked out in the staff stairwell behind the [[shortcut/atrium-lobby-door]] and dragged into its maintenance storage room. Out by the [[exit/atrium-elevator]]."
+    rules:
+      - "Level 1: knock out [[target/lucy-waller]] with the [[item/shovel]]. Killing her, or knocking her out any other way, fails the level (game data)."
+      - "Level 2 adds [[target/zana-kazem]] (Double Whammy): knock him out, then kill him. A kill before the knock-out fails the level; if he wakes up, the knock-out must be done again (game data)."
+      - "Level 3 adds [[target/naadim-yacoub]] (Body Drop): knock him out and lay him in the maintenance storage room. Killing him, putting him in a container, a body bag or off the map before he lies there fails the level (game data)."
+    loadout:
+      start: start/atrium-lobby
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/lockpick-mk-iii, item/coin]
+      smuggle: null
+      notes:
+        - "The wiki's level 1 needs nothing; the coin lures [[target/zana-kazem|Kazem]] on level 2 (coins also lie on the bench behind him), the lockpick opens the storeroom on level 3 (wiki: lockpick, crowbar or the janitorial key)."
+        - "The pistol is never used on a person here."
+    legs:
+      - id: l1
+        at: item/shovel
+        do: "Level 1: Waller knocked out with the shovel"
+        earns: []
+        text: "From the [[start/atrium-lobby]] up to the east [[area/garden]], where [[target/lucy-waller]] smokes alone at the balcony. Pick up the [[item/shovel]] next to her and knock her out from behind; drag her into the bushes, because [[target/zana-kazem]] would find her. Never throw her over the railing. Back down to the [[exit/atrium-elevator]]: in your suit the [[exit/parachute]] behind the [[start/art-installation|art installation]] would be trespassing (wiki)."
+        sources: [dubai-esc-wiki-phoenix, dubai-esc-peacock, dubai-hitmaps]
+      - id: l2
+        at: exit/atrium-elevator
+        do: "Level 2: Waller, then Kazem knocked out and thrown over the railing"
+        text: "As level 1, but hide [[target/lucy-waller|Waller]] in the bushes before [[target/zana-kazem]] reaches the [[area/garden]]. When he stands at the railing with his binoculars, throw the [[item/coin]] towards the corner of the railing (people by the stairs to the [[area/penthouse-reception]] can see his binocular spot), knock him out from behind there and throw him over the railing: that kill completes the second objective and leaves no body. Out by the [[exit/atrium-elevator]]."
+        note: "The wiki's alternative: a [[object/sound-system]] of the [[area/garden]] switched on pulls him into a corner too."
+        sources: [dubai-esc-wiki-phoenix, dubai-esc-peacock, dubai-hitmaps]
+      - id: l3-yacoub
+        at: shortcut/atrium-lobby-door
+        do: "Level 3: Yacoub knocked out in the staff stairwell, into the storeroom"
+        text: "First the new target: through the [[shortcut/atrium-lobby-door]] (right from the [[start/atrium-lobby]]) into the staff stairwell, where [[target/naadim-yacoub]] walks between the room under the stairs to the [[area/penthouse-reception]] and the east public restroom. Mind the maintenance woman cleaning the stairs, a second guard who walks the area and enters the storeroom, and the camera on the stairs (shoot it or keep out of its view). Knock [[target/naadim-yacoub|Yacoub]] out as close as you can to the maintenance storage room south of the stairs with the camera, open its door with the [[item/lockpick-mk-iii]] and drag him in: the objective completes. Only then may you put him in the locker there."
+        unverified: "HITMAPS has no node for this storeroom, so the step has no pin. If the shortcut door is still shut although your profile has its challenge done, the wiki's other ways in are the doors at the back of the east public restroom or in the room under the stairs (staff keycard), or slipping in behind [[target/naadim-yacoub|Yacoub]]."
+        sources: [dubai-esc-wiki-phoenix, dubai-esc-peacock, dubai-hitmaps]
+      - id: l3
+        earns: [the-phoenix-ascension]
+        at: exit/atrium-elevator
+        do: "Level 3: then Waller and Kazem as on level 2"
+        text: "Then [[target/lucy-waller|Waller]] and [[target/zana-kazem|Kazem]] in the [[area/garden]] as on level 2, and out by the [[exit/atrium-elevator]] (the staff stairwell door leads right next to it). [[challenge/the-phoenix-ascension]] pops at the end screen."
+        sources: [dubai-esc-wiki-phoenix]
+
+  - id: run-2
+    title: "Escalation 2: The Sebastian Principle"
+    scope: all
+    status: { kills: ok, seen: ok, bodies: "Hide the people you knock out near [[target/sebastian-sato|Sato]]'s spot, so he does not leave it.", cameras: ok, clothes: ok, weapon: "level 1: any; level 2: an accident only; level 3: the map's [[item/sieger-300]] only", exit: "levels 1 and 2: the elevator shaft the level marks; level 3: [[exit/helicopter]]", alive: "[[target/sebastian-sato|Sato]] until his level's method is ready" }
+    goal: "From the fixed start by the [[area/black-gold-bar]]: level 1, the chandelier over the [[area/private-bar]] dropped on [[target/sebastian-sato]] with a coin under it; level 2, a [[disguise/penthouse-guard]] outfit and a screwdriver, the wire plug in his puddle in the Waiting Room live; level 3, the [[item/sieger-300]] from the locked storeroom of the Maintenance Corridor, one shot from the penthouse corridor balcony, then along the ledge above the [[area/garden]] to the [[area/helipad]] for the helicopter key."
+    rules:
+      - "Fixed start by the [[area/black-gold-bar]] and a fixed loadout on every level: fiber wire and a coin, from level 2 also a silenced ICA19 (game data; wiki). Most of the map is closed off in this escalation (wiki)."
+      - "Level 1: [[target/sebastian-sato]], any method. Level 2: an accident only; any other death of his fails the level. Level 3: a sniper rifle only; any other death fails it, and so does a shot from out of bounds. Then the objective to escape appears: picking up the helicopter key completes it (game data)."
+      - "No rule forbids other kills or being seen; still keep calm around [[target/sebastian-sato|Sato]], who must stay at his spot."
+    loadout:
+      start: start/sebastian-start
+      suit: "Your suit"
+      pistol: "Given by the contract: none on level 1, a silenced ICA19 from level 2"
+      gear: ["Fiber wire (given by the contract)", "Coin (given by the contract)"]
+      smuggle: null
+      notes:
+        - "Restricted loadout (game data): the planning screen offers nothing to choose. The screwdriver of level 2 and the rifle of level 3 come from the map."
+    legs:
+      - id: l1
+        at: "object/winch#0"
+        do: "Level 1: the chandelier dropped on Sato"
+        text: "At once, before [[target/marcus-stuyvesant|Stuyvesant]], Lucy Phillips and a staff member arrive at the [[area/private-bar]]: up the stairs and left, onto the balcony right above the bar. When the guard there walks away, throw the coin under the large chandelier over the bar; [[target/sebastian-sato]] comes for it, and you release the [[object/winch]]. An accident, quick and quiet. Leave through the [[area/storage]] behind the [[area/black-gold-bar]] and up the staff stairs, or by the stairs by the [[area/private-bar]] past the [[area/security-room]] and right, down the elevator shaft the level marks as its exit."
+        note: "The wiki's guided way, if the chandelier fails: an [[disguise/event-staff]] outfit from the restroom attendants, emetic rat poison from the [[area/storage]] behind the bar, Sato's whisky glass poisoned, and Sato drowned in the restroom when he gets sick. The pin: the wiki has you 'release the winch suspending the large and heavy object', and HITMAPS has one [[object/winch]] on this floor, right above the [[area/private-bar]]."
+        unverified: "The exit of this cut-down map is described only as 'the elevator shaft' the game marks, and has no pin."
+        sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock, dubai-hitmaps]
+      - id: l2
+        do: "Level 2: the wire plug in Sato's puddle"
+        text: "[[target/sebastian-sato|Sato]] is now in the Waiting Room on the penthouse floor. Take the penthouse keycard lying next to the recorder in the [[area/security-room]] at the top of the staff stairs (or from the [[disguise/event-security]] guard in the [[area/staff-hallways]]) and open the door in the [[area/staff-hallways]] to the stairs up. At the top, knock out the guard who looks at a drinks dispenser and his phone, and take his [[disguise/penthouse-guard]] outfit. Take the screwdriver from the toolbox in the Maintenance Corridor right of that dispenser. In the Waiting Room left of the elevator shaft at the end of the main corridor, when [[target/sebastian-sato|Sato]] is at the phone end, expose the wire of the plug lying in the puddle under the broken dispenser, then switch on the outlet; when he steps into the puddle he dies. Out down the elevator shaft right next to it."
+        note: "The wiki warns: exposing the wire is suspicious in any outfit, and switching the outlet on before the wire is bare kills you. Shooting the outlet works too but may alarm him. He ignores your trespassing as long as you do nothing illegal (wiki)."
+        unverified: "HITMAPS shows two [[object/wire-plug|wire plugs]] of the main mission, not this level's Waiting Room puddle, so the step has no pin."
+        sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock]
+      - id: l3
+        earns: [the-sebastian-principle]
+        at: exit/helicopter
+        do: "Level 3: the Sieger 300 shot from the balcony, then the helicopter"
+        text: "Up to the penthouse floor and into the [[disguise/penthouse-guard]] outfit as on level 2 (only this outfit may carry the rifle). Get the janitorial key from the maintenance woman on the phone, or shoot the lock with a guard's automatic weapon, and take the [[item/sieger-300]] from the storeroom at the end of the Maintenance Corridor. From the balcony of the penthouse corridor the game points to, shoot [[target/sebastian-sato|Sato]] on his balcony across the [[area/atrium]]; the shot must kill him directly. Then to the [[area/helipad]]: two guards block the corridor, so go to the [[area/penthouse-reception]], climb over the railing above the [[area/garden]] onto the ledge, round behind them and back up, through the sliding doors onto the [[area/helipad]]. Knock out the pilot cleaning the helicopter, take the key and fly off by the [[exit/helicopter]]. [[challenge/the-sebastian-principle]] pops at the end screen."
+        note: "Game data: a shot from out of bounds fails the level, so shoot from the balcony the game points to (the Maintenance Corridor also works by the wiki, but staff there may see you)."
+        sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock, dubai-hitmaps]
+
+  - id: run-3
+    title: "Escalation 3: The Sinbad Stringent"
+    scope: all
+    status: { kills: ok, seen: "Being seen fails no level here, but a knife is illegal in the [[disguise/art-crew]] outfit: keep it out of sight, or guards come for you.", bodies: ok, cameras: ok, clothes: "[[disguise/art-crew]], never changed", weapon: "kitchen knives for the boxes on levels 1 and 2 (a shot box fails those levels); level 3: the rifle for the boxes, a kitchen knife for [[target/marcus-stuyvesant|Stuyvesant]]", exit: "level 2: the [[exit/parachute]] on the [[area/outdoor-area]]; levels 1 and 3: any open exit", alive: "[[target/marcus-stuyvesant|Stuyvesant]] until all five boxes of level 3 are hit" }
+    goal: "From the [[start/art-installation]] as [[disguise/art-crew]] with only the camera: five hanging boxes hit with thrown kitchen knives, each knife lying near its box (level 1 around the [[area/art-gallery]], the [[area/private-bar]], the [[area/atrium]], the [[area/garden]] and the [[area/art-installation-backstage]]; level 2 one floor higher). Level 3: the [[item/hackl-leviathan-sniper-rifle-covert]] for five boxes on the penthouse floors, then [[target/marcus-stuyvesant]] killed with a kitchen knife."
+    rules:
+      - "Every level: fixed start at the [[start/art-installation]] in the [[disguise/art-crew]] outfit, only your camera, and No Disguise Changes: changing the outfit fails the level (game data)."
+      - "Levels 1 and 2: the boxes must be hit with thrown knives; a box hit by a gun fails the level (game data). Level 3 lets you shoot them."
+      - "Level 3: [[target/marcus-stuyvesant]] appears as target only after the fifth box; kill him by a kitchen knife, any other death fails the level (game data). Killed before the boxes he counts as a non-target kill (wiki)."
+      - "Targeting a box works like targeting a person; stand close enough, some hang over open air. A missed knife is gone unless it lands where you can reach it; some guards carry spare kitchen knives (wiki)."
+    loadout:
+      start: start/art-installation
+      suit: "Start disguise: [[disguise/art-crew]], fixed by the contract"
+      pistol: "none"
+      gear: ["None (restricted loadout)", "None (restricted loadout)"]
+      smuggle: null
+      notes:
+        - "Restricted loadout (game data): only the camera every HITMAN 3 mission gives you. It opens the windows the route needs."
+    legs:
+      - id: l1
+        do: "Level 1: five boxes around the Art Gallery and the Atrium"
+        text: "Clockwise from the south. 1: the knife on a table just round the corner from the start; throw at the box in the [[area/art-gallery]] from behind the cubes, out of sight of the man who never looks away from it. 2: the knife stuck in a sofa in the corner of the balcony above the [[area/private-bar]]; throw at the box over the bar while the guard there walks away. 3: the knife in the soil of the potted palm on the balcony right of the stairs to the [[area/penthouse-reception]]; throw at the box over the east side of the [[area/atrium]]. 4: the knife stuck in a bench by a sound system in the [[area/garden]]; throw from the bushes at the box by the steps. 5: from the [[area/garden]] over the railing and round the building (or up the stairs past two guards and an enforcer of your outfit) to the window of the [[area/art-installation-backstage]]; open it with your camera at its panel, take the knife behind the stacked panels and throw at the box outside. Then leave by any open exit."
+        note: "HITMAPS shows none of this escalation's knives or boxes, so the step has no pin. People who start to notice you stop as soon as the knife leaves your hand (wiki)."
+        sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock]
+      - id: l2
+        at: "exit/parachute#0"
+        do: "Level 2: five boxes one floor up, out by parachute"
+        text: "1: out behind the [[area/art-installation-backstage]], up the ladder to the [[area/helipad]]; the knife in a helicopter door, thrown at the box by the sliding doors. 2: inside, over the railing and along the ledge to the last passage by the stairs to the penthouse; the knife from the reception desk (under the stairs, past the receptionist), thrown at the box outside the far left passage. 3: behind the reception desk through the storage and the [[area/conference-room]] to the corridor; the knife stuck in the whiteboard of the [[area/security-room]] with the sleeping guard, thrown at the box by the balcony over Ingram's starting railing (from the [[area/conference-room]] if he is still there). 4: the box outside the window at the end of the south corridor (open it with your camera; round the corridor over the railing onto the scaffolding and the ledges if Ingram is there; mind the guard at the drinks dispenser and a wall camera); knives on a table in the nearby storeroom and in the wall of the corridor restroom. 5: the janitorial key from the table by the knife in the storeroom next to the [[area/server-room]] (or from the maintenance woman on the phone); open the storeroom at the end of the Maintenance Corridor, take the knife on the toolbox and throw from the platform outside. Up the ladder there to the [[area/outdoor-area]] of the penthouse and out by the [[exit/parachute]] next to it."
+        unverified: "The wiki takes the ladder up from that storeroom only if its shortcut is open; your profile has its shortcut challenge done. If it is shut, go back through the Maintenance Corridor and over the railing to the scaffolding, where you are no longer trespassing, and leave by another exit."
+        sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock, dubai-hitmaps]
+      - id: l3
+        earns: [the-sinbad-stringent]
+        do: "Level 3: five boxes shot with the rifle, Stuyvesant with a knife"
+        text: "Back to the Maintenance Corridor: the [[item/hackl-leviathan-sniper-rifle-covert]] leans on a box near the storeroom at its end. Shoot the box over the [[area/atrium]] just beyond the corridor's railing. Shoot the storeroom lock, take the kitchen knife inside and climb the shortcut ladder to the [[area/outdoor-area]]: from there shoot the box right above you and the one by the balcony of the [[area/master-suite]] (stand on the very corner by the driving range; it shows just right of the support beam), and the one over the [[area/courtyard]]. The fifth hangs over the [[area/lounge]]: climb a pipe from the [[area/courtyard]] onto the [[area/terrace]], or come by the back stairs, and shoot it unseen. Now [[target/marcus-stuyvesant]] is the target: wait until he works on his laptop in the [[area/guest-bedroom]], force its door with the rifle (or a crowbar), and kill him with the kitchen knife; if his bodyguard is in the way, throw something to split them first. Leave by any open exit. [[challenge/the-sinbad-stringent]] pops at the end screen."
+        note: "The wiki's other ways to him: emetic rat poison in his mate (the storeroom behind the kitchen) and the knife when he vomits in that storeroom's toilet; or the guard in the [[area/lounge]] removed before he sits down there. Do it before Ingram crowds the penthouse."
+        unverified: "Only one source walks this level, and its order of boxes depends on whether the ladder shortcut is open; without it the wiki goes up the back stairwell door (forced with the rifle) and shoots two boxes from the window platform."
+        sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock]
+
+  - id: run-4
+    title: "Escalation 4: The Greed Enumeration, every coin"
+    scope: all
+    status: { kills: ok, seen: "Level 3: never be seen doing anything illegal or suspicious (Do Not Get Spotted fails the level at once).", bodies: "A found body fails nothing (wiki; on level 3 only what people see you do counts). Hide one where the step says, so the next target's area stays calm.", cameras: ok, clothes: "level 1: any; levels 2 and 3: [[disguise/the-rapacious-suit]], never changed", weapon: "each target's method: neck snap, thrown weapon, drowning, axe, pistol", exit: "level 1: [[exit/atrium-elevator]]; levels 2 and 3: any open exit", alive: "every target until it is marked: killing one too early fails the level" }
+    goal: "Replay from level 1 and keep every coin: level 1 [[target/teresa-salas]], [[target/hanako-kato]], [[target/lars-blocker]] (10 coins); level 2 [[target/namimah-wahba]], [[target/kelly-to]], [[target/lalit-mandal]], [[target/taqqee-koroma]] (20 more, 30 at the exit: [[challenge/greed-master]]); level 3 [[target/usama-tahir]], [[target/carl-thorn]], [[target/keiji-kono]], [[target/tommy-maverick]], [[target/yoshi-morita]] (30 more, 60 at the exit: [[challenge/greed-grandmaster]]). Never feed the frog."
+    rules:
+      - "Each level reveals its targets one after another; a target killed before it is marked fails the level (wiki). Only the first target of a level is mandatory, but every coin needs every target, killed in order: a target's coins depend on how many were killed before (forum)."
+      - "Coins you hold at a level's exit carry over to the next level (wiki). Any coin fed to the frog in the [[area/lobby|Lobby]] is lost for the two feats: 10 after level 1, 30 after level 2, 60 after level 3 (wiki)."
+      - "Kill methods (game data): level 1 two neck snaps and a thrown weapon; level 2 a thrown weapon, a drowning, two axe kills; level 3 one any-method kill, then four pistol kills. On levels 2 and 3 each of those kills counts only in [[disguise/the-rapacious-suit]] (game data). Restricted loadout on every level; from level 2 No Disguise Changes; level 3 adds Do Not Get Spotted."
+    loadout:
+      start: start/atrium-lobby
+      suit: "[[disguise/the-rapacious-suit]] on levels 2 and 3, chosen by you (your profile has it from the escalation's start feat): every target there counts only if you wear it (game data), and No Disguise Changes keeps you in it. Level 1: any suit"
+      pistol: "Given by the contract: none"
+      gear: ["[[item/the-devils-cane]] on level 1 (you start with it, wiki)", "The coins you carried over"]
+      smuggle: null
+      notes:
+        - "Restricted loadout (game data). Level 3's frog sells a silenced ICA19 Goldballer for 15 coins, but buying it ends the hope of 60; the level's pistols are loud Bartoli 75Rs (wiki)."
+    legs:
+      - id: replay
+        do: "Restart The Greed Enumeration from level 1"
+        text: "Your profile shows The Greed Enumeration complete. From its menu tile, reset it to level 1 and start level 1 in any suit. The Hitman wiki: 'Once the player advances an escalation contract level, it is not possible to go back and play a specific level. The player may, however, reset the contract level to one from the menu.' A forum player wrote that he was replaying Greed after finishing it."
+        unverified: "No source says whether the reset also clears the coins carried over from your earlier play. If the coin count does not start at 0, note the number: the feats listen to the game's own 30-coin and all-coins events, so keep every coin anyway and exit level 2 with all 30 of this play and level 3 with all 60."
+        sources: [dubai-esc-wiki-escalations, dubai-esc-forum-greed, dubai-esc-peacock-reset, dubai-esc-wiki-greed]
+      - id: l1
+        at: exit/atrium-elevator
+        do: "Level 1: Salas, Kato, Blocker; 10 coins"
+        text: "With [[item/the-devils-cane]]. 1: [[target/teresa-salas]] under the main stairs of the [[area/atrium]]: when the guests and the man at the [[area/deposit-room]] reception have gone upstairs, knock her out, pick up her 2 coins and snap her neck. 2: [[target/hanako-kato]] in the Laundry Room off the public restrooms on the [[area/black-gold-bar]] floor: lure the restroom staff member into a stall with the sink or a coin, knock him out, take his [[disguise/event-staff]] outfit and staff keycard, open the laundry room door with it, snap Kato's neck, take her 3 coins, hide her, and take the [[disguise/event-security]] outfit from the shelf there. 3: [[target/lars-blocker]] alone on the balcony opposite the [[area/balcony-bar]], under the [[area/helipad]]: take the screwdriver in the [[area/art-installation-backstage]] next to it, lure him away from the balcony camera and kill him with a thrown screwdriver; his 5 coins make 10. Do not feed the frog. Out by the [[exit/atrium-elevator]], the only exit of this level."
+        sources: [dubai-esc-wiki-greed, dubai-esc-peacock, dubai-esc-forum-greed]
+      - id: l2
+        at: exit/atrium-elevator
+        do: "Level 2: Wahba, To, Mandal, Koroma; out with 30 coins"
+        earns: [greed-master]
+        marks: ["object/water-bottle#2", "item/fire-axe#1"]
+        text: "In [[disguise/the-rapacious-suit]], never changed. 1: through the [[shortcut/atrium-lobby-door]] into the staff stairwell: knock out [[target/namimah-wahba]], pick up the screwdriver she drops and throw it at her head; take her 5 coins and her janitorial key, and with it the emetic rat poison behind the door at the top of the stairs. 2: [[target/kelly-to]]: after she has spoken to the assassin she goes up the stairs behind her and drinks from her [[object/water-bottle]] by the east [[area/security-room]]. From the balcony north of the stairs climb the vine to the balcony behind her stairs, poison the bottle unseen by the guard nearby, climb down, follow her to the restroom when she gets sick and drown her; 5 coins. 3: behind the [[area/black-gold-bar]], [[target/lalit-mandal]] in the [[area/storage]]: take the [[item/fire-axe]] from its case by the stairs to the [[area/staff-hallways]] and kill him with it; 5 coins. 4: up those stairs, [[target/taqqee-koroma]] walks the [[area/staff-hallways]]: lure him away from the maintenance woman at the vending machines and kill him with the axe from behind; 5 coins, 30 in all. Leave by an open exit with all 30: [[challenge/greed-master]] pops when the level ends."
+        note: "The frog offers an ice axe for all 10 coins you start with; you do not need it, the fire axe is a few steps from both axe targets (wiki). [[target/marcus-stuyvesant|Stuyvesant]] and his bodyguard sometimes walk through the [[area/staff-hallways]]."
+        unverified: "The wiki does not name an exit for this level; the [[exit/atrium-elevator]] near the start is the obvious one. That the 30-coin feat pops at the end of level 2 is how the game data reads (the 30-coin event, then the level end); if it does not pop, keep the 30 coins: level 3 ends with 60 and both feats listen to every level end."
+        sources: [dubai-esc-wiki-greed, dubai-esc-peacock, dubai-hitmaps, dubai-esc-forum-greed]
+      - id: l3
+        earns: [greed-grandmaster]
+        do: "Level 3: Tahir, Thorn, Kono, Maverick, Morita; out with 60 coins"
+        text: "Never be seen doing anything illegal. 1: [[target/usama-tahir]]: up the stairs above the [[area/private-bar]], past the [[area/security-room]] into the [[area/staff-hallways]], left past the locked door and through the door at the end. When he stands near you, lure him round the corner with a coin, knock him out, snap his neck, hide him in the crate; take his 3 coins and his Bartoli 75R. 2: [[target/carl-thorn]] in the [[area/control-room]] above the [[area/art-gallery]]: up the ladder left of that door, along the ledge, over the scaffolding into cover behind the crate; knock out [[target/carl-thorn|Thorn]] and the other member of the [[disguise/art-crew|art crew]] (the crowbar on the crate does it), hide the other one, pick up [[target/carl-thorn|Thorn]]'s 5 coins, drag [[target/carl-thorn|Thorn]] by the crate, shoot him in the head and dump him in it, and get away over the scaffolding. 3: [[target/keiji-kono]]: vault the railing above while the guard at the drinks dispenser looks away, into the room in front of you; knock out Kono, take his 7 coins, drag him to the locker, shoot him, dump him, and leave through the [[area/server-room]] before the guard comes in. 4: [[target/tommy-maverick]] on the [[area/helipad]]: first knock out the two penthouse guards there (one walks off on his own; lure the other with a coin, catch him before he falls), then shoot [[target/tommy-maverick|Maverick]] and take his 7 coins (shoot any coin stuck under the helicopter to free it). 5: [[target/yoshi-morita]]: along the platform round the building and up the ladder into the [[area/ventilation-area]] (or the long way through the [[area/penthouse-reception]]); knock him out, drag him to the far corner by the door next to the wall waterfall, shoot him there where nobody hears it; 8 coins, 60 in all. Down the ladder again and out through the [[area/art-installation-backstage]] or along the ledge to the [[area/garden]], to an open exit: [[challenge/greed-grandmaster]] pops when the level ends."
+        note: "Do Not Get Spotted counts what people see you do: found bodies and cameras that only record you are allowed (wiki). The pistols are loud: drag each target to a corner nobody hears before you shoot."
+        unverified: "Only the wiki walks this level, and only one forum player confirms the 60. The ventilation ladder must be open for the short way up to [[target/yoshi-morita|Morita]]; your profile has its challenge done, and the wiki lowers it with the crowbar in the [[area/ventilation-area]] if not."
+        sources: [dubai-esc-wiki-greed, dubai-esc-peacock, dubai-esc-forum-greed, dubai-hitmaps]
