@@ -1,0 +1,119 @@
+# Berlin, mission Apex Predator. Areas, objects, map items, starts, pickups, shortcuts and exits come from HITMAPS (Professional
+# variant). This file adds the eleven ICA agents and the people the route moves, the outfits HITMAPS does not pin, his own gear,
+# the mastery and challenge rewards, the seven yellow bird graffiti (HITMAPS "Camera Intel" pins, which the importer keeps as
+# plain pins), one-line names for HITMAPS nodes whose names carry line breaks, and "(start)" / "(stash)" / "(pickup)" names where a
+# start or pickup shares its name with an area.
+# Map pins only where HITMAPS has a node for the person or thing. Agent Banner stands still on the walkway above the dance floor
+# and carries the Modern Lethal Syringe (HITMAPS pins it there; gamepressure: he stays there all mission); Agent Tremaine sits in
+# the Sniper Nest. Every other agent walks a round and has no pin.
+# Sources: Hitman wiki (Apex Predator and its challenge and character pages), HITMAPS nodes, gamepressure (Berlin pages of its
+# Hitman 3 guide), PowerPyx (all challenges; Silent Assassin, Suit Only), and the game data as kept by the Peacock project.
+
+# The agents. The game shows no agent as a target until it has been spotted once; after a finished playthrough all are marked on
+# the map and in Instinct (PowerPyx). Killing five ends the hunt: the survivors evacuate towards the exit by the crane
+# (gamepressure, Drive It Home).
+- { id: target/agent-montgomery, type: target, name: Agent Montgomery, wiki: Agent Montgomery, aliases: [Montgomery],
+    summary: "The leader. Walks the club's floors with a Club Security bodyguard behind him; meets Banner on the walkway, Chamberlin in the Boiler Room and the club owner in his office (gamepressure). Comes to the office meeting as the club owner's guest. No pin: he walks." }
+- { id: target/agent-banner, type: target, name: Agent Banner, wiki: Agent Banner, aliases: [Banner], pin: item/modern-lethal-syringe,
+    summary: "'The Wall'. Leans on the railing of the middle walkway on level -1, next to the Light Tree, all mission; two Technicians stand nearby (gamepressure). The pin is the syringe he carries (HITMAPS)." }
+- { id: target/agent-tremaine, type: target, name: Agent Tremaine, wiki: Agent Tremaine, aliases: [Tremaine], pin: area/sniper-nest,
+    summary: "The sniper. In the Sniper Nest on floor 2 of the biker building with a biker beside him and his Bartoli Woodsman Hunting Rifle on its stand; a generator there draws the biker away (gamepressure). Watches the Radio Tower if its laser traps go off." }
+- { id: target/agent-thames, type: target, name: Agent Thames, wiki: Agent Thames, aliases: [Thames],
+    summary: "Walks the Back Entrance area by the crane, north-west of the club (gamepressure). A fuse cell put into the fusebox under the crane makes him come and look at the light below it (HITMAPS). No pin: he walks." }
+- { id: target/agent-green, type: target, name: Agent Green, wiki: Agent Green, aliases: [Green],
+    summary: "The scout. Patrols the roof of Club Hölle (floor 2) and now and then leans on the railing; two guards are up there too (gamepressure; PowerPyx). HITMAPS puts the concealable knife he carries by the roof's north end. Carries a Radio Tower Key." }
+- { id: target/agent-rhodes, type: target, name: Agent Rhodes, wiki: Agent Rhodes, aliases: [Rhodes],
+    summary: "Floor 1 of the biker building: between the surveillance room and the Grow House (gamepressure). Carries Lethal Pills." }
+- { id: target/agent-swan, type: target, name: Agent Swan, wiki: Agent Swan, aliases: [Swan],
+    summary: "Walks the public area between the Chill Out bar and the Juice Bar; now and then goes to the portable toilets (gamepressure; PowerPyx). Drops an Electronic Key Hacker." }
+- { id: target/agent-lowenthal, type: target, name: Agent Lowenthal, wiki: Agent Lowenthal, aliases: [Lowenthal],
+    summary: "Hungry. Wears a Biker outfit and walks floor 0 of the biker building: the Biker Hangout, the Garage and Drug Packaging. Eats the delivered food in the Biker Hangout (gamepressure)." }
+- { id: target/agent-chamberlin, type: target, name: Agent Chamberlin, wiki: Agent Chamberlin, aliases: [Chamberlin],
+    summary: "Montgomery's lieutenant, in a Club Security outfit. Patrols the Dance Floor on level -2 and the rooms next to it, and meets Montgomery in the Boiler Room (gamepressure). The only agent who walks past the dance floor fans (PowerPyx)." }
+- { id: target/agent-davenport, type: target, name: Agent Davenport, wiki: Agent Davenport, aliases: [Davenport],
+    summary: "The rookie. Walks the public corridors of floor 0 of the club and keeps coming back to a cup of water on a table outside (HITMAPS pins the cup); 2 to 3 minutes between visits (gamepressure). Carries a lockpick. HITMAPS names him as the drinker of the cup of water by the Chill Out." }
+- { id: target/agent-price, type: target, name: Agent Price, wiki: Agent Price, aliases: [Price],
+    summary: "The trapper. Near the Bus Stop start (gamepressure). He counts towards the five agents but has no challenge of his own and does not count for Clean House (wiki)." }
+
+- { id: npc/rolf-hirschmuller, type: npc, name: Rolf Hirschmüller, wiki: Rolf Hirschmüller, aliases: [Hirschmüller, club owner],
+    summary: "The club owner, in his office on level -2 with bikers. Turning on the gramophone in the office brings him to it (gamepressure). Carries his phonebook." }
+- { id: npc/florida-man, type: npc, name: Nicholas Velmorres, wiki: Nicholas Velmorres, aliases: [Florida Man],
+    summary: "Florida Man, in zebra trousers. Roams level -2, often through the Basement Bar (PowerPyx). Killing him before he is hit with a coconut fails Coconut Ball Surprise for that playthrough (game data)." }
+- { id: npc/dealer, type: npc, name: Michail Nenkov, wiki: Michail Nenkov, aliases: [the Dealer, drug dealer],
+    summary: "The drug dealer with the distinctive hat, usually in the Basement Bar on level -2 (PowerPyx); HITMAPS pins the pills he carries there." }
+- { id: npc/gestur, type: npc, name: Gestur, wiki: Gestur, aliases: [half-naked raver, Icelandic party guy],
+    summary: "The half-naked raver dancing above the dance floor on level -1, next to the Projection Bar (PowerPyx)." }
+- { id: npc/food-delivery-guy, type: npc, name: Food Delivery Guy,
+    summary: "In a red jacket, alone on the phone in the corner west of the Juice Bar; carries the scooter key (gamepressure; PowerPyx; HITMAPS)." }
+- { id: npc/dj-in-the-back, type: npc, name: DJ behind the booth,
+    summary: "One of the three DJs, waiting behind the DJ Booth on level -2; eats from a sausage plate there that takes poison (gamepressure; HITMAPS)." }
+
+# Outfits HITMAPS does not pin (names from the HITMAPS outfit list).
+- { id: disguise/technician, type: disguise, name: Technician, wiki: Technician (Berlin),
+    summary: "Grey overalls with TECH on the back, mostly backstage on levels -1 and -2; two stand by Agent Banner (PowerPyx; gamepressure). Allowed to sabotage the Light Tree Installation (HITMAPS)." }
+- { id: disguise/dj, type: disguise, name: DJ, summary: "Three DJs in and around the DJ Booth on level -2. Only a DJ may use the mixing table (HITMAPS)." }
+- { id: disguise/florida-man, type: disguise, name: Florida Man, summary: "Nicholas Velmorres's outfit." }
+- { id: disguise/dealer, type: disguise, name: Dealer, summary: "Michail Nenkov's outfit." }
+- { id: disguise/rolf-hirschmuller, type: disguise, name: Rolf Hirschmüller (outfit), aliases: [Club Owner outfit],
+    summary: "The club owner's outfit. Needed to call the meeting and sit in the owner's chair (HITMAPS)." }
+- { id: disguise/delivery-guy, type: disguise, name: Delivery Guy, summary: "The food delivery guy's red outfit." }
+- { id: disguise/bartender, summary: "HITMAPS pins an unused one in the small staff trailer behind the Chill Out bar, with emetic rat poison next to it; the door is unlocked (gamepressure). The Juice Bar's staff wear it." }
+- { id: disguise/biker, summary: "The Ragnarok Disciples of the biker building; also allowed on levels -1 and -2 of the club (PowerPyx). The Biker Hangout start puts you in it." }
+
+# The seven yellow bird graffiti of Concrete Ornithology (HITMAPS camera-intel pins named "Bird").
+- { id: poi/yellow-bird-graffiti, type: poi, name: yellow bird graffiti, aliases: [bird graffiti],
+    locations: [{ floor: 0, x: 192.13, y: 352.06 }, { floor: 0, x: 200.97, y: 424.19 }, { floor: 0, x: 200.94, y: 418.06 }, { floor: 1, x: 220.53, y: 419.69 }, { floor: 2, x: 213.72, y: 418.63 }, { floor: 3, x: 210.75, y: 415.78 }, { floor: 3, x: 204.19, y: 425.25 }],
+    summary: "Seven yellow birds sprayed on walls (HITMAPS). Gamepressure: one north of the queue to the main entrance (the floor-0 pin there), two behind the club south-east of the crane by the yellow dumpster (the two floor-0 pins beside the fuse cell), two at the Back Entrance taken from the higher southern ledges (the pins on floors 1 and 2), two in the room on the club roof next to the Overpass (the floor-3 pins)." }
+
+# His own gear.
+- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Your fiber wire. Silent; passes frisks." }
+- { id: item/lethal-syringe-mk-ii, type: item, name: Lethal Syringe Mk II, wiki: Lethal Syringe, summary: "Your lethal syringe. A syringe kill counts as poison." }
+- { id: item/lethal-poison-vial, type: item, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "Your lethal poison vial (this map's mastery 10). Goes into food, drink or the sprinkler unit." }
+- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol." }
+- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle (wiki: suppressor)." }
+- { id: item/jaeger-7-covert, type: item, name: Jaeger 7 Covert, wiki: Jaeger 7 Covert, summary: "Your second silenced sniper rifle, the reward of Who's Sniping the Sniper? (wiki: suppressor)." }
+- { id: item/ica-briefcase-mk-iii, type: item, name: ICA Briefcase Mk III, wiki: ICA Briefcase, summary: "Your briefcase. With a rifle in the other gear slot, the rifle starts packed inside it (his rule)." }
+- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick, summary: "Your lockpick." }
+- { id: item/your-camera, type: item, name: Your Camera, wiki: Camera (HITMAN III), summary: "The camera every HITMAN 3 mission gives you in its own slot. Takes the bird photos and the raver's picture." }
+
+# Rewards.
+- { id: unlock/ica-remote-micro-taser, type: unlock, name: ICA Remote Micro Taser, wiki: ICA Remote Micro Taser, summary: "Mastery 2." }
+- { id: unlock/ica-remote-explosive-mk-iii, type: unlock, name: ICA Remote Explosive Mk III, wiki: ICA Remote Explosive Mk III, summary: "Mastery 5." }
+- { id: unlock/custom-5mm-dti, type: unlock, name: Custom 5mm DTI, wiki: Custom 5mm DTI, summary: "Mastery 7: a pistol that passes frisks." }
+- { id: unlock/lethal-poison-vial, type: unlock, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "Mastery 10." }
+- { id: unlock/flash-grenade-mk-iii, type: unlock, name: Flash Grenade Mk III, wiki: Flash Grenade Mk III, summary: "Mastery 13." }
+- { id: unlock/lethal-syringe-mk-iii, type: unlock, name: Lethal Syringe Mk III, wiki: Lethal Syringe Mk III, summary: "Mastery 15." }
+- { id: unlock/number-six-with-gloves, type: unlock, name: Number Six with Gloves, wiki: Number Six with Gloves, summary: "Mastery 20 suit." }
+- { id: unlock/remote-explosive-devil-rubber-duck, type: unlock, name: Remote Explosive Devil Rubber Duck, wiki: Remote Explosive Devil Rubber Duck, summary: "Mastery 20." }
+- { id: unlock/jaeger-7-covert, type: unlock, name: Jaeger 7 Covert (reward), wiki: Jaeger 7 Covert, summary: "Reward of Who's Sniping the Sniper? (done)." }
+- { id: unlock/rave-on-suit, type: unlock, name: Rave On Suit, wiki: Rave On Suit, summary: "Reward of Rave On: a starting suit." }
+
+# HITMAPS names with line breaks, written on one line; starts and pickups that share a name with an area.
+- { id: area/boiler-room, name: Boiler Room }
+- { id: area/hirschm-llers-office, name: "Hirschmüller's Office", summary: "The club owner's office on level -2: the safe (code 1989), the gramophone, the phone that calls the meeting and the owner's chair (HITMAPS; gamepressure). Reached by the north-east stairwell of the club or by sliding down a pipe from the tunnel on level -1 into the small storeroom behind it (gamepressure)." }
+- { id: area/pipe-room, name: Pipe Room }
+- { id: area/radio-tower, name: Radio Tower, summary: "In the forest south of the club. The gate is locked: a lockpick, a crowbar or the Radio Tower Key opens it. Two laser tripwires on the stairs alert the agents and make Tremaine watch the tower; the outside ladder avoids them (gamepressure)." }
+- { id: area/red-toilet, name: Red Toilet }
+- { id: area/club-h-lle, name: Club Hölle }
+- { id: area/sniper-nest, summary: "Floor 2 of the biker building: Agent Tremaine, a biker, his rifle on a stand and a generator (gamepressure; HITMAPS)." }
+- { id: start/bus-stop, name: Bus Stop (start), summary: "The story start: Olivia calls, the earpiece lies near the bus stop (the earpiece lets you overhear the agents' radio), no loadout, and the only exit is Into the Forest (HITMAPS)." }
+- { id: start/club-entrance, name: Club Entrance (start), summary: "Mastery 3. First in line on the guest list, in your suit; no concealed weapon (a frisk) (HITMAPS; wiki). Rave On needs this start." }
+- { id: start/projection-bar, name: Projection Bar (start), summary: "Mastery 6, as a Bartender." }
+- { id: start/radio-tower, name: Radio Tower (start), summary: "Mastery 8, at the foot of the radio tower, in your suit." }
+- { id: start/chill-out, name: Chill Out (start), summary: "Mastery 11, as Club Crew." }
+- { id: start/dj-booth, name: DJ Booth (start), summary: "Mastery 16, as a DJ." }
+- { id: start/biker-hangout, name: Biker Hangout (start), summary: "Mastery 18, as a Biker." }
+- { id: pickup/projection-bar, name: Projection Bar (stash), summary: "Mastery 4. A small item behind the Projection Bar." }
+- { id: pickup/overpass, name: Overpass (pickup), summary: "Mastery 17. A briefcase in the abandoned tower room by the Overpass." }
+- { id: pickup/basement-toilet, summary: "Mastery 7 (game data and wiki; HITMAPS says 4)." }
+- { id: pickup/skylight-access, summary: "Mastery 14. A briefcase on the metal balcony under the club roof that the Skylight Ladder shortcut leads down to (wiki; gamepressure)." }
+- { id: shortcut/skylight-ladder, summary: "From the club roof down to the Skylight Access balcony. Needs a crowbar (HITMAPS); it is opened from the roof side, where you stand when you use it the first time. Persistent once unlocked." }
+- { id: shortcut/entrance-backdoor, summary: "A door by the Club Entrance. Must be unlocked from inside (HITMAPS). Persistent once unlocked. Already open in your profile (game data DOOR_B, matched by its HITMAPS image)." }
+- { id: shortcut/biker-basement-door, summary: "Must be unlocked from the stairwell side (HITMAPS). Persistent once unlocked. Still open in your profile (game data DOOR_A, matched by its HITMAPS image)." }
+- { id: item/cocaine-brick, summary: "Two: on a table in Drug Packaging (floor 0 of the biker building) and in the office safe (code 1989) (HITMAPS; gamepressure). Picking one up gives Devil's Dandruff." }
+- { id: item/fuse-cell, summary: "Three on HITMAPS. The one for the crane is in the dumpster beside the two guards who block the way to the back of the club, south-east of the crane (gamepressure; PowerPyx)." }
+- { id: object/fusebox, summary: "Several. The one under the crane takes the fuse cell that powers the crane and makes Thames walk to the light below it (HITMAPS). The one on the club roof distracts the guard next to Green (PowerPyx)." }
+- { id: object/crane, summary: "Behind the club. Powered by the fuse cell in the fusebox below, worked from the cabin up the ladder; it drops its concrete load on whoever stands in its light (gamepressure; HITMAPS)." }
+- { id: object/fan, summary: "Two fans at the dance floor. A cocaine brick thrown into one when Agent Chamberlin stands in front gives Whiteout (HITMAPS; PowerPyx)." }
+- { id: object/sprinkler-unit, summary: "Outside the Grow House. Insecticide or poison goes into its side; switched on, it fumigates the Grow House (gamepressure; HITMAPS)." }
+- { id: object/safe, summary: "In the club owner's office. Code 1989 (HITMAPS; gamepressure). A cocaine brick and a gold idol inside." }

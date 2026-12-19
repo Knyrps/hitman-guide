@@ -1,0 +1,169 @@
+# Route for the four Berlin escalations still open for him. Nobody has played them for this guide. Built on 2026-12-19.
+# Rules: every level's complications were read from the contract files as kept by the Peacock project (BERLIN/ESCALATION:
+# NIGHTPHLOX, SMILAX, CORNFLOWER, AMBROSIA; names from static/EscalationCodenames.json; complications from
+# static/GameChangerProperties.json). Targets, starts and routes from the Hitman wiki pages of the escalations, each with a
+# walkthrough per level; no second written source was found for these walkthroughs.
+# What the data adds: The Lesley Celebration forbids outfit changes on every level and from level 3 needs all bodies hidden and
+# Bauers killed with a hobby knife. The Halliwell Fable has a restricted loadout and no outfit changes on every level; level 2's
+# melee rule is optional; level 3 fails on any non-target kill. The Satu Mare Delirium fails on being seen doing anything illegal,
+# on any outfit change, and has a restricted loadout. The Lust Assignation forbids outfit changes.
+# Escalations cannot be saved, so there is no save, load or quick save. Kill and move on applies where a level allows it; the
+# levels that forbid kills or found bodies say so in their own status.
+intro: >-
+  Four escalation contracts on the map of Apex Predator, 20,000 XP: [[challenge/the-lesley-celebration]] (club staff and guests,
+  no outfit changes), [[challenge/the-halliwell-fable]] (three pigs on each level; starting it gives [[unlock/the-big-bad-wolf-suit]]),
+  [[challenge/the-satu-mare-delirium]] (a [[disguise/straitjacket|straitjacket]] escape: never be seen; starting it and its first level give
+  [[unlock/the-straitjacket]] and [[unlock/the-taunton-dart-gun]]) and a replay of The Lust Assignation for its two open feats,
+  [[challenge/the-safe-option]] (all six clues) and [[challenge/the-great-pretenders]] (all seven [[target/pretenders|Pretenders]]). You own the packs behind
+  the two paid ones (your profile lists Seven Deadly Sins Act 4 and the Deluxe Pack). Play them after the main mission's runs:
+  the walkthroughs use starts up to mastery 16. Skipped: the Berlin Egg Hunt (its own unit), two Peacock-only escalations and the
+  Elusive Targets of this location (time-limited).
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
+  - "Every level ends at an exit."
+
+runs:
+  - id: run-1
+    title: "Escalation 1: The Lesley Celebration"
+    scope: all
+    status: { kills: ok, seen: ok, bodies: "Level 3: hide every dead and unconscious body before you leave (the exit stays shut until then).", cameras: ok, clothes: "Keep the outfit you start in: any change fails the level.", weapon: "any; on level 3 a hobby knife for [[target/hartmut-bauers|Bauers]]", exit: "any exit", alive: "none" }
+    goal: "Level 1 from the [[start/club-entrance]]: [[target/doris-schultheiss]] in the [[area/wardrobe]] and [[target/manfred-messmann]] at the [[area/projection-bar]]. Level 2 from the [[start/projection-bar]]: [[target/hartmut-bauers]], [[target/julius-de-koning]] and [[target/lasse-danegod]]. Level 3 from the [[start/dj-booth]]: the same three plus [[target/nicholas-velmorres]], every body hidden."
+    rules:
+      - "Level 1: the [[start/club-entrance]] is the only start; one gear slot; the smuggle points are the [[pickup/entrance-staff-room]] and the [[pickup/projection-bar]] (wiki)."
+      - "Level 2 adds the [[start/projection-bar]] and the [[start/chill-out]]; level 3 adds the [[start/dj-booth]] (mastery 16) (wiki)."
+      - "In these levels [[target/manfred-messmann|Messmann]] and the ICA agents are no longer enforcers (wiki)."
+    loadout:
+      start: start/club-entrance
+      suit: "47's Signature Suit (level 1); the start outfit on levels 2 and 3"
+      pistol: "none on level 1 (the entrance frisk); [[item/ica19-silverballer]] on levels 2 and 3"
+      gear: [item/fiber-wire]
+      smuggle: "levels 2 and 3: [[item/lockpick-mk-iii]] in the [[pickup/projection-bar]] stash"
+      notes:
+        - "One gear slot only (wiki). The wire goes in it; the lockpick for the locked doors of levels 2 and 3 goes in the stash behind the [[area/projection-bar]], where you start."
+    legs:
+      - id: l1
+        at: area/projection-bar
+        do: "Level 1: Schultheiss through the window, Messmann behind the bar"
+        marks: [area/wardrobe, "object/screen-projection#1"]
+        text: "From the queue go outside past the [[area/water-channels]] and climb through the window into the [[area/wardrobe]]. When the other crew member leaves, garrote [[target/doris-schultheiss]] and hide her in the locker behind her; leave before he returns. Down to the [[area/projection-bar]] on level -1: go behind the bar when the [[disguise/bartender|bartender]] on the west side turns to the other one, tamper with the screen projector at the laptop to bring [[target/manfred-messmann]] behind the bar, hide in the crate behind the laptop, garrote him and put him in the box. Leave by any exit."
+        sources: [berlin-esc-wiki-lesley, berlin-esc-peacock]
+      - id: l2
+        at: area/red-toilet
+        do: "Level 2: Bauers, De Koning, Danegod"
+        marks: [area/pipe-room, area/dj-booth]
+        text: "Start at the [[start/projection-bar]] as a [[disguise/bartender]] and take the lockpick from the stash. Pick the locked door behind the bar into the rafters (trespassing from here). [[target/hartmut-bauers]] walks between a guard leaning over the [[area/pipe-room]] and a technician asleep behind the private bar: knock the sleeper out first, garrote [[target/hartmut-bauers|Bauers]] beside him and put both in the freezer there (Montgomery and his guard pass this spot). Over the ledge south of the private bar onto the scaffolding, down the two ladders, pick the door into the [[area/dj-booth]], knock out the DJ behind [[target/julius-de-koning]] and garrote him. Out by the door east of the booth onto the [[area/dance-floor]]. On floor 0 drown [[target/lasse-danegod]] while he urinates in the [[area/red-toilet]]. Leave by any exit."
+        sources: [berlin-esc-wiki-lesley, berlin-esc-peacock]
+      - id: l3
+        earns: [the-lesley-celebration]
+        at: area/dj-booth
+        do: "Level 3: the same three with a hobby knife for Bauers, Velmorres pushed over a ledge, all bodies hidden"
+        marks: [area/pipe-room, area/basement-bar]
+        text: "Start at the [[start/dj-booth]] as a [[disguise/dj]] (mastery 16; else as level 2). Take a hobby knife from the roof of the booth. Knock out the second DJ and kill [[target/julius-de-koning]]; both into the crate east of the booth. Kill [[target/hartmut-bauers]] with the hobby knife as on level 2 and hide him and the sleeper in the freezer. Lure [[target/lasse-danegod]] into the storage area on floor 0 (deal with the crew member there first) and kill and hide him there. [[target/nicholas-velmorres]]: when he stands at the top of the lower flight of stairs to the [[area/dance-floor]], throw something into the corner behind the 'TECH ONLY' barrier and push him over the ledge; the wiki says this counts as hidden. Leave once nothing lies in the open."
+        note: "As a [[disguise/dj]] the storage area by the hanging cube and the area behind the [[area/projection-bar]] are trespassing (wiki)."
+        unverified: "The wiki is the only source for every step of this escalation, and for the ledge push counting as a hidden body."
+        sources: [berlin-esc-wiki-lesley, berlin-esc-peacock]
+
+  - id: run-2
+    title: "Escalation 2: The Halliwell Fable"
+    scope: all
+    status: { kills: "Level 3: only three of the five pigs; any other kill fails the level.", seen: ok, bodies: ok, cameras: ok, clothes: "Keep the start outfit: any change fails the level.", weapon: "any; level 2 asks (optionally) for melee only", exit: "any exit", alive: "level 3: everyone but three pigs" }
+    goal: "Level 1 from the [[start/bus-stop]]: three pigs in the forest. Level 2 from the [[start/club-entrance]]: three of the eight pigs in the club. Level 3 from the [[start/biker-hangout]] in your suit: three of the five pigs in the warehouse, out on the [[exit/motorcycle]]."
+    rules:
+      - "Starting the contract gives [[challenge/the-halliwell-fable-start]] and [[unlock/the-big-bad-wolf-suit]] at once (game data: the contract start)."
+      - "The pigs are not marked on the map or in Instinct (wiki)."
+      - "Restricted loadout and no outfit changes on every level (game data)."
+    loadout:
+      start: "Fixed by the contract: [[start/bus-stop]] on level 1, [[start/club-entrance]] on level 2, [[start/biker-hangout]] on level 3"
+      suit: "Start disguise: [[disguise/wolf-suit]] (fixed)"
+      pistol: "fixed by the contract"
+      gear: []
+      smuggle: null
+      notes:
+        - "The loadout is restricted on every level (game data); the wiki uses only map items."
+    legs:
+      - id: l1
+        earns: [the-halliwell-fable-start]
+        at: area/radio-tower
+        do: "Level 1: three pigs in the forest"
+        text: "Pick up one of the items on the tea table in front of you (feather duster, log or brick): the [[target/three-little-pigs]] vanish [[exit/into-the-forest|into the forest]]. Take the combat knife from the dead ICA agent in the woods and go towards the [[area/radio-tower]]. One pig circles the tower, one the far west path, one the path north of it by the fence; they notice you late, and nobody else sees the forest. Do not kill one near the [[area/club-entrance]]. Leave by the [[exit/bicycle]]."
+        sources: [berlin-esc-wiki-halliwell, berlin-esc-peacock]
+      - id: l2
+        at: area/projection-bar
+        do: "Level 2: Messmann, Fuchs, Krauss"
+        marks: [area/pipe-room]
+        text: "From the [[start/club-entrance]] down to the [[area/projection-bar]]: take a hobby knife from behind the bar, tamper with the screen projector at the laptop, hide in the crate and kill [[target/manfred-messmann|Messmann]] (an [[target/undercover-pigs|undercover pig]]) with the knife; box him. Through the storage room to the west to Niklaus Fuchs, the technician under the Light Tree: switch off the fusebox behind him, kill him with the knife when he comes, and drag him to the crate behind the fusebox. Past the two guards on the railing to Arnold Krauss, asleep behind the private bar: throw the knife at his head and put him in the freezer. Three are enough (game data: the level counts three of the eight). Leave by any exit."
+        note: "The melee rule is optional: breaking it only costs the bonus (wiki)."
+        sources: [berlin-esc-wiki-halliwell, berlin-esc-peacock]
+      - id: l3
+        earns: [the-halliwell-fable]
+        at: exit/motorcycle
+        do: "Level 3: Kaiser, Gott, Schröter, out on the motorcycle"
+        marks: [area/drug-packaging]
+        text: "You start in the [[area/biker-hangout]] in the [[disguise/wolf-suit|wolf suit]]; its [[disguise/biker|bikers]] are gone. In [[area/drug-packaging]]: knock the camera over the door with a thrown item, lure the second [[disguise/biker|biker]] into the corridor, knock him out and put him in a locker of the changing room, then kill Sebastian Kaiser and hide him there too. Upstairs on floor 1: Dieter Gott stands by the west stairs with another [[disguise/biker|biker]]; throw something at the empty crate behind them, vault a box to hide, kill Gott when he comes and put him in the crate. Boris Schröter walks the security room: strike when he faces a shelf, away from the [[disguise/biker|biker]] at the screens, and drop him over the low wall into a crate. Three [[target/angry-pigs|angry pigs]] are done: kill nobody else. Take the [[item/motorcycle-key]] in the [[area/biker-hangout]] and ride away on the [[exit/motorcycle]]."
+        note: "Agent Rhodes is one of the five pigs here; the wiki's three above avoid him. Knock-outs are not kills."
+        sources: [berlin-esc-wiki-halliwell, berlin-esc-peacock]
+
+  - id: run-3
+    title: "Escalation 3: The Satu Mare Delirium"
+    scope: all
+    status: { kills: "Each target the named way; others: ok.", seen: "Never be seen doing anything illegal or suspicious: the level fails at once (game data). The whole map is hostile (wiki).", bodies: ok, cameras: "A recording breaks the rating, not the level.", clothes: "[[disguise/straitjacket]] throughout", weapon: "the [[disguise/straitjacket|straitjacket]] belt, lethal pills, the map's axes and combat knife", exit: "level 1 the rainbow stairs; level 2 the hole in the forest fence; level 3 the car by the forest entrance", alive: "none" }
+    goal: "Level 1: out of the storeroom behind the office, Wyatt Fonder with the belt, Billy Hoppa with lethal pills, George Nicola in an accident. Level 2: Nicolas Blaze drowned, Marlon Strabler electrocuted, Eddie Furter with an axe. Level 3: Arnold Terman by a snapped neck, Leonard Klein in an explosion, Stefan Hilts with the combat knife. Every [[target/satu-mare-bikers|target]] is a [[disguise/biker|biker]]."
+    rules:
+      - "Starting the contract gives [[challenge/the-satu-mare-delirium-start]] and [[unlock/the-straitjacket]] (game data)."
+      - "Wind-up toys all over the map start rattling when you come near and draw people: give them a wide berth (wiki)."
+    loadout:
+      start: "Fixed by the contract: a bed in the storeroom behind the [[area/hirschm-llers-office]] on level 1, the rainbow stairs on level 2, the forest on level 3"
+      suit: "Start disguise: [[disguise/straitjacket]] (fixed)"
+      pistol: "fixed by the contract: none"
+      gear: []
+      smuggle: null
+      notes:
+        - "Only the [[disguise/straitjacket|straitjacket]] belt comes with you (wiki)."
+    legs:
+      - id: l1
+        earns: [the-satu-mare-delirium-start, the-satu-mare-delirium-level-1]
+        at: area/hirschm-llers-office
+        do: "Level 1: Fonder, Hoppa, Nicola; out by the rainbow stairs"
+        marks: [area/dj-booth, area/basement-bar, area/pipe-room]
+        text: "Pick the storeroom door with the rusty nail from a crate. In the office avoid the [[disguise/biker|bikers]] and Hirschmüller, take the rusty crowbar from the couch and break open the door to the east (a camera above it). Behind the [[area/dj-booth]]: knock out the [[disguise/biker|biker]] beside Wyatt Fonder and garrote Fonder with the belt; his key opens the medicine cabinet right behind you: lethal pills. Across the empty [[area/dance-floor]] along the west wall into the [[area/basement-bar]] from under the main stairs; when Billy Hoppa leaves his beer and nobody looks, poison it. Up to level -1 by the ladder at the south end of the [[area/pipe-room]]. George Nicola leans over the bridge under the Light Tree for a smoke: push him off it (the wiki's simplest of several accidents). Leave by the rainbow stairs at the south end of level -1, not the dance-floor stairs."
+        note: "The wiki lists other accidents for Nicola: the hanging cubes (loud), the water pipe and wire plug west of the bridge, a propane flask on the bridge."
+        sources: [berlin-esc-wiki-satumare, berlin-esc-peacock]
+      - id: l2
+        at: area/water-channels
+        do: "Level 2: Blaze, Strabler, Furter; out through the fence"
+        marks: [area/red-toilet, area/chill-out]
+        text: "From the rainbow stairs: up, first left, down the staff corridor past the [[disguise/biker|bikers]], left through the unlocked door into the staff room by the [[area/red-toilet]] (emetic rat poison in its far corner, a screwdriver there too). Open the staff door to the toilet, knock out the [[disguise/biker|biker]] at the mirror and hide him in a crate in the staff room. Poison Nicolas Blaze's beer in the [[area/red-toilet]] and drown him in the toilet when he is sick. Marlon Strabler sleeps by the [[area/chill-out]] next to a puddle: throw a car battery into it (one in the staff corridor of floor 0, one at the [[area/club-entrance|club entrance car park]]). Take a fire axe (in the [[area/wardrobe]], or on floor 0 of the stairs west of the [[area/chill-out]]); at the [[area/water-channels]] throw it at Eddie Furter's head when he looks at the channel by the gap in the railing: he falls in. Leave through the hole in the fence [[exit/into-the-forest|into the forest]]."
+        sources: [berlin-esc-wiki-satumare, berlin-esc-peacock]
+      - id: l3
+        earns: [the-satu-mare-delirium]
+        at: area/radio-tower
+        do: "Level 3: Terman, Klein, Hilts; out by car"
+        text: "In the purple bushes wait for Arnold Terman and the [[disguise/biker|biker]] with him to pass; knock the other out with a can or ball from the path, then snap Terman's neck and hide him. His Taunton Dart Gun has two sedative darts: dart the right-hand [[disguise/biker|biker]] of the next pair and knock out the left one; go up the rocks on the left to avoid the toy. By the [[area/radio-tower]] sabotage Leonard Klein's bike with the wrench from the shed beside the tower: he blows himself up when he smokes there (mind the toy next to it). Take the combat knife stuck in the ground right of the path after the tower. Round the far side of the Bus Stop, trigger the toy on the black car so the second [[disguise/biker|biker]] walks off, and kill Stefan Hilts with the knife. Leave in the car by the forest entrance."
+        sources: [berlin-esc-wiki-satumare, berlin-esc-peacock]
+
+  - id: run-4
+    title: "Escalation 4: The Lust Assignation (replay for two feats)"
+    scope: all
+    status: { kills: "Never the Secret Admirer: it fails the contract at once. All seven [[target/pretenders|Pretenders]] must die.", seen: ok, bodies: ok, cameras: ok, clothes: "Keep your start outfit: a change fails it (game data).", weapon: "the Hackl 9S Covert from Pretender B, thrown items", exit: "the chair you started on", alive: "the Secret Admirer" }
+    goal: "All six safes opened for all six clues ([[challenge/the-safe-option]]), the Secret Admirer given Lust's Bouquet, then the seven [[target/pretenders]] killed ([[challenge/the-great-pretenders]]). Out by the chair you started on."
+    rules:
+      - "The contract is complete in your profile. Replaying it is the same as the Greed replay in Dubai: the Hitman wiki (Escalation Contracts) says a completed escalation can be reset to level one from the menu; it has only one level."
+      - "The six safes stand in six of twelve possible spots, chosen at random, and show on the map as question marks. Safe keys lie near every spot; a key is used up per safe. Without a key, a fire extinguisher or propane flask thrown and shot by the safe, or The Serpent's Bite, blows it open (wiki)."
+    loadout:
+      start: "Fixed by the contract: seated by the [[area/dance-floor]]"
+      suit: "fixed by the contract"
+      pistol: "fixed by the contract"
+      gear: []
+      smuggle: null
+      notes:
+        - "Nothing to choose: the contract sets start and outfit (wiki)."
+    legs:
+      - id: lust
+        earns: [the-safe-option, the-great-pretenders]
+        at: area/dance-floor
+        do: "Six clues, the bouquet, then seven Pretenders"
+        text: "First isolate Pretender B, the woman in fur without a hat: close the door to the [[area/basement-bar]] under the main stairs, throw the fire extinguisher from the wall to lure her behind it and kill her; take her silenced Hackl 9S Covert (if she was the Admirer, the contract fails now and you restart: cheap). Then open all six safes with the keys near each spot and read the six love letters; [[challenge/the-safe-option]] pops at the sixth. Identify the Admirer from the clues (smokes or not, dances or watches, drink, man or woman, beard or fur, and the unique sixth line), take Lust's Bouquet and give it to them. When [[target/pretenders|the Pretenders]] gather to applaud, knock the Admirer out first (they still count as a witness), then shoot the six remaining [[target/pretenders|Pretenders]] before anyone runs. Leave by sitting in your chair."
+        note: "Wiki: close the door to the basement toilets before the shooting so nobody outside hears it."
+        unverified: "Only the wiki describes the Pretender killing. Whether The Great [[target/pretenders|Pretenders]] also counts Pretender B killed at the start (before the Admirer is known) is not said; the game data only listens for 'all posers killed'."
+        sources: [berlin-esc-wiki-lust, berlin-esc-peacock, dubai-esc-wiki-escalations]

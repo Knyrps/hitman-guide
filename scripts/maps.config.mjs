@@ -227,4 +227,13 @@ export default [
     id: 'berlin-escalations',
     hitmaps: { game: 'hitman3', location: 'berlin', mission: 'apex-predator', variant: 'Professional' },
   },
+  {
+    id: 'chongqing',
+    hitmaps: { game: 'hitman3', location: 'chongqing', mission: 'end-of-an-era', variant: 'Professional' },
+  },
+  {
+    // The open escalations play on the map of End of an Era, so they share its HITMAPS mission.
+    id: 'chongqing-escalations',
+    hitmaps: { game: 'hitman3', location: 'chongqing', mission: 'end-of-an-era', variant: 'Professional' },
+  },
 ];
