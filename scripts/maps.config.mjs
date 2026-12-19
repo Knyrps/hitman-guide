@@ -190,4 +190,13 @@ export default [
     id: 'haven-island',
     hitmaps: { game: 'hitman2', location: 'haven-island', mission: 'the-last-resort', variant: 'Professional' },
   },
+  {
+    id: 'dubai',
+    hitmaps: { game: 'hitman3', location: 'dubai', mission: 'on-top-of-the-world', variant: 'Professional' },
+  },
+  {
+    // The four open escalations play on the map of On Top of the World, so they share its HITMAPS mission.
+    id: 'dubai-escalations',
+    hitmaps: { game: 'hitman3', location: 'dubai', mission: 'on-top-of-the-world', variant: 'Professional' },
+  },
 ];
