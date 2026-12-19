@@ -186,6 +186,10 @@ Each step only starts counting after the previous one is done. All open in his p
 6. Codename 47 (4,000 XP, The Codename 47 Suit) completes after all five.
 Do this as one "chain" pass (one agent: plan the four added steps as a short extra run in each unit, with a note that the order across maps is fixed), validated like the rest.
 
+## No coin in a gear slot
+
+Gear slots never hold a coin when a real tool is owned and missing (his words, 2026-12-19: "the coins are A DISTRACTION. you can distract WITH ANYTHING."). The lockpick goes in first; the second slot gets what the run needs (poison, wire, hacker, crowbar). A coin is the last filler only, and steps that throw one must work with a coin from the map or any item at hand. Exception: loadouts the game or a contract fixes. Applied to all units on 2026-12-19: 51 runs had the coin swapped for the Lockpick Mk III. Still open: about 43 runs carry lockpick plus coin; the coin there is the filler and could be replaced run by run with a tool the route can use.
+
 ## Agents in parallel
 
 Two maps may be worked on in parallel (his word, 2026-12-18 late evening; before that it was one). Still Opus for every agent. Agents sharing the checkout append to the shared files with small edits and do not build at the same time.
