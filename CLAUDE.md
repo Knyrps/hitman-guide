@@ -251,3 +251,7 @@ Game data (GLOBAL/_CLASSICS_CHALLENGES.json): start in a suit and never change; 
 ## Pictures of people and disguises (2026-12-19)
 
 `node scripts/import-people-images.mjs` fills src/data/people-images.json ({ unit: { entityId: file } }); the loader uses it when an entity has no image of its own. Disguises come from the HITMAPS disguise list of the location (matched by name), people from the lead image of their own wiki page. A person's picture is kept only when the page is that person (not an outfit or escalation page). Coverage after the first run: disguises 313 of 316, targets 139 of 311, other people 124 of 194; the rest are mostly escalation targets, who have no wiki page. Run it again after adding units.
+
+## Third profile sync, 2026-12-19 23:14 UTC (uploaded 2026-12-20)
+
+Private copy in the scratchpad as before (profile.json is now this one; profile-old-2.json the one before). Compared with the second sync only Santa Fortuna changed: 20 more challenges there, so Three-Headed Serpent is complete except Say Hello to my Little Friend (chain); Back to Basics is done (ICA Sniper Case owned); profile level 388; SASO tier counter 7. Nothing changed on any other map, although he expected several maps to show as completed.
