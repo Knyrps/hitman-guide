@@ -213,4 +213,18 @@ export default [
     id: 'dartmoor-escalations',
     hitmaps: { game: 'hitman3', location: 'dartmoor', mission: 'death-in-the-family', variant: 'Professional' },
   },
+  {
+    id: 'berlin',
+    hitmaps: { game: 'hitman3', location: 'berlin', mission: 'apex-predator', variant: 'Professional' },
+  },
+  {
+    // The Berlin Egg Hunt has its own HITMAPS mission (one variant).
+    id: 'berlin-egg-hunt',
+    hitmaps: { game: 'hitman3', location: 'berlin', mission: 'berlin-egg-hunt', variant: 'Standard' },
+  },
+  {
+    // The open escalations play on the map of Apex Predator, so they share its HITMAPS mission.
+    id: 'berlin-escalations',
+    hitmaps: { game: 'hitman3', location: 'berlin', mission: 'apex-predator', variant: 'Professional' },
+  },
 ];

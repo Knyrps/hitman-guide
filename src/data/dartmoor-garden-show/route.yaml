@@ -1,0 +1,150 @@
+# Route for "The Dartmoor Garden Show". Nobody has played it for this guide. Built on 2026-12-19.
+# Facts from the game data as kept by the Peacock project (contractdata/DARTMOOR/ESCALATION/GARDENSHOW, internal name
+# SMOOTHSNAKE): a free bonus mission (entitlement LOCATION_ANCESTRAL, the base location), built as a three-level escalation with no
+# complications. Level 1: one contestant, the client's rival, must die and the client must live (both drawn at random by the game,
+# wiki); level 2: two contestants; level 3: two of the three judges, while the client and the judge who helps the client must live.
+# Deterministic mode (a start that unlocks with the completion feat) marks all contestants and judges as targets and lets you pick.
+# Planning notes:
+# - The completion feat unlocks the deterministic start, and Been There, Done That needs a whole playthrough in that mode, so there
+#   are two playthroughs. Because the standard mode draws the client at random, Run 1 is written as a method per person; Run 2
+#   fills whatever is still open.
+# - Kill budget: Danger! Danger! needs five different people electrocuted (sourced electric ways exist for Beaulieu, Takeuchi,
+#   Crane, Sato, and via the wine barrel for Phillips or Yazdani), Seasonal Pruning three tool kills, plus one coconut kill, one
+#   unicorn-horn kill and one mole-hole kill: eleven kills against five per playthrough. Deterministic level 3 lets you kill the
+#   third judge without failing (wiki), and the escalation can be reset again for a third playthrough if anything is left.
+# - Owned gear: the ICA Remote Taser electrifies a puddle from a distance (wiki, The Baskerville Barney), which can replace the
+#   car batteries the wiki throws (unverified for the challenge counter). It does not replace the screwdrivers: Crane's lamp and
+#   the wine barrel need a map screwdriver, as he owns none (validation, 2026-12-19).
+# - Escalation rules apply: no saving, an exit at the end of every level, a failed level is restarted from its planning screen.
+intro: >-
+  The free bonus mission of this location, played twice: nine challenges, 23,000 XP, four unlocks. Run 1 is the standard mode:
+  on level 1 the four escaped frogs ([[challenge/froget-escaping]]) and the kissing couple ([[challenge/voyeurist]]), then on every
+  level the targets the game gives you, each by the way that pays most: electricity wherever it works
+  ([[challenge/danger-danger]]), the coconuts for [[target/gulshan-yazdani]] ([[challenge/cocoh-no]]), the mole hole for
+  [[target/cornelia-stuyvesant]] ([[challenge/holy-moly]]). Its end pays [[challenge/the-dartmoor-garden-show]] and unlocks the
+  deterministic start. Run 2 replays it in deterministic mode ([[challenge/been-there-done-that]]) and chooses the targets for what
+  is still open: the shredder, the shears and the fork ([[challenge/seasonal-pruning]]), the unicorn horn
+  ([[challenge/mystery-of-the-unicorns]]), and the electric kills [[challenge/danger-danger]] still lacks. Nothing was skipped.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "Every level ends at an exit. Mastery is 20, so you may bring your own gear; no level restricts the loadout (game data)."
+  - "Most of the manor is shut in this mission; only the Sitting Room is open. The ladder to the balcony of Zachary's bedroom can be used because your profile has broken it open in Death in the Family (wiki)."
+  - "Tally as you go: [[challenge/danger-danger]] counts five different people electrocuted over all playthroughs, [[challenge/seasonal-pruning]] one target each by the shredder, the shears and the fork. The challenge screen shows both counters."
+runs:
+  - id: run-1
+    title: "Run 1: Standard mode, all three levels"
+    scope: unlocks
+    status: { kills: "Level targets only; never the client (blue in Instinct) or, on level 3, the judge who helps the client.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "electricity wherever the target's table allows it; coconuts for [[target/gulshan-yazdani|Yazdani]]; the mole hole for [[target/cornelia-stuyvesant|Cornelia]]", exit: "any exit, on every level", alive: "the client and the client's judge" }
+    goal: "Level 1: [[challenge/froget-escaping]] and [[challenge/voyeurist]] first, then the client's rival. Level 2: the other two rivals. Level 3: the two judges who are not the client's. Each target by the method below; the end of level 3 pays [[challenge/the-dartmoor-garden-show]] and unlocks the deterministic start."
+    rules:
+      - "Methods (wiki walkthrough). [[target/manon-beaulieu]]: the hose on the path to the Graveyard (turn its tap on behind a wall), then electrify the puddle when she stands in it. [[target/ken-takeuchi]]: the sprinkler faucet outside [[poi/enshus-pavilion]] (crouch, or wear the [[disguise/gardener]]), then electrify its puddle. [[target/evelyn-crane]]: turn on the [[object/faucet]] by her gazebo and, while she turns it off, sabotage the [[object/lamp]] next to it with a map [[item/screwdriver]] (stand well away from the puddle). [[target/gulshan-yazdani]]: the [[object/coconuts]]. [[target/sebastian-sato]]: the microphone swap and the voltage regulator on the stage, as [[disguise/mansion-staff]]. [[target/lucy-phillips]]: puncture the [[object/wine-barrel]] at the [[poi/cider-bar]] with a map [[item/screwdriver]] and electrify the puddle when she eats there (the wiki warns you will most likely be seen). [[target/cornelia-stuyvesant]]: the [[object/mole-hole]] with an explosive."
+      - "Electricity is the scarce part: the wiki gives an electric way for exactly five people, [[target/manon-beaulieu|Beaulieu]], [[target/ken-takeuchi|Takeuchi]], [[target/evelyn-crane|Crane]], [[target/sebastian-sato|Sato]] and [[target/lucy-phillips|Phillips]] (and the barrel for [[target/gulshan-yazdani|Yazdani]], 'practically impossible to do undetected'), and [[challenge/danger-danger]] needs five different people. So each of those five must be electrocuted in one of your playthroughs; spend other kill methods on [[target/gulshan-yazdani|Yazdani]] and [[target/cornelia-stuyvesant|Cornelia]] first."
+      - "You own no screwdriver: HITMAPS has three on this map (the wiki: on a workbench by the bridge exit, in a bucket next to [[poi/gate-of-paradise]], by the lawn mower at the Graveyard). The wiki throws a car battery into the puddles (HITMAPS: three car batteries); your [[item/ica-remote-taser]] set off in the puddle does it from a distance, as the wiki describes for The Baskerville Barney."
+      - "Wiki: the client (blue in Instinct) can only be harmed by you, so ignore them; on level 3 the same holds for the client's judge."
+    loadout:
+      start: start/garden-show-entrance
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/ica-remote-taser, item/ica-remote-explosive]
+      smuggle: null
+      notes:
+        - "The taser replaces the car batteries and the explosive the one at the [[poi/security-station]]; the wiki's tools (car batteries, screwdrivers, wrenches) stay on the map as the fallback. The pistol drops the coconuts. Choose the same loadout on every level."
+    legs:
+      - id: l1-frogs
+        at: "item/lethal-poisonous-frog#0"
+        marks: ["item/lethal-poisonous-frog#0", "item/lethal-poisonous-frog#1", "item/lethal-poisonous-frog#2", "item/lethal-poisonous-frog#3"]
+        do: "Level 1: Froget Escaping, the four frogs"
+        earns: [froget-escaping]
+        text: "Catch the four [[item/lethal-poisonous-frog|escaped frogs]]: one in [[poi/sans-pareil]], one by the speedboat, one that a mansion guard looks at north-east of the Greenhouse, and one on the other side of the path from a man skipping stones by the Graveyard. If one hops away before you grab it, step back a little and it comes back. [[challenge/froget-escaping]] pops with the fourth."
+        note: "Game data: the four must be caught inside one level. They are lethal poison too, for a drink if you need one."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-wiki-froget, dartmoor-gs-hitmaps, dartmoor-peacock]
+      - id: l1-kiss
+        do: "Level 1: Voyeurist, the kissing couple"
+        earns: [voyeurist]
+        text: "In the [[poi/delivery-area]], photograph the kissing staff couple with your camera without them noticing you. It can take a while to pop."
+        unverified: "HITMAPS has no pin for the couple; the wiki only places them in the delivery area, next to a staff man on a bench and a security guard."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-wiki-voyeurist, dartmoor-peacock]
+      - id: l1-kill
+        do: "Level 1: the client's rival, by the method table"
+        text: "Look in Instinct which contestant is the target (red) and which is the client (blue). Kill the target by the run's method table: electricity for [[target/manon-beaulieu|Beaulieu]], [[target/ken-takeuchi|Takeuchi]] or [[target/evelyn-crane|Crane]], the coconuts for [[target/gulshan-yazdani|Yazdani]]. Then leave by any exit."
+        unverified: "Game data: [[challenge/danger-danger]] counts a target killed by an electric accident. That a death by your remote taser in a puddle is filed that way is not stated anywhere; the wiki only describes the trick for The Baskerville Barney. Check the counter on the challenge screen after the first one; if it did not move, use a car battery thrown into the puddle for every later electric kill, as the wiki does."
+        sources: [dartmoor-gs-wiki, dartmoor-esc-wiki-baskerville, dartmoor-peacock]
+      - id: l2
+        do: "Level 2: the other two rivals"
+        text: "The two contestants left besides the client, each by the method table. For [[target/gulshan-yazdani|Yazdani]]: wait at his garden until he walks back from the courtyard, and shoot the [[object/coconuts]] when he is under them. Out by any exit."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-hitmaps]
+      - id: l3-cornelia
+        at: object/mole-hole
+        do: "Level 3: Holy Moly! if Cornelia is a target"
+        earns: [holy-moly]
+        text: "If [[target/cornelia-stuyvesant]] is red (not the client's judge): put the [[item/ica-remote-explosive]] into the [[object/mole-hole]] in [[poi/sans-pareil]] when nobody looks (HITMAPS: suspicious in any outfit; the wiki: unless you are a [[disguise/gardener]]), wait at a distance until she stands by it, and set it off. [[challenge/holy-moly]] pops."
+        note: "Wiki: she is the only one of the targets who goes into [[poi/sans-pareil]]. The map's own explosive is at the back of the [[poi/security-station]]."
+        unverified: "Game data: the kill must be an explosion while the level reports her 'close and the bomb ready'. The wiki names 'an explosive, such as the remote explosive at the back of the security station'; that your own counts the same is likely but not confirmed. If the bomb is not taken, use the map's [[item/remote-explosive]]."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-wiki-holy-moly, dartmoor-gs-hitmaps, dartmoor-peacock]
+      - id: l3-judges
+        do: "Level 3: Sato and Phillips electrocuted"
+        text: "The other red judge or judges by the table. [[target/sebastian-sato]]: as [[disguise/mansion-staff]] take the Branson MD-2 microphone from the white van left of the manor's front doors, swap it for the one on the [[poi/stage]] and turn up the voltage regulator behind it; when he holds the stand he is electrocuted. [[target/lucy-phillips]]: take a map [[item/screwdriver]], puncture the [[object/wine-barrel]] at the [[poi/cider-bar]] when nobody looks and electrify the puddle when she eats there."
+        note: "Wiki: the microphone swap and the regulator are suspicious unless you are [[disguise/mansion-staff]]; the barrel is suspicious in any outfit and 'most likely' seen, so if [[target/lucy-phillips|Phillips]] is hard, drop a Greenhouse bird cage on her instead (no electric credit)."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-hitmaps]
+      - id: l3-end
+        at: exit/river-bridge
+        do: "The end of level 3: The Dartmoor Garden Show"
+        earns: [the-dartmoor-garden-show]
+        text: "Out by any exit; the [[exit/river-bridge]] is closest to most of the gardens. [[challenge/the-dartmoor-garden-show]] pops and unlocks the [[unlock/summer-sightseeing-suit-with-gloves]] and the [[start/deterministic-mode]] start."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-wiki-complete, dartmoor-peacock]
+
+  - id: run-2
+    title: "Run 2: Deterministic mode, the leftovers"
+    scope: unlocks
+    status: { kills: "Contestants and judges as chosen below; nobody needs to be protected in this mode.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "per target, as chosen below", exit: "any exit, on every level", alive: "none" }
+    goal: "Reset the escalation to level 1 and play it from the [[start/deterministic-mode]] start: [[target/gulshan-yazdani]] by the coconuts if [[challenge/cocoh-no]] is open, then the shredder, the shears, the fork and the unicorn horn on the people you still need, and the electric kills [[challenge/danger-danger]] lacks. The end of level 3 pays [[challenge/been-there-done-that]]."
+    rules:
+      - "Before you start, read the two counters on the challenge screen and write down who is still needed for [[challenge/danger-danger]] (five different people electrocuted, in any playthrough)."
+      - "Deterministic mode (wiki): level 1 any one contestant, level 2 two of the three left, level 3 any two of the three judges; killing the third judge does not fail level 3."
+      - "If something is still open after this run, reset the escalation once more and play it again in deterministic mode."
+    loadout:
+      start: start/deterministic-mode
+      suit: Any suit
+      pistol: item/ica19-silverballer
+      gear: [item/ica-remote-taser, item/coin]
+      smuggle: null
+      notes:
+        - "The shears, the fork and the unicorn horn are map items; the coin lures a target round a corner to the shredder. Take the explosive instead of the coin on level 3 if [[challenge/holy-moly]] is still open."
+    legs:
+      - id: l1
+        at: object/coconuts
+        do: "Level 1: Yazdani under the coconuts, or a missing electric kill"
+        earns: [cocoh-no]
+        text: "If [[challenge/cocoh-no]] is open: wait at [[poi/gate-of-paradise]] until [[target/gulshan-yazdani]] walks back from the courtyard and shoot the [[object/coconuts]] when he is under them. If it is done, pick a contestant [[challenge/danger-danger]] still needs and electrocute them by Run 1's table. Out by any exit."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-wiki-cocoh, dartmoor-gs-hitmaps, dartmoor-peacock]
+      - id: l2-shears
+        at: "item/shears#1"
+        marks: ["item/shears#0", "item/shears#1", "item/garden-fork#0", "item/garden-fork#1", "item/garden-fork#2"]
+        do: "Level 2: two contestants by the shears and the fork"
+        text: "Take a pair of [[item/shears]] and a [[item/garden-fork]] (HITMAPS pins both kinds). Kill one contestant with the shears and another with the fork, each where nobody sees you. The one place a source calls quiet: [[target/ken-takeuchi]] is alone in [[poi/enshus-pavilion]] once the sprinkler faucet has cleared it, with a crate there for his body (wiki). Two of the three [[challenge/seasonal-pruning]] tools done. Out by any exit."
+        note: "If [[challenge/danger-danger]] still lacks one of these contestants, electrocute that one instead and take the tool to level 3."
+        unverified: "No source describes a shears or fork kill on this map; game data only asks for a target killed with that item. Where else to strike unseen is not documented."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-wiki-pruning, dartmoor-gs-hitmaps, dartmoor-peacock]
+      - id: l3-shredder
+        at: "object/garden-shredder#1"
+        do: "Level 3: Cornelia into the garden shredder"
+        text: "When [[target/cornelia-stuyvesant]] leaves [[poi/god-save-the-green]] for [[poi/gate-of-paradise]], lure her round the corner by the [[object/garden-shredder]] with the coin, knock her out, put her in the shredder and switch it on. The third [[challenge/seasonal-pruning]] tool. Mind the staff man who smokes near there. If [[challenge/holy-moly]] is still open, use the mole hole on her instead and give the shredder to [[target/lucy-phillips]] or [[target/sebastian-sato]]."
+        sources: [dartmoor-gs-wiki, dartmoor-gs-hitmaps, dartmoor-peacock]
+      - id: l3-unicorn
+        at: item/unicorn-horn
+        do: "Level 3: Mystery of the Unicorns"
+        earns: [mystery-of-the-unicorns, seasonal-pruning]
+        text: "Take the [[item/unicorn-horn]] (HITMAPS pin) and kill a second judge with it where nobody sees you. [[challenge/mystery-of-the-unicorns]] pops, and [[challenge/seasonal-pruning]] has popped with the shredder kill before."
+        unverified: "No source describes a horn kill or a quiet spot for it; HITMAPS: 'Eliminating any target with this weapon completes the challenge'. If [[challenge/danger-danger]] still needs this judge electrocuted, give the horn to the other one."
+        sources: [dartmoor-gs-hitmaps, dartmoor-gs-wiki-unicorn, dartmoor-peacock]
+      - id: l3-third
+        do: "Level 3: the third judge for Danger! Danger!, if still needed"
+        earns: [danger-danger]
+        text: "If [[challenge/danger-danger]] is short and the third judge is one of the electric ways ([[target/sebastian-sato]] by the microphone, [[target/lucy-phillips]] by the barrel), electrocute them too: the wiki says killing the third judge does not fail this level."
+        sources: [dartmoor-gs-wiki, dartmoor-peacock]
+      - id: l3-end
+        at: exit/river-bridge
+        do: "The end of level 3: Been There, Done That"
+        earns: [been-there-done-that]
+        text: "Out by any exit. [[challenge/been-there-done-that]] pops."
+        sources: [dartmoor-gs-wiki-been-there, dartmoor-peacock]
