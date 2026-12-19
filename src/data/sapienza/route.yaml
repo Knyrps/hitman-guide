@@ -142,7 +142,7 @@ runs:
       - "Both target kills with the rifle. Being seen is the one thing that breaks it; found bodies and outfits do not matter (game data)."
       - "The telescope kill does not count as a sniper kill: the wiki says so, a forum player reports the rating did not come after it, and the game files that kill under the telescope set piece, while the rating fails on any target kill that is not a sniper-rifle kill. So it is a branch here, not the main line."
       - "Nobody else may die, not even in the tunnel blast: a non-target death fails the rating."
-      - "Camera check: the route passes cameras at the [[area/church|church]], the villa and the biolab. Instead of shooting them, the biolab recorder is destroyed near the end (step 14)."
+      - "Camera check: the route passes cameras at the [[area/church|church]], the villa and the biolab. Instead of shooting them, the biolab recorder is destroyed near the end (the recorder step)."
     loadout:
       start: start/ica-safe-house
       suit: Any suit
@@ -258,8 +258,8 @@ runs:
         - "The baseball is what [[challenge/sapienza-sports-club]] asks for; it can only come in the loadout. The golf ball lies in the [[start/ica-safe-house|safe house]] [[area/kitchen|kitchen]]."
         - "The lockpick opens the sewer door at the [[area/beach|beach]] and any apartment door that is shut."
     saves:
-      - { id: lab, name: LAB, kind: save, captures: "In the lab under the [[area/observatory|observatory]], VHS tape in the player, [[disguise/plague-doctor]] on and the amputation knife taken, [[target/silvio-caruso|Caruso]] on his way in." }
-      - { id: office, name: OFFICE, kind: save, captures: "Outside [[area/francescas-office]] with the golf ball; [[target/silvio-caruso|Caruso]] already killed by the baseball." }
+      - { id: lab-plague, name: LAB, kind: save, captures: "In the lab under the [[area/observatory|observatory]], VHS tape in the player, [[disguise/plague-doctor]] on and the amputation knife taken, [[target/silvio-caruso|Caruso]] on his way in." }
+      - { id: office-golf, name: OFFICE, kind: save, captures: "Outside [[area/francescas-office]] with the golf ball; [[target/silvio-caruso|Caruso]] already killed by the baseball." }
     legs:
       - id: start
         at: item/explosive-golf-ball
@@ -355,7 +355,7 @@ runs:
         sources: [sapienza-ludo-121, sapienza-ludo-128, sapienza-hitmaps]
       - id: lab-save
         do: "Save to slot 1 (LAB)"
-        save: lab
+        save: lab-plague
       - id: baseball
         at: object/vhs-player
         do: Throw the baseball at Caruso
@@ -364,7 +364,7 @@ runs:
         sources: [sapienza-ludo-121, sapienza-forum-new-challenges, sapienza-peacock]
       - id: office-save
         do: "Save to slot 2 (OFFICE)"
-        save: office
+        save: office-golf
         text: "Change back into the security outfit, climb the pipe to the roof and drop to the small patio by the small office next to [[area/francescas-office]]."
       - id: golf
         at: area/francescas-office

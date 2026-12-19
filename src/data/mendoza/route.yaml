@@ -20,7 +20,7 @@
 # - Master the Terroir: Discover Mendoza stands at 36 of 45. The nine missing area ids were checked against Peacock's AreaMap
 #   (all nine are Mendoza areas) and searched on GitHub; no public file names them, so the last leg of Run 7 walks all 45.
 # - Vineyard Virtuoso (challenge XP only, 6,000 a level, level 20 at 114,000): 51,700 now; after Run 1 66,700 (12), Run 2
-#   81,700 (14), Run 3 93,700 (16), Run 4 105,700 (18), Run 5 113,700 (19), Run 6 127,700 (20 with its first pop, Scandal),
+#   81,700 (14), Run 3 93,700 (16), Run 4 105,700 (18), Run 5 114,700 (20 with its last pop; the safe file of Run 5 pays Scandal, 1,000), Run 6 127,700,
 #   Run 7 144,700.
 # - Chameleon: seven outfits missing (profile ids matched to names through the HITMAPS outfit list, re-checked): Gaucho (Run 2),
 #   Lawyer (Run 4), Chief Winemaker (Run 6), Head of Security, Asado Chef, Tango Musician, Providence Herald (Run 7).
@@ -37,8 +37,8 @@ intro: >-
   tour as the [[disguise/chief-winemaker]] and the cellar meeting: all three challenges behind the hidden Steam achievement Ripe for
   the Picking, which players report as not unlocking on the current game version. Run 7 is the final sweep with
   [[challenge/mission-story-over-the-top]] (Steam achievement Rich Harvest), the last four outfits, the [[challenge/qr-codes]] and
-  every area (Steam achievement Master the Terroir). If every pop comes, your level after each run is 12, 14, 16, 18, 19, and
-  mastery 20 (Vineyard Virtuoso) arrives with the first pop of Run 6. Escalation XP counts toward the same mastery (game data),
+  every area (Steam achievement Master the Terroir). If every pop comes, your level after each run is 12, 14, 16, 18, and
+  mastery 20 (Vineyard Virtuoso) arrives with the last pop of Run 5 (114,700 of 114,000). Escalation XP counts toward the same mastery (game data),
   so playing the escalations first only moves it earlier. Cross-map classics: Run 1 adds one to the suit-only silent tier and Run
   2 one to the sniper tier (profile: 6 and 5 of 12). [[challenge/back-to-basics]] and [[challenge/a-tie-to-die-for]] are not
   planned here (see their cards). Left out: the Elusive Targets The Iconoclast and The Heartbreaker (time-limited) and two
@@ -300,8 +300,8 @@ runs:
       - { id: villa, at: area/villa-back-yard, do: "Through the garden door into the villa grounds; a Mercenary's outfit",
           text: "At the northeast of the garden a locked door leads to the villa grounds; a guard who walks in front of it carries a Villa Key. Knock him out, hide him in the lavender and open the door with his key (or your lockpick). Inside, lure a [[disguise/mercenary]] into a lavender patch with a coin, knock him out and take his outfit. Remember where your [[disguise/gaucho]] outfit lies.",
           sources: [mendoza-wiki-pasquel, mendoza-wiki-gauchito] }
-      - { id: safe, at: object/safe, do: "Basement safe: the file; car keys on the way", marks: [item/yatess-car-keys],
-          text: "Into the [[area/villa-basement]] (by the Cellar Door on the east side, open in your profile, or the basement door in the [[area/villa-foyer]] with the [[item/basement-key]] from the [[area/villa-office]]). Open the safe with 2006 and take the file. On the way up, take Yates' car keys from the bedside table of the [[area/villa-bedroom]].",
+      - { id: safe, at: object/safe, do: "Basement safe: the file; car keys on the way", earns: [scandal], marks: [item/yatess-car-keys],
+          text: "Into the [[area/villa-basement]] (by the Cellar Door on the east side, open in your profile, or the basement door in the [[area/villa-foyer]] with the [[item/basement-key]] from the [[area/villa-office]]). Open the safe with 2006 and take the file ([[challenge/scandal]] pops; game data: the challenge counts the pickup of the Yates files). On the way up, take Yates' car keys from the bedside table of the [[area/villa-bedroom]].",
           note: "Gamepressure: the Cellar Door shortcut lets you into the basement from outside; mercenaries in the basement can see through your outfit, so distract them.",
           sources: [mendoza-gp-yates, mendoza-gp-closing, mendoza-pp-challenges, mendoza-gp-exits, mendoza-hitmaps] }
       - { id: valentina, do: "The file to Valentina, as a Mercenary", earns: [domestic-disturbance],
@@ -334,12 +334,12 @@ runs:
     title: "Run 6: The tour and the cellar (Ripe for the Picking)"
     scope: m20
     status: { kills: ok, seen: ok, bodies: "Hide the two [[area/tech-room|Tech Room]] workers, the two guards of the [[area/security-room]], Vargas and his worker, the [[disguise/sommelier|sommelier]] and the [[disguise/waiter|waiter]] of the fridge: a found body can start a lockdown, which sends Yates to safety, and the tour and the meeting must run.", cameras: ok, clothes: "your suit, then the [[disguise/chief-winemaker]] for the tour, then the [[disguise/sommelier]] for the meeting", weapon: "no weapon when you follow Cortázar to the meeting: you are frisked", exit: "none: the run ends in the gas branch, which fails the mission", alive: "[[npc/diana-burnwood]] until the gas branch; both targets until their branches" }
-    goal: "Lethal poison in Yates' glass in the [[area/villa-basement]] ([[challenge/scandal]] and [[challenge/shortcut-maintenance-door]] on the way), the [[area/tech-room]] and [[area/security-room]] prepared, then the private tour led as the [[disguise/chief-winemaker]] ([[challenge/tour-guide]]) with [[target/tamara-vidal]] in the grape crusher ([[challenge/pulp-friction]]) and in the freezer ([[challenge/coldhearted]]) on branches. At its end the [[challenge/closing-statement|Closing Statement]] line: the fridge doors from the terminal ([[challenge/going-above]]), the 1945 Grand Paladin to the meeting, Yates drinks ([[challenge/to-loyalty]]). Last, both targets gassed with lethal poison ([[challenge/secondary-fermentation]])."
+    goal: "Lethal poison in Yates' glass in the [[area/villa-basement]] ([[challenge/shortcut-maintenance-door]] on the way), the [[area/tech-room]] and [[area/security-room]] prepared, then the private tour led as the [[disguise/chief-winemaker]] ([[challenge/tour-guide]]) with [[target/tamara-vidal]] in the grape crusher ([[challenge/pulp-friction]]) and in the freezer ([[challenge/coldhearted]]) on branches. At its end the [[challenge/closing-statement|Closing Statement]] line: the fridge doors from the terminal ([[challenge/going-above]]), the 1945 Grand Paladin to the meeting, Yates drinks ([[challenge/to-loyalty]]). Last, both targets gassed with lethal poison ([[challenge/secondary-fermentation]])."
     rules:
       - "Ripe for the Picking (hidden Steam achievement): Vidal by the grape crusher, Yates by poisoned Grand Paladin, both by gas, the three challenges this run does. Since The Herbalist update (August 2026) players on Steam and PS4 report that it does not unlock even with all three challenges done; repeating all three did not help (crusher and wine in one run, gas in the next), and a later patch did not fix it (Steam thread, Oct 2026; Hitman Forum, Dec 2026). Those who got it had downgraded the game to a pre-Herbalist build through Steam's depot download and then gassed both targets with lethal gas. The three challenges pay their XP either way; whether to downgrade is your call, it is not a step of this guide."
       - "The gas also kills [[npc/diana-burnwood]], and the mission fails (gamepressure). The challenge still counts. That is why it is the last branch."
       - "No rating. Kill whoever is in the way and move on; hide only the people the status names, because the tour and the meeting must run."
-      - "Mastery 20 (Vineyard Virtuoso) should come with the first pop of this run, [[challenge/scandal]] (you start it at 113,700 of 114,000 if every earlier pop came). Since patch 3.11 the game also re-checks mastery achievements at start-up."
+      - "Mastery 20 (Vineyard Virtuoso) should already be reached in Run 5 (114,700 of 114,000 if every earlier pop came; the safe file there pays [[challenge/scandal]]). If a pop was missed, this run's first pops close the gap. Since patch 3.11 the game also re-checks mastery achievements at start-up."
     loadout:
       start: start/shrine
       suit: "47's Signature Suit"
@@ -358,8 +358,8 @@ runs:
           text: "Up the cliff path on the east side of the villa to the Cellar Door, which your profile shows open, and into the [[area/villa-basement]]. At least two mercenaries guard the stairs outside and more stand in the basement; they see through outfits: sneak, or knock them out and hide them in the tall grass.",
           note: "Gamepressure: once the Cellar Door shortcut is unlocked it lets you reach the basement from the outside; the stairs to it are guarded by at least two mercenaries.",
           sources: [mendoza-gp-closing, mendoza-hitmaps] }
-      - { id: glass, at: "object/glass-of-red-wine#1", do: "Lethal pills into Yates' glass; open the safe", earns: [scandal], quicksave: true, marks: [object/safe],
-          text: "Put the [[item/lethal-pills]] into Yates' glass on the meeting table. Open the safe on the wall with code 2006 and take the file.",
+      - { id: glass, at: "object/glass-of-red-wine#1", do: "Lethal pills into Yates' glass", quicksave: true,
+          text: "Put the [[item/lethal-pills]] into Yates' glass on the meeting table. The safe file is not needed here: [[challenge/scandal]] was paid in Run 5.",
           note: "HITMAPS names this glass as Yates' and notes that poisoning it lethally completes [[challenge/to-loyalty]]. Gamepressure: this is the only moment to poison it; once the guests are in the basement it is too late.",
           sources: [mendoza-gp-closing, mendoza-gp-ripe, mendoza-pp-challenges, mendoza-hitmaps] }
       - { id: maintenance, at: shortcut/maintenance-door, do: "Open the Maintenance Door from inside; out to the Asado corridor", earns: [shortcut-maintenance-door],

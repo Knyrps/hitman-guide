@@ -21,8 +21,8 @@
 # - Kill and move on: Run 1 may kill nobody but Alma (Sniper Assassin), so it knocks out. Run 2 has no rating: Alma's body is hidden
 #   once only, because the guard lured to the fish tank must still walk his normal round.
 intro: >-
-  Location mastery is complete (5 of 5, the maximum on this map), so this plan is only about the challenges still open: 9 open,
-  17,000 XP in two runs. On this map [[target/alma-reynard|Alma]] is not there when you arrive: the house is empty until you use
+  Location mastery is complete (5 of 5, the maximum on this map), so this plan is only about the challenges still open: 10 open,
+  17,000 XP and one item in three runs. On this map [[target/alma-reynard|Alma]] is not there when you arrive: the house is empty until you use
   the [[item/password-dongle]] on the [[object/search-computer|computer]] in [[area/almas-office]]; that cutscene brings her,
   [[npc/orson-mills]] and all the guards. Both runs prepare the house first and press the [[object/search-computer|computer]] last. Run 1 is
   [[challenge/sniper-assassin]]: knock-outs only, [[target/alma-reynard|Alma]] shot through the [[poi/bedroom-skylight]] while she
@@ -34,6 +34,8 @@ intro: >-
   (time-limited), the Host Assignment (a Special Assignment on a changed version of this map, with its own challenges), and one
   escalation that exists only on the Peacock server. [[challenge/dry-getaway]] came with patch 3.300 and is not in the game data
   the profile was read with, so whether it is already done is unknown; it costs nothing but the choice of exit.
+
+  Run 3 is the cross-map [[challenge/a-tie-to-die-for]], planned only here because Nightcall is the easiest mission for it: one target, an empty house at the start, the [[start/office]] next to the [[area/panic-room]]. Game data: your suit all the way, [[target/alma-reynard|Alma]] killed only with the [[item/fiber-wire]], nobody else killed, nobody knocked out (not even [[npc/orson-mills]]), nobody sees you, no body found, no recording. You strangle her while she brushes her teeth and [[npc/orson-mills]] showers, put her in the [[poi/bathroom-closet]], and leave through the [[poi/maintenance-hallway]], the tall grass and the [[exit/boat]]. It pays the [[unlock/fiber-wire-red-tie]], once in the whole game.
 rules:
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. Only [[challenge/sniper-assassin]] (and with it [[challenge/the-classics]]) and [[challenge/dry-getaway]] need the mission end."
   - "Mastery 5 is the top level here: the [[start/beach]] and [[start/office]] starts, the [[pickup/beach-shack]] agency pickup and the [[pickup/garbage-container]] stash are all open, and the loadout is free."
@@ -161,7 +163,7 @@ runs:
         sources: [hawkes-bay-ludo-359, hawkes-bay-hitmaps]
       - id: blinds
         do: Close the blinds
-        marks: ["object/window-blinds#0", "object/window-blinds#1", "object/window-blinds#2", "object/window-blinds#3"]
+        marks: ["object/window-blinds#0", "object/window-blinds#1", "object/window-blinds#2", "object/window-blinds#3", "object/window-blinds#4"]
         text: "Close the [[object/window-blinds]] with the wall panels in each room, so the guards cannot look in later."
         note: "Both written routes for the tea do this first (ludo.guide parts 357, 359); it costs a minute while the house is empty."
         sources: [hawkes-bay-ludo-359, hawkes-bay-ludo-357, hawkes-bay-hitmaps]
@@ -259,3 +261,93 @@ runs:
         note: "The exit came with patch 3.300 ('the car exit is now available on repeat playthroughs of Hawke's Bay'); HITMAPS adds that the [[exit/boat]] has to be used once after that patch, which Run 1 does."
         unverified: "If the exit is not offered, or you have no [[item/car-key]], leave by the [[exit/boat]]: everything else in this run has already popped."
         sources: [hawkes-bay-hitmaps, hawkes-bay-wiki-dry-getaway, hawkes-bay-patch-3300]
+  # Run 3 of hawkes-bay: the cross-map A Tie to Die For.
+  # Built from: game data (Peacock GLOBAL/_CLASSICS_CHALLENGES.json), Hitman Forum t/26316 posts 1, 6, 13 (players who did the
+  # challenge on Nightcall; "Easiest is when Alma brushes her teeth"), ludo.guide parts 356, 357, 360 (routine, walk-in closet,
+  # bathroom closet, recorder, blinds), Gameranx SASO guide (2018: panic room lockpick, maintenance hallway door picked, tall
+  # grass, the truck's canister shot with a silenced pistol, boat), Gamepressure (Alma brushes her teeth while Orson showers; the
+  # upstairs room check) and Shacknews (Alma garroted while she brushes her teeth, from the bathroom closet; 'once the shower is
+  # steamed up'). No single published text does all of it with the wire and without a knock-out: the joins are marked unverified.
+  - id: run-3
+    title: "Run 3: A Tie to Die For"
+    scope: unlocks
+    status: { kills: "Only [[target/alma-reynard|Alma]], and only with the [[item/fiber-wire]].", seen: "no", bodies: "Put [[target/alma-reynard|Alma]] in the [[poi/bathroom-closet]] the moment she is dead: a found body fails it.", cameras: "Destroy the [[object/destroy-evidence|camera recorder]] in the [[area/panic-room]] before you press the [[object/search-computer|computer]], and stay out of the three outside [[object/camera|cameras]]' view anyway.", clothes: "Your suit from start to end: any outfit change fails it.", weapon: "the [[item/fiber-wire]] for [[target/alma-reynard|Alma]]; coins and the [[item/krugermeier-2-2]] only to distract, never at a person", exit: "[[exit/boat]]", alive: "everyone but [[target/alma-reynard|Alma]]: no kill and no knock-out of anyone, [[npc/orson-mills]] and every guard included" }
+    goal: "From the [[start/office]] in your suit, before anyone is home: the [[item/password-dongle]] and the [[item/lockpick]] from the [[area/panic-room]], the recorder destroyed, the blinds closed. Then the [[object/search-computer|computer]], a wait in the [[poi/walk-in-closet]], and [[target/alma-reynard|Alma]] strangled with the [[item/fiber-wire]] while she brushes her teeth and [[npc/orson-mills]] is in the shower; she goes into the [[poi/bathroom-closet]]. Out through the [[poi/maintenance-hallway]] and the tall grass, the guards drawn off by the [[object/fuel-canisters]], away by the [[exit/boat]]: [[challenge/a-tie-to-die-for]] and the [[unlock/fiber-wire-red-tie]]. Nobody is knocked out at any point."
+    rules:
+      - "Game data, the whole condition: start in your suit and never change; every target kill by the [[item/fiber-wire]]; no other kill; no knock-out of anyone at all (any 'pacify' event fails it, whoever is hit and whatever with); nobody may spot you; no murdered body may be seen; no camera recording left at the end. It is checked in one playthrough and pays at the end screen."
+      - "It counts once in the whole game, on any of 21 main missions; no other unit plans it. Nightcall is the easy one: a single target, an empty house at the start, and players who did the challenge call it the 'cheese' mission (Hitman Forum t/26316)."
+      - "Distractions that knock nobody out are allowed: coins, a dropped item, a shot at an object. Do not throw anything at a person, and use no tranquilizer, sedative, can or blunt item on anyone."
+      - "Play on Professional: the [[item/lockpick]] lies in the [[area/panic-room]] only on Professional (Gameranx; HITMAPS), and Master adds three cameras inside the house (ludo.guide part 356)."
+      - "Cameras: three outside the house on Professional, all recorded in the [[area/panic-room]] (ludo.guide part 356). The recorder is destroyed in the first step, while the house is empty."
+      - "Same opening as Run 2 (the [[start/office]], the [[area/panic-room]] first); the rest is new. Run 1 and Run 2 already used the [[exit/boat]] once, which is all the [[exit/car]] needs; this run does not need the car."
+    loadout:
+      start: start/office
+      suit: "Mission default: [[disguise/tactical-wetsuit]]"
+      pistol: item/krugermeier-2-2
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "The [[item/fiber-wire]] is the challenge's weapon, so it takes a gear slot. The lockpick for the way out lies in the [[area/panic-room]] on Professional (HITMAPS; Gameranx), on the route, so the second slot holds coins to turn a guard's head. Your own [[item/lockpick-mk-iii]] is the alternative to the coins if you prefer it; the map also has two coins (HITMAPS)."
+        - "The [[item/krugermeier-2-2]] is silenced and only shoots the truck's [[object/fuel-canisters]] on the way out (Gameranx). No tranquilizer this time: a dart is a knock-out and fails the challenge."
+    saves:
+      - { id: s3-closet, name: CLOSET, kind: hard, captures: "In the [[poi/walk-in-closet]] after the [[object/search-computer|computer]]: recorder destroyed, blinds closed, [[item/password-dongle]] used, the [[item/lockpick]] in your pocket, [[target/alma-reynard|Alma]] and [[npc/orson-mills]] downstairs, nobody has seen you, nobody knocked out." }
+      - { id: s3-hallway, name: HALLWAY, kind: save, captures: "In the [[poi/maintenance-hallway]] on the ground floor, [[target/alma-reynard|Alma]] dead in the [[poi/bathroom-closet]], nobody has seen you." }
+    legs:
+      - id: panic
+        at: object/destroy-evidence
+        do: Panic room, dongle and lockpick, recorder destroyed
+        marks: [item/password-dongle, item/lockpick]
+        text: "From the [[start/office]] in [[area/almas-office]]: the [[object/hidden-mechanism|large painting by the exercise equipment]] opens the [[area/panic-room]]. Take the [[item/password-dongle]] and the [[item/lockpick]] from the table and destroy the [[object/destroy-evidence|camera recorder]]. Leave the weapons on the wall."
+        sources: [hawkes-bay-ludo-357, hawkes-bay-gameranx-saso, hawkes-bay-hitmaps]
+      - id: blinds
+        do: Close the blinds
+        marks: ["object/window-blinds#0", "object/window-blinds#1", "object/window-blinds#2", "object/window-blinds#3", "object/window-blinds#4"]
+        text: "Close the [[object/window-blinds]] with the wall panels in each room, upstairs and down, so the guards outside cannot look in later. Nobody is home yet."
+        sources: [hawkes-bay-ludo-357, hawkes-bay-hitmaps]
+      - id: computer
+        at: object/search-computer
+        do: Use the computer, hide in the walk-in closet
+        text: "Back up to [[area/almas-office]] and use the [[item/password-dongle]] on the [[object/search-computer|computer]]. After the cutscene [[target/alma-reynard|Alma]], [[npc/orson-mills]] and the guards arrive. Go straight to the [[poi/walk-in-closet]] between the stairs and the bathroom and hide in it."
+        sources: [hawkes-bay-ludo-357, hawkes-bay-ludo-360, hawkes-bay-wiki-alma]
+      - id: closet-save
+        do: "Save to slot 1 (CLOSET)"
+        save: s3-closet
+      - id: wait
+        do: Wait for the bathroom
+        text: "Stay in the [[poi/walk-in-closet]]. [[target/alma-reynard|Alma]] phones in the living area, comes up, changes and goes into the bathroom to brush her teeth; [[npc/orson-mills]] follows her in and takes a shower. Wait until both are in there and the shower is running. Two guards check each room upstairs once after the arrival (Gamepressure): stay hidden until they have passed."
+        sources: [hawkes-bay-ludo-356, hawkes-bay-ludo-357, hawkes-bay-gamepressure-alma]
+      - id: wire
+        do: Strangle Alma at the sink, into the bathroom closet
+        quicksave: true
+        text: "When the shower glass is steamed up, leave the closet, walk up behind [[target/alma-reynard|Alma]] while she stands at the sink brushing her teeth and strangle her with the [[item/fiber-wire]]. Drag her at once into the [[poi/bathroom-closet]] and close it. Do not touch [[npc/orson-mills]]."
+        note: "Two sources name this kill: a player who did the challenge on this mission calls it the easiest (Hitman Forum t/26316 post 13: 'Nightcall: Easiest is when Alma brushes her teeth'), and Shacknews pairs it with the shower (it waits in the [[poi/bathroom-closet]], stabs [[npc/orson-mills]] in the shower, then garrotes [[target/alma-reynard|Alma]] 'while she's brushing her teeth'; and goes in 'once the shower is steamed up'). It would also pay [[challenge/piano-man]] and [[challenge/a-clean-kill]], which your profile already has. Not the bed: she lies down there, and the kill on a sleeping target is the pillow, not the wire, which fails the challenge."
+        unverified: "No source says in so many words that [[npc/orson-mills]] in the shower cannot see the kill or the drag; the steamed-up glass and [[challenge/a-clean-kill]] (a challenge built on killing her while he showers) suggest he cannot. The [[poi/bathroom-closet]] holds a body in a written route (ludo.guide part 360, with [[npc/orson-mills]] in it). If the rating shows you were spotted, or he reacts, load the quick save (or slot 1) and try again with different timing."
+        sources: [hawkes-bay-forum-tie, hawkes-bay-shacknews-feats, hawkes-bay-ludo-360, hawkes-bay-ludo-356, hawkes-bay-gamepressure-alma, peacock-classics-tie]
+      - id: down
+        do: Down through the panic room to the maintenance hallway
+        text: "Leave the bathroom before [[npc/orson-mills]] is out of the shower. Through [[area/almas-office]] into the [[area/panic-room]] and down the way the written route uses: through the cupboard into the [[poi/maintenance-hallway]] on the ground floor; its far door opens next to the [[object/honey]] and [[object/sugar]] in the [[poi/kitchen]]. Stay in the hallway: do not go out into the kitchen."
+        unverified: "One written guide from 2018 describes this way down (Gameranx), and it plays before the kill, while the guards are still at their first posts. HITMAPS agrees there is a stair from the [[area/panic-room]] down to the ground floor. Whether [[npc/orson-mills]] looks for [[target/alma-reynard|Alma]] after his shower (he joins her on the balcony next, ludo.guide part 356) is not known; nobody finds a body in a closed closet. If someone sees you on the way, load slot 1."
+        sources: [hawkes-bay-gameranx-saso]
+      - id: hallway-save
+        do: "Save to slot 2 (HALLWAY)"
+        save: s3-hallway
+      - id: grass
+        do: Out by the hallway door into the tall grass
+        quicksave: true
+        text: "Pick the outside door of the [[poi/maintenance-hallway]] with the [[item/lockpick]] and slip out into the tall grass. Stay in the grass and work your way to the patch north of the [[exit/boat]]. A guard in your way: throw a [[item/coin]] to turn him, never at him."
+        unverified: "The door and the grass are from the 2018 Gameranx route, which leaves this way after a poison kill ('Leave through the cupboard / maintenance hallway door. Use the lockpick to unlock the door, then stick to the tall grass'); it does not say which door. HITMAPS shows two lockpick doors on the ground floor along this hallway, one at the foot of the stair from the [[area/panic-room]] and one at the kitchen end; try the first. The Master route (ludo.guide part 360) leaves through the [[poi/storage-room]] and the [[area/garage]] but knocks out the guard there, which this run must not do. If the door does not lead outside, go that way instead and turn the [[area/garage]] guard with a coin, never touching him; if he sees you, load slot 2."
+        sources: [hawkes-bay-gameranx-saso, hawkes-bay-ludo-360]
+      - id: canisters
+        aim: object/fuel-canisters
+        do: Shoot the truck's canisters as a lure
+        quicksave: true
+        text: "From the grass, when nobody stands at the [[poi/truck]], aim the [[item/krugermeier-2-2]] at the [[object/fuel-canisters]] in its back and shoot: the guards near the boat run to the fire."
+        unverified: "The canisters explode (ludo.guide part 357; Gamepressure, Evacuation: 'one shot in the canisters is enough to cause an explosion that will attract the guards'). Three [[challenge/silent-assassin]] routes shoot them without a non-target kill (Gameranx; ludo.guide parts 357, 360), but no source says what the blast does to someone standing at the truck: a death there fails the challenge as a non-target kill (the game counts any death you cause, accidents included), and a knock-down might count as a knock-out. Shoot only while nobody is within a few metres of the truck; if anyone falls, load the quick save. The lure is optional: if the guards by the [[exit/boat]] give you a gap, wait in the grass or use a coin instead and skip the shot."
+        sources: [hawkes-bay-gameranx-saso, hawkes-bay-ludo-357, hawkes-bay-ludo-360, hawkes-bay-gamepressure-evac, hawkes-bay-hitmaps, peacock-classics-tie]
+      - id: exit
+        at: exit/boat
+        do: Out by the boat
+        earns: [a-tie-to-die-for]
+        text: "Run to the [[exit/boat]] while the guards are at the fire and leave. [[challenge/a-tie-to-die-for]] pops at the end screen and unlocks the [[unlock/fiber-wire-red-tie]]."
+        note: "HITMAPS: guards must not be too close to the boat for the exit to work."
+        sources: [hawkes-bay-gameranx-saso, hawkes-bay-hitmaps, peacock-classics-tie]

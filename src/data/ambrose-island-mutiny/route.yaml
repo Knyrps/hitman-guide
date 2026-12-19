@@ -26,13 +26,13 @@ runs:
       start: start/washed-up
       suit: Any suit
       pistol: item/ica19-chrome
-      gear: [item/kalmer, item/lockpick-mk-iii]
-      smuggle: "[[item/sieker-1]] in the [[pickup/farahs-place]] stash"
+      gear: [item/lockpick-mk-iii]
+      smuggle: "[[item/kalmer]] in the [[pickup/farahs-place]] stash"
       notes:
         - "You wash up with empty hands. Your gear waits in the [[object/equipment-box]] at [[area/madame-serafines-hut]]."
-        - "The [[item/kalmer]] is the knockout players confirm for the targets: one dart from a distance. It rides in a gear slot, so it is in the box for certain. Guards go on alert afterwards, so wait before you pick up the piece."
-        - "The stash holds only the spare. The mission offers all three pickups with both starts, but nobody reports opening one after washing up. Nothing in the run depends on it."
-        - "The silenced pistol is for the orange tree. The saber for the bamboo lies in the [[area/jungle]]."
+        - "The [[item/kalmer]] is the knockout players confirm for the targets: one dart from a distance. In the game's data every dart pistol belongs in the concealed-weapon slot, not in a gear slot, and that slot holds the silenced pistol for the orange tree. So the Kalmer travels as the smuggled item. Guards go on alert after a dart, so wait before you pick up the piece."
+        - "The mission offers all three pickups with both starts, but nobody reports opening one after washing up. Only [[target/zui]] depends on it, and she can be knocked out by hand instead."
+        - "The second gear slot stays free. The saber for the bamboo lies in the [[area/jungle]]."
     saves:
       - { id: gear, name: GEAR, kind: save, captures: "Gear collected, nothing else done." }
       - { id: soup, name: SOUP, kind: save, captures: "All four soup ingredients and the fake ring in your pockets, pot untouched, all three targets awake." }
@@ -43,8 +43,8 @@ runs:
       - { id: box, at: object/equipment-box, do: Collect your gear, text: "In [[area/madame-serafines-hut]].", sources: [hitmaps-mutiny, patch-3-300-1] }
       - { id: gear-save, at: object/equipment-box, do: "Save to slot 1 (GEAR)", save: gear, text: "" }
       - { id: ring-buy, at: item/plastic-diamond-ring, do: Buy the Plastic Diamond Ring, text: "From the [[npc/ring-vendor]] for 2 coins. Two coins lie right beside him; more lie around the [[area/village]] for the starfish.", sources: [hitmaps-mutiny, patch-3-300-1] }
-      - { id: stash, at: pickup/farahs-place, do: Look into the stash, text: "The trashcan at [[area/farahs-place]], a few steps from the vendor. If the [[item/sieker-1]] is there, take it as a spare.",
-          unverified: "The mission's definition lists this stash for both starts, but no player reports using one after washing up. If it is empty, carry on: the run needs nothing from it.", sources: [hitmaps-mutiny, mutiny-peacock-contract] }
+      - { id: stash, at: pickup/farahs-place, do: Look into the stash, text: "The trashcan at [[area/farahs-place]], a few steps from the vendor. Take the [[item/kalmer]].",
+          unverified: "The mission's definition lists this stash for both starts, but no player reports using one after washing up. If it is empty, carry on: Zui then has to be knocked out by hand (see her step) or the run restarts with the Kalmer in the pistol slot, where the orange needs another way down.", sources: [hitmaps-mutiny, mutiny-peacock-contract] }
       - { id: powder, at: "item/bag-of-gunpowder#3", do: Take a Bag of Gunpowder, text: "The brimstone for the soup. On the ground floor near the [[pickup/food-storage]] hut.", sources: [hitmaps-mutiny, forum-mutiny-recipe] }
       - { id: rum, at: "item/a-bottle-of-rum#3", do: Take A Bottle of Rum, text: "The liquid courage. Take a normal bottle, not the explosive kind.", sources: [hitmaps-mutiny, forum-mutiny-recipe] }
       - { id: starfish, at: "item/starfish#2", do: Buy the Starfish, text: "The vendor sells it for 2 coins. Two free ones lie on the north shore, where [[target/stockton|Stockton]] keeps watch.", sources: [hitmaps-mutiny, sa-mutiny] }
@@ -59,7 +59,7 @@ runs:
           unverified: "A player confirms that he dismisses his guard, passes out at home and survives, and players call the soup his way into the treasure hunt. Nobody writes that the piece then lies beside him. If it does not, a [[item/kalmer]] dart or a knockout by hand makes him drop it like the other two.",
           sources: [sa-mutiny, hitmaps-mutiny, forum-mutiny-sniper] }
       - { id: zui, do: Dart Zui and take the eyepiece, quicksave: true,
-          text: "One [[item/kalmer]] dart while she walks between the [[area/bar]] and her hut. Wait until the guards calm down, then pick up the [[item/spyglass-eyepiece]]. If the dart misses: a [[item/sieker-1]] dart from the stash makes her walk off to throw up, where you can subdue her by hand.", sources: [forum-mutiny-kalmer, wiki-mutiny, mutiny-wiki-kalmer] }
+          text: "One [[item/kalmer]] dart while she walks between the [[area/bar]] and her hut. Wait until the guards calm down, then pick up the [[item/spyglass-eyepiece]]. If the dart misses, wait for the guards to calm down and try again from cover. Without the Kalmer, knock her out by hand when she is alone on the path.", sources: [forum-mutiny-kalmer, wiki-mutiny, mutiny-wiki-kalmer] }
       - { id: hole, at: object/hole, do: Plant the fake ring, quicksave: true,
           text: "Put the [[item/plastic-diamond-ring]] into the [[object/hole]] while the two diggers look away; the prompt is suspicious in any outfit. They call [[target/stockton|Stockton]]; he comes, sends them off and stands there alone.", sources: [forum-mutiny-ring, hitmaps-mutiny] }
       - { id: stockton, at: object/hole, do: Subdue Stockton and take the barrel, text: "From behind, once the diggers are gone. Take the [[item/spyglass-middle-barrel]].", sources: [forum-mutiny-ring, wiki-mutiny, sa-mutiny] }
@@ -121,12 +121,12 @@ runs:
     loadout:
       start: start/madame-serafines-hut
       suit: Any suit
-      pistol: item/ica19-chrome
-      gear: [item/lockpick-mk-iii, item/sieker-1]
+      pistol: item/sieker-1
+      gear: [item/lockpick-mk-iii]
       smuggle: "[[item/sniper-rifle]] in the [[pickup/food-storage]] agency pickup"
       notes:
         - "The rifle comes through the agency pickup, so both gear slots stay free. The hut has a locked door, and one person sits at the table inside while another stands outside."
-        - "The silenced pistol is for the orange tree. The [[item/sieker-1]] is for [[target/zui]]."
+        - "The [[item/sieker-1]] is for [[target/zui]]. Dart pistols use the concealed-weapon slot in the game's data, so there is no silenced pistol in this run and the orange needs another way down (see its step)."
         - "The rifle case fills a hand, so it is collected after the soup is cooked."
     saves:
       - { id: one, name: ONE, kind: save, captures: "[[target/spoon|Spoon]] dead by rifle, you unseen." }
@@ -137,7 +137,8 @@ runs:
       - { id: powder, at: "item/bag-of-gunpowder#3", do: Take a Bag of Gunpowder, text: "The same four ingredients as in Run 1.", sources: [hitmaps-mutiny] }
       - { id: rum, at: "item/a-bottle-of-rum#3", do: Take A Bottle of Rum, text: "A normal bottle.", sources: [hitmaps-mutiny] }
       - { id: starfish, at: "item/starfish#2", do: Buy the Starfish, text: "2 coins.", sources: [hitmaps-mutiny] }
-      - { id: orange, at: item/orange, do: Shoot an orange off the tree, text: "In the [[area/cemetery]], at the stem.", sources: [hitmaps-mutiny, forum-mutiny-orange] }
+      - { id: orange, at: item/orange, do: Shoot an orange off the tree, text: "In the [[area/cemetery]], at the stem.",
+          unverified: "Players shoot the stem with a normal pistol; nobody reports a dart doing it. If the dart does nothing, collect the rifle at the pickup first, shoot the stem with it, and put the case down before you cook.", sources: [hitmaps-mutiny, forum-mutiny-orange] }
       - { id: soup, at: object/soup-pot, do: Cook the Sleeping Soup, quicksave: true,
           text: "All four ingredients into the [[object/soup-pot]], no poison: poison in the soup would kill [[target/spoon|Spoon]] without the rifle. He eats, sends his guard away and walks home.", sources: [hitmaps-mutiny, sa-mutiny] }
       - { id: rifle, at: pickup/food-storage, do: Collect the rifle, quicksave: true,

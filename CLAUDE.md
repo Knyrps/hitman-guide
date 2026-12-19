@@ -227,3 +227,15 @@ Fastest clean-up when the run allows it (his rule, 2026-12-18): in a run that do
 ## Units without a floor plan (Sniper Assassin maps)
 
 himmelstein, singapore (Hantu Port) and siberia have a hand-written hitmaps.json with no floors: HITMAPS offers them only as tiles. `hasMap` on the loaded map is false; the play view then hides the map canvas, the XP chip and the save slots and shows a note with the HITMAPS link, the Map section is left out of the navigation, and the home page lists them in their own group "Sniper Assassin" without a mastery line. They are not in scripts/maps.config.mjs (the importer would fail on them).
+
+## Cross-check of 2026-12-19 (his request: one Sonnet agent per mission, 57 agents)
+
+Done and live. 40 units changed, 17 unchanged, 76 changes, each on quoted evidence; per-unit notes are in the session scratchpad only. Facts it established that future plans must respect:
+- Dart pistols (Kalmer, Sieker and the like) take the concealed-weapon slot, not a gear slot.
+- Save ids must be unique across a whole unit: the loader keys saves as save/<id>, so a repeated id silently points links at the wrong run.
+- A challenge may be earned only in a step every playthrough of the run passes, not in a branch the run allows to be skipped.
+- For a single-unit check without building: `node <scratchpad>/checkone.mjs <unit>` (loads one unit and reports unlinked names).
+
+## A Tie to Die For: Hawke's Bay Run 3 (planned and validated 2026-12-19)
+
+Game data (GLOBAL/_CLASSICS_CHALLENGES.json): start in a suit and never change; every target by fiber wire; ANY knock-out of anyone fails it; no death he is responsible for besides the targets; no witness, no murdered body seen, no recording; exit required; counts on the main missions Paris to Mendoza plus Untouchable (not the ICA Facility); reward the Fiber Wire Red Tie, no XP. Back to Basics is the same with sniper kills and no knock-out rule. The wire works only on a standing target from behind; on a sleeping target the prompt is the pillow.
