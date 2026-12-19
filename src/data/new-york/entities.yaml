@@ -1,0 +1,55 @@
+# New York, "Golden Handshake". Areas, objects, map items, starts, pickups and exits come from HITMAPS (Professional variant).
+# This file adds the target, the outfit the route changes into, the reward, his own gear, cleaner names for HITMAPS nodes whose
+# names carry line breaks, and renames where a node's name is an ordinary word of the text (garage, window, deposit box).
+# Map pins only where HITMAPS has a node for the thing itself: Athena and the guards walk rounds and get no pin.
+# Sources: Hitman wiki (Golden Handshake, Athena Savalas, Bank Robber, The Great Thief, Golden Sawed Off Bartoli 12G), HITMAPS
+# notes, ludo.guide parts 640 to 651 (one author, machine-condensed), the game data as kept by the Peacock project.
+- { id: target/athena-savalas, type: target, name: Athena Savalas, wiki: Athena Savalas, aliases: [Athena, Savalas],
+    summary: "The only target, the bank's director, on the top floor. She goes between the clock window of her office, her computer, phone calls, and her Private Chambers, where she sits behind the two-way mirror of the Conference Room; her office and the hall outside are heavily guarded (wiki). She ignores coins and other noises (wiki, a known bug). On an alarm she is taken to a security room or her observation room with guards (wiki, target lockdown). She carries one of the three backup data disks (HITMAPS)." }
+
+- { id: disguise/bank-robber, summary: "The robbers' outfit: in a duffel bag in the ground floor restroom, or worn from the start in the Garage (wiki). Almost every bank employee treats it as suspicious, although it does not make an area hostile; the high security guards, the janitors and some investment bankers do not (wiki). Picking up all the goldbars in the vault in it makes the Golden Sawed-Off Bartoli 12G appear (wiki)." }
+- { id: disguise/high-security-guard, type: disguise, name: High Security Guard,
+    summary: "The guards in the black three-piece suits, among them the four in Vault Security. Allowed almost everywhere except the vault and the Private Chambers. Enforcers who see through it: a guard by the Conference Room, two at the top floor reception, one in the Director's Office, Athena and her bodyguard, two in the Security Hub, among others (ludo.guide part 640)." }
+
+- { id: item/golden-sawed-off-bartoli-12g, summary: "Appears in the middle of the vault, on a pile of gold in a golden light, once you have picked up all the goldbars in the vault while wearing the Bank Robber outfit; the lasers switch off as well (wiki). Concealable, illegal, not silenced (wiki). The only weapon that counts for The Great Thief." }
+- { id: item/goldbar, summary: "Seven lie in the vault, on six spots: HITMAPS has six pins, one of them for two bars, and its note on the golden shotgun says 'Pick up 7 Goldbars as Bank Robber'. Picking all of them up in the Bank Robber outfit makes the golden shotgun appear (wiki; HITMAPS)." }
+- { id: item/data-core, summary: "In the vault. Illegal to carry, legal inside a closed briefcase. Picking it up completes the objective 'Retrieve Data Core' (HITMAPS); dropping it undoes the objective again, and without it, or the three backup data disks, the mission cannot be ended (game data: a primary objective)." }
+- { id: item/money-transport-key, summary: "Next to the guard who sleeps on a chair in the room by the deposit boxes (wiki, The Dalton Dissection; ludo.guide part 642: Room 0-399). Opens the Armored Car exit." }
+- { id: item/vault-keycard, summary: "One in a deposit box in Vault Security, opened with the Deposit Master Key (HITMAPS; ludo.guide parts 646, 647). Swiped at the Vault Security System it unlocks the cover of the vault button; inside the vault, at the second reader, it switches off the lasers." }
+- { id: item/deposit-master-key, summary: "Carried by the high security guard at the monitors in Vault Security (wiki, The Dalton Dissection; HITMAPS)." }
+- { id: object/air-conditioner, name: Air Conditioning Controls, summary: "The controls by the doors of Vault Security. Switched on after chloroform went into the ventilation, they knock out the guards in the two rooms (ludo.guide parts 646, 647, 651). Switch them off again before you go in." }
+- { id: object/ventilation-system, summary: "In the Loading Bay behind the delivery truck (wiki, The Dalton Dissection). Poison put in here spreads into Vault Security once the air conditioning runs (HITMAPS)." }
+- { id: object/destroy-evidence, summary: "Three camera recorders: in the west room of Vault Security (basement), in the Security Hub (second floor) and in the Private Chambers (top floor) (HITMAPS; ludo.guide part 641). The Security Hub one can be shot from the second floor restrooms (ludo.guide part 641). Destroying a recorder disables all cameras for the rest of the mission (Hitman wiki, Security Camera; a general statement, not confirmed for this map)." }
+
+# His own gear.
+- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle; the written Sniper Assassin route on this map brings it (ludo.guide parts 642, 647). Carried in its closed briefcase, never openly." }
+- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick, summary: "Your lockpick. Opens the cabinet with the chloroform by Vault Security (HITMAPS: janitor key, lockpick or crowbar)." }
+- { id: item/kalmer-1-tranquilizer, summary: "A dart gun: one dart knocks a person out, it kills nobody. One lies in the IT Room (ludo.guide part 647)." }
+- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol (Hitman wiki: suppressor). In this plan only the fallback for the Security Hub recorder." }
+- { id: item/coin, summary: "Thrown, draws one person to the noise. You own them; several lie on the map (HITMAPS)." }
+
+# Reward.
+- { id: unlock/golden-sawed-off-bartoli-12g, type: unlock, name: Golden Sawed-Off Bartoli 12G (unlock), wiki: Golden Sawed Off Bartoli 12G, summary: "Shotgun for your inventory, reward of The Great Thief." }
+
+# HITMAPS names with line breaks, written on one line; renames where the name is an ordinary word of the text.
+- { id: area/conference-room, name: Conference Room }
+- { id: area/deposit-boxes, name: Deposit Boxes }
+- { id: area/directors-office, name: "Director's Office" }
+- { id: area/interview-room, name: Interview Room }
+- { id: area/it-room, name: IT Room }
+- { id: area/lost-and-found, name: Lost and Found }
+- { id: area/private-chambers, name: Private Chambers }
+- { id: area/security-hub, name: Security Hub }
+- { id: area/stock-market, name: Stock Market }
+- { id: area/teller-ship, name: Teller Ship }
+- { id: area/vip-clients, name: VIP Clients }
+- { id: area/waiting-lounge, name: Waiting Lounge }
+- { id: start/garage, name: Garage (start), summary: "Mastery 17 (game data). In the basement garage by the Loading Bay, as a Bank Robber (wiki). An undercover start: no briefcase in the gear slots." }
+- { id: start/main-entrance, name: Main Entrance (start), summary: "Mastery 1. Walk in through the bank's front door (wiki)." }
+- { id: exit/window, name: Window (exit), summary: "Easter egg exit by the main stairway to the top floor: only after the stock market crash, as Investment Banker or Fired Banker (wiki; HITMAPS)." }
+- { id: exit/armored-car, summary: "The money transport van in the Loading Bay; needs the Money Transport Key (HITMAPS). The nearest exit to the vault." }
+- { id: pickup/deposit-box, name: Deposit Box (pickup), summary: "Agency pickup for a small item in the deposit box room. Mastery 10 (game data)." }
+- { id: pickup/first-floor-janitor-room, summary: "Agency pickup for a large item in a briefcase, in the first floor janitor room. Mastery 6 (game data)." }
+- { id: pickup/vaults-loading-bay, summary: "Agency pickup for a large item in a briefcase, in the basement garage. Mastery 18 (game data; HITMAPS still says 14, the HITMAN 2 level)." }
+- { id: pickup/executive-floor, summary: "Agency pickup for a large item in a briefcase, in the assistant's back room on the top floor. Mastery 16 (game data)." }
+- { id: area/vault, name: Vault (area) }
