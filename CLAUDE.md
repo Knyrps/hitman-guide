@@ -188,7 +188,7 @@ Do this as one "chain" pass (one agent: plan the four added steps as a short ext
 
 ## Exits need every target dead
 
-An exit only works once every target of the mission is dead (he hit this on Santa Fortuna Run 2, 2026-12-19). A run or branch that ends at an exit must have killed all targets before it; a challenge that needs the exit itself (an exit challenge, a rating, "complete the mission") therefore needs all targets dead in that playthrough. Runs that only collect challenges which stay earned without finishing end with "end the mission from the pause menu", not with an exit. Santa Fortuna fixed; an audit of all other units for the same mistake was started the same day.
+An exit only works once every target of the mission is dead (he hit this on Santa Fortuna Run 2, 2026-12-19). A run or branch that ends at an exit must have killed all targets before it; a challenge that needs the exit itself (an exit challenge, a rating, "complete the mission") therefore needs all targets dead in that playthrough. Runs that only collect challenges which stay earned without finishing end with "end the mission from the pause menu", not with an exit. Santa Fortuna fixed; the audit of all other story units the same day found and fixed the mistake in Bangkok Run 4, Sapienza Run 6, Haven Runs 5 and 6, Dubai Run 3 and Dartmoor (whose second primary objective, the case file from the office safe, code 1975, was missing in every run).
 
 ## No coin in a gear slot
 
