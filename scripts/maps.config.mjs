@@ -245,4 +245,8 @@ export default [
     id: 'mendoza-escalations',
     hitmaps: { game: 'hitman3', location: 'mendoza', mission: 'the-farewell', variant: 'Professional' },
   },
+  {
+    id: 'carpathian-mountains',
+    hitmaps: { game: 'hitman3', location: 'carpathian-mountains', mission: 'untouchable', variant: 'Professional' },
+  },
 ];
