@@ -6,6 +6,8 @@ type M = (typeof maps)[number];
 // Only the mission's own challenges: the cross-map tiers (×5, ×12, ...) sit in every list and are left out here.
 const own = (m: M) => m.challenges.filter((c) => !c.crossMap);
 const open = (m: M) => own(m).filter((c) => !m.state.done.includes(c.id)).length;
+// Item and suit unlocks still to be had in a mission: the rewards of its own unfinished challenges.
+const unlocks = (m: M) => own(m).filter((c) => c.reward && !m.state.done.includes(c.id)).map((c) => m.entities.get(c.reward!)?.name ?? c.reward!);
 const groupBy = <T,>(xs: T[], key: (x: T) => string) => [...new Set(xs.map(key))].map((k) => [k, xs.filter((x) => key(x) === k)] as const);
 const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
 const kindLabel: Record<string, string> = { story: 'Story', escalations: 'Escalations', extra: 'Extra mission' };
@@ -21,11 +23,11 @@ const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindL
     <section class="game">
       <h2>{g}</h2>
       <table class="maplist">
-        <thead><tr><th>Mission</th><th>Kind</th><th>Unfinished challenges</th></tr></thead>
+        <thead><tr><th>Mission</th><th>Kind</th><th>Unfinished challenges</th><th>Unlocks left</th></tr></thead>
         {groupBy(inGame, (m) => m.location).map(([, units]) => (
           <tbody class="loc">
             <tr class="lochead">
-              <th colspan="3">
+              <th colspan="4">
                 <span class="locname">{units[0].meta.name}</span>
                 <span class="dim small">{units[0].hasMap && <>Mastery {units[0].state.masteryLevel}/{units[0].meta.maxLevel}
                   {units[0].xpNeeded > 0 && <> · {units[0].xpNeeded.toLocaleString('en')} XP still needed</>}
@@ -37,6 +39,7 @@ const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindL
                 <td><a href={url(`${m.id}/`)}><b>{m.meta.mission}</b></a></td>
                 <td class="dim">{label(m)}</td>
                 <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {own(m).length}</span></> : <span class="dim">all done</span>}</td>
+                <td>{unlocks(m).length ? <><b>{unlocks(m).length}</b> <span class="dim small">{unlocks(m).join(', ')}</span></> : <span class="dim">none</span>}</td>
               </tr>
             ))}
           </tbody>
