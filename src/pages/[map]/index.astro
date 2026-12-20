@@ -198,7 +198,7 @@ const earnBoxes = (ids: string[]) => ids.map((id) =>
     type State = { phase: 'overview' | 'brief' | 'play' | 'debrief' | 'finished'; run: string | null; leg: number; page: number };
     let st: State = { phase: 'overview', run: null, leg: 0, page: 0, ...JSON.parse(localStorage.getItem(key) ?? '{}') };
     const syncBoxes = initProgress(el);
-    const done = () => new Set<string>(JSON.parse(localStorage.getItem(`hg:${mapId}:done`) ?? 'null') ?? baseline);
+    const done = () => new Set<string>([...(JSON.parse(localStorage.getItem(`hg:${mapId}:done`) ?? 'null') ?? []), ...baseline]);
 
     initMap(root).then((mp) => {
       const scope = () => (document.querySelector('input[name=scope]:checked') as HTMLInputElement).value;

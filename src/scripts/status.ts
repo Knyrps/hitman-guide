@@ -13,7 +13,7 @@ async function build() {
   const meta: Meta = await (await fetch(btn!.dataset.meta!)).json();
   const maps: Record<string, unknown> = {};
   for (const [id, m] of Object.entries(meta)) {
-    const done: string[] = read(`hg:${id}:done`) ?? m.baseline;
+    const done: string[] = [...new Set([...(read(`hg:${id}:done`) ?? []), ...m.baseline])];
     const play = read(`hg:${id}:play`);
     const run = m.runs.find((r) => r.id === play?.run);
     const since = done.filter((c) => !m.baseline.includes(c) && m.challenges[c]);

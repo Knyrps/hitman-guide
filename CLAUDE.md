@@ -255,3 +255,7 @@ Game data (GLOBAL/_CLASSICS_CHALLENGES.json): start in a suit and never change; 
 ## Third profile sync, 2026-12-19 23:14 UTC (uploaded 2026-12-20)
 
 Private copy in the scratchpad as before (profile.json is now this one; profile-old-2.json the one before). Compared with the second sync only Santa Fortuna changed: 20 more challenges there, so Three-Headed Serpent is complete except Say Hello to my Little Friend (chain); Back to Basics is done (ICA Sniper Case owned); profile level 388; SASO tier counter 7. Nothing changed on any other map, although he expected several maps to show as completed.
+
+## His status export of 2026-12-20 (pasted in chat) and the baseline merge
+
+The app's "Export status" holds his own ticks. From it: ICA Freeform Training complete, The Final Test complete (20 ticks), Paris The Showstopper complete (17 ticks); entered into player.yaml with a comment that they come from ticks, not from a profile sync; SASO tier counter set to 9. The export also showed challenges "unticked from baseline" on Mumbai, Whittleton and Ambrose: his browser's stored tick list predated later status updates and replaced the baseline. Fixed in code (progress.ts, the play page, status.ts): stored ticks are now merged with the baseline, so what a profile sync marked done always shows as done.

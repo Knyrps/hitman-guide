@@ -3,7 +3,9 @@ export function initProgress(bar: HTMLElement) {
   const key = `hg:${bar.dataset.map}:done`;
   const baseline: string[] = JSON.parse(bar.dataset.baseline ?? '[]');
   const need = +(bar.dataset.need ?? 0);
-  const done = new Set<string>(JSON.parse(localStorage.getItem(key) ?? 'null') ?? baseline);
+  // What the profile says is done stays done: the stored ticks are merged with the baseline, so a status update on the
+  // site is never hidden by an older list in this browser.
+  const done = new Set<string>([...(JSON.parse(localStorage.getItem(key) ?? 'null') ?? []), ...baseline]);
   const boxes = () => [...document.querySelectorAll<HTMLInputElement>('input[data-ch]')];
   const fmt = (n: number) => n.toLocaleString('en');
 
