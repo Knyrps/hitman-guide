@@ -223,13 +223,15 @@ a.ref .ico { opacity: .9; }
 .xpchip { position: absolute; z-index: 700; left: 3.4rem; top: .6rem; background: #000b; padding: .25rem .7rem; border-radius: 99px; font-size: .82rem; }
 
 /* wizard */
-dialog.wiz { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(760px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); box-shadow: 0 30px 80px #000c; }
+dialog.wiz { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(760px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: hidden; box-shadow: 0 30px 80px #000c; }
 dialog.wiz::backdrop { background: #000a; backdrop-filter: blur(2px); }
-.wiz .wpage { display: flex; flex-direction: column; max-height: calc(100vh - 3rem); }
+/* Only the body scrolls. The dialog itself must not: its border made it two pixels taller than its page, which gave a
+   second, nearly full-height scrollbar on top of the real one. */
+.wiz .wpage { display: flex; flex-direction: column; max-height: calc(100vh - 3rem - 2px); }
 .wiz .whead { padding: 1rem 1.3rem .7rem; border-bottom: 1px solid var(--line); }
 .wiz .whead .kicker { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .wiz .whead h2 { margin: .15rem 0 0; font-size: 1.4rem; }
-.wiz .wbody { padding: 1rem 1.3rem; overflow: auto; }
+.wiz .wbody { padding: 1rem 1.3rem; overflow: auto; min-height: 0; }
 .wiz .wfoot { display: flex; gap: .6rem; justify-content: space-between; align-items: center; padding: .8rem 1.3rem; border-top: 1px solid var(--line); }
 .wiz .dots { display: flex; gap: .35rem; }
 .wiz .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
