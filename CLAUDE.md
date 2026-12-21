@@ -308,3 +308,11 @@ A player who has done part of a mission should only be shown what is left. Saves
 ## Fixed saves are only for saves that are loaded (his decision, 2026-12-21)
 
 Slots 1 to 3 hold only saves a step loads with `load:`. A fallback in case a step goes wrong is a quick save (`quicksave: true` or `quicksave: "when or why"`), and its text says "load the quick save". The one exception is `kind: checkpoint` on a save that a step's text sends the player back to long after it was made. The build fails on any other fixed save nothing loads. Never write a slot number for a fallback.
+
+## Steps stay short; background is folded (his decision, 2026-12-21)
+
+His words: "viel zu viel Wall of Text in manchen Schritten". `text` holds only what to do, about three sentences. When the game counts something, why this way, what a source says: `note` (Play folds it behind an "i" chip, hover or click). Unknowns and fallbacks: `unverified` (yellow chip). Rule in `data/README.md`, "What goes where in a step". 240 of 2,262 existing step texts are over 400 characters; the from-zero rewrite shortens them location by location.
+
+## From-zero walkthroughs: progress (branch `walkthroughs`)
+
+ICA Facility done 2026-12-21 (reports in the session scratchpad only). Method per location: independent planner and drafter (Opus), then an attacker, then a validator that fixes; the lead settles differences. Next in story order: Paris. Known gaps: `scripts/import-hitmaps.mjs` has a syntax error (MEDIA declared twice), and `data/profiles/valentin.yaml` has no entry for the new unit `ica-facility-einarsson-inception` (that session may not edit his profile).
