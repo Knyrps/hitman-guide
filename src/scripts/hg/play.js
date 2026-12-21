@@ -599,6 +599,11 @@ import { prune } from '../../lib/prune.mjs';
     const i = st.leg, l = r.legs[i], d = done();
     $('stepno').textContent = `Step ${i + 1} / ${r.legs.length}`;
     $('evt').innerHTML = events(l).map((e) => evHtml(e)).join('');
+    // When exactly to save or load: behind the save bar (hover, or a click to keep it open), not in the step's text.
+    const ev = $('evt'); evtPin = false; evtPop.hidden = true;
+    ev.classList.toggle('hasinfo', !!l.evt?.html);
+    if (l.evt?.html) { ev.insertAdjacentHTML('beforeend', '<span class="fi" aria-hidden="true">i</span>'); evtPop.innerHTML = `${l.evt.kind === 'load' ? 'Load' : 'Save'} ${l.evt.html}`; }
+    ev.title = l.evt?.html ? 'When to save: hover, or click to keep it open' : '';
     const hp = headPlace(l, i);
     $('fromto').innerHTML = HG.arrows(hp.ft);
     const way = wayOf(l), alt = variantOf(l), cover = coveredBy(r).get(l.key);
@@ -632,7 +637,6 @@ import { prune } from '../../lib/prune.mjs';
     if (l.requires?.length) body.push(`<div class="callout"><span class="k">Needs</span>${l.requires.map((q) => `${reqText(q)}${metReq(q) ? '' : ' <span class="tag warn">missing</span>'}`).join(', ')}</div>`);
     const text = way ? way.text : l.text;
     if (text) body.push(`<p class="instr">${boldFirst(text)}</p>`);
-    if (l.evt?.html) body.push(`<div class="evtline">${l.evt.kind === 'load' ? 'Load' : 'Save'} ${l.evt.html}</div>`);
     // Background (when the game counts it, why this way) and unverified parts are folded behind a chip each, so the
     // step shows only what to do. Hover peeks, a click keeps it open.
     const folds = [];
@@ -648,8 +652,12 @@ import { prune } from '../../lib/prune.mjs';
     // Ticks: sized to this step (0 to 3 rows, more scroll inside); absent when the step pops nothing.
     const pops = $('pops');
     pops.hidden = !l.earns.length;
-    pops.style.setProperty('--rows', Math.min(3, l.earns.length));
-    pops.innerHTML = l.earns.length ? `<h3>Should pop here · tick when it does <kbd>T</kbd></h3>${l.earns.map((c) => tickRow(c, d)).join('')}<div class="popsmore" hidden></div>` : '';
+    // On a wide screen every row is shown: what should pop must never hide behind a scroll (twelve is only a guard).
+    // On a phone the block is pinned over the text, so it stays at three rows with the "+n more" cue.
+    pops.style.setProperty('--rows', Math.min(innerWidth < 768 ? 3 : 12, l.earns.length));
+    pops.innerHTML = l.earns.length ? `<h3>Should pop here · <kbd>T</kbd> tick <kbd>S</kbd> skip</h3>${l.earns.map((c) => tickRow(c, d)).join('')}<div class="popsmore" hidden></div>` : '';
+    if (tickAt !== l.key) { tickAt = l.key; tickCur = null; }
+    markTickCur();
     pops.scrollTop = 0; popsCue();
     // Coming up: always the next three steps; a save, load or level change before a step shows as a chip in its row.
     const items = [];
@@ -690,6 +698,12 @@ import { prune } from '../../lib/prune.mjs';
   $('dbody').addEventListener('mouseover', (e) => { const d = e.target.closest('details.fold'); if (canHover && d && !d.open) { d.classList.add('peek'); d.open = true; } });
   $('dbody').addEventListener('mouseout', (e) => { const d = e.target.closest('details.fold'); if (d && d.classList.contains('peek') && !d.contains(e.relatedTarget)) { d.open = false; d.classList.remove('peek'); } });
   $('dbody').addEventListener('click', (e) => { const sm = e.target.closest('details.fold > summary'); if (!sm) return; const d = sm.parentElement; if (d.classList.contains('peek')) { e.preventDefault(); d.classList.remove('peek'); } });
+  const evtPop = Object.assign(document.createElement('div'), { id: 'evtpop', hidden: true }); detail.append(evtPop);
+  let evtPin = false;
+  const evtShow = (on) => { if (!$('evt').classList.contains('hasinfo')) return; evtPop.style.top = `${$('evt').getBoundingClientRect().bottom - detail.getBoundingClientRect().top + detail.scrollTop + 4}px`; evtPop.hidden = !on; };
+  $('evt').addEventListener('mouseenter', () => evtShow(true));
+  $('evt').addEventListener('mouseleave', () => { if (!evtPin) evtShow(false); });
+  $('evt').addEventListener('click', () => { evtPin = !evtPin; evtShow(evtPin); });
   $('unvline').addEventListener('click', () => {
     const f = $('unvfull'); if (!f) return;
     f.classList.remove('peek'); f.open = true;
@@ -734,21 +748,42 @@ import { prune } from '../../lib/prune.mjs';
   }
   function afterTicks() {
     const r = run(); if (!r) return;
-    if (st.phase === 'play') { buildList(r); markList(r, false); runStrip(r); }
+    if (st.phase === 'play') { buildList(r); markList(r, false); runStrip(r); markTickCur(); }
     else if (st.phase === 'debrief') renderPage();
     HG.wikiIcons(play);
   }
   window.addEventListener('hg:ticks', (e) => { if (e.detail === unit) refreshTicks(); });
+  // Tick cursor: one row of the step is marked. T ticks it and moves on to the next open row; S skips it without
+  // ticking. So "the first and the third popped" is T, S, T. Works the same from the remote control.
+  let tickCur = null, tickAt = null;
+  const stepEarns = () => { const r = run(); return r && st.phase === 'play' ? r.legs[st.leg].earns : []; };
+  function markTickCur() {
+    const earns = stepEarns(), d = done();
+    if (!earns.includes(tickCur)) tickCur = earns.find((x) => !d.has(x)) ?? null;
+    document.querySelectorAll('#pops .tick').forEach((row) => { const on = row.querySelector('input')?.dataset.ch === tickCur; row.classList.toggle('sel', on); if (on) row.scrollIntoView({ block: 'nearest' }); });
+    popsCue?.();
+  }
+  // The next row after the marked one (wrapping): any row when skipping, the next open one after a tick.
+  function tickMove(openOnly) {
+    const earns = stepEarns(), d = done(), n = earns.length; if (!n) return;
+    const from = Math.max(0, earns.indexOf(tickCur));
+    for (let k = 1; k <= n; k++) { const c = earns[(from + k) % n]; if (!openOnly || !d.has(c)) { tickCur = c; return; } }
+    tickCur = openOnly ? null : tickCur;
+  }
+  function tickSkip() { if (!stepEarns().length) return; tickMove(false); markTickCur(); }
   function tickFirst() {
     const r = run(); if (!r || st.phase !== 'play') return;
-    const c = r.legs[st.leg].earns.find((x) => !done().has(x));
+    markTickCur();
+    // On a row that is already ticked (reached with S), T takes the tick back.
+    if (tickCur && done().has(tickCur) && r.legs[st.leg].earns.includes(tickCur)) { setTick(tickCur, false); refreshTicks(); tickToast(tickCur, false); return; }
+    const c = tickCur && !done().has(tickCur) ? tickCur : r.legs[st.leg].earns.find((x) => !done().has(x));
     if (!c) {
       // Keep the Undo of the ticks just made; only say that nothing else is left.
       if (undoT.list.length && Date.now() - undoT.at <= 4000) { undoT.at = Date.now(); toast(`${undoT.list.length > 1 ? `${undoT.list.length} ticked` : `Ticked: ${chName(undoT.list[0][0])}`} · nothing else here`, undoAll); }
       else toast('Nothing left to tick at this step');
       return;
     }
-    setTick(c, true); refreshTicks();
+    tickCur = c; setTick(c, true); tickMove(true); refreshTicks();
     tickToast(c, true);
   }
 
@@ -1033,7 +1068,7 @@ import { prune } from '../../lib/prune.mjs';
   document.addEventListener('pointerdown', (e) => { if (list.classList.contains('open') && !list.contains(e.target) && !e.target.closest('[data-act=list], #tsteps')) closeList(); });
 
   // ---------- keys (never scroll the page; inactive while typing or with a modifier) ----------
-  HG.keys = [['→ N', 'Next step'], ['← P', 'Previous step'], ['1 2 3 4 5', 'Jump to the step that makes that slot\'s save'], ['T', 'Tick the first open challenge of the step (Undo in the toast)'],
+  HG.keys = [['→ N', 'Next step'], ['← P', 'Previous step'], ['1 2 3 4 5', 'Jump to the step that makes that slot\'s save'], ['S', 'Skip the marked challenge without ticking it (first and third popped: T, S, T)'], ['T', 'Tick the marked challenge of the step, then mark the next open one (Undo in the toast)'],
     ['[ ]', 'Floor down / up'], ['L', 'Step list'], ['M', 'Map (phone)'], ['O', 'Overview'], ['B', 'Briefing, and back to the step'], ['/', 'Switch mission'], ['?', 'This list'], ['Esc', 'Close']];
   // Remote control (opt-in: More, Settings): a helper on this computer passes on desktop hotkeys, so Next, Back and
   // Tick work while the game has the focus. ?remote=1 in the address switches it on too, ?remote=0 off.
@@ -1043,7 +1078,7 @@ import { prune } from '../../lib/prune.mjs';
   const remoteConnect = () => {
     remoteEs?.close(); remoteEs = null;
     const r = HG.remote(); if (!r.on) return;
-    const keys = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't' };
+    const keys = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't', skip: 's' };
     remoteEs = new EventSource(`http://127.0.0.1:${r.port}/events`);
     remoteEs.onmessage = (e) => { if (keys[e.data]) document.dispatchEvent(new KeyboardEvent('keydown', { key: keys[e.data], bubbles: true })); };
   };
@@ -1074,6 +1109,7 @@ import { prune } from '../../lib/prune.mjs';
         if (!e.target.closest?.('.dbody, .steps, .page, .pops, textarea, select')) handled(); break;
       case '1': case '2': case '3': case '4': case '5': if (r && st.phase === 'play') { handled(); slotJump(+k, r); } break;
       case 't': case 'T': handled(); tickFirst(); break;
+      case 's': case 'S': if (stepEarns().length) { handled(); tickSkip(); } break;
       case '[': handled(); mp?.floorStep(-1); break;
       case ']': handled(); mp?.floorStep(1); break;
       case 'l': case 'L': if (st.phase === 'play') { handled(); toggleList(); } break;

@@ -315,8 +315,16 @@ His words: "viel zu viel Wall of Text in manchen Schritten". `text` holds only w
 
 ## From-zero walkthroughs: progress (branch `walkthroughs`)
 
-ICA Facility and Paris done 2026-12-21 (reports in the session scratchpad only). Method per location: independent planner and drafter (Opus), then an attacker, then a validator that fixes; the lead settles differences. Next in story order: Sapienza. Known gaps: `scripts/import-hitmaps.mjs` has a syntax error (MEDIA declared twice), and `data/profiles/valentin.yaml` has no entry for the new unit `ica-facility-einarsson-inception` (that session may not edit his profile).
+ICA Facility, Paris and Sapienza done 2026-12-21 (reports in the session scratchpad only). Method per location: independent planner and drafter (Opus), then an attacker, then a validator that fixes; the lead settles differences. Next in story order: Marrakesh. The Author (Sapienza) opens only after The Source (Bangkok); its guide assumes ICA, Paris, Sapienza, Marrakesh and Bangkok at mastery 20. Known gaps: `scripts/import-hitmaps.mjs` has a syntax error (MEDIA declared twice), and `data/profiles/valentin.yaml` has no entry for the new unit `ica-facility-einarsson-inception` (that session may not edit his profile).
 
 ## Loadout tiles and item pictures (his decisions, 2026-12-21; on `main` and `walkthroughs`)
 
 Loadout tiles follow the game's planning screen: start, smuggled item, gear 1 on top; suit (labelled "Starting disguise" for a disguise start), concealed weapon, gear 2 below. What is packed in a briefcase is `loadout.inCase`; Play shows it in the corner of the case's tile (he rejected a tile split in two halves). His screenshot of the planning screen shows the case's content in a slot of its OWN next to the case, with gear 2 still free: the old rule "a rifle in a gear slot needs the briefcase in the other" is therefore doubtful; ask him before changing the 14 runs that follow it. Item and unlock pictures come from the wiki import; people, outfits and places keep their separately checked pictures (never bulk-import those). He allowed these UI fixes directly on `main`; walkthrough content still stays off `main`.
+
+## Play page decisions of 2026-12-21 (on `main` and `walkthroughs`)
+
+- A step shows only what to do. Notes and unverified parts are folded chips; "when to save" opens from the save bar. He found the open blocks "TMI, too cluttered".
+- Every tick row is visible on a wide screen (he missed The Classics behind "+3 more · scroll" and took it for missing data). On the phone the pinned block stays at three rows.
+- Tick cursor: T ticks the marked row and moves on, S skips it. Remote control (More, Settings, with a port) reaches the same keys through `extras/hotkeys/helper.py` (/next /back /tick /skip); he uses Firefox and niri, so the Chrome extension is not for him.
+- App changes that need no content change may go straight to `main` (his word, twice); walkthrough content stays on `walkthroughs`. On `main` the "fixed save must be loaded" rule is switched off, because its guides still break it.
+- Known red check on the phone: P1, one hover card over its own link (the pinned tick block covers the link the test taps). Not solved.

@@ -1,42 +1,60 @@
-# Route for the bonus mission "The Icon" (Sapienza). Nobody has played it for this guide. Built on 2026-12-18 from the synced
-# profile (all 21 challenges open), the game's challenge definitions as kept by the Peacock project, the Hitman wiki, HITMAPS
-# node notes and one written guide (ludo.guide parts 137 to 142, machine-condensed, one author).
+# Route for the bonus mission "The Icon" (Sapienza), rewritten on 2026-12-21 as a from-zero walkthrough: a new player who has
+# finished the ICA Facility, Paris and World of Tomorrow with these guides (Sapienza mastery 20, nothing done here). Order on
+# Sapienza: World of Tomorrow, then The Icon and Landslide, then the escalations; The Author opens only after The Source. Nobody has played it for this guide. Sources: the game's challenge definitions as kept by the Peacock project, the
+# Hitman wiki, HITMAPS node notes and one written guide (ludo.guide parts 137 to 142, machine-condensed, one author).
+# - Location XP: 39,000 here; Sapienza mastery is already 20, so no run depends on a level.
+# - Classics tiers (x5, x12, x17): they count ratings from every map in the order you play them, so they are only `towards`.
 # Planning notes:
 # - The game data counts Versatile Assassin across playthroughs (scope "hit"); the five kill types can come from different runs.
 # - Time to Meet the Fans fires when the shoot is stopped at the light rack; the guide shoots the rack from the back office window.
 # - The four outfits of Chameleon here: Kitchen Assistant, Movie Crew, SFX Crew, Security (game data and HITMAPS).
 intro: >-
-  All 21 challenges of this bonus mission are open: 39,000 XP in two runs. Run 1 is the suit-only rating on the published
-  gas lamp route, which also pays the accident kill and stopping the shoot. Run 2 is the final sweep: all four outfits, the
-  keys and the trigger, then the teeth, the pyrotechnics and four kills at the toilet behind the [[area/town-hall|town hall]] on branches, and
-  the fuel swap with his own car as the exit last. Location mastery is already 20. Skipped: the Elusive Target on this map
-  (time-limited).
+  A bonus mission on the film set in the town: twenty-one challenges, 39,000 XP, in two runs. Play it after World of
+  Tomorrow, together with Landslide, and before the escalations: you then own the remote noise maker of Sapienza mastery 10
+  and a lethal poison from Paris. Run 1 is the classic
+  rating in your suit on the published gas lamp route, which also pays the accident kill and stopping the shoot. Run 2 is the
+  final sweep: all four outfits, the keys and the trigger, then the teeth, the pyrotechnics and four kills at the toilet
+  behind the [[area/town-hall|town hall]] on branches, and the fuel swap with his own car as the exit last. Nothing is left
+  out; the Elusive Target on this map is time-limited and not planned.
 rules:
   - "Kill and feat challenges pop on the spot and stay earned after a load or a quit. Run 1's ratings need the mission end; so does the exit in [[exit/boscos-car|Bosco's car]]."
   - "Cameras: three, all at the [[area/town-hall|town hall]]; one recorder, in the secondary office at the top of the tower."
   - "You own no wrench or screwdriver. A screwdriver lies on the table by the [[area/town-hall-tower|town hall tower]] door."
+blocks: true
 runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: "no", cameras: "Stay out of the three [[area/town-hall|town hall]] cameras.", clothes: "no", weapon: "pistol for the light rack, a window and the lamp", exit: "[[exit/town-gate]]", alive: "the guard by the lamp, who must be lured away before it blows" }
+    ruleset: "Silent Assassin, Suit Only"
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: { is: forbidden, say: "No body may be found but his: the lamp is an accident" }
+      cameras: { is: forbidden, say: "Stay out of the three [[area/town-hall|town hall]] cameras" }
+      clothes: { is: forbidden }
+      weapon: "the pistol for the light rack, a window and the lamp"
+      exit: "[[exit/town-gate]]"
+      alive:
+        - { who: "Everyone but [[target/dino-bosco|Bosco]]: the guard by the lamp must be lured away before it blows" }
+        - { who: "[[target/dino-bosco|Bosco]], until the lamp", until: lamp }
     goal: "From the back office of the [[area/town-hall|town hall]]: a shot on the light rack stops the shoot, [[target/dino-bosco|Bosco]] walks to the autograph booth, and two shots on the gas lamp beside it kill him in an accident. That pays [[challenge/critically-acclaimed]], [[challenge/mission-story-time-to-meet-the-fans]], [[challenge/the-thespian]] and [[challenge/someone-could-hurt-themselves]] with the three ratings."
     rules:
       - "Never change clothes. Kill nobody but him: the guard by the lamp would die in the blast."
       - "Camera check: the route goes up the outside pipe and through the back office and the reception, not the tower stairs where one camera hangs. The guide lists No Evidence for this route without touching the recorder, so it is left alone."
     loadout:
       start: start/city-gates
-      suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/ica-remote-audio-distraction, item/lockpick-mk-iii]
+      suit: "47's Signature Suit or the Tuxedo"
+      pistol: gear/silenced-pistol
+      gear: [gear/audio-distraction, gear/lockpick]
       smuggle: null
       notes:
-        - "The noise maker is thrown out of the window to the guard by the lamp: he picks it up and carries it away."
+        - "The noise maker (Sapienza mastery 10) is thrown out of the window to the guard by the lamp: he picks it up and carries it away."
         - "The lockpick is a spare for the [[area/town-hall|town hall]] doors; the route climbs and needs none."
     legs:
       - id: start
         at: start/city-gates
         do: Up the pipe into the back office
+        warn: [trespassing, unseen]
         text: "Go to the back door of the [[area/town-hall]] on its east side. Climb the pipe there, follow the ledge and get in through the bathroom window of the back office. Go to its open window."
         sources: [sapienza-ludo-138, sapienza-ludo-139]
       - id: rack
@@ -44,7 +62,7 @@ runs:
         do: Shoot the light rack
         earns: [mission-story-time-to-meet-the-fans]
         text: "Watch the set. When [[target/dino-bosco|Bosco]] has complained about a take and stands west of the green monster, shoot the [[object/generator-rack]]. The shoot stops."
-        unverified: "The game's challenge fires on an event named TurnOffGenerator; HITMAPS says the light rack completes it, ludo 139 shoots the rack, but no source states that a shot counts like tampering. If the popup does not come, Run 2's override step turns off the [[object/generator]] and should pay it."
+        note: "ludo.guide part 139 shoots it from here and lists [[challenge/mission-story-time-to-meet-the-fans]] as completed with this shot; HITMAPS: the rack completes it."
         sources: [sapienza-ludo-139, sapienza-hitmaps-icon, sapienza-peacock]
       - id: reception
         do: To the reception and break the window
@@ -54,13 +72,16 @@ runs:
       - id: lure
         quicksave: true
         do: Throw the noise maker to the lamp guard
-        text: "When [[target/dino-bosco|Bosco]] stops in the cafe and then moves to the booth, step back from the container, aim at the tree and throw the [[item/ica-remote-audio-distraction]] out near the guard. He picks it up and walks off with it."
+        warn: [unseen]
+        text: "When [[target/dino-bosco|Bosco]] stops in the cafe and then moves to the booth, step back from the container, aim at the tree and throw your [[gear/audio-distraction]] out near the guard. He picks it up and walks off with it."
         unverified: "One written route only. If he does not take it, trigger it so he comes to look, and load the quick save if he stays near the lamp: his death fails the rating."
         sources: [sapienza-ludo-139]
       - id: lamp
         aim: "object/gas-heater-lamp#0"
         do: Shoot the gas lamp at the booth
         earns: [critically-acclaimed, the-thespian, someone-could-hurt-themselves]
+        towards: [versatile-assassin]
+        warn: [timed]
         text: "Back to the short hallway at the main office door. From its window you see the back of the booth and the [[object/gas-heater-lamp]]. When he sits in his chair at the booth, shoot the base of the lamp twice. (HITMAPS marks this lamp, the one beside his bottle, as the one for [[challenge/critically-acclaimed]].)"
         note: "An accident kill (ludo.guide lists [[challenge/someone-could-hurt-themselves]] for it): his body may be found without costing the rating."
         sources: [sapienza-ludo-139, sapienza-ludo-138, sapienza-hitmaps-icon, sapienza-peacock]
@@ -68,13 +89,24 @@ runs:
         at: exit/town-gate
         do: Down the pipe and out through the town gate
         earns: [silent-assassin, silent-assassin-suit-only, suit-only]
-        text: "Back through the bathroom window, down the pipe and north to the [[exit/town-gate]]."
-        sources: [sapienza-ludo-139, sapienza-peacock]
+        towards: [saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
+        text: "Back through the bathroom window, down the pipe and north to the [[exit/town-gate]]. The three ratings pop at the mission end."
+        sources: [sapienza-ludo-139, sapienza-peacock, sapienza-peacock-tiers]
 
   - id: run-2
     title: "Run 2: Final sweep"
-    scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/boscos-car]]", alive: "[[target/dino-bosco|Bosco]] until the branch kills" }
+    scope: all
+    ruleset: none
+    status:
+      kills: { is: allowed }
+      seen: { is: allowed }
+      bodies: { is: allowed }
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: { is: allowed }
+      exit: "[[exit/boscos-car]]"
+      alive:
+        - { who: "[[target/dino-bosco|Bosco]] on the main line, until the fuel takes him", until: inferno }
     goal: "Four outfits, the keys and the trigger, the teeth and the pyrotechnics overridden: then from one save his death in the monster's teeth, in the pyrotechnics, and four ways at the toilet behind the [[area/town-hall|town hall]]. The main line swaps the fuel and leaves in his own car."
     rules:
       - "Nothing is rated. Being seen costs nothing but time."
@@ -82,28 +114,30 @@ runs:
       - "[[challenge/versatile-assassin]] needs all five kill types; Run 1 gave the accident, this run the other four. The game keeps the earlier ones across playthroughs."
     loadout:
       start: start/city-gates
-      suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/fiber-wire, item/ica-remote-audio-distraction]
-      smuggle: "[[item/lethal-poison-vial]] at the [[pickup/cafe-basement]] agency pickup"
+      suit: "47's Signature Suit or the Tuxedo"
+      pistol: gear/silenced-pistol
+      gear: [gear/fiber-wire, gear/audio-distraction]
+      smuggle: "[[gear/lethal-poison]] at the [[pickup/cafe-basement]] agency pickup"
       notes:
-        - "The wire is for [[challenge/piano-man]]. The noise maker lures the guard away from his trailer (written route). The vial is for [[challenge/tasteless-traceless]]; emetic rat poison lies in the basement."
+        - "The wire is for [[challenge/piano-man]]. The noise maker lures the guard away from his trailer (written route). The lethal dose, your Lethal Poison Vial from Paris, is for [[challenge/tasteless-traceless]]; rat poison lies in the basement."
         - "The written route takes a lockpick but uses none; it stays home for the noise maker."
     saves:
-      - { id: hub, name: HUB, kind: hard, captures: "All four outfits worn once, [[disguise/sfx-crew]] on. You carry his car keys, the fuel case key, the [[item/pyrotechnics-trigger]], a screwdriver, the high octane fuel and at least one spare dose of [[item/emetic-rat-poison]] (the booth branches need it). Pyrotechnics overridden, the teeth sabotaged, the fuel not yet swapped." }
-      - { id: booth, name: BOOTH, kind: save, captures: "In the [[disguise/kitchen-assistant]] outfit by his bottle at the autograph booth, the shoot stopped, [[target/dino-bosco|Bosco]] on his way, rat poison and the lethal vial in your pocket." }
+      - { id: hub, name: HUB, kind: save, captures: "All four outfits worn once, [[disguise/sfx-crew]] on. You carry his car keys, the fuel case key, the [[item/pyrotechnics-trigger]], a screwdriver, the high octane fuel and at least one spare dose of [[item/emetic-rat-poison]] (the booth branches need it). Pyrotechnics overridden, the teeth sabotaged, the fuel not yet swapped." }
+      - { id: booth, name: BOOTH, kind: save, captures: "In the [[disguise/kitchen-assistant]] outfit by his bottle at the autograph booth, the shoot stopped, [[target/dino-bosco|Bosco]] on his way, rat poison and your lethal dose in your pocket." }
     legs:
       - id: basement
         at: pickup/cafe-basement
         marks: ["pickup/cafe-basement", "disguise/kitchen-assistant"]
         do: Basement, catering van, rat poison
-        text: "Take the vial at the [[pickup/cafe-basement]] and the [[item/emetic-rat-poison]] there. Put on the [[disguise/kitchen-assistant]] outfit from the white catering van north of the [[area/town-hall]], then your suit again."
+        towards: [chameleon]
+        text: "Take your lethal dose at the [[pickup/cafe-basement]] and the [[item/emetic-rat-poison]] there. Put on the [[disguise/kitchen-assistant]] outfit from the white catering van north of the [[area/town-hall]], then your suit again."
         sources: [sapienza-ludo-141, sapienza-ludo-137, sapienza-hitmaps-icon]
       - id: office
         at: object/destroy-evidence
         do: Recorder and two outfits in the secondary office
         quicksave: true
-        text: "Up the [[area/town-hall-tower]] to the secondary office. Destroy the recorder. Throw the [[item/fire-extinguisher]] at the door to the [[area/hippies-apartment]] to bring the crew man and the guard down one at a time; shoot each with the silenced pistol and leave them. Put on the [[disguise/movie-crew]] outfit, then the [[disguise/security]] one."
+        towards: [chameleon]
+        text: "Up the [[area/town-hall-tower]] to the secondary office. Destroy the recorder. Throw the [[item/fire-extinguisher]] at the door to the [[area/hippies-apartment]] to bring the crew man and the guard down one at a time; shoot each with your [[gear/silenced-pistol]] and leave them. Put on the [[disguise/movie-crew]] outfit, then the [[disguise/security]] one."
         sources: [sapienza-ludo-140, sapienza-ludo-137]
       - id: fuel-key
         at: item/fuel-case-key
@@ -122,7 +156,7 @@ runs:
         at: item/boscos-car-key
         do: His car keys from the trailer
         quicksave: true
-        text: "When he leaves his trailer, climb its ladder and drop through the hatch in the middle. Take the [[item/boscos-car-key]], drop the noise maker at the north end, hide behind the wall at the south end and trigger it: the guard takes it away to the weapons box in the restrooms. Leave when he is gone."
+        text: "When he leaves his trailer, climb its ladder and drop through the hatch in the middle. Take the [[item/boscos-car-key]], put the noise maker down at the north end, hide behind the wall at the south end and trigger it: the guard takes it away to the weapons box in the restrooms. Leave when he is gone."
         sources: [sapienza-ludo-140, sapienza-hitmaps-icon]
       - id: trigger
         at: item/pyrotechnics-trigger
@@ -150,13 +184,13 @@ runs:
         text: "Out of the west door of the [[area/ceramic-shop]], listen to the two SFX men talk about the fuel, then open the case with the key and take the [[item/high-octane-fuel]]."
         sources: [sapienza-ludo-140, sapienza-hitmaps-icon]
       - id: hub-save
-        do: "Save to slot 1 (HUB)"
+        do: "Save (HUB)"
         save: hub
       - id: mega-byte
         at: object/air-ramp
         do: "Branch: the springboard into the teeth"
         earns: [mega-byte]
-        text: "Go to the [[object/air-ramp]] controls under the west side of the red monster, past the guards. When he yells action, use them and walk south. He is thrown into the teeth. Watch the popup, then load slot 1."
+        text: "Go to the [[object/air-ramp]] controls under the west side of the red monster, past the guards. When he yells action, use them and walk south. He is thrown into the teeth. Watch the popup, then load [[save/hub]]."
         note: "Used at the wrong moment, someone comes to switch them off."
         sources: [sapienza-ludo-140, sapienza-hitmaps-icon, sapienza-peacock]
       - id: pyro
@@ -164,24 +198,26 @@ runs:
         at: object/pyrotechnics-controls
         do: "Branch: blow the pyrotechnics as he jumps"
         earns: [performance-of-a-lifetime]
-        text: "Near the panel area, look west at the black springboard by the red monster. When he begins his run, press the [[item/pyrotechnics-trigger]] as he reaches the springboard. If you miss, it recharges in about twenty seconds. Watch the popup, then load slot 1."
+        text: "Load [[save/hub]]. Near the panel area, watch the black springboard west by the red monster. When he begins his run, press the [[item/pyrotechnics-trigger]] as he reaches it. Watch the popup, then load [[save/hub]]."
+        note: "If you miss, the trigger recharges in about twenty seconds (ludo.guide part 141)."
         sources: [sapienza-ludo-141, sapienza-hitmaps-icon, sapienza-peacock]
       - id: booth-prep
         load: hub
         at: object/generator-rack
         do: Stop the shoot and go to his bottle
-        text: "Put the [[disguise/kitchen-assistant|kitchen]] outfit back on where you left it by the van. From the back office window shoot the [[object/generator-rack]] when he complains about a take, then run round behind the autograph booth to his bottle; do not cut through the booth area."
+        text: "Load [[save/hub]]. Put the [[disguise/kitchen-assistant|kitchen]] outfit back on where you left it by the van. From the back office window shoot the [[object/generator-rack]] when he complains about a take, then run round behind the autograph booth to his bottle; do not cut through the booth area."
         sources: [sapienza-ludo-142, sapienza-hitmaps-icon]
       - id: booth-save
         at: "object/water-bottle#0"
-        do: "Save to slot 2 (BOOTH)"
+        do: "Save (BOOTH)"
         save: booth
         text: "When he enters the [[area/ice-cream-shop]]."
       - id: headshot
         at: "object/water-bottle#0"
         do: "Branch: rat poison, then a shot in the head"
         earns: [straight-shot]
-        text: "Rat poison into his bottle. Wait by the toilet cabin in the alley behind the [[area/town-hall|town hall]]. When he comes sick, shoot him once in the head with the silenced pistol where he stands. Watch the popup, then load slot 2."
+        towards: [versatile-assassin]
+        text: "Rat poison into his bottle. Wait by the toilet cabin in the alley behind the [[area/town-hall|town hall]]. When he comes sick, shoot him once in the head with your pistol where he stands. Watch the popup, then load [[save/booth]]."
         note: "The alley is busy; the written route clears it first with coins and the weapons box. Here nothing is rated and you load right after, so witnesses do not matter."
         sources: [sapienza-ludo-142, sapienza-ludo-141]
       - id: drown
@@ -189,32 +225,34 @@ runs:
         at: "object/water-bottle#0"
         do: "Branch: rat poison, then drown him"
         earns: [hold-my-hair]
-        text: "Same poison, same toilet: drown him while he throws up. Watch the popup, then load slot 2."
+        towards: [versatile-assassin]
+        text: "Load [[save/booth]]. Same poison, same toilet: drown him while he throws up. Watch the popup, then load [[save/booth]]."
         sources: [sapienza-ludo-142]
       - id: wire
         load: booth
         at: "object/water-bottle#0"
         do: "Branch: rat poison, then the wire"
         earns: [piano-man]
-        text: "Same again, this time the [[item/fiber-wire]]. Watch the popup, then load slot 2."
+        towards: [versatile-assassin]
+        text: "Load [[save/booth]]. Same again, this time the [[gear/fiber-wire]]. Watch the popup, then load [[save/booth]]."
         sources: [sapienza-ludo-142]
       - id: lethal
         load: booth
         at: "object/water-bottle#0"
-        do: "Branch: the lethal vial in his bottle"
+        do: "Branch: the lethal dose in his bottle"
         earns: [tasteless-traceless, versatile-assassin]
-        text: "The [[item/lethal-poison-vial]] into his bottle; he drinks and dies. [[challenge/versatile-assassin]] pops with it. Watch the popups, then load slot 1."
+        text: "Load [[save/booth]]. Your [[gear/lethal-poison]] into his bottle; he drinks and dies. [[challenge/versatile-assassin]] pops with it. Watch the popups, then load [[save/hub]]."
         sources: [sapienza-ludo-142, sapienza-peacock]
       - id: swap
         load: hub
         at: object/refueling-station
         do: Swap the fuel
         earns: [mission-story-light-my-fire]
-        text: "Main line. In the SFX outfit, put the [[item/high-octane-fuel]] into the green monster at the [[object/refueling-station]]."
+        text: "Load [[save/hub]]. Main line. In the SFX outfit, put the [[item/high-octane-fuel]] into the green monster at the [[object/refueling-station]]."
         sources: [sapienza-ludo-140, sapienza-hitmaps-icon]
       - id: inferno
         at: exit/boscos-car
         do: Wait at his car for the next take
         earns: [dinos-inferno, car-chase]
-        text: "Walk to his car and wait. On his next run the green monster throws a huge flame and he burns. Get in and drive off."
+        text: "Walk to his car and wait. On his next run the green monster throws a huge flame and he burns. Get in and drive off; both pop at the mission end."
         sources: [sapienza-ludo-140, sapienza-hitmaps-icon, sapienza-peacock]
