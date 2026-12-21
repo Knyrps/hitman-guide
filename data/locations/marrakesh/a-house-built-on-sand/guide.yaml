@@ -48,8 +48,7 @@ runs:
         - "Coins for the Antiques Shop woman and for [[target/kong-tuo-kwang|Kong]]. The written route took a crowbar from a shop; yours opens the exit door and saves the detour."
         - "The rifle only shoots the sign. It is the published route's choice; the pickup is on the West Bazaar rooftops, where you shoot from."
     saves:
-      - { id: invitation, name: INVITATION, kind: hard, captures: "In your suit in front of the [[area/sisha-caf-courtyard|Courtyard Club]] with the [[npc/nimr-arif-bahar|landlord]]'s invitation, the [[npc/nimr-arif-bahar|landlord]] and the shop woman asleep in the shop's container, nobody has seen you, both targets alive." }
-      - { id: sign, name: SIGN, kind: save, captures: "On the West Bazaar rooftops with the rifle out, [[target/kong-tuo-kwang|Kong]] drowned and hidden in the restroom, nobody has seen you, [[target/matthieu-mendola|Mendola]] still walking." }
+      - { id: sign, name: SIGN, kind: checkpoint, captures: "On the West Bazaar rooftops with the rifle out, [[target/kong-tuo-kwang|Kong]] drowned and hidden in the restroom, nobody has seen you, [[target/matthieu-mendola|Mendola]] still walking." }
     legs:
       - id: start
         at: start/consulate-plaza
@@ -72,10 +71,8 @@ runs:
         do: The woman at the counter, through the door
         text: "Put a coin on the floor a few feet from the door into the shop, take cover to the right and open the door. When the woman at the counter sees the coin and comes, grab her through the door, knock her out and put her in the container too. Pick up the coin."
         sources: [marrakesh-ludo-200]
-      - id: invitation-save
-        do: "Save to slot 1 (INVITATION)"
-        save: invitation
       - id: rent-due
+        quicksave: true
         do: Show the invitation at the club
         earns: [mission-story-rent-due]
         text: "Leave by the shop's front door, walk to the [[area/sisha-caf-courtyard|Courtyard Club]] and show the invitation to the bodyguards at the door."
@@ -93,7 +90,7 @@ runs:
         text: "Out of the café, north to the pipe and up onto the West Bazaar rooftops. Take the briefcase from the [[pickup/rooftop]] pickup and the rifle out of it. Go to the north corner and look down at the café entrance."
         sources: [marrakesh-ludo-200, marrakesh-hitmaps-ahbos]
       - id: sign-save
-        do: "Save to slot 2 (SIGN)"
+        do: "Save to slot 1 (SIGN)"
         save: sign
       - id: sign
         aim: object/caf-sign
@@ -101,7 +98,7 @@ runs:
         earns: [the-architect, dropping-the-f-bomb]
         text: "When [[target/matthieu-mendola|Mendola]] stops under the lit sign over the café entrance, shoot the F of the [[object/caf-sign]]. It falls and kills him. Drop the rifle and climb down."
         note: "An accident: his body may be found without costing the rating."
-        unverified: "The game data fails [[challenge/silent-assassin]] the moment any crowd member dies (CrowdNPC_Died). No source says whether the falling sign can hit someone standing next to [[target/matthieu-mendola|Mendola]]. Shoot when he stands alone under it; if anyone else dies, load slot 2 ([[save/sign|SIGN]]) and wait for a cleaner moment."
+        unverified: "The game data fails [[challenge/silent-assassin]] the moment any crowd member dies (CrowdNPC_Died). No source says whether the falling sign can hit someone standing next to [[target/matthieu-mendola|Mendola]]. Shoot when he stands alone under it; if anyone else dies, load slot 1 ([[save/sign|SIGN]]) and wait for a cleaner moment."
         sources: [marrakesh-ludo-200, marrakesh-hitmaps-ahbos, marrakesh-peacock]
       - id: documents
         do: The documents from his body

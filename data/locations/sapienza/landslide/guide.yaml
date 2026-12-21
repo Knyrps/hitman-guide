@@ -37,8 +37,6 @@ runs:
       smuggle: null
       notes:
         - "Coins draw the three men in the offices one at a time. The lockpick is the spare for the office doors."
-    saves:
-      - { id: winch, name: WINCH, kind: hard, captures: "At the [[object/winch]] above the [[npc/salvatore-bravuomo|lawyer]]'s office, the offices cleared, the recorder destroyed, nobody has seen you." }
     legs:
       - id: start
         at: start/promenade
@@ -55,18 +53,14 @@ runs:
         do: Destroy the recorder
         text: "In the secondary office."
         sources: [sapienza-ludo-153, sapienza-hitmaps-landslide]
-      - id: winch-save
-        at: object/winch
-        do: "Save to slot 1 (WINCH)"
-        save: winch
-        text: "At the winch of the chandelier over the [[npc/salvatore-bravuomo|lawyer]]'s office."
       - id: chandelier
+        quicksave: "At the winch of the chandelier over the [[npc/salvatore-bravuomo|lawyer]]'s office."
         at: object/winch
         aim: "object/chandelier#4"
         do: Drop the chandelier at the meeting
         earns: [47-chandeliers, the-politician, someone-could-hurt-themselves]
         text: "Wait for [[npc/salvatore-bravuomo]] and [[target/marco-abiatti|Abiatti]] to come into the office. When [[target/marco-abiatti|Abiatti]] sits on the table and the [[npc/salvatore-bravuomo|lawyer]] goes behind his desk, release the winch."
-        unverified: "One written route. If [[target/marco-abiatti|Abiatti]] never comes, someone has got in the way of the [[npc/salvatore-bravuomo|lawyer]]: load slot 1 and leave the restrooms of the town hall square alone."
+        unverified: "One written route. If [[target/marco-abiatti|Abiatti]] never comes, someone has got in the way of the [[npc/salvatore-bravuomo|lawyer]]: load the quick save and leave the restrooms of the town hall square alone."
         sources: [sapienza-ludo-153, sapienza-hitmaps-landslide, sapienza-peacock]
       - id: exit
         at: exit/town-gate

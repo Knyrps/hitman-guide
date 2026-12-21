@@ -98,10 +98,6 @@ runs:
       notes:
         - "PowerPyx brings a coin and a lockpick; this route needs the wire and the syringe instead. Coins lie around the map (HITMAPS: one in the [[area/biker-hangout]], several by the [[area/chill-out]] and the [[area/wardrobe]])."
         - "The crowbar for the roof fusebox and the [[shortcut/skylight-ladder]] is taken from the map near the crane, as PowerPyx does."
-    saves:
-      - { id: r1-crane, name: CRANE, kind: hard, captures: "The fuse cell in the fusebox under the crane, the crowbar in your pocket, nobody alerted, [[target/agent-thames|Thames]] walking to the light." }
-      - { id: r1-cup, name: CUP, kind: hard, captures: "[[target/agent-thames|Thames]] and [[target/agent-green|Green]] dead and hidden, the [[shortcut/skylight-ladder]] open, the rat poison in hand at [[target/agent-davenport|Davenport]]'s table." }
-      - { id: r1-nest, name: NEST, kind: hard, captures: "Four agents dead, you on floor 2 of the warehouse near the [[area/sniper-nest]], unseen." }
     legs:
       - { id: start, at: start/radio-tower, do: "Start at the Radio Tower in your suit",
           text: "Head north to the club and keep to the left (west) side of [[area/club-h-lle]]: do not go in and do not go right. The road there has two guards. Just before them turn right and climb over that wall to get behind them: you are now behind the club, short of the [[area/biker-hangout]].",
@@ -118,8 +114,7 @@ runs:
       - { id: fusebox, at: "object/fusebox#2", do: "Put the fuse cell into the fusebox under the crane",
           text: "The crane comes on. HITMAPS: the light now shining below the crane makes [[target/agent-thames]] come to look at it.",
           sources: [berlin-gp-thames, berlin-hitmaps] }
-      - { id: crane-save, at: object/crane, do: "Save to slot 1 (CRANE)", save: r1-crane, text: "At the foot of the ladder behind the crane." }
-      - { id: crane, at: object/crane, do: "Drop the load on Thames", earns: [crane-trauma],
+      - { id: crane, quicksave: "At the foot of the ladder behind the crane.", at: object/crane, do: "Drop the load on Thames", earns: [crane-trauma],
           text: "Climb the ladder to the cabin. When [[target/agent-thames|Thames]] stands in the crane's light, press the button that lowers the load. His death is an accident.",
           note: "The wiki and PowerPyx tie [[challenge/crane-trauma]] to the hidden Steam achievement Partied Out, with [[challenge/how-the-turntables]] and [[challenge/the-47th-trick-in-the-book]], both done in your profile. If the achievement follows the challenges, as Dartmoor's three-part Upstairs, Downstairs did after patch 3.11, it pops now. Write down whether it did: Run 5 exists only for the case that it does not.",
           unverified: "No report on Partied Out itself says whether completing the third challenge is enough when the other two were done long ago.",
@@ -142,10 +137,9 @@ runs:
           text: "Back down the containers and over the low wall into the public party area by the [[area/juice-bar]]. In the corner west of it, where the food delivery man in red phones alone, lies emetic rat poison: take it.",
           note: "Gamepressure names this spot for the rat poison ('in the same place where the delivery man was').",
           sources: [berlin-gp-lowenthal, berlin-pp-saso, berlin-hitmaps] }
-      - { id: cup-save, at: "object/cup-of-water#1", do: "Save to slot 2 (CUP)", save: r1-cup, text: "Near [[target/agent-davenport|Davenport]]'s table outside the club." }
-      - { id: cup, at: "object/cup-of-water#1", do: "Rat poison into Davenport's cup",
+      - { id: cup, quicksave: "Near [[target/agent-davenport|Davenport]]'s table outside the club.", at: "object/cup-of-water#1", do: "Rat poison into Davenport's cup",
           text: "[[target/agent-davenport]] keeps coming back to a cup of water on a table outside the club (HITMAPS names him as the drinker of this cup). When nobody looks, put the rat poison into it and step away. He returns within 2 to 3 minutes, drinks and walks to the portable toilets (gamepressure).",
-          unverified: "Gamepressure does this in a [[disguise/bartender]] outfit; HITMAPS marks the cup suspicious unless you wear that outfit, so in the suit a single onlooker fails the rating. Wait for a moment with nobody near. If he does not come within five minutes, load slot 2 and kill [[target/agent-swan]] instead at the portable toilets as PowerPyx does (coin, then the wire); [[challenge/hold-my-hair]] and [[challenge/versatile-assassin]] then move to Run 4, and Run 2 uses its fallback pickup.",
+          unverified: "Gamepressure does this in a [[disguise/bartender]] outfit; HITMAPS marks the cup suspicious unless you wear that outfit, so in the suit a single onlooker fails the rating. Wait for a moment with nobody near. If he does not come within five minutes, load the quick save and kill [[target/agent-swan]] instead at the portable toilets as PowerPyx does (coin, then the wire); [[challenge/hold-my-hair]] and [[challenge/versatile-assassin]] then move to Run 4, and Run 2 uses its fallback pickup.",
           sources: [berlin-gp-davenport, berlin-hitmaps, berlin-pp-saso] }
       - { id: drown, do: "Drown Davenport in the portable toilet", earns: [hold-my-hair, the-rookie],
           text: "Follow him to the portable toilets by the [[area/juice-bar]] and drown him while he is sick. The death counts as an accidental drowning.",
@@ -159,11 +153,10 @@ runs:
           note: "HITMAPS: the sprinkler switch is suspicious in any outfit, so nobody may see it. A falling object is an accident.",
           unverified: "Gamepressure gives this kill but not where to stand or how long he takes. If he walks off, load the quick save and lure him again with a coin.",
           sources: [berlin-gp-rhodes, berlin-pp-saso, berlin-hitmaps] }
-      - { id: nest-save, at: area/sniper-nest, do: "Save to slot 3 (NEST)", save: r1-nest, text: "On floor 2, short of the [[area/sniper-nest]]." }
-      - { id: tremaine, at: area/sniper-nest, do: "Generator for the biker, then the syringe for Tremaine", earns: [tasteless-traceless, versatile-assassin], marks: ["object/generator#0"],
+      - { id: tremaine, quicksave: "On floor 2, short of the [[area/sniper-nest]].", at: area/sniper-nest, do: "Generator for the biker, then the syringe for Tremaine", earns: [tasteless-traceless, versatile-assassin], marks: ["object/generator#0"],
           text: "Switch the generator in the [[area/sniper-nest]] to draw the gang member beside [[target/agent-tremaine]] away; knock him out when he comes and hide him (PowerPyx subdues the two guards up here before the kill). Wait for [[target/agent-tremaine|Tremaine]] to turn away, inject him with the [[item/lethal-syringe-mk-ii]] and hide the body. This is the fifth agent: the others now evacuate.",
           note: "Gamepressure's poison kill for this spot. A syringe kill counts as poison (game data: kill class poison), so [[challenge/tasteless-traceless]] pops, and with the drowning and the wire it completes [[challenge/versatile-assassin]].",
-          unverified: "Gamepressure does not say where to hide him. HITMAPS has no container pinned in the nest; drag him as far from the stairs as you can and check that no patrol comes up. If anyone sees the body, load slot 3.",
+          unverified: "Gamepressure does not say where to hide him. HITMAPS has no container pinned in the nest; drag him as far from the stairs as you can and check that no patrol comes up. If anyone sees the body, load the quick save.",
           sources: [berlin-gp-tremaine, berlin-pp-saso, berlin-peacock] }
       - { id: exit, at: exit/bicycle, do: "Back the way you came, out by bicycle", earns: [silent-assassin-suit-only, suit-only],
           text: "Back down the way you came and round the west side of the club to the [[exit/bicycle]] south-west of the main entrance. Drop anything illegal you picked up before you pass the queue (PowerPyx).",
@@ -188,9 +181,6 @@ runs:
       notes:
         - "With a rifle in one gear slot and the briefcase in the other, the rifle starts packed in the case (his rule). No slot is left for a lockpick, so the gate key is taken from the map."
         - "Below mastery 14 the [[pickup/skylight-access]] is closed: put the [[item/jaeger-7-covert]] into the [[pickup/chill-out-staff-trailer]] (mastery 12) and shoot from the club roof instead (see the steps)."
-    saves:
-      - { id: r2-tower, name: TOWER, kind: hard, captures: "On top of the [[area/radio-tower]], rifle out, no shot fired, the laser traps untouched." }
-      - { id: r2-balcony, name: BALCONY, kind: hard, captures: "Three agents shot, you on the [[pickup/skylight-access]] balcony with the second rifle, unseen." }
     legs:
       - { id: key, at: "item/radio-tower-key#0", do: "Fetch the Radio Tower Key from under the brick",
           text: "The gate of the [[area/radio-tower]] is locked. The key lies under a brick south-west of the [[area/club-entrance]] (gamepressure; HITMAPS: 'hidden under brick'). Walk there in your suit, take it and walk back.",
@@ -198,8 +188,7 @@ runs:
       - { id: climb, at: area/radio-tower, do: "Open the gate, up the outside ladder",
           text: "Unlock the gate. Do not take the stairs: two laser tripwires there alert the agents and make [[target/agent-tremaine]] watch the tower. Climb the outside ladder almost to the top and unpack the rifle.",
           sources: [berlin-gp-tower, berlin-gp-agents] }
-      - { id: tower-save, at: area/radio-tower, do: "Save to slot 1 (TOWER)", save: r2-tower, text: "Rifle out." }
-      - { id: shots, at: area/radio-tower, do: "Three head shots: Tremaine, Thames, Green", quicksave: true, marks: [area/sniper-nest, object/crane],
+      - { id: shots, at: area/radio-tower, do: "Three head shots: Tremaine, Thames, Green", quicksave: "Rifle out.", marks: [area/sniper-nest, object/crane],
           text: "Zoom in fully and hold your breath for each shot. First [[target/agent-tremaine]] in the [[area/sniper-nest]] of the warehouse, then [[target/agent-thames]] on his brief walk out from behind the building by the crane, then [[target/agent-green]] on the club roof, best when he leans on the railing. Quick save between shots when nothing is alerted.",
           note: "Gamepressure's order for [[challenge/rule-of-threes]] (done in your profile). Each is a very long shot.",
           sources: [berlin-gp-agents, berlin-gp-tremaine, berlin-gp-thames, berlin-gp-green] }
@@ -210,13 +199,12 @@ runs:
       - { id: pickup, at: pickup/skylight-access, do: "Take the second rifle from the pickup",
           text: "The briefcase in the [[pickup/skylight-access]] holds the [[item/jaeger-7-covert]]. Open it here.",
           sources: [berlin-gp-chamberlin, berlin-hitmaps] }
-      - { id: balcony-save, at: pickup/skylight-access, do: "Save to slot 2 (BALCONY)", save: r2-balcony, text: "Rifle out, nobody below looking up." }
-      - { id: chamberlin, at: pickup/skylight-access, do: "Shoot Chamberlin by the dance floor", earns: [the-joker], quicksave: true,
+      - { id: chamberlin, at: pickup/skylight-access, do: "Shoot Chamberlin by the dance floor", earns: [the-joker], quicksave: "Rifle out, nobody below looking up.",
           text: "Stay on the balcony, face south and follow [[target/agent-chamberlin]] in Instinct. Shoot him when he comes close to the [[area/dance-floor]]. Then hide and let the club calm down: nobody comes up to attack you at once (gamepressure).",
           sources: [berlin-gp-chamberlin] }
       - { id: fifth, do: "The fifth agent: Swan from the roof, or Banner", earns: [sniper-assassin, the-classics],
           text: "Climb back up the [[shortcut/skylight-ladder]] with the rifle and, from a spot on the club roof that nobody overlooks, shoot [[target/agent-swan]] in the public area between the [[area/chill-out]] and the [[area/juice-bar]] (gamepressure suggests the club roof as an inconspicuous spot for a rifle shot at him). Then leave the rifle, back down the containers and round the west side to the [[exit/bicycle]].",
-          unverified: "No source walks a fifth sniper kill after the balcony. Whether the roof guards are calm again by then is unknown: a guard who sees you with the rifle fails the rating. Alternative from the balcony, also unsourced: [[target/agent-banner]] never leaves the middle walkway on level -1, close below the balcony; take him only if you have a clear head shot. Load slot 2 if a shot is seen.",
+          unverified: "No source walks a fifth sniper kill after the balcony. Whether the roof guards are calm again by then is unknown: a guard who sees you with the rifle fails the rating. Alternative from the balcony, also unsourced: [[target/agent-banner]] never leaves the middle walkway on level -1, close below the balcony; take him only if you have a clear head shot. Load the quick save if a shot is seen.",
           sources: [berlin-gp-swan, berlin-gp-banner, berlin-pp-all] }
 
   - id: run-3
@@ -239,10 +227,6 @@ runs:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The [[start/club-entrance]] frisks you: no concealed weapon (HITMAPS). The wire passes."
         - "The coin brings [[target/agent-chamberlin|Chamberlin]] to the fan; no door on this route needs a lockpick (gamepressure walks into the office through the right-hand door at the foot of the stairs)."
-    saves:
-      - { id: r3-booth, name: BOOTH, kind: hard, captures: "In a [[disguise/dj]] outfit behind the [[area/dj-booth]], the raver photographed, the light tree untouched." }
-      - { id: r3-office, name: OFFICE, kind: hard, captures: "In [[disguise/rolf-hirschmuller|Rolf's outfit]] in the [[area/hirschm-llers-office]], phonebook and cocaine brick in your pocket, nobody alerted." }
-      - { id: r3-meeting, name: MEETING, kind: hard, captures: "The meeting called, you at the owner's chair before sitting down." }
     legs:
       - { id: start, at: start/club-entrance, do: "Start at the Club Entrance and walk in",
           text: "Let the guard at the entrance frisk you and walk into the club.",
@@ -255,11 +239,10 @@ runs:
           note: "Gamepressure's way to the DJ outfit for the light show ('the poisoned DJ will start to move away from the other people and can be easily killed'). HITMAPS names the DJ who eats from this plate.",
           unverified: "HITMAPS marks the plate suspicious unless you wear a [[disguise/bartender]] outfit. The rat poison marked here lies by the bar; whether you can take it in the suit without trespassing is not said; another lies on the ventilation shaft near the [[area/boiler-room]].",
           sources: [berlin-gp-banner, berlin-gp-montgomery, berlin-hitmaps] }
-      - { id: booth-save, at: object/mixing-table, do: "Save to slot 1 (BOOTH)", save: r3-booth, text: "In the DJ outfit, before the booth." }
-      - { id: climax, at: object/mixing-table, do: "Take over the booth and trigger the climax", earns: [rave-on],
+      - { id: climax, quicksave: "In the DJ outfit, before the booth.", at: object/mixing-table, do: "Take over the booth and trigger the climax", earns: [rave-on],
           text: "Into the [[area/dj-booth]], send the DJ at the desk away and use the mixing table: Hype Up the light show, then trigger the Climax. The crowd goes wild. With the light tree untouched nobody is hurt.",
           note: "The reward is the [[unlock/rave-on-suit]]. Game data: the challenge listens for one completion event. The wiki ('trigger the climax and make the crowd go wild') and a forum player ('get the music to a climax as DJ') describe it this way.",
-          unverified: "Neither source says whether they used the plain climax or the Overload after sabotage. If nothing pops, load slot 1 once and try again after the first Hype Up has run its course; failing that, note it.",
+          unverified: "Neither source says whether they used the plain climax or the Overload after sabotage. If nothing pops, load the quick save once and try again after the first Hype Up has run its course; failing that, note it.",
           sources: [berlin-wiki-raveon, berlin-v-forum-588, berlin-gp-banner, berlin-peacock] }
       - { id: coconut, at: "item/coconut#0", do: "Coconut at Florida Man; take his outfit", earns: [coconut-ball-surprise, der-ami], marks: ["item/coconut#1"],
           text: "HITMAPS has two coconuts at the [[area/basement-bar]]. Take one, find [[npc/florida-man]] (zebra trousers, often through the bar) and throw it at his head: he drops unconscious. Drag him out of sight and put on his outfit.",
@@ -278,8 +261,7 @@ runs:
       - { id: safe, at: object/safe, do: "Safe code 1989: the cocaine brick", earns: [devils-dandruff],
           text: "The safe beside the door to the small storeroom: code 1989. Take the cocaine brick; leave the gold idol. If the brick will not let you pick it up, crouch and try again (gamepressure).",
           sources: [berlin-gp-safe, berlin-hitmaps] }
-      - { id: office-save, at: object/safe, do: "Save to slot 2 (OFFICE)", save: r3-office, text: "Brick and phonebook in your pocket." }
-      - { id: dealer, at: "item/bag-of-medicine-pills#1", do: "Smack the dealer with the brick; take his outfit", earns: [sweet-dreams, the-candy-man],
+      - { id: dealer, quicksave: "Brick and phonebook in your pocket.", at: "item/bag-of-medicine-pills#1", do: "Smack the dealer with the brick; take his outfit", earns: [sweet-dreams, the-candy-man],
           text: "To the [[area/basement-bar]]. Hit [[npc/dealer]] with the cocaine brick in melee (PowerPyx: smack him with it). Drag him aside, put on his outfit, then put [[disguise/rolf-hirschmuller|Rolf's outfit]] back on from where you left it, and pick the brick up again.",
           note: "HITMAPS pins the pills he carries in the [[area/basement-bar]].",
           unverified: "Whether the brick survives the hit is not said. If it is gone, fetch the second brick from [[area/drug-packaging]] on floor 0 of the warehouse, through the tunnel on level -1.",
@@ -291,8 +273,7 @@ runs:
           text: "Back in the office, in [[disguise/rolf-hirschmuller|Rolf's outfit]] with the phonebook, use the phone to call [[target/agent-montgomery]] and arrange the meeting.",
           note: "HITMAPS: you can also start the meeting by talking to the Head of Security as Rolf.",
           sources: [berlin-gp-lastcall, berlin-hitmaps] }
-      - { id: meeting-save, at: object/club-owners-chair, do: "Save to slot 3 (MEETING)", save: r3-meeting, text: "Before you sit down." }
-      - { id: meeting, at: object/club-owners-chair, do: "Sit down, kick the table, shoot the agents", earns: [there-was-a-fire-fight],
+      - { id: meeting, quicksave: "Before you sit down.", at: object/club-owners-chair, do: "Sit down, kick the table, shoot the agents", earns: [there-was-a-fire-fight],
           text: "Sit in the owner's chair and wait. [[target/agent-montgomery]] comes, other agents wait nearby, and he says at once that he knows who you are. Kick the table over, take the [[item/sawed-off-bartoli-12g]] from under it and shoot every agent who comes, peeking out from behind the table; fall back to the storeroom and up the pipe if it gets too hot.",
           note: "[[challenge/there-was-a-fire-fight]] pops once [[target/agent-montgomery|Montgomery]] and the agents with him are dealt with, together with the achievement Last Call (gamepressure; wiki). Gamepressure: the fight is easier if the other agents in the club are dead before you sit down.",
           sources: [berlin-gp-lastcall, berlin-gp-montgomery, berlin-wiki-firefight, berlin-hitmaps] }
@@ -323,10 +304,6 @@ runs:
         - "The shotgun comes from the map: a Tactical Bartoli 12G lies in the [[area/biker-hangout]] itself (HITMAPS); gamepressure names one by the bikers' room, PowerPyx a gun case behind the [[area/grow-house]] on floor 1."
         - "The [[item/lethal-poison-vial]] is only the fallback for the sprinkler."
         - "Below mastery 18 start at the [[start/chill-out]] (mastery 11) and take a [[disguise/biker]] outfit on the map: gamepressure says an unused one lies in the bathroom near the [[item/motorcycle-key]]."
-    saves:
-      - { id: r4-birds, name: BIRDS, kind: hard, captures: "All seven birds photographed, the door open, the [[item/motorcycle-key]] in your pocket, nobody alerted." }
-      - { id: r4-sprinkler, name: SPRINKLER, kind: hard, captures: "Food delivered, juice served, [[target/agent-swan|Swan]] dead and hidden, scrap sword and shotgun in hand, you by the [[object/sprinkler-unit]] in the [[disguise/biker]] outfit." }
-      - { id: r4-guns, name: GUNS, kind: hard, captures: "[[target/agent-rhodes|Rhodes]] down, before the loud part." }
     legs:
       - { id: key, at: item/motorcycle-key, do: "Take the motorcycle key",
           text: "It lies in the [[area/biker-hangout]] where you start, on a small table in the sitting area by the pool table (PowerPyx).",
@@ -341,8 +318,7 @@ runs:
           text: "On your way back into the warehouse, open the [[shortcut/biker-basement-door]] from the stairwell side (HITMAPS).",
           note: "This is the open door shortcut of your profile (DOOR_A: HITMAPS shows this door with that challenge's image).",
           sources: [berlin-hitmaps, berlin-peacock] }
-      - { id: birds-save, at: shortcut/biker-basement-door, do: "Save to slot 1 (BIRDS)", save: r4-birds, text: "Photos done, door open." }
-      - { id: delivery, at: object/doorbell, do: "Deliver the food", earns: [the-wurst-delivery], marks: [intel/food-delivery-guy, object/scooter-box],
+      - { id: delivery, quicksave: "Photos done, door open.", at: object/doorbell, do: "Deliver the food", earns: [the-wurst-delivery], marks: [intel/food-delivery-guy, object/scooter-box],
           text: "West of the [[area/juice-bar]] the food delivery man phones alone in a corner. Shoot him where nobody sees, take his scooter key and put on his outfit (leave the [[disguise/biker]] outfit there). At the scooter by the [[area/garage]] door of the warehouse unlock the box and take the food, then ring the doorbell. A gang member comes out and takes it; [[target/agent-lowenthal]] eats in the [[area/biker-hangout]]. Do not poison it.",
           note: "PowerPyx: the challenge completes once the gang member sits down to eat. HITMAPS: the doorbell must be rung for it to be eaten. The [[disguise/delivery-guy]] outfit already counts in your profile.",
           sources: [berlin-gp-lowenthal, berlin-pp-all, berlin-hitmaps] }
@@ -366,17 +342,15 @@ runs:
           text: "Back into the warehouse and take the Tactical Bartoli 12G in the [[area/biker-hangout]]. If it is not there, the Bartoli Hunting Shotgun in the gun case behind the [[area/grow-house]] on floor 1 (PowerPyx).",
           unverified: "Whether a [[disguise/biker]] may carry it openly is not said; the bikers in this building carry shotguns (wiki, The Halliwell Fable).",
           sources: [berlin-hitmaps, berlin-gp-agents, berlin-pp-all] }
-      - { id: sprinkler-save, at: object/sprinkler-unit, do: "Save to slot 2 (SPRINKLER)", save: r4-sprinkler, text: "Insecticide in hand." }
-      - { id: sprinkler, at: object/sprinkler-unit, do: "Insecticide into the sprinkler for Rhodes", earns: [paging-dr-greenthumb], marks: [item/insecticide],
+      - { id: sprinkler, quicksave: "Insecticide in hand.", at: object/sprinkler-unit, do: "Insecticide into the sprinkler for Rhodes", earns: [paging-dr-greenthumb], marks: [item/insecticide],
           text: "Floor 1: take the insecticide from the shelf of the storage room next to the [[area/grow-house]], pour it into the side of the [[object/sprinkler-unit]], lure [[target/agent-rhodes]] to the end of its pipe with a thrown item and switch it on. Everyone in the [[area/grow-house]] falls asleep.",
-          note: "PowerPyx gives exactly this for [[challenge/paging-dr-greenthumb]]: the sedative insecticide into the unit, switched on once the agent is in the room. Gamepressure: insecticide or poison, the target 'will immediately die or lose consciousness'. Fallback: load slot 2 and use the [[item/lethal-poison-vial]]; then [[target/agent-rhodes|Rhodes]] is not one of your shotgun kills and a second agent on the run must be.",
-          unverified: "HITMAPS words the sprinkler note as 'Eliminating' the agent with the sprinkler unit completes it, the wiki as 'Fumigate' the agent, PowerPyx as insecticide (sedative). The game data holds only an event (FUMIGATEGRAPE), not its trigger, so it is not settled whether a sleeping [[target/agent-rhodes|Rhodes]] pops it. If nothing pops when he drops, load slot 2 and use the [[item/lethal-poison-vial]] (the fallback above).",
+          note: "PowerPyx gives exactly this for [[challenge/paging-dr-greenthumb]]: the sedative insecticide into the unit, switched on once the agent is in the room. Gamepressure: insecticide or poison, the target 'will immediately die or lose consciousness'. Fallback: load the quick save and use the [[item/lethal-poison-vial]]; then [[target/agent-rhodes|Rhodes]] is not one of your shotgun kills and a second agent on the run must be.",
+          unverified: "HITMAPS words the sprinkler note as 'Eliminating' the agent with the sprinkler unit completes it, the wiki as 'Fumigate' the agent, PowerPyx as insecticide (sedative). The game data holds only an event (FUMIGATEGRAPE), not its trigger, so it is not settled whether a sleeping [[target/agent-rhodes|Rhodes]] pops it. If nothing pops when he drops, load the quick save and use the [[item/lethal-poison-vial]] (the fallback above).",
           sources: [berlin-gp-rhodes, berlin-pp-all, berlin-hitmaps] }
       - { id: rhodes, at: area/grow-house, do: "Shotgun 1: Rhodes asleep",
           text: "Shoot the sleeping [[target/agent-rhodes|Rhodes]] with the shotgun, in the [[disguise/biker]] outfit. From here on it is loud: shoot whoever attacks, and save when it is calm (gamepressure).",
           sources: [berlin-gp-agents, berlin-gp-rhodes] }
-      - { id: guns-save, at: area/grow-house, do: "Save to slot 3 (GUNS)", save: r4-guns, text: "When the floor is calm again." }
-      - { id: lowenthal, at: area/biker-hangout, do: "Shotgun 2 and 3: Lowenthal, Tremaine", earns: [the-englishman, clean-house], marks: [area/sniper-nest],
+      - { id: lowenthal, quicksave: "When the floor is calm again.", at: area/biker-hangout, do: "Shotgun 2 and 3: Lowenthal, Tremaine", earns: [the-englishman, clean-house], marks: [area/sniper-nest],
           text: "[[target/agent-lowenthal]] walks floor 0 of the warehouse (sitting area, [[area/garage]], [[area/drug-packaging]]): shoot him. Up to floor 2 and shoot [[target/agent-tremaine]] in the [[area/sniper-nest]].",
           note: "[[challenge/the-englishman]] is open in your profile. [[challenge/clean-house]] pops with it: [[target/agent-chamberlin|Chamberlin]] fell in Run 2, the open one of [[target/agent-green|Green]] and [[target/agent-davenport|Davenport]] in Run 1, [[target/agent-lowenthal|Lowenthal]] here.",
           sources: [berlin-gp-lowenthal, berlin-gp-tremaine, berlin-wiki-cleanhouse, berlin-peacock] }
@@ -409,10 +383,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The [[start/dj-booth]] (mastery 16) saves the DJ outfit: gamepressure names it as the shortcut for the light show. The screwdriver for the light tree comes from a [[disguise/technician|Technician]] on the map (you own none)."
-    saves:
-      - { id: r5-booth, name: BOOTH, kind: hard, captures: "The light tree sabotaged, you back in the DJ outfit at the mixing table, [[target/agent-montgomery|Montgomery]] not yet on the walkway." }
-      - { id: r5-crane, name: CRANE, kind: hard, captures: "Two agents dead, the fuse cell in the fusebox under the crane, [[target/agent-thames|Thames]] walking to the light." }
-      - { id: r5-nest, name: NEST, kind: hard, captures: "Three agents dead, you on floor 2 of the warehouse short of the [[area/sniper-nest]]." }
     legs:
       - { id: tech, at: "object/fusebox#0", do: "A technician's outfit and screwdriver by Banner's walkway",
           text: "From the booth up to level -1, to the two [[disguise/technician|Technicians]] by [[target/agent-banner]]'s walkway. Switch off the fusebox (or throw the coin) so the man comes, garrote him where nobody sees, hide him, put on his outfit and pick up the screwdriver he dropped. Leave your DJ outfit lying there.",
@@ -421,20 +391,17 @@ runs:
       - { id: tree, at: object/light-tree-installation, do: "Sabotage the Light Tree",
           text: "Short-circuit the [[object/light-tree-installation]] beside the walkway with the screwdriver (HITMAPS: needs a screwdriver, suspicious unless you are a [[disguise/technician]]). The effect shows only minutes later (gamepressure). Then put the DJ outfit back on and go down to the [[area/dj-booth]].",
           sources: [berlin-gp-banner, berlin-pp-all, berlin-hitmaps] }
-      - { id: booth-save, at: object/mixing-table, do: "Save to slot 1 (BOOTH)", save: r5-booth, text: "At the mixing table, light tree sabotaged." }
-      - { id: show, at: object/mixing-table, do: "Overload when Montgomery joins Banner",
+      - { id: show, quicksave: "At the mixing table, light tree sabotaged.", at: object/mixing-table, do: "Overload when Montgomery joins Banner",
           text: "Send the DJ at the desk away and wait at the mixing table. Watch the walkway in Instinct: every few minutes [[target/agent-montgomery]] joins [[target/agent-banner]] there (he comes from the left). Then press Hype Up, and when it appears, the Overload Climax: the light tree explodes and kills both (an accident).",
           note: "PowerPyx and gamepressure for [[challenge/how-the-turntables]]; HITMAPS: killing both with the electrified walkway completes it.",
           sources: [berlin-pp-all, berlin-gp-montgomery, berlin-gp-banner, berlin-hitmaps] }
       - { id: fuse, at: "item/fuse-cell#2", do: "Fuse cell into the crane's fusebox, as in Run 1", marks: ["object/fusebox#2"],
           text: "Out to the back of the club: the fuse cell from the yellow dumpster south-east of the crane into the fusebox below the crane. The light makes [[target/agent-thames]] come and look.",
           sources: [berlin-gp-thames, berlin-pp-all, berlin-hitmaps] }
-      - { id: crane-save, at: object/crane, do: "Save to slot 2 (CRANE)", save: r5-crane, text: "At the foot of the ladder behind the crane." }
-      - { id: crane, at: object/crane, do: "Drop the load on Thames",
+      - { id: crane, quicksave: "At the foot of the ladder behind the crane.", at: object/crane, do: "Drop the load on Thames",
           text: "Up the ladder to the cabin and drop the load when [[target/agent-thames]] stands in the light.",
           sources: [berlin-gp-thames, berlin-pp-all, berlin-hitmaps] }
-      - { id: nest-save, at: area/sniper-nest, do: "Save to slot 3 (NEST)", save: r5-nest, text: "Floor 2 of the warehouse, before the nest." }
-      - { id: rifle, at: item/bartoli-woodsman-hunting-rifle, do: "Tremaine with his own rifle", marks: ["object/generator#0"],
+      - { id: rifle, quicksave: "Floor 2 of the warehouse, before the nest.", at: item/bartoli-woodsman-hunting-rifle, do: "Tremaine with his own rifle", marks: ["object/generator#0"],
           text: "In the [[area/sniper-nest]] deal with the [[disguise/biker]] beside [[target/agent-tremaine]] (the generator draws him), then make [[target/agent-tremaine|Tremaine]] walk away from his rifle with the coin or the generator, take the [[item/bartoli-woodsman-hunting-rifle]] from its stand and shoot him with it.",
           note: "Gamepressure and PowerPyx for [[challenge/the-47th-trick-in-the-book]]; HITMAPS: using this rifle on [[target/agent-tremaine|Tremaine]] completes it.",
           sources: [berlin-gp-tremaine, berlin-pp-all, berlin-hitmaps] }
@@ -462,9 +429,6 @@ runs:
       notes:
         - "Both explosives are your own (inventory: ICA Remote Explosive, Fragmentation Grenade). The map has no explosive device of its own, only four [[item/propane-flask|propane flasks]] (HITMAPS)."
         - "The [[start/dj-booth]] (mastery 16) is on level -2 like the office; you pass mastery 16 in Run 3 (19 after it), so it is open by now. No fiber wire this time: the silenced pistol does Rolf, so both gear slots hold explosives."
-    saves:
-      - { id: r6-office, name: OFFICE, kind: hard, captures: "In [[disguise/rolf-hirschmuller|Rolf's outfit]] in the [[area/hirschm-llers-office]] with his phonebook, both explosives in your pocket, no agent dead, the meeting not yet called." }
-      - { id: r6-meeting, name: MEETING, kind: hard, captures: "The meeting called, the remote explosive placed, you at the owner's chair before sitting down." }
     legs:
       - { id: office, at: area/hirschm-llers-office, do: "From the booth to the club owner's office",
           text: "Leave the [[area/dj-booth]] and go to the [[area/hirschm-llers-office]] on this level, the way Run 3 goes in: from the north-east stairwell turn right and take the right-hand door; a camera watches that door, so keep to the right-hand wall.",
@@ -474,8 +438,7 @@ runs:
           text: "Turn on the gramophone when nobody looks (HITMAPS: suspicious in any outfit). When [[npc/rolf-hirschmuller]] comes to it, away from the bikers, shoot him in the head from behind with the silenced pistol, drag him into the small storeroom behind the office, take his outfit, and pick up his phonebook where he fell.",
           note: "Run 3 garrotes him at the same spot (gamepressure: sneak attack from behind). The bikers in the office are not agents.",
           sources: [berlin-gp-lastcall, berlin-hitmaps] }
-      - { id: office-save, at: object/schedule-meeting, do: "Save to slot 1 (OFFICE)", save: r6-office, text: "In Rolf's outfit with the phonebook." }
-      - { id: call, at: object/schedule-meeting, do: "Call Montgomery from the office phone",
+      - { id: call, quicksave: "In Rolf's outfit with the phonebook.", at: object/schedule-meeting, do: "Call Montgomery from the office phone",
           text: "Use the office phone with the phonebook to call [[target/agent-montgomery]] and arrange the meeting.",
           sources: [berlin-gp-lastcall, berlin-hitmaps] }
       - { id: plant, at: object/club-owners-chair, do: "Plant the remote explosive where the agents gather",
@@ -483,16 +446,15 @@ runs:
           note: "Wiki walkthrough: '[[target/agent-montgomery|Montgomery]] will usually be accompanied by the four agents closest to his location. The player can place an explosive near the agents, use one after kicking the table, or shoot a well-placed Propane Flask.' Gamepressure: the other agents are 'on standby in the area' during the meeting.",
           unverified: "Where exactly the agents stand is not written down, and HITMAPS has no pin for it. If you cannot place it unseen, keep it and use it after kicking the table, as the wiki's second way says.",
           sources: [berlin-c47-wiki-walkthrough, berlin-gp-lastcall, berlin-pp-all] }
-      - { id: meeting-save, at: object/club-owners-chair, do: "Save to slot 2 (MEETING)", save: r6-meeting, text: "Before you sit down." }
-      - { id: blast, at: object/club-owners-chair, do: "Sit down, kick the table, blow them up", earns: [explosions-run-loose],
+      - { id: blast, quicksave: "Before you sit down.", at: object/club-owners-chair, do: "Sit down, kick the table, blow them up", earns: [explosions-run-loose],
           text: "Sit in the owner's chair. [[target/agent-montgomery]] comes and says at once that he knows who you are. Kick the table over (you then hold the [[item/sawed-off-bartoli-12g]]: do not shoot agents with it). When the agents bunch up at your explosive, detonate it; throw the [[item/fragmentation-grenade]] into the next group. Watch the challenge counter: it needs five, and the last one can show a few seconds late.",
           note: "HITMAPS: the shotgun under the table is equipped as soon as the shootout begins. Gamepressure: you fight from behind the table and fall back to the storeroom and up the pipe if it gets too hot. Hitman Forum t/19883: a player 'took out 5 agents with one explosive during the Meeting Story Mission' (post 22; it did not count only because he had skipped a chain step), and another blew up five at once and saw the counter reach the fourth, then the fifth a few seconds later (post 24; his advice to blow up one or two at a time is his guess, not a test).",
-          unverified: "How many agents come into the blast is not fixed: the wiki says four with [[target/agent-montgomery|Montgomery]], HITMAPS 'some', and one forum player got five with one explosive there. Each agent killed by the shotgun or a bullet here is lost for this challenge and still counts towards the five deaths that send the rest running; load slot 2 rather than shoot one. [[challenge/there-was-a-fire-fight]] (done in Run 3) is the same scene.",
+          unverified: "How many agents come into the blast is not fixed: the wiki says four with [[target/agent-montgomery|Montgomery]], HITMAPS 'some', and one forum player got five with one explosive there. Each agent killed by the shotgun or a bullet here is lost for this challenge and still counts towards the five deaths that send the rest running; load the quick save rather than shoot one. [[challenge/there-was-a-fire-fight]] (done in Run 3) is the same scene.",
           sources: [berlin-c47-wiki-walkthrough, berlin-c47-peacock, berlin-c47-forum, berlin-gp-lastcall, berlin-hitmaps, berlin-wiki-explosions] }
       - { id: topup, at: "item/propane-flask#1", do: "Only if fewer than five: Lowenthal and Green by propane flasks", marks: ["item/propane-flask#2", "item/propane-flask#3"],
           text: "Skip this if the challenge has popped. Otherwise, in the same playthrough: [[target/agent-lowenthal]] walks floor 0 of the bikers' building, where two [[item/propane-flask|propane flasks]] stand in and by the [[area/biker-hangout]]: shoot a flask when he is next to it. [[target/agent-green]] walks the club roof past another flask: the same.",
           note: "Wiki walkthrough: [[target/agent-lowenthal|Lowenthal]] 'hangs around the [[area/biker-hangout]], which contains two Propane Flasks that can be tampered with', and '[[target/agent-green|Green]] walks near a Propane Flask during his route'; it also says [[target/agent-thames|Thames]] 'walks near several cars'. HITMAPS pins the flasks (floor 0 and 1 by the hangout, floor 2 on the club side). Gamepressure: [[target/agent-lowenthal|Lowenthal]] moves between the bikers' room, the [[area/garage]] and [[area/drug-packaging]]; [[target/agent-green|Green]] patrols the club roof.",
-          unverified: "No source says when each of them passes his flask; wait in sight of it with Instinct. Once five agents are dead in any way the rest evacuate towards the crane (gamepressure): an agent still walking can then run away from his flask. If that happens before the fifth explosion, the challenge is lost for this playthrough: load slot 2 and try for more at the meeting.",
+          unverified: "No source says when each of them passes his flask; wait in sight of it with Instinct. Once five agents are dead in any way the rest evacuate towards the crane (gamepressure): an agent still walking can then run away from his flask. If that happens before the fifth explosion, the challenge is lost for this playthrough: load the quick save and try for more at the meeting.",
           sources: [berlin-c47-wiki-walkthrough, berlin-gp-lowenthal, berlin-gp-green, berlin-hitmaps, berlin-gp-agents] }
       - { id: exit, at: exit/emergency-exit, do: "Out by the Emergency Exit",
           text: "Five agents dead: leave by the [[exit/emergency-exit]] in the north-west corner of level -2 (after a fight, just run). The challenge is already earned.",

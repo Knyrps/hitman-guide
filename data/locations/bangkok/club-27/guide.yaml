@@ -58,9 +58,6 @@ runs:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written route takes exactly this: Krugermeier, lethal poison vial and coins, and starts at the pier (ludo.guide part 227)."
         - "The Krugermeier is quiet enough for the cameras on the way; the wrench and a pool ball come from the map."
-    saves:
-      - { id: plate, name: PLATE, kind: hard, captures: "At the [[area/reception-roof]] door on the 2nd floor, in your suit, [[target/ken-morgan|Ken]]'s plate poisoned, nobody has seen you, both targets alive." }
-      - { id: booth, name: BOOTH, kind: save, captures: "In the Emperor Suite by the [[area/cross-bathroom|bathroom]], one guard asleep in the closet, wrench and coin ready, nobody has seen you, [[target/jordan-cross|Jordan]] alive." }
     legs:
       - id: start
         at: start/riverside-landing
@@ -79,9 +76,6 @@ runs:
         do: To the Reception Roof, camera shot
         text: "Up the [[area/restaurant]] stairs, through the lounges, up the main stairs to the 2nd floor and to the east door of the [[area/reception-roof]]. When nobody is near, open it, go in and shoot the camera above you with the [[item/krugermeier-2-2]]. Take the [[item/fire-extinguisher]] that stands inside."
         sources: [bangkok-ludo-227]
-      - id: plate-save
-        do: "Save to slot 1 (PLATE)"
-        save: plate
       - id: skylights
         do: Past the groundskeepers on the roof
         quicksave: true
@@ -108,13 +102,11 @@ runs:
         quicksave: true
         text: "Wait by the toilet in the south-east corner for the two guards. When they leave and the second is on his way out, toss the pool ball to bring him back; as he passes the tub, put him to sleep from behind and dump him in the closet. Pick up the ball and his pistol, and put a [[item/coin]] on the floor between the rug and the door."
         sources: [bangkok-ludo-228]
-      - id: booth-save
-        do: "Save to slot 2 (BOOTH)"
-        save: booth
       - id: jordan
+        quicksave: true
         at: area/sound-booth
         do: Lure Jordan out, sleep, headshot, closet
-        text: "When [[target/jordan-cross|Jordan]] goes into the [[area/sound-booth]] and starts recording, open the door and toss the wrench just outside it. Take cover left of the door. When he comes out, sees the coin and goes for it, grab him through the door and put him to sleep. Shoot him in the head and dump him in the closet. If anyone saw it, load slot 2."
+        text: "When [[target/jordan-cross|Jordan]] goes into the [[area/sound-booth]] and starts recording, open the door and toss the wrench just outside it. Take cover left of the door. When he comes out, sees the coin and goes for it, grab him through the door and put him to sleep. Shoot him in the head and dump him in the closet. If anyone saw it, load the quick save."
         sources: [bangkok-ludo-228]
       - id: back-down
         do: Back down the pipe and over the roof
@@ -155,9 +147,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written route takes the Krugermeier, coins and the Sieger 300 Ghost placed in your suite, and starts at the security hut (ludo.guide part 228). The rifle in the smuggled slot leaves both gear slots free; only coins are needed."
-    saves:
-      - { id: balcony, name: BALCONY, kind: hard, captures: "On the balcony of [[start/47s-suite]] with the rifle out, the recorder destroyed, master keycard in your pocket, nobody has seen you, both targets alive." }
-      - { id: window, name: WINDOW, kind: save, captures: "At the open window of [[area/ken-morgans-suite]] that looks onto the Emperor Suite, rifle out, the suite's staff asleep, [[target/ken-morgan|Ken]] dead by the rifle, nobody has seen you." }
     legs:
       - id: start
         at: start/undercover-by-the-security-hut
@@ -180,12 +169,10 @@ runs:
         do: Rifle from the pickup, out on the balcony
         text: "To [[start/47s-suite]] in the south wing, open its door with the keycard, take the rifle from the briefcase at the [[pickup/47s-suite]] pickup and go out on the balcony."
         sources: [bangkok-ludo-228, bangkok-hitmaps]
-      - id: balcony-save
-        do: "Save to slot 1 (BALCONY)"
-        save: balcony
       - id: ken
+        quicksave: true
         do: Shoot Ken on the terraces
-        text: "Watch the [[area/terraces]] below. When [[target/ken-morgan|Ken]] stops at their south-west corner, shoot him. If anyone saw it, load slot 1."
+        text: "Watch the [[area/terraces]] below. When [[target/ken-morgan|Ken]] stops at their south-west corner, shoot him. If anyone saw it, load the quick save."
         sources: [bangkok-ludo-228, bangkok-peacock]
       - id: to-morgan
         at: area/ken-morgans-suite
@@ -202,12 +189,10 @@ runs:
         do: Rifle at the window over the Emperor Suite
         text: "Take the briefcase to the open window that looks onto the Emperor Suite and take the rifle out."
         sources: [bangkok-ludo-229]
-      - id: window-save
-        do: "Save to slot 2 (WINDOW)"
-        save: window
       - id: jordan
+        quicksave: true
         do: Shoot Jordan on his stairs
-        text: "Find [[target/jordan-cross|Jordan]] with Instinct. When he starts down the stairs from his top floor, aim through the window at the left side: at the diamond decoration above the leftmost yellow rose, which puts you close to his head when he appears. Shoot him there. If anyone saw it, load slot 2."
+        text: "Find [[target/jordan-cross|Jordan]] with Instinct. When he starts down the stairs from his top floor, aim through the window at the left side: at the diamond decoration above the leftmost yellow rose, which puts you close to his head when he appears. Shoot him there. If anyone saw it, load the quick save."
         sources: [bangkok-ludo-229]
       - id: exit
         at: exit/speedboat
@@ -239,7 +224,6 @@ runs:
     saves:
       - { id: wine, name: WINE, kind: hard, captures: "In the [[disguise/recording-crew]] outfit on the top floor of the Emperor Suite, nobody has seen you, [[npc/dexy-barat|Dexy]] awake with her wine untouched, both targets alive." }
       - { id: suite, name: SUITE, kind: hard, captures: "In the [[disguise/hotel-staff]] outfit, [[npc/dexy-barat|Dexy]] awake, [[area/ken-morgans-suite]] cleaned, the [[disguise/exterminator]] outfit lying in the [[area/stock-room]], [[npc/julian|Julian]] dead, both targets alive, [[target/jordan-cross|Jordan]] upstairs." }
-      - { id: cake, name: CAKE, kind: save, captures: "In the [[disguise/kitchen-staff]] outfit behind the divider in the [[area/birthday-reception|Molly Blue Lounge]], the topper on the cake, [[target/ken-morgan|Ken]] dead off his balcony, [[npc/golfer|the golfer]] shot, [[target/jordan-cross|Jordan]] on his way down." }
     legs:
       - id: start
         at: object/telephone
@@ -359,16 +343,14 @@ runs:
         do: Topper on the cake
         text: "Up to the [[area/birthday-reception|Molly Blue Lounge]] on the 2nd floor and put the topper on the cake. Hide behind the divider in the north-east corner of the room."
         sources: [bangkok-ludo-224, bangkok-hitmaps]
-      - id: cake-save
-        do: "Save to slot 3 (CAKE)"
-        save: cake
       - id: cake
+        quicksave: true
         at: "object/cake#0"
         do: Lethal poison into the cake
         earns: [have-your-cake]
         text: "When [[target/jordan-cross|Jordan]] reaches this floor, put the [[item/lethal-poison-vial]] into the cake and go back behind the divider. Stay there until he has eaten and died: [[challenge/have-your-cake]]."
         note: "The guide warns: if you leave the floor, he does not die until you come back up. [[npc/dexy-barat|Dexy]] is awake in this playthrough (slot 1 was loaded away): a crew member calls her when the topper is on, and she leads [[target/jordan-cross|Jordan]] down (Hitman Forum bug report)."
-        unverified: "Two forum reports say the party sometimes stalls: [[npc/dexy-barat|Dexy]] stops at the entrance of the Emperor Suite and both go back to their routine. One player blamed her standing in his way; the other had killed [[target/ken-morgan|Ken]] first, as this run does. If he has not come after a long wait, load slot 3 once; if he still does not come, finish the run without the cake and do the cake steps alone in a later short run, with [[target/ken-morgan|Ken]] alive."
+        unverified: "Two forum reports say the party sometimes stalls: [[npc/dexy-barat|Dexy]] stops at the entrance of the Emperor Suite and both go back to their routine. One player blamed her standing in his way; the other had killed [[target/ken-morgan|Ken]] first, as this run does. If he has not come after a long wait, load the quick save once; if he still does not come, finish the run without the cake and do the cake steps alone in a later short run, with [[target/ken-morgan|Ken]] alive."
         sources: [bangkok-ludo-224, bangkok-hitmaps, bangkok-peacock, bangkok-forum-cake-bug, bangkok-forum-cake-dexy]
       - id: exit
         at: exit/tunnel
@@ -394,8 +376,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The coin lures [[npc/otis-kaplan|Otis]] away in the office (ludo.guide: 'toss an object'); the emetic vial is only the fallback in the toilet step."
-    saves:
-      - { id: r4-toilet, name: TOILET, kind: hard, captures: "In [[area/ken-morgans-suite]] in the [[disguise/hotel-staff]] outfit, [[npc/otis-kaplan|Otis]] dead and hidden, [[target/ken-morgan|Ken]] alive and still inspecting, the mess on the bathroom counter not yet cleaned." }
     legs:
       - id: start
         at: object/telephone
@@ -416,16 +396,14 @@ runs:
         quicksave: true
         text: "After [[target/ken-morgan|Ken]] has looked at the [[area/morgans-office|office]], stand in its east doorway and, as he and [[npc/otis-kaplan|Otis]] leave and before the door closes, toss your [[item/coin]] into the south-west corner of the office. Otis comes to look: loop behind him, snap his neck when he reaches the coin, and hide him."
         sources: [bangkok-ludo-223]
-      - id: toilet-save
-        do: "Save to slot 1 (TOILET)"
-        save: r4-toilet
       - id: drown
+        quicksave: true
         at: area/morgans-bathroom
         do: The counter cleaned in front of him; drown Ken at the toilet
         earns: [traditions-of-the-trade]
         text: "Ken looks where the soda cans were and goes into the [[area/morgans-bathroom|bathroom]]. Clean the mess on the counter in front of him: he goes to inspect the toilet. Drown him there while he bends over it. [[challenge/traditions-of-the-trade]] pops."
         note: "Ludo.guide part 223, steps 14 to 16: 'A mess on the counter needs to be cleaned up in front of him so he inspects the Toilet. Drown Ken when he inspects the Toilet.'"
-        unverified: "Only one written source has this scene. If he does not go to the toilet, load slot 1; the fallback is the [[item/emetic-poison-vial]] in something he drinks: an emetic victim goes to a toilet to be sick and can be drowned there (gamepressure describes it for an agent in Berlin); that Ken does the same is not confirmed."
+        unverified: "Only one written source has this scene. If he does not go to the toilet, load the quick save; the fallback is the [[item/emetic-poison-vial]] in something he drinks: an emetic victim goes to a toilet to be sick and can be drowned there (gamepressure describes it for an agent in Berlin); that Ken does the same is not confirmed."
         sources: [bangkok-ludo-223, bangkok-c47-peacock, bangkok-wiki-traditions, bangkok-c47-forum, berlin-gp-lowenthal]
       - id: exit
         do: End the mission from the menu

@@ -41,7 +41,6 @@ runs:
         - "The syringe is for the poison branch only. The [[pickup/bench]] is public and lies on your way from the start."
         - "Both reports name the [[item/electronic-key-hacker]] for the [[area/vault]] door. It lost its slot to the syringe because the [[item/vault-keycard]] lies on a table in the front room you walk through. If you would rather hack the reader, swap it in for the syringe and take the poison kill another day."
     saves:
-      - { id: stairs, name: STAIRS, kind: save, captures: "At the top of the stairs in [[target/galen-vholes|Vholes]]' house. The [[npc/vholes-gardeners|two gardeners]] and the living-room [[npc/clinic-aide|aide]] knocked out, keycard in your pocket, vacuum cleaner still off, no police inside." }
       - { id: office, name: OFFICE, kind: hard, captures: "Second [[npc/clinic-aide|aide]] knocked out, [[target/galen-vholes|Vholes]] alone and awake in or beside his office, you unseen with syringe and pistol." }
     legs:
       - { id: start, at: start/whittleton-creek, do: Start at the bus stop in your suit, text: "The only start without a disguise. Walk; running past the people on the street is fine, but do not waste time.", sources: [hitmaps-bitter-pill] }
@@ -53,11 +52,10 @@ runs:
       - { id: door, at: "item/vholes-house-key#1", do: Pick the back door, text: "With the [[item/lockpick-mk-iii]]. A spare [[item/vholes-house-key]] lies on a small table just inside.", sources: [steam-bitter-pill, hitmaps-bitter-pill] }
       - { id: aide, at: npc/clinic-aide, do: Knock out the aide in the living room, text: "The [[npc/clinic-aide|aide]] who mops the ground floor. Throw the briefcase from behind, then pick it up again.", sources: [steam-bitter-pill, wiki-bitter-pill-walkthrough] }
       - { id: keycard, at: item/vault-keycard, do: Pocket the Vault Keycard, text: "On a table in the front room on the ground floor, where the [[npc/clinic-aide|aide]] you just knocked out was cleaning. It is for the basement after the kill.", sources: [hitmaps-bitter-pill, wiki-cellar-door, wiki-bitter-pill-walkthrough] }
-      - { id: stairs-save, at: "area/schmidt-property#2", do: "Save to slot 1 (STAIRS)", save: stairs, text: "At the top of the stairs, where the Steam author saves too." }
-      - { id: vacuum, at: "object/vacuum-cleaner#3", do: Switch on the vacuum cleaner and take the second aide,
+      - { id: vacuum, quicksave: "At the top of the stairs, where the Steam author saves too.", at: "object/vacuum-cleaner#3", do: Switch on the vacuum cleaner and take the second aide,
           text: "It stands left of the stairs. The [[npc/clinic-aide|aide]] from the office comes out to switch it off: knock him out. [[target/galen-vholes|Vholes]] then leaves the office by one of its two doors or goes to the window.",
           sources: [steam-bitter-pill, hitmaps-bitter-pill] }
-      - { id: office-save, at: poi/consultation-office, do: "Save to slot 2 (OFFICE)", save: office, text: "Before you touch him." }
+      - { id: office-save, at: poi/consultation-office, do: "Save to slot 1 (OFFICE)", save: office, text: "Before you touch him." }
       - { id: poison, at: poi/consultation-office, do: "Branch: the lethal syringe", earns: [tasteless-traceless, the-quack],
           text: "From behind, with the [[item/modern-lethal-syringe]]. Watch both popups, then load.",
           note: "The game counts any kill of the class poison on a target; nothing in the condition asks for an outfit or a place.",
@@ -66,7 +64,7 @@ runs:
       - { id: drag, load: office, at: object/water-cooler, do: Subdue him and drag him to the water cooler,
           text: "Subdue [[target/galen-vholes|Vholes]] from behind and lay him next to the [[object/water-cooler]] by the office door. Then step back so that you stand outside the puddle to come.",
           note: "Both halves are published. The wiki's own steps for this kill are: knock out whoever is in the room with him, knock him out, drag him to the cooler, shoot; it says the rating survives. A second written route (ludo.guide part 580) drags the sleeping target to the same cooler.",
-          unverified: "The two halves have not been published as one run: the fast entry is from the Steam guide, which shoots him at once with a rifle, and the kill is from the wiki. Untested is only the moment in between, when he walks out of the office after the vacuum cleaner and you have to get behind him. That is what slot 2 is for. Fallback from slot 2: snap his neck after subduing him, which still keeps the rating, and take the cooler kill in Run 3 from the [[save/chair]] save.",
+          unverified: "The two halves have not been published as one run: the fast entry is from the Steam guide, which shoots him at once with a rifle, and the kill is from the wiki. Untested is only the moment in between, when he walks out of the office after the vacuum cleaner and you have to get behind him. That is what slot 1 is for. Fallback from slot 1: snap his neck after subduing him, which still keeps the rating, and take the cooler kill in Run 3 from the [[save/chair]] save.",
           sources: [wiki-shocking, ludo-wc-580, steam-bitter-pill] }
       - { id: shock, at: object/wire-plug, aim: object/water-cooler, do: "Shoot the socket, then the cooler", quicksave: true, earns: [shocking-health-benefits, someone-could-hurt-themselves, the-quack],
           text: "First the power socket on the floor, then the [[object/water-cooler]], the order the written route gives. The water runs to the socket and to him. The game files this kill as an electric accident, so both challenges pop.",

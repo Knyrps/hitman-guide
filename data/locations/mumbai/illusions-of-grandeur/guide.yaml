@@ -24,7 +24,7 @@ runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no", weapon: "briefcase for the knockout, the fall for the kill", exit: "[[exit/main-street]]", alive: "everyone but [[target/basil-carnaby|Basil]]; him until slot 2 is saved; [[npc/basils-bodyguard|his bodyguard]] always" }
+    status: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no", weapon: "briefcase for the knockout, the fall for the kill", exit: "[[exit/main-street]]", alive: "everyone but [[target/basil-carnaby|Basil]]; him until slot 1 is saved; [[npc/basils-bodyguard|his bodyguard]] always" }
     goal: "[[target/basil-carnaby|Basil]] picks you out of the crowd and walks you to the one quiet place on his round. That pays a feat. Two kills are taken on branches from a save, and the kept one is a fall, which is an accident and a named kill at once."
     rules:
       - "Never change clothes. Kill only [[target/basil-carnaby|Basil]]; [[npc/basils-bodyguard|his bodyguard]] is knocked out and hidden."
@@ -43,13 +43,11 @@ runs:
         - "The stash lies among the pottery stalls on the street between the start and the [[area/chawl]]. HITMAPS shows no locked door beside it, and the wiki lists it for this mission (only the Balcony Pot and Rangan Tower stashes are missing here)."
         - "The pistol is only for the headshot branch."
     saves:
-      - { id: crowd, name: CROWD, kind: save, captures: "Standing in the crowd on the [[area/central-square]] in your suit, explosive collected, [[target/basil-carnaby|Basil]] not yet asked for a volunteer." }
       - { id: stairs, name: STAIRS, kind: hard, captures: "At the [[area/sniper-spot]]: [[npc/basils-bodyguard|the bodyguard]] in the container, [[target/basil-carnaby|Basil]] knocked out on the floor beside it, briefcase back in your hand, nobody alerted, [[challenge/wrong-person-to-ask]] popped." }
     legs:
       - { id: start, at: start/outside-chawl, do: Start outside the chawl in your suit, text: "The default start, and the only one this route is written for.", sources: [hitmaps-iog, ludo-mumbai-537, mumbai-iog-peacock-contract] }
       - { id: stash, at: pickup/pottery-market, do: Take the explosive from the stash, text: "On the street toward the [[area/chawl]].", sources: [hitmaps-iog, mumbai-iog-wiki-mission] }
-      - { id: crowd-save, at: target/basil-carnaby, do: "Save to slot 1 (CROWD)", save: crowd, text: "At the front entrance of the [[area/chawl]], before his act begins." }
-      - { id: volunteer, at: target/basil-carnaby, do: Volunteer for his act,
+      - { id: volunteer, quicksave: "At the front entrance of the [[area/chawl]], before his act begins.", at: target/basil-carnaby, do: Volunteer for his act,
           text: "[[target/basil-carnaby|Basil]] comes out, performs for the crowd and asks for a volunteer. Step forward. He leads you into the [[area/chawl]] and up the stairs, with [[npc/basils-bodyguard|his bodyguard]] behind.",
           sources: [wiki-basil, ludo-mumbai-537, hitmaps-iog] }
       - { id: ask, do: Follow him up until he asks for your money, earns: [wrong-person-to-ask],
@@ -58,25 +56,25 @@ runs:
       - { id: knock, do: Refuse and knock out both,
           text: "Refuse, and take a few steps up the stairs so that [[npc/basils-bodyguard|the bodyguard]] turns his back to you. Throw the briefcase at his head. Then knock out [[target/basil-carnaby|Basil]] at once, before he raises the alarm: by hand, or pick the case up and throw it again.",
           note: "[[target/basil-carnaby|Basil]] sees the knockout. That costs nothing: in the game's rating a witness who is a target and dies is not counted. [[npc/basils-bodyguard|The bodyguard]] must not see you, and he must stay alive.",
-          unverified: "Where to stand and how fast [[target/basil-carnaby|Basil]] reacts come from one written source (ludo.guide part 537); the forum, the wiki and Steam have no second account of this knockout. Fallback: load slot 1 and try again with the throw made from higher up the stairs. If it keeps failing, do not volunteer: in the suit you may walk the [[area/chawl]], so wait at these stairs for his round and throw from behind when the two arrive; the feat then moves to Run 2.",
+          unverified: "Where to stand and how fast [[target/basil-carnaby|Basil]] reacts come from one written source (ludo.guide part 537); the forum, the wiki and Steam have no second account of this knockout. Fallback: load the quick save and try again with the throw made from higher up the stairs. If it keeps failing, do not volunteer: in the suit you may walk the [[area/chawl]], so wait at these stairs for his round and throw from behind when the two arrive; the feat then moves to Run 2.",
           sources: [ludo-mumbai-537, wiki-basil, mumbai-iog-peacock-challenges] }
       - { id: hide, at: area/sniper-spot, do: Hide the bodyguard and bring Basil up,
           text: "Drag [[npc/basils-bodyguard|the bodyguard]] up the stairs and put him into the container at the [[area/sniper-spot]]. Drag [[target/basil-carnaby|Basil]] up and lay him beside it; do not put him in. Then fetch the briefcase.",
           note: "The [[area/sniper-spot]] is a hostile area in the suit. Nobody is posted up here in this mission, but do not linger at the railing.",
           sources: [ludo-mumbai-537, mumbai-iog-forum-chawl] }
-      - { id: stairs-save, at: area/sniper-spot, do: "Save to slot 2 (STAIRS)", save: stairs, text: "Before anything is done to him." }
+      - { id: stairs-save, at: area/sniper-spot, do: "Save to slot 1 (STAIRS)", save: stairs, text: "Before anything is done to him." }
       - { id: headshot, at: area/sniper-spot, do: "Branch: pistol headshot", earns: [straight-shot, the-illusionist],
           text: "One silenced shot to the head of the sleeping [[target/basil-carnaby|Basil]]. Watch both popups, then load.",
           note: "The game's condition for [[challenge/straight-shot]] is only a target killed by a headshot; awake or not does not matter. The walkthrough got it the same way with the rifle.",
           sources: [mumbai-iog-peacock-challenges, ludo-mumbai-537] }
       - { id: explode, load: stairs, at: area/sniper-spot, do: "Branch: the explosion", earns: [keep-calm-and-explode],
           text: "Drop the [[item/remote-breaching-charge]] right on [[target/basil-carnaby|Basil]], go down the stairs out of its reach and detonate. Watch the popup, then load. The walkthrough did exactly this to the knocked-out [[target/basil-carnaby|Basil]] in a bathroom of the [[area/chawl]], and the wiki says the charge kills a target when it goes off under them and counts as an explosion kill.",
-          note: "One forum player (2023) had a mine, a duck and a grenade only knock [[target/basil-carnaby|Basil]] out while he was walking; a second player killed him with a grenade at the first try. If the charge leaves him alive, load slot 2 and use the [[item/ica-remote-explosive]] from the stash the same way, laid against his body.",
+          note: "One forum player (2023) had a mine, a duck and a grenade only knock [[target/basil-carnaby|Basil]] out while he was walking; a second player killed him with a grenade at the first try. If the charge leaves him alive, load slot 1 and use the [[item/ica-remote-explosive]] from the stash the same way, laid against his body.",
           sources: [ludo-mumbai-536, mumbai-iog-wiki-breaching, mumbai-iog-peacock-challenges, mumbai-iog-forum-explosive, wiki-keep-calm] }
       - { id: dump, load: stairs, at: area/sniper-spot, do: "Kept: over the railing", earns: [lets-have-a-little-basil-hunt, someone-could-hurt-themselves],
-          text: "Load slot 2. Look over the balcony railing of the [[area/sniper-spot]] first: it is above the front of the [[area/chawl]], so wait until nobody stands below. Drag [[target/basil-carnaby|Basil]] to the railing and dump him over when the prompt appears. Both popups must come at once. Then check that the game still shows you as unspotted.",
+          text: "Load slot 1. Look over the balcony railing of the [[area/sniper-spot]] first: it is above the front of the [[area/chawl]], so wait until nobody stands below. Drag [[target/basil-carnaby|Basil]] to the railing and dump him over when the prompt appears. Both popups must come at once. Then check that the game still shows you as unspotted.",
           note: "What is settled: the challenge wants the kill method the game calls a push (the wiki counts pushing, pulling and dumping), a fall is an accident, and the rating ignores a body that is found after an accident. A dead bystander would cost the rating, which is why you look down first.",
-          unverified: "Nobody has published this dump at this railing. The wiki warns that dumping an unconscious person over a railing does not kill at every spot. If no prompt appears, if he survives, or if only one popup comes: load slot 2, snap his neck, put him into the container with [[npc/basils-bodyguard|the bodyguard]] and leave. The three ratings still come, and the fall moves to the push in Run 3, which has a written source.",
+          unverified: "Nobody has published this dump at this railing. The wiki warns that dumping an unconscious person over a railing does not kill at every spot. If no prompt appears, if he survives, or if only one popup comes: load slot 1, snap his neck, put him into the container with [[npc/basils-bodyguard|the bodyguard]] and leave. The three ratings still come, and the fall moves to the push in Run 3, which has a written source.",
           sources: [wiki-basil-hunt, mumbai-iog-peacock-challenges, mumbai-iog-wiki-accident, ludo-mumbai-537] }
       - { id: exit, at: exit/main-street, do: Leave by Main Street, earns: [silent-assassin-suit-only, silent-assassin, suit-only],
           text: "Down the stairs and out of the front of the [[area/chawl]]. The balcony is a trespassing zone since you refused him, so move when no guard looks. Leave the briefcase behind.",
@@ -102,25 +100,20 @@ runs:
         - "This is the written route's own loadout. With a briefcase in the other gear slot the rifle starts packed inside it, and the case is the knockout tool as well."
         - "The usual way, a rifle at an agency pickup, does not fit here: the nearest pickup, [[pickup/rooftop-north]], is a detour across the roofs to the south, and you would then carry two cases."
         - "The pistol is not needed."
-    saves:
-      - { id: queue, name: QUEUE, kind: save, captures: "Standing in the crowd on the [[area/central-square]] in your suit with the closed briefcase, [[target/basil-carnaby|Basil]] not yet asked for a volunteer." }
-      - { id: rifle, name: RIFLE, kind: hard, captures: "At the [[area/sniper-spot]]: [[npc/basils-bodyguard|the bodyguard]] in the container, [[target/basil-carnaby|Basil]] knocked out beside it, rifle still packed, nobody alerted." }
     legs:
       - { id: start, at: start/outside-chawl, do: Start outside the chawl in your suit, text: "Carry the briefcase closed.", sources: [ludo-mumbai-537] }
-      - { id: queue-save, at: target/basil-carnaby, do: "Save to slot 1 (QUEUE)", save: queue, text: "At the front entrance of the [[area/chawl]], before his act begins." }
-      - { id: volunteer, do: Volunteer and follow him upstairs,
+      - { id: volunteer, quicksave: "At the front entrance of the [[area/chawl]], before his act begins.", do: Volunteer and follow him upstairs,
           text: "As in Run 1. [[target/basil-carnaby|Basil]] stops at the [[poi/sniper-spot-stairs|stairs below the Sniper Spot]] and asks for your money.",
           note: "If [[challenge/wrong-person-to-ask]] did not come in Run 1, it pops here.",
           sources: [ludo-mumbai-537, wiki-basil] }
       - { id: knock, do: Refuse and knock out both,
           text: "Refuse, step up the stairs, throw the briefcase at [[npc/basils-bodyguard|the bodyguard]]'s head, then knock out [[target/basil-carnaby|Basil]] at once.",
-          unverified: "Where to stand comes from one written source (ludo.guide part 537), as in Run 1. Fallback: load slot 1. By now you know from Run 1 which position worked.",
+          unverified: "Where to stand comes from one written source (ludo.guide part 537), as in Run 1. Fallback: load the quick save. By now you know from Run 1 which position worked.",
           sources: [ludo-mumbai-537] }
       - { id: hide, at: area/sniper-spot, do: Hide the bodyguard and bring Basil up,
           text: "[[npc/basils-bodyguard|The bodyguard]] into the container at the [[area/sniper-spot]], [[target/basil-carnaby|Basil]] on the floor beside it. Fetch the briefcase.",
           sources: [ludo-mumbai-537] }
-      - { id: rifle-save, at: area/sniper-spot, do: "Save to slot 2 (RIFLE)", save: rifle, text: "Before the rifle comes out." }
-      - { id: shot, at: area/sniper-spot, do: Unpack the rifle and shoot him in the head,
+      - { id: shot, quicksave: "Before the rifle comes out.", at: area/sniper-spot, do: Unpack the rifle and shoot him in the head,
           text: "Take the [[item/sieger-300-ghost]] out of the case, one shot to the head of the sleeping [[target/basil-carnaby|Basil]], and put the rifle down at once. Dump his body into the container.",
           note: "If [[challenge/straight-shot]] did not come in Run 1, it pops here. The rating only asks that the weapon is a sniper rifle; the distance does not matter.",
           sources: [ludo-mumbai-537, wiki-sniper, mumbai-iog-peacock-challenges] }

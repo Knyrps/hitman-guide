@@ -68,7 +68,7 @@ runs:
       - "[[challenge/back-to-basics]] (game data): the same conditions with every target killed by a sniper rifle; any rifle counts, the map's one too. It pops once, in whichever of Santa Fortuna's Run 1, Dubai's Run 1, Dartmoor's Run 2 or this Run 1 you finish first."
       - "Switch on the rating display (the [[challenge/silent-assassin]] HUD option) in the game options (PowerPyx): two green pistols at the bottom left; red means the rating is lost, load."
       - "Camera check: none on the route (HITMAPS); this run destroys no recorder."
-      - "Leave at once after the shot. Game data: a murdered body seen by anyone but a target fails [[challenge/silent-assassin-suit-only]] and [[challenge/back-to-basics]], the targets' own bodies included, and they fall in the open on [[area/the-lotus-passage]]. Two players report this exact shot with the quick exit as clean (PowerPyx; Hitman Forum t/4424 post 4: the spot under the big [[area/glorious-leap-sign|neon sign]] gave that player [[challenge/sniper-assassin]] and [[challenge/silent-assassin-suit-only]]); the exit is a few steps from the sign. If the rating display turns red before you are through the door, load slot 2."
+      - "Leave at once after the shot. Game data: a murdered body seen by anyone but a target fails [[challenge/silent-assassin-suit-only]] and [[challenge/back-to-basics]], the targets' own bodies included, and they fall in the open on [[area/the-lotus-passage]]. Two players report this exact shot with the quick exit as clean (PowerPyx; Hitman Forum t/4424 post 4: the spot under the big [[area/glorious-leap-sign|neon sign]] gave that player [[challenge/sniper-assassin]] and [[challenge/silent-assassin-suit-only]]); the exit is a few steps from the sign. If the rating display turns red before you are through the door, load the quick save."
     loadout:
       start: start/river-side-walkway
       suit: Any suit
@@ -78,9 +78,6 @@ runs:
       notes:
         - "The written route takes a coin and nothing else (PowerPyx); the rifle is the map's. Your pistol is never used on a person; the lockpick only fills the slot."
         - "Pick the [[start/river-side-walkway]], not the [[start/train-station]]: it makes the [[area/the-data-core|data core]] optional, so you can leave right after the shot (PowerPyx)."
-    saves:
-      - { id: s1-roof, name: ROOF, kind: save, captures: "On the [[area/laundromat|laundromat]] roof with the rifle, the rifle guard in the crate, nobody has seen you, the drones not yet shot." }
-      - { id: s1-sign, name: SIGN, kind: hard, captures: "On the metal balcony behind the [[area/glorious-leap-sign]], all seven drones down, the two roof guards gone again, both targets on their way to [[area/the-lotus-passage]]." }
     legs:
       - id: laundromat
         at: area/laundromat
@@ -93,11 +90,8 @@ runs:
         text: "Go up the stairs to the balcony, sneaking past the guards in the stairwell without touching them. On the roof one [[disguise/street-guard|street guard]] stands alone by a sniper rifle: throw a [[item/brick]] from the roof so he turns his back to you, choke him from behind (non-lethal) and put him in the wooden crate there. Take the [[item/hackl-leviathan-sniper-rifle-covert]]."
         note: "PowerPyx chokes him without a distraction; gamepressure uses the brick. Both hide him in the crate."
         sources: [chongqing-ppx-saso, chongqing-gp-royce, chongqing-hitmaps]
-      - id: roof-save
-        do: "Save to slot 1 (ROOF)"
-        save: s1-roof
-        text: "Before the drones."
       - id: drone
+        quicksave: "Before the drones."
         at: intel/just-a-phone-call-away
         do: "Up the metal stairs, scan the broken drone"
         text: "Climb the metal stairs to the top of the roof and scan the broken drone with [[item/your-camera]]: this starts All-Seeing Eyes (the mission story is done in your profile; the scene still runs)."
@@ -118,17 +112,14 @@ runs:
         do: "The last two drones over the Block"
         text: "Two more drones appear over the Block, the building on the left: shoot them from the same spot. [[target/imogen-royce|Royce]] blames [[target/hush]] and calls him to a meeting on [[area/the-lotus-passage]], in plain view of the sign."
         sources: [chongqing-ppx-saso, chongqing-gp-royce]
-      - id: sign-save
-        do: "Save to slot 2 (SIGN)"
-        save: s1-sign
-        text: "Before the shot. Load this until both [[challenge/bullet-points]] and [[challenge/the-red-dragon]] pop. [[challenge/the-red-dragon]] is step 1 of the [[challenge/codename-47|Codename 47]] chain: once it has popped, step 2 is Run 5 on Santa Fortuna (Say Hello to my Little Friend), then Bangkok Run 4, Berlin Run 6 and Carpathian Mountains Run 2."
       - id: shot
+        quicksave: "Before the shot. Load this until both [[challenge/bullet-points]] and [[challenge/the-red-dragon]] pop. [[challenge/the-red-dragon]] is step 1 of the [[challenge/codename-47|Codename 47]] chain: once it has popped, step 2 is Run 5 on Santa Fortuna (Say Hello to my Little Friend), then Bangkok Run 4, Berlin Run 6 and Carpathian Mountains Run 2."
         at: area/glorious-leap-sign
         aim: poi/meetup-between-imogen-royce-and-hush
         do: "One headshot through both targets"
         earns: [bullet-points, the-red-dragon]
         status: { alive: none }
-        text: "Stay on the balcony behind the [[area/glorious-leap-sign]]. When [[target/imogen-royce|Royce]] steps forward and lines up with [[target/hush]], shoot through both heads with one bullet. [[challenge/bullet-points]] pops for the double kill and [[challenge/the-red-dragon]] for the headshot from the [[area/glorious-leap-sign|neon sign]]; with them [[challenge/eliminate-hush]] and [[challenge/eliminate-imogen-royce]] are already yours. If either of the two does not pop, load slot 2 and shoot again."
+        text: "Stay on the balcony behind the [[area/glorious-leap-sign]]. When [[target/imogen-royce|Royce]] steps forward and lines up with [[target/hush]], shoot through both heads with one bullet. [[challenge/bullet-points]] pops for the double kill and [[challenge/the-red-dragon]] for the headshot from the [[area/glorious-leap-sign|neon sign]]; with them [[challenge/eliminate-hush]] and [[challenge/eliminate-imogen-royce]] are already yours. If either of the two does not pop, load the quick save and shoot again."
         note: "[[challenge/bullet-points]] is also one of the three parts of [[unlock/achievement-future-shock|Future Shock]]; the other two come in Runs 2 and 3."
         unverified: "That the balcony behind the sign is the vantage point of [[challenge/the-red-dragon]] rests on the wiki's wording ('the [[area/glorious-leap-sign|neon sign]] vantage point') and a forum player who used 'the spot under the big [[area/glorious-leap-sign|neon sign]]' for the same scene; no source reports that challenge from this exact shot. gamepressure says a body shot is enough for [[challenge/bullet-points]]; the headshot is only for [[challenge/the-red-dragon]]. If that one still does not pop, take the double kill and leave it: Run 4 shoots the same meeting again and can take it."
         sources: [chongqing-ppx-saso, chongqing-gp-royce, chongqing-wiki-bullet-points, chongqing-wiki-red-dragon, chongqing-forum-4424, chongqing-forum-19883, chongqing-peacock]

@@ -50,9 +50,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "Exactly part 473's loadout (Krugermeier and a briefcase, [[start/village-hostel|Village Hostel]] start) plus coins. The wrench comes from the gas station."
-    saves:
-      - { id: e1-road, name: ROAD, kind: hard, captures: "At the truck on the [[area/jungle|jungle]] road with the car key, the truck guard knocked out and hidden in the tunnel, the [[item/wrench]] and the briefcase with you, nobody has seen you." }
-      - { id: e1-camp, name: CAMP, kind: hard, captures: "In the [[poi/hut-encampment]] with the [[item/black-book]] and the [[item/jungle-gate-key]], every road and path guard and the chef knocked out and hidden, [[target/blair-reddington|Blair]] on his round." }
     legs:
       - id: wrench
         at: "item/wrench#0"
@@ -65,13 +62,10 @@ runs:
         text: "Go through the tunnel to the truck where two guards talk; one walks off. When the one who stays goes to the railing to look, knock him out from behind (or throw the wrench at him), take the car key and hide him in the tunnel past the bridge."
         note: "The written routes dump this guard over the railing, which kills him; for this run he stays alive."
         sources: [sfe-ludo-473, sfe-ludo-474, sfe-hitmaps]
-      - id: road-save
-        do: "Save to slot 1 (ROAD)"
-        save: e1-road
       - id: north
         do: "North Path guards: the briefcase in the road, the wrench by the rock"
         text: "From the tunnel go to the south end of the guard rail on the east side: a muddy track leads to the [[poi/north-path]], guarded by two men. Put the briefcase on the yellow middle stripe near the large puddle, throw the wrench between the puddle and the rock wall, and step back into the tunnel. When one guard comes to the briefcase, knock him out and hide him in the tunnel; set the case down again and repeat for the second."
-        unverified: "Part 473 notes that the first guard may call the second over. If both come at once, load slot 1. The hiding place for this pair is part 474's 'the tunnel past the bridge'."
+        unverified: "Part 473 notes that the first guard may call the second over. If both come at once, load the quick save. The hiding place for this pair is part 474's 'the tunnel past the bridge'."
         quicksave: true
         sources: [sfe-ludo-473, sfe-ludo-474]
       - id: hut-path
@@ -90,16 +84,14 @@ runs:
         text: "Go to the gate to the [[area/coca-plantation|Coca Fields]] Path, slip through, knock out [[npc/gate-guard|the guard]] there and take the [[item/jungle-gate-key]]. Hide him in the foliage."
         note: "Part 473 does this after [[target/blair-reddington|Blair]] is down; here it comes first, so that he does not lie unconscious while you are away."
         sources: [sfe-ludo-473, sfe-ludo-472, sfe-hitmaps]
-      - id: camp-save
-        do: "Save to slot 2 (CAMP)"
-        save: e1-camp
       - id: blair
+        quicksave: true
         at: "object/coconuts#3"
         do: Blair and his guards out, under the coconut tree
         earns: [ive-got-a-deadly-bunch-of-coconuts, someone-could-hurt-themselves, the-poacher]
         text: "Wait in the hut. When [[target/blair-reddington|Blair]] and his two guards come back to the camp, come out and quickly knock out the guards, then [[target/blair-reddington|Blair]]. Drag the two guards into the [[area/shaman-hut]], out of sight. Drag [[target/blair-reddington|Blair]] under the coconut tree in the middle of the camp, step back and shoot the coconuts down onto him."
         note: "The coconut death is an accident kill (ludo.guide part 473 lists 'Kill a Target in an accident' under its coconut method; the game data holds no accident flag for the coconut set piece, so this is the written source only), so his body may be found. The knock-outs, the drag and the coconuts are part 473's; it then dumps the guards into the sacred pool, which kills them, so here they go into the hut instead (where part 473 also left the chef)."
-        unverified: "This run joins two written pieces and nobody has published it as one: part 473's suit-only knock-outs and coconut kill (which it does not claim as [[challenge/silent-assassin]], because it kills the guards) and part 474's Master clearing for [[challenge/silent-assassin-suit-only]]. Whether one guard sees the knock-out of the other on Professional is not stated. If anyone turns to you, load slot 2 and try when the second guard looks away."
+        unverified: "This run joins two written pieces and nobody has published it as one: part 473's suit-only knock-outs and coconut kill (which it does not claim as [[challenge/silent-assassin]], because it kills the guards) and part 474's Master clearing for [[challenge/silent-assassin-suit-only]]. Whether one guard sees the knock-out of the other on Professional is not stated. If anyone turns to you, load the quick save and try when the second guard looks away."
         sources: [sfe-ludo-473, sfe-ludo-472, sfe-peacock, sfe-hitmaps]
       - id: exit
         at: exit/pickup-truck
@@ -125,8 +117,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The case the rifle comes in replaces the empty briefcase of Run 1 as the lure (ludo.guide part 474: 'Get the briefcase, then the gas station')."
-    saves:
-      - { id: e2-clear, name: CLEAR, kind: hard, captures: "On the [[area/jungle|jungle]] road with the rifle case, the car key, every road and path guard and the chef knocked out and hidden, the [[item/black-book]] taken, [[target/blair-reddington|Blair]] on his round." }
     legs:
       - id: case
         at: pickup/village-construction-building
@@ -140,14 +130,12 @@ runs:
         unverified: "Part 474's Master line ('Get the briefcase ... Bring out the rifle when all guards are clear') does not say whether the case holds the rifle when it lies on the road as the lure. If a guard picks the case up, he may carry the rifle off to a weapons box: load the quick save. Fallback: lure with a coin instead and keep the case with you."
         quicksave: true
         sources: [sfe-ludo-474, sfe-ludo-473]
-      - id: clear-save
-        do: "Save to slot 1 (CLEAR)"
-        save: e2-clear
       - id: shot
+        quicksave: true
         do: Rifle out, Blair in the head
         earns: [straight-shot]
         text: "Take the rifle out of the case and shoot [[target/blair-reddington|Blair]] in the head where nobody sees you do it. Game data: [[challenge/sniper-assassin]] needs the target killed by a sniper rifle, no other kill, nobody who spots you, no recording; found bodies do not matter. Where he stands still on his round (ludo.guide part 472): over the pot of stew in the [[poi/hut-encampment]] at the start, and on the [[poi/hut-path]] for a phone call."
-        unverified: "No written source gives a firing spot, and HITMAPS has no sniper node for this mission. The only report is a player who did this challenge 'sneaking on the cliffs with a sniper' (Hitman Forum, post 141 of the unlocks thread), in a street soldier's outfit. Pick your spot on the spot; if a guard sees the shot, load slot 1."
+        unverified: "No written source gives a firing spot, and HITMAPS has no sniper node for this mission. The only report is a player who did this challenge 'sneaking on the cliffs with a sniper' (Hitman Forum, post 141 of the unlocks thread), in a street soldier's outfit. Pick your spot on the spot; if a guard sees the shot, load the quick save."
         sources: [sfe-ludo-472, sfe-ludo-474, sfe-forum-sniper, sfe-peacock]
       - id: exit
         at: exit/pickup-truck

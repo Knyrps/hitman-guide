@@ -33,8 +33,6 @@ runs:
       notes:
         - "The noise maker is thrown out of the window to the guard by the lamp: he picks it up and carries it away."
         - "The lockpick is a spare for the [[area/town-hall|town hall]] doors; the route climbs and needs none."
-    saves:
-      - { id: window, name: WINDOW, kind: hard, captures: "In the reception of the [[area/town-hall]], window above the container shot out, [[target/dino-bosco|Bosco]] on his way to the cafe, nobody has seen you." }
     legs:
       - id: start
         at: start/city-gates
@@ -53,13 +51,11 @@ runs:
         quicksave: true
         text: "He walks through the [[area/town-hall|town hall]] to the [[area/ice-cream-shop]]. Cut through the main office to the reception; behind the desk is a container. Shoot the window above it. A guard stands by the gas lamp at the foot of the tree outside."
         sources: [sapienza-ludo-139]
-      - id: window-save
-        do: "Save to slot 1 (WINDOW)"
-        save: window
       - id: lure
+        quicksave: true
         do: Throw the noise maker to the lamp guard
         text: "When [[target/dino-bosco|Bosco]] stops in the cafe and then moves to the booth, step back from the container, aim at the tree and throw the [[item/ica-remote-audio-distraction]] out near the guard. He picks it up and walks off with it."
-        unverified: "One written route only. If he does not take it, trigger it so he comes to look, and load slot 1 if he stays near the lamp: his death fails the rating."
+        unverified: "One written route only. If he does not take it, trigger it so he comes to look, and load the quick save if he stays near the lamp: his death fails the rating."
         sources: [sapienza-ludo-139]
       - id: lamp
         aim: "object/gas-heater-lamp#0"

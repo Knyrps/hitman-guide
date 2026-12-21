@@ -37,9 +37,6 @@ runs:
       smuggle: null
       notes:
         - "The written route's loadout. The phone, rung from a distance, brings guards one by one; the lockpick opens the church's west door and [[target/brother-akram|Akram]]'s apartment."
-    saves:
-      - { id: pen, name: PEN, kind: hard, captures: "Behind the screen of the reading area, three guards and a [[disguise/church-staff|church staff]] man asleep and hidden, [[target/craig-black|Craig]] about to sign books." }
-      - { id: akram, name: AKRAM, kind: hard, captures: "At the living room door in [[target/brother-akram|Akram]]'s apartment, his guards asleep, [[target/craig-black|Craig]] dead and hidden." }
     legs:
       - id: start
         at: start/portico
@@ -57,10 +54,8 @@ runs:
         quicksave: true
         text: "Put the phone by the tower stairs, to the right of the container, and ring it from the basement stairs: subdue the patrolling guard and hide him. Up to the balcony and the next platform: ring the phone there for the balcony guard, follow him down and stun him with a soda can. Take the phone back."
         sources: [sapienza-ludo-324]
-      - id: pen-save
-        do: "Save to slot 1 (PEN)"
-        save: pen
       - id: pen
+        quicksave: true
         at: object/pen
         do: The pen behind the reading area
         earns: [the-pen-is-mightier-than-the-sword]
@@ -71,10 +66,8 @@ runs:
         quicksave: true
         text: "Take two coins in the public part of the reading area. Go to the building ludo.guide calls Building 5 and pick the apartment door. Subdue the woman inside (in the kitchen, or lured to the closet with a coin). Pick the back door, loop behind it, throw the toy tank at the flower pot by the stairs and stun the guard who comes down with a soda can. Up the stairs: when [[target/brother-akram|Akram]] has left the kitchen and the other guard is at the stove, subdue that guard."
         sources: [sapienza-ludo-324, sapienza-ludo-325]
-      - id: akram-save
-        do: "Save to slot 2 (AKRAM)"
-        save: akram
       - id: akram
+        quicksave: true
         do: A coin, then the shot
         text: "At the living room door throw a coin into the corner. Shoot [[target/brother-akram|Akram]] in the head just before he bends for it."
         sources: [sapienza-ludo-324]
@@ -105,8 +98,6 @@ runs:
       smuggle: "[[item/sieger-300-ghost]] at the [[pickup/sewers]] agency pickup"
       notes:
         - "The written route's loadout. The briefcase with the rifle waits in the sewer tunnels, on the way to [[npc/super-fan|the Super Fan]]."
-    saves:
-      - { id: tower, name: TOWER, kind: hard, captures: "On top of the bell tower with the rifle, the tower cleared, the recorder destroyed, the clockworks started." }
     legs:
       - id: fan
         at: pickup/sewers
@@ -125,11 +116,8 @@ runs:
         do: Recorder and clockworks in the basement
         text: "Down to the church basement: destroy the recorder and start the [[object/bell-tower-clockworks]]. The bell rings and both targets walk to the meeting."
         sources: [sapienza-ludo-326, sapienza-hitmaps-author]
-      - id: tower-save
-        do: "Save to slot 1 (TOWER)"
-        save: tower
-        text: "Back on top of the tower with the rifle out."
       - id: shots
+        quicksave: "Back on top of the tower with the rifle out."
         aim: poi/meeting-spot
         do: Shoot both at the wall
         earns: [straight-shot]
@@ -164,8 +152,6 @@ runs:
       smuggle: null
       notes:
         - "The written route's loadout. The vial is for [[target/craig-black|Craig]]'s bottle; [[target/brother-akram|Akram]]'s pot gets rat poison from the winery."
-    saves:
-      - { id: toilet, name: TOILET, kind: hard, captures: "At the church restrooms in the [[disguise/super-fan]] outfit, [[target/craig-black|Craig]]'s bottle poisoned, [[target/brother-akram|Akram]]'s apartment cleared, the toilet cleared." }
     legs:
       - id: fan
         marks: ["item/soda-can#2", "item/soda-can#3", "item/brick#0"]
@@ -187,15 +173,12 @@ runs:
         quicksave: true
         text: "Back down to the sewer tunnels through Building 4 and put on the [[disguise/super-fan]] outfit. To the beach, pick the south door of the winery and take the rat poison. In Building 5, pick the apartment door and subdue the woman; pick the back door, lure the guard down with the toy tank and stun him; upstairs, knock out the other guard while [[target/brother-akram|Akram]] is in the living room and hide him outside in the corner."
         sources: [sapienza-ludo-324, sapienza-ludo-325]
-      - id: toilet-save
-        do: "Save to slot 1 (TOILET)"
-        save: toilet
-        text: "At the church restrooms, after clearing the south toilet: open it from the left, throw a coin into the east corner, knock out the man inside with the crowbar and hide him: [[target/craig-black|Craig]] comes to this toilet next."
       - id: craig
+        quicksave: "At the church restrooms, after clearing the south toilet: open it from the left, throw a coin into the east corner, knock out the man inside with the crowbar and hide him: [[target/craig-black|Craig]] comes to this toilet next."
         do: Drown Craig in the south toilet
         earns: [true-fan, hold-my-hair, someone-could-hurt-themselves]
         text: "He comes sick from his bottle to the south toilet. Follow him in, close the door, drown him. Hide him and take his clothes: if he is found, the meeting with [[target/brother-akram|Akram]] does not happen. The counter of [[challenge/purify-the-spirits]] shows 1 of 2."
-        unverified: "One forum player reported that [[target/craig-black|Craig]] throws up in the graveyard instead of a toilet, and the guide notes a change of toilet between game versions. If he does not come, check the north toilet and the graveyard; load slot 1 if he dies elsewhere."
+        unverified: "One forum player reported that [[target/craig-black|Craig]] throws up in the graveyard instead of a toilet, and the guide notes a change of toilet between game versions. If he does not come, check the north toilet and the graveyard; load the quick save if he dies elsewhere."
         sources: [sapienza-ludo-325, sapienza-forum-purify, sapienza-peacock]
       - id: meeting
         at: poi/meeting-spot
@@ -237,8 +220,6 @@ runs:
       smuggle: null
       notes:
         - "The challenge tile shows 47 with a remote explosive (wiki); a map [[item/propane-flask]] shot with the pistol is the alternative, three lie in the church shed (ludo.guide). The lockpick opens [[target/brother-akram|Akram]]'s doors."
-    saves:
-      - { id: boom, name: BOOM, kind: hard, captures: "In the reading area with the invitation, the charge lying where [[target/craig-black|Craig]] reads, [[target/craig-black|Craig]] away from it, both targets alive." }
     legs:
       - id: fan
         marks: ["item/soda-can#2", "item/soda-can#3", "item/brick#0"]
@@ -251,13 +232,11 @@ runs:
         text: "Show the invitation and go into the reading area of the church. Watch [[target/craig-black|Craig]] with Instinct: note where he stands while he reads to the guests. When he leaves that spot to sign books behind the screen or to walk outside, put the [[item/ica-remote-explosive]] down there when nobody looks, and step back to the edge of the reading area."
         unverified: "No written method: the challenge came in 2023, after the written guides; the only walkthrough found is a video whose description could not be read. Unknown: the exact spot where he reads and whether a charge can be put there unseen. If you are seen placing it, load the quick save and try while the guests look at him."
         sources: [sapienza-wiki-boom, sapienza-ludo-320, sapienza-peacock]
-      - id: boom-save
-        do: "Save to slot 1 (BOOM)"
-        save: boom
       - id: boom
+        quicksave: true
         do: Set it off while he reads
         earns: [boom-beats-blah]
-        text: "When he stands at the charge and reads again, set it off. The challenge shows only at the mission end; if he was not reading at that moment, load slot 1."
+        text: "When he stands at the charge and reads again, set it off. The challenge shows only at the mission end; if he was not reading at that moment, load the quick save."
         sources: [sapienza-wiki-boom, sapienza-peacock]
       - id: apartment
         do: Into Akram's apartment
@@ -294,7 +273,6 @@ runs:
     saves:
       - { id: bottle, name: BOTTLE, kind: save, captures: "In the church as a [[disguise/waiter]] with the invitation, [[target/craig-black|Craig]]'s bottle not yet poisoned." }
       - { id: meet, name: MEET, kind: save, captures: "In [[disguise/brother-akram]], the virus in your pocket, [[target/brother-akram|Akram]] dead, the clockworks not yet started." }
-      - { id: crypt, name: CRYPT, kind: save, captures: "In the crypt by the smoke machine with insecticide, the lamp repaired, [[target/craig-black|Craig]] on his way down." }
     legs:
       - id: fan
         at: pickup/sewers
@@ -358,11 +336,8 @@ runs:
         quicksave: true
         text: "The one gardener works the north end of the graveyard: lure him to the crypt, subdue him and put his outfit on and off (ludo.guide part 320). Take the insecticide (sewer tunnels, by the boiler at the church restroom stairs). Make an SFX man sick on his way out of the crypt (rat poison in his water, or the guide's emetic syringe), subdue him where he throws up and take his outfit. In the crypt take the screwdriver by the basement door and repair the [[object/lamp]] while the guard is at the far side."
         sources: [sapienza-ludo-325, sapienza-ludo-316, sapienza-ludo-320, sapienza-hitmaps-author]
-      - id: crypt-save
-        at: object/smoke-machine
-        do: "Save to slot 3 (CRYPT)"
-        save: crypt
       - id: grave
+        quicksave: true
         at: object/smoke-machine
         do: "Smoke machine, neck, the open grave"
         earns: [the-gravedigger]

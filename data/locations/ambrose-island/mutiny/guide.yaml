@@ -33,24 +33,18 @@ runs:
         - "The [[item/kalmer]] is the knockout players confirm for the targets: one dart from a distance. In the game's data every dart pistol belongs in the concealed-weapon slot, not in a gear slot, and that slot holds the silenced pistol for the orange tree. So the Kalmer travels as the smuggled item. Guards go on alert after a dart, so wait before you pick up the piece."
         - "The mission offers all three pickups with both starts, but nobody reports opening one after washing up. Only [[target/zui]] depends on it, and she can be knocked out by hand instead."
         - "The second gear slot stays free. The saber for the bamboo lies in the [[area/jungle]]."
-    saves:
-      - { id: gear, name: GEAR, kind: save, captures: "Gear collected, nothing else done." }
-      - { id: soup, name: SOUP, kind: save, captures: "All four soup ingredients and the fake ring in your pockets, pot untouched, all three targets awake." }
-      - { id: pieces, name: PIECES, kind: save, captures: "All three spyglass pieces in hand, nobody dead." }
     legs:
       - { id: start, at: start/washed-up, do: Wake up on the shore, text: "No gear yet. Follow the path inland.", sources: [hitmaps-mutiny, patch-3-300-1] }
       - { id: bawma, at: intel/bawmas-request, do: Contact Bawma, text: "[[npc/bawma]] asks for the three spyglass pieces that [[target/zui]], [[target/stockton|Stockton]] and [[target/spoon|Spoon]] carry. Skip through his lines; even so it takes close to a minute before you can reach your gear.", sources: [hitmaps-mutiny, wiki-mutiny, mutiny-peacock-contract] }
       - { id: box, at: object/equipment-box, do: Collect your gear, text: "In [[area/madame-serafines-hut]].", sources: [hitmaps-mutiny, patch-3-300-1] }
-      - { id: gear-save, at: object/equipment-box, do: "Save to slot 1 (GEAR)", save: gear, text: "" }
-      - { id: ring-buy, at: item/plastic-diamond-ring, do: Buy the Plastic Diamond Ring, text: "From the [[npc/ring-vendor]] for 2 coins. Two coins lie right beside him; more lie around the [[area/village]] for the starfish.", sources: [hitmaps-mutiny, patch-3-300-1] }
+      - { id: ring-buy, quicksave: true, at: item/plastic-diamond-ring, do: Buy the Plastic Diamond Ring, text: "From the [[npc/ring-vendor]] for 2 coins. Two coins lie right beside him; more lie around the [[area/village]] for the starfish.", sources: [hitmaps-mutiny, patch-3-300-1] }
       - { id: stash, at: pickup/farahs-place, do: Look into the stash, text: "The trashcan at [[area/farahs-place]], a few steps from the vendor. Take the [[item/kalmer]].",
           unverified: "The mission's definition lists this stash for both starts, but no player reports using one after washing up. If it is empty, carry on: Zui then has to be knocked out by hand (see her step) or the run restarts with the Kalmer in the pistol slot, where the orange needs another way down.", sources: [hitmaps-mutiny, mutiny-peacock-contract] }
       - { id: powder, at: "item/bag-of-gunpowder#3", do: Take a Bag of Gunpowder, text: "The brimstone for the soup. On the ground floor near the [[pickup/food-storage]] hut.", sources: [hitmaps-mutiny, forum-mutiny-recipe] }
       - { id: rum, at: "item/a-bottle-of-rum#3", do: Take A Bottle of Rum, text: "The liquid courage. Take a normal bottle, not the explosive kind.", sources: [hitmaps-mutiny, forum-mutiny-recipe] }
       - { id: starfish, at: "item/starfish#2", do: Buy the Starfish, text: "The vendor sells it for 2 coins. Two free ones lie on the north shore, where [[target/stockton|Stockton]] keeps watch.", sources: [hitmaps-mutiny, sa-mutiny] }
       - { id: orange, at: item/orange, do: Shoot an orange off the tree, text: "In the [[area/cemetery]]. Shoot just above the fruit, at the stem. It grows back if you destroy it.", sources: [hitmaps-mutiny, forum-mutiny-orange] }
-      - { id: soup-save, at: object/soup-pot, do: "Save to slot 2 (SOUP)", save: soup, text: "Before you touch the pot." }
-      - { id: soup, at: object/soup-pot, do: Cook the Sleeping Soup, earns: [a-broth-most-foul],
+      - { id: soup, quicksave: "Before you touch the pot.", at: object/soup-pot, do: Cook the Sleeping Soup, earns: [a-broth-most-foul],
           text: "Add the [[item/orange]], the rum, the [[item/starfish]] and the gunpowder. When the soup is complete the game offers to poison it: decline. [[target/spoon|Spoon]] eats at [[poi/soup-table]]; the challenge pops when he has finished.",
           note: "If adding ingredients draws attention in your suit, take a [[disguise/cook]] outfit first. HITMAPS only requires it for poisoning.",
           sources: [hitmaps-mutiny, patch-3-300-1, sa-mutiny, mutiny-peacock-challenges] }
@@ -63,8 +57,7 @@ runs:
       - { id: hole, at: object/hole, do: Plant the fake ring, quicksave: true,
           text: "Put the [[item/plastic-diamond-ring]] into the [[object/hole]] while the two diggers look away; the prompt is suspicious in any outfit. They call [[target/stockton|Stockton]]; he comes, sends them off and stands there alone.", sources: [forum-mutiny-ring, hitmaps-mutiny] }
       - { id: stockton, at: object/hole, do: Subdue Stockton and take the barrel, text: "From behind, once the diggers are gone. Take the [[item/spyglass-middle-barrel]].", sources: [forum-mutiny-ring, wiki-mutiny, sa-mutiny] }
-      - { id: pieces-save, at: object/hole, do: "Save to slot 3 (PIECES)", save: pieces, text: "The treasure hunt starts here." }
-      - { id: saber, at: "item/saber#0", do: Take the saber, text: "It lies in the [[area/jungle]] close to the bamboo.", sources: [hitmaps-mutiny] }
+      - { id: saber, quicksave: "The treasure hunt starts here.", at: "item/saber#0", do: Take the saber, text: "It lies in the [[area/jungle]] close to the bamboo.", sources: [hitmaps-mutiny] }
       - { id: bamboo, at: "object/bamboo-stalks#1", do: Cut through the bamboo, text: "With the saber. A lit [[item/wooden-torch]] works too. The treasure lies to the west, where the main mission has its default start.",
           unverified: "HITMAPS marks five bamboo walls and no source says which one blocks the way to the treasure. This one stands next to the saber. Follow the objective marker; if this wall leads nowhere, the next one to the north has a saber beside it as well.", sources: [hitmaps-mutiny, mutiny-forum-bush] }
       - { id: ring, at: item/giant-diamond-ring, do: Follow the spyglass to the treasure, earns: [pacifist],
@@ -82,7 +75,7 @@ runs:
     rules:
       - Never change out of your suit. Never get spotted. Kill only the three targets.
       - "Do not knock anyone out unless you must; the route needs none."
-      - "[[target/zui]] has a bodyguard at the meeting. If he burns with them, the rating is lost: a dead non-target fails it even in an accident. Watch the kill messages after the fire and load slot 1 if a fourth name appears."
+      - "[[target/zui]] has a bodyguard at the meeting. If he burns with them, the rating is lost: a dead non-target fails it even in an accident. Watch the kill messages after the fire and load the quick save if a fourth name appears."
     loadout:
       start: start/madame-serafines-hut
       suit: Any suit
@@ -93,16 +86,13 @@ runs:
         - "The lockpick is for [[area/farahs-office]], whose door asks for the [[item/village-master-key]]."
         - "Players open the tank with a wrench. You own none, so the plan is the other way HITMAPS names: shoot the valve with the silenced pistol. A [[item/wrench]] lies on the ground floor beside the [[pickup/food-storage]] hut if the shot does not work."
         - "[[item/the-big-one]] is the lighter in reserve: a player threw one into the puddle after raising the flag and kept the suit-only rating with five stars."
-    saves:
-      - { id: flag, name: FLAG, kind: save, captures: "At the flag pole with the flag, nothing raised, valve untouched, all three targets alive, you unseen." }
     legs:
       - { id: start, at: start/madame-serafines-hut, do: Start in Madame Serafine's hut, text: "From this start there is no treasure hunt. The three targets are the mission.", sources: [forum-mutiny-serafine, forum-mutiny-start, mutiny-peacock-contract] }
       - { id: office, at: object/safe, do: Take the Pirate Flag from the safe, quicksave: true,
           text: "In [[area/farahs-office]], upstairs at [[area/farahs-place]]. Pick the door when nobody looks. The code is 2324.",
           unverified: "No source says this door can be picked. The same key group was picked on this map in the main mission (the [[pickup/food-storage]] door). If the pick does not work: a second [[item/village-master-key]] is buried in the [[area/cemetery]] and needs a [[item/shovel]]; picking the key up is suspicious in a suit, so do it unseen.", sources: [hitmaps-mutiny, sa-mutiny] }
-      - { id: flag-save, at: object/flag-pole, do: "Save to slot 1 (FLAG)", save: flag, text: "Before you raise anything." }
-      - { id: valve, at: object/gas-tank, do: Shoot the valve, text: "One silenced shot from cover. Oil runs out into a puddle beside the [[object/flag-pole]], where the three will stand.",
-          unverified: "The shot is the alternative HITMAPS gives; every player report uses a wrench, so nobody says whether the bullet draws people or how far the puddle reaches. If the shot does nothing or brings a guard, load slot 1, fetch the [[item/wrench]] and loosen the valve unseen; that prompt is suspicious in any outfit.", sources: [hitmaps-mutiny, forum-mutiny-tank2, mutiny-forum-wrench] }
+      - { id: valve, quicksave: "Before you raise anything.", at: object/gas-tank, do: Shoot the valve, text: "One silenced shot from cover. Oil runs out into a puddle beside the [[object/flag-pole]], where the three will stand.",
+          unverified: "The shot is the alternative HITMAPS gives; every player report uses a wrench, so nobody says whether the bullet draws people or how far the puddle reaches. If the shot does nothing or brings a guard, load the quick save, fetch the [[item/wrench]] and loosen the valve unseen; that prompt is suspicious in any outfit.", sources: [hitmaps-mutiny, forum-mutiny-tank2, mutiny-forum-wrench] }
       - { id: raise, at: object/flag-pole, do: Raise the flag and hide, earns: [someone-could-hurt-themselves, target-zui, target-stockton, target-spoon],
           text: "All three come to the [[object/flag-pole]]. [[target/stockton|Stockton]] lights a cigarette and the puddle goes up. If nothing lights it once all three stand in the oil, throw [[item/the-big-one]] into the puddle from cover.",
           unverified: "Since the patch the bodyguard takes his own position at the meeting; no source says where, or whether it is clear of the oil. That is what the save is for.",
@@ -128,9 +118,6 @@ runs:
         - "The rifle comes through the agency pickup, so both gear slots stay free. The hut has a locked door, and one person sits at the table inside while another stands outside."
         - "The [[item/sieker-1]] is for [[target/zui]]. Dart pistols use the concealed-weapon slot in the game's data, so there is no silenced pistol in this run and the orange needs another way down (see its step)."
         - "The rifle case fills a hand, so it is collected after the soup is cooked."
-    saves:
-      - { id: one, name: ONE, kind: save, captures: "[[target/spoon|Spoon]] dead by rifle, you unseen." }
-      - { id: two, name: TWO, kind: save, captures: "[[target/spoon|Spoon]] and [[target/stockton|Stockton]] dead by rifle, you unseen." }
     legs:
       - { id: start, at: start/madame-serafines-hut, do: Start in Madame Serafine's hut, text: "" }
       - { id: ring-buy, at: item/plastic-diamond-ring, do: Buy the Plastic Diamond Ring, text: "2 coins; two lie beside the [[npc/ring-vendor]].", sources: [hitmaps-mutiny] }
@@ -148,11 +135,9 @@ runs:
           text: "He passes out on the floor of [[area/spoons-hut]] with no guard. Let yourself in with the key from the flower pot, unpack the rifle inside and shoot him in the head. You are a trespasser in there, so close the door behind you.",
           unverified: "That he sleeps alone at home after the soup is confirmed by a player. How long he sleeps is not documented, so go straight there. If he is up again, load the quicksave before the soup and use the way a viewer describes instead: a [[item/sieker-1]] dart through his half-open window, then the rifle while he throws up.",
           sources: [sa-mutiny, hitmaps-mutiny, mutiny-peacock-challenges, video-mutiny-classics] }
-      - { id: one-save, at: area/spoons-hut, do: "Save to slot 1 (ONE)", save: one, text: "Rifle back in the case first." }
-      - { id: stockton, at: object/hole, do: Lure Stockton and shoot him,
+      - { id: stockton, quicksave: "Rifle back in the case first.", at: object/hole, do: Lure Stockton and shoot him,
           text: "Ring into the [[object/hole]] behind the diggers' backs. When [[target/stockton|Stockton]] has sent them off and stands there alone, unpack the rifle and shoot from the trees. A shot from a few steps away counts like any other.", sources: [forum-mutiny-ring, mutiny-peacock-challenges] }
-      - { id: two-save, at: object/hole, do: "Save to slot 2 (TWO)", save: two, text: "" }
-      - { id: zui, do: Dart Zui and shoot her,
+      - { id: zui, quicksave: true, do: Dart Zui and shoot her,
           text: "A [[item/sieker-1]] dart on her walk between the [[area/bar]] and her hut. Follow at a distance and shoot her while she throws up. Stay out of her bodyguard's sight.",
           unverified: "From one viewer comment on a guide video. Where she goes to throw up and whether the bodyguard follows are not documented. Fallback: the challenge allows found bodies, so shoot her from cover on her walk and leave before the guards search; only being seen fails it.", sources: [video-mutiny-classics, mutiny-peacock-challenges] }
       - { id: exit, at: exit/boat, do: Leave by boat, earns: [sniper-assassin, the-classics], text: "Stay unseen on the way; both count at the end.", sources: [hitmaps-mutiny, forum-mutiny-classics, mutiny-peacock-challenges] }

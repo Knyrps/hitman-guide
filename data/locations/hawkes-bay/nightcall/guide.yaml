@@ -60,8 +60,6 @@ runs:
       smuggle: "[[item/sieger-300-ghost]] at the [[pickup/beach-shack]] agency pickup"
       notes:
         - "The written route brings a [[item/lockpick-mk-iii|lockpick]] and the [[item/sieger-300-ghost]] to the [[pickup/beach-shack]] and takes the tranquilizer from the [[area/panic-room]] (ludo.guide part 360). You own the [[item/kalmer-1-tranquilizer]], so it goes in the pistol slot and saves nothing but a pickup; the coins move a guard who stands in your way. The rifle uses only the smuggled slot."
-    saves:
-      - { id: s1-skylight, name: SKYLIGHT, kind: hard, captures: "On the roof by the [[poi/bedroom-skylight]], the rifle with you, the recorder destroyed, [[npc/orson-mills]] and the guards of the [[area/roof]] and the [[poi/terrace]] knocked out and hidden, [[target/alma-reynard|Alma]] alive in bed, nobody has seen you." }
     legs:
       - id: rifle
         at: pickup/beach-shack
@@ -100,14 +98,12 @@ runs:
         text: "Across the [[poi/terrace]], past [[area/almas-office]] and up the stairs to the [[area/roof]]; wait at the top. When the two guards stop to talk, drop the [[item/hx-7-tactical-bartoli-12g-bartoli-75s-kalmer-1-tranquilizer-hackl-9s-covert|Bartoli 75S]] between the large skylights and sneak to the [[object/panic-room-ventilation|ventilation unit of the panic room]]. The guard who finds the pistol carries it down to the weapon box in the [[area/garage]]. Shoot the other guard with the [[item/kalmer-1-tranquilizer]] from behind, take his weapon and drag him to the air conditioning unit north-east of the [[poi/bedroom-skylight]]. Back at the ventilation unit, wait for the first guard to return and dart him from behind when he starts his round."
         unverified: "The written route is for Master and meets two guards on the roof. The same guide's difficulty list (ludo.guide part 356) counts the guards who see through the [[disguise/bodyguard]] outfit and puts the extra ones of Professional and of Master only at the south-east corner of the house, by the west door and on the beach, none on the roof, so the roof is probably the same on Professional; no Professional route confirms it. If only one guard is there, dart him from behind and skip the pistol bait. If anyone sees you, load the quick save."
         sources: [hawkes-bay-ludo-360, hawkes-bay-ludo-356]
-      - id: skylight-save
-        do: "Save to slot 1 (SKYLIGHT)"
-        save: s1-skylight
       - id: shot
+        quicksave: true
         do: Shoot Alma through the skylight
         text: "Wait until [[target/alma-reynard|Alma]] is in bed. Go to the east side of the [[poi/bedroom-skylight]], aim the rifle through it, creep forward until you see her head and shoot. Keep the rifle."
         note: "[[challenge/mr-sandman]] and [[challenge/straight-shot]] are this shot too; both are done already."
-        unverified: "How long after the [[object/search-computer|computer]] she goes to bed is not given (tea, closet, teeth, TV, a smoke on the balcony, then bed: wiki). If the shot misses or someone sees you, load slot 1."
+        unverified: "How long after the [[object/search-computer|computer]] she goes to bed is not given (tea, closet, teeth, TV, a smoke on the balcony, then bed: wiki). If the shot misses or someone sees you, load the quick save."
         sources: [hawkes-bay-ludo-360, hawkes-bay-wiki-alma]
       - id: garage
         at: area/garage
@@ -291,9 +287,6 @@ runs:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The [[item/fiber-wire]] is the challenge's weapon, so it takes a gear slot. The lockpick for the way out lies in the [[area/panic-room]] on Professional (HITMAPS; Gameranx), on the route, so the second slot holds coins to turn a guard's head. Your own [[item/lockpick-mk-iii]] is the alternative to the coins if you prefer it; the map also has two coins (HITMAPS)."
         - "The [[item/krugermeier-2-2]] is silenced and only shoots the truck's [[object/fuel-canisters]] on the way out (Gameranx). No tranquilizer this time: a dart is a knock-out and fails the challenge."
-    saves:
-      - { id: s3-closet, name: CLOSET, kind: hard, captures: "In the [[poi/walk-in-closet]] after the [[object/search-computer|computer]]: recorder destroyed, blinds closed, [[item/password-dongle]] used, the [[item/lockpick]] in your pocket, [[target/alma-reynard|Alma]] and [[npc/orson-mills]] downstairs, nobody has seen you, nobody knocked out." }
-      - { id: s3-hallway, name: HALLWAY, kind: save, captures: "In the [[poi/maintenance-hallway]] on the ground floor, [[target/alma-reynard|Alma]] dead in the [[poi/bathroom-closet]], nobody has seen you." }
     legs:
       - id: panic
         at: object/destroy-evidence
@@ -311,10 +304,8 @@ runs:
         do: Use the computer, hide in the walk-in closet
         text: "Back up to [[area/almas-office]] and use the [[item/password-dongle]] on the [[object/search-computer|computer]]. After the cutscene [[target/alma-reynard|Alma]], [[npc/orson-mills]] and the guards arrive. Go straight to the [[poi/walk-in-closet]] between the stairs and the bathroom and hide in it."
         sources: [hawkes-bay-ludo-357, hawkes-bay-ludo-360, hawkes-bay-wiki-alma]
-      - id: closet-save
-        do: "Save to slot 1 (CLOSET)"
-        save: s3-closet
       - id: wait
+        quicksave: true
         do: Wait for the bathroom
         text: "Stay in the [[poi/walk-in-closet]]. [[target/alma-reynard|Alma]] phones in the living area, comes up, changes and goes into the bathroom to brush her teeth; [[npc/orson-mills]] follows her in and takes a shower. Wait until both are in there and the shower is running. Two guards check each room upstairs once after the arrival (Gamepressure): stay hidden until they have passed."
         sources: [hawkes-bay-ludo-356, hawkes-bay-ludo-357, hawkes-bay-gamepressure-alma]
@@ -323,21 +314,18 @@ runs:
         quicksave: true
         text: "When the shower glass is steamed up, leave the closet, walk up behind [[target/alma-reynard|Alma]] while she stands at the sink brushing her teeth and strangle her with the [[item/fiber-wire]]. Drag her at once into the [[poi/bathroom-closet]] and close it. Do not touch [[npc/orson-mills]]."
         note: "Two sources name this kill: a player who did the challenge on this mission calls it the easiest (Hitman Forum t/26316 post 13: 'Nightcall: Easiest is when Alma brushes her teeth'), and Shacknews pairs it with the shower (it waits in the [[poi/bathroom-closet]], stabs [[npc/orson-mills]] in the shower, then garrotes [[target/alma-reynard|Alma]] 'while she's brushing her teeth'; and goes in 'once the shower is steamed up'). It would also pay [[challenge/piano-man]] and [[challenge/a-clean-kill]], which your profile already has. Not the bed: she lies down there, and the kill on a sleeping target is the pillow, not the wire, which fails the challenge."
-        unverified: "No source says in so many words that [[npc/orson-mills]] in the shower cannot see the kill or the drag; the steamed-up glass and [[challenge/a-clean-kill]] (a challenge built on killing her while he showers) suggest he cannot. The [[poi/bathroom-closet]] holds a body in a written route (ludo.guide part 360, with [[npc/orson-mills]] in it). If the rating shows you were spotted, or he reacts, load the quick save (or slot 1) and try again with different timing."
+        unverified: "No source says in so many words that [[npc/orson-mills]] in the shower cannot see the kill or the drag; the steamed-up glass and [[challenge/a-clean-kill]] (a challenge built on killing her while he showers) suggest he cannot. The [[poi/bathroom-closet]] holds a body in a written route (ludo.guide part 360, with [[npc/orson-mills]] in it). If the rating shows you were spotted, or he reacts, load the quick save (or the earlier quick save) and try again with different timing."
         sources: [hawkes-bay-forum-tie, hawkes-bay-shacknews-feats, hawkes-bay-ludo-360, hawkes-bay-ludo-356, hawkes-bay-gamepressure-alma, peacock-classics-tie]
       - id: down
         do: Down through the panic room to the maintenance hallway
         text: "Leave the bathroom before [[npc/orson-mills]] is out of the shower. Through [[area/almas-office]] into the [[area/panic-room]] and down the way the written route uses: through the cupboard into the [[poi/maintenance-hallway]] on the ground floor; its far door opens next to the [[object/honey]] and [[object/sugar]] in the [[poi/kitchen]]. Stay in the hallway: do not go out into the kitchen."
-        unverified: "One written guide from 2018 describes this way down (Gameranx), and it plays before the kill, while the guards are still at their first posts. HITMAPS agrees there is a stair from the [[area/panic-room]] down to the ground floor. Whether [[npc/orson-mills]] looks for [[target/alma-reynard|Alma]] after his shower (he joins her on the balcony next, ludo.guide part 356) is not known; nobody finds a body in a closed closet. If someone sees you on the way, load slot 1."
+        unverified: "One written guide from 2018 describes this way down (Gameranx), and it plays before the kill, while the guards are still at their first posts. HITMAPS agrees there is a stair from the [[area/panic-room]] down to the ground floor. Whether [[npc/orson-mills]] looks for [[target/alma-reynard|Alma]] after his shower (he joins her on the balcony next, ludo.guide part 356) is not known; nobody finds a body in a closed closet. If someone sees you on the way, load the earlier quick save."
         sources: [hawkes-bay-gameranx-saso]
-      - id: hallway-save
-        do: "Save to slot 2 (HALLWAY)"
-        save: s3-hallway
       - id: grass
         do: Out by the hallway door into the tall grass
         quicksave: true
         text: "Pick the outside door of the [[poi/maintenance-hallway]] with the [[item/lockpick]] and slip out into the tall grass. Stay in the grass and work your way to the patch north of the [[exit/boat]]. A guard in your way: throw a [[item/coin]] to turn him, never at him."
-        unverified: "The door and the grass are from the 2018 Gameranx route, which leaves this way after a poison kill ('Leave through the cupboard / maintenance hallway door. Use the lockpick to unlock the door, then stick to the tall grass'); it does not say which door. HITMAPS shows two lockpick doors on the ground floor along this hallway, one at the foot of the stair from the [[area/panic-room]] and one at the kitchen end; try the first. The Master route (ludo.guide part 360) leaves through the [[poi/storage-room]] and the [[area/garage]] but knocks out the guard there, which this run must not do. If the door does not lead outside, go that way instead and turn the [[area/garage]] guard with a coin, never touching him; if he sees you, load slot 2."
+        unverified: "The door and the grass are from the 2018 Gameranx route, which leaves this way after a poison kill ('Leave through the cupboard / maintenance hallway door. Use the lockpick to unlock the door, then stick to the tall grass'); it does not say which door. HITMAPS shows two lockpick doors on the ground floor along this hallway, one at the foot of the stair from the [[area/panic-room]] and one at the kitchen end; try the first. The Master route (ludo.guide part 360) leaves through the [[poi/storage-room]] and the [[area/garage]] but knocks out the guard there, which this run must not do. If the door does not lead outside, go that way instead and turn the [[area/garage]] guard with a coin, never touching him; if he sees you, load the quick save."
         sources: [hawkes-bay-gameranx-saso, hawkes-bay-ludo-360]
       - id: canisters
         aim: object/fuel-canisters

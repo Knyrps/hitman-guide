@@ -117,7 +117,7 @@ export function playData(m: GuideMap) {
           : `${placeName(prev.atId)} → <b>${placeName(l.atId) ?? 'no fixed place'}</b>`;
         const evt = l.load ? { kind: 'load', html: refLink(m, `save/${l.load}`) }
           : l.save ? { kind: 'save', html: `to <span>${refLink(m, `save/${l.save}`)}</span>${l.saveText ? `<span class="why"> ${r(l.saveText)}</span>` : ''}` }
-          : l.quicksave ? { kind: 'save', html: `to slot ${l.quickSlot} <span class="why">in case this step goes wrong.</span>` } : null;
+          : l.quicksave ? { kind: 'save', html: `to slot ${l.quickSlot} <span class="why">${typeof l.quicksave === 'string' ? r(l.quicksave) : 'in case this step goes wrong.'}</span>` } : null;
         return {
           key: l.key, n: l.n, do: l.do, earns: l.earns, point: l.point ?? null, from: l.from ?? null, aim: l.aimPoint ?? null,
           at: l.atId ?? null, aimAt: l.aimId ?? null, load: l.load ?? null, save: l.save ?? null, quickSlot: l.quickSlot ?? null,

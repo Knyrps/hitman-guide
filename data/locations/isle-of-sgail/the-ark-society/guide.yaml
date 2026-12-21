@@ -62,8 +62,6 @@ runs:
         - "The syringe turns the [[target/sophia-washington|Sophia]] kill into [[challenge/tasteless-traceless]]: the game counts an injection as a poison kill. The guides shoot her instead."
         - "The stash is in the [[area/barracks]], which the route passes in its first minute. The coins lure [[target/zoe-washington|Zoe]] under the cage. If you skip the stash, a coin lies on the [[area/east-wall]] side of level 2."
     saves:
-      - { id: r1-wall, name: WALL, kind: save, captures: "At the foot of the ladder from the [[area/east-wall]] to the [[area/stone-circle]], coins and the [[item/hackl-9s]] in your pocket, nobody alerted." }
-      - { id: r1-cage, name: CAGE, kind: hard, captures: "[[target/zoe-washington|Zoe]] dead under the [[object/gibbet|gibbet]], no other kill, you back down on the [[area/east-wall]] and the area calm." }
       - { id: r1-radio, name: RADIO, kind: hard, captures: "Inside the empty sitting room on level 5, out of sight of the door, radio off, [[target/sophia-washington|Sophia]] somewhere on her loop." }
     legs:
       - { id: start, at: start/harbor, do: "Start at the harbor in your suit", text: "Walk up the path towards the [[area/main-gate]]." }
@@ -75,30 +73,28 @@ runs:
           text: "Skip this unless a camera has seen you. Kunovega does it on the way in (\"take out the camera system on the left\"). HITMAPS puts a guard's coffee and a camera at this room, so it is manned, and using the recorder is suspicious in any outfit.",
           sources: [steam-sgail-saso, hitmaps-sgail, sgail-peacock] }
       - { id: wall, at: exit/east-wall, do: "Cross the East Wall", text: "Out onto the wall and past the guards on the roof. Watch which way they face, or throw a coin to the far side of the roof. An exit is here. You do not need it now, but it is the way out if the run ends early.", sources: [gx-sgail-saso, steam-sgail-saso] }
-      - { id: wall-save, at: exit/east-wall, do: "Save to slot 1 (WALL)", save: r1-wall, text: "At the foot of the ladder, before you climb." }
-      - { id: circle, at: area/stone-circle, do: "Climb the ladder to the Stone Circle", text: "Stay in the brush. Four guards and four [[disguise/ark-member|Ark Members]] stand around the funeral area.", sources: [gx-sgail-saso, steam-sgail-sucks, hitmaps-sgail] }
+      - { id: circle, quicksave: "At the foot of the ladder, before you climb.", at: area/stone-circle, do: "Climb the ladder to the Stone Circle", text: "Stay in the brush. Four guards and four [[disguise/ark-member|Ark Members]] stand around the funeral area.", sources: [gx-sgail-saso, steam-sgail-sucks, hitmaps-sgail] }
       - { id: bait, do: "Drop the Hackl in the hallway to the Gallery",
           text: "Sneak through the brush to the door of the [[area/gallery]]. Drop the [[item/hackl-9s]] in the short hallway, near the door. [[target/zoe-washington|Zoe]]'s [[disguise/elite-guard]] finds it and carries it away. Do not walk into the [[area/gallery]].",
           sources: [gx-sgail-saso, steam-sgail-saso] }
       - { id: cage, at: "object/gibbet#1", do: "Drop the cage on Zoe", quicksave: true, earns: [caged],
           text: "Hide in the brush on the path between the [[area/gallery]] and the [[area/stone-circle]]. When [[target/zoe-washington|Zoe]] comes along without her guard, throw a coin at the castle wall under the hanging cage. If nobody else is near, she goes to look herself. When she stands under it, shoot the chain.",
-          note: "The cage can crush the guard too, and that is one kill too many. Kunovega: time the drop so he is not hit. If it happens, or if someone else walks to the coin, load slot 1.",
+          note: "The cage can crush the guard too, and that is one kill too many. Kunovega: time the drop so he is not hit. If it happens, or if someone else walks to the coin, load the earlier quick save.",
           sources: [gx-sgail-saso, steam-sgail-saso, hitmaps-sgail, sgail-peacock] }
       - { id: down, at: exit/east-wall, do: "Go back down to the East Wall",
           text: "People come to look at the body. Sneak down the steps from the [[area/stone-circle]] to the guards' roof on the [[area/east-wall]] and wait there until it is quiet.",
           sources: [gx-sgail-saso, steam-sgail-saso] }
-      - { id: cage-save, at: exit/east-wall, do: "Save to slot 2 (CAGE)", save: r1-cage, text: "On the wall, when nobody searches any more." }
-      - { id: climb, at: area/architects-lounge, do: "Ladder again, then the pole to level 5", quicksave: true,
+      - { id: climb, at: area/architects-lounge, do: "Ladder again, then the pole to level 5", quicksave: "On the wall, when nobody searches any more.",
           text: "Climb the ladder to the [[area/stone-circle]] once more and keep right this time, around the funeral area, to the metal pole that goes up towards the glass bridge. Climb it and shimmy left onto the small landing. You come out on level 5 of the keep, in the quiet back hall by the bridge. [[npc/constant|The Constant]] walks through here now and then.",
           unverified: "Both guides describe this climb in words only: Gameranx says \"the metal pole on the west side of the glass bridge\", Kunovega \"the pipes to the tower\", then the bridge and \"the back hall of the middle tower\". HITMAPS has two pins that fit, a pipe from level 3 to 5 on the north tower and a drainpipe from level 4 to 5 beside the bridge, and names neither. Find the pole with Instinct; the map pin is only the hall you end up in.",
           sources: [gx-sgail-saso, steam-sgail-saso, hitmaps-sgail] }
       - { id: doors, at: object/clock-radio, do: "Pick two doors to the empty sitting room",
           text: "Pick the locked door on the right. Two guests talk outside: slip past them, or lure one into the hallway, knock him out and hide him. Pick the second door. The room behind it is empty; [[npc/constant|the Constant]] walks through it alone now and then. The [[object/clock-radio]] stands on a shelf in here.",
           sources: [steam-sgail-saso, steam-sgail-sucks, hitmaps-sgail] }
-      - { id: radio-save, at: object/clock-radio, do: "Save to slot 3 (RADIO)", save: r1-radio, text: "Out of sight of the door." }
+      - { id: radio-save, at: object/clock-radio, do: "Save to slot 1 (RADIO)", save: r1-radio, text: "Out of sight of the door." }
       - { id: radio, at: object/clock-radio, do: "Radio on, syringe from behind", earns: [tasteless-traceless],
           text: "Follow [[target/sophia-washington|Sophia]] with Instinct. Lay your pistol on the floor where someone who walks in sees it at once. When she reaches the hallway outside, switch the radio on and hide behind the couch. She comes to turn it off. If her guard walks in with her, he picks the pistol up and carries it away; then she is alone. Use the [[item/modern-lethal-syringe]] from behind.",
-          note: "The timing is the tricky part: switch it on too early and other people from the hallway come instead. Her loop is long, so after a miss load slot 3 instead of waiting. Instead of the pistol you can knock the guard out behind the door and hide him.",
+          note: "The timing is the tricky part: switch it on too early and other people from the hallway come instead. Her loop is long, so after a miss load slot 1 instead of waiting. Instead of the pistol you can knock the guard out behind the door and hide him.",
           sources: [steam-sgail-saso, steam-sgail-sucks, sgail-peacock] }
       - { id: security, load: r1-radio, at: "area/security-room#1", do: "Only if the radio fails: the Security Room on level 5", earns: [tasteless-traceless],
           text: "Gameranx's way. Slip into the [[area/security-room]] next to the [[area/raider-room]] when the guards look away. Lure the two guards away from the camera with coins thrown at the wall by the window, one at a time, knock them out and hide them, and put their guns in the corner by the cupboard. Shoot the camera and wipe the recorder. [[target/sophia-washington|Sophia]] always enters this room without her guard. Syringe from behind.",
@@ -132,7 +128,6 @@ runs:
         - "The rifle starts packed in the briefcase. Unpack it on the tower."
     saves:
       - { id: r2-tower, name: TOWER, kind: hard, captures: "On the [[area/chapel-tower]], rifle unpacked, nobody shot, nobody alerted. The fallback route starts here." }
-      - { id: r2-first, name: FIRST, kind: save, captures: "[[target/sophia-washington|Sophia]] shot through the window, nobody at your position, [[target/zoe-washington|Zoe]] still on her loop." }
     legs:
       - { id: start, at: start/chapel, do: "Start on the Chapel Tower", text: "Unpack the rifle. Turn to the keep, the big tower straight in front of you.", sources: [text-sgail-classics, gp-sgail-map, hitmaps-sgail] }
       - { id: tower-save, at: start/chapel, do: "Save to slot 1 (TOWER)", save: r2-tower, text: "Before the first shot." }
@@ -140,8 +135,7 @@ runs:
           text: "Follow her with Instinct. She walks past a window. Shoot when she is in it. Then crouch and watch whether anyone comes.",
           unverified: "The only description is \"she will soon walk past a window\"; no written source says which one or how long the wait is. What can be said: the side of the keep that faces you is its south side, HITMAPS marks three windows there on level 5, and two of them belong to the [[area/security-room]], which she enters on her loop without her guard. Expect her there, but that is read off the map, not played, so the step has no aim marker. If no window gives a shot, use the last step.",
           sources: [text-sgail-classics, sgail-forum-sniper, gp-sgail-map, steam-sgail-sucks, hitmaps-sgail] }
-      - { id: first-save, at: start/chapel, do: "Save to slot 2 (FIRST)", save: r2-first, text: "When it stays quiet." }
-      - { id: zoe, at: start/chapel, do: "Shoot Zoe on level 3",
+      - { id: zoe, quicksave: "When it stays quiet.", at: start/chapel, do: "Shoot Zoe on level 3",
           text: "Look down to level 3 and follow her. Her loop takes her from the [[area/gallery]] out into the open-air party area with the bar and back. Shoot when she is out in the open and her guard does not look at her. A headshot gives nothing extra here.",
           unverified: "\"When she's out in the open, shoot her\" is all the guide says. Players describe her passing an outdoor lounge with a bar; on HITMAPS that fits the [[area/vip-lounge]] below you. The match is read off the map, so the step has no aim marker.",
           sources: [text-sgail-classics, sgail-forum-sniper, steam-sgail-sucks, steam-sgail-saso] }
@@ -178,7 +172,6 @@ runs:
         - "The wire is the bonus, so it goes into the stash: the [[area/barracks]] are one drainpipe above the [[area/closet]], the climb you know from Run 1. If you skip it, snap [[target/zoe-washington|Zoe]]'s neck as the forum route does and take [[challenge/piano-man]] in Run 6."
     saves:
       - { id: r3-closet, name: CLOSET, kind: hard, captures: "In the [[area/closet]], [[disguise/entertainer]] outfit on, wire in your pocket, the [[item/viking-axe]] still on its stand, nobody alerted." }
-      - { id: r3-cooler, name: COOLER, kind: hard, captures: "[[target/zoe-washington|Zoe]] dead and in the cooler, her guard back on his feet and calm, you unseen." }
     legs:
       - { id: start, at: start/harbor, do: "Start at the harbor in your suit", text: "" }
       - { id: stash, at: pickup/gatehouse, do: "Fetch the fiber wire from the Barracks", quicksave: true,
@@ -204,8 +197,7 @@ runs:
           text: "Before she bends over, garrote her from behind with the [[item/fiber-wire]]. A cooler stands right behind you: put her in.",
           note: "The forum route subdues her here and snaps her neck at the cooler; the wire replaces that. [[challenge/versatile-assassin]] pops with it if the syringe in Run 1 ticked [[challenge/tasteless-traceless]]. If it did not, it stays open until a lethal poison kill.",
           sources: [forum-sgail-tyi, sgail-peacock] }
-      - { id: cooler-save, do: "Save to slot 2 (COOLER)", save: r3-cooler, text: "When nobody is looking for her." }
-      - { id: bridge, do: "Climb to the bridge and clear the storage room", quicksave: true,
+      - { id: bridge, do: "Climb to the bridge and clear the storage room", quicksave: "When nobody is looking for her.",
           text: "At the funeral area go round to the pole and climb up to the bridge where [[npc/constant|the Constant]] walks. Do not cross to his side. Stay in the keep, go in and turn right to the storage area. You are trespassing from the pole on. Throw a token: either an [[disguise/elite-guard]] or a staff member comes. Subdue whoever it is and put him in the crate; if it was the guard, take his pistol. Make sure [[npc/constant|the Constant]] is not on his way to the bridge.",
           unverified: "The forum text names no place. A Steam player describes the same corner: a small corridor on level 5 with the door to the glass bridge and the door to a storage room. HITMAPS has no name or node for that room, so this step has no marker; it is on level 5 of the keep. It is not the [[area/tower-storage]], which lies in the other tower.",
           sources: [forum-sgail-tyi, steam-sgail-sucks, hitmaps-sgail] }
@@ -320,10 +312,6 @@ runs:
         - "This is the start the published route for [[challenge/switcheroo]] uses: the [[item/apricot|apricots]] lie in the room you begin in, and a [[disguise/chef]] may walk up to the [[area/gallery]]. You have it at mastery 8."
         - "Alternative: the [[start/warehouse]] start as a [[disguise/custodian]] (mastery 11, yours after Run 2). It saves the change of clothes, but the [[item/apricot|apricot]] then has to be fetched from the [[area/kitchen]] as a trespasser, which no source describes."
         - "Coins pull people aside. The pistol is the bait for [[target/zoe-washington|Zoe]]'s guard, as in Run 1. The lockpick is for the locked door beside the fuse box and for the doors of the north tower."
-    saves:
-      - { id: r5-case, name: CASE, kind: save, captures: "In the [[area/gallery]] as a [[disguise/custodian]], [[item/apricot|apricot]] in your pocket, fuse box and fire alarm untouched, [[npc/blake-nathaniel|Blake]] awake." }
-      - { id: r5-office, name: OFFICE, kind: hard, captures: "In [[target/sophia-washington|Sophia]]'s office in [[npc/blake-nathaniel|Blake]]'s outfit, her guards sent out, necklace in your pocket, she has not turned her back yet." }
-      - { id: r5-butler, name: BUTLER, kind: hard, captures: "Both sisters dead and hidden, nobody alerted, you in [[npc/blake-nathaniel|Blake]]'s outfit in the [[area/library]], [[npc/butler|the butler]] not yet spoken to." }
     legs:
       - { id: start, at: start/kitchens, do: "Start in the Kitchens as a Chef", text: "" }
       - { id: apricot, at: item/apricot, do: "Take an apricot",
@@ -333,8 +321,7 @@ runs:
           text: "Walk up to the [[area/gallery]]; a [[disguise/chef]] may go where [[disguise/ark-member|Ark Members]] go. Behind it is the room with the stairs, and in its corridor the [[area/hidden-tunnel]] to the [[area/warehouse]]. Switch off the generator next to the tunnel. A [[disguise/custodian]] comes to look. Subdue him, hide him and put on his outfit.",
           unverified: "The generator trick is Gamepressure's, from another story; using a generator is suspicious for a [[disguise/chef]]. No list says whether a [[disguise/chef]] may stand in the room with the stairs or in the tunnel, so treat both as off limits. The other source only says the outfit is easy to get around the [[area/warehouse]].",
           sources: [gp-sgail-story, sgail-avclub, hitmaps-sgail] }
-      - { id: case-save, at: area/gallery, do: "Save to slot 1 (CASE)", save: r5-case, text: "At the fire alarm switch in the corner of the [[area/gallery]], before you touch anything." }
-      - { id: alarm, at: area/gallery, do: "Pull the fire alarm while the Constant is in the room",
+      - { id: alarm, quicksave: "At the fire alarm switch in the corner of the [[area/gallery]], before you touch anything.", at: area/gallery, do: "Pull the fire alarm while the Constant is in the room",
           text: "Wait by the fire alarm switch until [[npc/constant|the Constant]] has walked into the [[area/gallery]], then pull it. Everyone is led out. If he is not in the room, two guards stay behind and the swap gets hard.",
           sources: [sgail-avclub, wiki-sgail-switcheroo, gp-sgail-story] }
       - { id: fuse, at: "object/fusebox#6", do: "Switch off the fuse box under the stairs",
@@ -349,14 +336,13 @@ runs:
           sources: [sgail-avclub, wiki-sgail-switcheroo] }
       - { id: blake, at: area/balcony, do: "Take Blake's outfit on the Balcony", quicksave: true,
           text: "Go up to the [[area/balcony]] above the [[area/gallery]]; a [[disguise/custodian]] is allowed there. [[npc/blake-nathaniel|Blake]] comes up again and again to look down at the [[object/display-case|display case]]. Switch off the fuse box in the room behind to send the guard away, subdue [[npc/blake-nathaniel|Blake]] at the railing and drag him into the container on his right. Put on his outfit.",
-          unverified: "The wiki describes this for a run without the swap. He sees the [[item/apricot|apricot]] for what it is and is upset; whether he still comes up here afterwards, nobody says. If he does not: load slot 1, take his outfit first, and do the swap in it. The necklace is then legal to pick up; the fuse box is not legal to switch, so do that unseen.",
+          unverified: "The wiki describes this for a run without the swap. He sees the [[item/apricot|apricot]] for what it is and is upset; whether he still comes up here afterwards, nobody says. If he does not: load the earlier quick save, take his outfit first, and do the swap in it. The necklace is then legal to pick up; the fuse box is not legal to switch, so do that unseen.",
           sources: [sgail-wiki-treasures, wiki-sgail-swan, wiki-sgail-switcheroo, wiki-sgail-blake, hitmaps-sgail] }
       - { id: sophia, do: "Talk to Sophia and follow her to her office", earns: [mission-story-it-belongs-in-a-museum],
           text: "The outfit lets you up to the top floors of the keep. Find [[target/sophia-washington|Sophia]] and talk to her. Follow her to her office on level 5 and talk to her again. She sends her guards out.",
           note: "The story pop may come here or only with the kill.",
           sources: [gp-sgail-story, wiki-sgail-blake, sgail-wiki-sophia] }
-      - { id: office-save, do: "Save to slot 2 (OFFICE)", save: r5-office, text: "When the guards have left." }
-      - { id: sleight, do: "Garrote Sophia with the necklace", earns: [sleight-of-hand],
+      - { id: sleight, quicksave: "When the guards have left.", do: "Garrote Sophia with the necklace", earns: [sleight-of-hand],
           text: "She turns her back for you to put it on. Use the necklace as a garrote. Hide her in the office.",
           sources: [gp-sgail-story, wiki-sgail-blake] }
       - { id: zoe, do: "Garrote Zoe with the necklace", quicksave: true, earns: [mistaken-identity],
@@ -364,10 +350,9 @@ runs:
           note: "The bait is the one Gameranx uses on this guard at this spot. Any kill of her with the necklace counts. The ground around the [[area/stone-circle]] is legal in this outfit.",
           sources: [gp-sgail-story, gx-sgail-saso, wiki-sgail-blake, sgail-peacock] }
       - { id: library, at: npc/butler, do: "Go to the butler in the north tower", text: "[[npc/blake-nathaniel|Blake]]'s outfit is allowed in the [[area/library]]. Do not speak to him yet.", sources: [wiki-sgail-swan, wiki-sgail-blake, hitmaps-sgail] }
-      - { id: butler-save, at: npc/butler, do: "Save to slot 3 (BUTLER)", save: r5-butler, text: "Next to him." }
-      - { id: freezer, at: area/freezer, do: "Lead the butler to the Freezer and lock him in",
+      - { id: freezer, quicksave: "Next to him.", at: area/freezer, do: "Lead the butler to the Freezer and lock him in",
           text: "Speak to him. He follows you. Walk, let him catch up, and keep to ground this outfit is allowed on: the [[area/library]], the [[area/architects-lounge]] across the bridge, the ground around the [[area/stone-circle]], and the [[area/cellar]] between the [[area/memorial-room]] and the [[area/kitchen]]. Lead him into the [[area/freezer]]. A short tune plays when he is in.",
-          unverified: "If you trespass he stops following, and he gives up when you get too far ahead. The wiki's list for this outfit does not name the [[area/kitchen]] or the lower floors of his tower, so the last steps to the [[area/freezer]] may be off limits. If he turns back, load slot 3 and try another way.",
+          unverified: "If you trespass he stops following, and he gives up when you get too far ahead. The wiki's list for this outfit does not name the [[area/kitchen]] or the lower floors of his tower, so the last steps to the [[area/freezer]] may be off limits. If he turns back, load the quick save and try another way.",
           sources: [wiki-sgail-swan, wiki-sgail-blake, sgail-forum-swan, hitmaps-sgail] }
       - { id: exit, at: exit/swan-dive, do: "Leave by swan dive", quicksave: true, earns: [swan-dive],
           text: "The exit is now open on the [[area/effigy-stage]]. Get there any way you like. It may not show on the map: walk to the spot.",

@@ -108,10 +108,6 @@ runs:
       notes:
         - "[[target/harry-bagnato|Harry]] and his first item are a few steps from this start; that is why both written routes begin here."
         - "The pistol is for the recorder and the flask."
-    saves:
-      - { id: sleepers, name: SLEEPERS, kind: save, captures: "Both burglars asleep and hidden, [[item/fireworks-remote-detonator]] in your pocket, nothing stolen." }
-      - { id: twelve, name: TWELVE, kind: hard, captures: "[[challenge/santas-little-helper]] popped, all twelve items on you, both burglars still asleep where you hid them." }
-      - { id: toast, name: TOAST, kind: hard, captures: "[[challenge/bad-47]] popped, you wear Santa's outfit in the cellar stairwell to the exit, a leaking [[item/propane-flask]] lies on the tarp in the [[area/wine-tasting-room]], both burglars awake and on their rounds." }
     legs:
       - id: harry
         at: item/fireworks-remote-detonator
@@ -124,12 +120,8 @@ runs:
         text: "Straight down the staff stairs. If you are quick, [[target/marv-gonif|Marv]] is still in the hallway outside the staff room or in the [[area/wine-tasting-room]] and has not taken the [[item/coconut]] yet: subdue him, take his crowbar and hide him behind the door of the middle room of the [[area/wine-cellars]]."
         note: "If he already carries the [[item/coconut]] or the [[item/apricot]], it may break when he drops it, and with it [[challenge/santas-little-helper]]: load and be faster (Steam guide)."
         sources: [paris-hh-ludo-85, paris-hh-steam-ohdeer]
-      - id: sleepers-save
-        at: area/wine-cellars
-        do: "Save to slot 1 (SLEEPERS)"
-        save: sleepers
-        text: "Now nobody races you."
       - id: cellar-items
+        quicksave: "Now nobody races you."
         at: item/coconut
         marks: ["object/destroy-evidence", "item/coconut", "item/apricot", "item/brick#0"]
         do: "Cellar: recorder, coconut, apricot, a brick present"
@@ -162,12 +154,8 @@ runs:
         text: "Through the [[area/auction-room]] and down the drain pipe on its balcony to the ground. The [[item/battle-axe]] sticks in the ice sculpture on the long food table on the east side of the [[area/bar]]. It is the twelfth item."
         note: "If nothing pops, an item has left your inventory on the way: the count only holds what you carry."
         sources: [paris-hh-ludo-85, paris-hh-ludo-84, paris-hh-peacock]
-      - id: twelve-save
-        at: "item/battle-axe#0"
-        do: "Save to slot 2 (TWELVE)"
-        save: twelve
-        text: "After the popup."
       - id: bricks
+        quicksave: "After the popup."
         at: "item/brick#0"
         do: Three bricks for Marv
         earns: [bad-47]
@@ -178,7 +166,7 @@ runs:
       - id: wake
         do: Let both be woken
         text: "Have [[target/marv-gonif|Marv]] found and woken once more the same way, and drag [[target/harry-bagnato|Harry]] from his hiding place on the middle floor to where staff pass. With every item gone they search the whole palace, give up and gather for a toast. That takes a long time: use it for the next two steps."
-        unverified: "A Steam guide knocks both out at the very start and still has them give up and meet for the toast later, but it does not say how they get up again; HITMAPS says only that they meet after a failed robbery. Unknown: whether being found and woken is needed or whether they rise on their own. If neither shows up for a long while, check with Instinct whether they are still lying down and get them found. Slot 2 is the way back."
+        unverified: "A Steam guide knocks both out at the very start and still has them give up and meet for the toast later, but it does not say how they get up again; HITMAPS says only that they meet after a failed robbery. Unknown: whether being found and woken is needed or whether they rise on their own. If neither shows up for a long while, check with Instinct whether they are still lying down and get them found. The quick save is the way back."
         sources: [paris-hh-steam-ohdeer, paris-hh-hitmaps, paris-hh-ludo-85]
       - id: santa
         at: item/santa-11th
@@ -192,18 +180,14 @@ runs:
         text: "Take the [[item/propane-flask]] from the hallway between the [[area/wine-cellars]] and the staff room and throw it once so that it leaks. Pick it up again, carry it into the [[area/wine-tasting-room]] and set it down on the white painter's tarp on the floor, a little off its middle. Then wait in the stairwell to the [[exit/basement]] exit next door, out of sight."
         note: "It fills your hands: nothing else to carry or drag until it is down. If either burglar sees you, they panic and scatter and need time to calm down (Steam guide)."
         sources: [paris-hh-steam-ohdeer, paris-hh-wiki-propane, paris-hh-hitmaps]
-      - id: toast-save
-        at: exit/basement
-        do: "Save to slot 3 (TOAST)"
-        save: toast
-        text: "In the stairwell, in Santa's outfit, flask in place."
       - id: propane
+        quicksave: "In the stairwell, in Santa's outfit, flask in place."
         at: exit/basement
         aim: poi/meeting-spot
         do: Shoot the flask when both stand on the tarp
         earns: [oh-deer, ho-ho-ho, st-47]
         text: "When both have come in for their toast and stand on the tarp, shoot the flask or the floor next to it. One blast, both dead, in Santa's outfit: that is [[challenge/oh-deer]] and [[challenge/ho-ho-ho]] together, and [[challenge/st-47]] with them."
-        note: "Game data: [[challenge/oh-deer]] counts only once the two are registered as mourning their failed night, with any propane flask, and wants the second death within a tenth of a second of the first; [[challenge/ho-ho-ho]] wants each of them killed in an accident while you wear one of the two Santa outfits, and a propane death is an accident (wiki). If they go out to the [[area/three-lions-fountain]] after the toast they come back to the tarp (Steam guide); the fountain is HITMAPS' place for the same blast, with a flask standing there, but the guide calls it very tricky. If only one of the two pops, your outfit was not counted: load slot 3 and check what you wear."
+        note: "Game data: [[challenge/oh-deer]] counts only once the two are registered as mourning their failed night, with any propane flask, and wants the second death within a tenth of a second of the first; [[challenge/ho-ho-ho]] wants each of them killed in an accident while you wear one of the two Santa outfits, and a propane death is an accident (wiki). If they go out to the [[area/three-lions-fountain]] after the toast they come back to the tarp (Steam guide); the fountain is HITMAPS' place for the same blast, with a flask standing there, but the guide calls it very tricky. If only one of the two pops, your outfit was not counted: load the quick save and check what you wear."
         sources: [paris-hh-steam-ohdeer, paris-hh-hitmaps, paris-hh-peacock, paris-hh-wiki, paris-hh-wiki-propane, paris-hh-wiki-santa, paris-hh-peacock-unlocks]
       - id: presents
         marks: ["object/empty-present"]

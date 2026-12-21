@@ -60,10 +60,6 @@ runs:
       notes:
         - "Exactly the written route's loadout (ludo.guide part 257): Silverballer, the phone, a lockpick, the breaching charge in the shack. In the guide the pickup gives the charge together with an empty briefcase; case and charge are thrown later as two lures."
         - "The syringe for [[target/sean-rose|Sean Rose]] is the one that lies in the [[area/basement]]; it costs no slot."
-    saves:
-      - { id: saso-barn, name: BARN, kind: hard, captures: "Pressed against the west wall of the [[area/garages]] in your suit, pistol out, nobody has seen you, all four targets alive, [[target/maya-parvati|Maya]] still in the barn." }
-      - { id: saso-gate, name: GATE, kind: hard, captures: "At the south-west gate of the farm house, [[target/maya-parvati|Maya]] and [[target/ezra-berg|Ezra]] dead and hidden, the [[item/basement-key]] in your pocket, nobody has seen you." }
-      - { id: saso-stairs, name: STAIRS, kind: save, captures: "In the [[area/basement]], its guard and one [[disguise/hacker|hacker]] asleep behind the stairs, the phone at the foot of the stairs, the syringe in your pocket, [[target/sean-rose|Sean Rose]] and [[target/penelope-graves|Penelope]] alive upstairs." }
     legs:
       - id: start
         at: pickup/southern-farm-perimeter-shack
@@ -81,13 +77,11 @@ runs:
         do: Through the hay shed and the planning room to the garages
         text: "Run north into the [[pickup/hay-shed|hay shed]] and climb to the top; wait until the [[disguise/explosives-specialist|explosives specialist]] walks away from a bale. Drop down, run to the hay baler, then north-west to the building and west along its wall to the window of the planning room. Jump in, out of the opposite window, north-east past the taco van into the [[area/garages]] and out of the west door. Stop at once, sidestep right and press against the wall."
         sources: [colorado-ludo-257]
-      - id: barn-save
-        do: "Save to slot 1 (BARN)"
-        save: saso-barn
       - id: maya
+        quicksave: true
         aim: "object/hay-bale#1"
         do: Hay bale on Maya at the barn door
-        text: "Wait for [[target/maya-parvati|Maya]] to leave the [[area/barn|Red Barn]]. Step up to the boards and aim at the rope that holds the hay bale above the door. When she walks through the door, shoot the rope: the bale kills her. An accident; if anyone saw you aim, load slot 1."
+        text: "Wait for [[target/maya-parvati|Maya]] to leave the [[area/barn|Red Barn]]. Step up to the boards and aim at the rope that holds the hay bale above the door. When she walks through the door, shoot the rope: the bale kills her. An accident; if anyone saw you aim, load the quick save."
         note: "[[challenge/someone-could-hurt-themselves]] and [[challenge/scare-tactics]] are already done."
         sources: [colorado-ludo-257, colorado-hitmaps]
       - id: to-shed
@@ -117,10 +111,8 @@ runs:
         text: "Run through the gate and north; stop before the gate near the shed until its guard goes in. Sneak north towards the guards at the north entrance and stop by a small fence opening; find the guard who patrols the perimeter south of them. When he heads back and the entrance guards turn their backs, run round the corner and south along the fence; stop before the gate, facing its guard. Coin out, aim at the bush to his right; when he leaves, walk towards the bush, stop half-way, turn and toss the [[item/coin]] over the fence to draw the soldiers in the [[area/backyard]]. At once run to the outer fence, turn south and run past."
         note: "The guide warns: without the coin the [[npc/drill-leader|drill leader]] in the [[area/backyard]] sees you."
         sources: [colorado-ludo-257]
-      - id: gate-save
-        do: "Save to slot 2 (GATE)"
-        save: saso-gate
       - id: chimney
+        quicksave: true
         do: Pick the gate, shoot the chimney camera
         text: "Sneak-run to the gate at the south-west side of the farm house. If the soldier of the [[area/backyard]] is at the south end of his round near the barbecue with his back to you, pick the gate open with the [[item/lockpick-mk-iii]], shoot the camera on the chimney near the [[area/basement]] door, then run back out."
         sources: [colorado-ludo-257]
@@ -129,7 +121,7 @@ runs:
         quicksave: true
         text: "North along the perimeter: wait in the tall grass near the gate until the perimeter guards from the south have passed, then stand left of the gate. Watch the open window of the [[area/security-room]]; when a guard has appeared there and left, go through the gate and run to the blue tarp over a short white fence. Face the south corner of the farm house and toss the briefcase just over the fence at that corner; while it flies, switch to the charge, and when both guards look at the case, toss the charge too. One picks up the case, the other the charge, and both carry them inside. The moment the second turns his back, sneak to the [[area/basement]] door and open it with the [[item/basement-key]]."
         note: "Part 258 of the guide goes on from where part 257 stops (its tips name the same briefcase and charge)."
-        unverified: "If neither guard picks up the case, load slot 2 (the guide says reload)."
+        unverified: "If neither guard picks up the case, load the earlier quick save (the guide says reload)."
         sources: [colorado-ludo-258]
       - id: basement-guard
         at: area/basement
@@ -147,14 +139,12 @@ runs:
         text: "Up to the door at the top of the stairs, set the phone off and open the door: one of the hackers in the [[area/war-room]] comes down. Hide behind the pillar near the shelter door; when he reaches the phone, put him to sleep, pick the phone up, put it back on the same spot and drag him behind the stairs."
         note: "The phone lures only once per drop: pick it up and drop it again before each new lure (ludo.guide part 256)."
         sources: [colorado-ludo-258, colorado-ludo-256]
-      - id: stairs-save
-        do: "Save to slot 3 (STAIRS)"
-        save: saso-stairs
       - id: sean
+        quicksave: true
         do: Lure Sean Rose down, syringe
         earns: [tasteless-traceless]
         text: "Wait at the top of the stairs. When [[target/sean-rose|Sean Rose]] comes down to the grandfather clock and looks at it, set the phone off and open the door. Hide behind the pillar; when he reaches the phone, stab him with the syringe: [[challenge/tasteless-traceless]]. Drag him behind the stairs; pick the phone up and put it down again."
-        note: "The guide breaks his neck or shoots him here; the syringe is this plan's change. For the rating it makes no difference: a target's kill by any weapon is allowed, and only a witness, a found body or a changed outfit fails it (game data). If anything goes wrong, load slot 3 and break his neck as the guide does; [[challenge/tasteless-traceless]] then comes in Run 3."
+        note: "The guide breaks his neck or shoots him here; the syringe is this plan's change. For the rating it makes no difference: a target's kill by any weapon is allowed, and only a witness, a found body or a changed outfit fails it (game data). If anything goes wrong, load the quick save and break his neck as the guide does; [[challenge/tasteless-traceless]] then comes in Run 3."
         sources: [colorado-ludo-258, colorado-peacock]
       - id: penelope
         do: Lure Penelope down, neck snap
@@ -190,8 +180,6 @@ runs:
         - "The sniper line's written loadout: the Krugermeier and the Sieger 300 Ghost placed on the tower, start at [[area/demolition-control|Demolitions Control]] (ludo.guide part 258). The rifle in the smuggled slot leaves both gear slots free; the coin lures the [[npc/cook|cook]] in line A. The demolition range is a short walk from the [[poi/field-kitchen]]."
     saves:
       - { id: sniper-start, name: START, kind: hard, captures: "At the start on the demolition range as an [[disguise/explosives-specialist]], nothing done yet. Loaded once, to start line B." }
-      - { id: sniper-tower, name: TOWER, kind: hard, captures: "Line B: on top of the [[area/water-tower]] with the rifle, nobody has seen you, all four targets alive." }
-      - { id: sniper-maya, name: MAYA, kind: save, captures: "Line B: back on the tower after the container, rifle in hand, three targets dead, [[target/maya-parvati|Maya]] alive, nobody has seen you." }
     legs:
       - id: start
         at: start/undercover-on-the-demolition-range
@@ -244,13 +232,11 @@ runs:
         do: Up the tower, rifle out
         text: "Climb the [[area/water-tower]] and take the rifle from its case."
         sources: [colorado-ludo-258, colorado-hitmaps]
-      - id: tower-save
-        do: "Save to slot 2 (TOWER)"
-        save: sniper-tower
       - id: three
+        quicksave: true
         do: Sean Rose, Penelope, Ezra
         text: "[[target/sean-rose|Sean Rose]] walks to [[area/demolition-control|Demolitions Control]] while you climb. When he stops, shoot him in the head. At once look towards the front of the farm house and find [[target/penelope-graves|Penelope]] through the trees with Instinct; shoot her in the head. Quickly turn left and shoot [[target/ezra-berg|Ezra]]."
-        unverified: "The guide's timing: Rose is on his way when you reach the top; [[target/penelope-graves|Penelope]] and Ezra are at the front of the house a few seconds later. If either is not there, wait on the tower with the rifle down; if someone spots you, load slot 2."
+        unverified: "The guide's timing: Rose is on his way when you reach the top; [[target/penelope-graves|Penelope]] and Ezra are at the front of the house a few seconds later. If either is not there, wait on the tower with the rifle down; if someone spots you, load the quick save."
         sources: [colorado-ludo-258]
       - id: hide
         do: Down the ladder into the container
@@ -260,10 +246,8 @@ runs:
         do: Back up the tower
         text: "When the soldiers have gone, leave the container, climb back up and pick up the rifle."
         sources: [colorado-ludo-258]
-      - id: maya-save
-        do: "Save to slot 3 (MAYA)"
-        save: sniper-maya
       - id: maya-shot
+        quicksave: true
         do: Shoot Maya
         text: "Shoot [[target/maya-parvati|Maya]] when she is at the taco van by the [[area/garages]] or west of the [[area/barn|Red Barn]]."
         sources: [colorado-ludo-259]
@@ -298,7 +282,7 @@ runs:
     saves:
       - { id: acc-start, name: START, kind: hard, captures: "At the start in the [[area/garages]] as a [[disguise/militia-technician]], nothing done yet. Loaded twice in line A and once to start line B." }
       - { id: acc-shed, name: SHED, kind: hard, captures: "In the [[disguise/militia-elite]] outfit by [[area/chemistry-shed|Ezra's shed]] with the wrench, the drugs and the [[item/basement-key]], its guards down and hidden, the gas canister not yet touched, all four targets alive." }
-      - { id: acc-ram, name: RAM, kind: hard, captures: "As the [[disguise/point-man]] after the training run, the ram's safety off, [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]] in front of the ram, [[target/ezra-berg|Ezra]] dead by the gas, [[target/penelope-graves|Penelope]] alive." }
+      - { id: acc-ram, name: RAM, kind: checkpoint, captures: "As the [[disguise/point-man]] after the training run, the ram's safety off, [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]] in front of the ram, [[target/ezra-berg|Ezra]] dead by the gas, [[target/penelope-graves|Penelope]] alive." }
     legs:
       - id: start
         at: start/undercover-in-the-garage
@@ -524,7 +508,6 @@ runs:
         - "Line A is the written route's loadout for [[challenge/string-quartet]]: Krugermeier, fiber wire, the phone, garage start (ludo.guide parts 255, 256). Line B is the written route for [[challenge/they-scream-they-cry]] (part 260): garage start, the TAC-4 S/A at the south shack for the guards who turn on you after the throw. The rifle waiting in the shack changes nothing in line A."
     saves:
       - { id: sweep-start, name: START, kind: hard, captures: "At the start in the [[area/garages]] as a [[disguise/militia-technician]], nothing done yet. Loaded once, to start line B." }
-      - { id: sweep-axe, name: AXE, kind: hard, captures: "Line B: the axe in the [[area/barracks]] restroom, the two spec ops down and hidden, the TAC-4 in hand, all four targets alive, not yet a [[disguise/scarecrow]]." }
     legs:
       - id: start
         at: start/undercover-in-the-garage
@@ -591,10 +574,8 @@ runs:
         do: TAC-4 from the south shack
         text: "To the [[pickup/southern-farm-perimeter-shack]] and take the [[item/tac-4-s-a]] from its case. Back to the [[area/barracks]]."
         sources: [colorado-ludo-260, colorado-hitmaps]
-      - id: axe-save
-        do: "Save to slot 2 (AXE)"
-        save: sweep-axe
       - id: scarecrow
+        quicksave: true
         at: disguise/scarecrow
         do: The Scarecrow outfit, back to the barracks
         text: "At the [[poi/communications-center]] put on the [[disguise/scarecrow]] outfit when nobody looks. Go to the [[area/barracks]] and climb in through the restroom window; take the axe."
@@ -602,5 +583,5 @@ runs:
       - id: tstc
         do: Axe at Penelope, then clear the alarm
         earns: [they-scream-they-cry]
-        text: "Wait until [[target/penelope-graves|Penelope]] is alone near the sink with one guard. Let the guard see you, then throw the axe at her head. Back into the restroom, take the TAC-4, out of the window and into the container until things calm down. Then shoot everyone Instinct shows in orange (those who saw you) until [[challenge/they-scream-they-cry]] pops. Do not change clothes before it does; if it fails, load slot 2."
+        text: "Wait until [[target/penelope-graves|Penelope]] is alone near the sink with one guard. Let the guard see you, then throw the axe at her head. Back into the restroom, take the TAC-4, out of the window and into the container until things calm down. Then shoot everyone Instinct shows in orange (those who saw you) until [[challenge/they-scream-they-cry]] pops. Do not change clothes before it does; if it fails, load the quick save."
         sources: [colorado-ludo-260, colorado-wiki-tstc, colorado-peacock]

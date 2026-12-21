@@ -158,8 +158,6 @@ runs:
       smuggle: null
       notes:
         - "PowerPyx packs the rifle in the briefcase and also brings a coin. Your rule: a rifle in a gear slot needs the briefcase in the other, so there is no room for a coin. The tranquilizer pistol in the concealed slot replaces it for the office guard if he will not turn his back. No agency pickup lies on this route."
-    saves:
-      - { id: s2-pillow, name: PILLOW, kind: hard, captures: "In the secret passage with the rifle, the office guard asleep or knocked out and hidden, nobody has seen you, [[target/alexa-carlisle|Alexa]] has just sat down in the [[area/private-room]]." }
     legs:
       - id: unbox
         do: The rifle out of the briefcase, over the wall
@@ -187,14 +185,10 @@ runs:
         do: Through the private room into the passage
         text: "Into the [[area/private-room]], the [[object/button]] at its far end, into the passage, door shut."
         sources: [dartmoor-ppx-saso, dartmoor-hitmaps]
-      - id: save-pillow
-        do: "Save to slot 1 (PILLOW)"
-        save: s2-pillow
-        text: "When [[target/alexa-carlisle|Alexa]] has gone into the [[area/private-room]] alone."
       - id: kill
         at: "object/button#2"
         do: Alexa choked, dragged into the passage and shot with the rifle
-        quicksave: true
+        quicksave: "When [[target/alexa-carlisle|Alexa]] has gone into the [[area/private-room]] alone."
         text: "When she cries into the pillow, open the door with the [[object/button]], choke her from behind, drag her into the passage and close the door. From the corner farthest from her bodyguard shoot her in the head with the [[item/sieger-300-ghost]], put her in the box of the passage and drop the rifle."
         note: "A rifle kill at close range is still a rifle kill: [[challenge/sniper-assassin]] only asks for a sniper rifle as the kill item (game data)."
         sources: [dartmoor-ppx-saso, dartmoor-peacock]

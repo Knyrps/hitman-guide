@@ -52,9 +52,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written route brings the Modern Lethal Syringe and coins (ludo.guide part 311). The wrench lies behind you at the start; the lethal pill jar is in the bathroom off the exhibition hall."
-    saves:
-      - { id: hall, name: HALL, kind: hard, captures: "In the bathroom off the exhibition hall, in your suit, the pill jar in your pocket, the initiate asleep in the closet, nobody has seen you, both targets alive." }
-      - { id: office, name: OFFICE, kind: save, captures: "Crouched left of the office doors in the [[poi/south-staff-room]], its two guards asleep in the container, [[target/oybek-nabazov|Nabazov]]'s glass poisoned, nobody has seen you, both targets upstairs." }
     legs:
       - id: start
         at: "item/wrench#0"
@@ -72,9 +69,6 @@ runs:
         quicksave: true
         text: "Put a [[item/coin]] on the floor near the bathtub in the north-east corner and wait by the [[object/piano]]. When a [[disguise/cult-initiate|cult initiate]] comes for the coin, toss the wrench through the open doors and step behind the piano; as he goes through the doors, follow him, close them, put him to sleep at the coin and dump him in the closet. Pick up the wrench."
         sources: [bangkok-ludo-311, bangkok-source-hitmaps]
-      - id: hall-save
-        do: "Save to slot 1 (HALL)"
-        save: hall
       - id: waiters
         do: Two waiters asleep, in the container
         quicksave: true
@@ -97,13 +91,11 @@ runs:
         text: "Put the lethal pills into [[target/oybek-nabazov|Nabazov]]'s [[object/glass-of-red-wine]] (HITMAPS marks this one as his), then go into the office and crouch left of its doors."
         note: "The guide says only \"poison the Glass\" in this room. HITMAPS has [[target/oybek-nabazov|Nabazov]]'s own red wine glass here and [[target/sister-yulduz|Yulduz]]'s on the south side of the hall; she dies by the syringe, so the glass is his. He does drink from it: the same guide notes that with emetic in his glass near the bottom of the stairs he goes to the [[area/kitchen]] to be sick (part 314)."
         sources: [bangkok-ludo-311, bangkok-source-hitmaps]
-      - id: office-save
-        do: "Save to slot 2 (OFFICE)"
-        save: office
       - id: yulduz
+        quicksave: true
         do: Syringe into Yulduz at the doors
         earns: [tasteless-traceless]
-        text: "When the two come back downstairs, [[target/sister-yulduz|Yulduz]] stops by the office doors with her phone. Open the doors, step left and behind her, and kill her with the [[item/modern-lethal-syringe]]. Drag her into the office and leave her there. A syringe kill counts as lethal poison: [[challenge/tasteless-traceless]]. If anyone saw it, load slot 2."
+        text: "When the two come back downstairs, [[target/sister-yulduz|Yulduz]] stops by the office doors with her phone. Open the doors, step left and behind her, and kill her with the [[item/modern-lethal-syringe]]. Drag her into the office and leave her there. A syringe kill counts as lethal poison: [[challenge/tasteless-traceless]]. If anyone saw it, load the quick save."
         sources: [bangkok-ludo-311]
       - id: oybek
         do: Wait for Nabazov to drink
@@ -139,8 +131,6 @@ runs:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The guide places the Jaeger 7 Lancer in your suite and brings the Krugermeier (ludo.guide part 313). Only the Lancer's bullet goes through both targets (ludo.guide part 314; the wiki's challenge tile shows its crosshair)."
         - "Coins as spare lures; the wrench comes from the map."
-    saves:
-      - { id: window, name: WINDOW, kind: hard, captures: "At the open window of the Emperor Suite in the bodyguard's outfit, rifle out, the recorder destroyed, nobody has seen you, both targets alive across the way." }
     legs:
       - id: start
         at: "item/wrench#0"
@@ -185,14 +175,12 @@ runs:
         do: Staff member asleep at the open window
         text: "By the open window you will shoot from, knock out the female staff member with the briefcase and drag her into the container under the stairs. Open the case and take the rifle out."
         sources: [bangkok-ludo-313]
-      - id: window-save
-        do: "Save to slot 1 (WINDOW)"
-        save: window
       - id: shot
+        quicksave: true
         do: One bullet through both
         earns: [two-birds-with-one-sniper-rifle, penetrating-art]
-        text: "Watch the [[poi/exhibition-hall]] floor across the way with Instinct. When [[target/oybek-nabazov|Nabazov]] and [[target/sister-yulduz|Yulduz]] stand together in line, shoot [[target/sister-yulduz|Yulduz]] in the head: the [[item/jaeger-7-lancer]] bullet goes on into [[target/oybek-nabazov|Nabazov]] and kills both. [[challenge/two-birds-with-one-sniper-rifle]] and [[challenge/penetrating-art]] pop at once. If anyone saw you, load slot 1."
-        note: "In the game data [[challenge/two-birds-with-one-sniper-rifle]] only needs both targets killed by a sniper rifle while you are in this wing; one bullet is the wiki's wording. So if only [[target/sister-yulduz|Yulduz]] dies, a quick second shot at [[target/oybek-nabazov|Nabazov]] from the same window still pays all three; if he gets away, load slot 1."
+        text: "Watch the [[poi/exhibition-hall]] floor across the way with Instinct. When [[target/oybek-nabazov|Nabazov]] and [[target/sister-yulduz|Yulduz]] stand together in line, shoot [[target/sister-yulduz|Yulduz]] in the head: the [[item/jaeger-7-lancer]] bullet goes on into [[target/oybek-nabazov|Nabazov]] and kills both. [[challenge/two-birds-with-one-sniper-rifle]] and [[challenge/penetrating-art]] pop at once. If anyone saw you, load the quick save."
+        note: "In the game data [[challenge/two-birds-with-one-sniper-rifle]] only needs both targets killed by a sniper rifle while you are in this wing; one bullet is the wiki's wording. So if only [[target/sister-yulduz|Yulduz]] dies, a quick second shot at [[target/oybek-nabazov|Nabazov]] from the same window still pays all three; if he gets away, load the quick save."
         sources: [bangkok-ludo-314, bangkok-source-wiki-two-birds, bangkok-peacock]
       - id: hide
         do: Rifle down, up to the top floor
@@ -228,7 +216,6 @@ runs:
         - "The emetic poison is the rat poison by the basement exit; the vodka and the knife come from the map."
     saves:
       - { id: prep, name: PREP, kind: hard, captures: "In the [[disguise/hotel-security]] outfit in room 206, the [[disguise/cult-initiate]] robes lying there, rat poison, vodka, knife, keycard and wrench in your pocket, five militia asleep, every outfit but the robes and the [[disguise/cult-bodyguard]] worn, both targets alive." }
-      - { id: robes, name: ROBES, kind: hard, captures: "Branch 2: in the [[disguise/cult-initiate]] robes on the roof garden, vodka in the bowl, both targets alive before the séance." }
     legs:
       - id: start
         at: "item/emetic-rat-poison#4"
@@ -333,16 +320,14 @@ runs:
         quicksave: true
         text: "Put on the [[disguise/cult-initiate]] robes (the [[disguise/hotel-security]] outfit stays in room 206) and go up to the roof garden above the [[poi/exhibition-hall]]. When nobody looks, pour the vodka into the bowl by the north door of the garden, where [[target/oybek-nabazov|Nabazov]] wets his hands before the séance. Doing it is suspicious in any outfit."
         sources: [bangkok-ludo-314, bangkok-source-hitmaps]
-      - id: robes-save
-        do: "Save to slot 2 (ROBES)"
-        save: robes
       - id: ceremony
+        quicksave: true
         at: poi/cult-ceremony
         do: "Branch 2: the ceremony; Nabazov burns"
         earns: [inner-circle, divine-intervention, someone-could-hurt-themselves, versatile-assassin]
         text: "In the robes, join the ceremony on the roof garden and blend in among the initiates: [[challenge/inner-circle]]. When [[target/oybek-nabazov|Nabazov]] lights the fire with vodka on his hands, he burns: [[challenge/divine-intervention]], and as an accident [[challenge/someone-could-hurt-themselves]]. That is the last of this mission's [[challenge/versatile-assassin]] ([[challenge/straight-shot]] was done before, [[challenge/tasteless-traceless]] in Run 1, [[challenge/hold-my-hair]] and [[challenge/piano-man]] in branch 1)."
         note: "The guide's own run with the sabotaged bowl ends with \"when [[target/oybek-nabazov|Oybek]] sets himself aflame later, leave the mission\" and lists the accident among its challenges (part 314)."
-        unverified: "When the private ceremony for [[challenge/inner-circle]] takes place is not written down; the guide earns it while it waits in the robes on the roof garden before the target dies (part 313). If it has not popped when he burns, it came earlier: load slot 2 and stand among the initiates in the garden at once; the fire challenges stay earned."
+        unverified: "When the private ceremony for [[challenge/inner-circle]] takes place is not written down; the guide earns it while it waits in the robes on the roof garden before the target dies (part 313). If it has not popped when he burns, it came earlier: load the quick save and stand among the initiates in the garden at once; the fire challenges stay earned."
         sources: [bangkok-ludo-314, bangkok-ludo-313, bangkok-source-wiki-inner-circle, bangkok-source-wiki-divine, bangkok-source-hitmaps, bangkok-peacock]
       - id: yulduz
         at: poi/sister-yulduz-escort

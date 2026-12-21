@@ -57,10 +57,6 @@ runs:
       smuggle: null
       notes:
         - "Every start of this mission has zero gear slots and no pickups (game data). The fuse cell, the screwdriver, a flash grenade and soda cans come from the train."
-    saves:
-      - { id: s1-sleeper, name: SLEEPER, kind: hard, captures: "In the compartment with the sleeping elite guard, past the [[area/bar]], two soda cans in your pocket, nobody has seen you, nobody hurt." }
-      - { id: s1-flash, name: FLASH, kind: hard, captures: "On the roof by the first [[object/overload-lights]], the [[item/fuse-cell]] and the [[item/rusty-screwdriver]] in your pocket, nobody has seen you." }
-      - { id: s1-offices, name: OFFICES, kind: hard, captures: "At the back door of the [[area/offices]], the [[item/flash-grenade-mk-iii]] and the screwdriver with you, the commando leader asleep in his chest, nobody has seen you." }
     legs:
       - id: start
         at: start/outdoors
@@ -90,9 +86,6 @@ runs:
         do: In by the window to the sleeping guard; leave his outfit
         text: "In the next car use the window on the right again, go forward and in through the nearest open window: a compartment with a sleeping guard, who ignores you if you make no noise. A [[disguise/providence-elite-guard]] outfit lies on the chair: leave it."
         sources: [carpathian-gp-edwards, carpathian-gp-disguises, carpathian-hitmaps]
-      - id: sleeper-save
-        do: "Save to slot 1 (SLEEPER)"
-        save: s1-sleeper
       - id: corridor
         do: Out of the compartment and straight out of the corridor window
         quicksave: true
@@ -106,15 +99,13 @@ runs:
         text: "Climb the ladder to the roof, drop down on the left side and work along the wall, climb up again and walk ahead. One guard stands further on: pass him. Take the [[item/fuse-cell]] from the floor there, and the [[item/rusty-screwdriver]] that lies near it (for the offices at the end)."
         unverified: "The written route says this guard can be bypassed or knocked out but not how to bypass him (gamepressure). Wait for him to look away; if you must knock him out, hide him where the open wagon's guards cannot see."
         sources: [carpathian-gp-edwards, carpathian-hitmaps]
-      - id: flash-save
-        do: "Save to slot 2 (FLASH)"
-        save: s1-flash
       - id: flash
+        quicksave: true
         at: "object/overload-lights#0"
         do: Fuse cell into the lights; run past the blinded guards
         text: "Five guards stand on the next open wagon. Put the [[item/fuse-cell]] into the [[object/overload-lights]]: the flash blinds them all. Run straight through. The last guard, at the far end, must not see what comes next: knock him out from behind and put him in the container there."
         note: "Wiki walkthrough: the fuse cells stun the commandos long enough to clear the area unseen, 'recommended for SA runs'. Forum t/1668 post 464: after the first flash this is one of the two dangerous parts; that player hides in a box because they may come in to search."
-        unverified: "Which box is not said, and HITMAPS has no hiding spot pinned here. If they start searching, get into the container with the body or a closet in the next car and wait; load slot 2 if anyone sees you."
+        unverified: "Which box is not said, and HITMAPS has no hiding spot pinned here. If they start searching, get into the container with the body or a closet in the next car and wait; load the quick save if anyone sees you."
         sources: [carpathian-gp-edwards, carpathian-wiki-walkthrough, carpathian-forum-1668, carpathian-hitmaps]
       - id: leader
         do: The commando leader, knocked out from his crate
@@ -128,16 +119,14 @@ runs:
         text: "Go on through the guard and freight cars towards the front. A forum player calls this section easy with a [[item/fuse-cell]] in the next [[object/overload-lights]] (HITMAPS: a second set further on). Near the end of this row the [[item/flash-grenade-mk-iii]] lies in a box: HITMAPS says the box must be broken with a [[item/rusty-crowbar]] (one lies right beside it) or shot open, and breaking it is suspicious, so do it when nobody looks. Keep the grenade for the offices. The [[item/claw-hammer]] lies in the same car: the first throwable that does not break (forum t/1668 post 453)."
         unverified: "No source walks this part in the suit. The written route walks it in the leader's outfit, which you may not wear. HITMAPS puts the nearest spare fuse cells in the [[area/cargo-car]] (locked, its key carried by an elite guard) and in a cabinet near the third set of lights. Quick save before each car; where a guard blocks the way, a [[item/soda-can]] thrown past him or a knock-out from behind (hidden) is allowed, a kill is not."
         sources: [carpathian-forum-1668, carpathian-hitmaps, carpathian-gp-edwards]
-      - id: offices-save
-        do: "Save to slot 3 (OFFICES)"
-        save: s1-offices
       - id: offices
+        quicksave: true
         at: area/offices
         do: "The offices: the clerks"
         marks: ["object/water-cooler#0", "object/water-cooler#1"]
         text: "At the front the cars become offices with staff at their desks. Do not take the [[disguise/office-staff]] outfit that hangs in the first office. Two clerks work face to face at their computers: puncture a [[object/water-cooler]] with the [[item/rusty-screwdriver]] to draw people to the leak, and throw the [[item/flash-grenade-mk-iii]] when the two clerks block the way; pass them while they are blinded, or knock one out from behind and hide him."
         note: "Forum t/1668: the clerks are 'the only thing' one player could not pass without throwing things (post 454); 'save a flash grenade for these guys' (465); another knocked them out unseen (466); water leaks helped a third past the woman at her desk, the man at his monitors and a guard (455). Gamepressure: the outfit hangs on a hanger in the first office."
-        unverified: "No source gives the exact order. Use one tool at a time, from slot 3 each try."
+        unverified: "No source gives the exact order. Use one tool at a time, from the quick save each try."
         sources: [carpathian-forum-1668, carpathian-gp-edwards, carpathian-hitmaps]
       - id: lever
         at: object/train-cars
@@ -172,10 +161,6 @@ runs:
       smuggle: null
       notes:
         - "Weapons come from the train and from the guards: the first guard's pistol, the shotgun and SMG in the storage room behind the [[shortcut/passenger-car-door]], fragmentation grenades in the guard cars (HITMAPS; gamepressure)."
-    saves:
-      - { id: s2-guns, name: GUNS, kind: hard, captures: "In the storage room with the [[item/ica-tactical-shotgun-covert]] and an [[item/ica-smg-white-raptor-covert]], every person from the lab to here dead, the dining car not yet entered." }
-      - { id: s2-wagon, name: WAGON, kind: hard, captures: "On the roof before the open wagon with five guards, the [[item/fuse-cell]] and fragmentation grenades in your pocket, everyone behind you dead." }
-      - { id: s2-lever, name: LEVER, kind: hard, captures: "On the platform by [[object/train-cars|the lever]], not yet pulled, everyone on the train dead except [[target/arthur-edwards|the Constant]], the count checked." }
     legs:
       - id: lab
         at: start/laboratory
@@ -203,9 +188,6 @@ runs:
         text: "Through the open wagon with the tree and the [[object/workbench]] car. The small storage room behind the [[shortcut/passenger-car-door]] (opened for good in an earlier playthrough) holds the [[item/ica-tactical-shotgun-covert]] and an [[item/ica-smg-white-raptor-covert]] on its crates: take both."
         note: "Gamepressure reaches the room from outside (window on the left, up to the roof, in through the small window); the shortcut door is the inside way and is done in your profile."
         sources: [carpathian-gp-bullet-train, carpathian-gp-info, carpathian-hitmaps]
-      - id: guns-save
-        do: "Save to slot 1 (GUNS)"
-        save: s2-guns
       - id: passenger
         at: area/bar
         do: "Dining car, pool table car, bar: every guard"
@@ -225,9 +207,6 @@ runs:
         note: "HITMAPS has one more grenade inside the [[area/ammo-container]] (its door needs a [[item/yellow-valve]]) and two in the [[area/cargo-car]] further on."
         unverified: "How many grenades you can carry at once is not stated; take every one you pass."
         sources: [carpathian-gp-edwards, carpathian-gp-info, carpathian-hitmaps]
-      - id: wagon-save
-        do: "Save to slot 2 (WAGON)"
-        save: s2-wagon
       - id: wagon
         at: "object/overload-lights#0"
         do: Flash the five on the open wagon, then grenades
@@ -259,13 +238,11 @@ runs:
         note: "The game data gives this challenge a counter (47 to reach). On the forum the Berlin step's counter (the same kind) showed each kill on screen ('It showed the 4th… a few seconds later it showed the 5th', t/19883 post 24), and for this challenge a player saw it 'looking like it's completed when you kill the final guard' (post 19)."
         unverified: "No source says where in the menus the count can be read. If you cannot find it, the walk back with Instinct is the check."
         sources: [carpathian-peacock, carpathian-forum-19883]
-      - id: lever-save
-        do: "Save to slot 3 (LEVER)"
-        save: s2-lever
       - id: lever
+        quicksave: true
         at: object/train-cars
         do: Pull the lever
-        text: "Pull [[object/train-cars|the lever]]: the cars behind you are gone. If you find out afterwards that someone was missed, load slot 3."
+        text: "Pull [[object/train-cars|the lever]]: the cars behind you are gone. If you find out afterwards that someone was missed, load the quick save."
         sources: [carpathian-gp-edwards, carpathian-wiki-walkthrough]
       - id: self
         at: item/serum
@@ -273,5 +250,5 @@ runs:
         earns: [the-setup, codename-47]
         text: "Go to [[target/arthur-edwards|the Constant]] in [[area/constants-office|his office]]. Take the [[item/serum]] from the briefcase and keep it in your hand; do nothing else. After about 47 seconds he urges you to use it on yourself and a new prompt appears: inject yourself. [[challenge/the-setup]] pops, and with it, as the fifth of five, [[challenge/codename-47]] and [[unlock/the-codename-47-suit]]."
         note: "Wiki, [[challenge/the-setup]]: 'pick up the syringe in the briefcase and wait 47 seconds then the option will pop up'; gamepressure: about a minute, syringe in hand. [[challenge/a-new-father]] is the same ending and done already. This is the last step of the chain; nothing follows it."
-        unverified: "If it does not pop, someone on the list was alive at the lever. Load slot 3 (made before the lever, so every car is still attached) and walk the cars once more with Instinct; if nobody is left there either, the whole run has to be replayed."
+        unverified: "If it does not pop, someone on the list was alive at the lever. Load the quick save (made before the lever, so every car is still attached) and walk the cars once more with Instinct; if nobody is left there either, the whole run has to be replayed."
         sources: [carpathian-wiki-setup, carpathian-gp-secret, carpathian-forum-19883, carpathian-peacock, carpathian-wiki-codename47]

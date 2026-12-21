@@ -60,10 +60,6 @@ runs:
       notes:
         - "The written route's loadout: a coin for the two guards of the staff hallway, the lockpick for the [[area/guest-bedroom]] door, the rifle as smuggled item (PowerPyx). Its pistol slot does not matter; yours holds the silenced Silverballer, never used on a person."
         - "The rifle waits in a briefcase at the pickup; open it there and carry the rifle only where nobody can see you."
-    saves:
-      - { id: s1-server, name: SERVER, kind: hard, captures: "At the [[area/server-room]] computer, the meeting re-arranged, the elevator doors open, the cameras off; the guard and the maintenance man knocked out and hidden; nobody has seen you." }
-      - { id: s1-guest, name: GUEST, kind: save, captures: "In the [[area/guest-bedroom]] with the rifle, both targets on their way to the [[area/lounge]], nobody has seen you." }
-      - { id: s1-locked, name: LOCKED, kind: save, captures: "In the locked [[area/lounge]] with both targets and the rifle; nobody else in the room." }
     legs:
       - id: staff-door
         at: area/staff-area
@@ -98,11 +94,8 @@ runs:
         text: "At the computer choose the first tile, re-arrange meetings (both targets gather in the [[area/lounge]]), the second, open the elevator doors (your exit), and the third, disable the cameras."
         note: "PowerPyx uses the first two tiles; gamepressure describes all three. The cameras going dark stops new recordings; whether it also wipes a recording already made is not stated, so the camera rule of this run still holds for the way up here."
         sources: [dubai-powerpyx-saso, dubai-gp-htmf, dubai-gp-cctv]
-      - id: server-save
-        do: "Save to slot 1 (SERVER)"
-        save: s1-server
-        text: "If anything goes wrong on the way up, load this."
       - id: helipad
+        quicksave: "If anything goes wrong on the way up, load this."
         at: shortcut/shortcut-ventilation-area-ladder
         do: "Over the Helipad, up the ladder to the Ventilation Area"
         text: "Go to the end of the corridor on this floor, out onto the [[area/helipad]], drop off its far end and climb up the [[shortcut/shortcut-ventilation-area-ladder]] into the [[area/ventilation-area]]."
@@ -118,15 +111,12 @@ runs:
         do: "Second door, up to the balcony, lockpick into the Guest Bedroom"
         text: "Leave the [[area/ventilation-area]] by the second door at its back, not the first. Turn left, climb up to the balcony and open the first door on the left with the [[item/lockpick-mk-iii]]: the [[area/guest-bedroom]]. Step out of it again and wait until both targets gather in the [[area/lounge]] below (PowerPyx)."
         sources: [dubai-powerpyx-saso]
-      - id: guest-save
-        do: "Save to slot 2 (GUEST)"
-        save: s1-guest
-        text: "Before you go down. The written route saves here too."
       - id: down
+        quicksave: "Before you go down. The written route saves here too."
         at: area/lounge
         do: "Down along the wall into the Lounge"
         text: "Once the guards have left the [[area/lounge]], go downstairs hugging the wall. By the flower pot near the fire alarm, hold the take-cover button while you squeeze through the gap behind a guard; tapping it does not work."
-        note: "PowerPyx: it worked about 60% of the time for him; if a guard notices you, load slot 2. Throwing a coin at the guards helps but was not needed."
+        note: "PowerPyx: it worked about 60% of the time for him; if a guard notices you, load the quick save. Throwing a coin at the guards helps but was not needed."
         sources: [dubai-powerpyx-saso]
       - id: lock
         at: object/secure-room
@@ -134,11 +124,8 @@ runs:
         text: "In the [[area/lounge]] flip the [[object/secure-room]] behind the counter: the room locks down with you and both targets inside."
         note: "This is how [[challenge/mission-story-how-the-mighty-fall]] ends; it is done already."
         sources: [dubai-powerpyx-saso, dubai-gp-htmf, dubai-hitmaps]
-      - id: locked-save
-        do: "Save to slot 3 (LOCKED)"
-        save: s1-locked
-        text: "If the shot goes wrong, load this."
       - id: shot
+        quicksave: "If the shot goes wrong, load this."
         do: "Both targets shot with the rifle"
         text: "Wait until both targets stand up, then shoot [[target/carl-ingram|Ingram]] and [[target/marcus-stuyvesant|Stuyvesant]] in the head with the [[item/sieger-300-ghost]]. One bullet through both was [[challenge/conserving-ammunition]], done already; two shots are as good here."
         note: "Game data: both kills must be by the sniper rifle for [[challenge/sniper-assassin]] and [[challenge/back-to-basics]]."
@@ -242,7 +229,6 @@ runs:
         - "Your own [[item/lethal-pills]] save the detour to the assassin's pill jar that the written routes use for the dinner (PowerPyx; gamepressure): the plate needs lethal poison."
         - "The emetic for [[npc/lucy-phillips|Lucy]]'s glass, the whisky, the banana and the keycard all come from the map on the way."
     saves:
-      - { id: s3-family, name: FAMILY, kind: save, captures: "At the [[area/private-bar]] in the [[disguise/event-staff]] outfit with the whisky and the rat poison, the restroom attendant hidden, nobody alerted, the Stuyvesants not yet together." }
       - { id: s3-penthouse, name: PENTHOUSE, kind: hard, captures: "In the third-floor [[area/security-room]] in the [[disguise/penthouse-guard]] outfit, with the evacuation keycard and the banana; both targets alive on their normal rounds, nobody alerted." }
     legs:
       - id: staff
@@ -258,11 +244,8 @@ runs:
         text: "To the [[area/black-gold-bar]] and through the staff door behind it into the [[area/storage]]: take the [[item/whiskey-bottle]] (HITMAPS: the one that can be placed on the tray of the [[area/balcony-bar]]) and the [[item/emetic-rat-poison]]."
         note: "The staff member in the room sees through the [[disguise/event-staff]] outfit if he watches you too long; switching off the fusebox on the east wall draws him away (wiki, The Sebastian Principle)."
         sources: [dubai-hitmaps, dubai-esc-wiki-sebastian]
-      - id: family-save
-        do: "Save to slot 1 (FAMILY)"
-        save: s3-family
-        text: "Before the poison: if the scene does not start, load and try again."
       - id: lucy
+        quicksave: "Before the poison: if the scene does not start, load and try again."
         at: "object/cocktail-glass#0"
         do: "Emetic into Lucy's glass at the Private Bar"
         text: "At the [[area/private-bar]] [[npc/cornelia-stuyvesant]] talks with [[npc/lucy-phillips]]. When nobody looks, put the [[item/emetic-rat-poison]] into Lucy's [[object/cocktail-glass]]. She drinks, gets sick and leaves; [[npc/cornelia-stuyvesant|Cornelia]] stays alone."
@@ -273,7 +256,7 @@ runs:
         do: "The father joins his daughter; photograph them"
         earns: [meet-the-stuyvesants, precious-moments]
         text: "Wait nearby. When [[target/marcus-stuyvesant|Stuyvesant]] passes, he joins [[npc/cornelia-stuyvesant|Cornelia]]: [[challenge/meet-the-stuyvesants]] pops. While they sit together, take a photo of both with [[item/your-camera]]: [[challenge/precious-moments]] (the pop can take a while, wiki)."
-        unverified: "When [[target/marcus-stuyvesant|Stuyvesant]] passes the bar is not stated in any source; his bodyguard comes with him. If nothing happens for several minutes, check with Instinct where he is; load slot 1 if the scene broke."
+        unverified: "When [[target/marcus-stuyvesant|Stuyvesant]] passes the bar is not stated in any source; his bodyguard comes with him. If nothing happens for several minutes, check with Instinct where he is; load the quick save if the scene broke."
         sources: [dubai-powerpyx-all, dubai-wiki-mts, dubai-wiki-precious, dubai-peacock]
       - id: whisky
         at: "object/serve-whiskey-as-a-waiter#1"
@@ -292,7 +275,7 @@ runs:
         unverified: "gamepressure says only 'take his belongings'; no source names this guard's outfit. Likely the [[disguise/penthouse-guard]]: the wiki says that outfit gives access to this floor and the penthouse, and PowerPyx meets a [[disguise/penthouse-guard|penthouse guard]] on this same floor in Run 1. If he wears another outfit, take the sleeping guard's instead (the Hitman wiki has him in the [[disguise/penthouse-guard]] outfit in The Sebastian Principle, on this map), or GoSuNoob's way: one of the two guards by the blue stairs up to the penthouse."
         sources: [dubai-gp-eyes, dubai-gp-marcus, dubai-hitmaps, dubai-gp-codes, dubai-gosunoob-fmb, dubai-wiki-penthouse-guard, dubai-esc-wiki-sebastian, dubai-powerpyx-saso]
       - id: penthouse-save
-        do: "Save to slot 2 (PENTHOUSE)"
+        do: "Save to slot 1 (PENTHOUSE)"
         save: s3-penthouse
         text: "Both branches start here."
       - id: banana
@@ -314,9 +297,9 @@ runs:
         sources: [dubai-gp-eyes, dubai-gosunoob-fmb, dubai-thegamer-fmb, dubai-powerpyx-all, dubai-wiki-fmb, dubai-wiki-achievements, dubai-peacock, dubai-wiki-otw]
       - id: load-b
         load: s3-penthouse
-        do: "Load slot 2 (PENTHOUSE): branch B, the dinner"
+        do: "Load slot 1 (PENTHOUSE): branch B, the dinner"
         status: { alive: "[[target/carl-ingram|Ingram]] until he eats" }
-        text: "Load slot 2. No evacuation this time."
+        text: "Load slot 1. No evacuation this time."
       - id: chef
         at: "item/coin#1"
         do: "The Famous Chef lured with a coin, his outfit"

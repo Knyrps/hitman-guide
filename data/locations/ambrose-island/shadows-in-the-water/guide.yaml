@@ -81,8 +81,8 @@ runs:
         - "The second gear slot holds your [[item/lockpick-mk-iii]]: the [[pickup/food-storage]] room with the rifle is locked, and it is the first thing you do. Without it you would need the [[item/cooks-key]] or the [[item/village-master-key]]."
         - "The explosive is for the [[object/satellite-uplink-control-unit]]. You walk past it in the [[area/militia-cave]] on the way to the cannon, so it is placed by hand; no screwdriver and no vent needed."
     saves:
-      - { id: cave, name: CAVE, kind: save, captures: "In the cave in disguise, evidence destroyed, explosive still in your pocket. The fallback if blowing up the satellite upsets the meeting." }
-      - { id: pre, name: PRE, kind: save, captures: "At the cannon with rifle, cannonball and gunpowder. Satellite destroyed, cannon untouched, meeting not called." }
+      - { id: cave, name: CAVE, kind: checkpoint, captures: "In the cave in disguise, evidence destroyed, explosive still in your pocket. The fallback if blowing up the satellite upsets the meeting." }
+      - { id: pre, name: PRE, kind: checkpoint, captures: "At the cannon with rifle, cannonball and gunpowder. Satellite destroyed, cannon untouched, meeting not called." }
       - { id: summit, name: SUMMIT, kind: hard, captures: "Right after the shot at the light controls. Both targets are on their way to the meeting room." }
     legs:
       - { id: start, at: start/central-social-hub, do: Start at the bar, text: "The explosive is already on you." }
@@ -135,8 +135,6 @@ runs:
         - "Your silenced pistol does three jobs: it lights the braziers (sparks from a shot at the metal part are enough, so no torch has to be carried), shoots the lucky cats, and brings down a bunch of durians."
         - "The lockpick is the backup for the durian in the locked [[pickup/food-storage]] room, in case the bunch at the [[area/shrine]] gives you trouble."
         - "The outfit lets you into the workshops but not the [[area/militia-camp]] or the [[area/colonial-ruins]]. Two braziers and one cat are up there, so expect to sneak."
-    saves:
-      - { id: akka, name: AKKA, kind: save, captures: "Everything else done, the fruit and the [[item/oil-canister]] in your pockets, close to Akka." }
     legs:
       - { id: start, at: start/pirate-camp, do: Start in the Pirate Camp, text: "You are dressed as a [[disguise/metal-worker]]." }
       - { id: b1, at: "object/brazier#3", do: Light brazier 1, text: "Next to the [[poi/ruined-tower]]. Shoot its metal rim with the silenced pistol; the sparks light it.", sources: [wiki-forged, gameranx-kills] }
@@ -155,8 +153,7 @@ runs:
       - { id: cat5, at: poi/lucky-cat-figurine-5, do: Shoot lucky cat 5 and go fishing, earns: [maneki-hitman], text: "On the cliffside. Then fish at the pier this cat was facing; a giant cat rises from the water.",
           unverified: "Which pier it is, and whether you need to pick up a fishing rod first, is not described in my sources.", sources: [hitmaps, wiki-maneki] }
       - { id: oil, at: item/oil-canister, do: Fetch the Oil Canister, text: "In the [[area/workshop]]. It is a large item that fills your hands, so it is fetched last: you cannot drag a body or hold a weapon while carrying it.", sources: [hitmaps] }
-      - { id: akka-save, at: area/akkas-hut, do: "Save to slot 1 (AKKA)", save: akka, text: "Before you go near her." }
-      - { id: durian-akka, at: area/akkas-hut, do: Poison Akka with the Durian, earns: [rotten-fruit], text: "Get its fumes onto [[target/akka|Akka]]. This does not kill her, so the next step still works afterwards.",
+      - { id: durian-akka, quicksave: "Before you go near her.", at: area/akkas-hut, do: Poison Akka with the Durian, earns: [rotten-fruit], text: "Get its fumes onto [[target/akka|Akka]]. This does not kill her, so the next step still works afterwards.",
           unverified: "The sources do not say how the fruit has to be used on her. Try throwing it at her feet.", sources: [wiki-rotten-fruit] }
       - { id: burn, at: area/akkas-hut, status: { alive: none }, do: Set Akka on fire, earns: [adding-fuel-to-the-fire],
           text: "Spill the [[item/oil-canister]] where she walks and ignite it with a shot. She has to burn: a lamp that falls on her and kills her outright does not count.", sources: [wiki-fuel] }
@@ -214,7 +211,6 @@ runs:
     saves:
       - { id: base, name: BASE, kind: hard, captures: "Mission start at the bar. Both targets alive on their normal routines." }
       - { id: console, name: CONSOLE, kind: save, captures: "Bridge planks loosened, Antenna Console just tampered with, Crest on his way." }
-      - { id: photo, name: PHOTO, kind: save, captures: "Gas canister rigged, photo in your pocket, standing next to [[npc/farah]]." }
     legs:
       - { id: base, at: start/central-social-hub, do: "Save to slot 1 (BASE)", save: base, text: "Right at the start." }
       - { id: coconut, at: "item/coconut#0", do: Pick up a coconut, text: "On the path between the [[area/village]] and [[area/western-beach]], the one the guides use.", sources: [hitmaps] }
@@ -234,8 +230,7 @@ runs:
           text: "Try your [[item/lockpick-mk-iii]] on the cell door of the [[poi/prison-cell]] in the [[area/colonial-ruins]] first; your crowbar is the loud alternative. If neither works, the guard there carries a [[item/rusty-key]]: lure him away and knock him out.",
           unverified: "Ordinary locked doors can be picked, but the wiki says a few need their key, and a cell is a likely exception. HITMAPS only names the Rusty Key here.", sources: [hitmaps] }
       - { id: photo, at: item/photo-of-lance-hsu, do: Photograph Lance Hsu, earns: [picturesque], text: "Open the cell and take a picture of [[npc/lance-hsu|the body]] with your camera.", sources: [wiki-picturesque] }
-      - { id: photo-save, at: npc/farah, do: "Save to slot 3 (PHOTO)", save: photo, text: "Stand next to her before you talk." }
-      - { id: give, at: npc/farah, do: Give Farah the photo, earns: [irrefutable], text: "You can skip her two fetch errands. She brings it to [[target/akka|Akka]].", sources: [wiki-irrefutable, wiki-kill-to-treasure] }
+      - { id: give, quicksave: "Stand next to her before you talk.", at: npc/farah, do: Give Farah the photo, earns: [irrefutable], text: "You can skip her two fetch errands. She brings it to [[target/akka|Akka]].", sources: [wiki-irrefutable, wiki-kill-to-treasure] }
       - { id: tower, at: poi/ruined-tower, do: Watch the meeting end, earns: [a-kill-to-treasure, another-for-good-measure],
           text: "The [[area/radar-tower]] light goes on. Akka kicks [[target/noel-crest|Crest]] off the ledge, then lights a cigarette next to your canister.", sources: [wiki-kill-to-treasure] }
       - { id: eng-wrench, load: base, at: "item/wrench#0", do: Take a wrench, text: "You also need an [[disguise/engineer]] disguise to work in the [[area/workshop]]." }

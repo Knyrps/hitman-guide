@@ -71,7 +71,6 @@ runs:
         - "An undercover start cannot take a briefcase in a gear slot, so the rifle comes in the agency pickup's briefcase, a few steps from the start. The written [[challenge/sniper-assassin]] route places the same rifle at the same pickup (ludo.guide part 647)."
         - "The lockpick opens the chloroform cabinet (HITMAPS: janitor key, lockpick or crowbar). The coins draw single guards. The silenced pistol is only for the fallback of the camera rule: shooting the [[area/security-hub]] recorder from the second floor restrooms (ludo.guide part 641); never at a person."
     saves:
-      - { id: s1-vault, name: VAULT, kind: hard, captures: "At the [[pickup/vaults-loading-bay]] in the [[disguise/high-security-guard]] outfit, with the [[item/golden-sawed-off-bartoli-12g]], the [[item/money-transport-key]], a security keycard and the closed briefcase with the rifle; the [[area/vault|vault]] open with the [[item/data-core]] still inside, its guards knocked out, the basement recorder destroyed, [[target/athena-savalas|Athena]] alive, nobody has seen you." }
       - { id: s1-mirror, name: MIRROR, kind: save, captures: "In the [[area/conference-room]] by the mirror with the closed briefcase and the golden shotgun, [[target/athena-savalas|Athena]] just gone into the [[area/private-chambers]] behind it, nobody in the room, nobody has seen you." }
     legs:
       - id: case
@@ -147,15 +146,12 @@ runs:
         do: Fetch the rifle's briefcase
         text: "Fetch the rifle's briefcase from the [[pickup/vaults-loading-bay]] and keep it closed: a closed briefcase is legal to carry."
         sources: [ny-ludo-647, ny-hitmaps]
-      - id: vault-save
-        do: "Save to slot 1 (VAULT)"
-        save: s1-vault
-        text: "If anything goes wrong on the way up, load this."
       - id: up
+        quicksave: "If anything goes wrong on the way up, load this."
         do: Up through the bank to the top floor, with the briefcase
         marks: [area/lost-and-found]
         text: "Carry the closed briefcase through the glass door into the [[area/lost-and-found]] (security keycard), up to the second floor and by the north stairs up to the top floor. Walk, never run, and do not stop in anyone's view."
-        unverified: "No source walks this way in the [[disguise/high-security-guard]] outfit: the written routes sneak it in the suit (ludo.guide parts 643, 647). People who see through the outfit on the way (ludo.guide part 640): one at the northwest corner of the ground floor, one in the Main Hallway of the second floor, the two in the [[area/security-hub]], and on the top floor a guard by the [[area/conference-room]], two at the reception, one in the [[area/directors-office]], [[target/athena-savalas|Athena]] and her bodyguard. Keep your distance from each of them; if one starts to look at you, turn away and walk off before he comes over. If you are spotted, load slot 1."
+        unverified: "No source walks this way in the [[disguise/high-security-guard]] outfit: the written routes sneak it in the suit (ludo.guide parts 643, 647). People who see through the outfit on the way (ludo.guide part 640): one at the northwest corner of the ground floor, one in the Main Hallway of the second floor, the two in the [[area/security-hub]], and on the top floor a guard by the [[area/conference-room]], two at the reception, one in the [[area/directors-office]], [[target/athena-savalas|Athena]] and her bodyguard. Keep your distance from each of them; if one starts to look at you, turn away and walk off before he comes over. If you are spotted, load the quick save."
         sources: [ny-ludo-647, ny-ludo-643, ny-ludo-640, ny-hitmaps]
       - id: conference
         at: area/conference-room
@@ -165,27 +161,27 @@ runs:
         unverified: "The guard by the [[area/conference-room]] sees through the [[disguise/high-security-guard]] outfit (ludo.guide part 640); the written route came in unseen in the suit. If he watches the door, throw a [[item/coin]] past him first, or wait until he turns. Her hired investigators also use a room by the mirror (wiki): if anyone is in the room, wait until it is empty, because nobody may see you take out a weapon."
         sources: [ny-ludo-643, ny-ludo-640, ny-wiki-athena]
       - id: mirror-save
-        do: "Save to slot 2 (MIRROR)"
+        do: "Save to slot 1 (MIRROR)"
         save: s1-mirror
         text: "As soon as [[target/athena-savalas|Athena]] is in the [[area/private-chambers]] behind the mirror and the room is empty."
       - id: thief
         do: "Branch A: the golden shotgun through the mirror"
         earns: [the-great-thief]
-        status: { kills: ok, seen: ok, bodies: ok, cameras: ok, alive: none, exit: "none: load slot 2 after the pop" }
+        status: { kills: ok, seen: ok, bodies: ok, cameras: ok, alive: none, exit: "none: load slot 1 after the pop" }
         text: "Take out the [[item/golden-sawed-off-bartoli-12g]] and shoot [[target/athena-savalas|Athena]] through the mirror, and keep firing until she is down. [[challenge/the-great-thief]] pops on the kill. Nothing of this branch is kept."
         note: "Game data: [[challenge/the-great-thief]] only asks that she dies by that shotgun; the mirror challenge counts any firearm kill from in front of the mirror, so the game expects shots through it."
-        unverified: "No source fires the shotgun through the mirror; it spreads at range and is not silenced. If she gets away (once shooting starts her guards take her to a safe room, wiki), load slot 2 and try again, or load slot 1, walk up to her office and shoot her from close range; nothing of this branch is kept, so kill whoever is in your way."
+        unverified: "No source fires the shotgun through the mirror; it spreads at range and is not silenced. If she gets away (once shooting starts her guards take her to a safe room, wiki), load slot 1 and try again, or load the quick save, walk up to her office and shoot her from close range; nothing of this branch is kept, so kill whoever is in your way."
         sources: [ny-wiki-great-thief, ny-wiki-athena, ny-peacock, ny-ludo-643]
       - id: load-b
         load: s1-mirror
-        do: "Load slot 2 (MIRROR): branch B, Sniper Assassin"
+        do: "Load slot 1 (MIRROR): branch B, Sniper Assassin"
         status: { kills: "no", seen: "no", bodies: "Knocked-out people may lie where they fall: found bodies do not count against [[challenge/sniper-assassin]].", cameras: "No camera may see you; if they still work, shoot the [[area/security-hub]] recorder on the way down.", alive: "everyone but [[target/athena-savalas|Athena]]: knock out, never kill", exit: "[[exit/armored-car]]" }
-        text: "Load slot 2. From here on nobody may see you do anything illegal, and only [[target/athena-savalas|Athena]] dies, by the rifle."
+        text: "Load slot 1. From here on nobody may see you do anything illegal, and only [[target/athena-savalas|Athena]] dies, by the rifle."
       - id: shot
         do: Shoot Athena through the mirror with the rifle
         text: "Open the briefcase on the floor, take the [[item/sieger-300-ghost]] and shoot [[target/athena-savalas|Athena]] in the head through the mirror. Put the rifle back into the case and close it."
         note: "This is the kill of [[challenge/mirror-mirror-on-the-wall]] and [[challenge/straight-shot]], both done already; the written route makes it with a pistol (ludo.guide part 643). [[challenge/sniper-assassin]] only asks for a sniper rifle, not for distance (game data)."
-        unverified: "No source makes this shot with a rifle. The game data of the mirror challenge counts any firearm kill (kill class 'ballistic') from in front of the mirror, which suggests a rifle bullet passes like a pistol's; not confirmed in play. If she does not die from the first shot, or anyone sees you, load slot 2."
+        unverified: "No source makes this shot with a rifle. The game data of the mirror challenge counts any firearm kill (kill class 'ballistic') from in front of the mirror, which suggests a rifle bullet passes like a pistol's; not confirmed in play. If she does not die from the first shot, or anyone sees you, load slot 1."
         sources: [ny-ludo-643, ny-wiki-mirror, ny-peacock]
       - id: down
         do: Back down to the vault, the data core into the case

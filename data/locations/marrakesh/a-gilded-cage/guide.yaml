@@ -56,9 +56,6 @@ runs:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written route starts in the [[area/school|school]] as an [[disguise/elite-soldier]], which is allowed on the terrace and in the [[area/shoe-shop|shoe shop]] (ludo.guide parts 173 and 184). The pickup puts the rifle on the terrace itself, so it costs no gear slot."
         - "Coins only to turn a guard's head on the terrace. Nothing else is needed."
-    saves:
-      - { id: nest, name: NEST, kind: hard, captures: "In the hidden corner behind the [[pickup/old-headmasters-terrace|Headmaster's Terrace]] with the rifle out, the terrace guard asleep and hidden, nobody has seen you, both targets alive." }
-      - { id: roof, name: ROOF, kind: save, captures: "On the upper roof over the [[area/carpetshop-rooftop]] with the rifle out, [[target/reza-zaydan|Zaydan]] dead by the rifle, nobody has seen you." }
     legs:
       - id: start
         at: start/undercover-in-zaydans-compound
@@ -77,12 +74,10 @@ runs:
         do: Over the ledge to the hidden corner
         text: "Drop the briefcase, take the rifle out, climb the ledge on the terrace wall and follow it round the building, past the pipe that leads down into the [[area/school|school]] grounds, to the hidden corner where a [[item/battle-axe]] sticks in an air conditioner."
         sources: [marrakesh-ludo-163, marrakesh-ludo-184, marrakesh-hitmaps]
-      - id: nest-save
-        do: "Save to slot 1 (NEST)"
-        save: nest
       - id: zaydan
+        quicksave: true
         do: Shoot Zaydan at the window
-        text: "Watch the windows of the [[area/school|school]]'s top floor. When [[target/reza-zaydan|Zaydan]] comes up the stairs and looks out of a window, shoot him. If someone saw it, load slot 1."
+        text: "Watch the windows of the [[area/school|school]]'s top floor. When [[target/reza-zaydan|Zaydan]] comes up the stairs and looks out of a window, shoot him. If someone saw it, load the quick save."
         note: "The other soldiers search the corner but cannot reach it. A forum player who used a loud rifle waited about ten seconds before climbing back; with the silenced rifle the search ended quickly."
         sources: [marrakesh-ludo-184, marrakesh-forum-sniping, marrakesh-peacock]
       - id: back
@@ -98,12 +93,10 @@ runs:
         note: "The written route goes up in the outfit you wear, and the areas ludo.guide lists as closed to the [[disguise/elite-soldier]] (the [[area/consulate|consulate]]'s top floor, the café's Staff Only rooms, the [[area/rooftop|Lamp Store Rooftop]]) do not include these roofs. The forum player confirms the spot: \"climb up (the spot where you can start as [[disguise/handyman|handyman]]), wait for [[target/claus-hugo-strandberg|Claus]] to appear, shoot him\"."
         unverified: "Nobody says who else is on these roofs. The forum player had to wait after his shot \"until Lady at the next roof calms down\"; that is the moment someone could spot you. If someone comes to look at you, wait in a corner until they leave, or load the quick save."
         sources: [marrakesh-ludo-184, marrakesh-ludo-173, marrakesh-forum-sniping, marrakesh-hitmaps]
-      - id: roof-save
-        do: "Save to slot 2 (ROOF)"
-        save: roof
       - id: strandberg
+        quicksave: true
         do: Shoot Strandberg through the consulate windows
-        text: "Look south across the [[area/consulate-square]] at the big windows of the [[area/consulate|consulate]]'s top floor, where [[area/strandbergs-office|his office]] is. When [[target/claus-hugo-strandberg|Strandberg]] shows himself in one of them, shoot him. If someone saw it, load slot 2."
+        text: "Look south across the [[area/consulate-square]] at the big windows of the [[area/consulate|consulate]]'s top floor, where [[area/strandbergs-office|his office]] is. When [[target/claus-hugo-strandberg|Strandberg]] shows himself in one of them, shoot him. If someone saw it, load the quick save."
         unverified: "Both written sources only say to wait until he presents himself; neither says when or at which window, and the wiki and the forum have nothing more. Give him time: he moves about his office and the top floor. A third player confirms the shot through those windows from the ledges up to these roofs. Do not risk a miss: a shot near him can start the [[area/consulate|consulate]]'s evacuation, and then he heads for the underground [[area/garage|garage]] (evacuation plan intel, forum)."
         sources: [marrakesh-ludo-184, marrakesh-forum-sniping, marrakesh-forum-evacuation, marrakesh-peacock]
       - id: exit
@@ -169,10 +162,6 @@ runs:
       notes:
         - "The lockpick opens the door to room 1D for the [[disguise/military-officer|officer]]; the pistol is the bait (ludo.guide parts 174 and 185)."
         - "The vial is for [[target/reza-zaydan|Zaydan]]'s plate. The pickup is in the café restroom you pass on the way to the [[disguise/waiter|waiter]]. Emetic rat poison for [[npc/protester|the protester]] lies in the [[area/courtyard|Courtyard]] Storeroom."
-    saves:
-      - { id: officer, name: OFFICER, kind: hard, captures: "In the [[disguise/military-officer|officer]] outfit in the [[start/school-alley|school alley]], the [[disguise/military-officer|officer]] asleep, nobody alarmed, both targets alive." }
-      - { id: market, name: MARKET, kind: save, captures: "In the [[disguise/military-officer|officer]] outfit at the West Gate, peepholes and shoe-shop coins done, eight coins in your pocket, everyone in the market alive." }
-      - { id: consulate, name: CONSULATE, kind: save, captures: "In the [[disguise/military-officer|officer]] outfit outside the [[area/consulate|consulate]]. Every outfit, the beggar, the fountain, the well and [[npc/protester|the protester]] done; [[target/reza-zaydan|Zaydan]]'s poisoned plate handed over; [[target/claus-hugo-strandberg|Strandberg]] alive." }
     legs:
       - id: start
         at: start/school-alley
@@ -184,10 +173,8 @@ runs:
         quicksave: true
         text: "Stand to the right of the door and open it when the [[disguise/military-officer|officer]] inside comes closest. Throw a coin near the pistol. When he steps out to the pistol, snap his neck and put on his [[disguise/military-officer]] outfit; leave his rifle. Pick up your pistol and the coin."
         sources: [marrakesh-ludo-174, marrakesh-ludo-185]
-      - id: officer-save
-        do: "Save to slot 1 ([[disguise/military-officer|OFFICER]])"
-        save: officer
       - id: peep-ground
+        quicksave: true
         at: "object/peep-hole#0"
         marks: ["object/peep-hole#0", "object/peep-hole#4"]
         do: Two peepholes on the ground floor
@@ -211,10 +198,8 @@ runs:
         at: exit/west-bazaar-gates
         do: To the West Gate
         text: "Across the [[area/market-square]] to the [[exit/west-bazaar-gates|West Gate]]."
-      - id: market-save
-        do: "Save to slot 2 (MARKET)"
-        save: market
       - id: vendor
+        quicksave: true
         at: exit/west-bazaar-gates
         do: Three coins in the nook, the vendor's outfit
         text: "A [[disguise/food-vendor|food vendor]] comes to smoke at the pipe that leads up to the [[pickup/west-bazaar-rooftops|West Bazaar rooftops]]. Between the shop there and the wall by the pipe is a nook: put a coin on the ground at its far end, one in the middle and one by the pipe. He follows them in; snap his neck at the last one, put on the [[disguise/food-vendor]] outfit, then the [[disguise/military-officer|officer]]'s again. Pick up the three coins."
@@ -302,10 +287,8 @@ runs:
         note: "This comes after the plate on purpose: the shots set the area searching for a while, and the [[disguise/waiter|waiter]] with the plate must not be scared off before he hands it over."
         unverified: "Two wells. The written route uses this one, where the printing crew stand (ludo.guide parts 162, 170, 176 and 178: \"Dump five bodies into the Well at the [[area/courtyard|Courtyard]]\"); HITMAPS marks the one on [[area/consulate|Consulate]] Street ([[poi/wishing-well]]) as the challenge well. No source says whether both count. Drop the first body and watch for the counter on screen; if none appears, load the quick save and do it at the [[poi/wishing-well]] instead, with five people from around there. Who stands here depends on the time: the printing crew walk the streets hanging posters."
         sources: [marrakesh-ludo-176, marrakesh-ludo-178, marrakesh-ludo-170, marrakesh-ludo-162, marrakesh-hitmaps, marrakesh-wiki-well, marrakesh-peacock]
-      - id: consulate-save
-        do: "Save to slot 3 ([[area/consulate|CONSULATE]])"
-        save: consulate
       - id: car-key
+        quicksave: true
         at: item/consulate-staff-car-key
         do: The car keys from the staff office
         text: "Into the [[area/consulate|consulate]] and to the staff office on the ground floor: take the [[item/consulate-staff-car-key]]."

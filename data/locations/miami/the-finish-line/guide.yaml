@@ -73,8 +73,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written route brings the rifle packed in a briefcase in both gear slots, coins on top, and takes a crowbar from the van at the [[area/parking-garage]] entrance (ludo.guide part 405). You own the [[item/ica-titanium-crowbar]], and the [[pickup/bayside-center-car-park]] holds the rifle in its briefcase, so both gear slots stay free for the coins and the crowbar."
-    saves:
-      - { id: s1-curve, name: CURVE, kind: hard, captures: "At the west end of the [[poi/north-overpass]] with the rifle out, the recorder destroyed, [[npc/roberts-guard|Robert's bodyguard]] and the marshal knocked out and hidden, both targets alive, nobody has seen you." }
     legs:
       - id: recorder
         at: "object/destroy-evidence#0"
@@ -101,17 +99,13 @@ runs:
         do: The marshal on the overpass knocked out
         text: "Back out onto the [[poi/north-overpass]]. Knock out the [[disguise/race-marshal]] at its east end and drag him part of the way down the stairs, out of sight."
         sources: [miami-ludo-405, miami-ludo-402]
-      - id: curve-save
-        do: "Save to slot 1 (CURVE)"
-        save: s1-curve
-        text: "At the west end of the [[poi/north-overpass]], past the wall, where a blue tarp hangs over the railing. Drop the briefcase by the door back inside and take out the rifle."
       - id: sierra
         do: Shoot Sierra's car at the curve
         earns: [moving-target]
-        quicksave: true
+        quicksave: "At the west end of the [[poi/north-overpass]], past the wall, where a blue tarp hangs over the railing. Drop the briefcase by the door back inside and take out the rifle."
         text: "Zoom in fully on the track and follow the cars, then pull back until the red and white barriers of the curve show; put the left end of the barrier wall on the '3' at the left side of the scope. When [[target/sierra-knox|Sierra]]'s red car comes into view, fire as the cars cross that point. She dies in the crash: [[challenge/moving-target]] pops."
         note: "The written route says to fire when [[npc/moses-lee|Moses]] crosses the aiming point so the bullet meets [[target/sierra-knox|Sierra]]'s car, and that firing too early can kill [[npc/moses-lee|Moses]] (ludo.guide part 405). Game data: the level's own 'sniper kill of [[target/sierra-knox|Sierra]]'s car' event is what [[challenge/sniper-assassin]] accepts for her; the crash counts as an accident (the published route lists [[challenge/someone-could-hurt-themselves]]), so her body being found does not fail [[challenge/silent-assassin-suit-only]]."
-        unverified: "The aiming instruction is written for Master and is all the source gives. If [[npc/moses-lee|Moses]] or anyone else dies (a dead driver or spectator fails three classics), or the shot misses and someone saw it, load the quick save (or slot 1)."
+        unverified: "The aiming instruction is written for Master and is all the source gives. If [[npc/moses-lee|Moses]] or anyone else dies (a dead driver or spectator fails three classics), or the shot misses and someone saw it, load the quick save (or the quick save)."
         sources: [miami-ludo-405, miami-wiki-moving-target, miami-peacock]
       - id: coins
         do: A chain of coins for Robert
@@ -151,7 +145,6 @@ runs:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written route starts at the [[start/dolphin-fountain]], takes a crowbar from a van and coins at a payphone (ludo.guide part 402). The [[start/event-entrance]] is next to the [[area/security-area]] with the locker and the payphone; your own crowbar knocks out and opens the [[object/garden-shredder]] gate, your coin pays the call."
     saves:
-      - { id: s2-meet, name: MEET, kind: hard, captures: "At [[poi/meet-with-robert-knox|the meeting point]] on the [[poi/north-overpass]], the [[item/car-bomb]] on [[target/sierra-knox|Sierra]]'s car, the call made, [[target/robert-knox|Robert]] on his way with nobody but you to meet, the [[disguise/race-marshal|marshal]] out of sight on the stairs." }
       - { id: s2-robert, name: ROBERT, kind: save, captures: "On the [[poi/north-overpass]] with [[target/robert-knox|Robert]] knocked out at your feet and [[target/sierra-knox|Sierra]] dead." }
     legs:
       - id: guard
@@ -195,14 +188,8 @@ runs:
         text: "Use your coin on a [[object/telephone|payphone]] and call [[target/robert-knox|Robert]]: he wants to meet you on the [[poi/north-overpass]]."
         note: "Any of the three payphones works (wiki); the written route uses the one by the South VIP Area entrance, which has three coins of its own (ludo.guide part 402)."
         sources: [miami-wiki-explosive-liaisons, miami-ludo-402, miami-hitmaps]
-      - id: meet-save
-        do: "Save to slot 1 (MEET)"
-        save: s2-meet
-        at: poi/meet-with-robert-knox
-        text: "Up on the [[poi/north-overpass]], before [[target/robert-knox|Robert]] arrives. First kill the [[disguise/race-marshal]] at its east end and drag him partway down the stairs, out of sight: he would see you knock [[target/robert-knox|Robert]] out."
-        note: "The written route knocks this marshal out and leaves him on the stairs in the same way (ludo.guide part 402)."
-        sources: [miami-ludo-402]
       - id: bomb
+        quicksave: "Up on the [[poi/north-overpass]], before [[target/robert-knox|Robert]] arrives. First kill the [[disguise/race-marshal]] at its east end and drag him partway down the stairs, out of sight: he would see you knock [[target/robert-knox|Robert]] out."
         at: poi/meet-with-robert-knox
         do: Hand Robert the detonator, he blows up Sierra
         earns: [explosive-liaisons, days-of-thunder]
@@ -215,7 +202,7 @@ runs:
         note: "Knocked out, not killed: both of his branches need him alive (game data: the shredder counts only a target it kills)."
         sources: [miami-ludo-402, miami-peacock]
       - id: robert-save
-        do: "Save to slot 2 (ROBERT)"
+        do: "Save to slot 1 (ROBERT)"
         save: s2-robert
       - id: shaft
         do: Robert down the lift shaft
@@ -226,9 +213,9 @@ runs:
       - id: shredder
         at: object/garden-shredder
         load: s2-robert
-        do: "Load slot 2 (ROBERT): Robert into the shredder"
+        do: "Load slot 1 (ROBERT): Robert into the shredder"
         earns: [shredding-the-evidence]
-        text: "Load slot 2. Drag [[target/robert-knox|Robert]] down off the overpass, through [[poi/bayside-alley]] and south along the wall and the perimeter to the maintenance area by the [[start/dolphin-fountain]]. Force its east gate with the crowbar (it is noisy), dump him into the [[object/garden-shredder]] and switch it on: [[challenge/shredding-the-evidence]]."
+        text: "Load slot 1. Drag [[target/robert-knox|Robert]] down off the overpass, through [[poi/bayside-alley]] and south along the wall and the perimeter to the maintenance area by the [[start/dolphin-fountain]]. Force its east gate with the crowbar (it is noisy), dump him into the [[object/garden-shredder]] and switch it on: [[challenge/shredding-the-evidence]]."
         note: "Game data: a target killed within two seconds of the shredder. Pedestrians in the tunnel may see you drag; they are unarmed and take a while to fetch a guard (wiki)."
         unverified: "The drag from the overpass is described only roughly ('down the map and then to the left', wiki); the written routes drag him from inside the Bayside Center along the same alley (ludo.guide parts 395, 407). If guards come, shoot them and keep dragging."
         sources: [miami-wiki-shredding, miami-ludo-407, miami-ludo-394, miami-peacock]

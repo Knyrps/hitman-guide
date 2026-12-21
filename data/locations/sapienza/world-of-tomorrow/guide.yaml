@@ -45,9 +45,6 @@ runs:
       notes:
         - "The written route names the start [[area/town-hall-square|Town Hall Square]]; the game calls it [[start/main-square]], the square in front of the [[area/town-hall|town hall]]."
         - "The noise maker lures the two guards of the [[area/observatory|observatory]] to where you can take them one at a time. The lockpick opens the tunnel gate and the bathroom door of [[area/silvios-bedroom]]."
-    saves:
-      - { id: sky, name: SKY, kind: hard, captures: "In the [[area/observatory|observatory]] doorway, both [[area/observatory|observatory]] guards asleep in containers, cameras on the way shot, [[target/silvio-caruso|Caruso]] about to come back to his computer." }
-      - { id: office, name: OFFICE, kind: save, captures: "Outside [[area/francescas-office]] with the [[item/virus-prototype]], [[target/silvio-caruso|Caruso]] dead under the model, nobody has seen you." }
     legs:
       - id: start
         at: start/main-square
@@ -75,17 +72,14 @@ runs:
         quicksave: true
         text: "Put the noise maker halfway up the stairs. When the guard on the outside walkway is at the door, trigger it, open the door, toss the pipe in and hide in the study. Stun him with a brick as he investigates, pick everything up and hide him in the container of [[area/francescas-bedroom]]. When [[target/silvio-caruso|Caruso]] is not in the [[area/observatory|observatory]], subdue the guard who walks in and out and put him in the nearby container."
         sources: [sapienza-ludo-122, sapienza-ludo-125]
-      - id: sky-save
-        do: "Save to slot 1 (SKY)"
-        save: sky
-        text: "Stand in the open doorway."
       - id: sky
+        quicksave: "Stand in the open doorway."
         at: object/solar-system
         do: Drop the solar system on Caruso
         earns: [bring-down-the-sky]
         text: "[[target/silvio-caruso|Caruso]] comes back to his computer. Shoot the electrical box under the dome ([[object/observatory-controls]]), go back into the lab and aim at the chain of the [[object/solar-system]]. When he walks to the middle of the room to look at the box, shoot the chain."
         note: "An accident: his body may be found without costing the rating."
-        unverified: "One written route only. It says the lure to the middle is needed on Master, which implies that on Professional he walks under the model by himself to look at the box; no Professional source shows it. If he stops short, load slot 1 and throw a coin under the model before you shoot the box."
+        unverified: "One written route only. It says the lure to the middle is needed on Master, which implies that on Professional he walks under the model by himself to look at the box; no Professional source shows it. If he stops short, load the quick save and throw a coin under the model before you shoot the box."
         sources: [sapienza-ludo-122, sapienza-hitmaps, sapienza-peacock]
       - id: prototype
         at: item/virus-prototype
@@ -93,11 +87,8 @@ runs:
         quicksave: true
         text: "Out of the [[area/observatory|observatory]] and up the pipe to the roof; stay at the top. Shoot the camera on the corner of the villa when the roof guard walks away from the edge. Pick the bathroom door of [[area/silvios-bedroom]], go through to the storeroom, shoot the large ship model and take the [[item/virus-prototype]]."
         sources: [sapienza-ludo-122, sapienza-hitmaps]
-      - id: office-save
-        do: "Save to slot 2 (OFFICE)"
-        save: office
-        text: "Sneak to the small office next to [[area/francescas-office]]."
       - id: francesca
+        quicksave: "Sneak to the small office next to [[area/francescas-office]]."
         at: area/francescas-office
         do: Throw the prototype at De Santis
         text: "When she goes to her desk and her guard goes into the corner, open the door, toss the [[item/virus-prototype]] at her and close the door again. The vial breaks and releases a gas that kills only her (HITMAPS: harmful only to the target); the wiki calls it an unnoticed poison kill."
@@ -154,7 +145,6 @@ runs:
         - "Coins move the people on the way; the lockpick is spare for any shut door."
     saves:
       - { id: tower, name: TOWER, kind: hard, captures: "On top of the [[area/bell-tower]] in the [[disguise/mansion-security]] outfit with the rifle out, nobody has seen you, both targets alive." }
-      - { id: lab, name: LAB, kind: save, captures: "Outside the north door of the lab under the [[area/observatory|observatory]], tape in the player, the walking [[area/observatory|observatory]] guard asleep in a container, [[target/silvio-caruso|Caruso]] on his way in." }
     legs:
       - id: start
         at: start/ica-safe-house
@@ -199,14 +189,12 @@ runs:
         do: The VHS tape into the player
         text: "Up by the telescope, take the [[item/vhs-tape]]. Pick up the briefcase, go down into the lab while [[target/silvio-caruso|Caruso]] is not there, put the tape in the [[object/vhs-player]] and go out through the north door. Wait outside."
         sources: [sapienza-ludo-123, sapienza-ludo-121, sapienza-hitmaps]
-      - id: lab-save
-        do: "Save to slot 2 (LAB)"
-        save: lab
       - id: caruso
+        quicksave: true
         at: object/vhs-player
         do: Knock Caruso out and shoot him with the rifle
         text: "He comes in to watch the tape and sends his guards out. Go in behind him, knock him out with the briefcase, take the rifle out, shoot him in the head and put him in the container in the north-east corner."
-        unverified: "From ludo.guide part 123, a Master route; part 125 kills him the same way with a coin and briefcase lure. Unknown: whether a guard looks back in before you are done. If someone sees you, load slot 2."
+        unverified: "From ludo.guide part 123, a Master route; part 125 kills him the same way with a coin and briefcase lure. Unknown: whether a guard looks back in before you are done. If someone sees you, load the quick save."
         sources: [sapienza-ludo-123, sapienza-ludo-125, sapienza-peacock]
       - id: window
         at: area/bell-tower
@@ -257,9 +245,6 @@ runs:
       notes:
         - "The baseball is what [[challenge/sapienza-sports-club]] asks for; it can only come in the loadout. The golf ball lies in the [[start/ica-safe-house|safe house]] [[area/kitchen|kitchen]]."
         - "The lockpick opens the sewer door at the [[area/beach|beach]] and any apartment door that is shut."
-    saves:
-      - { id: lab-plague, name: LAB, kind: save, captures: "In the lab under the [[area/observatory|observatory]], VHS tape in the player, [[disguise/plague-doctor]] on and the amputation knife taken, [[target/silvio-caruso|Caruso]] on his way in." }
-      - { id: office-golf, name: OFFICE, kind: save, captures: "Outside [[area/francescas-office]] with the golf ball; [[target/silvio-caruso|Caruso]] already killed by the baseball." }
     legs:
       - id: start
         at: item/explosive-golf-ball
@@ -353,20 +338,15 @@ runs:
         do: Tape in the player, hide as the Plague Doctor
         text: "Down in the lab, when [[target/silvio-caruso|Caruso]] is not there, put the tape in the [[object/vhs-player]], take the [[item/amputation-knife]] and hide in the display as the [[disguise/plague-doctor]]."
         sources: [sapienza-ludo-121, sapienza-ludo-128, sapienza-hitmaps]
-      - id: lab-save
-        do: "Save to slot 1 (LAB)"
-        save: lab-plague
       - id: baseball
+        quicksave: true
         at: object/vhs-player
         do: Throw the baseball at Caruso
         text: "He comes in to watch the tape and sends his guards out. Step out of the display and throw the [[item/explosive-baseball]] at him. The counter of [[challenge/sapienza-sports-club]] shows 1 of 2."
-        unverified: "The bodyguards leaving is from ludo.guide part 121; the throw itself is from the forum, which names no place. Unknown: how far the blast reaches inside the lab. Throw from the far end, toward the projector, and hide again. If it misses, load slot 1."
+        unverified: "The bodyguards leaving is from ludo.guide part 121; the throw itself is from the forum, which names no place. Unknown: how far the blast reaches inside the lab. Throw from the far end, toward the projector, and hide again. If it misses, load the quick save."
         sources: [sapienza-ludo-121, sapienza-forum-new-challenges, sapienza-peacock]
-      - id: office-save
-        do: "Save to slot 2 (OFFICE)"
-        save: office-golf
-        text: "Change back into the security outfit, climb the pipe to the roof and drop to the small patio by the small office next to [[area/francescas-office]]."
       - id: golf
+        quicksave: "Change back into the security outfit, climb the pipe to the roof and drop to the small patio by the small office next to [[area/francescas-office]]."
         at: area/francescas-office
         do: Throw the golf ball at De Santis
         earns: [sapienza-sports-club]
@@ -497,7 +477,6 @@ runs:
         - "Gunpowder and cannonballs lie around the [[area/ruins|ruins]], so the slots are free. The lockpick is for the door by the [[area/ruins|ruins]] entrance."
     saves:
       - { id: cannons, name: CANNONS, kind: hard, captures: "All three cannons loaded, [[npc/sal-falcone]] woken, the joint on the grill, you stand at the [[area/ruins|ruins]] in a guard outfit, both targets alive." }
-      - { id: ghost, name: GHOST, kind: save, captures: "[[area/mother-carusos-bedroom]] prepared: fan on, gramophone and chair lift running; you are about to ring the service bell." }
     legs:
       - id: joint
         at: "item/cannabis-joint#0"
@@ -568,12 +547,8 @@ runs:
         quicksave: true
         text: "In the guard outfit to the [[area/dining-hall]]: turn on the [[object/gramophone]] and walk away while it is checked. Then the north stairs of the [[area/entrance-hall]] and turn on the [[object/chair-lift]]."
         sources: [sapienza-ludo-118, sapienza-hitmaps]
-      - id: ghost-save
-        at: object/fan
-        do: "Save to slot 2 (GHOST)"
-        save: ghost
-        text: "In [[area/mother-carusos-bedroom]], turn on the [[object/fan]]."
       - id: fly
+        quicksave: "In [[area/mother-carusos-bedroom]], turn on the [[object/fan]]."
         at: object/service-bell
         do: Ring the bell and let him see the ghost
         earns: [fly-silvio]
@@ -586,7 +561,7 @@ runs:
         do: Shoot down the seaplane
         earns: [error-plane]
         text: "Run to the [[area/ruins|ruins]]: past the [[area/observatory|observatory]] and over the bridge. When he reaches the plane a timer appears; fire when it shows ten seconds."
-        unverified: "Timing from ludo.guide part 118 only, which still had to fetch gunpowder in the [[area/observatory|observatory]] study and load on the way; here the cannon is loaded beforehand, so there is more time. If you are not in time, load slot 2 and leave earlier."
+        unverified: "Timing from ludo.guide part 118 only, which still had to fetch gunpowder in the [[area/observatory|observatory]] study and load on the way; here the cannon is loaded beforehand, so there is more time. If you are not in time, load the quick save and leave earlier."
         sources: [sapienza-ludo-118, sapienza-wiki-error-plane, sapienza-hitmaps]
       - id: exit
         do: Quit

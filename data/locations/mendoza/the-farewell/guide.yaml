@@ -125,8 +125,6 @@ runs:
       smuggle: null
       notes:
         - "The dart gun puts a man to sleep from a distance without a kill; a forum sniper contract from this nest recommends it. The coin draws the sniper away (PowerPyx, [[challenge/cuckoos-nest]])."
-    saves:
-      - { id: r2-nest, name: NEST, kind: hard, captures: "In the nest on the [[area/silo]], both men of the team asleep, the [[item/sieger-300-tactical]] in your hands, no shot fired." }
     legs:
       - { id: start, at: start/parking-lot, do: "Start at the Parking Lot", text: "In your suit, among the guests' cars." }
       - { id: gaucho, at: "object/fusebox#2", do: "A Gaucho's outfit in the small room west of the Parking Lot", earns: [hello-cowboy],
@@ -141,8 +139,7 @@ runs:
           note: "PowerPyx takes the rifle this way for [[challenge/cuckoos-nest]] without knocking anyone out. Wiki and game data: pacifying the team is enough for [[challenge/brother-from-another-brother]].",
           unverified: "No source describes knocking out both men. If the spotter turns, load and use the dart gun on him from the stairs first.",
           sources: [mendoza-pp-challenges, mendoza-wiki-brother, mendoza-peacock, mendoza-forum-sniperspot] }
-      - { id: nest-save, at: item/sieger-300-tactical, do: "Save to slot 1 (NEST)", save: r2-nest, text: "Lying in the nest, rifle ready." }
-      - { id: yates, at: item/sieger-300-tactical, aim: area/villa-back-yard, do: "Shoot Yates in the Villa Back Yard", quicksave: true,
+      - { id: yates, at: item/sieger-300-tactical, aim: area/villa-back-yard, do: "Shoot Yates in the Villa Back Yard", quicksave: "Lying in the nest, rifle ready.",
           text: "Watch the [[area/villa-back-yard]]. Shoot Yates there, ideally when he stops at the railing at its end, or on the upstairs balcony.",
           note: "Gamepressure (its map point of the [[npc/sniper-team|sniper team]]): 'you can attempt to kill both mission targets from here', and Yates walks the [[area/villa-back-yard]] and stops by the railing. The wiki's Pasquel Consortium walkthrough has this team shoot a man in the [[area/villa-back-yard]] and one on the balcony of the [[area/villa-bedroom]].",
           unverified: "No source says where exactly Yates is in view. If he never shows in the open, wait in the nest; do not leave it, or the kill does not count.",
@@ -285,8 +282,6 @@ runs:
       smuggle: null
       notes:
         - "The [[start/sniper-spot]] (mastery 13) puts you in the nest as a [[disguise/gaucho]]: the outfit the story asks for, and the place where it starts. Below mastery 13, start at the [[start/parking-lot]] and take the outfit as in Run 2."
-    saves:
-      - { id: r5-order, name: ORDER, kind: hard, captures: "Behind [[target/tamara-vidal]] at the vantage point in a [[disguise/gaucho]] outfit, her three [[disguise/bodyguard|bodyguards]] hidden, the file already given to [[npc/valentina-yates]]." }
     legs:
       - { id: start, at: start/sniper-spot, do: "Start in the nest; listen to the sniper team",
           text: "Stand behind the two men while they talk: the story begins.",
@@ -322,9 +317,8 @@ runs:
           text: "When the two stand at the railing, draw the first [[disguise/bodyguard|bodyguard]] to the left with a coin and knock him out into the round patch of tall grass. Draw the second away the same way (do not push him, he would die). Distract the third and knock him out.",
           note: "Gamepressure's vantage point is its map point 30, where the [[poi/qr-mendoza]] plate stands.",
           sources: [mendoza-gp-eyes, mendoza-gp-qr] }
-      - { id: order-save, at: poi/qr-mendoza, do: "Save to slot 1 (ORDER)", save: r5-order, text: "Behind her, close enough for the prompt." }
-      - { id: order, at: poi/qr-mendoza, do: "Give the kill order", earns: [mission-story-eyes-on-target, murder-by-proxy], quicksave: true,
-          text: "When the prompt Give Kill Order appears, give it. The team shoots her. If the story shows as missed, load slot 1 and try again; PowerPyx gave the order while Diana says 'But humor me, Tamara...'.",
+      - { id: order, at: poi/qr-mendoza, do: "Give the kill order", earns: [mission-story-eyes-on-target, murder-by-proxy], quicksave: "Behind her, close enough for the prompt.",
+          text: "When the prompt Give Kill Order appears, give it. The team shoots her. If the story shows as missed, load the quick save and try again; PowerPyx gave the order while Diana says 'But humor me, Tamara...'.",
           note: "[[challenge/murder-by-proxy]] pops with the second proxy kill, here or when [[npc/valentina-yates]] pushes Yates, whichever comes last.",
           sources: [mendoza-pp-eyes, mendoza-gp-eyes, mendoza-peacock] }
       - { id: exit, at: exit/exfiltrate-in-don-yatess-car, do: "Wait for the push if needed; out in Yates' car",
@@ -431,8 +425,6 @@ runs:
       notes:
         - "The [[start/grapefield]] start puts you in the [[disguise/winery-worker]] outfit that the fields and the [[area/fermentation-room]] need."
         - "The gas device is for the Heralds, the pills for the musician's glass."
-    saves:
-      - { id: r7-pump, name: PUMP, kind: hard, captures: "Wire exposed in the [[area/fermentation-room|Fermentation Room]], a worker in a tank, the wrench in hand, the pump not yet broken." }
     legs:
       - { id: start, at: start/grapefield, do: "Start in the Malbec Field as a worker", text: "" }
       - { id: grapes, at: "item/grape-knife#0", do: "Grape knife; cut a cluster; lay it in a guard's path", earns: [grapes-of-wrath], marks: ["item/grapevine#13"],
@@ -454,8 +446,7 @@ runs:
           text: "If [[npc/juan-cortazar]] stands in the [[area/fermentation-room]] (on his phone in front of the stairs to the [[area/barrel-room]]), throw something to draw him to a quiet corner, knock him out, hide him and put on the [[disguise/head-of-security]] outfit. It lets you go almost anywhere and carry weapons openly (wiki). If he is not here, take it later (see the outfit leg below).",
           note: "Gamepressure: the [[disguise/head-of-security|head of security]] is in the [[area/fermentation-room]] and can be drawn away with a thrown item for his outfit. A PowerPyx reader found him there once and not after a restart; early on he talks with [[disguise/corvo-black|Corvo Black]] at the railing of the [[area/reception]].",
           sources: [mendoza-gp-closing, mendoza-pp-challenges, mendoza-gp-tour] }
-      - { id: pump-save, at: object/wine-pump, do: "Save to slot 1 (PUMP)", save: r7-pump, text: "Before the pump." }
-      - { id: pump, at: object/wine-pump, do: "Sabotage the wine pump", earns: [mission-story-over-the-top], quicksave: true,
+      - { id: pump, at: object/wine-pump, do: "Sabotage the wine pump", earns: [mission-story-over-the-top], quicksave: "Before the pump.",
           text: "Distract the worker near the pump again if needed and use the wrench on the pump. The tanks overflow and the floor floods. The story completes here (PowerPyx: 'the mission branch finishes at this point'), and with it the Steam achievement Rich Harvest, its last missing mission story.",
           sources: [mendoza-pp-ott, mendoza-gp-ott, mendoza-hitmaps] }
       - { id: flood, at: "object/cell-fusebox#1", do: "Fuse cell into the fuse box; Yates electrocuted in the wine", marks: ["item/fuse-cell#1"],

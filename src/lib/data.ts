@@ -74,7 +74,7 @@ const Leg = z.object({
   // one of an entity's locations. Only these and the destination are highlighted on the map; other places the text
   // merely mentions stay small.
   marks: z.array(z.string().regex(AT)).default([]),
-  earns: z.array(z.string()).default([]), towards: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
+  earns: z.array(z.string()).default([]), towards: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.union([z.boolean(), z.string()]).optional(),
   note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
   status: Status.optional(),
   warn: z.array(z.enum(WARN_IDS)).optional(),
@@ -85,7 +85,7 @@ const Leg = z.object({
 // the order they are listed; slots 4 and 5 take turns for the throwaway saves before risky steps. `kind` is kept for old data.
 export const FIXED_SLOTS = 3;
 export const QUICK_SLOTS = [4, 5];
-const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard']).optional(), captures: z.string() }).strict();
+const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard', 'checkpoint']).optional(), captures: z.string() }).strict();
 const Run = z.object({
   id: z.string(), title: z.string(), scope: Scope, goal: z.string(), rules: z.array(z.string()).default([]),
   status: Status.default({}),
@@ -245,6 +245,8 @@ export function loadMap(id: string) {
     const ordered = [...run.saves].sort((a, b) => madeAt(a.id) - madeAt(b.id));
     for (const sv of ordered) {
       if (madeAt(sv.id) < 0) fail(`${run.id}: save ${sv.id} is declared but no leg makes it`);
+      // Slots 1 to 3 are for saves the plan loads. A fallback that nothing loads is a quick save, unless a text sends the player back to it (kind: checkpoint).
+      if (sv.kind !== 'checkpoint' && !route.runs.some((o) => o.legs.some((l) => l.load === sv.id))) fail(`${run.id}: save ${sv.id} is never loaded. Make it a quick save (quicksave on the step), or kind: checkpoint if a text tells the player to load it.`);
       let slot = holder.indexOf(null);
       if (slot < 0) slot = holder.findIndex((h) => lastLoad(h!) < madeAt(sv.id));
       if (slot < 0) fail(`${run.id}: no free slot for save ${sv.id}. All ${FIXED_SLOTS} fixed slots still hold a save that is loaded later or is a safety net.`);

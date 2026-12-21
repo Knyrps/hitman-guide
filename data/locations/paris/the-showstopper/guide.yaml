@@ -40,9 +40,6 @@ runs:
         - "The written route names this start as the best one for the suit."
         - "Coins move the cooks and the technician. The lockpick is the spare for any door a guard has locked behind him; the written route opens none."
         - "The pistol is only for the recorder and is dropped afterwards."
-    saves:
-      - { id: remote, name: REMOTE, kind: save, captures: "In the [[area/locker-room]] again with the [[item/fireworks-remote-detonator]] and the [[item/iago-invitation]], recorder destroyed, pistol dropped, nobody has seen you." }
-      - { id: balcony, name: BALCONY, kind: hard, captures: "On the south end of the auction balcony, frisked and legal, fireworks not yet started." }
     legs:
       - id: start
         at: start/main-entrance
@@ -80,28 +77,20 @@ runs:
         do: Take the Fireworks Remote Detonator
         text: "It lies on the table in the [[area/av-center]]. Go back down the same stairs and through the cellar the way you came."
         sources: [paris-ludo-74, paris-hitmaps]
-      - id: remote-save
-        at: area/locker-room
-        do: "Save to slot 1 (REMOTE)"
-        save: remote
-        text: "In the [[area/locker-room]], before you go back upstairs."
       - id: upstairs
+        quicksave: "In the [[area/locker-room]], before you go back upstairs."
         at: area/auction-room
         do: Show the invitation and go up to the auction
         text: "Back up to the [[area/entrance-hall]], out on the north side and in again at the guest entrance by the [[area/three-lions-fountain]]. Show the invitation to the CICADA men, let yourself be frisked on the next floor and climb to the [[area/auction-room]]. Walk out onto its balcony and to the south end."
         note: "If [[target/dalia-margolis|Margolis]] gives her speech while you are in the room, [[challenge/iago-at-work]] pops here as a gift. Run 2 collects it for certain."
         sources: [paris-ludo-74, paris-wiki-terminal-velocity]
-      - id: balcony-save
-        at: poi/terminal-velocity
-        do: "Save to slot 2 (BALCONY)"
-        save: balcony
-        text: "Before the fireworks."
       - id: push
+        quicksave: "Before the fireworks."
         at: poi/terminal-velocity
         do: Start the fireworks and push her
         earns: [terminal-velocity]
         text: "Use the [[item/fireworks-remote-detonator]]. [[target/dalia-margolis|Margolis]] comes out to smoke, [[target/viktor-novikov|Novikov]] walks out below. Stay near the middle of the balcony and follow her; when she stops at the railing and says \"Hah! There he is. Oh, this is too good to be true\", the prompt appears. Push at once."
-        note: "The game data wants [[target/viktor-novikov|Novikov]] killed by her fall, so wait for her line and do not push early. If she falls and he lives, load slot 2."
+        note: "The game data wants [[target/viktor-novikov|Novikov]] killed by her fall, so wait for her line and do not push early. If she falls and he lives, load the quick save."
         sources: [paris-ludo-74, paris-wiki-terminal-velocity, paris-hitmaps, paris-peacock]
       - id: exit
         at: exit/main-gates
@@ -131,7 +120,6 @@ runs:
         - "The vial is for her glass. Coins turn heads at the reception and pull a guard off his post."
     saves:
       - { id: rieper, name: RIEPER, kind: save, captures: "In the [[area/auction-room]], [[target/dalia-margolis|Margolis]] has just finished greeting you, [[challenge/iago-at-work]] popped, nobody suspects you." }
-      - { id: closet, name: CLOSET, kind: hard, captures: "In the bathroom of the [[area/voltaire-suite]], unseen, [[target/dalia-margolis|Margolis]] still alive." }
     legs:
       - id: start
         at: start/undercover-at-iago-auction
@@ -163,12 +151,8 @@ runs:
         do: Through the loft into her bathroom
         text: "Walk to the guest stairs you would leave by. The door beside them leads into the north loft: step in, climb out of the window next to it and shimmy along the ledge into the bathroom of the [[area/voltaire-suite]]. Hide in the closet there with the pistol in your hand."
         sources: [paris-ludo-72, paris-ludo-70]
-      - id: closet-save
-        at: pickup/top-floor-bathroom
-        do: "Save to slot 2 (CLOSET)"
-        save: closet
-        text: "Inside the bathroom, before she comes."
       - id: pistol
+        quicksave: "Inside the bathroom, before she comes."
         at: pickup/top-floor-bathroom
         do: Shoot her when she comes into the bathroom
         earns: [a-break-from-the-auction]

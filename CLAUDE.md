@@ -304,3 +304,7 @@ Guides ask for a capability, not a model: `{ gear: lockpick }`, `{ gear: sniper-
 ## Blocks: guides must work for any save state, not only from zero (his decision, 2026-12-21)
 
 A player who has done part of a mission should only be shown what is left. Saves and loads cut a run into blocks; a block depends only on its path back to the start. `src/lib/prune.mjs` computes what stays (`npm run test:prune`, 17 cases); the writing rules are in `data/README.md` under "Blocks", with the new step field `towards`. Not wired into Play yet. Still open: a tick "I still have this save", and whether a challenge counts without finishing the mission (assumed yes, not checked).
+
+## Fixed saves are only for saves that are loaded (his decision, 2026-12-21)
+
+Slots 1 to 3 hold only saves a step loads with `load:`. A fallback in case a step goes wrong is a quick save (`quicksave: true` or `quicksave: "when or why"`), and its text says "load the quick save". The one exception is `kind: checkpoint` on a save that a step's text sends the player back to long after it was made. The build fails on any other fixed save nothing loads. Never write a slot number for a fallback.

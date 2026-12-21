@@ -131,7 +131,7 @@ runs: [ ... ]
 | `towards` | challenge ids | This step counts for a challenge without finishing it (one of five kill methods, one of several discoveries). The step that finishes it has it in `earns`. See Blocks. |
 | `save` | save id | Save before this step. A step with only `save` (and `text`, `at`) is folded into the next step. |
 | `load` | save id | Load this save at the start of the step (a branch). |
-| `quicksave` | bool | Throwaway save before this step (slots 4 and 5 alternate). |
+| `quicksave` | bool or text | Throwaway save before this step (slots 4 and 5 alternate). A text says when or why ("When the floor is calm again."). |
 | `note` | text | Side note. |
 | `unverified` | text | What is not confirmed, and the fallback. Every unconfirmed step needs one. |
 | `sources` | keys | Keys of `game/sources.yaml`. |
@@ -189,6 +189,11 @@ The rule set of a run (see `ruleset`) supplies defaults: a value equal to the ru
 an `ok` under a rule set that forbids it shows that the rating no longer counts.
 
 ### Saves (closed rules)
+
+Slots 1 to 3 are only for saves that a step loads (`load:`); they are the points where paths part. A fallback in case a
+step goes wrong is a quick save, never a fixed one. The one exception: a save that a step's text sends the player back
+to ("if the cannon will not fire, load [[save/pre]]") stays fixed with `kind: checkpoint`. The build fails on any other
+fixed save that nothing loads.
 
 Slots 1 to 3: the run's fixed saves, assigned in order of `saves:` as they are made; at most three alive at once (a slot is
 reused only when its save's last load lies behind). Slots 4 and 5: quick saves. Save ids must be unique across the

@@ -68,9 +68,6 @@ runs:
       notes:
         - "Gameranx brings sedative pills and a silenced pistol and takes the screwdriver from the [[area/server-farm]]. The [[item/disposable-scrambler]] opens the keycard door of the escape hatch if no worker comes out to give you his keycard; the Master route uses it on exactly that door (ludo.guide part 687)."
         - "Gameranx names no start. From the [[start/resort-pier]] the walk is long but stays in public areas until the wall."
-    saves:
-      - { id: r1-control, name: CONTROL, kind: hard, captures: "In the [[area/control-room]], its three [[disguise/tech-crew|Tech Crew]] knocked out and hidden in the corridor, ventilation untouched, nobody alerted." }
-      - { id: r1-trap, name: TRAP, kind: hard, captures: "The floor asleep and hidden, four racks pulled, the wire exposed, the recorder destroyed, you on the high walkway waiting for the targets." }
     legs:
       - { id: start, at: start/resort-pier, do: "Start at the Resort Pier in your suit", text: "Walk north through the resort towards the main entrance of the [[area/villa]]. The suit is allowed on every path up to the gate." }
       - { id: wall, at: "item/hammer#0", do: "Over the wall right of the villa entrance", quicksave: true,
@@ -87,11 +84,10 @@ runs:
           text: "Down to the [[area/control-room]] above the server floor. Gameranx: leave by the right-hand door and switch off the power at the fuse box outside; the three workers come out one at a time. Knock each out and hide him in the corridor.",
           note: "HITMAPS has the fuse box on level -2, 'suspicious in all disguises': nobody may see you at it.",
           sources: [haven-gameranx-saso, haven-hitmaps] }
-      - { id: control-save, at: area/control-room, do: "Save to slot 1 (CONTROL)", save: r1-control, text: "With the room empty." }
-      - { id: sedate, at: "object/ventilation#0", do: "Sedative pills into the ventilation",
+      - { id: sedate, quicksave: "With the room empty.", at: "object/ventilation#0", do: "Sedative pills into the ventilation",
           text: "Put the [[item/sedative-pills]] into the ventilation in the [[area/control-room]]. Everyone on the server floor falls asleep. Then switch the ventilation off and on again to clear the air, as gameranx does.",
           note: "HITMAPS: the gas reaches the server floor, the [[area/security-break-room]] and the walkways around it; the [[area/control-room]] is not on that list.",
-          unverified: "Gameranx does not say whether you stay safe in the [[area/control-room]]. If you start to choke, leave through the door you came in and wait; load slot 1 if you pass out.",
+          unverified: "Gameranx does not say whether you stay safe in the [[area/control-room]]. If you start to choke, leave through the door you came in and wait; load the quick save if you pass out.",
           sources: [haven-gameranx-saso, haven-hitmaps] }
       - { id: hide, at: area/server-farm, do: "Hide every sleeper; take a screwdriver",
           marks: ["item/screwdriver#1"],
@@ -105,8 +101,7 @@ runs:
           text: "At the security station use the screwdriver on the wire plug to expose the wire. The water cooler stands right beside it. Destroy the recorder at the same station, and pick up the [[intel/internal-haven-report]] that lies there.",
           note: "Steamah: the report lies on the manual reboot panel, where the three targets gather; HITMAPS pins it beside the recorder. It is also one of the four pieces [[challenge/an-ocean-of-knowledge]] still needs (game data).",
           sources: [haven-gameranx-saso, haven-steamah, haven-hitmaps, haven-peacock] }
-      - { id: trap-save, at: "object/wire-plug#1", do: "Save to slot 2 (TRAP)", save: r1-trap, text: "Then climb to a high walkway with a view of the security station." }
-      - { id: shock, at: "object/water-cooler#2", do: "Shoot the water cooler when all three stand at the station", earns: [electric-trilogy], quicksave: true,
+      - { id: shock, at: "object/water-cooler#2", do: "Shoot the water cooler when all three stand at the station", earns: [electric-trilogy], quicksave: "Then climb to a high walkway with a view of the security station.",
           text: "Wait. If the bodies are well hidden, [[target/tyson-williams|Tyson]], [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]] gather at the security station. When all three stand there, shoot the water cooler with the pistol. The puddle reaches the bare wire and kills all three.",
           note: "Steamah waits for [[target/steven-bradley|Steven]] and [[target/tyson-williams|Tyson]] only, because it drowns [[target/ljudmila-vetrova|Ljudmila]] earlier; gameranx waits for all three. Game data: [[challenge/electric-trilogy]] counts each target killed by electricity in this playthrough, so three at once is fine, and bodies of an accident that are found at the moment it happens do not fail the rating. A forum player did the same shot (sedative gas, then the shot water fountain) with a [[challenge/silent-assassin]] rating (t/24787, post 6).",
           unverified: "Gameranx writes that the targets come 'with their bodyguards' and does not say where the guards stand. A guard killed by the puddle is a non-target kill by you and fails the run (game data). Before the shot, check with Instinct that only the three targets stand by the cooler; if a guard dies, load the quick save and wait for a better moment.",
@@ -135,8 +130,6 @@ runs:
       notes:
         - "The [[pickup/security-hut]] stands next to the tower. Below mastery 12 use the [[pickup/shark-hut]] pickup by the pier and carry the closed case up the island."
         - "The coin lures the guard (steamah). The wiki recommends the [[item/sieger-300-ghost]]: a body hit is usually fatal, and the foliage often leaves only a body shot."
-    saves:
-      - { id: r2-tower, name: TOWER, kind: hard, captures: "On top of the [[area/radio-tower]], rifle out, the guard knocked out and hidden, no shot fired." }
     legs:
       - { id: start, at: start/resort-pier, do: "Start at the Resort Pier", text: "Walk up to the [[area/security-outpost]] in the middle of the island." }
       - { id: guard, at: area/security-outpost, do: "A Resort Guard's outfit and keys",
@@ -144,8 +137,7 @@ runs:
           sources: [haven-steamah] }
       - { id: rifle, at: pickup/security-hut, do: "The rifle from the Security Hut pickup", text: "Open the gate and take the briefcase with the [[item/sieger-300-ghost]] from the pickup.", sources: [haven-steamah, haven-hitmaps] }
       - { id: climb, at: area/radio-tower, do: "Up the ladder to the top of the tower", text: "Take the ladder to the top. Unpack the rifle and leave the case up there.", sources: [haven-steamah, haven-wiki-targets-ahoy] }
-      - { id: tower-save, at: area/radio-tower, do: "Save to slot 1 (TOWER)", save: r2-tower, text: "Before the first shot." }
-      - { id: ljudmila, at: area/radio-tower, do: "Shoot Ljudmila", quicksave: true,
+      - { id: ljudmila, at: area/radio-tower, do: "Shoot Ljudmila", quicksave: "Before the first shot.",
           text: "Follow [[target/ljudmila-vetrova|Ljudmila]] with Instinct. Shoot her while she talks with [[npc/jason-portman]] at the [[area/turtle-hut]], or on her way to the restaurant through the [[area/garden-paths]].",
           unverified: "Steamah and ludo.guide part 683 name these places, nobody names the exact window or angle. Watch who stands near her: a guard who sees her fall knows where the shot came from (wiki).",
           sources: [haven-steamah, haven-ludo-683, haven-wiki-targets-ahoy] }
@@ -244,7 +236,6 @@ runs:
         - "Ludo.guide brings a pistol, a lockpick and coins and starts at the [[start/shark-hut]]. The lockpick opens the thief's locker if the guard's key is out of reach (HITMAPS)."
     saves:
       - { id: r4-hatch, name: HATCH, kind: hard, captures: "In the [[area/turtle-hut]] bathroom, [[npc/jason-portman]] dead in the container, [[target/ljudmila-vetrova|Ljudmila]] about to come in." }
-      - { id: r4-spa, name: SPA, kind: hard, captures: "Below the massage room of the Spa, [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]] in the jacuzzi, the masseuse dealt with." }
       - { id: r4-tyson, name: TYSON, kind: hard, captures: "Promoted to [[disguise/bodyguard]], speedboat key in your pocket, [[target/tyson-williams|Tyson]] alive and on his round." }
     legs:
       - { id: start, at: start/shark-hut, do: "Start in the Shark Hut: note and Swimwear", marks: [intel/note-on-bed, disguise/swimwear],
@@ -276,8 +267,7 @@ runs:
           text: "Call [[target/ljudmila-vetrova|Ljudmila]] from the phone at the small bar in the [[area/garden-paths]]; she sends you to the Spa. Talk to the woman at the front desk and wait in the back. [[target/ljudmila-vetrova|Ljudmila]] leads you into the massage room: give her the [[item/haven-usb-stick]]. She goes down to the jacuzzi and calls [[target/steven-bradley|Steven]]; when he arrives the guards are sent away.",
           note: "Game data: [[challenge/hi-steven]] pops at their meeting.",
           sources: [haven-ludo-684, haven-wiki-synchronized-drowning, haven-peacock] }
-      - { id: spa-save, at: "object/massage-table#0", do: "Save to slot 2 (SPA)", save: r4-spa, text: "When the female masseuse is back in the massage room: kill her first, then save." }
-      - { id: drown, at: area/spa, do: "Drown both in the jacuzzi", earns: [synchronized-drowning], quicksave: true,
+      - { id: drown, at: area/spa, do: "Drown both in the jacuzzi", earns: [synchronized-drowning], quicksave: "When the female masseuse is back in the massage room: kill her first, then save.",
           text: "Climb over from the massage room, sneak up to the two and drown both with the prompt that appears. Pick up the [[item/haven-usb-stick]] and her [[item/haven-villa-key]] and climb back out.",
           note: "The wiki: [[target/steven-bradley|Steven]] faces the room before he gets in, so the masseuse must lie where he cannot see her.",
           sources: [haven-ludo-684, haven-wiki-synchronized-drowning] }
@@ -285,13 +275,13 @@ runs:
           text: "Back to the scaffold, into the [[disguise/villa-guard]] outfit, into the [[area/villa]]. Talk to [[target/tyson-williams|Tyson]] and give him the USB. He leads you to the [[area/secret-office]] and promotes you: put on the [[disguise/bodyguard]] outfit from the locker.",
           sources: [haven-ludo-684, haven-ludo-691, haven-peacock] }
       - { id: key, at: "item/speedboat-key#0", do: "The speedboat key from the Home Theater", text: "While [[target/tyson-williams|Tyson]] sits in the [[area/secret-office]], go up to the [[area/home-theater]] and take the [[item/speedboat-key]].", sources: [haven-ludo-686, haven-hitmaps] }
-      - { id: tyson-save, at: area/home-theater, do: "Save to slot 3 (TYSON)", save: r4-tyson, text: "Before he comes up." }
+      - { id: tyson-save, at: area/home-theater, do: "Save to slot 2 (TYSON)", save: r4-tyson, text: "Before he comes up." }
       - { id: canvas, at: object/projector, do: "Branch: shoot Tyson through the canvas", earns: [bullet-time],
-          text: "Wait in the [[area/home-theater]] until [[target/tyson-williams|Tyson]] sits down for his light therapy in front of the projector canvas. Put the canvas between you and him and shoot him through it. Load slot 3 when it pops.",
+          text: "Wait in the [[area/home-theater]] until [[target/tyson-williams|Tyson]] sits down for his light therapy in front of the projector canvas. Put the canvas between you and him and shoot him through it. Load slot 2 when it pops.",
           unverified: "No source describes this shot step by step. Wiki: 'shooting him through his projector canvas during his light therapy'; game data: a ballistic kill while the level reports him in position at the projector. Where you can stand behind the canvas is not known. If you cannot get behind it, shoot from the doorway through the screen; if the challenge does not pop, Run 2's tower shot in this room is the other chance.",
           sources: [haven-wiki-mission, haven-peacock, haven-steamah] }
       - { id: bath, load: r4-tyson, at: area/master-bathroom, do: "Load; clear the bathroom, repair the jacuzzi",
-          text: "Load slot 3. In the [[area/master-bathroom]] a female [[disguise/tech-crew|Tech Crew]] works on the jacuzzi and a guard walks between the door and the terrace railing. Wait by the toilet; when the guard is at the railing, kill the worker from behind, then the guard. Both go into the closet: [[target/tyson-williams|Tyson]] must not find them. Take the screwdriver she drops and repair the jacuzzi.",
+          text: "Load slot 2. In the [[area/master-bathroom]] a female [[disguise/tech-crew|Tech Crew]] works on the jacuzzi and a guard walks between the door and the terrace railing. Wait by the toilet; when the guard is at the railing, kill the worker from behind, then the guard. Both go into the closet: [[target/tyson-williams|Tyson]] must not find them. Take the screwdriver she drops and repair the jacuzzi.",
           sources: [haven-ludo-684, haven-forum-lamp] }
       - { id: lamp, at: "object/chandelier#1", do: "Drop the chandelier on Tyson in the jacuzzi", earns: [lamp-fever], quicksave: true,
           text: "Take cover by the toilet with the pistol. When [[target/tyson-williams|Tyson]] gets into the jacuzzi, shoot the small chandelier above it down on him.",
@@ -321,7 +311,6 @@ runs:
       - { id: r5-gym, name: GYM, kind: hard, captures: "At the bench press in the trainer's outfit, the three workouts given, [[target/steven-bradley|Steven]] coming to the bench." }
       - { id: r5-massage, name: MASSAGE, kind: hard, captures: "In the Spa in the [[disguise/masseur]] outfit, the female masseuse gone, [[target/ljudmila-vetrova|Ljudmila]] near." }
       - { id: r5-stove, name: STOVE, kind: hard, captures: "In the [[area/kitchen]] as a chef with a wrench, [[target/ljudmila-vetrova|Ljudmila]] coming up the stairs." }
-      - { id: r5-pier, name: PIER, kind: save, captures: "At the ruined pier as a [[disguise/villa-guard]] with the rifle out, [[target/steven-bradley|Steven]] has his keys back." }
     legs:
       - { id: start, at: start/resort-gym, do: "Start at the gym as its trainer", text: "" }
       - { id: workout, at: object/serve-workout-as-a-personal-trainer, do: "Three workouts; Steven meditates", earns: [a-white-ball-of-healing-light, do-you-even-lift],
@@ -359,8 +348,7 @@ runs:
       - { id: keys, at: item/water-scooter-key, do: "The scooter keys to Steven",
           text: "To the [[area/private-island]]: take the [[item/water-scooter-key]] from under the bar and give it to [[target/steven-bradley|Steven]] when he passes on his run. Ludo.guide also has its rifle with it when it hands over the keys.",
           sources: [haven-ludo-691, haven-ludo-686] }
-      - { id: pier-save, at: item/bottle, do: "Save to slot 1 (PIER)", save: r5-pier, text: "Back at the ruined pier at the south end of the [[area/private-villa-beach]], the rifle unpacked, before he rides out." }
-      - { id: scooter, at: item/bottle, do: "Shoot Steven on his water scooter", earns: [like-shooting-fish-on-a-scooter], quicksave: true,
+      - { id: scooter, at: item/bottle, do: "Shoot Steven on his water scooter", earns: [like-shooting-fish-on-a-scooter], quicksave: "Back at the ruined pier at the south end of the [[area/private-villa-beach]], the rifle unpacked, before he rides out.",
           text: "Wait for [[target/steven-bradley|Steven]] to get on the water scooter and shoot him while he rides.",
           note: "Game data: the level must report him in position on the scooter, and the kill item must be a sniper rifle. Ludo.guide part 686 saves at the ruined pier after giving the keys and shoots from there.",
           sources: [haven-ludo-686, haven-peacock] }
@@ -389,9 +377,6 @@ runs:
         - "No coin in the gear: the tiki step takes one from the small bar in the [[area/garden-paths]] (ludo.guide part 691)."
     saves:
       - { id: r6-meds, name: MEDS, kind: hard, captures: "In [[target/tyson-williams|Tyson]]'s bedroom as [[disguise/doctor|the doctor]], [[npc/butler|the butler]] in the closet, the medicine poisoned, [[target/tyson-williams|Tyson]] on his way." }
-      - { id: r6-gym, name: GYM2, kind: save, captures: "Safety save at the gym building: the visit of [[npc/dr-singh]] done, five pamphlets and the [[disguise/snorkel-instructor]], [[disguise/life-guard]], [[disguise/personal-trainer]] and [[disguise/resort-staff]] outfits collected." }
-      - { id: r6-island, name: ISLAND, kind: save, captures: "Safety save: on the [[area/private-island]] before the five knock-outs." }
-      - { id: r6-pool, name: POOL, kind: hard, captures: "In the [[area/villa]] grounds as a [[disguise/villa-guard]], behind the loungers by the diving board." }
     legs:
       - { id: start, at: start/resort-pier, do: "Start at the Resort Pier", text: "" }
       - { id: keys, at: area/welcome-center, do: "Two keys and a pamphlet at the Welcome Center", marks: [item/shark-hut-key, item/lion-fish-hut-key, "intel/island-pamphlet#4"],
@@ -439,8 +424,7 @@ runs:
           text: "Pick up an emetic flower north of the gym. Poison the trainer's bottle at the workout table when unobserved and wait in the restrooms under the gym; [[npc/personal-trainer]] comes sick: kill him and take his outfit. In the small room in the middle of the gym, switch off the sound system; kill the [[disguise/resort-staff]] who comes to switch it on and take his outfit. Pamphlets: the south stall of the restrooms, the bench by the bicycles.",
           note: "If the trainer has taken his bottle away, ludo.guide part 671 uses coins and the emetic syringe from the [[area/med-clinic]] instead.",
           sources: [haven-ludo-681, haven-ludo-671, haven-ludo-691] }
-      - { id: gym-save, at: area/gym, do: "Save to slot 2 (GYM2)", save: r6-gym, text: "Safety save." }
-      - { id: p-spa, at: area/spa, do: "Two pamphlets in the Spa", marks: ["intel/island-pamphlet#2", "intel/island-pamphlet#6"],
+      - { id: p-spa, quicksave: "Safety save.", at: area/spa, do: "Two pamphlets in the Spa", marks: ["intel/island-pamphlet#2", "intel/island-pamphlet#6"],
           text: "Pamphlets: on the check-in counter, and in the northeast massage room behind the door on the right.",
           sources: [haven-ludo-690, haven-ludo-691, haven-ludo-682, haven-wiki-well-informed] }
       - { id: captain, at: object/glass-of-whiskey, do: "Chef, the captain's whiskey, his outfit and his map part", earns: [lily-livered-landlubbers], marks: ["object/ice-machine#2", "item/poisonous-flower-emetic#0"],
@@ -449,8 +433,7 @@ runs:
       - { id: tiki, at: "object/serve-tiki-drinks-as-a-waiter#1", do: "A coin; Waiter; five tiki drinks", earns: [tiki-time], marks: ["item/coin#2", "object/fusebox#3"],
           text: "Take a coin from the small bar in the [[area/garden-paths]]. In the back of the [[area/cocktail-bar]], throw it at the wall right of the open window and kill the [[disguise/waiter|waiter]] and the woman who come. Switch off the fuse box; kill the [[disguise/waiter]] who comes from the bar and take his outfit. Serve tiki drinks at the bar to five different guests.",
           sources: [haven-ludo-682, haven-ludo-691, haven-hitmaps] }
-      - { id: island-save, at: area/private-island, do: "Save to slot 3 (ISLAND)", save: r6-island, text: "Safety save." }
-      - { id: coconuts, at: "object/coconuts#6", do: "Five knocked out under one coconut bundle", earns: [wilson-the-killer],
+      - { id: coconuts, quicksave: "Safety save.", at: "object/coconuts#6", do: "Five knocked out under one coconut bundle", earns: [wilson-the-killer],
           text: "On the [[area/private-island]]: knock out the waitress on the east side, the guard to the north, the guest and the [[disguise/waiter|waiter]] at the bar, and one of the two guards on the southeast side (lure him with a thrown object). Pile all five under one coconut tree, step back and shoot the bundle.",
           note: "The wiki and ludo.guide: one bundle on five people counts.",
           unverified: "Ludo.guide part 681 names neither the tree nor the spot; the marker is one of the island's bundles on HITMAPS. Use any bundle that hangs over open sand.",
@@ -464,10 +447,9 @@ runs:
       - { id: shore, at: item/bottle, do: "Pamphlet and bottle on the villa shore", marks: ["intel/island-pamphlet#9"],
           text: "Through the [[area/villa]] grounds to the [[area/private-villa-beach]]: the pamphlet lies on a bed by the water; at the ruined pier at its south end shoot the bottle on the ground and pick up the island map part.",
           sources: [haven-ludo-690, haven-ludo-680, haven-hitmaps] }
-      - { id: pool-save, at: area/villa-pool-terrace, do: "Save to slot 1 (POOL)", save: r6-pool, text: "Behind the loungers by the diving board." }
-      - { id: diver, at: area/villa-pool-terrace, do: "The woman in the pool; the diver jumps", earns: [sleep-with-the-fishes],
+      - { id: diver, quicksave: "Behind the loungers by the diving board.", at: area/villa-pool-terrace, do: "The woman in the pool; the diver jumps", earns: [sleep-with-the-fishes],
           text: "When the [[disguise/villa-staff|Villa Staff]] does not look and the patrolling guard is away, lock on to the woman who talks the [[npc/hesitant-diver]] down and shoot her in the head (wiki), or hit her with a thrown heavy item (ludo.guide uses a fish). She dies in the water, and he jumps.",
-          note: "Game data: the jump is all that counts; he must not be touched. If he is alerted first he runs from the board (wiki): load slot 1.",
+          note: "Game data: the jump is all that counts; he must not be touched. If he is alerted first he runs from the board (wiki): load the quick save.",
           sources: [haven-ludo-680, haven-wiki-sleep, haven-peacock] }
       - { id: inside, at: "intel/island-pamphlet#1", do: "Living Room pamphlet; keycard; the storeroom pamphlet below", earns: [well-informed, an-ocean-of-knowledge, chameleon], marks: [item/underground-haven-facility-keycard, "intel/island-pamphlet#0"],
           text: "Into the [[area/living-room]] for the pamphlet on the bookcase. Take the [[item/underground-haven-facility-keycard]] on the west side of the [[area/villa-pool-terrace]]. Then down through the emergency exit to the top floor of the [[area/server-farm]]: the last pamphlet is in a box in the storeroom.",

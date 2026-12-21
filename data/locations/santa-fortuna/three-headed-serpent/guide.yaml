@@ -67,10 +67,6 @@ runs:
         - "The written route's loadout plus your own [[item/meaty-bone]]: it saves the walk to the butcher's house at the [[area/fishing-shanty]], where the written route picks one up."
         - "No coin in a gear slot: step 1 picks up the gas station's coin and the ones lying around the village, which is all the route throws. The [[item/lockpick-mk-iii]] takes that slot as a spare. The written route passes no locked door, so no step needs it; it is there for a door you would rather take."
         - "Collect every coin on the way through the village (the written route does): the [[area/meeting-room]] and [[area/francos-hut]] need four at once."
-    saves:
-      - { id: s1-meeting, name: MEETING, kind: hard, captures: "On the balcony side of [[area/martinez-compound|Martínez' compound]], the camera and its recorder destroyed, the guard and the assistant knocked out in the container of the bathroom, [[target/andrea-martinez|Andrea]] alive, nobody has seen you." }
-      - { id: s1-hippo, name: HIPPO, kind: save, captures: "At the [[area/hippo-enclosure]] with the rifle, the two tunnel guards and the enclosure guard knocked out and hidden, the hippo out, [[target/andrea-martinez|Andrea]] dead and hidden, [[target/rico-delgado|Rico]] not yet down." }
-      - { id: s1-hut, name: HUT, kind: save, captures: "Crouched under the north window of [[area/francos-hut]] with the rifle, the coins laid, the pilot and both of [[target/jorge-franco|Franco]]'s guards knocked out and hidden, two targets dead." }
     legs:
       - id: village
         at: pickup/village-construction-building
@@ -93,10 +89,8 @@ runs:
         do: "Bathroom: guard and assistant by the sink"
         text: "Climb down and go into the bathroom. Turn on the sink and hide in the container. When an outside guard comes and turns it off, climb out, knock him out and put him in the container. Turn the sink on again (open the door briefly if nobody hears it): [[target/andrea-martinez|Andrea]]'s assistant comes; same again, into the container with her."
         sources: [sf-ludo-458]
-      - id: meeting-save
-        do: "Save to slot 1 (MEETING)"
-        save: s1-meeting
       - id: andrea
+        quicksave: true
         at: area/meeting-room
         do: "Andrea: coins, knock-out, rifle at the window"
         text: "Out of the window and back into the [[area/meeting-room]] when it is empty. Put two coins in the south corner, leave by the east window and wait. When [[target/andrea-martinez|Andrea]] comes in and goes for the coins, climb in, knock her out, drag her to the window, kill her with a rifle shot to the head and tip her out of the window. Pick up the coins, leave by the east window, climb the wall and put the rifle back into the briefcase."
@@ -113,10 +107,8 @@ runs:
         do: "Enclosure guard out, meaty bone to the hippo"
         text: "Sneak to the [[area/hippo-enclosure]]. Wait until the [[npc/hippo-whisperer]] goes up and the guard comes down to the pool; knock the guard out and drag him into the foliage, take his weapon. Throw your [[item/meaty-bone]] into the enclosure: the hippo comes out. Pick up the [[item/remote-explosive]] in the [[area/altar-cavern]] (you need it in step 12)."
         sources: [sf-ludo-458, sf-hitmaps]
-      - id: hippo-save
-        do: "Save to slot 2 (HIPPO)"
-        save: s1-hippo
       - id: rico
+        quicksave: true
         at: poi/rico-delgados-pet-hippo
         do: Shoot Rico at the pool
         text: "Take the rifle out and wait near the enclosure. [[target/rico-delgado|Rico]] comes down, sends the [[npc/hippo-whisperer]] away and stays alone at the pool. Shoot him in the head; the shot throws him over the wall into the enclosure. Then the two guards with their backs to you at the top of the stairs: drop the guard's weapon at the top step, hide in the foliage and throw a crowbar at your feet; knock out the one who comes to the weapon, drag him down to the other unconscious guard. Same for the second."
@@ -133,10 +125,8 @@ runs:
         do: Pilot and both of Franco's guards out
         text: "In the foliage behind [[area/francos-hut]] turn off the [[object/air-conditioner]]: the pilot comes; knock him out and put him in the container. Lay four coins from the north-west corner of the hut towards the container, take the [[item/shovel]] from in front of the small shed and hide. When [[target/jorge-franco|Franco]] goes into the hut his guard stands west of it: throw the shovel at the corner, knock him out at the coins, into the container; hide his weapon in the foliage. Lay the coins again; when [[target/jorge-franco|Franco]] has gone on to the [[area/production-shed]], lure his other guard (north-east corner of the shed) the same way and leave him in the foliage."
         sources: [sf-ludo-459, sf-hitmaps]
-      - id: hut-save
-        do: "Save to slot 3 (HUT)"
-        save: s1-hut
       - id: franco
+        quicksave: true
         at: area/francos-hut
         do: Coins in the hut, shoot Franco through the window
         text: "Pick up the coins, go into the hut by the west door, put two coins by the container and one under the south window, and leave. Crouch at the north window with the rifle. When [[target/jorge-franco|Franco]] comes back in, he goes for the coins: shoot him in the head. Go in, put him in the container, drop the rifle."
@@ -157,7 +147,7 @@ runs:
     rules:
       - "No rating. Kill whoever is in the way and move on; hide the bodies the steps name."
       - "[[challenge/secret-tunnel]]: open the shop with the key, never with the lockpick: a picked or blasted door makes the idol disappear (wiki; ludo.guide part 451). The idol is unsuspicious to pick up only as the [[disguise/shaman]] (HITMAPS), and the hole in the wall needs the [[disguise/shaman]] too."
-      - "[[challenge/key-master]] counts three doors in ONE playthrough (game data): the knife door, the hidden door in the [[area/garage]] and the bar basement door. The first is opened before slot 3, so only the last branch can pay it."
+      - "[[challenge/key-master]] counts three doors in ONE playthrough (game data): the knife door, the hidden door in the [[area/garage]] and the bar basement door. The first is opened before slot 1, so only the last branch can pay it."
       - "[[challenge/chameleon|Chameleon]]: the [[disguise/hippo-whisperer]] outfit you put on here is one of your three missing ones."
     loadout:
       start: start/shamans-hut
@@ -170,8 +160,6 @@ runs:
         - "Two sets of coins: the mixer kill needs four on the ground at once (ludo.guide part 457)."
         - "The meaty bone for the hippo lies on the shelves by the pool (HITMAPS, Casual and Professional only)."
     saves:
-      - { id: s2-ritual, name: RITUAL, kind: hard, captures: "At the [[area/burial-site]] as the [[disguise/shaman]], the [[item/gold-idol]] in your pocket, a [[disguise/construction-worker]] knocked out in the container of the site [[area/office|office]], his outfit folded on the floor there, the blessing about to start, [[target/andrea-martinez|Andrea]] arriving." }
-      - { id: s2-knife, name: KNIFE, kind: save, captures: "In the tunnel by the [[area/hippo-enclosure]], [[target/andrea-martinez|Andrea]] dead, three in the pit, the two tunnel guards in the container, the idol in your pocket." }
       - { id: s2-rico, name: RICO, kind: hard, captures: "At the [[area/outdoor-kitchen]] as the [[disguise/hippo-whisperer]], the hippo out of its pool, the knife and the knife door behind you, [[target/rico-delgado|Rico]] alive and about to come." }
     legs:
       - id: shaman
@@ -202,15 +190,13 @@ runs:
         text: "Walk to the [[area/construction-site]]. Take the [[item/wrench]] from the south-west corner, go into the site [[area/office|office]], crouch by the cabinet and wait for a worker; throw the wrench at the wall right of the cabinet, pick it up again, and knock the worker out at the door (a shot in the [[area/office|office]] is too close to the site). Put on his [[disguise/construction-worker]] outfit, drag him into the container outside, and put the [[disguise/shaman]] outfit on again at once: the worker's outfit stays folded on the floor. Talk to the [[npc/argeo-rodriguez|foreman]] and go to the [[area/burial-site]]."
         unverified: "The written route does the [[area/office|office]] knock-out in a [[disguise/mansion-guard]] outfit and only then fetches [[npc/taita|the Shaman]] (part 457). Whether the [[disguise/shaman]] may walk into the [[area/office|office]] unchallenged is not stated. If a guard or [[npc/argeo-rodriguez|the foreman]] objects, leave, wait for the worker outside the [[area/office|office]] and use a coin instead."
         sources: [sf-ludo-457, sf-hitmaps]
-      - id: ritual-save
-        do: "Save to slot 1 (RITUAL)"
-        save: s2-ritual
       - id: mixer
+        quicksave: true
         at: object/cement-mixer
         do: Blessing, then Andrea in the cement
         earns: [a-strong-foundation]
         text: "Perform the ritual at the [[area/burial-site]] when prompted. Then run inside the corner structure directly south of the [[object/cement-mixer]] and put four coins on the ground at the base of the west wall, just north of the low braced part. Go back to the folded [[disguise/construction-worker]] outfit and put it on (your [[disguise/shaman]] outfit now lies there), and keep away from the [[object/cement-mixer]]. After the ritual [[target/andrea-martinez|Andrea]] tours the site and the workers go back to work; the worker who leans at the window of the corner structure (an enforcer for your outfit) sees the coins and goes to them. That gives [[target/andrea-martinez|Andrea]] time to stand in front of the mixer's pipe: press the button."
-        note: "Game data: her death by the mixer's set piece. HITMAPS: the mixer works once only. If she is not under the pipe when the cement comes, load slot 1."
+        note: "Game data: her death by the mixer's set piece. HITMAPS: the mixer works once only. If she is not under the pipe when the cement comes, load the quick save."
         sources: [sf-ludo-457, sf-peacock, sf-hitmaps]
       - id: pit
         at: area/burial-site
@@ -224,17 +210,15 @@ runs:
         do: Along the south edge into the tunnel, two guards shot
         text: "Leave the site along the passage at its south edge into the tunnel to the [[area/altar-cavern]]. At the nook with the container wait until the two guards split up, shoot the one by the wall, then the other. Put on one guard's [[disguise/mansion-guard]] outfit, put both in the container, and put the [[disguise/shaman]] outfit on again: the guard's outfit stays folded there."
         sources: [sf-ludo-458, sf-ludo-450]
-      - id: knife-save
-        do: "Save to slot 2 (KNIFE)"
-        save: s2-knife
       - id: knife
+        quicksave: true
         at: item/sacrificial-knife
         do: Idol in the wall, across the tiles, take the knife
         marks: [object/hole-in-wall]
         earns: [secret-tunnel]
         text: "In the tunnel by the [[area/hippo-enclosure]], put the [[item/gold-idol]] into the [[object/hole-in-wall]] ([[disguise/shaman|Shaman]] outfit on): the wall opens. Cross the tile floor exactly on the path the HITMAPS note draws (the drawing has five columns; from the entrance: column 2 for two rows, then the whole row from column 2 to 5, column 5 for one row, then columns 5 and 4, then 4, 3 and 2, column 2 for one row, then 2, 3 and 4, column 4 for one row, then 4 and 3, and column 3 to the knife; look at the drawing on the map card of [[poi/secret-tunnel]] before you step). One wrong tile kills you. Pick up the [[item/sacrificial-knife]]."
         note: "That is the first of the three [[challenge/key-master]] doors."
-        unverified: "The direction words were checked against the wiki table and the HITMAPS drawing and match both. Both draw the entrance at the bottom; that column 1 is on your left as you face in from the entrance is read from that drawing, not stated. Look at the drawing on the map card yourself and keep slot 2 for a wrong step."
+        unverified: "The direction words were checked against the wiki table and the HITMAPS drawing and match both. Both draw the entrance at the bottom; that column 1 is on your left as you face in from the entrance is read from that drawing, not stated. Look at the drawing on the map card yourself and keep the quick save for a wrong step."
         sources: [sf-wiki-secret-tunnel, sf-ludo-451, sf-hitmaps]
       - id: whisperer
         at: poi/rico-delgados-pet-hippo
@@ -242,7 +226,7 @@ runs:
         text: "Put on the folded [[disguise/mansion-guard]] outfit by the tunnel container (the [[disguise/shaman]] outfit stays there). At the [[area/hippo-enclosure]], when the [[npc/hippo-whisperer]] is there, kill him, drag him into the foliage and put on his [[disguise/hippo-whisperer]] outfit (hidden, because [[target/rico-delgado|Rico]] must come down calmly). Take the [[item/meaty-bone]] from the shelves by the pool and throw it into the enclosure: the hippo comes out. Walk up to the [[area/outdoor-kitchen]] and wait for [[target/rico-delgado|Rico]]."
         sources: [sf-ludo-450, sf-ludo-458, sf-hitmaps]
       - id: rico-save
-        do: "Save to slot 3 (RICO)"
+        do: "Save to slot 1 (RICO)"
         save: s2-rico
       - id: bite
         at: poi/rico-delgados-pet-hippo
@@ -253,13 +237,13 @@ runs:
         sources: [sf-ludo-450, sf-peacock]
       - id: rico-reload
         load: s2-rico
-        do: "Load slot 3 (RICO)"
+        do: "Load slot 1 (RICO)"
       - id: car-key
         at: poi/rico-delgados-pet-hippo
         do: "Branch 2: Rico killed at the pool, his car key"
         text: "Lead [[target/rico-delgado|Rico]] to the hippo again. When he has sent you away and stands alone at the wall, step away from the wall's edge with him in front of you and shoot him in the head, so that he falls on your side of the wall, not into the pool. Pick up the Sports Car Key he drops and drag him into the foliage. Change back into the [[disguise/mansion-guard]] outfit you left in the foliage."
         note: "Wiki ([[target/rico-delgado]]): pacified or killed, he drops a sports car key; ludo.guide part 456 picks it up from his body after a kill in his [[area/ricos-office|office]]. HITMAPS has no other key for the [[exit/ricos-supercar]]."
-        unverified: "No source kills him at the pool for the key; the written routes push or shoot him there, alone, and the shot of part 458 throws him over the wall into the enclosure. If he falls in and no key lies on your side, load slot 3 and kill him from behind at closer range (quick save first)."
+        unverified: "No source kills him at the pool for the key; the written routes push or shoot him there, alone, and the shot of part 458 throws him over the wall into the enclosure. If he falls in and no key lies on your side, load slot 1 and kill him from behind at closer range (quick save first)."
         sources: [sf-wiki-rico, sf-ludo-456, sf-ludo-458, sf-ludo-450, sf-hitmaps]
       - id: doors
         at: "object/button#0"
@@ -376,10 +360,6 @@ runs:
       smuggle: "[[item/lethal-poison-vial]] in the [[pickup/hostel]] stash (the laundry basket), for the street food"
       notes:
         - "The lockpick opens the south door of the [[disguise/hippie|Hippie]]'s suite (ludo.guide part 449). The meaty bone lies in the butcher's house at the [[area/fishing-shanty]], right where it is used."
-    saves:
-      - { id: s4-truck, name: TRUCK, kind: save, captures: "At the [[exit/pickup-truck|truck]] on the [[area/jungle|jungle]] road, [[npc/meat-enthusiast|the meat enthusiast]] in the river, the glue and the circuit board in your pocket, nobody has spotted you." }
-      - { id: s4-caves, name: CAVES, kind: hard, captures: "In the cave system as the [[disguise/hippie|Hippie]], past the frisk, two guards in the water, nobody has spotted you." }
-      - { id: s4-fields, name: FIELDS, kind: hard, captures: "In the [[area/coca-plantation]], three guards in the water, the bricks for the band in your pocket, the circuit board still with you, nobody has spotted you." }
     legs:
       - id: meat
         at: "item/meaty-bone#1"
@@ -398,10 +378,8 @@ runs:
         do: Shoot down the red box, take the circuit board
         text: "To the plane crash in the [[area/jungle]]: shoot the large red box above the wing so that it falls, and take the [[item/circuit-board]]. Go on to the truck on the [[area/jungle|jungle]] road where two street soldiers talk, and walk close enough to start their talk."
         sources: [sf-ludo-449, sf-hitmaps]
-      - id: truck-save
-        do: "Save to slot 1 (TRUCK)"
-        save: s4-truck
       - id: soldier
+        quicksave: true
         at: item/car-key
         do: "Fly 1: a street soldier into the river"
         text: "One of them goes off to fetch [[npc/taita|the Shaman]] and comes back; then both walk towards the village, one behind the other. When the second one starts, put a coin on the ground in his way; knock him out as he picks it up, drag him to the guard rail, put on his outfit and take it off again, and dump him over the rail into the river. Take his car key and the coin."
@@ -421,32 +399,28 @@ runs:
         do: "Fly 2: the escort into the water at the bridge"
         text: "Follow the guard down. At the bridge knock him out, put on his [[disguise/elite-guard]] outfit and take it off again, and dump him into the water."
         sources: [sf-ludo-449]
-      - id: caves-save
-        do: "Save to slot 2 (CAVES)"
-        save: s4-caves
       - id: crew
+        quicksave: true
         at: area/crew-quarters
         do: "Bricks, and a submarine crewman's outfit"
         marks: ["item/cocaine-brick#4", "item/cocaine-brick#8", "object/generator#7"]
         earns: [chameleon]
         text: "In the [[area/smuggling-cave]] take the cocaine bricks, then go on to the [[area/submarine-dock]] and take more (three at least, for the band). Near the [[area/crew-quarters]] turn off the generator south-east of them: a crewman comes to turn it on. Wait behind the large containers, knock him out when he is at it (you carry no weapon past the frisk), put on his [[disguise/submarine-crew]] outfit, put him in the nearby container, and put the [[disguise/hippie|Hippie]] outfit on again."
         note: "With the [[disguise/hippo-whisperer]] (Run 2) and the [[disguise/chef]] (Run 3) this is the 18th outfit: [[challenge/chameleon]] pops."
-        unverified: "The written route first removes two patrolling guards in the quarters before it uses the generator (part 454). If one of them would see the knock-out, wait for his round to take him away; being spotted here costs [[challenge/fly-tipping]], so load slot 2 rather than push on."
+        unverified: "The written route first removes two patrolling guards in the quarters before it uses the generator (part 454). If one of them would see the knock-out, wait for his round to take him away; being spotted here costs [[challenge/fly-tipping]], so load the quick save rather than push on."
         sources: [sf-ludo-450, sf-ludo-454, sf-hitmaps]
       - id: field-guard
         at: area/coca-plantation
         do: "Fly 3: a coca field guard into the water"
         text: "Up through the [[area/smuggling-cave]] to the [[area/coca-plantation|coca fields]]. Take the [[item/shovel]] on the south path. At the large tree near the toilets of the south field, throw the shovel at the stack of bags when a patrolling guard is near; knock him out when he comes, drag him to the water's edge, put on his [[disguise/coca-field-guard]] outfit and take it off again, and dump him into the water."
         sources: [sf-ludo-450]
-      - id: fields-save
-        do: "Save to slot 3 (FIELDS)"
-        save: s4-fields
       - id: mansion-guard
+        quicksave: true
         do: "Fly 4: a mansion guard into the stream"
         earns: [fly-tipping]
         text: "Take a guard's assault rifle and walk up the path from the [[area/coca-plantation|coca fields]] towards the [[area/mansion]]. Drop the rifle a little way down the path. When the two guards walk by, one sees it and carries it off; follow the other and push him into the stream."
         note: "The written route walks this path from the [[area/mansion|mansion]]'s south gate, in a [[disguise/mansion-guard]] outfit (part 450). From the fields side it is the same path."
-        unverified: "Whether you can stand on this path in your suit or the [[disguise/hippie|Hippie]] outfit without being spotted is not stated. Put on the [[disguise/coca-field-guard]] outfit from step 9 if the guards look at you; if anyone spots you, load slot 3."
+        unverified: "Whether you can stand on this path in your suit or the [[disguise/hippie|Hippie]] outfit without being spotted is not stated. Put on the [[disguise/coca-field-guard]] outfit from step 9 if the guards look at you; if anyone spots you, load the quick save."
         sources: [sf-ludo-450, sf-wiki-fly-tipping]
       - id: machine
         at: object/cocaine-machine
@@ -494,8 +468,6 @@ runs:
       notes:
         - "The [[item/lockpick-mk-iii]] is with you for every other door. NEVER use it on the closed shop: a picked or blasted shop door makes the [[item/gold-idol]] disappear. That one door needs the [[item/shop-key]]."
         - "If the radio does not bring [[npc/taita|the Shaman]], throw anything at hand to lure him."
-    saves:
-      - { id: s5-hut, name: HUT, kind: hard, captures: "Inside [[npc/taita|the Shaman]]'s hut behind the dividing wall, the [[item/gold-idol]] in your pocket, the radio switched off, [[npc/taita|the Shaman]] not yet back." }
     legs:
       - id: shop-key
         at: item/shop-key
@@ -515,15 +487,13 @@ runs:
         note: "Run 2 lures him the same way: he comes in to turn the radio back on (ludo.guide part 453)."
         unverified: "Whether he is still at his hut when you arrive from the village is not written down; in Run 4 a street soldier on the [[area/jungle|jungle]] road goes off to fetch him once you walk close to their talk, so keep away from those two. If he is not there, wait out of sight by the hut."
         sources: [sf-ludo-453, sf-ludo-457, sf-hitmaps]
-      - id: hut-save
-        do: "Save to slot 1 (HUT)"
-        save: s5-hut
       - id: knock
+        quicksave: true
         at: "object/transistor-radio#3"
         do: The Shaman knocked out with the gold idol
         earns: [say-hello-to-my-little-friend]
         text: "When [[npc/taita|the Shaman]] comes to turn the radio on, step out behind him and knock him out with the [[item/gold-idol]] in your hand (or throw it at his head). [[challenge/say-hello-to-my-little-friend]] pops."
-        unverified: "Whether a strike and a throw both count is not stated anywhere: the game data only asks for a knock-out by this item. Strike first; if nothing pops, load slot 1 and throw it."
+        unverified: "Whether a strike and a throw both count is not stated anywhere: the game data only asks for a knock-out by this item. Strike first; if nothing pops, load the quick save and throw it."
         sources: [sf-c47-wiki, sf-c47-peacock, sf-hitmaps, sf-c47-forum]
       - id: exit
         do: End the mission from the menu

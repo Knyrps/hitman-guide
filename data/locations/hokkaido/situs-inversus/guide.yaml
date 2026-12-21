@@ -69,9 +69,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written route needs no gear (ludo.guide part 288). The pistol is for the [[area/morgue|morgue]] recorder; the coins move a guard who stands in the way; the scrambler opens one RFID door if a door on the route does not open for the robe."
-    saves:
-      - { id: s1-remote, name: REMOTE, kind: hard, captures: "In the [[area/medical-staff-sleeping-quarters]] in your robe, the [[item/neurochip-remote-control]] in your pocket, nobody has seen you, both targets alive." }
-      - { id: s1-sauna, name: SAUNA, kind: save, captures: "In the [[area/maintenance-room]] next to the sauna, the heat turned up, [[target/erich-soders]] dead, the Curator asleep in the closet of [[area/organ-storage]], nobody has seen you." }
     legs:
       - id: garden
         do: Through the garden to the pipe
@@ -84,9 +81,6 @@ runs:
         do: Down the pipe, in through the window, take the remote
         text: "Climb down the pipe to the ledge, walk along it and climb in through the window of the [[area/medical-staff-sleeping-quarters]]. Take the [[item/neurochip-remote-control]] from the lower bunk."
         sources: [hokkaido-ludo-288, hokkaido-hitmaps]
-      - id: remote-save
-        do: "Save to slot 1 (REMOTE)"
-        save: s1-remote
       - id: recorder
         aim: "object/destroy-evidence#1"
         do: Shoot the morgue recorder from the stairs
@@ -116,10 +110,8 @@ runs:
         marks: ["object/camera#9"]
         text: "South-east to the [[poi/east-stairs]] and up to the ground floor. Wait by the door, find the two bodyguards with Instinct and walk down the hallway, stopping before the window over the [[area/garden]]. When the [[disguise/handyman|handyman]] outside moves away, go down the slope into the [[area/maintenance-room]] by the sauna and turn up the sauna's heat at the controls. Mind the marked camera near its door."
         sources: [hokkaido-ludo-288, hokkaido-hitmaps]
-      - id: sauna-save
-        do: "Save to slot 2 (SAUNA)"
-        save: s1-sauna
       - id: sauna
+        quicksave: true
         at: object/sauna
         do: Yuki in the sauna, block the door
         earns: [jeg-sauna-hende-ikke]
@@ -150,8 +142,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "Exactly the written route's loadout (ludo.guide part 291) plus coins. The rifle uses only the smuggled slot."
-    saves:
-      - { id: s2-bridge, name: BRIDGE, kind: hard, captures: "On the [[pickup/mountain-path]] with the rifle out, the stem cells poisoned and the ruined batch taken, the [[area/morgue|morgue]] recorder shot, both targets alive, about five minutes into the mission." }
     legs:
       - id: recorder
         aim: "object/destroy-evidence#1"
@@ -168,15 +158,13 @@ runs:
         do: Out the East Stairs, up to the rifle
         text: "Up and out of the [[poi/east-stairs]] by its outside door and up the [[pickup/mountain-path]]. Take the [[item/sieger-300-ghost]] and find the [[poi/garden-bridge]] in the scope."
         sources: [hokkaido-ludo-291]
-      - id: bridge-save
-        do: "Save to slot 1 (BRIDGE)"
-        save: s2-bridge
       - id: yuki
+        quicksave: true
         do: Shoot Yuki on the garden bridge
         earns: [expert-marksman]
         text: "About six minutes into the mission [[target/yuki-yamazaki|Yuki]] meets [[npc/akira-nakamura]] in the [[area/garden]]. Shoot her in the head while she stands on the [[poi/garden-bridge]]. Drop the rifle."
         note: "[[challenge/expert-marksman]] counts only while the game has her on the bridge (game data). The written route shoots when she and the Director start talking."
-        unverified: "Whether that conversation takes place on the bridge itself is not stated; the wiki has her reach the bridge after the talk. If she is not on the bridge when they talk, wait until she is. If the shot misses or someone sees you, load slot 1."
+        unverified: "Whether that conversation takes place on the bridge itself is not stated; the wiki has her reach the bridge after the talk. If she is not on the bridge when they talk, wait until she is. If the shot misses or someone sees you, load the quick save."
         sources: [hokkaido-ludo-291, hokkaido-wiki-marksman, hokkaido-peacock]
       - id: pump
         at: object/stem-cell-pump
@@ -313,8 +301,6 @@ runs:
       notes:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "Exactly the written route's loadout (ludo.guide part 289) plus coins. The [[item/katana]] lies at the start."
-    saves:
-      - { id: s4-heart, name: HEART, kind: hard, captures: "On the ground floor by the door of the [[poi/east-stairs]] in the [[disguise/ninja|ninja]] outfit, [[target/erich-soders]] dead, nobody has seen you, [[target/yuki-yamazaki|Yuki]] alive." }
     legs:
       - id: start
         at: "item/katana#1"
@@ -330,9 +316,6 @@ runs:
         do: Shoot the heart through the door
         text: "At the door of [[area/organ-storage]] shoot the heart through the door. Hide in the [[poi/incinerator-room]] while a [[area/morgue|morgue]] doctor comes to look; [[target/erich-soders]] dies."
         sources: [hokkaido-ludo-289, hokkaido-hitmaps]
-      - id: heart-save
-        do: "Save to slot 1 (HEART)"
-        save: s4-heart
       - id: up
         do: Up the East Stairs, past the bodyguards
         quicksave: true
@@ -369,9 +352,7 @@ runs:
         - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "Two coin slots for the five coins of [[challenge/fortune-favors-the-bald]]: any coin counts, and a forum player brings two sets of coins for it (Hitman Forum 27090, posts 560 and 588). The key hacker opens the RFID door from the [[area/garden]] into the hospital for the statue, as that player does in the robe. The wrench and the screwdriver come from the map."
     saves:
-      - { id: s5-tables, name: TABLES, kind: hard, captures: "In the [[area/morgue]] in your robe, all four [[area/morgue|morgue]] tables lain on, nobody dead." }
-      - { id: s5-saved, name: SAVED, kind: hard, captures: "In the [[area/garden]] in your robe, the Curator saved at the railing and walking away, five coins in the pool and the bald statue done, the remote in your pocket." }
-      - { id: s5-spa, name: SPA, kind: save, captures: "In the [[area/maintenance-room]] by the sauna with the wrench, the dance mat done, the sakura trail done, [[target/erich-soders]] dead, [[target/yuki-yamazaki|Yuki]] alive." }
+      - { id: s5-saved, name: SAVED, kind: checkpoint, captures: "In the [[area/garden]] in your robe, the Curator saved at the railing and walking away, five coins in the pool and the bald statue done, the remote in your pocket." }
     legs:
       - id: tables
         at: start/morgue
@@ -379,10 +360,8 @@ runs:
         text: "You start on a stretcher in the [[area/morgue]] in your robe. Lie down on each of the four [[area/morgue|morgue]] tables in turn (the interaction on each table)."
         unverified: "No written route describes the [[area/morgue|morgue]] part. A forum player says the [[area/morgue|morgue]] start makes it quick (Hitman Forum 19658/18); whether the [[area/morgue|morgue]] doctors react to someone in a robe getting up and lying down again is not stated. Quick save before each table; if a doctor reacts, wait until both turn away."
         sources: [hokkaido-forum-kimono, hokkaido-forum-kimono2, hokkaido-peacock]
-      - id: tables-save
-        do: "Save to slot 1 (TABLES)"
-        save: s5-tables
       - id: up-garden
+        quicksave: true
         at: area/garden
         do: Up the East Stairs to the garden
         text: "Through the [[poi/incinerator-room]] to the [[poi/east-stairs]], up to the ground floor and out to the [[area/garden]], keeping out of sight in the hospital as in Run 1."
@@ -419,7 +398,7 @@ runs:
         unverified: "Game data resets [[challenge/guardian-angel]] if the Curator turns sad again after the rescue (state Curator_Sad); whether the dose wears off over the long rest of this run is not documented. If he walks back to the railing, wait there and dose him happy again at 'a fitting end' (the state starts over and pays at the mission end); if he already jumped, load [[save/s5-saved]]."
         sources: [hokkaido-ludo-283, hokkaido-ludo-294, hokkaido-wiki-guardian, hokkaido-peacock]
       - id: saved-save
-        do: "Save to slot 2 (SAVED)"
+        do: "Save to slot 1 (SAVED)"
         save: s5-saved
       - id: bed
         at: area/47s-room
@@ -477,10 +456,8 @@ runs:
         do: Wrench from the garage, to the spa controls
         text: "Take the [[item/wrench]] from the [[pickup/garage|garage]] and go up to the [[area/maintenance-room]] by the sauna."
         sources: [hokkaido-ludo-330, hokkaido-wiki-sauna]
-      - id: spa-save
-        do: "Save to slot 3 (SPA)"
-        save: s5-spa
       - id: namaste
+        quicksave: true
         at: object/spa-water-supply
         do: Cold water off, sauna up, fire alarm
         earns: [namaste]

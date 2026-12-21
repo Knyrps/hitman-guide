@@ -49,9 +49,6 @@ runs:
       smuggle: null
       notes:
         - "Exactly the written route's loadout (ludo.guide part 342). Any suit of yours counts; the start allows suits since patch 3.150 (wiki)."
-    saves:
-      - { id: pz1-door, name: DOOR, kind: hard, captures: "In [[poi/intensive-care-supervision]] in your suit with the claw hammer and a soda can, nobody infected, nobody has seen you, both targets alive." }
-      - { id: pz1-machine, name: MACHINE, kind: hard, captures: "In the [[poi/waiting-area]] behind the white chair, Owen dead and hidden, the scalpel in your pocket, [[target/klaus-liebleid]] alive." }
     legs:
       - id: hammer
         at: item/claw-hammer
@@ -62,10 +59,8 @@ runs:
         do: Behind the smoking doctors, along the ledge, in at the window
         text: "Sneak to the large rock where two doctors smoke. When they go back inside, follow, go out onto the [[poi/ledge-and-pipe|ledge]], walk to its end and climb down the pipe. Run to the open window, climb in and go through the doors into [[poi/intensive-care-supervision]]."
         sources: [hokkaido-pz-ludo-342]
-      - id: door-save
-        do: "Save to slot 1 (DOOR)"
-        save: pz1-door
       - id: owen
+        quicksave: true
         do: Bio lab man stunned, Owen shot from the door
         earns: [straight-shot]
         text: "[[target/owen-cage|Owen]] and a bio lab man are in [[poi/intensive-care]]; do not walk in while Owen is there. Open the door, turn quickly to the bio lab man and knock him out with the thrown claw hammer. Shoot Owen in the head with the pistol at once. Drag both into the closet of [[poi/intensive-care-supervision]]."
@@ -75,10 +70,8 @@ runs:
         do: Scalpel, lockpick the door, to the ice machine
         text: "Take the [[item/scalpel]] in [[poi/intensive-care]] and pick the lock of its door to the [[poi/waiting-area]] with the [[item/lockpick-mk-iii]]."
         sources: [hokkaido-pz-ludo-342, hokkaido-pz-hitmaps]
-      - id: machine-save
-        do: "Save to slot 2 (MACHINE)"
-        save: pz1-machine
       - id: klaus
+        quicksave: true
         at: object/ice-machine
         do: Ice machine until Klaus comes
         text: "Switch the [[object/ice-machine]] on and crouch behind the white chair. Whoever comes to switch it off, knock out with the thrown hammer and drag into [[poi/intensive-care]]. Repeat until [[target/klaus-liebleid|Klaus]] comes; kill him with the scalpel when he switches it off."
@@ -210,8 +203,7 @@ runs:
       notes:
         - "Exactly the written route's loadout (ludo.guide part 339). The scrambler opens the [[area/directors-office]]; the wire is for [[target/klaus-liebleid]] and the staff in the restrooms; the syringe for the helicopter pilot."
     saves:
-      - { id: pz3-infect, name: INFECT, kind: hard, captures: "Not yet infected, the [[disguise/bodyguard|bodyguard]]'s and Resort Security outfits worn once, the [[area/morgue|morgue]] doctor knocked out by the [[area/morgue|morgue]], at the [[area/helipad|helipad]] ready to walk into the clearing." }
-      - { id: pz3-cured, name: CURED, kind: hard, captures: "Cured, [[challenge/lucky-shot]] and the [[area/morgue|morgue]] table done, dozens of people infected, the [[area/morgue|morgue]] doctor's outfit worn." }
+      - { id: pz3-infect, name: INFECT, kind: checkpoint, captures: "Not yet infected, the [[disguise/bodyguard|bodyguard]]'s and Resort Security outfits worn once, the [[area/morgue|morgue]] doctor knocked out by the [[area/morgue|morgue]], at the [[area/helipad|helipad]] ready to walk into the clearing." }
     legs:
       - id: coin
         at: item/claw-hammer
@@ -243,10 +235,8 @@ runs:
         unverified: "Whether loading a save made while infected keeps the challenge's own clock is not known: the challenge times itself from the moment you are infected. Do not count on a quick save here; if you miss the window, [[challenge/lucky-shot]] needs another infection (load [[save/pz3-infect]])."
         note: "The [[area/morgue|morgue]] table while infected is the first half of [[challenge/patient-47]]; the mission end pays it."
         sources: [hokkaido-pz-ludo-339, hokkaido-pz-wiki-patient47, hokkaido-pz-peacock, hokkaido-pz-hitmaps]
-      - id: cured-save
-        do: "Save to slot 2 (CURED)"
-        save: pz3-cured
       - id: incinerator
+        quicksave: true
         do: Motorcyclist, a bio suit
         text: "In the [[area/morgue]] put on the [[disguise/motorcyclist]] outfit and take it off again. Get the syringe and a [[item/wrench]] from the [[pickup/garage]]. On the ground floor of the hospital take a [[disguise/bio-suit]] from a bio lab person."
         sources: [hokkaido-pz-ludo-339]
