@@ -1,34 +1,41 @@
-# Route for the six open Miami escalations. Nobody has played them for this guide. Built on 2026-12-18.
+# Route for the seven Miami escalations, rewritten on 2026-12-21 for a from-zero player who has played The Finish Line's eight runs
+# (Miami mastery 20, so every start, pickup and loadout slot is open) and A Silver Tongue. Nobody has played them for this guide.
 # Rules: every level's targets, kill conditions and complications were read from the contract files as kept by the Peacock project
-# (folders CRINUM, LAMINUM, AQUATIC, CARDINAL, SWEENEY, MIMICRY; names from Peacock's static/EscalationCodenames.json; complications
-# from static/GameChangerProperties.json). Target names, wording and routes from the Hitman wiki pages of the escalations and
-# ludo.guide parts 410 to 415 (one author, machine-condensed; several parts cut off mid-sentence, noted where it matters).
+# (folders CRINUM, LAMINUM, AQUATIC, CARDINAL, SWEENEY, MIMICRY, CATCHFLY; names from Peacock's static/EscalationCodenames.json;
+# complications from static/GameChangerProperties.json). Target names, wording and routes from the Hitman wiki pages of the
+# escalations and ludo.guide parts 409 to 415 (one author, machine-condensed; several parts cut off mid-sentence, noted where it
+# matters). All seven are part of the base game (contract entitlement LOCATION_MIAMI) and need The Finish Line to be unlocked.
 # What the data adds: The Simmons Concussion fails if a target is killed (only a knock-out with a soda can counts). The Aquatic
 # Retribution fails on any dump into the aquarium that is not one of its targets. The Riviera Restoration fails one second after
 # you are spotted while wearing the Medic outfit (or after starting in it). The Unpalatable Termination's "No Bodies Found" fails
 # two seconds after any body, dead or unconscious, is seen; level 3 fails on any knock-out. The Sweeney Scrupulousness from level 2
 # lets you leave only once every dead and unconscious body is hidden, and a body bagged by the guards fails it.
+# Escalation Track 2 (game data, GLOBAL/_ESCALATION_CHALLENGES.json): every completed level 3 of these seven counts; a from-zero
+# player has one (The Mills Reverie), so the second Miami escalation completes the third (tier 2) and the fifth the sixth (tier 3).
 # Escalations cannot be saved, so there is no save, load or quick save. Kill and move on applies where a level allows it; the
 # levels that forbid kills, knock-outs or found bodies say so in their own status.
 intro: >-
-  Six escalation contracts on the map of The Finish Line, three levels each, one feat of 4,000 XP each (24,000 XP):
+  Seven escalation contracts on the map of The Finish Line, three levels each, one feat of 4,000 XP each (28,000 XP):
   [[challenge/the-riviera-restoration]] ([[disguise/medic|medic]] kills, never spotted), [[challenge/the-simmons-concussion]] (joggers knocked out with
   a soda can), [[challenge/the-aquatic-retribution]] (guards knocked out with a fish and dumped into the [[area/aquarium|aquarium]]),
   [[challenge/the-sweeney-scrupulousness]] ([[disguise/medic|medic]] and amputation knife), [[challenge/the-treasonous-mimicry]] (mechanics in
-  accidents) and [[challenge/the-unpalatable-termination]] (shotgun kills as a [[disguise/food-vendor|food vendor]], the hardest). Each completed escalation
-  is one step on the cross-map Escalation Track 2 tiers (your profile: 4; tier 3 at 6, tier 4 at 9, each unlocking an item).
-  Skipped: The BigMooney Flamboyancy (done in your profile), and the Elusive Targets and the Undying Assignment of this location
-  (time-limited, and the assignment needs a paid pack you do not own).
+  accidents), [[challenge/the-bigmooney-flamboyancy]] (battle axe kills as the [[disguise/mascot|mascot]]) and [[challenge/the-unpalatable-termination]] (shotgun kills as a [[disguise/food-vendor|food vendor]], the hardest). Each completed escalation
+  is one step on the cross-map Escalation Track 2 tiers, which unlock items: with The Mills Reverie from Hawke's Bay, the second
+  one here reaches tier 2 and the fifth tier 3. Play them after The Finish Line and A Silver Tongue. Left out: the Elusive
+  Targets and the Undying Assignment of this location (time-limited, and the assignment is a paid pack).
 rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
-  - "Every level ends at an exit. You choose start and gear again on every level; Miami mastery is 20, so every start, pickup and loadout slot is open."
+  - "Every level ends at an exit. You choose start and gear again on every level; after The Finish Line's runs Miami mastery is 20, so every start, pickup and loadout slot is open."
 runs:
   - id: run-1
     title: "Escalation 1: The Riviera Restoration"
     scope: all
-    status: { kills: ok, seen: "Never be spotted once you wear the [[disguise/medic]] outfit: one second later the level fails (game data).", bodies: "Dump the bodies the steps name; nothing else needs hiding.", cameras: ok, clothes: "[[disguise/medic]] at every target kill", weapon: "any; the steps use the [[item/fiber-wire]] and, on level 3, the [[item/modern-lethal-syringe]]", exit: "[[exit/ambulance]]", alive: none }
-    goal: "From the [[start/medical-area]] as a [[disguise/medic|medic]]: [[target/ernesto-nedina]] garroted behind the [[area/kronstadt-paddock]]; from level 2 [[target/john-petrock]] lured to a dropped pistol and garroted; on level 3 [[target/fishy-joe]] lured into a restroom with the sink and injected. Out in the [[exit/ambulance]]."
+    requires: [{ start: start/medical-area }, { gear: fiber-wire }, { gear: lethal-poison, with: [syringe] }]
+    ruleset: none
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
+    status: { kills: ok, seen: "Never be spotted once you wear the [[disguise/medic]] outfit: one second later the level fails (game data).", bodies: "Dump the bodies the steps name; nothing else needs hiding.", cameras: ok, clothes: "[[disguise/medic]] at every target kill", weapon: "any; the steps use the [[gear/fiber-wire]] and, on level 3, a lethal syringe", exit: "[[exit/ambulance]]", alive: none }
+    goal: "From the [[start/medical-area]] as a [[disguise/medic|medic]]: [[target/ernesto-nedina]] garroted behind the [[area/kronstadt-paddock]]; from level 2 [[target/john-petrock]] lured with a coin and garroted; on level 3 [[target/fishy-joe]] lured into a restroom with the sink and injected. Out in the [[exit/ambulance]]."
     rules:
       - "Level 1: [[target/ernesto-nedina]], any method, in the [[disguise/medic]] outfit. Being spotted as a [[disguise/medic|medic]] fails."
       - "Level 2 adds [[target/john-petrock]] under the same rule."
@@ -36,11 +43,11 @@ runs:
     loadout:
       start: start/medical-area
       suit: "Start disguise: [[disguise/medic]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/fiber-wire, item/modern-lethal-syringe]
-      smuggle: null
+      pistol: gear/silenced-pistol
+      gear: [gear/fiber-wire, item/coin]
+      smuggle: "level 3: a lethal syringe ([[gear/lethal-poison]]) at the [[pickup/stands-toilet]] agency pickup"
       notes:
-        - "The written plan: the wire for level 1, any pistol as a lure for level 2, the lethal syringe for level 3 (ludo.guide part 415)."
+        - "The written plan: the wire for level 1, any pistol as a lure for level 2, the lethal syringe for level 3 (ludo.guide part 415). Your own pistol is never bait, so a coin takes the second gear slot and the syringe goes to the pickup by the stands' restrooms, on the way to [[target/fishy-joe]]."
     legs:
       - id: l1
         at: exit/ambulance
@@ -49,21 +56,35 @@ runs:
         note: "People on the other side of the tarp and a bodyguard upstairs in the paddock may hear you (wiki); the wire is silent."
         sources: [miami-ludo-415, miami-esc-wiki-riviera, miami-esc-peacock]
       - id: l2
+        do: "Level 2: Nedina, then Petrock lured and garroted"
+        text: "As level 1 for [[target/ernesto-nedina|Nedina]]. Then into the storage room of the [[area/kowoon-paddock]]; when [[target/john-petrock|Petrock]] is at the south end of his round, drop your coin by the container at the door to the food stands and step back inside. When he stops for it, garrote him there and dump him in the container."
+        note: "The written plan drops a pistol here (ludo.guide part 415); your own pistol is never bait, and a coin draws people the same way."
+        unverified: "No source lures [[target/john-petrock|Petrock]] with a coin. If he walks past it, throw it nearer to him from the door and take him on his way back."
+        sources: [miami-ludo-415, miami-esc-wiki-riviera]
+      - id: l2-b
         at: exit/ambulance
-        do: "Level 2: Petrock lured to a pistol, garroted"
-        text: "As level 1 for [[target/ernesto-nedina|Nedina]]. Then into the storage room of the [[area/kowoon-paddock]]; when [[target/john-petrock|Petrock]] is at the south end of his round, drop your pistol by the container at the door to the food stands and step back inside. He comes for it: garrote him there and dump him in the container. Pick up your pistol, then north out of the food stands to the [[exit/ambulance]]."
+        do: "Level 2: back to the ambulance"
+        text: "North out of the food stands to the [[exit/ambulance]] and leave."
         sources: [miami-ludo-415, miami-esc-wiki-riviera]
       - id: l3
-        earns: [the-riviera-restoration]
-        at: exit/ambulance
-        do: "Level 3: Fishy Joe drawn by a sink, injected"
-        text: "Before [[target/ernesto-nedina|Nedina]], open the door of the [[poi/medical-tent-storage]] from inside so it is unlocked. Kill [[target/ernesto-nedina|Nedina]] and [[target/john-petrock|Petrock]] as on level 2, going to the back area through the food stands to avoid the new enforcers. Take out the syringe and leave by the South VIP Entrance while the woman who guards it walks away. In the restroom next to [[target/fishy-joe]] turn on the sink and take cover left of the door; when he has turned it off, inject him. Back through the [[poi/medical-tent-storage]] to the [[area/emergency-bay]] and the [[exit/ambulance]]. [[challenge/the-riviera-restoration]] pops at the end screen."
+        do: "Level 3: storage door opened, Nedina and Petrock"
+        text: "Before [[target/ernesto-nedina|Nedina]], open the door of the [[poi/medical-tent-storage]] from inside so it is unlocked. Kill [[target/ernesto-nedina|Nedina]] and [[target/john-petrock|Petrock]] as on level 2, reaching the back area through the food stands (new enforcers). Leave by the South VIP Entrance while its female guard walks away; take the syringe from the [[pickup/stands-toilet]]."
+        unverified: "The written plan carries the syringe from the start; that the pickup lies on the way to [[target/fishy-joe]]'s restroom is read from its HITMAPS pin. If it does not, bring the syringe in the second gear slot instead of the coin and draw [[target/john-petrock|Petrock]] with any small item from the paddock."
         note: "The written plan for this level is complete up to the [[exit/ambulance]] (ludo.guide part 415). The wiki's alternative: shoot [[target/fishy-joe]] through the tarp next to [[target/ernesto-nedina|Nedina]]'s spot, as nobody sees where he stands; hide [[target/ernesto-nedina|Nedina]] behind the boxes first, because someone comes to look at the bullet hole."
+        sources: [miami-ludo-415, miami-esc-wiki-riviera]
+      - id: l3-b
+        at: exit/ambulance
+        do: "Level 3: Fishy Joe at the sink, the ambulance"
+        earns: [the-riviera-restoration]
+        text: "In the restroom next to [[target/fishy-joe]] turn on the sink and take cover left of the door; when he has turned it off, inject him. Back through the [[poi/medical-tent-storage]] to the [[area/emergency-bay]] and the [[exit/ambulance]]. [[challenge/the-riviera-restoration]] pops at the end screen."
         sources: [miami-ludo-415, miami-esc-wiki-riviera]
 
   - id: run-2
     title: "Escalation 2: The Simmons Concussion"
     scope: all
+    requires: [{ start: start/dolphin-fountain }]
+    ruleset: none
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     status: { kills: "Never kill [[target/larry-tracey|Tracey]] or [[target/kate-switzer|Switzer]]: only a knock-out with a soda can counts (game data). Others: ok.", seen: "Level 2 on: never let the [[npc/running-coach]] compromise you.", bodies: "Dump the knocked-out joggers in the container of the [[poi/boat-rental-building]].", cameras: ok, clothes: ok, weapon: "a soda can for the joggers", exit: "[[exit/speedboat]]", alive: "both joggers: knock out, never kill" }
     goal: "From the [[start/dolphin-fountain]]: a soda can, the [[item/speedboat-key]] from the [[poi/boat-rental-building]], [[target/larry-tracey]] lured inside with a coin and knocked out with the can; from level 2 [[target/kate-switzer]] the same way, past the [[npc/running-coach]]; on level 3 the coach made sick first. Out by the [[exit/speedboat]]."
     rules:
@@ -73,16 +94,24 @@ runs:
     loadout:
       start: start/dolphin-fountain
       suit: Any suit
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii, item/coin]
-      smuggle: "level 3: [[item/modern-emetic-syringe]] at the [[pickup/boat-rental-hut]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: "level 3: an emetic syringe ([[gear/emetic-poison]]) at the [[pickup/boat-rental-hut]]"
       notes:
         - "The written plan brings a lockpick and coins from the [[start/dolphin-fountain]] (ludo.guide part 414); level 3 adds the emetic syringe in the pickup of the boat rental building (ludo.guide part 415)."
     legs:
       - id: l1
+        do: "Level 1: a soda can and the keycard"
+        text: "Into the Bayside Center, east into the backstage area of the Expo hall and take a [[item/soda-can]]; take the [[item/kronstadt-bayside-center-keycard]] on the north side and leave by the door to the [[area/aquarium]] while its guards have their backs turned."
+        sources: [miami-ludo-414, miami-esc-wiki-simmons, miami-esc-peacock]
+      - id: l1-b
+        do: "Level 1: speedboat key, coin and baseball in the boat rental"
+        text: "Out through the west maintenance room and the small locker room and run to the south-west corner of the [[poi/boat-rental-building]]. When the man at the water's edge by the door has left, pick the door open, take the [[item/speedboat-key]], lay a coin a little inside in line with the other door, take the [[item/baseball]] and take cover right of the door."
+        sources: [miami-ludo-414, miami-esc-wiki-simmons, miami-esc-peacock]
+      - id: l1-c
         at: exit/speedboat
-        do: "Level 1: Tracey lured into the boat rental building"
-        text: "Into the Bayside Center, east into the backstage area of the Expo hall and take a [[item/soda-can]]; take the [[item/kronstadt-bayside-center-keycard]] on the north side and leave by the door to the [[area/aquarium]] while its guards have their backs turned. Out through the west maintenance room and the small locker room and run to the south-west corner of the [[poi/boat-rental-building]]. When the man at the water's edge by the door has left, pick the door open, take the [[item/speedboat-key]], lay a coin a little inside in line with the other door, take the [[item/baseball]] and take cover right of the door. When the guard on the pier passes the front window, open the door and toss the baseball on the floor: [[target/larry-tracey|Tracey]] sees the coin and comes in. Knock him out with the can, dump him in the container and leave by the [[exit/speedboat]]."
+        do: "Level 1: Tracey knocked out, the speedboat"
+        text: "When the guard on the pier passes the front window, open the door and toss the baseball on the floor: [[target/larry-tracey|Tracey]] sees the coin and comes in. Knock him out with the can, dump him in the container and leave by the [[exit/speedboat]]."
         sources: [miami-ludo-414, miami-esc-wiki-simmons, miami-esc-peacock]
       - id: l2
         at: exit/speedboat
@@ -91,17 +120,28 @@ runs:
         unverified: "Whether a thrown soda can can be picked up and used a second time is not stated; if not, take a second can (HITMAPS pins several, two by the [[area/race-marshal-area]]) or knock her out with the can in your hand. The wiki's other spot: behind the tarp over the stairs to the bridge when she jogs round the [[area/anchor-monument]]."
         sources: [miami-esc-wiki-simmons, miami-ludo-414, miami-hitmaps]
       - id: l3
-        earns: [the-simmons-concussion]
-        at: exit/speedboat
-        do: "Level 3: the coach made sick, then Switzer"
-        text: "As level 2 for [[target/larry-tracey|Tracey]], then lay the coins by the south-west door again. Take the [[item/modern-emetic-syringe]] from the [[pickup/boat-rental-hut]], go out by the other door and stand near the north-west corner of the building. [[target/kate-switzer|Switzer]] and the coach run north past you to the north-west corner of the park: run behind them and, the moment the coach stops, inject him. He runs to the food stands to throw up; [[target/kate-switzer|Switzer]] runs on round the [[area/anchor-monument]] and south past the building. Back to the door: put one coin on the ground just under the doorknob, so that she sees the others when you open the door inwards. When she comes in, close the door, knock her out with the can and dump her. Out by the [[exit/speedboat]]. [[challenge/the-simmons-concussion]] pops at the end screen."
-        note: "The wiki says the coach on this level ignores distractions and must be knocked out before [[target/kate-switzer|Switzer]] if he comes along; its other way: draw [[target/kate-switzer|Switzer]] behind the boxes behind the coach with a thrown item, then knock out [[target/larry-tracey|Tracey]], the coach and [[target/kate-switzer|Switzer]] one after the other and hide all three behind the boxes. Knocking out the coach is allowed (only the joggers must not die); being compromised by him is not."
+        do: "Level 3: Tracey, then the syringe from the pickup"
+        text: "As level 2 for [[target/larry-tracey|Tracey]], then lay the coins by the south-west door again. Take the [[gear/emetic-poison|emetic syringe]] from the [[pickup/boat-rental-hut]], go out by the other door and stand near the north-west corner of the building."
+        note: "Escalation Track 2: with The Mills Reverie this is your third completed escalation, which reaches tier 2 (game data: a dart pistol with sedative darts). The wiki says the coach on this level ignores distractions and must be knocked out before [[target/kate-switzer|Switzer]] if he comes along; its other way: draw [[target/kate-switzer|Switzer]] behind the boxes behind the coach with a thrown item, then knock out [[target/larry-tracey|Tracey]], the coach and [[target/kate-switzer|Switzer]] one after the other and hide all three behind the boxes. Knocking out the coach is allowed (only the joggers must not die); being compromised by him is not."
         unverified: "Only one written plan describes the syringe on the coach (ludo.guide part 415). If he does not stop where you can reach him unseen, use the wiki's way above."
-        sources: [miami-ludo-415, miami-esc-wiki-simmons]
+        sources: [miami-ludo-415, miami-esc-wiki-simmons, miami-esc-peacock-tracks]
+      - id: l3-b
+        do: "Level 3: the coach injected"
+        text: "[[target/kate-switzer|Switzer]] and the coach run north past you to the north-west corner of the park: run behind them and, the moment the coach stops, inject him. He runs to the food stands to throw up; [[target/kate-switzer|Switzer]] runs on round the [[area/anchor-monument]] and south past the building."
+        sources: [miami-ludo-415, miami-esc-wiki-simmons, miami-esc-peacock-tracks]
+      - id: l3-c
+        at: exit/speedboat
+        do: "Level 3: Switzer at the door, the speedboat"
+        earns: [the-simmons-concussion]
+        text: "Back to the door: put one coin on the ground just under the doorknob, so that she sees the others when you open the door inwards. When she comes in, close the door, knock her out with the can and dump her. Out by the [[exit/speedboat]]. [[challenge/the-simmons-concussion]] pops at the end screen."
+        sources: [miami-ludo-415, miami-esc-wiki-simmons, miami-esc-peacock-tracks]
 
   - id: run-3
     title: "Escalation 3: The Aquatic Retribution"
     scope: all
+    requires: [{ start: start/dolphin-fountain }]
+    ruleset: none
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     status: { kills: ok, seen: ok, bodies: "Dump only the targets into the [[area/aquarium|aquarium]]: any other body dumped there fails the level (game data).", cameras: "Level 3: a recording must be deleted within 2 minutes; destroy the recorder in the [[area/parking-garage]].", clothes: "Level 2 on: never change out of your suit (game data).", weapon: "a fish from the tanks for every target", exit: "[[exit/dolphin-statue]]", alive: "every target until the fish has knocked it out" }
     goal: "From the [[start/dolphin-fountain]] in your suit: a fish from a display tank, the two [[area/aquarium]] guards knocked out with it and dumped into a floor [[area/aquarium|aquarium]]; from level 2 [[target/kraig-hevitt]] lured away by a dropped charge and the same; on level 3 the recorder destroyed first. Out by the [[exit/dolphin-statue]] with the fish in hand."
     rules:
@@ -111,36 +151,50 @@ runs:
     loadout:
       start: start/dolphin-fountain
       suit: Any suit
-      pistol: item/krugermeier-2-2
-      gear: [item/remote-breaching-charge, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [gear/breaching-charge, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The silenced pistol breaks a tank and, on level 3, the recorder; the charge is the bait you drop for [[target/kraig-hevitt|Hevitt]] (ludo.guide part 414)."
     legs:
       - id: l1
-        at: exit/dolphin-statue
-        do: "Level 1: the two Aquarium guards by fish"
         marks: ["item/fish#1", "item/fish#2", "item/fish#3"]
-        text: "Into the Bayside Center and into the [[area/aquarium]] by the front door left of the reception. Shoot the glass of tank 6, 7 or 14 while no guard stands in front of it and take the [[item/fish]]. Knock out [[target/antonio-suarez|Suarez]] and [[target/johnny-himenez|Himenez]] with it one at a time, drag each to a floor [[area/aquarium|aquarium]] and dump him in. With the fish in hand, out by the [[exit/dolphin-statue]]."
+        do: "Level 1: two guards by fish into the floor aquarium"
+        text: "Into the Bayside Center and into the [[area/aquarium]] by the front door left of the reception. Shoot the glass of tank 6, 7 or 14 while no guard stands in front of it and take the [[item/fish]]. Knock out [[target/antonio-suarez|Suarez]] and [[target/johnny-himenez|Himenez]] with it one at a time, drag each to a floor [[area/aquarium|aquarium]] and dump him in."
         note: "Being seen by them does not fail the level as long as they do not fire their guns and bring others (wiki)."
         sources: [miami-esc-wiki-aquatic, miami-esc-peacock, miami-hitmaps]
-      - id: l2
+      - id: l1-b
         at: exit/dolphin-statue
-        do: "Level 2: Hevitt lured by the charge, the same"
-        text: "As level 1, in your suit all the way. Then into the backstage area of the Expo hall while [[target/kraig-hevitt|Hevitt]] is away from the [[object/expo-car]]: drop the [[item/remote-breaching-charge]] at the top of the stairs behind the car. Run to the north stairs and wait by the door to the loading bay with the fish out. He finds the charge and carries it to the [[area/parking-garage]] security area by the north stairs: knock him out with the fish there, drag him to the floor [[area/aquarium|aquarium]] and dump him in. Out by the [[exit/dolphin-statue]]."
+        do: "Level 1: out by the dolphin statue, fish in hand"
+        text: "With the fish in hand, out by the [[exit/dolphin-statue]]."
+        sources: [miami-esc-wiki-aquatic, miami-esc-peacock, miami-hitmaps]
+      - id: l2
+        do: "Level 2: the charge dropped for Hevitt"
+        text: "As level 1, in your suit all the way. Then into the backstage area of the Expo hall while [[target/kraig-hevitt|Hevitt]] is away from the [[object/expo-car]]: drop the [[gear/breaching-charge]] at the top of the stairs behind the car. Run to the north stairs and wait by the door to the loading bay with the fish out."
+        sources: [miami-ludo-414, miami-esc-wiki-aquatic]
+      - id: l2-b
+        at: exit/dolphin-statue
+        do: "Level 2: Hevitt knocked out and dumped, the statue"
+        text: "He finds the charge and carries it to the [[area/parking-garage]] security area by the north stairs: knock him out with the fish there, drag him to the floor [[area/aquarium|aquarium]] and dump him in. Out by the [[exit/dolphin-statue]]."
         sources: [miami-ludo-414, miami-esc-wiki-aquatic]
       - id: l3
-        earns: [the-aquatic-retribution]
-        at: exit/dolphin-statue
-        do: "Level 3: the recorder first, then as level 2"
         marks: ["object/destroy-evidence#0"]
-        text: "As level 2, with two changes: let the camera at the west stairs record you instead of shooting it, and after the two guards and the fish go down the north stairs to the door of the [[area/parking-garage]] security area and shoot the [[object/destroy-evidence|recorder]] from there, before you drop the charge for [[target/kraig-hevitt|Hevitt]]. [[challenge/the-aquatic-retribution]] pops at the end screen."
+        do: "Level 3: the recorder shot, then as level 2"
+        text: "As level 2, with two changes: let the camera at the west stairs record you instead of shooting it, and after the two guards and the fish go down the north stairs to the door of the [[area/parking-garage]] security area and shoot the [[object/destroy-evidence|recorder]] from there, before you drop the charge for [[target/kraig-hevitt|Hevitt]]."
+        sources: [miami-ludo-414, miami-ludo-391]
+      - id: l3-b
+        at: exit/dolphin-statue
+        do: "Level 3: out by the dolphin statue"
+        earns: [the-aquatic-retribution]
+        text: "After [[target/kraig-hevitt|Hevitt]] is in the floor [[area/aquarium|aquarium]], keep the fish in hand and leave by the [[exit/dolphin-statue]]. [[challenge/the-aquatic-retribution]] pops at the end screen."
         sources: [miami-ludo-414, miami-ludo-391]
 
   - id: run-4
     title: "Escalation 4: The Sweeney Scrupulousness"
     scope: all
+    requires: [{ start: start/medical-area }]
+    ruleset: none
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     status: { kills: ok, seen: ok, bodies: "From level 2 every dead or unconscious body must be in a container before you can leave; a body the guards bag fails the level (game data).", cameras: ok, clothes: "[[disguise/medic]] at every target kill", weapon: "the [[item/amputation-knife]] for every target", exit: "[[exit/ambulance]]", alive: none }
     goal: "From the [[start/medical-area]] as a [[disguise/medic|medic]]: the [[item/amputation-knife]], a [[disguise/medic|medic]] and then [[target/irene-bronson]] lured into the storage room with a coin and a baseball; from level 2 [[target/jeff-castle]] killed at his bench; on level 3 [[target/tobias-cropper]] from the [[area/race-marshal-area]], with fewer containers. Out in the [[exit/ambulance]]."
     rules:
@@ -150,34 +204,57 @@ runs:
     loadout:
       start: start/medical-area
       suit: "Start disguise: [[disguise/medic]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/coin, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [item/coin, gear/lockpick]
       smuggle: null
       notes:
         - "The written plan: the silenced pistol and coins, a lockpick on level 3 (ludo.guide part 411)."
     legs:
       - id: l1
-        at: exit/ambulance
         marks: [item/amputation-knife]
-        do: "Level 1: Irene lured into the storage room"
-        text: "Take the [[item/amputation-knife]] in the [[poi/treatment-area]] and keep it holstered. In the [[poi/er-storage-room]] go out to the container next to it, take the [[item/baseball]] and shoot the camera there. Back inside, put a coin on the floor in front of the lockers, take cover left of the door to the front, open it and toss the baseball to draw a [[disguise/medic|medic]]. When she goes for the coin, close the door, kill her and dump her in the container outside. Do the same for [[target/irene-bronson|Irene]], with the knife out. Out in the [[exit/ambulance]]."
+        do: "Level 1: the knife and the storage-room trap"
+        text: "Take the [[item/amputation-knife]] in the [[poi/treatment-area]] and keep it holstered. In the [[poi/er-storage-room]] go out to the container next to it, take the [[item/baseball]] and shoot the camera there. Back inside, put a coin on the floor in front of the lockers, take cover left of the door to the front, open it and toss the baseball to draw a [[disguise/medic|medic]]."
+        sources: [miami-ludo-411, miami-esc-wiki-sweeney, miami-esc-peacock]
+      - id: l1-b
+        at: exit/ambulance
+        do: "Level 1: a medic, then Irene, into the container"
+        text: "When she goes for the coin, close the door, kill her and dump her in the container outside. Do the same for [[target/irene-bronson|Irene]], with the knife out. Out in the [[exit/ambulance]]."
         sources: [miami-ludo-411, miami-esc-wiki-sweeney, miami-esc-peacock]
       - id: l2
+        do: "Level 2: the medic north of the building, Castle's round"
+        text: "Take the knife and go out by the nearby door. Kill the [[disguise/medic|medic]] just north of the building and walk close to [[target/jeff-castle|Castle]] so his talk and his round start."
+        sources: [miami-ludo-411, miami-esc-wiki-sweeney]
+      - id: l2-b
+        do: "Level 2: bodies away, the second medic"
+        text: "Drag the [[disguise/medic|medic]] to the container south of the [[exit/ambulance]], shoot the camera, take the baseball and lure the other [[disguise/medic|medic]] into the storage room with a coin as on level 1; into the container outside. Round the building: [[target/jeff-castle|Castle]] sits down on the north side."
+        sources: [miami-ludo-411, miami-esc-wiki-sweeney]
+      - id: l2-c
         at: exit/ambulance
-        do: "Level 2: Castle at his bench, all bodies hidden"
-        text: "Take the knife and go out by the nearby door. Kill the [[disguise/medic|medic]] just north of the building and walk close to [[target/jeff-castle|Castle]] so his talk and his round start. Drag the [[disguise/medic|medic]] to the container south of the [[exit/ambulance]], shoot the camera, take the baseball and lure the other [[disguise/medic|medic]] into the storage room with a coin as on level 1; into the container outside. Round the building: [[target/jeff-castle|Castle]] sits down on the north side. Kill him with the knife and drag him to the container south of the [[exit/ambulance|ambulance]]. Then [[target/irene-bronson|Irene]] with the baseball and the knife as on level 1. Out in the [[exit/ambulance]] once every body is hidden."
+        do: "Level 2: Castle at his bench, Irene, the ambulance"
+        text: "Kill him with the knife and drag him to the container south of the [[exit/ambulance|ambulance]]. Then [[target/irene-bronson|Irene]] with the baseball and the knife as on level 1. Out in the [[exit/ambulance]] once every body is hidden."
         sources: [miami-ludo-411, miami-esc-wiki-sweeney]
       - id: l3
-        earns: [the-sweeney-scrupulousness]
-        at: exit/ambulance
-        do: "Level 3: Cropper drawn to the paddock gate"
-        text: "As level 2, but the container south of the [[exit/ambulance]] is gone: take [[target/jeff-castle|Castle]] and the [[disguise/medic|medic]] north-east to the back of the [[area/hotel]] (a container by the stairs just inside the gate; pick open the other gate). For [[target/tobias-cropper|Cropper]], throw something near the gates to the back of the [[area/kronstadt-paddock]], run round and throw something on the other side to draw him into that area; kill him there with the knife and hide him in a container there, after dealing with the [[disguise/waiter|waiter]] who works there. Out in the [[exit/ambulance]]. [[challenge/the-sweeney-scrupulousness]] pops at the end screen."
+        do: "Level 3: as level 2, bodies to the hotel container"
+        text: "As level 2, but the container south of the [[exit/ambulance]] is gone: take [[target/jeff-castle|Castle]] and the [[disguise/medic|medic]] north-east to the back of the [[area/hotel]] (a container by the stairs just inside the gate; pick open the other gate)."
         unverified: "The written plan cuts off before [[target/tobias-cropper|Cropper]] (ludo.guide part 411); this is the wiki's method. The two sources place him differently (the written plan: a guard in the [[area/race-marshal-area]]; the wiki: an [[disguise/event-security]] guard patrolling in front of the [[area/emergency-bay]]). The wiki's other way: draw him into the [[area/podium-tunnel]] and put him in the crate of the [[poi/podium-corridor]], after hiding the [[disguise/event-crew]] member who mops there."
+        sources: [miami-esc-wiki-sweeney, miami-ludo-411]
+      - id: l3-b
+        do: "Level 3: Cropper drawn behind the Kronstadt Paddock"
+        text: "For [[target/tobias-cropper|Cropper]], throw something near the gates to the back of the [[area/kronstadt-paddock]], run round and throw something on the other side to draw him into that area; kill him there with the knife and hide him in a container there, after dealing with the [[disguise/waiter|waiter]] who works there. Out in the [[exit/ambulance]]."
+        sources: [miami-esc-wiki-sweeney, miami-ludo-411]
+      - id: l3-c
+        at: exit/ambulance
+        do: "Level 3: out in the ambulance"
+        earns: [the-sweeney-scrupulousness]
+        text: "When [[target/tobias-cropper|Cropper]] and every other body are in containers, go back to the [[area/emergency-bay]] and leave in the [[exit/ambulance]]. [[challenge/the-sweeney-scrupulousness]] pops at the end screen."
         sources: [miami-esc-wiki-sweeney, miami-ludo-411]
 
   - id: run-5
     title: "Escalation 5: The Treasonous Mimicry"
     scope: all
+    requires: [{ start: start/kowoon-pit }]
+    ruleset: none
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     status: { kills: ok, seen: ok, bodies: "Hide the people you knock out; the mechanics around must stay calm.", cameras: ok, clothes: "[[disguise/kronstadt-mechanic]] at the moment every target dies", weapon: "a propane flask set off by the charge for [[target/wu-yang|Wu]] and [[target/alonso-villareba|Alonso]]; the car lift for [[target/dexter-drake|Drake]]", exit: "[[exit/ambulance]]", alive: "[[target/wu-yang|Wu]] and [[target/alonso-villareba|Alonso]] until the blast: knock out, never kill" }
     goal: "From the [[start/kowoon-pit]]: [[target/wu-yang]] drawn to the generator and knocked out, dragged to the [[poi/aeon-back-room]] with a propane flask and your charge; from level 2 [[target/alonso-villareba]] dragged next to him; the [[disguise/kronstadt-mechanic]] outfit from the [[area/kronstadt-garage]]; on level 3 [[target/dexter-drake]] under the lifted car of the [[area/thwack-garage]]; the charge set off in the mechanic's outfit. Out in the [[exit/ambulance]] as a [[disguise/medic|medic]]."
     rules:
@@ -188,71 +265,170 @@ runs:
     loadout:
       start: start/kowoon-pit
       suit: "Start disguise: [[disguise/kowoon-mechanic]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/remote-breaching-charge, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [gear/breaching-charge, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "The written plan: the pistol and the [[item/remote-breaching-charge]] from the [[start/kowoon-pit]] (ludo.guide part 410)."
+        - "The written plan: the pistol and the [[gear/breaching-charge]] from the [[start/kowoon-pit]] (ludo.guide part 410)."
     legs:
       - id: l1
-        at: exit/ambulance
         marks: ["object/generator#3"]
-        do: "Level 1: Wu by a flask and the charge"
-        text: "Switch off the [[object/generator]] of the [[area/kowoon-garage]] and stand near [[target/wu-yang|Wu]]. When he goes behind the wall, take the [[item/propane-flask]], go the other way through the door and get behind him. When he turns the generator back on, knock him out and drag him into the [[poi/aeon-back-room]]. Put the flask a few steps from him and the charge next to it. Through the door to the north central stairs (watch the camera's laser grid; shoot the camera from the corner) down to the [[area/locker-room]] for the [[item/pit-building-keycard]] and back up. In the [[area/kronstadt-garage]] switch off its generator, knock out the mechanic who comes, dump him in the container and put on his [[disguise/kronstadt-mechanic]] outfit. Set off the charge: [[target/wu-yang|Wu]] dies in the flask's blast. Put on the [[disguise/medic]] outfit in the storage room of the [[area/emergency-bay]] next door and leave in the [[exit/ambulance]]."
+        do: "Level 1: Wu by the generator, flask and charge set"
+        text: "Switch off the [[object/generator]] of the [[area/kowoon-garage]] and stand near [[target/wu-yang|Wu]]. When he goes behind the wall, take the [[item/propane-flask]], go the other way through the door and get behind him. When he turns the generator back on, knock him out and drag him into the [[poi/aeon-back-room]]. Put the flask a few steps from him and the charge next to it."
         unverified: "The written plan for level 1 stops after the keycard (ludo.guide part 410); the rest follows its levels 2 and 3 (part 411) and the wiki, which says the [[area/kronstadt-garage]] connects to the back room of the [[area/emergency-bay]]."
+        sources: [miami-ludo-410, miami-ludo-411, miami-esc-wiki-mimicry, miami-esc-peacock]
+      - id: l1-b
+        do: "Level 1: keycard and a Kronstadt mechanic's outfit"
+        text: "Through the door to the north central stairs (watch the camera's laser grid; shoot the camera from the corner) down to the [[area/locker-room]] for the [[item/pit-building-keycard]] and back up. In the [[area/kronstadt-garage]] switch off its generator, knock out the mechanic who comes, dump him in the container and put on his [[disguise/kronstadt-mechanic]] outfit."
+        sources: [miami-ludo-410, miami-ludo-411, miami-esc-wiki-mimicry, miami-esc-peacock]
+      - id: l1-c
+        at: exit/ambulance
+        do: "Level 1: the blast, out as a medic"
+        text: "Set off the charge: [[target/wu-yang|Wu]] dies in the flask's blast. Put on the [[disguise/medic]] outfit in the storage room of the [[area/emergency-bay]] next door and leave in the [[exit/ambulance]]."
         sources: [miami-ludo-410, miami-ludo-411, miami-esc-wiki-mimicry, miami-esc-peacock]
       - id: l2
         at: exit/ambulance
         do: "Level 2: Alonso dragged next to Wu"
         text: "As level 1, but before you set the charge, knock out [[target/alonso-villareba|Alonso]], the lone mechanic of the [[area/aeon-garage]], and drag him next to [[target/wu-yang|Wu]]. One blast kills both. Out as on level 1."
-        note: "Game data: [[target/alonso-villareba|Alonso]] must die in an explosion accident; the flask's blast is one (ludo.guide part 411; wiki)."
+        note: "Game data: [[target/alonso-villareba|Alonso]] must die in an explosion accident. The written plan and the wiki kill him with the flask's blast (ludo.guide part 411)."
+        unverified: "Whether the game files a flask set off by your own breaching charge as an accident or as the charge's explosion is not stated; only one written plan does it. If the level does not count him, shoot the flask instead of using the charge, from where nobody sees you."
         sources: [miami-ludo-411, miami-esc-wiki-mimicry]
       - id: l3
-        earns: [the-treasonous-mimicry]
-        at: exit/ambulance
         marks: ["object/car-lift#1"]
+        do: "Level 3: set-up, down to the Thwack Garage"
+        text: "Set up [[target/wu-yang|Wu]] and [[target/alonso-villareba|Alonso]] as on level 2 and get the [[disguise/kronstadt-mechanic]] outfit. Go south, down and through the [[area/locker-room]] into the [[area/thwack-garage]]."
+        note: "Escalation Track 2: your sixth completed escalation, which reaches tier 3 (game data: a remote concussion device)."
+        sources: [miami-ludo-411, miami-esc-wiki-mimicry, miami-esc-peacock-tracks]
+      - id: l3-b
         do: "Level 3: Drake under the car lift"
-        text: "Set up [[target/wu-yang|Wu]] and [[target/alonso-villareba|Alonso]] as on level 2 and get the [[disguise/kronstadt-mechanic]] outfit. Go south, down and through the [[area/locker-room]] into the [[area/thwack-garage]]. Sneak to the other side of the wall near [[target/dexter-drake|Drake]], take the [[item/wrench]], go back to the doorway and toss it to draw the mechanic who stands at the lift button. Knock him out from behind with a [[item/hammer]] and hide him in the closet. Press the [[object/car-lift]] button: the car falls on [[target/dexter-drake|Drake]]. Back to the [[area/kronstadt-garage]] side, set off the charge, put on the [[disguise/medic]] outfit and leave in the [[exit/ambulance]]. [[challenge/the-treasonous-mimicry]] pops at the end screen."
-        sources: [miami-ludo-411, miami-esc-wiki-mimicry]
+        text: "Sneak to the other side of the wall near [[target/dexter-drake|Drake]], take the [[item/wrench]], go back to the doorway and toss it to draw the mechanic who stands at the lift button. Knock him out from behind with a [[item/hammer]] and hide him in the closet. Press the [[object/car-lift]] button: the car falls on [[target/dexter-drake|Drake]]."
+        sources: [miami-ludo-411, miami-esc-wiki-mimicry, miami-esc-peacock-tracks]
+      - id: l3-c
+        at: exit/ambulance
+        do: "Level 3: the blast, out as a medic"
+        earns: [the-treasonous-mimicry]
+        text: "Back to the [[area/kronstadt-garage]] side, set off the charge, put on the [[disguise/medic]] outfit and leave in the [[exit/ambulance]]. [[challenge/the-treasonous-mimicry]] pops at the end screen."
+        sources: [miami-ludo-411, miami-esc-wiki-mimicry, miami-esc-peacock-tracks]
 
   - id: run-6
-    title: "Escalation 6: The Unpalatable Termination"
+    title: "Escalation 6: The BigMooney Flamboyancy"
     scope: all
-    status: { kills: "Targets only with a non-silenced shotgun; others: ok on level 1, and nobody may be knocked out on level 3 (game data).", seen: ok, bodies: "From level 2 any body seen, dead or unconscious, fails the level two seconds later (game data): every body into a container at once.", cameras: ok, clothes: "From level 2 never change out of the [[disguise/food-vendor]] outfit (game data).", weapon: "the [[item/sawed-off-bartoli-12g]] for every target", exit: "[[exit/main-entrance]]", alive: none }
-    goal: "From the [[start/food-stand]] as a [[disguise/food-vendor|food vendor]] with the concealable [[item/sawed-off-bartoli-12g]]: [[target/benjamin-smith]] by the bin at the portable toilets and [[target/dennis-delaney]] in the back room of his stand; from level 2 [[target/kanye-belmonte]] drawn into the [[poi/control-room-lounge]]; on level 3 [[target/richard-nimeth]] made sick and drawn to a dropped pistol, without knocking out anyone. Out by the [[exit/main-entrance]]."
+    ruleset: none
+    requires: [{ start: start/stands }, { gear: lockpick }, { gear: breaching-charge }]
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
+    status: { kills: ok, seen: ok, bodies: "Hide the guards you knock out; the top floor must stay calm.", cameras: ok, clothes: "[[disguise/mascot]] from the start to the exit: any change fails (game data)", weapon: "the [[item/battle-axe]] for [[target/levi-akerman|Akerman]] and [[target/gustav-gerber|Gerber]]; an explosion for [[target/antoine-mack|Mack]]", exit: "[[exit/helicopter]]", alive: "every target until its own kill; on level 3 all three die within 30 seconds of the first" }
+    goal: "From the [[start/stands]] in the [[disguise/mascot]] outfit, which you may never take off: up the pipe to the top floor of the Bayside Center, the [[item/battle-axe]] from the gym of the [[area/roof-garden]], [[target/levi-akerman]] killed with it; from level 2 [[target/antoine-mack]] blown up in a restroom and [[target/gustav-gerber]] drawn to a fusebox and axed; on level 3 all three knocked out first and killed within 30 seconds. Out by the helipad."
+    rules:
+      - "Level 1: [[target/levi-akerman]] with the [[item/battle-axe]], as the [[disguise/mascot]]. Keep [[disguise/mascot|Mascot]]: once you wear it, any outfit change fails the level."
+      - "Level 2 adds [[target/antoine-mack]] (an explosion or an unsilenced shotgun, as the [[disguise/mascot|mascot]]) and [[target/gustav-gerber]] (the battle axe, as the [[disguise/mascot|mascot]])."
+      - "Level 3 adds Rapid Elimination Streak: after the first target dies the next must die within 30 seconds, until all three are dead. Knock all three out first, then kill them one after the other."
+      - "The top floor is trespassing for the [[disguise/mascot|mascot]]: keep out of sight of the guards there (wiki)."
+    loadout:
+      start: start/stands
+      suit: "Start disguise: [[disguise/mascot]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/breaching-charge]
+      smuggle: null
+      notes:
+        - "The written plan brings a lockpick and, from level 2, a remote breaching charge from the [[start/stands]] (ludo.guide parts 409, 410). The lockpick opens the gate to the helipad (wiki); the charge is the explosion for [[target/antoine-mack|Mack]]."
+    legs:
+      - id: l1
+        at: item/battle-axe
+        do: "Level 1: Akerman axed by the planter"
+        text: "Rules of level 1: [[target/levi-akerman]] with the battle axe, as the [[disguise/mascot]], never changing. Take a [[item/wrench]] behind the merchandise booths and a [[item/screwdriver]] in the [[poi/se-maintenance-room]]; out of its open window, up the pipe, through the storeroom and restroom window into the gym for the [[item/battle-axe]]. Behind the large planter near him, drop the axe."
+        sources: [miami-ludo-409, miami-esc-wiki-bigmooney, miami-hitmaps]
+      - id: l1-kill
+        at: exit/helicopter
+        do: "Level 1: the guard lured away, Akerman, the helipad"
+        text: "When the two guards there have talked and split up, toss the screwdriver behind the dividing wall by the short stairs to the west so one walks out of view; knock him out and hide him. Knock out [[target/levi-akerman|Akerman]] and kill him with a thrown axe. Pick the gate to the helipad and leave by the [[exit/helicopter]]."
+        note: "The written plan breaks off at the screwdriver (ludo.guide part 409); the rest is the wiki's way: knock out the guards, hide them in the room at the top of the private stairs, then the axe; the helipad gate is locked."
+        unverified: "A guard sits by the helipad and goes inside after a while (wiki); wait for that before you pick the gate."
+        sources: [miami-ludo-409, miami-esc-wiki-bigmooney]
+      - id: l2
+        do: "Level 2: Akerman axed, the patrol guard"
+        text: "As level 1, but knock out [[target/levi-akerman|Akerman]] and leave him behind the planter. Turn on the sink of the [[poi/west-maintenance-room]] and hide in its container; when the patrol guard turns it off, knock him out from behind. Back to [[target/levi-akerman|Akerman]]: kill him with a thrown axe and pick it up."
+        sources: [miami-ludo-410, miami-esc-wiki-bigmooney]
+      - id: l2-mack
+        do: "Level 2: Mack blown up in the restroom"
+        text: "Climb in through the window of the restroom of the [[area/assistant-office]], drop the axe, turn on the sink and hide in the toilet. When [[target/antoine-mack|Mack]] has turned it off, knock him out with a thrown wrench, drop the charge on him and set it off. Pick the axe up again."
+        unverified: "Robert Knox and two guards visit [[target/antoine-mack|Mack]]'s office now and then (ludo.guide part 410): wait until they have gone before you move on."
+        sources: [miami-ludo-410, miami-esc-wiki-bigmooney]
+      - id: l2-b
+        at: exit/helicopter
+        do: "Level 2: Gerber at the fusebox, the helipad"
+        text: "Through the server room to the North Storage Room: switch off its fusebox and take cover right of the door. Grab the researcher who comes and hide him on the balcony; grab [[target/gustav-gerber|Gerber]] when he comes, switch the fusebox on and kill him with a thrown axe. Back to the gym, knock out the patrol guard as on level 1 and leave by the [[exit/helicopter]]."
+        note: "Order as in the written plan (ludo.guide part 410): [[target/antoine-mack|Mack]] before [[target/gustav-gerber|Gerber]]. [[target/gustav-gerber|Gerber]]'s kill is the third objective: without it the exit stays shut (game data)."
+        sources: [miami-ludo-410, miami-esc-wiki-bigmooney, miami-esc-peacock]
+      - id: l3
+        do: "Level 3: all three knocked out first"
+        text: "As level 2, but kill nobody yet: carry the axe along, knock out [[target/levi-akerman|Akerman]], the guard, [[target/antoine-mack|Mack]] (charge dropped on him) and [[target/gustav-gerber|Gerber]] at the fusebox. When the corridor guard walks away, throw the axe at [[target/gustav-gerber|Gerber]], run to [[target/levi-akerman|Akerman]] and throw it again, then set off the charge."
+        note: "Thirty seconds from the first kill to the last (wiki; ludo.guide part 410). The feat is awarded when the level ends at the exit."
+        unverified: "One written plan, machine-condensed. If the axe cannot be picked up again in time, knock out [[target/levi-akerman|Akerman]] next to [[target/gustav-gerber|Gerber]] first."
+        sources: [miami-ludo-410, miami-esc-wiki-bigmooney, miami-esc-peacock, miami-esc-peacock-tracks]
+      - id: l3-b
+        at: exit/helicopter
+        do: "Level 3: out by the helipad"
+        earns: [the-bigmooney-flamboyancy]
+        text: "When all three are dead, knock out the patrol guard by the gym as on level 1, pick the gate to the helipad and leave by the [[exit/helicopter]]. [[challenge/the-bigmooney-flamboyancy]] pops at the end screen."
+        sources: [miami-ludo-410, miami-esc-wiki-bigmooney, miami-esc-peacock, miami-esc-peacock-tracks]
+
+  - id: run-7
+    title: "Escalation 7: The Unpalatable Termination"
+    scope: all
+    ruleset: none
+    requires: [{ start: start/food-stand }, { mastery: 15 }, { gear: shotgun, with: [unsilenced] }, { gear: emetic-poison, with: [syringe] }]
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
+    status: { kills: "Targets only with a non-silenced shotgun; others: ok on level 1, and nobody may be knocked out on level 3 (game data).", seen: ok, bodies: "From level 2 any body seen, dead or unconscious, fails the level two seconds later (game data): every body into a container at once.", cameras: ok, clothes: "From level 2 never change out of the [[disguise/food-vendor]] outfit (game data).", weapon: "an unsilenced shotgun for every target", exit: "[[exit/main-entrance]]", alive: none }
+    goal: "From the [[start/food-stand]] as a [[disguise/food-vendor|food vendor]], your unsilenced shotgun in a briefcase at the [[pickup/kronstadt-storage-area]]: [[target/benjamin-smith]] by the bin at the portable toilets and [[target/dennis-delaney]] in the back room of his stand; from level 2 [[target/kanye-belmonte]] drawn into the [[poi/control-room-lounge]]; on level 3 [[target/richard-nimeth]] made sick and drawn to a dropped pistol, without knocking out anyone. Out by the [[exit/main-entrance]]."
     rules:
       - "Level 1: [[target/benjamin-smith]] and [[target/dennis-delaney]] with a non-silenced shotgun in the [[disguise/food-vendor]] outfit."
       - "Level 2 adds [[target/kanye-belmonte]], Sticky Disguise (once in the [[disguise/food-vendor|food vendor]] outfit you may not change) and No Bodies Found."
       - "Level 3 adds [[target/richard-nimeth]] and No Pacifications: knocking out or subduing anyone fails."
-      - "Every shotgun shot is loud. Shoot only in closed rooms or out of view, and dump the body at once."
+      - "Every shotgun shot is loud. Shoot only in closed rooms or out of view, dump the body at once, and carry the shotgun in its closed briefcase between the kills."
     loadout:
       start: start/food-stand
       suit: "Start disguise: [[disguise/food-vendor]]"
-      pistol: item/sawed-off-bartoli-12g
-      gear: [item/lockpick-mk-iii, item/modern-emetic-syringe]
-      smuggle: "[[item/krugermeier-2-2]] at the [[pickup/thwack-paddock]] (level 3: the pistol to drop as bait)"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/emetic-poison]
+      smuggle: "An unsilenced [[gear/shotgun]] (the Enram HV CM from Marrakesh) at the [[pickup/kronstadt-storage-area]], in its briefcase"
       notes:
-        - "The wiki names the Sawed-Off Bartoli 12G as the concealable non-silenced shotgun for this escalation; it fills the concealed-weapon slot, so no briefcase and no smuggled shotgun are needed (the written plan smuggles a shotgun and carries it in a briefcase, ludo.guide parts 412, 413). The emetic syringe and a pistol to drop are for level 3 (ludo.guide part 413)."
+        - "The written plan smuggles a non-silenced shotgun to the [[pickup/kronstadt-storage-area]] and carries it in a briefcase (ludo.guide part 412). The lockpick opens the back room of the stand; the emetic syringe is for level 3 (ludo.guide part 413). A disguise start brings no briefcase of its own: the pickup's case is the one you carry."
     legs:
       - id: l1
+        marks: ["object/fusebox#7", pickup/kronstadt-storage-area]
+        do: "Level 1: Smith at the bin"
+        text: "Take the briefcase from the [[pickup/kronstadt-storage-area]]. At the portable toilets take the shotgun out and toss the empty briefcase by the bin behind [[target/benjamin-smith|Smith]]. When he comes to look, out of view, shoot him, take his [[item/event-area-key]] and dump him in the bin. Pick up the case and pack the shotgun."
+        note: "The written plan draws him with the thrown briefcase and knocks him out first to take his key (ludo.guide part 412); on this level you may kill him straight away."
+        unverified: "The written plan does not say where you stand when you toss the case. If he does not come, toss it again closer to him."
+        variants:
+          - requires: [{item: item/sawed-off-bartoli-12g}]
+            do: "Level 1: the same with your concealable shotgun"
+            text: "Bring the [[item/sawed-off-bartoli-12g]] in the concealed-weapon slot and skip the pickup: it is a non-silenced shotgun you can carry hidden."
+        sources: [miami-ludo-412, miami-esc-wiki-unpalatable, miami-esc-peacock, miami-hitmaps]
+      - id: l1-b
         at: exit/main-entrance
-        marks: ["object/fusebox#7"]
-        do: "Level 1: Smith at the bin, Delaney in his back room"
-        text: "To the portable toilets: draw [[target/benjamin-smith|Smith]] to the bin next to him, out of public view, shoot him with the shotgun, take his [[item/event-area-key]] and dump him in the bin. To [[target/dennis-delaney|Delaney]]'s food stand: open its back room with the key, switch off the [[object/fusebox]] and wait inside; when he comes to look, shoot him and put him in the crate. Out by the [[exit/main-entrance]]."
-        note: "The written plan knocks [[target/benjamin-smith|Smith]] out first to take his key (ludo.guide part 412); on this level you may kill him straight away."
-        unverified: "How to draw Smith to the bin is not described beyond 'lure him' (wiki); the written plan tosses a briefcase. HITMAPS pins a fusebox for food vendors by the stands; which stand is [[target/dennis-delaney|Delaney]]'s is not stated."
+        do: "Level 1: Delaney in his back room"
+        text: "At [[target/dennis-delaney|Delaney]]'s stand open the back room, switch off the [[object/fusebox]] and wait inside: shoot him when he comes and put him in the crate. Out by the [[exit/main-entrance]]."
         sources: [miami-ludo-412, miami-esc-wiki-unpalatable, miami-esc-peacock, miami-hitmaps]
       - id: l2
+        do: "Level 2: Smith, then into the Control Room"
+        text: "As level 1, never leaving the [[disguise/food-vendor|food vendor]] outfit, dumping each body at once. After [[target/benjamin-smith|Smith]], up a central back stairwell of the stands and through the door his key opens into the [[area/control-room]]."
+        note: "You are trespassing in the [[area/control-room]]; do not let him or the other coordinator turn round. Kill and dump the guard there if he gets in the way."
+        sources: [miami-ludo-412, miami-ludo-413, miami-esc-wiki-unpalatable]
+      - id: l2-b
         at: exit/main-entrance
-        do: "Level 2: Belmonte drawn into the lounge"
-        text: "As level 1, never leaving the [[disguise/food-vendor|food vendor]] outfit and dumping each body at once. After [[target/benjamin-smith|Smith]], up one of the central back stairwells of the stands and through the door the [[item/event-area-key]] opens into the [[area/control-room]] (you are trespassing there; do not let him or the other coordinator turn round). In the [[poi/control-room-lounge]] behind it switch off the fusebox and hide in the corner by the container; when [[target/kanye-belmonte|Belmonte]] comes to the fusebox, shoot him and dump him in the container. Kill and dump the guard there if he gets in the way. Then [[target/dennis-delaney|Delaney]] as on level 1, and out by the [[exit/main-entrance]]."
+        do: "Level 2: Belmonte in the lounge, Delaney"
+        text: "In the [[poi/control-room-lounge]] switch off the fusebox and wait by the container; shoot [[target/kanye-belmonte|Belmonte]] when he comes and dump him. Then [[target/dennis-delaney|Delaney]]; out by the [[exit/main-entrance]]."
         sources: [miami-ludo-412, miami-ludo-413, miami-esc-wiki-unpalatable]
       - id: l3
-        earns: [the-unpalatable-termination]
+        do: "Level 3: Smith shot, Nimeth injected"
+        text: "No knock-outs now. Kill [[target/benjamin-smith|Smith]] at the bin and take his key and pistol. At the press level take the [[item/screwdriver]] lying near him and toss it towards the north door to draw [[target/richard-nimeth|Nimeth]] and inject the emetic from behind: he goes to the portable toilets."
+        note: "Shoot the camera by the portable toilets only once [[target/richard-nimeth|Nimeth]] has passed it, or it draws him and he stops being sick (ludo.guide part 413)."
+        unverified: "The most fragile level: the written plan warns that updates may have changed these routines, and it also has the patrolling guard of the press level carry off a dropped pistol first (ludo.guide part 413), which this guide leaves out because your own pistol is never bait. If the guard is in the way, wait for his round to take him off. The wiki's alternative: [[target/richard-nimeth|Nimeth]] may come to look when you shoot [[target/benjamin-smith|Smith]]."
+        sources: [miami-ludo-413, miami-esc-wiki-unpalatable, miami-esc-peacock-tracks]
+      - id: l3-b
         at: exit/main-entrance
-        do: "Level 3: Nimeth made sick, drawn to a pistol"
-        text: "No knock-outs at all now. Take the [[item/krugermeier-2-2]] from the [[pickup/thwack-paddock]]. Kill [[target/benjamin-smith|Smith]] at the bin and take his key and his pistol. At the press level, put that pistol at the south end of the patrolling guard's round: he picks it up and carries it off. Meanwhile toss a [[item/screwdriver]] towards the north door to draw [[target/richard-nimeth|Nimeth]] from his post and inject him with the emetic syringe from behind: he goes down to the portable toilets to throw up. Put your pistol a few steps south of the south-west corner of [[target/benjamin-smith|Smith]]'s bin, wait by the open toilet opposite, and when [[target/richard-nimeth|Nimeth]] turns back after throwing up, toss something to draw him to the pistol: shoot him as he picks it up and dump him in the bin. Then [[target/kanye-belmonte|Belmonte]] and [[target/dennis-delaney|Delaney]] as on level 2. Out by the [[exit/main-entrance]]. [[challenge/the-unpalatable-termination]] pops at the end screen."
-        note: "Shoot the camera by the portable toilets only once [[target/richard-nimeth|Nimeth]] has passed it: shot too early, it draws him and he stops being sick (ludo.guide part 413)."
-        unverified: "The most fragile level: the written plan warns that game updates may have changed these routines (ludo.guide part 413). The wiki's alternative: [[target/richard-nimeth|Nimeth]] may come to look when you shoot [[target/benjamin-smith|Smith]], and can then be drawn to the same bin."
-        sources: [miami-ludo-413, miami-esc-wiki-unpalatable]
+        do: "Level 3: Nimeth at Smith's pistol"
+        earns: [the-unpalatable-termination]
+        text: "Lay [[target/benjamin-smith|Smith]]'s pistol a few steps south of the bin; wait by the open portable toilet opposite. When [[target/richard-nimeth|Nimeth]] has thrown up, toss the briefcase at the toilet and take it back: he goes for the pistol. Shoot him, bin him, then [[target/kanye-belmonte|Belmonte]] and [[target/dennis-delaney|Delaney]] as on level 2. Out by the [[exit/main-entrance]]."
+        sources: [miami-ludo-413, miami-esc-wiki-unpalatable, miami-esc-peacock-tracks]
