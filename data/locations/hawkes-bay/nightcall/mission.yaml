@@ -3,8 +3,16 @@ mission: Nightcall
 kind: story
 wiki: Nightcall
 hitmaps: { game: hitman2, location: hawkes-bay, mission: nightcall, variant: Professional }
-# Hawke's Bay has only five mastery levels (game data: _HAWKESBAY_MASTERY.json MaxLevel 5; the Hitman wiki mastery table on
-# the Nightcall page ends at level 5). The synced profile of 2026-12-18 has 5 of 5 (24,000 XP), so mastery is complete, every
-# start (Boat, Beach, Office) and both smuggle points (Garbage Container stash, Beach Shack pickup) are open, and the mastery
-# list is not tracked here.
-mastery: []
+# Hawke's Bay has only five mastery levels, 6,000 XP each (game data: _HAWKESBAY_MASTERY.json MaxLevel 5, Peacock's default
+# 6,000 XP per level; the wiki's mastery table on the Nightcall page ends at level 5 as well). What each level unlocks (both
+# sources agree): 1 the Boat start, 2 the Garbage Container stash and the ICA Proximity Explosive Mk II, 3 the Beach start,
+# 4 the Beach Shack agency pickup, 5 the Office start, the Flash Grenade and the Tanto. Nightcall needs no access unlock: it
+# is the first mission of the HITMAN 2 campaign (game data: no required unlockable; it drops access to Miami).
+mastery:
+  - { level: 2, ref: pickup/garbage-container }
+  - { level: 2, ref: unlock/ica-proximity-explosive-mk-ii }
+  - { level: 3, ref: start/beach }
+  - { level: 4, ref: pickup/beach-shack }
+  - { level: 5, ref: start/office }
+  - { level: 5, ref: unlock/flash-grenade }
+  - { level: 5, ref: unlock/tanto }

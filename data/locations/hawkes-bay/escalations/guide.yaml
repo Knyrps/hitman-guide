@@ -1,76 +1,188 @@
-# Route for the open feats of The Mills Reverie. Nobody has played it for this guide. Built on 2026-12-18.
+# Route for The Mills Reverie, rewritten on 2026-12-21 for a new player who plays it after the Nightcall guide (Hawke's Bay
+# mastery 5 by then, nothing done in the escalation). Nobody has played it for this guide.
 # Rules: every level's objectives read from the contract files as kept by the Peacock project (HAWKESBAY/ESCALATION/MILLS, codename
-# Opuntia; name from Peacock's static/EscalationCodenames.json), the feats from the challenge definitions. Wording and routes from the
-# Hitman wiki pages (The Mills Reverie, The Sandman, A Nightmare in Hawke's Bay, Spooky Bat, Bat Shuriken, Escalation Contracts),
-# ludo.guide part 362 (levels 1 to 3, one author, machine-condensed) and two Hitman Forum posts (the feats' release notes, and a
-# player who got The Sandman "in like 5 minutes" without finishing the level silently).
+# Opuntia; name from Peacock's static/EscalationCodenames.json), the feats from the challenge definitions. Wording and routes from
+# the Hitman wiki pages (The Mills Reverie with walkthroughs for all three levels, The Sandman, A Nightmare in Hawke's Bay, Spooky
+# Bat, Bat Shuriken, Escalation Contracts), ludo.guide part 362 (levels 1 to 3, one author, machine-condensed) and two Hitman
+# Forum posts (the feats' release notes, and a player who got The Sandman "in like 5 minutes").
 # Planning notes:
-# - The escalation is complete in the profile (level 3 done). A completed escalation cannot jump to a level, but it can be reset to
-#   level 1 from the menu (wiki, Escalation Contracts). Both feats count in any level (game data: bound to the group contract), and
-#   level 1 asks least: knock out Orson with the Spooky Bat, which lies by the start, and walk into a closet.
-# - Order inside the one playthrough: The Sandman fails at once on ANY kill of a non-target (game data), so its five bat knock-outs
-#   come first; A Nightmare in Hawke's Bay needs five Bat Shuriken kills and fails at once on being spotted, so it comes second.
-#   Orson last: he vanishes when knocked out, and the level then only wants an exit.
-# - Level 1 forbids nothing but harming Orson otherwise (game data: any other knock-out or his death fails), so kills of guards are
-#   free once The Sandman has popped.
-# - Escalations cannot be saved, so there is no save, load or quick save.
+# - Level objectives (game data): every level, knock out Orson with the Spooky Bat (any other knock-out of him, or his death,
+#   fails); level 2 adds Orson pushed off the roof and Orson at the Circle of Weeping Angels; level 3 adds all 24 guards down
+#   (knocked out or dead) and Orson brought into the closet. Every level ends at a closet.
+# - The play feat pops as level 1 starts; the completion feat (Bat Shuriken) when level 3 ends.
+# - The Sandman (five guards knocked out with the Spooky Bat, unseen, no kill of anyone, no murdered body seen) counts on any
+#   level; level 1 is the quietest, so it is done there, before Orson.
+# - A Nightmare in Hawke's Bay needs the Bat Shuriken, which only the completed escalation gives: it is a second run, level 1
+#   played again after resetting the escalation (wiki: a completed escalation can only be reset to level 1).
+# - Escalations cannot be saved (game data: EnableSaving false), so there is no save, load or quick save.
 intro: >-
-  One escalation on this location, [[challenge/the-mills-reverie]], already complete in your profile; its two Halloween feats are
-  still open: [[challenge/the-sandman]] (five guards knocked out with the [[item/spooky-bat]], unseen, before anyone is killed;
-  reward [[unlock/the-sandman-suit]]) and [[challenge/a-nightmare-in-hawkes-bay]] (five guards killed with the
-  [[item/bat-shuriken]], unseen; reward [[unlock/the-jack-o-lantern-suit]]). 8,000 XP in one playthrough of level 1. Skipped: The
-  Selena Snarl, which your profile lists with an open feat but which exists only on the Peacock server (the official game has no
-  such escalation).
+  One escalation on this location, three levels, 12,000 XP and three unlocks, played after Nightcall. You are a headless
+  pumpkin monster in [[target/orson-mills]]'s nightmare: there is no outfit to put on and every guard treats you as an
+  intruder everywhere, so the tall grass is your cover. Escalation 1 plays levels 1 to 3: [[challenge/the-mills-reverie-play]]
+  as it starts, [[challenge/the-sandman]] with five guards on level 1, and [[challenge/the-mills-reverie]] at the end of level
+  3, which gives the [[unlock/bat-shuriken]]. Escalation 2 resets the contract and plays level 1 again with it for
+  [[challenge/a-nightmare-in-hawkes-bay]]. Skipped: The Selena Snarl, which exists only on the Peacock server.
 rules:
-  - "No saving. A broken rule fails the level or the feat on the spot; a failed feat needs a new playthrough from the planning screen."
-  - "Reset the escalation to level 1 from its menu first: a completed escalation cannot pick a level, only go back to level 1 (wiki)."
-  - "You play a headless pumpkin monster, not 47: there is no outfit to put on, and every guard treats you as an intruder everywhere (wiki). Tall grass is your cover."
+  - "No saving. A broken rule fails the level or the feat on the spot; a failed feat needs a new start of the level from the planning screen."
+  - "A passed level is gone: the game offers the next one only. Once all three are done the escalation can only be reset to level 1 (wiki)."
+  - "You play a monster, not 47: there is no outfit to put on, and every guard treats you as an intruder everywhere (wiki). The planning screen works as usual."
+  - "[[target/orson-mills]] may only ever be knocked out with the [[item/spooky-bat]] (the first time on each level), and he must not die (game data)."
+blocks: true
 runs:
   - id: run-1
-    title: "Escalation 1: The Mills Reverie, level 1 (the two Halloween feats)"
+    title: "Escalation 1: The Mills Reverie"
     scope: unlocks
-    status: { kills: "None until [[challenge/the-sandman]] has popped: any kill fails it. After that, only guards, and only with the [[item/bat-shuriken]].", seen: "no", bodies: "Drag each guard you knock out into tall grass before the next one (the wiki asks no bodies found for [[challenge/the-sandman]]). After it has popped, leave the dead where they fall.", cameras: ok, clothes: "The monster's outfit, the only one there is.", weapon: "[[item/spooky-bat]] for five guards and [[target/orson-mills|Orson]], then the [[item/bat-shuriken]] for five guards", exit: "[[exit/closet]]", alive: "[[target/orson-mills|Orson]] for good: knocked out with the bat, never killed" }
-    goal: "From the [[start/bed]]: the [[item/spooky-bat]] by the bed, five guards knocked out with it for [[challenge/the-sandman]], five more killed with the [[item/bat-shuriken]] for [[challenge/a-nightmare-in-hawkes-bay]], [[target/orson-mills|Orson]] knocked out with the bat, and out through a [[exit/closet]]."
+    ruleset: none
+    status:
+      kills: "None on level 1 until [[challenge/the-sandman]] has popped. Guards may die on levels 2 and 3; [[target/orson-mills]] never."
+      seen: { is: allowed, say: "Never on level 1 until [[challenge/the-sandman]] has popped; after that it fails nothing, but a fight can kill you" }
+      bodies: "Drag every guard you knock out into the tall grass."
+      cameras: { is: allowed }
+      clothes: "The monster's outfit, the only one there is."
+      weapon: "the [[item/spooky-bat]] for [[target/orson-mills]] and the five guards of [[challenge/the-sandman]]; anything else for the other guards"
+      exit: "a [[exit/closet]], on every level"
+      alive: [{ who: "[[target/orson-mills]], always: knocked out with the bat, never killed" }]
+    levels:
+      - { level: 1, from: l1-bat }
+      - { level: 2, from: l2-bat }
+      - { level: 3, from: l3-guards }
+    goal: "Level 1: the bat by the bed, five guards knocked out with it, [[target/orson-mills]] knocked out, a [[exit/closet]]. Level 2: the bat by the tree, [[target/orson-mills]] knocked out, pushed off the roof and dragged into the [[poi/the-circle-of-weeping-angels]]. Level 3: the same and all 24 guards down, then [[target/orson-mills]] into the [[exit/closet]] with you."
     rules:
-      - "Level 1: knock out [[target/orson-mills]] with the [[item/spooky-bat]] and do not kill him (game data: his death, or any other way of knocking him out, fails the level). Once he is down he vanishes; then leave through a [[exit/closet]] (wiki)."
-      - "[[challenge/the-sandman]]: five guards knocked out with the [[item/spooky-bat]]. It fails at once if you are spotted, if anyone who is not a target dies, or if a murdered body is seen (game data); it pops on the fifth knock-out."
-      - "[[challenge/a-nightmare-in-hawkes-bay]]: five guards killed with the [[item/bat-shuriken]] in this one playthrough. It fails at once if you are spotted (game data)."
+      - "Level 1: knock out [[target/orson-mills]] with the [[item/spooky-bat]] and do not kill him (game data). Once he is down he vanishes; leave through a [[exit/closet]] (wiki)."
+      - "Level 2 adds: push [[target/orson-mills]] off the roof, then sacrifice him in the [[poi/the-circle-of-weeping-angels]] (game data; the wiki: each part shows up once the one before is done)."
+      - "Level 3 adds: knock out or kill all 24 guards, and bring [[target/orson-mills]] into the [[exit/closet]] with you (game data)."
+      - "[[challenge/the-sandman]]: five guards knocked out with the [[item/spooky-bat]]. It fails at once if you are spotted, if anyone who is not a target dies, or if a murdered body is seen; it pops on the fifth knock-out (game data)."
     loadout:
       start: start/bed
-      suit: "Start disguise: the monster's outfit, fixed by the contract (it is the [[unlock/the-jack-o-lantern-suit]])"
-      pistol: item/kalmer-1-tranquilizer
-      gear: [item/bat-shuriken, item/lockpick-mk-iii]
+      suit: "Start disguise: the monster's outfit, fixed by the contract"
+      pistol: gear/silenced-pistol
+      gear: [gear/baton, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "The planning screen works as usual in this escalation (wiki). The [[item/bat-shuriken]] is a set of three (wiki); five kills need the thrown ones picked up again, see the step with the stars. The coins draw a guard to the grass. The tranquilizer is for an emergency: a dart knocks out without a kill, so it does not break [[challenge/the-sandman]], but it does not count for it either."
+        - "The written plan for level 2 brings a lockpick and a non-lethal melee weapon (ludo.guide part 362); your [[gear/baton]] knocks a guard out in one blow and is the one you carry. The pistol is for emergencies and the level 3 guards; the [[item/spooky-bat]] lies on the map."
     legs:
-      - id: bat
+      - id: l1-bat
         at: "item/spooky-bat#0"
-        do: Take the Spooky Bat by the bed
-        text: "In the escalation's menu reset it to level 1 and start. Get up from the [[start/bed]] and take the [[item/spooky-bat]] lying next to it."
-        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-wiki-escalations, hawkes-bay-esc-wiki-spooky-bat, hawkes-bay-esc-hitmaps]
-      - id: sandman
-        do: Five guards knocked out with the bat
+        do: "Level 1: the Spooky Bat by the bed"
+        earns: [the-mills-reverie-play]
+        text: "Rules of level 1: knock out [[target/orson-mills]] with the [[item/spooky-bat]], never kill him. Get up from the [[start/bed]] and take the [[item/spooky-bat]] lying next to it."
+        note: "[[challenge/the-mills-reverie-play]] pops as the level starts (game data) and unlocks the [[unlock/tactical-wetsuit]]."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-hitmaps, hawkes-bay-esc-peacock, hawkes-bay-esc-ludo-362]
+      - id: l1-sandman
+        do: "Level 1: five guards knocked out with the bat"
         earns: [the-sandman]
-        text: "Work up the beach through the tall grass. Pick off lone guards: draw one to the edge of the grass with a [[item/coin]], step out behind him and knock him out with the [[item/spooky-bat]], then drag him into the grass. Never let another guard see it, and kill nobody. [[challenge/the-sandman]] pops on the fifth."
-        note: "A player got it in about five minutes and did not have to finish the level silently (Hitman Forum). Thrown, the bat knocks out too (wiki), but you must go and pick it up again."
-        unverified: "That a thrown bat counts the same as a swing is not stated; the game data only asks for a knock-out with the bat. Swing it to be safe."
+        warn: [unseen]
+        text: "Work up the beach through the tall grass. Draw a lone guard to the edge of the grass by throwing a [[item/small-pumpkin]] from the beach (or anything at hand) near him, step out behind him, knock him out with a swing of the [[item/spooky-bat]] and drag him into the grass. Kill nobody. [[challenge/the-sandman]] pops at the fifth."
+        note: "A player got it in about five minutes (Hitman Forum). Game data: any knock-out whose weapon is the bat counts, so a thrown bat should too, but no source tests it: swing it. A body found unconscious does not fail it."
         sources: [hawkes-bay-esc-wiki-sandman, hawkes-bay-esc-ludo-362, hawkes-bay-esc-forum-sandman, hawkes-bay-esc-peacock]
-      - id: shuriken
+      - id: l1-orson
+        do: "Level 1: Orson knocked out with the bat"
+        text: "Find [[target/orson-mills]] walking between the gravestones, the angel statues and the [[poi/the-circle-of-weeping-angels]] near the house. Step up behind him and knock him out with the [[item/spooky-bat]]; he vanishes at once."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362, hawkes-bay-esc-peacock]
+      - id: l1-exit
+        at: exit/closet
+        do: "Level 1: into a closet"
+        text: "Walk into one of the two [[exit/closet|closets]] on the beach."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-hitmaps]
+      - id: l2-bat
+        at: "item/spooky-bat#1"
+        do: "Level 2: the bat by the tree"
+        text: "Rules of level 2: as level 1, then push [[target/orson-mills]] off the roof and sacrifice him in the [[poi/the-circle-of-weeping-angels]]. The [[item/spooky-bat]] now leans on a tree nearer the house with a guard beside it: knock him out with your [[gear/baton]] from behind, or draw him off with a thrown item, and take the bat."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362, hawkes-bay-esc-hitmaps]
+      - id: l2-orson
+        do: "Level 2: Orson knocked out, he reappears on the roof"
+        text: "Stalk [[target/orson-mills]] as on level 1 and knock him out with the [[item/spooky-bat]]. He reappears on the roof of the beach house, in his underwear, at the edge."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362]
+      - id: l2-roof
+        at: area/roof
+        do: "Level 2: up to the roof, the two guards"
+        text: "Into the house (knock out the guard on the ground floor) and up the stairs. On the [[area/roof]] wait until the two guards have talked and parted; drop a weapon near the vents for one to find, and knock out the other with the [[gear/baton]] from behind. Then the first when he comes back."
+        note: "The written plan: the guard who finds the weapon carries it downstairs (ludo.guide part 362)."
+        sources: [hawkes-bay-esc-ludo-362, hawkes-bay-esc-wiki-mills]
+      - id: l2-push
+        do: "Level 2: push Orson off the roof"
+        text: "Push [[target/orson-mills]] off the edge. He lands on a mattress and is knocked out; make sure the guard on the balcony below does not see him fall."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362]
+      - id: l2-circle
+        at: poi/the-circle-of-weeping-angels
+        do: "Level 2: Orson into the circle"
+        text: "Go down to him. Knock out the guard standing at the [[poi/the-circle-of-weeping-angels]] and hide him in the grass, and the second one who walks up to it. Drag [[target/orson-mills]] into the circle and drop him: a few seconds later he is gone."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362]
+      - id: l2-exit
+        at: exit/closet
+        do: "Level 2: into a closet"
+        text: "Walk into a [[exit/closet]]."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362]
+      - id: l3-guards
+        do: "Level 3: the guards on the edges, then Orson"
+        text: "Rules of level 3: as level 2, then all 24 guards down and [[target/orson-mills]] into the [[exit/closet]] with you. Go west from the bed and kill guards one at a time from the tall grass with your [[gear/silenced-pistol]], edges of the beach first. Fetch the bat by the tree on the way. Knock out [[target/orson-mills]] with it early: he counts as a witness."
+        note: "Game data counts a guard down when knocked out or killed, and takes him off the count again if a knocked-out guard is found and woken. So kill them: this level has no rating and kills are permanent. With ten left they show on the minimap (wiki; ludo.guide part 362)."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362, hawkes-bay-esc-peacock]
+      - id: l3-house
+        at: area/panic-room
+        do: "Level 3: the house cleared, a tranquilizer"
+        text: "Clear the house and the [[area/roof]] of guards, then the rest of the beach. Take the [[item/hx-7-tactical-bartoli-12g-bartoli-75s-kalmer-1-tranquilizer-hackl-9s-covert|Kalmer 1 tranquilizer]] from the [[area/panic-room]] wall for later."
+        sources: [hawkes-bay-esc-ludo-362, hawkes-bay-esc-wiki-mills]
+      - id: l3-roof
+        at: area/roof
+        do: "Level 3: Orson off the roof, into the circle"
+        text: "With the guards down, push [[target/orson-mills]] off the [[area/roof]], drag him to the [[poi/the-circle-of-weeping-angels]] and drop him there."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362]
+      - id: l3-exit
+        at: exit/closet
+        do: "Level 3: Orson into the closet with you"
+        earns: [the-mills-reverie]
+        text: "He reappears, dressed, in the pit by the [[area/boat-house]] next to a [[exit/closet]], groggy but awake. Dart him from behind with the tranquilizer, drag him to the [[exit/closet]], put him in and walk in yourself. [[challenge/the-mills-reverie]] pops and unlocks the [[unlock/bat-shuriken]]."
+        note: "The written plan darts him because he is awake again (ludo.guide part 362); the wiki knocks him out and drags him into the [[exit/closet]]. Game data: the bat objective is complete once he fell to the bat, and only his death fails the level, so a dart is safe. Finishing level 3 also completes your first escalation of the HITMAN 2 track: Escalations Track 2, tier 1, pops (game data, its first reward the ICA tripwire explosive)."
+        sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362, hawkes-bay-esc-peacock, hawkes-bay-esc-peacock-tracks]
+
+  - id: run-2
+    title: "Escalation 2: A Nightmare in Hawke's Bay (level 1 again)"
+    scope: unlocks
+    ruleset: none
+    requires: [{ item: unlock/bat-shuriken }]
+    status:
+      kills: "Only guards, and only with the [[item/bat-shuriken]]; [[target/orson-mills]] never."
+      seen: { is: forbidden, say: "Never get spotted: it fails the feat at once" }
+      bodies: { is: allowed, say: "Leave the dead where they fall: only being spotted fails the feat" }
+      cameras: { is: allowed }
+      clothes: "The monster's outfit, the only one there is."
+      weapon: "the [[item/bat-shuriken]] for five guards, the [[item/spooky-bat]] for [[target/orson-mills]]"
+      exit: "a [[exit/closet]]"
+      alive: [{ who: "[[target/orson-mills]], always: knocked out with the bat, never killed" }]
+    levels:
+      - { level: 1, from: reset }
+    goal: "Reset the escalation, then level 1 once more with the [[item/bat-shuriken]]: five guards killed with it from the grass, [[target/orson-mills]] knocked out with the bat, a [[exit/closet]]."
+    rules:
+      - "[[challenge/a-nightmare-in-hawkes-bay]]: five guards killed with the [[item/bat-shuriken]] in this one playthrough. It fails at once if you are spotted (game data)."
+      - "Level 1 as before: [[target/orson-mills]] knocked out with the [[item/spooky-bat]], never killed."
+    loadout:
+      start: start/bed
+      suit: "Start disguise: the monster's outfit, fixed by the contract"
+      pistol: gear/silenced-pistol
+      gear: [item/bat-shuriken, item/coin]
+      smuggle: null
+      notes:
+        - "The [[item/bat-shuriken]] is the only weapon the feat counts (game data). Nothing else needs a slot: the coins draw a guard to the grass."
+    legs:
+      - id: reset
+        at: "item/spooky-bat#0"
+        do: Reset the escalation, the bat by the bed
+        text: "In the escalation's menu reset it to level 1 and start. Get up from the [[start/bed]] and take the [[item/spooky-bat]] lying next to it."
+        sources: [hawkes-bay-esc-wiki-escalations, hawkes-bay-esc-wiki-mills, hawkes-bay-esc-hitmaps]
+      - id: stars
         do: Five guards killed with the Bat Shuriken
         earns: [a-nightmare-in-hawkes-bay]
-        text: "Now kills are free. From the tall grass throw the [[item/bat-shuriken]] at five lone guards, one at a time, each out of sight of the others. After each kill go and pick the star up again where it fell. [[challenge/a-nightmare-in-hawkes-bay]] pops on the fifth. Do not hide the dead: only being spotted fails it."
-        unverified: "That a thrown [[item/bat-shuriken]] can be picked up again is not confirmed: the wiki item pages and the Hitman Forum say nothing, and the one guide found that mentions taking it back from the body (Gamepur) refused access; you bring three and need five kills. If they cannot be picked up, the level must be played again with a second set: try putting a second [[item/bat-shuriken]] in the [[pickup/garbage-container]] stash behind the house (whether the planning screen allows the same item twice is not known), or keep the [[challenge/the-sandman]] part and do this feat on a later replay of level 1."
+        warn: [unseen]
+        text: "From the tall grass throw the [[item/bat-shuriken]] at five lone guards, one at a time, each out of sight of the others; after each kill pick the star up again where it fell. The feat pops at the fifth."
+        unverified: "That a thrown [[item/bat-shuriken]] can be picked up again is not confirmed by any source read (wiki item pages, forum); you may have only three. If you run out, restart the level from the pause menu (nothing is saved) and try again, or carry on: the feat counts on any level of this escalation (game data), but kills of an earlier playthrough do not."
         sources: [hawkes-bay-esc-wiki-nightmare, hawkes-bay-esc-forum-nightmare, hawkes-bay-esc-wiki-bat-shuriken, hawkes-bay-esc-peacock]
       - id: orson
         do: Orson knocked out with the bat
-        text: "Find [[target/orson-mills|Orson]] by the gravestones and angel statues near the house, step up behind him and knock him out with the [[item/spooky-bat]]. He vanishes at once."
-        note: "Only the bat counts: any other knock-out, or his death, fails the level (game data)."
+        text: "Find [[target/orson-mills]] by the gravestones and angel statues near the house, step up behind him and knock him out with the [[item/spooky-bat]]. He vanishes."
         sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362, hawkes-bay-esc-peacock]
       - id: exit
         at: exit/closet
-        do: Into a closet on the beach
-        text: "Walk into one of the two closets on the beach to end the level."
-        note: "The feats have popped already; the exit only finishes level 1 (the escalation stays complete in your profile)."
+        do: Into a closet
+        text: "Walk into one of the two [[exit/closet|closets]] on the beach to end the level."
         sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-hitmaps]
