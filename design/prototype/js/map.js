@@ -10,7 +10,7 @@
     const css = getComputedStyle(document.documentElement);
     const color = (t) => css.getPropertyValue(`--c-${t}`).trim() || '#fff';
     wrap.innerHTML = '<div class="canvas"></div><div class="mapctl"><button type="button" class="floorpick" aria-haspopup="true" aria-expanded="false"></button><span class="fkey"><kbd>]</kbd></span><div class="floors" role="group" aria-label="Floor"></div><span class="fkey"><kbd>[</kbd></span>' +
-      '<div class="zoom"><button type="button" class="zin" aria-label="Zoom in">+</button><button type="button" class="zout" aria-label="Zoom out">−</button></div></div>' +
+      '<div class="zoom"><button type="button" class="zin" aria-label="Zoom in">' + HG.lib('add', 's20') + '</button><button type="button" class="zout" aria-label="Zoom out">' + HG.lib('remove', 's20') + '</button></div></div>' +
       '<div class="mapchips"><button type="button" class="mchip floorback" hidden></button><button type="button" class="mchip recentre" hidden>Re-centre</button><span class="mchip nomarker" hidden>No marker: see text</span></div>';
     const [[b0, b1], [b2, b3]] = data.bounds;
     const lats = data.entities.flatMap((e) => e.locs.map((l) => l[2])), lngs = data.entities.flatMap((e) => e.locs.map((l) => l[1]));

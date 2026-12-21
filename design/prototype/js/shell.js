@@ -29,6 +29,33 @@
 
   HG.icon = (role, cls = 'ico') => (HG.ICONS[role] ? `<img class="${cls}" src="assets/${HG.ICONS[role]}" alt="">` : '');
 
+  // ==== BEGIN library icons (generic interface glyphs; design/ICONS.md "Interface glyphs: icon library") ============
+  // Rule: game meaning = Hitman wiki file (HG.ICONS above), map canvas = HITMAPS, generic interface = this library.
+  // Nothing is typed (no ▾ → × ✓) or drawn in CSS. Library: Material Symbols, Sharp style, weight 600
+  // (@material-symbols/svg-600 0.51.0, Apache 2.0, assets/icons/lib/LICENSE). Only the files below are copied.
+  // A library icon takes the text colour: it is a CSS mask over currentColor (class "li", data-li = role).
+  HG.LIB = {
+    'chevron-down': 'keyboard_arrow_down', 'chevron-up': 'keyboard_arrow_up', 'chevron-right': 'keyboard_arrow_right',
+    'arrow-right': 'arrow_forward', 'arrow-left': 'arrow_back', 'arrow-up': 'arrow_upward', 'arrow-down': 'arrow_downward',
+    'sort-asc': 'arrow_upward', 'sort-desc': 'arrow_downward', external: 'open_in_new',
+    add: 'add', remove: 'remove', check: 'check', search: 'search', undo: 'undo', close: 'close',
+  };
+  HG.libUrl = (role) => new URL(`assets/icons/lib/${HG.LIB[role]}.svg`, document.baseURI).href;
+  // <i class="li" data-li="role">: 16 px by default; size classes s12 / s20 / s24 (4 px grid). label → role="img".
+  HG.lib = (role, cls = '', label = '') => (HG.LIB[role]
+    ? `<i class="li${cls ? ` ${cls}` : ''}" data-li="${role}"${label ? ` role="img" aria-label="${HG.esc(label)}"` : ' aria-hidden="true"'}></i>` : '');
+  // Key caps for the arrow keys show the library arrow; any other key stays its letter.
+  const KEY_ARROW = { '←': ['arrow-left', 'Left arrow'], '→': ['arrow-right', 'Right arrow'], '↑': ['arrow-up', 'Up arrow'], '↓': ['arrow-down', 'Down arrow'] };
+  HG.kbd = (k) => (KEY_ARROW[k] ? `<kbd class="kli">${HG.lib(KEY_ARROW[k][0], 's12', KEY_ARROW[k][1])}</kbd>` : `<kbd>${HG.esc(k)}</kbd>`);
+  // A typed arrow inside a sentence ("Gatehouse → Stone Circle", "9 → 10") becomes the library arrow.
+  HG.arrows = (html) => String(html ?? '').replace(/\s*→\s*/g, ` ${HG.lib('arrow-right', 'tx', 'to')} `);
+  (function libStyle() {
+    const css = [':root{', ...Object.keys(HG.LIB).map((r) => `--li-${r}:url("${HG.libUrl(r)}");`), '}',
+      ...Object.keys(HG.LIB).map((r) => `.li[data-li="${r}"]{--li:var(--li-${r})}`)].join('\n');
+    const s = document.createElement('style'); s.id = 'lib-icons'; s.textContent = css; document.head.append(s);
+  })();
+  // ==== END library icons ===========================================================================================
+
   // ==== BEGIN HG.linkIcon (fix list 2, "Icons outside the map") ==========================================
   // The wiki icon for an entity shown OUTSIDE the map canvas (links in text, tiles, chips, hover cards, loadout,
   // glossary, unlocks). On the canvas itself the HITMAPS symbols stay. Only the conditions "spotted" and "cameras"
@@ -120,7 +147,7 @@
   // ---- Unit switcher: filterable, grouped by location, the current location's units first.
   function switcher(btn, ctx) {
     openDrop(btn, (d) => {
-      d.innerHTML = '<input type="search" placeholder="Filter missions and locations" aria-label="Filter units"><div class="scroll" role="listbox"></div>';
+      d.innerHTML = `<span class="srch">${HG.lib('search')}<input type="search" placeholder="Filter missions and locations" aria-label="Filter units"></span><div class="scroll" role="listbox"></div>`;
       const box = d.querySelector('.scroll'), inp = d.querySelector('input');
       const sect = SECTIONS.find((s) => s[0] === ctx.section) ?? SECTIONS[0];
       const href = (id) => `${sect[2]}?u=${id}`;
@@ -276,7 +303,7 @@
   function keyHelp() {
     if (document.querySelector('dialog.dlg.keyhelp')) return;
     const d = dialog(`<div class="body"><div class="kicker">Keyboard</div><h2>Keys</h2><dl class="keys">${HG.keys.map(([k, t]) =>
-      `<dt>${k.split(' ').map((x) => `<kbd>${HG.esc(x)}</kbd>`).join('')}</dt><dd>${HG.esc(t)}</dd>`).join('')}</dl></div>
+      `<dt>${k.split(' ').map(HG.kbd).join('')}</dt><dd>${HG.esc(t)}</dd>`).join('')}</dl></div>
       <div class="acts"><button class="btn block primary" data-a="close">Close</button></div>`);
     d.classList.add('keyhelp');
     d.querySelector('[data-a=close]').addEventListener('click', () => d.close());
@@ -340,7 +367,7 @@
   HG.toast = function (host, text, undo) {
     let t = host.querySelector('.toast');
     if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); host.append(t); }
-    t.innerHTML = `<span>${HG.esc(text)}</span>${undo ? '<button type="button" class="undo">Undo</button>' : ''}`;
+    t.innerHTML = `<span>${HG.esc(text)}</span>${undo ? `<button type="button" class="undo">${HG.lib('undo')}Undo</button>` : ''}`;
     if (undo) t.querySelector('.undo').addEventListener('click', () => { undo(); t.classList.remove('show'); });
     t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 4000);
   };

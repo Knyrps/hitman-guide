@@ -89,6 +89,8 @@ Numbers are tabular in tables and right-aligned. Counts read `3 / 17`. Option va
 | **Dialog** | Dim backdrop, slate body with capitals title and plain text, full-width buttons stacked under it, default action red and first. Esc cancels. |
 | **Toast** | White bar, black capitals, slides in top right for about two seconds. For confirmations only. |
 
+**Icons.** Three sources, one per kind of meaning, and nothing else: an icon with a game meaning (targets, disguises, conditions, rule-set emblems, loadout slots, entity types) is the Hitman wiki file; symbols on the map canvas and its legend are HITMAPS; generic interface glyphs (chevrons on folding groups, menus and selects, arrows, close, plus and minus, tick, sort, search, undo, external link) come from one icon library, Material Symbols Sharp at weight 600, served from local files and coloured by the text colour. Nothing is drawn (no inline SVG, no CSS triangles) and nothing is typed as an icon (▾ → × ✓). Library icons sit on the 4 px grid (12, 16, 20 px), a folding group swaps chevron-right for chevron-down, and a control with a keyboard shortcut shows its label and one key cap, no decorative icon. Details and the role → file table: `ICONS.md`, "Interface glyphs: icon library".
+
 ## 6. The two kinds of view
 
 **Page views** (overview, tables, settings) scroll. Content sits on the margin line, up to 96 rem wide. Order: header, filters, content, with a help or detail column on the right from 60 rem upward.

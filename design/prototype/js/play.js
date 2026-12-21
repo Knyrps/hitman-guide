@@ -349,7 +349,7 @@
     const chips = h.presets.map((p) => `<span class="emb">${HG.icon(p.icon, '')}<b>${esc(p.name)}</b></span>`).join('');
     return `<div class="cond head preset${h.broken ? ' broken' : ''}" data-k="head"><span class="lab">${chips}</span>` +
       `<span class="txt">${h.broken ? 'does not count from this step: see the lines below' : esc(h.presets.map((p) => p.summary).join(' + '))}</span>` +
-      `<button type="button" class="rulesbtn" aria-expanded="false">Rules</button>${h.brokenNew ? '<span class="new">New</span>' : ''}</div>`;
+      `<button type="button" class="rulesbtn" aria-expanded="false">Rules${HG.lib('chevron-down', 's12')}</button>${h.brokenNew ? '<span class="new">New</span>' : ''}</div>`;
   }
   let bandC = null;
   function band(r) {
@@ -554,7 +554,7 @@
     $('stepno').textContent = `Step ${i + 1} / ${r.legs.length}`;
     $('evt').innerHTML = events(l).map((e) => evHtml(e)).join('');
     const hp = headPlace(l, i);
-    $('fromto').innerHTML = hp.ft;
+    $('fromto').innerHTML = HG.arrows(hp.ft);
     $('stitle').textContent = l.do;
     // "No marker" appears once: on the map chip where there is a map, in the head only for units without one.
     $('dtags').innerHTML = hp.tags.length ? hp.tags.map((t) => `<span class="tag">${t}</span>`).join('') : l.tags.length || hasMap ? '' : '<span class="tag nomark">No marker: see text</span>';
@@ -568,7 +568,7 @@
     if (l.evt?.html) body.push(`<div class="evtline">${l.evt.kind === 'load' ? 'Load' : 'Save'} ${l.evt.html}</div>`);
     if (l.unv) body.push(`<div class="callout unv" id="unvfull"><span class="k">Unverified · fallback</span>${l.unv}</div>`);
     if (l.note) body.push(`<div class="callout"><span class="k">Note</span>${l.note}</div>`);
-    if (l.sources.length) body.push(`<details><summary>Sources (${l.sources.length})</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${esc(s.label)}</a></li>`).join('')}</ul></details>`);
+    if (l.sources.length) body.push(`<details><summary>Sources (${l.sources.length})</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${esc(s.label)}${HG.lib('external', 'tx', 'opens in a new tab')}</a></li>`).join('')}</ul></details>`);
     body.push(entityTiles(l));
     const db = $('dbody'); db.innerHTML = body.join(''); db.scrollTop = 0;
     if (innerWidth < 768) detail.scrollTop = 0;
@@ -591,7 +591,7 @@
     $('coming').innerHTML = `<h3>Coming up</h3><ol>${items.join('')}</ol>`;
     $('prev').disabled = i === 0; $('tback').disabled = i === 0;
     const last = i === r.legs.length - 1;
-    $('next').innerHTML = `<span>${last ? 'Finish run' : 'Next'}</span><kbd>→</kbd>`;
+    $('next').innerHTML = `<span>${last ? 'Finish run' : 'Next'}</span>${HG.kbd('→')}`;
     $('tnext').textContent = last ? 'Finish' : 'Next';
     play.style.setProperty('--foot-h', `${$('dfoot').offsetHeight}px`);
     const lastLeg = l.point ? null : [...r.legs.slice(0, i)].reverse().find((x) => x.point) ?? null;
@@ -771,10 +771,10 @@
       body = `<div class="saveplan">${(r.savePlan ?? '').replace(/class="tag"/g, 'class="tag"')}</div>`;
     }
     const mid = st.mid;
-    const next = p < 2 ? `<button class="btn${mid ? '' : ' primary'}" type="button" data-bnext><span>Next: ${BRIEF_LABEL[p + 1]}</span><kbd>→</kbd></button>` : mid ? '' : '<button class="btn primary" type="button" data-begin><span>Begin run</span><kbd>→</kbd></button>';
+    const next = p < 2 ? `<button class="btn${mid ? '' : ' primary'}" type="button" data-bnext><span>Next: ${BRIEF_LABEL[p + 1]}</span>${HG.kbd('→')}</button>` : mid ? '' : '<button class="btn primary" type="button" data-begin><span>Begin run</span><kbd>→</kbd></button>';
     const ret = mid ? `<button class="btn primary" type="button" data-return><span>Back to step ${st.leg + 1}</span><kbd>B</kbd></button>` : '';
     return `<div class="pg">${pageHead('briefing', `Briefing · Run ${runNo(r)} of ${D.runs.length}`, esc(r.title))}${tabs}<div>${body}</div>
-      <div class="pgfoot"><button class="btn back" type="button" data-bback>${p === 0 ? '<kbd>O</kbd><span>Overview</span>' : `<kbd>←</kbd><span>${BRIEF_LABEL[p - 1]}</span>`}</button>${next}${ret}</div></div>`;
+      <div class="pgfoot"><button class="btn back" type="button" data-bback>${p === 0 ? '<kbd>O</kbd><span>Overview</span>' : `${HG.kbd('←')}<span>${BRIEF_LABEL[p - 1]}</span>`}</button>${next}${ret}</div></div>`;
   }
   function debriefHtml(r) {
     const d = done(), earns = [...new Set(r.legs.flatMap((l) => l.earns))];
@@ -786,7 +786,7 @@
     if (hasTrack) {
       const now = earnedXp(d), lvNow = levelAt(now), lvBefore = levelAt(now - xp);
       const plan = levelAt(now + earns.filter((c) => !d.has(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0));
-      mastery = `<div class="mastery"><div class="mt-head"><span class="kicker">Location mastery</span><b>${lvNow > lvBefore ? `${lvBefore} → ` : ''}${lvNow} / ${D.maxLevel}</b>${plan > lvNow ? `<span class="dim small">${plan} once everything of this run is ticked</span>` : ''}</div>${mtrack({ level: lvNow, plan, fresh: lvNow > lvBefore ? [lvBefore, lvNow] : null, span: plan > lvBefore ? [lvBefore, plan] : null })}</div>`;
+      mastery = `<div class="mastery"><div class="mt-head"><span class="kicker">Location mastery</span><b>${lvNow > lvBefore ? `${lvBefore} ${HG.lib('arrow-right', 'tx', 'to')} ` : ''}${lvNow} / ${D.maxLevel}</b>${plan > lvNow ? `<span class="dim small">${plan} once everything of this run is ticked</span>` : ''}</div>${mtrack({ level: lvNow, plan, fresh: lvNow > lvBefore ? [lvBefore, lvNow] : null, span: plan > lvBefore ? [lvBefore, plan] : null })}</div>`;
     }
     const nxt = nextRunOf(r);
     return `<div class="pg debrief"><div class="announce">Run ${runNo(r)} · Complete</div>
@@ -796,7 +796,7 @@
         <div class="dtotal"><span>Run total${before.length ? ` <span class="dim small">(${before.length} already done before this plan, not counted)</span>` : ''}</span><b class="${xp ? '' : 'zero'}">+${fmt(xp)} XP</b><span class="dim small">of ${fmt(xpAll)}</span></div></div>` : '<p>This run has no challenge of its own to tick.</p>'}
       ${mastery}
       ${rewards.length ? `<div><h3>Unlocks</h3><ul class="dunl">${rewards.map((c) => `<li class="${d.has(c) ? 'got' : ''}"><b>${esc(D.challenges[c].reward)}</b><span class="dim small">${d.has(c) ? 'unlocked' : `when ${esc(chName(c))} is ticked`}</span></li>`).join('')}</ul></div>` : ''}
-      <div class="pgfoot"><button class="btn back" type="button" data-backplay><kbd>←</kbd><span>Back to the last step</span></button><button class="btn primary" type="button" data-nextrun><span>${nxt ? `Next run: ${esc(nxt.title.split(':')[0])}` : 'Finish'}</span><kbd>Enter</kbd></button></div></div>`;
+      <div class="pgfoot"><button class="btn back" type="button" data-backplay>${HG.kbd('←')}<span>Back to the last step</span></button><button class="btn primary" type="button" data-nextrun><span>${nxt ? `Next run: ${esc(nxt.title.split(':')[0])}` : 'Finish'}</span><kbd>Enter</kbd></button></div></div>`;
   }
   function finishedHtml() {
     const d = done(), rs = runsInScope();
@@ -925,7 +925,7 @@
   });
   $('next').addEventListener('click', next); $('tnext').addEventListener('click', next);
   $('prev').addEventListener('click', back); $('tback').addEventListener('click', back);
-  $('prev').innerHTML = '<kbd>←</kbd><span>Back</span>';
+  $('prev').innerHTML = `${HG.kbd('←')}<span>Back</span>`;
   $('tback').textContent = 'Back';
   $('tsteps').innerHTML = 'Steps <kbd>L</kbd>';
   $('tmap').innerHTML = 'Map <kbd>M</kbd>';

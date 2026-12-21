@@ -30,7 +30,7 @@
       <div class="place">${esc(u.loc)}<br><span class="dim small" style="text-transform:none;font-weight:600">${esc(u.mission)}</span></div>
       <div class="body">
         <div class="seg" role="group" aria-label="Scope">${d.scopes.map((s) => `<button type="button" class="chip" data-scope="${s.id}" title="${esc(s.label)}">${esc({ m20: 'Mastery 20', unlocks: '+ Unlocks', all: 'All' }[s.id] ?? s.label)}</button>`).join('')}</div>
-        <div><input class="field" id="find" type="search" placeholder="Find on the map" aria-label="Find on the map" autocomplete="off"><div class="hits" id="hits" role="listbox"></div></div>
+        <div><span class="srch">${HG.lib('search')}<input class="field" id="find" type="search" placeholder="Find on the map" aria-label="Find on the map" autocomplete="off"></span><div class="hits" id="hits" role="listbox"></div></div>
         <div><div class="hint" style="margin-bottom:.2rem">Route pins of the scope always show. Tick a type to show all of it.</div><div class="ty" id="types"></div></div>
         <details id="navd"${nav.size ? ' open' : ''}><summary>Navigation layers</summary><div class="ty" id="nav"></div></details>
       </div>

@@ -16,6 +16,8 @@
   const q = new URLSearchParams(location.search);
   let cat = cats.includes(q.get('cat')) ? q.get('cat') : 'all', show = q.get('show') === 'all' ? 'all' : (q.get('show') ?? localStorage.getItem('hg:ch:show') ?? 'open'), find = q.get('q') ?? '';
   let sel = q.get('c') ?? null;
+  // Column sort (CI table rule: click a head to sort, the library arrow shows the direction). '' = route order.
+  let sort = /^-?(name|xp)$/.test(q.get('sort') ?? '') ? q.get('sort') : '';
   let done = HG.store.done(unit, d.baseline);
   const stay = new Set();   // ticked here while "Open only" is on: stays in place until the filter changes, so rows do not jump
 
@@ -27,7 +29,7 @@
     </div>
     <div class="toolbar">
       <div class="grp" role="group" aria-label="Show"><button type="button" class="chip" data-show="open">Open only</button><button type="button" class="chip" data-show="all">All</button></div>
-      <input class="field" id="find" type="search" placeholder="Filter by name or text" aria-label="Filter challenges" value="${esc(find)}">
+      <span class="srch">${HG.lib('search')}<input class="field" id="find" type="search" placeholder="Filter by name or text" aria-label="Filter challenges" value="${esc(find)}"></span>
     </div>
     <div class="split"><div id="tbox"></div><aside class="dpanel" id="detail" aria-live="polite"></aside></div>
   </div>`;
@@ -35,7 +37,7 @@
 
   function url() {
     const x = new URL(location.href), s = (k, v) => (v ? x.searchParams.set(k, v) : x.searchParams.delete(k));
-    s('cat', cat === 'all' ? '' : cat); s('show', show === 'open' ? '' : show); s('q', find); s('c', sel);
+    s('cat', cat === 'all' ? '' : cat); s('show', show === 'open' ? '' : show); s('q', find); s('c', sel); s('sort', sort);
     history.replaceState(null, '', x);
   }
   const routeCell = (c) => {
@@ -55,9 +57,10 @@
       `<button type="button" class="chip" data-cat="${esc(k)}" aria-pressed="${cat === k}">${k !== 'all' && catIcon(k) ? `<img class="ico" src="${catIcon(k)}" alt="">` : ''}${esc(l)}<span class="n">${xs.filter((c) => done.has(c.id)).length} / ${xs.length}</span></button>`).join('');
     document.querySelectorAll('[data-show]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === show)));
     const rows = list.filter(matches);
+    if (sort) { const k = sort.replace('-', ''), dir = sort.startsWith('-') ? -1 : 1; rows.sort((a, b) => dir * (k === 'xp' ? (a.xp ?? 0) - (b.xp ?? 0) : a.name.localeCompare(b.name))); }
     const byCat = cat === 'all' ? cats.map((k) => [k, rows.filter((c) => c.cat === k)]).filter((x) => x[1].length) : [[cat, rows]];
     $('tbox').innerHTML = rows.length ? `<table class="tbl ch"><colgroup><col class="tick-c"><col class="c-name"><col class="c-what" data-hide="767"><col class="c-xp"><col class="c-rew" data-hide="959"><col class="c-route"></colgroup>
-      <thead><tr><th><span class="sr">Done</span></th><th>Challenge</th><th class="what">What to do</th><th class="r">XP</th><th class="rew">Reward</th><th>Route</th></tr></thead>
+      <thead><tr><th><span class="sr">Done</span></th>${sortTh('name', 'Challenge', '')}<th class="what">What to do</th>${sortTh('xp', 'XP', 'r')}<th class="rew">Reward</th><th>Route</th></tr></thead>
       ${byCat.map(([k, xs]) => `<tbody>${cat === 'all' ? `<tr class="cathead"><td colspan="6">${catIcon(k) ? `<img src="${catIcon(k)}" alt="">` : ''}${esc(k)} · ${list.filter((c) => c.cat === k && done.has(c.id)).length} / ${list.filter((c) => c.cat === k).length}</td></tr>` : ''}
         ${xs.map((c) => `<tr class="row${done.has(c.id) ? ' isdone' : ''}" data-c="${c.id}" id="c-${c.id}" aria-selected="${sel === c.id}">
           <td><input type="checkbox" data-ch="${c.id}"${done.has(c.id) ? ' checked' : ''}${base.has(c.id) ? ' disabled title="Done in your synced profile"' : ''} aria-label="Done: ${esc(c.name)}"></td>
@@ -71,6 +74,10 @@
     const c = list.find((x) => x.id === sel);
     $('detail').innerHTML = c ? detail(c) : '<div class="kicker">Challenge</div><p class="dim">Pick a challenge to see every step of the route that pays it.</p>';
     url();
+  }
+  function sortTh(k, label, cls) {
+    const dir = sort === k ? 'ascending' : sort === `-${k}` ? 'descending' : null;
+    return `<th class="${cls} sortable"${dir ? ` aria-sort="${dir}"` : ''}><button type="button" class="sorth" data-sort="${k}">${label}${dir ? HG.lib(dir === 'ascending' ? 'sort-asc' : 'sort-desc', 's12') : ''}</button></th>`;
   }
   function rewardHtml(c) { const rw = p.challenges.find((x) => x.id === c.id).reward; return rw ? HG.ref(d.cards, rw) : esc(c.reward); }
   function detail(c) {
@@ -96,7 +103,11 @@
   $('cats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; stay.clear(); draw(); } });
   document.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => { show = b.dataset.show; stay.clear(); localStorage.setItem('hg:ch:show', show); draw(); }));
   $('find').addEventListener('input', (e) => { find = e.target.value.trim(); draw(); });
-  $('tbox').addEventListener('click', (e) => { const b = e.target.closest('.rowbtn'); if (b) pick(b.dataset.c); });
+  $('tbox').addEventListener('click', (e) => {
+    const h = e.target.closest('.sorth');
+    if (h) { const k = h.dataset.sort, first = k === 'xp' ? `-${k}` : k, second = first.startsWith('-') ? k : `-${k}`; sort = sort === first ? second : sort === second ? '' : first; draw(); document.querySelector(`.sorth[data-sort="${k}"]`)?.focus({ preventScroll: true }); return; }
+    const b = e.target.closest('.rowbtn'); if (b) pick(b.dataset.c);
+  });
   HG.rowKeys($('tbox'), '.rowbtn', (b) => pick(b.dataset.c));
   document.addEventListener('change', (e) => {
     const b = e.target; if (!b.dataset?.ch) return;

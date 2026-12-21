@@ -27,7 +27,7 @@
     let find = q.get('q') ?? '', type = order.includes(q.get('t')) ? q.get('t') : 'all';
     main.innerHTML = `<div class="sheet">
       ${HG.pageHead('glossary', `${esc(u.loc)} · ${esc(u.mission)}`, 'Glossary', 'Everything the route names: people, outfits, places, items, saves and challenges. Every link in the guide opens its entry here.')}
-      <div class="toolbar"><input class="field" id="find" type="search" placeholder="Filter ${ids.length} entries" aria-label="Filter the glossary" value="${esc(find)}"><span class="dim small" id="cnt"></span></div>
+      <div class="toolbar"><span class="srch">${HG.lib('search')}<input class="field" id="find" type="search" placeholder="Filter ${ids.length} entries" aria-label="Filter the glossary" value="${esc(find)}"></span><span class="dim small" id="cnt"></span></div>
       <div class="toolbar"><div class="grp" role="group" aria-label="Type" id="types"></div></div>
       <div id="grid"></div></div>`;
     const $ = (id) => document.getElementById(id);
@@ -71,7 +71,7 @@
         <div class="col">
           ${c.image ? `<img class="hero" src="${c.image}" alt="${esc(c.name)}">` : ''}
           ${c.facts?.length ? `<ul class="facts">${c.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-          ${e.wiki ? `<p class="small" style="margin-top:.6rem"><a href="${esc(e.wiki)}" rel="noreferrer">Hitman wiki page ↗</a></p>` : ''}
+          ${e.wiki ? `<p class="small" style="margin-top:.6rem"><a href="${esc(e.wiki)}" rel="noreferrer">Hitman wiki page${HG.lib('external', 'tx')}</a></p>` : ''}
         </div>
         <div class="col">
           ${e.paras.length ? `<h2>About</h2>${e.paras.map((x) => `<p>${HG.refsIn(d.cards, x)}</p>`).join('')}` : ''}

@@ -5,6 +5,7 @@ let playwright;
 try { playwright = require('playwright'); } catch { playwright = require('/opt/node-tools/node_modules/playwright'); }
 const fs = require('fs');
 const path = require('path');
+const { glyphCheck } = require('./glyphs.cjs');
 
 const BASE = process.env.BASE || 'http://localhost:4400/';
 const OUT = path.join(__dirname, 'shots');
@@ -91,6 +92,43 @@ const box = (page, sel) => page.evaluate((s) => { const e = document.querySelect
         report('keyboard reach', vp, seen.size >= r && noOutline === 0, `${name}: ${seen.size} of ${r} controls reached by Tab, ${noOutline} without a visible ring${miss.length ? ` · missed: ${miss.join(' | ')}` : ''}`);
       }
       if (want('shots') && SHOT_W.includes(W)) await page.screenshot({ path: path.join(OUT, `pages-${name}-${W}.png`) });
+      // Glyphs: no typed or CSS-drawn interface glyph on the page, every library icon loaded.
+      if (want('glyphs')) { const r = await glyphCheck(page, name); report('glyphs', vp, r.ok, r.detail); }
+    }
+
+    // Glyphs in the page states that only appear on interaction (folded groups, menus, picker, sort, legend, key help).
+    if (want('glyphs')) {
+      const shotG = async (n) => { if ([1440, 390].includes(W)) await page.screenshot({ path: path.join(OUT, `glyphs-${n}-${W}.png`) }); };
+      const states = [];
+      const g = async (label, n) => { const r = await glyphCheck(page, label); states.push(r); if (!r.ok) report('glyphs', vp, false, r.detail); if (n) await shotG(n); };
+      await page.evaluate(() => { localStorage.removeItem('hg:home:fold'); localStorage.removeItem('hitman-guide:sort'); localStorage.removeItem('hitman-guide:hidedone'); });
+      await open(page, 'index.html');
+      await page.locator('.hm-game').first().scrollIntoViewIfNeeded();
+      const fb = page.locator('.fold[data-fold]').nth(1);
+      await fb.scrollIntoViewIfNeeded(); await page.evaluate(() => scrollBy(0, -120));
+      await g('home, groups open', 'home-open');
+      await fb.click(); await page.waitForTimeout(120);
+      await page.locator('.fold[data-fold]').nth(1).scrollIntoViewIfNeeded(); await page.evaluate(() => scrollBy(0, -120));
+      await g('home, one group folded', 'home-folded');
+      await page.locator('.fold[data-fold]').nth(1).click(); await page.waitForTimeout(80);
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.click('#utilmenu'); await page.waitForTimeout(80); await g('More menu', 'more-menu'); await page.keyboard.press('Escape');
+      await open(page, 'challenges.html?u=isle-of-sgail');
+      await page.click('#unitsw'); await page.waitForTimeout(80); await g('mission picker', 'picker');
+      await page.keyboard.type('sg'); await page.waitForTimeout(60); await g('mission picker, filtered'); await page.keyboard.press('Escape');
+      if (W < 960) { await page.click('#secmenu'); await page.waitForTimeout(80); await g('section menu', 'section-menu'); await page.keyboard.press('Escape'); }
+      await page.click('.sorth[data-sort="xp"]'); await page.waitForTimeout(80); await g('challenges sorted by XP', 'challenges-sorted');
+      const srt = await page.evaluate(() => ({ th: document.querySelector('th[aria-sort]')?.getAttribute('aria-sort'), xp: [...document.querySelectorAll('.tbl.ch tbody')].slice(0, 1).flatMap((tb) => [...tb.querySelectorAll('tr.row td.r')].map((t) => +t.textContent.replace(/\D/g, '') || 0)) }));
+      const desc = srt.xp.every((v, i, a) => !i || a[i - 1] >= v);
+      report('challenges sort', vp, srt.th === 'descending' && desc, `XP head ${srt.th}, first category XP ${srt.xp.slice(0, 6).join(',')}${desc ? ' (descending)' : ' NOT sorted'}`);
+      await page.click('.sorth[data-sort="xp"]'); await page.waitForTimeout(60); await g('challenges sorted by XP ascending');
+      await open(page, 'unlocks.html?u=isle-of-sgail'); await g('unlocks', 'unlocks');
+      await open(page, 'glossary.html?u=whittleton-creek'); await g('glossary', 'glossary');
+      await open(page, 'map.html?u=whittleton-creek&focus=item/meaty-bone&nav=Locked%20doors');
+      await page.waitForTimeout(100); await g('map legend', 'map-legend');
+      await page.evaluate(() => HG.keyHelp()); await page.waitForTimeout(60); await g('key help', 'keyhelp'); await page.keyboard.press('Escape');
+      const bad = states.filter((r) => !r.ok).length;
+      report('glyphs (states)', vp, bad === 0, `${states.length} interaction states, ${bad} with a typed or drawn glyph or a missing library file`);
     }
 
     // 4. Home: filters, sort, hide finished and folding never move the Continue block or the journey bar.

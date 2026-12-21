@@ -5,6 +5,7 @@ let playwright;
 try { playwright = require('playwright'); } catch { playwright = require('/opt/node-tools/node_modules/playwright'); }
 const fs = require('fs');
 const path = require('path');
+const { glyphCheck } = require('./glyphs.cjs');
 
 const BASE = process.env.BASE || 'http://localhost:4400/';
 const OUT = process.env.OUT || path.join(__dirname, 'shots');
@@ -13,7 +14,7 @@ const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')
 const ONLY = arg('only') ? arg('only').split(',').filter((x) => /^\d+$/.test(x)).map(Number) : null;
 const ONLY_F = arg('only') && /F/.test(arg('only')) ? arg('only').split(',').filter((x) => /^F/.test(x)).map((x) => +x.slice(1)) : null;
 // Fix list 2 (FIX2.md section P and the icon rule): --only=P1,P3,ICONS
-const ONLY_P = arg('only') && /P|ICONS/.test(arg('only')) ? arg('only').split(',').filter((x) => /^(P\d+|ICONS)$/.test(x)) : null;
+const ONLY_P = arg('only') && /P|ICONS|GLYPHS/.test(arg('only')) ? arg('only').split(',').filter((x) => /^(P\d+|ICONS|GLYPHS)$/.test(x)) : null;
 const VPS = (arg('vp') ? [arg('vp')] : ['1440x900', '1200x800', '1024x768', '960x1080', '768x1024', '390x844']).map((s) => s.split('x').map(Number));
 const want = (n) => (!ONLY && !ONLY_F && !ONLY_P) || (ONLY && ONLY.includes(n));
 const wantP = (k) => (!ONLY && !ONLY_F && !ONLY_P) || (ONLY_P && ONLY_P.includes(k));
@@ -579,6 +580,42 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
       const syr = await page.evaluate(() => [...document.querySelectorAll('.lslot')].find((x) => /Syringe/.test(x.innerText))?.querySelector('.art img')?.getAttribute('src') ?? '');
       const ok = bad === 0 && /wiki\/poison/.test(syr);
       report('ICONS', vp, ok, `${pages.length} views, ${bad} HITMAPS icons outside the map (spotted/cameras excepted); syringe loadout tile: ${syr.split('/').pop() || 'none'}${where.length ? ' · ' + where.slice(0, 3).join(' | ') : ''}`);
+    }
+
+    // GLYPHS: no typed or CSS-drawn interface glyph (▾ → × ✓ …) in any Play state; every library icon file loads.
+    if (wantP('GLYPHS')) {
+      let bad = 0; const notes = [];
+      const g = async (label) => { const r = await glyphCheck(page, label); if (!r.ok) { bad++; notes.push(r.detail); } return r; };
+      const shot = async (name) => { if (['1440x900', '390x844'].includes(vp)) await page.screenshot({ path: path.join(OUT, `glyphs-${vp}-${name}.png`) }); };
+      await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 4)); await g('step, sources folded'); await shot('step-sources-folded');
+      await page.evaluate(() => { const d = document.querySelector('#dbody details'); if (d) { d.open = true; d.scrollIntoView({ block: 'nearest' }); } }); await settle(page);
+      await g('step, sources open'); await shot('step-sources-open');
+      // the conditions band with "+n more rules" (or the chip "+n") open
+      let opened = false;
+      for (const [u, D] of [['isle-of-sgail', SG], ['whittleton-creek', WC]]) {
+        for (const rid of ['run-1', 'run-2']) {
+          const run = D.runs.find((x) => x.id === rid); if (!run) continue;
+          for (let i = 0; i < run.legs.length && !opened; i++) {
+            await open(page, u, stepHash(D, rid, i));
+            if (await page.locator('#band .cond.more:not([hidden])').count()) { await page.click('#band .cond.more:not([hidden])'); await settle(page); await page.waitForTimeout(60); opened = true; }
+          }
+          if (opened) break;
+        }
+        if (opened) break;
+      }
+      if (opened) { await g('conditions "+n more" open'); await shot('conditions-more'); await page.keyboard.press('Escape'); }
+      else notes.push('no step with "+n more" at this width');
+      await open(page, 'isle-of-sgail', stepHash(SG, 'run-1', 6)); await page.click('#band .rulesbtn').catch(() => {}); await settle(page); await g('rules open'); await shot('rules-open');
+      for (const h of ['#/all/overview', '#/all/run-1/briefing/goal', '#/all/run-1/briefing/loadout', '#/all/run-1/debrief', '#/all/finished']) { await open(page, 'isle-of-sgail', h); await g(h); }
+      await open(page, 'whittleton-creek', '#/all/overview');
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; })); await g('overview, all steps open');
+      await open(page, 'himmelstein', stepHash(HIM, 'run-1', 1)); await g('himmelstein step');
+      await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 2)); await page.evaluate(() => HG.keyHelp()); await settle(page); await g('key help'); await shot('keyhelp'); await page.keyboard.press('Escape');
+      if (W < 600) { await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 2)); if (phone) await page.tap('.floorpick').catch(() => {}); else await page.click('.floorpick').catch(() => {}); await settle(page); await g('phone floor list'); await shot('floor-list'); }
+      // the toast with Undo after a tick
+      await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 1)); await page.keyboard.press('t').catch(() => {}); await settle(page); await g('tick toast'); await page.keyboard.press('t').catch(() => {});
+      await page.evaluate(() => { localStorage.removeItem('hg:whittleton-creek:done'); });
+      report('GLYPHS', vp, bad === 0, bad ? notes.slice(0, 4).join(' || ') : `Play: every state free of typed or drawn glyphs, library icons loaded${notes.length ? ' · ' + notes.join('; ') : ''}`);
     }
 
     // P1: hover cards on every link of Whittleton Runs 1 and 2: never over a pin, never over the hovered link; docking rare

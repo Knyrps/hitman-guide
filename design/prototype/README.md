@@ -11,6 +11,8 @@ Run: `python3 -m http.server 4400 --directory design/prototype`, then open http:
 | `css/ci.css` | Tokens and shared components (strip, drop-downs, buttons, tags, ticks, dialogs, hover card, entity link colours). Every page loads it. |
 | `css/play.css` | Play page layout only. |
 | `js/shell.js` | `HG` namespace: the one icon lookup `HG.ICONS` (role → file, from `design/ICONS.md`), `HG.linkIcon(entity)` (the wiki icon for any entity shown outside the map; `HG.wikiIcons(root)` rewrites rendered links), stored progress (`HG.store`, same localStorage keys as the current app), top strip with unit switcher and menus, status export, key help, hover cards, toast, `HG.stub()` for the pages not built yet. |
+| `assets/icons/lib/` | Generic interface glyphs (chevrons, arrows, tick, search, undo, external, zoom): Material Symbols Sharp 600 SVGs plus the Apache 2.0 LICENSE. Role → file in `HG.LIB` (shell.js); `HG.lib(role)` renders one, `HG.kbd(key)` an arrow key cap. See `design/ICONS.md`, "Interface glyphs: icon library". |
+| `tools/glyphs.cjs` | Shared check (`check.cjs --only=GLYPHS`, `check-pages.cjs --only=glyphs`): no typed or drawn glyph on screen, every library file loads. |
 | `js/conditions.js` | The conditions band's data: labels, standard sentences, rated presets, the classification rules (`HG.runPresets`, `HG.conditions`). Change wording or the set of conditions here only. |
 | `js/map.js` | `HG.createMap(el, unit.map)`: Leaflet over the floor plans with the app's pins; fits keep pins clear of the floating controls. Reusable by the Map page. |
 | `js/play.js` | The Play page: overview, briefing, play, debrief, finished. |

@@ -112,3 +112,35 @@ Searched as well, and not icons: `src/styles/global.css:283` (`::after` with the
 ## What the owner would have to supply himself
 
 Nothing was blocked on the wiki. The 9 "none" needs do not exist as files on the wiki at all. The only route to real icons for them would be the game itself: his own screenshots of the pause menu (save/load) or of HUD states. That is his call. Until then, use the text treatments named above.
+
+## Interface glyphs: icon library
+
+Owner's instruction (2026-12-21): "Revise drawn icons again. Always rather use real icon libs. E.g. the chevrons in the accordions." The wiki and HITMAPS rules above cover icons with a **game meaning**. The **generic interface glyphs** (chevrons, arrows, close, plus and minus, tick, sort, search, undo, external link) were typed characters (▾ ▸ → ← ↓ ↗ + − ✓) or CSS pseudo-element content until then. They now come from one real icon library.
+
+**The rule.** Game meaning = Hitman wiki file. Map canvas (and its legend, plus the conditions "spotted" and "cameras") = HITMAPS. Generic interface = the library below. Nothing is drawn (no inline SVG, no CSS triangles or rotated squares) and nothing is typed as an icon (▾ ▼ ▸ ▶ → ← ↑ ↓ ↗ × ✕ ✓ ✔ + − • ‹ › « » used as a symbol). A control with a keyboard shortcut shows its label and one key cap and no decorative icon; the key caps of the arrow keys hold the library arrow.
+
+- Library: **Material Symbols**, style **Sharp** (square ends and corners, matching the square panels), weight **600** (fits the heavy capitals and the 2 px outline of the wiki icons at 16 to 24 px). npm package `@material-symbols/svg-600`, version **0.51.0**. Licence: **Apache License 2.0**, copied as `design/prototype/assets/icons/lib/LICENSE`.
+- Installed outside the repo; only the SVG files in use are copied to `design/prototype/assets/icons/lib/`. No network at run time.
+- One lookup: the "library icons" block in `design/prototype/js/shell.js` (`HG.LIB`, role → file). `HG.lib(role, size, label)` renders `<i class="li" data-li="role">`, a CSS mask over `currentColor`, so the icon takes the text colour in every state (hover, the red selected fill, white bars). Pseudo-elements (folding carets, select arrows, `<details>` markers, checkbox ticks, the search field's clear button) use the same files through the custom properties `--li-<role>` that the block writes on `:root`.
+- Sizes on the 4 px grid: 16 px by default (next to 13 to 16 px capitals), 12 px in key caps, sort heads and micro labels, 20 px for the zoom buttons.
+- Folding: a closed group shows `chevron-right`, an open one `chevron-down` (Home location groups, `<details>`); a menu button shows `chevron-down`, and `chevron-up` while its menu is open. The icon swaps, it does not rotate, so nothing moves under reduced motion either.
+- Check: `tools/glyphs.cjs`, run by `tools/check.cjs --only=GLYPHS` and by `tools/check-pages.cjs --only=glyphs`, fails on any listed glyph in visible text or generated content, on a native `<select>` arrow, `<details>` marker or checkbox, on inline SVG outside the map, and on a library file that does not load.
+
+| Role | File (`assets/icons/lib/`) | Where |
+| --- | --- | --- |
+| `chevron-down` | `keyboard_arrow_down.svg` | "More", section menu and "Floor n" buttons, the Sort select, open location groups on Home, open `<details>`, the "Rules" button of the conditions band |
+| `chevron-up` | `keyboard_arrow_up.svg` | The same buttons while their menu or pop-up is open |
+| `chevron-right` | `keyboard_arrow_right.svg` | Folded location groups on Home, closed `<details>` (step sources, "All n steps", "Navigation layers") |
+| `arrow-right` | `arrow_forward.svg` | Next key cap, "From → To" line of a step, "9 → 10" level change in the debrief |
+| `arrow-left` | `arrow_back.svg` | Back key cap (step, briefing, debrief) |
+| `arrow-up` | `arrow_upward.svg` | ↑ key cap in the key help |
+| `arrow-down` | `arrow_downward.svg` | ↓ key cap in the key help, "Show missions" jump link on Home |
+| `sort-asc` / `sort-desc` | `arrow_upward.svg` / `arrow_downward.svg` | Sorted table head (Challenges: Challenge and XP) |
+| `external` | `open_in_new.svg` | Links that leave the guide (step sources, "Hitman wiki page") |
+| `add` / `remove` | `add.svg` / `remove.svg` | Zoom in, zoom out on the map |
+| `check` | `check.svg` | Tick inside every checked checkbox (tick rows, tables, map legend) |
+| `search` | `search.svg` | Search fields (mission picker, Challenges, Glossary, Map) |
+| `close` | `close.svg` | Clear button inside search fields (replaces the browser's own cross) |
+| `undo` | `undo.svg` | Undo in the tick toast |
+
+Left as they are on purpose: the middle dot `·` and the em dash as separators, the ellipsis of truncated text, `×` in challenge names such as "Silent Assassin ×5", `+n` counts ("+2", "+4 more rules"), the browser's default list bullets (text punctuation, not icons), the red square of the brand mark (brand, not a glyph), and progress bars, timeline ticks and the dotted branch line (data marks, not icons). The roles `close` for dialogs and `menu` are not needed: dialogs close with a text button plus its Esc key cap, and the strip's menus are text buttons with a chevron.

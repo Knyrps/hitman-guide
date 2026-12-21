@@ -318,7 +318,7 @@
     return `<div class="hd"><div class="k">${isNext ? '<span class="tag alert">Next up</span>' : ''}<span>${esc(l.game)}</span></div><div class="n">${esc(l.name)}</div></div>
       <div class="m"><div class="ln"><b>${fmt(l.d)}</b> of ${fmt(l.t)} steps · <b>${l.rd}</b> of ${l.rt} runs · <b>${l.missionsDone}</b> of ${l.missions} missions${head ? ` · ${esc(head)}` : ''}</div>
         <ul class="ms">${us.map((u) => { const n = J.nums.get(u.id); return `<li><span class="mn">${esc(u.mission)}</span><span class="mc"><b>${n.d}</b> / ${n.t}</span><span class="bar"><i style="width:${(n.d / n.t) * 100}%"></i></span></li>`; }).join('')}</ul></div>
-      <div class="go"><a href="#loc-${l.id}" data-jumploc="${l.id}">Show missions ↓</a></div>`;
+      <div class="go"><a href="#loc-${l.id}" data-jumploc="${l.id}">Show missions ${HG.lib('arrow-down')}</a></div>`;
   }
   function locHead(l) {
     const m = all.meta[l.units[0]];
@@ -417,7 +417,7 @@
           const L = J.locs.find((x) => x.id === l.id), folded = fold.has(l.id), head = locHead(l);
           const left = us.filter((u) => J.nums.get(u.id).stepsLeft).length;
           return `<tbody class="loc" data-loc="${l.id}" id="loc-${l.id}"><tr class="lochead"><th colspan="7"><button type="button" class="fold" aria-expanded="${!folded}" data-fold="${l.id}">
-            <span class="car" aria-hidden="true">${folded ? '▸' : '▾'}</span><span class="ln">${esc(l.name)}</span>
+            <span class="car" aria-hidden="true">${HG.lib(folded ? 'chevron-right' : 'chevron-down')}</span><span class="ln">${esc(l.name)}</span>
             <span class="lh">${[head, `${left} of ${us.length} missions open`].filter(Boolean).map(esc).join(' · ')}</span>
             <span class="bar" title="${L.t ? `${L.d} of ${L.t} steps` : ''}"><i style="width:${L.t ? (L.d / L.t) * 100 : 100}%"></i></span></button></th></tr>
             ${folded ? '' : us.map((u) => row(u, false)).join('')}</tbody>`;

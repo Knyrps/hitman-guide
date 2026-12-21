@@ -12,6 +12,7 @@ for root in ('assets/img/icons', 'assets/icons'):
     for d, _, fs in os.walk(os.path.join(out, root)):
         for f in fs:
             p = os.path.join(d, f); rel = os.path.relpath(p, out).replace(os.sep, '/')
+            if rel.startswith('assets/icons/lib/'): continue  # used as CSS masks, which the image shim cannot swap
             mime = {'webp': 'image/webp', 'png': 'image/png', 'svg': 'image/svg+xml', 'jpg': 'image/jpeg'}.get(f.rsplit('.', 1)[-1].lower())
             if not mime: continue
             pack[rel] = f'data:{mime};base64,' + base64.b64encode(open(p, 'rb').read()).decode()
