@@ -1,0 +1,92 @@
+# Gear by what it does. A guide asks for a capability ("a lockpick"), not for one model, unless a challenge names the item
+# or the item behaves differently. Use it as a requirement ({ gear: lockpick }), in a loadout slot (gear/lockpick) and in
+# text ([[gear/lockpick]]). A profile meets it when its inventory holds any of `items` (names as shown in the game).
+# label: shown in the guide. text: what it does, and what it does not. items: a list of names, or name -> perks when the
+# models differ in a way a step can depend on (`with:` on a requirement asks for perks).
+# Item names: the owner's inventory recording of 2026-12-17 and the Hitman wiki's unlock lists. Perks only where a
+# source gives them (rifles: wiki pages read 2026-12-21, see CLAUDE.md); an item without perks is listed plainly.
+lockpick:
+  label: Lockpick
+  text: "Opens ordinary key-locked doors quietly. Not keycard readers, keypads or safes that need a code."
+  items: [Lockpick, Lockpick Mk II, Lockpick Mk III, Classic Lockpick, Bone Lockpick, Purple Streak Lockpick]
+key-hacker:
+  label: Key hacker
+  text: "Opens keycard and RFID doors. The Disposable Scrambler does the same but only once."
+  items: [Electronic Key Hacker, Electronic Key Hacker Mk III, Disposable Scrambler]
+crowbar:
+  label: Crowbar
+  text: "Forces locked doors and crates, loudly: people nearby come to look. Also a blunt melee weapon."
+  items: [ICA Titanium Crowbar, Purple Streak Crowbar, Candy Cane Crowbar]
+wrench:
+  label: Wrench
+  text: "Loosens valves and bolts for accident kills. Only owned through featured contracts or special rewards; otherwise one from the map."
+  items: [Handyman Wrench, Purple Streak Wrench, Golden Wrench]
+screwdriver:
+  label: Screwdriver
+  text: "Exposes wires and opens panels. Only owned through featured contracts or special rewards; otherwise one from the map."
+  items: [Professional Screwdriver, Purple Streak Screwdriver]
+silenced-pistol:
+  label: Silenced pistol
+  text: "A pistol nobody hears from a few steps away. Dart pistols are not meant here."
+  items: [ICA19, ICA19 Chrome, ICA19 Black Lily, ICA19 Silverballer, ICA19 Silverballer Mk II, ICA19 Goldballer, ICA19 Shortballer, ICA19 Spider Lily, ICA19 F/A Stealth, ICA DTI Stealth, HWK21 Covert, Krugermeier 2-2, Custom 5mm DTI, The Serpent's Tongue]
+dart-pistol:
+  label: Dart pistol
+  text: "Fires sedative or emetic darts. Takes the concealed-weapon slot, not a gear slot."
+  items: { "Kalmer 1 - Tranquilizer": [sedative], "Kalmer 2 - Tranquilizer": [sedative], "Sieker 1": [emetic] }
+sniper-rifle:
+  label: Sniper rifle
+  text: "Any sniper rifle counts for Sniper Assassin. Perks decide the rest: suppressed (quiet), subsonic (bystanders do not hear the shot land), piercing (one bullet through two people). In the loadout it needs an agency pickup, or a briefcase in the other gear slot."
+  items:
+    Sieger 300 Ghost: [suppressed, subsonic]
+    Jaeger 7 Lancer: [piercing]
+    Druzhina 34: [piercing]
+    Druzhina 34 DTI: [piercing]
+    Hackl Leviathan Sniper Rifle Covert: [suppressed, subsonic, piercing]
+    ICA Bartoli Woodsman Hunting Rifle Covert: [suppressed, piercing]
+    Sieger 300: []
+    Sieger 300 Advanced: []
+    Sieger 300 Arctic: []
+    Jaeger 7: []
+    Jaeger 7 Mk II: []
+    Jaeger 7 Covert: []
+    Jaeger 7 Tiger: []
+    Jaeger 7 Green Eye: []
+    Bartoli Woodsman Hunting Rifle: []
+    The Majestic: []
+    The White Ruby Rude 300 Sniper Rifle: []
+briefcase:
+  label: Briefcase
+  text: "Carries one large or illegal item out of sight; thrown, it knocks a person out. Cannot be brought on a disguise (undercover) start."
+  items: [ICA Briefcase, ICA Briefcase Mk III, ICA Executive Briefcase, Golden Briefcase, Orange Pinstripe Briefcase, Black Leather Briefcase, Arctic Toolbox, ICA Sniper Case]
+lethal-poison:
+  label: Lethal poison
+  text: "Kills whoever eats, drinks or is injected with it. Pills and vials go into food and drink; a syringe is used on the person, from behind."
+  items: { Lethal Pills: [consumable], Lethal Poison Vial: [consumable], Antique Lethal Syringe: [syringe], Modern Lethal Syringe: [syringe], Lethal Syringe Mk II: [syringe] }
+emetic-poison:
+  label: Emetic poison
+  text: "Makes the person sick: they walk to the nearest toilet or quiet corner. Pills and vials go into food and drink; a syringe is used on the person."
+  items: { Emetic Pills: [consumable], Emetic Poison Vial: [consumable], Antique Emetic Syringe: [syringe], Modern Emetic Syringe: [syringe], Emetic Syringe Mk II: [syringe], ICA Pen Syringe Emetic: [syringe] }
+sedative-poison:
+  label: Sedative
+  text: "Puts the person to sleep without killing. Pills and vials go into food and drink; a syringe is used on the person."
+  items: { Sedative Pills: [consumable], Sedative Poison Vial: [consumable], Modern Sedative Syringe: [syringe] }
+remote-explosive:
+  label: Remote explosive
+  text: "Placed or thrown, set off from a distance. A kill by it is not an accident."
+  items: [ICA Remote Explosive, ICA Remote Explosive Mk III, Remote Explosive Duck, Remote CX Demo Block Mk II, Remote Breaching Charge, ICA Explosive Phone]
+proximity-explosive:
+  label: Proximity explosive
+  text: "Goes off when someone walks past it."
+  items: [ICA Proximity Explosive, ICA Proximity Explosive Mk III, Proximity Explosive Duck, Proximity CX Demo Block, Proximity Semtex Demo Block Mk II, RFID Triggered Explosive, ICA Tripwire Mine]
+taser:
+  label: Taser
+  text: "Electrifies a puddle or a person from a distance or by proximity; with water it is an accident kill."
+  items: [ICA Remote Taser, ICA Remote Micro Taser, ICA Proximity Taser, ICA Proximity Micro Taser, RFID Triggered Taser]
+fiber-wire:
+  label: Fiber wire
+  text: "A silent kill from behind on a standing person."
+  items: [Fiber Wire, Fiber Wire Classic, Fiber Wire Red Tie, Fishing Line]
+throwable:
+  label: Something to throw
+  text: "A coin or anything else you can pick up: thrown, it makes a noise people walk to. It never needs a gear slot, the maps are full of such things."
+  items: [Coin, Classic Coin, Greedy Little Coin, Lucky Coin]

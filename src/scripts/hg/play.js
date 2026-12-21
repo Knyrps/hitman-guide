@@ -131,9 +131,13 @@
     if (q.met) return true;
     const own = store.owned(), lv = store.mastery(unit);
     if ((q.kind === 'item' || q.kind === 'disguise') && (own.has(q.name.toLowerCase()) || (q.id && own.has(q.id)))) return true;
+    // Gear by capability: any item of the reader's own that does the job.
+    if (q.kind === 'gear' && q.items.some((n) => own.has(n))) return true;
     return q.level != null && lv != null && lv >= q.level;
   };
-  const reqText = (q) => `${esc(q.name)}${q.kind !== 'mastery' && q.level ? ` (mastery ${q.level})` : ''}`;
+  // A capability names the reader's own item that fits ("Lockpick: your Lockpick Mk III") when there is one.
+  const yours = (q) => { if (q.kind !== 'gear') return ''; const own = store.owned(); const n = q.have ?? q.items.find((x) => own.has(x)); return n ? `: your ${esc(n)}` : ''; };
+  const reqText = (q) => `${esc(q.name)}${yours(q)}${q.kind !== 'mastery' && q.level ? ` (mastery ${q.level})` : ''}`;
   // A step's way: the first variant whose requirements are all met, unless the main line was chosen for this step.
   const mainWay = () => store.pref('mainWay', {});
   const variantOf = (l) => (l.variants ?? []).find((v) => v.requires.every(metReq)) ?? null;

@@ -11,6 +11,7 @@ data/
     rulesets.yaml               rated rule sets (closed set)
     warnings.yaml               step warning tags (closed set)
     link-types.yaml             entity types (closed set)
+    gear.yaml                   gear by what it does (closed set)
     sources.yaml                every source a step can cite, by key
     achievements.yaml           Steam achievements and the steps that pay them
     imported/wiki-images.json   GENERATED: wiki title -> picture file
@@ -38,7 +39,8 @@ a target, character, disguise, area, start, pickup, exit, unlock, challenge or s
 intel, place and shortcut names are only warnings, `npm run check -- --warn`). An unknown id fails the build.
 
 Ids: `type/slug`, slug `[a-z0-9-]+`. `type` is one of `game/link-types.yaml`: target, npc, disguise, area, poi, object,
-item, intel, start, pickup, exit, shortcut, unlock, challenge, save. Challenges are `challenge/<challenge id>`, saves
+item, intel, start, pickup, exit, shortcut, unlock, gear, challenge, save. `gear/<key>` is a capability of `game/gear.yaml`
+(see Gear by what it does); it exists in every mission without an entry in `entities.yaml`. Challenges are `challenge/<challenge id>`, saves
 `save/<save id>`. Where a field takes a map place (`at`, `aim`, `marks`), `id#n` picks the n-th pin of that entity (0-based);
 without `#n` the pin nearest the previous step is used.
 
@@ -145,10 +147,28 @@ variant is not shown. `replaces`: steps of the same run that the variant makes u
 
 ### Requirements
 
-One key each: `{ item: item/... | unlock/... | disguise/... }` (owned, by name), `{ mastery: n }` (location mastery),
+One key each: `{ gear: <key>, with?: [perks] }` (any owned item of that capability, see below),
+`{ item: item/... | unlock/... | disguise/... }` (one particular thing, owned, by name), `{ mastery: n }` (location mastery),
 `{ start: start/... }` or `{ disguise: disguise/... }` (a starting location or disguise start; met when the mission's
 `mastery` list does not name it or names a level already reached). Loadout gear the profile does not own is added to the
 run's needs automatically.
+
+### Gear by what it does
+
+A step rarely needs one model; it needs what the item does. Ask for the capability:
+
+```yaml
+requires: [{ gear: lockpick }]                              # any lockpick
+requires: [{ gear: sniper-rifle, with: [suppressed, piercing] }]   # only rifles that have both perks
+loadout: { gear: [gear/lockpick, gear/lethal-poison], pistol: gear/silenced-pistol, ... }
+text: "Pick the door with your [[gear/lockpick]]."
+```
+
+Capabilities and their items are in `game/gear.yaml` (`label`, `text`, `items`: names as shown in the game, optionally
+with perks). A profile meets one when its inventory holds any listed item with every perk asked for; Play then names that
+item ("Lockpick: your Lockpick Mk III"). Name a particular item (`{ item: ... }`, `[[item/...]]`) only when a challenge
+names it (the Janbiya, the gold idol), when it lies on the map (the hammer on the crate), or when the game fixes the
+loadout. A coin never takes a gear slot: anything thrown distracts (`gear/throwable`).
 
 ### Conditions
 
@@ -179,6 +199,7 @@ whole mission. The build fails if no slot is free.
 - `rulesets.yaml`: per rule set `icon`, `def` (default state per condition), `summary`, `rules`, `hidden`, `replaces`.
 - `warnings.yaml`: per tag `label` and `text`.
 - `link-types.yaml`: entity type -> display name.
+- `gear.yaml`: `key: { label, text, items }`; `items` is a list of names or `name: [perks]`.
 - `sources.yaml`: `key: { label, url }`. Keys are global: prefix new ones with the mission (`paris-wiki-...`).
 - `achievements.yaml`: `asOf`, `achievements: [{ name, text, state: plan|doubt|blocked|manual, note?, where: [{ map: <unit id>, challenge? | run? }] }]`.
 
@@ -222,6 +243,6 @@ node tests/fixtures/make-data.mjs /tmp/fx   # a data directory with an example o
 fields have a worked example in `tests/fixtures/features/guide.yaml`, a test copy of the Whittleton Creek escalations guide.
 
 The loader (`src/lib/data.ts`) fails the build on: unknown references, entities or challenges; unlinked names; an unknown
-condition key, warn tag, rule set or explicit state; a requirement, `until`, level `from` or variant `replaces` naming
+condition key, warn tag, rule set, explicit state, gear key or perk; a requirement, `until`, level `from` or variant `replaces` naming
 something that does not exist; a save that is declared but never made, two saves in a row, no free save slot; a marked place
 without a pin; an unknown source key; a profile challenge id that does not exist; with `checkLoadouts: true`, gear not owned.

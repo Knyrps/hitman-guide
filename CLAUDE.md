@@ -296,3 +296,7 @@ All content now lives under `data/`; `data/README.md` is the contract and the on
 - Optional schema fields for from-zero guides exist (run `ruleset`, explicit condition states, `alive` with `until`, escalation `levels`, step `warn`, `requires`, `variants`); no real guide uses them yet. Examples: `tests/fixtures/features/guide.yaml`.
 - His plan (2026-12-21): every guide is to be rewritten as a complete from-zero walkthrough that does not depend on his unlocks. That writing is done by another session on the branch `walkthroughs` and stays OFF `main` until he has finished playing through the app as it is, escalations and bonus missions included (his word). Infrastructure that does not change what his current guides show goes to `main`.
 - Today's routes pay 912 of the 1,752 mission challenges; the rest have no route because he had done them.
+
+## Gear by what it does (his decision, 2026-12-21; on branch `walkthroughs` only so far)
+
+Guides ask for a capability, not a model: `{ gear: lockpick }`, `{ gear: sniper-rifle, with: [suppressed, piercing] }`, `gear/lockpick` in a loadout slot, `[[gear/lockpick]]` in text. Capabilities and their items are in `data/game/gear.yaml`; the contract section is "Gear by what it does" in `data/README.md`. Name one particular item only when a challenge names it, when it lies on the map, or when the game fixes the loadout. The code for it (loader, Play, schema test) lives on `walkthroughs` and has to come to `main` with the walkthroughs, or be cherry-picked earlier.

@@ -42,7 +42,7 @@ const good = `  - id: run-1
         text: "Take the [[item/key]]."
         warn: [hostile-area, noise]
         variants: [{ requires: [{ item: item/lockpick }], do: Pick the lock, text: "Use the [[item/lockpick]].", replaces: [door] }]
-      - { id: door, do: Open the door, text: "With the [[item/key]]." }
+      - { id: door, do: Open the door, text: "With the [[item/key]], or pick it with a [[gear/lockpick]].", requires: [{ gear: lockpick }, { gear: sniper-rifle, with: [piercing] }] }
       - { id: kill, do: Kill him, earns: [kill-boss], requires: [{ item: item/key }], status: { kills: none } }
 `;
 mission('good', good);
@@ -54,6 +54,8 @@ const bad = {
   'bad-require': good.replace('{ item: item/lockpick }', '{ item: item/crowbar }'),
   'bad-level': good.replace('from: kill,', 'from: later,'),
   'bad-state': good.replace('is: allowed', 'is: maybe'),
+  'bad-gear': good.replace('{ gear: lockpick }', '{ gear: skeleton-key }'),
+  'bad-perk': good.replace('with: [piercing]', 'with: [homing]'),
 };
 for (const [id, run] of Object.entries(bad)) mission(id, run);
 
@@ -78,7 +80,9 @@ check('a step ends a condition with none', !st(kill, 'kills') && !!st(door, 'kil
 check('warnings with label and text', key.warn?.map((x) => x.label).join() === 'Hostile area,Noise' && !!key.warn[0].text);
 check('variant: met by owned gear, replaces as step key', key.variants?.[0].requires[0].met === true && key.variants[0].replaces[0] === 'run-1-door');
 check('step requirement: not owned', kill.requires?.[0].met === false && kill.requires[0].name === 'Door Key');
-check('nothing extra on a plain step', !('warn' in door) && !('variants' in door) && !('requires' in door));
+check('gear by capability: met by any item that does the job, and it names that item', door.requires?.[0].met === true && door.requires[0].have === 'Lockpick' && door.requires[0].kind === 'gear');
+check('gear with a perk: only the items that have it, unmet here', door.requires?.[1].met === false && door.requires[1].items.includes('jaeger 7 lancer') && !door.requires[1].items.includes('sieger 300 ghost'));
+check('nothing extra on a plain step', !('warn' in kill) && !('variants' in door));
 for (const id of Object.keys(bad)) {
   let msg = '';
   try { loadMap(id); } catch (e) { msg = e.message; }

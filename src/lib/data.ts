@@ -46,9 +46,14 @@ const CondValue = z.union([z.string(), z.object({ is: z.enum(['allowed', 'forbid
 const AliveList = z.array(z.object({ who: z.string(), until: z.string().optional() }).strict());
 const Status = z.object(Object.fromEntries(STATUS_KEYS.map((k) => [k, k === 'alive' ? z.union([z.string(), AliveList]) : CondValue]))).partial().strict();
 export type CondVal = z.infer<typeof CondValue> | z.infer<typeof AliveList>;
-// What a run or step needs: an item or disguise the player owns (entity id), a mastery level, a starting location, or
+// What a run or step needs: gear by capability (any item that does the job), an item or disguise the player owns (entity id), a mastery level, a starting location, or
 // a disguise start (both unlocked by mastery when the mission's mastery list names them).
+// Gear by what it does (data/game/gear.yaml): per capability its label, text and the items that provide it, each with perks.
+type Gear = { label: string; text: string; items: Record<string, string[]> };
+export const GEAR: Record<string, Gear> = Object.fromEntries(Object.entries(GAME.gear as Record<string, { label: string; text: string; items: string[] | Record<string, string[]> }>)
+  .map(([k, g]) => [k, { label: g.label, text: g.text, items: Array.isArray(g.items) ? Object.fromEntries(g.items.map((n) => [n, []])) : g.items }]));
 const Requirement = z.union([
+  z.object({ gear: z.string(), with: z.array(z.string()).min(1).optional() }).strict(),
   z.object({ item: z.string().regex(/^(item|unlock|disguise)\/[a-z0-9-]+$/) }).strict(),
   z.object({ mastery: z.number().int().min(1) }).strict(),
   z.object({ start: z.string().regex(/^start\/[a-z0-9-]+$/) }).strict(),
@@ -183,6 +188,11 @@ export function loadMap(id: string) {
       wiki: c.wiki ?? c.name, locations: [], challenge: c,
     });
   }
+  // Every capability is an entity too, so guide text and loadouts can refer to "a lockpick" as [[gear/lockpick]].
+  for (const [k, g] of Object.entries(GEAR)) {
+    entities.set(`gear/${k}`, { id: `gear/${k}`, type: 'gear', name: g.label, locations: [],
+      summary: `${g.text} Any of these does the job: ${Object.keys(g.items).join(', ')}.` } as Entity);
+  }
   for (const e of entities.values()) {
     if (!TYPES[e.type]) fail(`entity ${e.id}: unknown type ${e.type}`);
     if (!e.image && e.wiki && wikiImages[e.wiki]) e.image = wikiImages[e.wiki];
@@ -198,6 +208,16 @@ export function loadMap(id: string) {
   const reqView = (q: Req, where: string) => {
     const masteryOf = (ref: string) => meta.mastery.find((m) => m.ref === ref)?.level;
     if ('mastery' in q) return { kind: 'mastery', name: `Mastery ${q.mastery}`, level: q.mastery, met: state.masteryLevel >= q.mastery };
+    if ('gear' in q) {
+      const g = GEAR[q.gear] ?? fail(`${where}: unknown gear "${q.gear}" (data/game/gear.yaml)`);
+      const known = new Set(Object.values(g.items).flat());
+      for (const p of q.with ?? []) if (!known.has(p)) fail(`${where}: gear ${q.gear} has no item with the perk "${p}"`);
+      // The items that do the job (all perks asked for), lower-case, so the browser can match its own gear list.
+      const items = Object.entries(g.items).filter(([, perks]) => (q.with ?? []).every((p) => perks.includes(p))).map(([n]) => n);
+      const have = items.find((n) => owned.has(n.toLowerCase()));
+      return { kind: 'gear', id: `gear/${q.gear}`, name: q.with?.length ? `${g.label} (${q.with.join(', ')})` : g.label,
+        items: items.map((n) => n.toLowerCase()), ...(have ? { have } : {}), met: !!have };
+    }
     const id = 'item' in q ? q.item : 'start' in q ? q.start : q.disguise;
     const e = entities.get(id) ?? fail(`${where}: ${id} does not exist`);
     if ('item' in q) return { kind: 'item', id, name: e.name, met: owned.has(e.name.toLowerCase()) };
@@ -253,6 +273,8 @@ export function loadMap(id: string) {
       const lacks: string[] = [];
       for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {
         const e = entities.get(ref) ?? fail(`${run.id} loadout: ${ref} does not exist`);
+        // A capability in a slot is met by any item that provides it.
+        if (e.type === 'gear') { if (!Object.keys(GEAR[ref.slice(5)].items).some((n) => owned.has(n.toLowerCase()))) { if (profile.checkLoadouts) fail(`${run.id} loadout: no ${e.name} in the inventory of profile ${PROFILE}`); lacks.push(e.id); } continue; }
         if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) {
           if (profile.checkLoadouts) fail(`${run.id} loadout: "${e.name}" is not in the inventory of profile ${PROFILE}`);
           lacks.push(e.id);
@@ -376,7 +398,7 @@ export function unlinked(map: GuideMap, text: string) {
   const plain = raw.toLowerCase();
   const hits: { id: string; name: string; strict: boolean }[] = [];
   for (const e of map.entities.values()) {
-    const strict = !['item', 'object', 'intel', 'poi', 'shortcut'].includes(e.type);
+    const strict = !['item', 'object', 'intel', 'poi', 'shortcut', 'gear'].includes(e.type);
     for (const name of [e.name, ...(e.aliases ?? [])]) {
       if (name.length < 5 && e.type !== 'save') continue;
       const re = new RegExp(`(^|[^a-z0-9])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`);

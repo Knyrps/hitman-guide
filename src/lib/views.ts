@@ -93,7 +93,9 @@ export function playData(m: GuideMap) {
 
     // What the run needs that the baked-in profile may lack: its own requirements and the loadout gear it does not own.
     const needs = [...(run.requires ?? []).map((q) => m.reqView(q, run.id)),
-      ...(m.missingGear.get(run.id) ?? []).map((id: string) => ({ kind: 'item', id, name: m.entities.get(id)!.name, met: false, loadout: true }))];
+      ...(m.missingGear.get(run.id) ?? []).map((id: string) => id.startsWith('gear/')
+        ? { ...m.reqView({ gear: id.slice(5) }, run.id), loadout: true }
+        : { kind: 'item', id, name: m.entities.get(id)!.name, met: false, loadout: true })];
     return {
       id: run.id, title: run.title, scope: run.scope,
       ...(run.ruleset !== undefined ? { ruleset: run.ruleset === 'none' ? null : run.ruleset } : {}),
