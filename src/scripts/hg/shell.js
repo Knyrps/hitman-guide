@@ -32,7 +32,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
     'lo-start': 'icons/wiki/start-location.webp', 'lo-suit': 'icons/wiki/disguise.webp', 'lo-pistol': 'icons/wiki/pistol.webp',
     'lo-gear': 'icons/wiki/tool.webp', 'lo-smuggle': 'icons/wiki/smuggled-item.webp',
     challenge: 'icons/wiki/objective.webp', challenges: 'icons/wiki/objective.webp', unlocks: 'icons/wiki/inventory.webp',
-    glossary: 'icons/wiki/intel.webp', achievements: 'icons/wiki/classic.webp', home: 'icons/wiki/mission.webp', debrief: 'icons/wiki/classic.webp',
+    glossary: 'icons/wiki/intel.webp', achievements: 'icons/wiki/classic.webp', chains: 'icons/wiki/classic.webp', home: 'icons/wiki/mission.webp', debrief: 'icons/wiki/classic.webp',
     // ---- HITMAPS icons still used outside the map, only because the wiki has none. Swap here if wiki files turn up.
     // (Link types item, object and shortcut also keep their HITMAPS icon; those come with the data's link HTML.)
     'cond-seen': 'icons/hitmaps/blend-in.webp', 'cond-cameras': 'icons/hitmaps/camera.webp',
@@ -202,6 +202,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
       `<a class="brand" href="${HG.homeUrl()}"><i></i><span class="bt">Mastery guide</span></a>` +
       `<a class="glob" href="${HG.homeUrl()}"${ctx.section === 'home' ? ' aria-current="page"' : ''}>All maps</a>` +
       `<a class="glob" href="${HG.url('achievements/')}"${ctx.section === 'achievements' ? ' aria-current="page"' : ''}>Achievements</a>` +
+      `<a class="glob" href="${HG.url('chains/')}"${ctx.section === 'chains' ? ' aria-current="page"' : ''}>Chains</a>` +
       (u ? `<button class="unitsw" type="button" id="unitsw" aria-haspopup="dialog" aria-expanded="false" title="Switch mission (/)"><span><span class="lc">${HG.esc(u.loc)} </span><small>${HG.esc(u.mission)}</small></span><kbd>/</kbd></button>`
          : `<button class="unitsw" type="button" id="unitsw" aria-haspopup="dialog" aria-expanded="false" title="Switch mission (/)"><span>Pick a mission</span><kbd>/</kbd></button>`) +
       (u ? sections(u).map(sec).join('') : '') +
@@ -211,7 +212,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
       '<button type="button" id="utilmenu" aria-haspopup="dialog" aria-expanded="false" title="More">More<span class="caret"></span></button>';
     document.getElementById('unitsw').addEventListener('click', (e) => switcher(e.currentTarget, ctx));
     document.getElementById('secmenu').addEventListener('click', (e) => menu(e.currentTarget, [
-      { label: 'All maps', href: HG.homeUrl(), current: ctx.section === 'home' }, { label: 'Achievements', href: HG.url('achievements/'), current: ctx.section === 'achievements' },
+      { label: 'All maps', href: HG.homeUrl(), current: ctx.section === 'home' }, { label: 'Achievements', href: HG.url('achievements/'), current: ctx.section === 'achievements' }, { label: 'Chains', href: HG.url('chains/'), current: ctx.section === 'chains' },
       ...(u ? sections(u).map((s) => ({ label: s[1], href: HG.sectionUrl(s[0], u.id), current: ctx.section === s[0] })) : []),
     ]));
     document.getElementById('utilmenu').addEventListener('click', (e) => menu(e.currentTarget, [

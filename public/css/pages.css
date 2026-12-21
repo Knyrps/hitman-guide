@@ -445,3 +445,16 @@ tr.dprow .dpanel { margin-top: var(--gap-hair); }
 
 /* The overview uses the whole window: its table and the mission panel gain from the width. */
 .sheet.home { max-width: none; }
+
+/* Chains: stops in order, the next one marked. */
+.chain { background: var(--panel); padding: 1rem 1.1rem 1.1rem; margin-top: 1rem; }
+.chain .ch-head { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; }
+.chain h2 { font-size: var(--fs-h2); font-weight: 800; text-transform: uppercase; }
+.chain .ch-count { white-space: nowrap; text-align: right; } .chain .ch-count b { font-size: 2rem; font-weight: 800; line-height: 1; } .chain .ch-count span { color: var(--dim); font-size: var(--fs-small); margin-left: .25rem; }
+.ch-stops { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: 2px; }
+.ch-stops li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .8rem; align-items: center; background: var(--panel2); padding: .55rem .8rem .55rem 0; border-left: 4px solid transparent; }
+.ch-stops li.next { border-left-color: var(--accent); }
+.ch-stops li.done { opacity: .6; }
+.ch-stops .num { font-size: 1.3rem; font-weight: 800; text-align: center; color: var(--dim); } .ch-stops li.next .num { color: var(--text); }
+.ch-stops .t { font-weight: 800; display: block; } .ch-stops .d { font-size: var(--fs-small); color: var(--dim); }
+.chain .ch-foot { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: .9rem; }

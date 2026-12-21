@@ -2,7 +2,7 @@
 // data files (design/prototype/data/*.json, which its tools/extract*.mjs scraped from the old site), so the browser code
 // of the prototype runs on them unchanged.
 import { readJson } from './datadir.mjs';
-import { loadMap, mapIds, unitInfo, url, render, refLink, legRefs, legUrl, legTitle, card, SCOPES, STATUS_KEYS, TYPES, WARNINGS, IS, sources, entityUrl, type GuideMap, type CondVal } from './data.ts';
+import { loadChains, loadMap, mapIds, unitInfo, url, render, refLink, legRefs, legUrl, legTitle, card, SCOPES, STATUS_KEYS, TYPES, WARNINGS, IS, sources, entityUrl, type GuideMap, type CondVal } from './data.ts';
 import { iconFile } from './icons.ts';
 
 const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -155,6 +155,12 @@ export function playData(m: GuideMap) {
     baseline: m.state.done, xp: Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])),
     keep: m.challenges.filter((c) => c.reward || c.category === 'The Classics').map((c) => c.id),
     challenges: challengeMeta(m),
+    // Chains this unit is a stop of: shown at the debrief of the run that pays the stop, with the way to the next one.
+    chains: loadChains().flatMap((c) => c.stops.map((st, i) => ({ st, i, c })).filter((x) => x.st.unit === m.id).map(({ st, i, c }) => ({
+      id: c.id, name: c.name, n: i + 1, total: c.stops.length, run: st.run, challenge: st.challenge,
+      next: c.stops[i + 1] ? { unit: c.stops[i + 1].unit, challenge: c.stops[i + 1].challenge, label: `${c.stops[i + 1].place}, Run ${c.stops[i + 1].runNo}`, href: c.stops[i + 1].runHref } : null,
+      page: url(`chains/#${c.id}`),
+    }))),
     hasMap: m.hasMap, blocks: m.route.blocks,
     noMapNote: m.hasMap ? null : (m.hitmapsUrl ? `<b>No map for this mission</b><p>HITMAPS offers it only as a tiled map, which this guide cannot draw. Every step says in words where to look. The interactive map is on <a href="${esc(m.hitmapsUrl)}" rel="noreferrer">HITMAPS</a>.</p>` : `<b>No map for this mission</b><p>HITMAPS has no map for it. Every step says in words where to look.</p>`),
     intro: r(m.route.intro), rules: m.route.rules.map(r), scopes: SCOPES,

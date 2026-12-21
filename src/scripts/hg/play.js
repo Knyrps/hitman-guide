@@ -907,12 +907,18 @@ import { prune } from '../../lib/prune.mjs';
       const plan = levelAt(now + earns.filter((c) => !d.has(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0));
       mastery = `<div class="mastery"><div class="mt-head"><span class="kicker">Location mastery</span><b>${lvNow > lvBefore ? `${lvBefore} ${HG.lib('arrow-right', 'tx', 'to')} ` : ''}${lvNow} / ${D.maxLevel}</b>${plan > lvNow ? `<span class="dim small">${plan} once everything of this run is ticked</span>` : ''}</div>${mtrack({ level: lvNow, plan, fresh: lvNow > lvBefore ? [lvBefore, lvNow] : null, span: plan > lvBefore ? [lvBefore, plan] : null })}</div>`;
     }
+    // A run that pays a stop of a chain says where the chain goes next.
+    const chainBox = (D.chains ?? []).filter((c) => c.run === r.id).map((c) => {
+      const got = d.has(c.challenge);
+      return `<div class="callout way chainbox"><span class="k">${esc(c.name)} · stop ${c.n} of ${c.total}</span>${got ? (c.next ? `This stop is done. Next stop: <a class="btn small" href="${esc(c.next.href)}">${esc(c.next.label)}</a>` : 'This was the last stop: the chain is complete.') : 'Tick its challenge above when it has popped; then the next stop opens here.'} <a href="${esc(c.page)}">All stops</a></div>`;
+    }).join('');
     const nxt = nextRunOf(r);
     return `<div class="pg debrief"><div class="announce">Run ${runNo(r)} · Complete</div>
       <div><div class="kicker">Debrief · Run ${runNo(r)} of ${D.runs.length}</div><h1>${esc(r.title)}</h1></div>
       <p class="dim">Tick everything that showed its popup. Anything left open stays in the plan.</p>
       ${earns.length ? `<div class="dchal"><h3>Challenges of this run</h3>${earns.map((c) => tickRow(c, d)).join('')}
         <div class="dtotal"><span>Run total${before.length ? ` <span class="dim small">(${before.length} already done before this plan, not counted)</span>` : ''}</span><b class="${xp ? '' : 'zero'}">+${fmt(xp)} XP</b><span class="dim small">of ${fmt(xpAll)}</span></div></div>` : '<p>This run has no challenge of its own to tick.</p>'}
+      ${chainBox}
       ${mastery}
       ${rewards.length ? `<div><h3>Unlocks</h3><ul class="dunl">${rewards.map((c) => `<li class="${d.has(c) ? 'got' : ''}"><b>${esc(D.challenges[c].reward)}</b><span class="dim small">${d.has(c) ? 'unlocked' : `when ${esc(chName(c))} is ticked`}</span></li>`).join('')}</ul></div>` : ''}
       <div class="pgfoot"><button class="btn back" type="button" data-backplay>${HG.kbd('←')}<span>Back to the last step</span></button><button class="btn primary" type="button" data-nextrun><span>${nxt ? `Next run: ${esc(nxt.title.split(':')[0])}` : 'Finish'}</span><kbd>Enter</kbd></button></div></div>`;

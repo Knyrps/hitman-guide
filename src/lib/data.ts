@@ -491,6 +491,33 @@ export function card(map: GuideMap, e: Entity) {
   };
 }
 
+// Chains (data/game/chains.yaml): challenges played on several missions in a fixed order, each stop resolved to the run and
+// the step that pays it. A wrong unit or challenge id fails the build.
+const ChainIn = z.object({
+  id: z.string(), name: z.string(), text: z.string(), reward: z.string().optional(),
+  stops: z.array(z.object({ map: z.string(), challenge: z.string() }).strict()).min(2),
+}).strict();
+export function loadChains() {
+  const raw = read('game/chains.yaml');
+  // A unit that is not in the data set is skipped (as on the achievements page), and a chain needs two stops to be one.
+  const have = new Set(mapIds());
+  return z.array(ChainIn).parse(raw.chains).map((c) => ({
+    id: c.id, name: c.name, text: c.text, reward: c.reward ?? null,
+    stops: c.stops.filter((w) => have.has(w.map)).map((w, i) => {
+      const m = loadMap(w.map);
+      const run = m.route.runs.find((r) => r.legs.some((l) => l.earns.includes(w.challenge)));
+      if (!run) throw new Error(`chains.yaml: ${c.name}, stop ${i + 1}: no step in ${w.map} earns ${w.challenge}`);
+      const legs = m.legs.get(run.id)!, leg = legs.find((l) => l.earns.includes(w.challenge))!;
+      const ch = m.challenges.find((x) => x.id === w.challenge)!;
+      return {
+        unit: m.id, place: m.meta.name, mission: m.meta.mission, run: run.id, runNo: m.route.runs.indexOf(run) + 1, runTitle: run.title,
+        steps: legs.length, step: leg.n, challenge: ch.id, challengeName: ch.name, xp: ch.xp ?? 0, baseline: m.state.done.includes(ch.id),
+        runHref: url(`${m.id}/#/all/${run.id}/briefing/goal`), stepHref: legUrl(m.id, run.id, leg.id),
+      };
+    }),
+  })).filter((c) => c.stops.length > 1);
+}
+
 // Steam achievements still locked, each resolved to the steps that pay it. A wrong unit, run or challenge id fails the build.
 const AchievementIn = z.object({
   name: z.string(), text: z.string(), state: z.enum(['plan', 'doubt', 'blocked', 'manual']), note: z.string().optional(),
