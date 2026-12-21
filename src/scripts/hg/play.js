@@ -767,7 +767,7 @@ import { prune } from '../../lib/prune.mjs';
     const earns = stepEarns(), d = done(), n = earns.length; if (!n) return;
     const from = Math.max(0, earns.indexOf(tickCur));
     for (let k = 1; k <= n; k++) { const c = earns[(from + k) % n]; if (!openOnly || !d.has(c)) { tickCur = c; return; } }
-    tickCur = openOnly ? null : tickCur;
+    // Nothing else is open: the mark stays on the row just ticked, so the next T takes that tick back.
   }
   function tickSkip() { if (!stepEarns().length) return; tickMove(false); markTickCur(); }
   function tickFirst() {
