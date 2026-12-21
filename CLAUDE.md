@@ -328,3 +328,7 @@ Loadout tiles follow the game's planning screen: start, smuggled item, gear 1 on
 - Tick cursor: T ticks the marked row and moves on, S skips it. Remote control (More, Settings, with a port) reaches the same keys through `extras/hotkeys/helper.py` (/next /back /tick /skip); he uses Firefox and niri, so the Chrome extension is not for him.
 - App changes that need no content change may go straight to `main` (his word, twice); walkthrough content stays on `walkthroughs`. On `main` the "fixed save must be loaded" rule is switched off, because its guides still break it.
 - Known red check on the phone: P1, one hover card over its own link (the pinned tick block covers the link the test taps). Not solved.
+
+## His profile file is kept in sync by the session (his word, 2026-12-21)
+
+"halt sie immer in sync, based on your knowledge": `data/profiles/valentin.yaml` is updated by the session whenever it learns something about his state (a run he reports, an end screen, a counter he names, a unit added for something he has already done), on `walkthroughs` and on `main`. This replaces the earlier "do not edit valentin.yaml" of the walkthrough prompt. Enter only what he said or what a sync shows; say in a comment where each change comes from; never guess. Subagents still do not edit it. Script used on 2026-12-21: scratchpad `sync-profile.cjs` (new units Einarsson and Cheveyo as done, shared tier counters Silent Assassin Suit Only 10 and Sniper Assassin 6, Chongqing Run 1 done, mastery 20, panels 51/53).
