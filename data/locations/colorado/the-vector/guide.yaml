@@ -1,0 +1,184 @@
+# Route for "The Vector" (Patient Zero, Colorado), written on 2026-12-21 as a from-zero walkthrough: the player of
+# profiles/new-player.yaml who has finished The Author (which opens this mission) and Freedom Fighters Runs 1 and 2. Nobody has
+# played it for this guide.
+# Sources: the game's contract and challenge data as kept by the Peacock project, the Hitman wiki (mission page with the 24
+# possible infected, challenge pages), ludo.guide part 328 (machine-condensed, one author; part 329 is about Hokkaido and is not used). HITMAPS has no map for it.
+# Planning notes:
+# - The four infected are drawn at random each playthrough (wiki), so no step can name a person or a place. The six places and
+#   what the wiki says about the people there are in the run rules; every step says "the one Diana names".
+# - XP: 19,000, paid to Colorado mastery (shared with Freedom Fighters). Run 1 pays 12,000, Run 2 7,000. Played after
+#   Freedom Fighters Run 2 (48,000): 60,000 (level 11) and 67,000 (level 12).
+# - Run 1 combines what one clean shot per target pays: headshots, five bullets, the infected before the last hint, Silent
+#   Assassin. No lure shot there: Environmentalist fails on any missed shot (game data), and a shot at a plate, bell or bottle
+#   is one. Where is Everybody? needs some infected lured into cover (wiki), so it is a branch of Run 2, loaded away before
+#   the accidents; the escape is the other branch.
+intro: >-
+  Patient Zero, part three: a sniper nest above the Freedom Fighters farm, [[target/bradley-paine]] and four
+  [[target/infected]] whom [[npc/diana-burnwood|Diana]] picks out with clues. The [[target/infected|infected]] change every playthrough. Seven
+  challenges, 19,000 XP for Colorado mastery, two runs. Play them after Freedom Fighters Runs 1 and 2 (the rated runs first);
+  The Author opens this mission. Run 1 is one headshot each, no other bullet: four challenges at once. Run 2 hides all five
+  bodies in a branch, shoots a target while he escapes in another, and kills every target by accident.
+rules:
+  - "No map: the farm is that of Freedom Fighters, seen from one fixed sniper nest south-west of it (ludo.guide part 328). You never leave the nest."
+  - "Saving is allowed (game data). The targets are drawn when the mission starts; a load keeps them (ludo.guide part 328)."
+  - "Each [[target/infected|infected]] comes with three clues: first the place, then two traits; the last two may come in either order. Each of six places holds one [[target/infected|infected]] at most (wiki)."
+blocks: true
+runs:
+  - id: run-1
+    title: "Run 1: Five headshots, five bullets"
+    scope: m20
+    ruleset: "Silent Assassin"
+    requires: [{ gear: sniper-rifle, with: [suppressed] }]
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: { is: forbidden, say: "Shoot each target where his body drops into cover or out of everyone's sight: a body found fails [[challenge/silent-assassin]]" }
+      cameras: { is: allowed }
+      clothes: { is: forbidden, say: "The contract's outfit; you cannot change" }
+      weapon: "one bullet per target, in the head; no other shot, not even a lure"
+      exit: "as the objective shows once all five are dead"
+      alive:
+        - { who: "Everyone but the five targets" }
+        - { who: "[[target/bradley-paine]], until the last shot", until: paine }
+    goal: "One shot each from the nest, nothing else: the four [[target/infected]] as soon as two clues name them, then [[target/bradley-paine]]. [[challenge/brain-detail]], [[challenge/environmentalist]], [[challenge/quicker-than-the-eye]] and [[challenge/silent-assassin]]."
+    rules:
+      - "No lure shot in this run: every bullet must hit a target's head. Game data: [[challenge/environmentalist]] fails on the first missed shot and on any kill of a non-target, and needs exactly five bullets; a shot at a plate, a bell or a bottle is a missed shot. [[challenge/quicker-than-the-eye]] fails once [[npc/diana-burnwood|Diana]] gives a live hint, a long while after the last clue (wiki)."
+      - "Quick save after every kill; load it if a shot misses or someone sees a body."
+      - "Where the body drops out of sight without a lure (wiki). Garage: the sleeper on the roof, at the ledge where he smokes; the one under the car, asleep on his stool (into a hedge). Greenhouse area: the cook with the laptop, at it (hedge); the gardening soldier and the gardening hacker, while they tend the hedge."
+      - "Explosives expert: the itching one at the chemistry lab, at his laptop (hay stack); at the safe, the itching one by his laptop (hedge) and the one with the clipboard (hay stack near the safe). Outside the main house: the shadowboxer (hedge by the bag of leaves), the runner as he vomits (hedge), the two rakers (the hedge they tend, or the well)."
+      - "Spec ops: the sweating chess player as he enters the barn house (hay stack); the limping one at the range (hedges and hay stacks around it); the sweating one at the range, in the trailer. Junk yard: the paranoid guitar player when he stands by his chair and the paranoid tractor mechanic (hedges right of them) (wiki)."
+      - "The wiki hides six of them only after a lure shot, which this run may not fire: the eater on the garage roof, the van mechanic, the cook nearer to you, the chemistry lab man with the clipboard, the limping chess player and the two who drink (guitar, tractor). Shoot those where nobody is near."
+    loadout:
+      start: "Fixed by the contract: the sniper nest south-west of the farm"
+      suit: "Start disguise: the contract's tactical gear (fixed)"
+      pistol: "None needed"
+      gear: []
+      smuggle: null
+      notes:
+        - "The contract fixes the start and the outfit (game data). The wiki gives the [[gear/sniper-rifle]] Sieger 300 Ghost as the default loadout: take it, suppressed. Whether the planning screen offers other rifles is not written down."
+    legs:
+      - id: start
+        quicksave: true
+        do: Save, listen to the first clues
+        text: "Make a save at once. Scope the farm and listen: [[npc/diana-burnwood|Diana]] names the place of each [[target/infected|infected]], then two traits. Use the run rules to know where that person stands and where his body drops out of sight."
+        note: "ludo.guide part 328: a save at the start keeps the same targets when you load it."
+        sources: [colorado-ludo-328, colorado-vector-wiki, colorado-vector-peacock]
+      - id: infected-1
+        quicksave: true
+        do: The first infected, one headshot
+        towards: [brain-detail, environmentalist, quicker-than-the-eye]
+        warn: [unseen]
+        text: "As soon as two clues fit one person, wait until he stands where his body drops into cover (run rules), and shoot him once in the head. If you miss, load the quick save."
+        unverified: "For the six people the wiki hides only after a lure, no source names a spot where the body stays unseen without one. Shoot them when nobody is near; if someone finds the body, [[challenge/silent-assassin]] fails: load the quick save and wait for a quieter moment."
+        sources: [colorado-vector-wiki, colorado-vector-wiki-challenges, colorado-vector-peacock]
+      - id: infected-2
+        quicksave: true
+        do: The second infected
+        towards: [brain-detail, environmentalist, quicker-than-the-eye]
+        warn: [unseen]
+        text: "The same for the second [[target/infected|infected]]: two clues, a moment out of sight, one shot to the head."
+        sources: [colorado-vector-wiki, colorado-vector-peacock]
+      - id: infected-3
+        quicksave: true
+        do: The third infected
+        towards: [brain-detail, environmentalist, quicker-than-the-eye]
+        warn: [unseen]
+        text: "The same for the third [[target/infected|infected]]."
+        sources: [colorado-vector-wiki, colorado-vector-peacock]
+      - id: infected-4
+        quicksave: true
+        do: The fourth infected
+        earns: [quicker-than-the-eye]
+        towards: [brain-detail, environmentalist]
+        warn: [unseen]
+        text: "The same for the fourth [[target/infected|infected]], before [[npc/diana-burnwood|Diana]] gives any further hint about him."
+        unverified: "The wiki says 'before her last hint', the game data fails it on her live hint (what she says about someone smoking or on the phone long after the clues); a clue of the normal three may be fine. If it fails, the other challenges of this run are still open: go on."
+        sources: [colorado-vector-wiki, colorado-vector-wiki-challenges, colorado-vector-peacock]
+      - id: paine
+        quicksave: true
+        do: Paine, the fifth shot
+        earns: [brain-detail, environmentalist]
+        warn: [unseen]
+        text: "Find [[target/bradley-paine]]: he walks his round and talks to the [[target/infected|infected]]. Shoot him once in the head where his body falls out of sight."
+        unverified: "No source says where he walks or where his body can be hidden. He visits the places of the [[target/infected|infected]] (wiki), which have cover: wait until he stands by one. If his body is seen, load the quick save."
+        sources: [colorado-vector-wiki-paine, colorado-vector-wiki, colorado-vector-peacock]
+      - id: exit
+        do: End the mission
+        earns: [silent-assassin]
+        towards: [silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
+        text: "With all five dead, follow the new objective to the exit. [[challenge/silent-assassin]] pops at the mission end."
+        note: "Cross-map: if you followed the earlier guides, this is your twelfth [[challenge/silent-assassin]] rating, and [[challenge/silent-assassin-x12]] pops with the [[unlock/classic-coin]]."
+        unverified: "The contract's last objective reads 'locate the exit' (wiki); the game data has no exit for it, and how the mission ends from the nest is not written down. If no exit shows once all five are dead, open the objectives in the pause menu and do what is still open."
+        sources: [colorado-vector-wiki, colorado-vector-peacock, colorado-peacock-tiers]
+
+  - id: run-2
+    title: "Run 2: Hidden bodies, one escape, five accidents"
+    scope: m20
+    ruleset: none
+    requires: [{ gear: sniper-rifle }]
+    status:
+      kills: { is: allowed, say: "Kill only the targets" }
+      seen: { is: allowed }
+      bodies: { is: allowed }
+      cameras: { is: allowed }
+      clothes: { is: forbidden, say: "The contract's outfit; you cannot change" }
+      weapon: "Main line: accidents for every target, shot gas canisters, propane flasks, burning oil drums, the car lift, water and sockets"
+      exit: "as the objective shows once all five are dead"
+      alive:
+        - { who: "Everyone but the five targets" }
+        - { who: "[[target/bradley-paine]] on the main line until the last accident; the hide and escape branches are loaded away", until: paine }
+    goal: "From [[save/vector-start]]: every target shot where his body drops into cover, lure shots allowed, for [[challenge/where-is-everybody]] (loaded away). Then every [[target/infected|infected]] killed by an accident the wiki names for him; from [[save/vector-paine]] [[target/bradley-paine]] shot as he runs for his car (loaded away) and finally killed by an accident: [[challenge/the-one-that-almost-got-away]] and [[challenge/unsafe-work-environment]]."
+    rules:
+      - "Game data: if [[target/bradley-paine]] or an [[target/infected|infected]] escapes, the mission fails. A load brings back the state at the save, so the branches do not spoil the main line."
+      - "Lures the wiki gives for the hide branch: shoot the plate of the eater on the garage roof or of the van mechanic, a shot near the cook nearer to you, the bell for the chemistry lab man with the clipboard, the beer bottle of the two who drink; the limping chess player goes to the hay stacks as he smokes."
+      - "Accidents per place (wiki): garage, the gas canister by the plate, the oil canister on the roof, the propane flask by the sleeper's chair, the car dropped with the button beside it; greenhouse area, the propane flask by the stove or a burning oil drum; demolition range, a gas canister or the burning oil drum; main house, the gas canister, a propane flask on the well or by the barbecue, the water canister and the socket; spec ops, the gas canister by his post or the oil drum; junk yard, the oil drum by the chair or the gas canister by the tractor."
+      - "Game data: [[challenge/unsafe-work-environment]] counts only accidents, all five in one playthrough; [[challenge/where-is-everybody]] five hidden target bodies in one playthrough."
+    loadout:
+      start: "Fixed by the contract: the sniper nest south-west of the farm"
+      suit: "Start disguise: the contract's tactical gear (fixed)"
+      pistol: "None needed"
+      gear: []
+      smuggle: null
+      notes:
+        - "Any rifle the planning screen offers; the Sieger 300 Ghost is the default."
+    saves:
+      - { id: vector-start, name: START, captures: "In the nest at the very start, the targets drawn, no shot fired. Loaded once, to start the accident line with the same targets." }
+      - { id: vector-paine, name: PAINE, captures: "In the nest, the four [[target/infected|infected]] dead in accidents, [[target/bradley-paine]] alive and calm." }
+    legs:
+      - { id: start-save, do: "Save (START)", save: vector-start, text: "At once, before any shot: a load keeps the same targets (ludo.guide part 328).", sources: [colorado-ludo-328] }
+      - id: hide
+        quicksave: true
+        do: "Branch: all five shot into cover"
+        earns: [where-is-everybody]
+        text: "As each [[target/infected|infected]] is named, shoot him where his body drops into a hedge, a hay stack, the well or the trailer; lure him there first where the run rules say. [[target/bradley-paine]] last, the same way. Quick save after each kill. When the fifth body is hidden, watch the popup, then load [[save/vector-start]]."
+        unverified: "No source says where [[target/bradley-paine]]'s body can be hidden; he visits the places of the [[target/infected|infected]] (wiki), which have cover: wait until he stands by one. If a body stays in the open, load the quick save."
+        sources: [colorado-vector-wiki, colorado-vector-wiki-paine, colorado-vector-peacock]
+      - id: infected
+        load: vector-start
+        quicksave: true
+        do: Load START, the four infected by accidents
+        towards: [unsafe-work-environment]
+        text: "Load [[save/vector-start]]. As each [[target/infected|infected]] is named, wait until he stands by the hazard the run rules give for him and shoot the hazard: the canister, flask, drum, car-lift button or water canister and socket. Quick save after each."
+        note: "An explosion may alarm other targets; one who runs and gets away fails the mission (game data). If one runs, load the quick save."
+        sources: [colorado-vector-wiki, colorado-vector-peacock]
+      - { id: paine-save, do: "Save (PAINE)", save: vector-paine, text: "With four [[target/infected|infected]] dead and [[target/bradley-paine]] calm." }
+      - id: escape
+        quicksave: true
+        do: "Branch: make Paine run, shoot him running"
+        earns: [the-one-that-almost-got-away]
+        text: "Alarm [[target/bradley-paine]] without killing him: set off a hazard near him. When he runs for his car in front of the West Bridge, shoot him before he gets there. Watch the popup, then load [[save/vector-paine]]."
+        note: "Wiki: once compromised, he flees to his car in front of the West Bridge; the challenge takes any target shot while escaping."
+        unverified: "What exactly compromises him is not written down. If he does not run, load the quick save and set off a blast closer to him. If he reaches his car, the mission fails (game data): load the quick save."
+        sources: [colorado-vector-wiki-paine, colorado-vector-wiki-challenges, colorado-vector-peacock]
+      - id: paine
+        load: vector-paine
+        quicksave: true
+        do: Load PAINE, Paine by an accident
+        earns: [unsafe-work-environment]
+        text: "Load [[save/vector-paine]]. Follow [[target/bradley-paine]] on his round; when he stands by one of the hazards of the run rules, shoot it."
+        unverified: "No source names an accident for him; he visits the places of the [[target/infected|infected]] (wiki), which all have one. If he dies some other way or runs, load the quick save."
+        sources: [colorado-vector-wiki-paine, colorado-vector-wiki, colorado-vector-peacock]
+      - id: exit
+        do: End the mission
+        text: "Every challenge of this mission is earned. Follow the objective to the exit, or end the mission from the pause menu."
+        sources: [colorado-vector-peacock]

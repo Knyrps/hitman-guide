@@ -1,79 +1,128 @@
-# Route for the one Colorado escalation of the official game. Nobody has played it for this guide. Built on 2026-12-18.
+# Route for the one Colorado escalation of the official game, rewritten on 2026-12-21 for a new player who has played the
+# Freedom Fighters guide (location mastery 20 by then; the Farm House start needs 18). Nobody has played it for this guide.
 # Rules: every level's targets, disguise rule, objectives and complications were read from the contract files as kept by the
 # Peacock project (DAISY = The Farley Crescendo; name from Peacock's static/EscalationCodenames.json; complications from
 # static/GameChangerProperties.json). Wording and routes from the Hitman wiki page and ludo.guide parts 265 and 266 (one author,
 # machine-condensed; level 2 starts at the end of part 265 and goes on in part 266).
 # What the data adds to the wiki: each target must die while you wear the Hacker outfit; any other death of a target fails the
-# level. A destroyed laptop fails it too. Level 5 fails the moment you put on the Militia Elite outfit.
-# Escalations cannot be saved, so this run has no save, load or quick save. The profile stands on level 1.
-# Validation 2026-12-18: every level's objectives re-read in Peacock DAISY1-5 (targets in the Hacker outfit, laptop on 3-5, no
-# Militia Elite outfit on 5, exits only after all objectives on 5); no rule against other kills, so guards are "taken down".
-# Route re-read against ludo.guide parts 265 and 266 (both openly served).
+# level. A destroyed laptop fails it too. Level 5 fails the moment you put on the Militia Elite outfit. No level has fixed
+# entrances: the starts are those of the location's mastery.
+# Escalations cannot be saved, so this run has no save, load or quick save.
+# Left out: The Mallory Misfortune and The Otaktay Obliteration (Peacock SCULLCAP, THISTLE), which the wiki marks as HITMAN
+# (2016) only, and ARES, which exists only on the Peacock server.
 intro: >-
-  One escalation contract on the map of Freedom Fighters, five levels: [[challenge/the-farley-crescendo]]. Two hackers in the farm
-  house, [[target/joshua-trumbo|Joshua Trumbo]] and from level 2 [[target/greg-barnes|Greg Barnes]], both killed while you wear the
-  [[disguise/hacker]] outfit; from level 3 a laptop to hack. 4,000 XP and one step on the cross-map escalation tiers (your profile:
-  3 of 6 on the third tier, whose reward is an item). Skipped: The Mallory Misfortune and The Otaktay Obliteration, which the wiki
-  marks as HITMAN (2016) only and which have no level in your profile, and one more that exists only on the Peacock server.
+  One escalation contract on the map of Freedom Fighters, five levels: [[challenge/the-farley-crescendo]]. Two hackers in the
+  farm house, [[target/joshua-trumbo|Joshua Trumbo]] and from level 2 [[target/greg-barnes|Greg Barnes]], both killed while you
+  wear the [[disguise/hacker]] outfit; from level 3 a laptop to hack. 4,000 XP for Colorado mastery and one contract on the
+  HITMAN escalation track: if you played the escalations of the earlier guides, this is your fifteenth, which pays the sixth
+  tier (game data; when it pops depends on the order you play in). Play it after Freedom Fighters Run 7: it needs the Farm
+  House start of mastery 18 (reached in Run 4).
 rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
-  - "Every level ends at an exit. You choose start and gear again on every level; your Colorado mastery is 20, so every start is open. The plan starts every level in the farm house as a [[disguise/hacker|hacker]]."
+  - "Every level ends at an exit, which opens once all objectives are done. You choose start and gear again on every level; the plan starts every level in the farm house as a [[disguise/hacker|hacker]]."
+  - "The way out on every level: out of the [[area/security-room]] window, through the perimeter gate behind the barbecue and west to the [[exit/bridge]]. The [[disguise/hacker]] outfit opens the farm house only (ludo.guide part 243): keep out of sight outside. If the gate is locked, pick it with your [[gear/lockpick]] (its key lies in the technicians' communications center, ludo.guide part 247)."
   - "The four targets of Freedom Fighters walk the map but are not targets here."
+blocks: true
 runs:
   - id: run-1
     title: "Escalation 1: The Farley Crescendo"
     scope: m20
-    status: { kills: "Allowed: the levels only check that the targets die while you wear the [[disguise/hacker]] outfit (game data).", seen: ok, bodies: "Hide the ones the step says: the next target must still walk calmly into the room.", cameras: ok, clothes: "Wear the [[disguise/hacker]] outfit at every kill; level 5: never put on the [[disguise/militia-elite]] outfit.", weapon: any, exit: "[[exit/bridge]]", alive: "both targets until their step" }
+    ruleset: none
+    requires: [{ start: start/undercover-in-the-farm-house }, { gear: baton }]
+    levels: [{ level: 1, from: l1-heater }, { level: 2, from: l2 }, { level: 3, from: l3 }, { level: 4, from: l4 }, { level: 5, from: l5 }]
+    status:
+      kills: { is: allowed, say: "Kill as needed: the levels only check that the targets die while you wear the [[disguise/hacker]] outfit (game data)" }
+      seen: { is: allowed }
+      bodies: "Hide the ones the step says: the next target must still walk calmly into the room."
+      cameras: { is: allowed }
+      clothes: "the [[disguise/hacker]] outfit at every kill; on level 5 never the [[disguise/militia-elite]] outfit"
+      weapon: { is: allowed }
+      exit: "[[exit/bridge]], on every level"
+      alive:
+        - { who: "[[target/joshua-trumbo|Joshua Trumbo]], until his step on each level" }
+        - { who: "[[target/greg-barnes|Greg Barnes]] (levels 2 to 5), until his step" }
     goal: "Level 1: [[target/joshua-trumbo|Joshua]] blown up by a gas heater at the barbecue. Levels 2 to 4: the vacuum cleaner in the [[area/server-room]] draws a guard, [[target/greg-barnes|Greg]] and [[target/joshua-trumbo|Joshua]] one at a time; from level 3 the two hackers upstairs are drawn down by the server and the laptop in the [[area/hacker-room]] is hacked. Level 5: [[target/joshua-trumbo|Joshua]] caught in the [[area/war-room]], the laptop in [[area/sean-roses-office|Rose's room]]. Every level ends at the [[exit/bridge]]."
     rules:
       - "Level 1: eliminate [[target/joshua-trumbo]], any method, while you wear the [[disguise/hacker]] outfit."
       - "Level 2 adds [[target/greg-barnes]], same rule. He sees through the [[disguise/hacker]] outfit (wiki)."
       - "Level 3 adds the laptop in the [[area/hacker-room]] (20 seconds of hacking without a break; suspicious in any outfit) and a Wild Card: the guard at the surveillance box now walks between the [[area/security-room]] and the [[area/server-room]] (wiki)."
       - "Level 4 adds Enhanced Enforcers: the guard who patrols the top floor and [[npc/penelope-graves|Penelope Graves]] see through the [[disguise/hacker]] outfit (wiki)."
-      - "Level 5 moves the laptop to [[area/sean-roses-office|Sean Rose's room]], where the [[disguise/hacker]] outfit is trespassing, and fails you the moment you wear the [[disguise/militia-elite]] outfit (game data). It keeps the Wild Card of level 3 and the Enhanced Enforcers of level 4: the guard who patrols the top floor and [[npc/penelope-graves|Penelope Graves]] still see through the [[disguise/hacker]] outfit (game data: level 5 lists the same two complications; ludo.guide part 266: \"More Enforcers for the [[disguise/hacker]] Disguise are present\")."
+      - "Level 5 moves the laptop to [[area/sean-roses-office|Sean Rose's room]], where the [[disguise/hacker]] outfit is trespassing, and fails you the moment you wear the [[disguise/militia-elite]] outfit (game data). It keeps the Enhanced Enforcers of level 4: the guard who patrols the top floor and [[npc/penelope-graves|Penelope Graves]] still see through the [[disguise/hacker]] outfit (game data; ludo.guide part 266: \"More Enforcers for the [[disguise/hacker]] Disguise are present\"). It lists the Wild Card too, but unlike levels 3 and 4 its files load no wild-card change, so whether the guard still walks to the [[area/server-room]] is not certain."
     loadout:
       start: start/undercover-in-the-farm-house
       suit: "Start disguise: [[disguise/hacker]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii, item/concealable-baton]
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/baton]
       smuggle: null
       notes:
-        - "The guide starts every level in the farm house as a [[disguise/hacker|hacker]] with the Krugermeier (parts 265, 266); on level 5 it adds the lockpick and the concealable baton. Bringing both on every level costs nothing."
+        - "The written route starts every level in the farm house as a [[disguise/hacker|hacker]] with the Krugermeier (parts 265, 266); on level 5 it adds a lockpick and the [[unlock/concealable-baton]] (Colorado mastery 7). Bringing both on every level costs nothing."
     legs:
       - id: l1-heater
         do: "Level 1: shoot the gas heater by the barbecue"
         marks: ["object/gas-heater-lamp#0", "object/gas-heater-lamp#1"]
-        text: "Leave the [[area/hacker-room]], go north to the corner of the hall and look left out of the window at the barbecue grill. Shoot the gas heater to the left of the grill with the [[item/krugermeier-2-2]] and holster at once."
-        unverified: "HITMAPS has two gas heaters by the grill; the guide says \"the one to its left\". If you hit the wrong one, the level is not lost: shoot the other."
+        text: "Rules of level 1: eliminate [[target/joshua-trumbo]] while you wear the [[disguise/hacker]] outfit. Leave the [[area/hacker-room]], go north to the corner of the hall and look left out of the window at the barbecue grill. Shoot the gas heater to the left of the grill with your [[gear/silenced-pistol]] and holster at once."
+        unverified: "HITMAPS marks both heaters 'Requires Wrench' (to loosen the valve); that one pistol shot makes the left one leak is the written route's word (ludo.guide part 265). If he sits down to smoke and nothing happens, the wiki's way still works with your pistol: shoot the gas heater, or the propane flask next to the barbecue, twice while he smokes there, and watch out for an elite guard who smokes there too."
         sources: [colorado-ludo-265, colorado-esc-wiki-farley, colorado-hitmaps]
       - id: l1-exit
         at: exit/bridge
         do: "Level 1: out through the window, wait at the bridge"
-        text: "Run downstairs into the [[area/security-room]], jump out of its window, run through the perimeter gate behind the barbecue and on to the [[exit/bridge]] exit. Wait there: when [[target/joshua-trumbo|Joshua]] sits down to smoke, the heater explodes and kills him. Then leave."
+        warn: [trespassing]
+        text: "Run downstairs into the [[area/security-room]], jump out of its window, run through the perimeter gate behind the barbecue (locked: pick it with your [[gear/lockpick]]) and on to the [[exit/bridge]] exit. Wait there: when [[target/joshua-trumbo|Joshua]] sits down to smoke, the heater explodes and kills him. Then leave."
         note: "You still wear the [[disguise/hacker]] outfit when he dies, which is what the level checks (game data)."
         sources: [colorado-ludo-265, colorado-esc-peacock, colorado-hitmaps]
       - id: l2
         at: object/vacuum-cleaner
-        do: "Level 2: guard, Greg and Joshua drawn by the vacuum cleaner"
-        text: "Run downstairs into the [[area/server-room]] and switch on the vacuum cleaner: the guard who talks to [[target/greg-barnes|Greg]] goes to it, and Greg waits as long as the guard is busy. Wait at the south end of the server; when the guard switches the cleaner off, break his neck, take his rifle and drag him behind the large coolers on the south side, rifle with him. Switch the cleaner on again and wait at the south end of the server: Greg comes; break his neck and drag him to the coolers. Leave the cleaner running. When [[target/joshua-trumbo|Joshua]] comes in, he walks to the noise: break his neck, switch the cleaner off and leave him. Out of the window and to the [[exit/bridge]]."
-        unverified: "HITMAPS marks the vacuum cleaner 'Suspicious in any disguise' (the server is only suspicious outside the [[disguise/hacker]] outfit); neither guide says who could see you switch it on. Switch it on only while nobody is looking; if you are spotted, the level cannot be saved, so start it again."
+        do: "Level 2: the guard drawn by the vacuum cleaner"
+        text: "Rules of level 2: also [[target/greg-barnes]], same rule. Run down into the [[area/server-room]] and switch on the vacuum cleaner: the guard who talks to [[target/greg-barnes|Greg]] goes to it. Wait at the south end of the server; when he switches it off, break his neck and drag him, with his rifle, behind the large coolers on the south side."
+        unverified: "HITMAPS marks the vacuum cleaner 'Suspicious in any disguise'; neither guide says who could see you switch it on. Switch it on only while nobody looks; if you are spotted, the level cannot be saved: start it again."
         sources: [colorado-ludo-266, colorado-esc-wiki-farley, colorado-hitmaps]
+      - id: l2-greg
+        do: "Level 2: Greg, then Joshua, at the cleaner"
+        text: "Switch the cleaner on again and wait at the south end of the server: [[target/greg-barnes|Greg]] comes; break his neck and drag him to the coolers. Leave the cleaner running: when [[target/joshua-trumbo|Joshua]] comes in, he walks to the noise; break his neck."
+        note: "[[target/greg-barnes|Greg]] sees through the [[disguise/hacker]] outfit (wiki); he waits while the guard is busy."
+        sources: [colorado-ludo-266, colorado-esc-wiki-farley]
+      - { id: l2-exit, at: exit/bridge, do: "Level 2: out to the bridge", warn: [trespassing], text: "Switch the cleaner off, out of the window of the [[area/security-room]] and to the [[exit/bridge]].", sources: [colorado-ludo-266] }
       - id: l3
+        at: object/vacuum-cleaner
+        do: "Level 3: the guard, Greg and Joshua as before"
+        text: "Rules of level 3: also the laptop in the [[area/hacker-room]]; the [[area/server-room]] guard now walks between it and the [[area/security-room]]. Follow him to the south side of the server, take him down when he stops and drag him behind the coolers with his rifle. Draw [[target/greg-barnes|Greg]] and [[target/joshua-trumbo|Joshua]] with the cleaner as on level 2 and break their necks; hide both."
+        sources: [colorado-ludo-266, colorado-esc-wiki-farley, colorado-esc-peacock]
+      - id: l3-hackers
+        at: object/server
+        do: "Level 3: the two hackers drawn down by the server"
+        text: "Switch the cleaner off and shut the server down. A [[disguise/hacker|hacker]] comes from upstairs: from cover left of the door, take him down at the server and drag him to the others. The second comes too: take him down when he switches the server on."
+        sources: [colorado-ludo-266]
+      - id: l3-laptop
         at: area/hacker-room
-        do: "Level 3: the same, two hackers drawn down, laptop hacked"
-        text: "To the [[area/server-room]]. The guard now walks between it and the [[area/security-room]]: follow him to the south side of the server, take him down when he stops and drag him behind the coolers with his rifle. Draw [[target/greg-barnes|Greg]] and [[target/joshua-trumbo|Joshua]] with the vacuum cleaner as on level 2 and break their necks. Switch the cleaner off, shut the server down and hide [[target/joshua-trumbo|Joshua]] behind the coolers. The dead server draws a [[disguise/hacker|hacker]] from upstairs: take cover left of the door and take him down at the server; drag him to the others. The second [[disguise/hacker|hacker]] comes too: take him down when he switches the server on and leave him lying. When the guard who patrols the top floor stands at the south end of his round, go up to the [[area/hacker-room]] and hack the laptop. Back down to the [[area/security-room]], out of the window, to the [[exit/bridge]]."
-        note: "The guide: if the top-floor guard walks north while you hack, he does not see you; only on his way south can he."
+        do: "Level 3: hack the laptop, out"
+        warn: [timed, trespassing]
+        text: "When the guard who patrols the top floor stands at the south end of his round, go up to the [[area/hacker-room]] and hack the laptop: twenty seconds without a break. Back down to the [[area/security-room]], out of the window, to the [[exit/bridge]]."
+        note: "The written route: if the top-floor guard walks north while you hack, he does not see you; only on his way south can he. Hacking is suspicious in any outfit (wiki)."
         sources: [colorado-ludo-266, colorado-esc-wiki-farley, colorado-esc-peacock]
       - id: l4
         at: area/hacker-room
         do: "Level 4: level 3 again, with more enforcers"
-        text: "Level 3's route step by step. The top-floor guard and [[npc/penelope-graves|Penelope Graves]] now see through your outfit: keep out of their sight on the stairs and in the [[area/hacker-room]]."
+        warn: [enforcer]
+        text: "Rules of level 4: as level 3, and the top-floor guard and [[npc/penelope-graves|Penelope Graves]] see through your outfit. Play level 3's route step by step; keep out of their sight on the stairs and in the [[area/hacker-room]]."
         sources: [colorado-ludo-266, colorado-esc-wiki-farley]
       - id: l5
-        at: exit/bridge
-        do: "Level 5: Joshua in the War Room, laptop in Rose's room"
-        earns: [the-farley-crescendo]
-        text: "As on level 2 until [[target/greg-barnes|Greg]] is dead and hidden. [[target/joshua-trumbo|Joshua]] does not come to the cleaner this time: he goes straight to the [[area/war-room]], where he is alone. Follow him into a corner; a guard in the kitchen looks your way, and when he turns his back, break [[target/joshua-trumbo|Joshua]]'s neck and drag him further into the corner. Upstairs: if the patrolling guard is at the south end of his round, going onto the balcony, go to the bedroom door of [[area/sean-roses-office|Rose's room]]. The guard inside walks towards the window: pick the lock, knock him out with the [[item/concealable-baton]] and hack the laptop. Back to the [[area/security-room]], out of the window, to the [[exit/bridge]]: [[challenge/the-farley-crescendo]] pops."
-        note: "Counts one step on the cross-map escalation tiers. Never pick up the [[disguise/militia-elite]] outfit of a guard you knock out."
+        at: area/war-room
+        do: "Level 5: Greg as before, Joshua in the War Room"
+        text: "Rules of level 5: the laptop is in [[area/sean-roses-office|Rose's room]], and the [[disguise/militia-elite]] outfit fails the level. As on level 2 until [[target/greg-barnes|Greg]] is dead and hidden. [[target/joshua-trumbo|Joshua]] goes straight to the [[area/war-room]]: follow him into a corner and, when the guard in the kitchen turns his back, break his neck."
+        note: "Never pick up the [[disguise/militia-elite]] outfit of a guard you knock out (game data)."
         sources: [colorado-ludo-266, colorado-esc-wiki-farley, colorado-esc-peacock]
+      - id: l5-laptop
+        at: area/sean-roses-office
+        do: "Level 5: the laptop in Rose's room"
+        warn: [trespassing]
+        text: "Upstairs, when the patrolling guard is at the south end of his round, go to the bedroom door of [[area/sean-roses-office|Rose's room]]. When the guard inside walks to the window, pick the lock with your [[gear/lockpick]], knock him out with the [[gear/baton]] and hack the laptop."
+        sources: [colorado-ludo-266, colorado-esc-wiki-farley]
+      - id: l5-exit
+        at: exit/bridge
+        do: "Level 5: out to the bridge"
+        earns: [the-farley-crescendo]
+        warn: [trespassing]
+        text: "Back down to the [[area/security-room]], out of the window, to the [[exit/bridge]]: [[challenge/the-farley-crescendo]] pops when the level ends."
+        note: "Counts one contract on the cross-map escalation track (game data)."
+        sources: [colorado-ludo-266, colorado-esc-peacock, colorado-peacock-escalation-tiers]

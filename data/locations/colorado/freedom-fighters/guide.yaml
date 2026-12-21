@@ -1,587 +1,1229 @@
-# Route for "Freedom Fighters" (Colorado). Nobody has played it for this guide. Built on 2026-12-18 from the synced profile (22 of
-# 62 challenges open, mastery 20), the game's challenge definitions as kept by the Peacock project, the Hitman wiki challenge
-# pages, HITMAPS node notes, one written guide (ludo.guide parts 235 to 266, machine-condensed from a guide written for HITMAN
-# (2016): it still lists that game's "No Evidence" challenge and per-difficulty XP), a Hitman Forum thread on Right in the Pie
-# Hole and the gamepressure achievement page (Soup Sandwich).
-# Validation pass (2026-12-18, hostile fact-check) changed, and these must not be lost:
-# - Six runs became four. Right in the Pie Hole is a line of the sniper run (same start, same loadout, loaded away before the
-#   rated line); String Quartet is a line of the final sweep (same garage start; the phone replaces the coins); Howdy, Partner
-#   moved into Run 3's cigarette branch, where ludo.guide part 262 does it right after lacing the cigarettes; Swamp Thing
-#   moved to the end of Run 3's accident line, where three targets already lie by or in the pit.
-# - The Perfect Alibi (game data) counts a target only when the kill carries the game's accident flag. No readable source says
-#   whether the ram sets it. The run now checks the counter right after the ram and, if it did not count, loads the ram save and
-#   blows Sean Rose and Maya up with the propane flask that lies by the ram (in-game item text: "an explosion that will be
-#   considered accidental"). Watch Your Six is kept either way.
-# - Cameras: HITMAPS has seven on this mission. The cameras the written routes shoot at the hay shed, above Ezra's shed and at
-#   the barracks corner appear in HITMAPS only in the "Freelancer - Alerted" set, so on Professional they are most likely not
-#   there; the steps say to shoot them only if they hang there. Two Professional cameras near Run 1's path are marked instead.
-# - Save ids are unique per unit (two runs both had "stairs" and "ram", which made a link point at the wrong run's slot).
-# - Kill and move on (owner rule 2026-12-18): Runs 3 and 4 have no rule against other kills; they write "take down (kill or
-#   knock out)". Bodies are still hidden where a target must keep a scripted round, because a raised alarm can send the targets
-#   into lockdown (wiki); where nothing depends on it any more, nothing is hidden.
+# Route for "Freedom Fighters" (Colorado), rewritten on 2026-12-21 as a from-zero walkthrough for a new player: the inventory of
+# profiles/new-player.yaml, the ICA Facility, Paris, Sapienza (all four missions), Marrakesh and Bangkok finished at mastery 20
+# with every challenge their from-zero guides pay, Colorado mastery 1, nothing done here. Nobody has played it for this guide.
+# Sources: the game's challenge, mastery, access and escalation data as kept by the Peacock project (conditions, XP, scope, what
+# each mastery level unlocks), HITMAPS node notes, the Hitman wiki (mission and challenge pages), one written guide (ludo.guide
+# parts 235 to 266, machine-condensed, one author), a Hitman Forum thread on Right in the Pie Hole and the gamepressure
+# achievement page.
+# Planning notes that must not be lost:
+# - What the player owns on arrival (game data): Lockpick (ICA Facility); from Paris mastery the Lethal Poison Vial, Modern
+#   Sedative Syringe, ICA19 Silverballer, ICA Remote Explosive and more; from Sapienza mastery the Modern Lethal Syringe,
+#   Remote Breaching Charge, Jaeger 7 Lancer, Antique Emetic Syringe; from Marrakesh mastery the Emetic Poison Vial, the
+#   proximity explosives and the Remote Explosive Duck; the Sieger 300 Ghost (suppressed, The Cheveyo Calibration); from Bangkok
+#   mastery the Modern Emetic Syringe (10), Antique Lethal Syringe (12), Jaeger 7 Tiger (15), ICA Explosive Phone (18),
+#   Krugermeier 2-2 and the ICA Remote Audio Distraction (20). Classics tiers on arrival: Silent Assassin and Silent Assassin,
+#   Suit Only 10 each (x5 paid: Classic Lockpick, Lethal Pills), Sniper Assassin 8 (x5 paid). Escalation track (season 1): 14.
+#   Access: The Author done, so The Vector (Patient Zero, own unit colorado-the-vector) is open too.
+#   No briefcase (Sniper Assassin x12 brings the first), no wrench, crowbar, screwdriver or key hacker.
+# - Access (game data): this mission and its escalation need ACCESS_HIT_BULL, which Club 27 drops. The first playthrough has
+#   no open exit: the contract opens the exits only "after the first playthrough"; the first one must get Rose's face, open
+#   the Tornado Shelter and investigate its command room (FREEDOMFIGHTERS.json, hidden bunker objectives; ludo.guide part
+#   247). Run 1 does exactly that.
+# - XP and mastery: 6,000 XP per level, level 20 at 114,000; shared with The Vector and the escalation. In play order: Run 1
+#   40,000 (level 7), Run 2 8,000 (48,000, level 9), The Vector Run 1 12,000 (60,000, level 11) and Run 2 7,000 (67,000,
+#   level 12), Run 3 7,000 (74,000, level 13), Run 4 32,000 (106,000, level 18), Run 5 29,000 (135,000: level 20 during Run 5),
+#   Run 6 15,000, Run 7 25,000; this mission 156,000. Starts used: Southern Farm Perimeter (1, Runs 1 and 7), Undercover in
+#   the Garage (6, Runs 2, 4, 5), Undercover by the Greenhouse (11, Run 3), Undercover on the Demolition Range (8, Run 6);
+#   pickups: the shack (1), Water Tower (2, Runs 2 and 7), Orchard Road (4). The
+#   escalation's Farm House start needs 18 (reached in Run 4); by plan it comes after Run 7.
+# - Versatile Assassin (scope hit): Someone Could Hurt Themselves, Straight Shot and Tasteless, Traceless in Run 1, Hold My Hair
+#   in Run 5, Piano Man last in Run 6. Chameleon (nine outfits, scope hit; the start outfit counts only when put on again):
+#   Run 3 cook, spec ops, elite; Run 4 point man, technician, hacker; Run 6 explosives specialist; Run 7 soldier and scarecrow.
+#   Discover Colorado (21 areas, profile scope) and No Birds Here (six posts, scope hit) count across playthroughs.
+# - The Perfect Alibi comes in Run 5, on the all-accident line of ludo.guide part 254 (car lift, basin, the gas in Ezra's
+#   shed, the gas canister): gas explosions are sourced as accidents, the car lift and the basin are not (marked there; the
+#   fallback is Run 7's fire line, which part 250 lists with The Perfect Alibi). Swamp Thing in Run 7: all four bodies.
+# - Left out: A Tie to Die For and Back to Basics (cross-map, this mission is on their lists, but no written suit-only route here
+#   uses only the wire or only a rifle); the classics tiers (cross-map, only `towards`);
+#   The Mercenary (Sarajevo Six, paid add-on, its own contract).
 intro: >-
-  Location mastery is 20, so this plan is only about the challenges still open: 22 of 62, 65,000 XP in four runs. Run 1 is
-  [[challenge/silent-assassin-suit-only]] (with [[challenge/suit-only]]) on the published route: [[target/maya-parvati|Maya]] under
-  the hay bale, [[target/ezra-berg|Ezra]] shot through his shed window, [[target/sean-rose|Sean Rose]] and
-  [[target/penelope-graves|Penelope]] lured into the [[area/basement]] with the phone; out through the [[exit/tornado-shelter]] with
-  Rose's body. Run 2 first plays the item unlock [[challenge/right-in-the-pie-hole]] and loads it away, then plays
-  [[challenge/sniper-assassin]] from the [[area/water-tower]], which pays [[challenge/the-classics]]. Run 3 starts in the
-  [[area/garages]] and plays twice from one save: every target by accident (with the other accident kills as branches, the
-  hoedown on the way, and the four bodies in the [[area/tar-pit|slurry pit]] at the end), then every target by poison. Run 4 is the
-  final sweep: all four garrotted, then the axe throw as the [[disguise/scarecrow]]. Left out on purpose: the Elusive Targets
-  (time-limited), the Sarajevo Six contract The Mercenary (paid add-on; your profile shows none of its challenges done), The
-  Vector (Patient Zero), whose challenges are all done, and two open cross-map classics that list this mission, A Tie to Die For
-  ([[challenge/silent-assassin-suit-only]] with every target killed by the fiber wire) and Back to Basics (the same with every target killed by
-  a sniper rifle): no published suit-only route here kills [[target/maya-parvati|Maya]] and [[target/ezra-berg|Ezra]] with the
-  wire, and sniped targets are found at once, which those two do not forgive (game data). Collect them on an easier map. The
-  escalation The Farley Crescendo has its own unit.
+  Sixty-two challenges, 156,000 XP, seven runs from mastery 1 to 20. Run 1 is [[challenge/silent-assassin-suit-only]] from the
+  south perimeter, out through the [[exit/tornado-shelter]], which your first completion must use. Run 2 is
+  [[challenge/sniper-assassin]] from the [[area/water-tower]]; [[challenge/the-classics]] pops there. Run 3 earns the
+  [[unlock/pretzel]] with three small pumpkins, then poisons all four targets. Run 4 is the ram, the gas in [[area/chemistry-shed|Ezra's shed]] and the
+  pit, out on Mr Raptor's [[exit/quad-bike|quad bike]]. Run 5 is [[challenge/the-perfect-alibi]]: the car lift, the basin, the gas in the shed and the gas
+  canister, with the fuel tank, the watch, the mower and the chandelier as branches. Run 6 garrottes all four, with the safe explosion as a branch. Run 7 is the final
+  sweep as the [[disguise/scarecrow]]. Play order: Runs 1 and 2, then The Vector (its own page; its XP counts here), then Runs
+  3 to 7, then the escalation. Levels: 7 and 9 after Runs 1 and 2, 12 after The Vector, 13, 18, and 20 during Run 5.
 rules:
-  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. Only the ratings of Run 1 and of Run 2's second line need the mission end."
-  - "The whole map is a hostile area for your suit: everyone who sees you in it reacts (wiki). Runs 2 to 4 start in a militia outfit for that reason."
-  - "Cameras on Professional: seven, one recorder in the [[area/security-room]] of the farm house (HITMAPS). The written routes also shoot cameras at the [[pickup/hay-shed|hay shed]], above [[area/chemistry-shed|Ezra's shed]] and at the corner of the [[area/barracks]]; HITMAPS shows those only in its Freelancer Alerted set, so on Professional they are most likely not there. Shoot one only if it hangs there. Runs 3 and 4 are not rated."
-  - "You own no wrench; the runs that need one take it from the map (one lies in the small room of the [[area/garages]], one in [[area/chemistry-shed|Ezra's shed]])."
-  - "When an alarm goes up, the targets can go into lockdown: [[target/sean-rose|Sean Rose]] to his office, the workshop or the [[pickup/hay-shed|hay shed]] by [[area/demolition-control]], [[target/penelope-graves|Penelope]] to the greenhouse, the [[area/war-room]], the [[area/basement]] or the [[area/barracks]], [[target/ezra-berg|Ezra]] to his shed, the living room or the [[area/basement]], [[target/maya-parvati|Maya]] to a corner of the [[area/barn|barn]], the [[area/garages|garage]] or the room east of the workshop (wiki). That is why bodies still get hidden while a target must walk a scripted round."
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings, [[challenge/the-classics]] and the exit challenges need the mission end, and an exit opens only when all four targets are dead."
+  - "The whole map is a hostile area for your suit: everyone who sees you in it reacts (wiki, ludo.guide part 243). Runs 2 to 6 start in a militia outfit."
+  - "Cameras on Professional: seven, at the main, west and east entrances and one by each door of the farm house; the recorder is in the [[area/security-room]] (ludo.guide part 246, HITMAPS). The cameras some written routes shoot at the [[pickup/hay-shed|hay shed]], above [[area/chemistry-shed|Ezra's shed]] and at the [[area/barracks]] hang there only on Master."
+  - "You own no wrench: the runs that need one take it from the map (the small room of the [[area/garages]], [[area/chemistry-shed|Ezra's shed]])."
+  - "When an alarm goes up, the targets can go into lockdown in their rooms (wiki). Bodies are hidden while a target still has a scripted round ahead."
+blocks: true
 runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: "Hide [[target/ezra-berg|Ezra]], the guards you put to sleep and the bodies in the [[area/basement]]. [[target/maya-parvati|Maya]] dies in an accident; her body may be found.", cameras: "Keep out of the view of the two cameras marked at the first step, or shoot them from outside their view; shoot the camera on the chimney by the [[area/basement]] door before it sees you. Cameras at the [[pickup/hay-shed|hay shed]] or above [[area/chemistry-shed|Ezra's shed]]: shoot them only if they hang there.", clothes: "no", weapon: "the hay bale for [[target/maya-parvati|Maya]], the pistol for [[target/ezra-berg|Ezra]], the syringe (or your hands) for [[target/sean-rose|Sean Rose]], your hands for [[target/penelope-graves|Penelope]]", exit: "[[exit/tornado-shelter]], with [[target/sean-rose|Rose]]'s body", alive: "everyone but the four targets, for good; the hackers and guards only go to sleep" }
-    goal: "From the south perimeter in your suit: [[target/maya-parvati|Maya]] under the hay bale at the barn door, [[target/ezra-berg|Ezra]] shot through his shed window, then over the perimeter to the farm house: [[target/sean-rose|Sean Rose]] and [[target/penelope-graves|Penelope]] lured down into the [[area/basement]] with the phone. Out through the [[exit/tornado-shelter]] with Rose's body: [[challenge/silent-assassin-suit-only]], [[challenge/suit-only]] and, on the way, [[challenge/tasteless-traceless]]."
+    ruleset: "Silent Assassin, Suit Only"
+    requires: [{ gear: explosive-phone }, { gear: lockpick }]
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: "Hide [[target/ezra-berg|Ezra]], every sleeper and the bodies in the [[area/basement]]. [[target/maya-parvati|Maya]] dies in an accident: her body may be found."
+      cameras: { is: forbidden, say: "Keep out of the cameras' view; shoot the one at the east entrance and the one on the chimney by the [[area/basement|basement]] door before they see you" }
+      clothes: { is: forbidden }
+      weapon: "the hay bale for [[target/maya-parvati|Maya]], a pistol headshot for [[target/ezra-berg|Ezra]], the [[area/basement|basement]] syringe for [[target/sean-rose|Sean Rose]], your hands for [[target/penelope-graves|Penelope]]"
+      exit: "[[exit/tornado-shelter]], with [[target/sean-rose|Rose]]'s body"
+      alive:
+        - { who: "Everyone but the four targets: knock out, never kill" }
+        - { who: "[[target/maya-parvati|Maya]], until the barn door", until: maya }
+        - { who: "[[target/ezra-berg|Ezra]], until his shed window", until: ezra }
+        - { who: "[[target/sean-rose|Sean Rose]], until the phone in the [[area/basement|basement]]", until: sean }
+        - { who: "[[target/penelope-graves|Penelope]], until the phone in the [[area/basement|basement]]", until: penelope }
+    goal: "The published suit-only route from the south perimeter: [[target/maya-parvati|Maya]] under the hay bale at the barn door, [[target/ezra-berg|Ezra]] shot through his shed window, then round the perimeter into the [[area/basement]]: [[target/sean-rose|Sean Rose]] and [[target/penelope-graves|Penelope]] lured down with the phone. Out through the [[exit/tornado-shelter]] with Rose's body, as every first completion must."
     rules:
-      - "Never change clothes. Kill only the four targets. Nobody may see you do anything illegal, and no recording of you may be left at the end (game data: a found body fails the rating unless it died in an accident; a changed outfit fails it at once)."
-      - "Camera check: the recorder is in the [[area/security-room]] inside the guarded farm house, which this route only enters through the [[area/basement]], so wiping it is not an option. Instead the route stays out of camera view: the two Professional cameras near its first half are marked on the first step, and the chimney camera by the [[area/basement]] door is shot before it sees you."
-      - "The written route comes from a guide for HITMAN (2016), apparently played on a harder difficulty: on Professional there are fewer guards and cameras, and the steps only get easier."
+      - "Play it first. Never change clothes. Kill only the four targets. Nobody may see you do anything illegal, and no recording of you may be left at the end (game data: a found body fails the rating unless it died in an accident)."
+      - "Camera check: the recorder is in the [[area/security-room]] inside the guarded farm house, off this route. The route passes two of the seven Professional cameras and shoots both before they see you: the one at the east entrance, north of the [[pickup/hay-shed|hay shed]] (HITMAPS), and the one on the chimney by the [[area/basement|basement]] door (ludo.guide part 257)."
+      - "The written route says the same steps give the rating on every difficulty; Professional has fewer guards and cameras than the Master it was written on."
     loadout:
       start: start/southern-farm-perimeter
-      suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/ica-explosive-phone, item/lockpick-mk-iii]
-      smuggle: "[[item/remote-breaching-charge]] at the [[pickup/southern-farm-perimeter-shack]] agency pickup"
+      suit: "47's Signature Suit or the Tuxedo"
+      pistol: gear/silenced-pistol
+      gear: [gear/explosive-phone, gear/lockpick]
+      smuggle: "[[gear/breaching-charge]] at the [[pickup/southern-farm-perimeter-shack]] agency pickup"
       notes:
-        - "Exactly the written route's loadout (ludo.guide part 257): Silverballer, the phone, a lockpick, the breaching charge in the shack. In the guide the pickup gives the charge together with an empty briefcase; case and charge are thrown later as two lures."
-        - "The syringe for [[target/sean-rose|Sean Rose]] is the one that lies in the [[area/basement]]; it costs no slot."
+        - "Play it first: your first playthrough must end in the shelter. The written route's loadout (ludo.guide part 257): a silenced pistol, the [[gear/explosive-phone]] (Bangkok mastery 18), a lockpick, and a breaching charge in the shack. The charge and the case it comes in are thrown later as two lures."
+        - "The syringe for [[target/sean-rose|Sean Rose]] lies in the [[area/basement]]; it costs no slot."
     legs:
       - id: start
         at: pickup/southern-farm-perimeter-shack
-        do: Coins, charge and briefcase from the shack
-        marks: ["object/camera#5", "object/camera#6"]
-        text: "Pick up the [[item/coin]] by the start (a second one lies a few steps away: take it too) and go into the small shed: take the [[item/remote-breaching-charge]] and the empty briefcase. Pistol out, run north along the fence. The two marked cameras are the Professional cameras nearest this half of the route (HITMAPS); the guide does not mention them, so look where they point before you cross in front of them."
-        unverified: "That the agency pickup hands out the charge in a briefcase you can carry is the HITMAN (2016) guide's word; nobody confirms it for this game. If there is no case, keep the second coin: in the lure step you then throw the coin first and the charge second (untested; save before it)."
-        sources: [colorado-ludo-257, colorado-hitmaps, colorado-hitmaps-api]
-      - id: hay-camera
-        do: Camera at the hay shed, if there is one
-        text: "Just before the [[pickup/hay-shed|hay shed]], past a stack of pallets, angle right and stop at the fence. The guide shoots a camera at the corner of the shed from there; HITMAPS shows none there on Professional. If one hangs there, shoot it."
-        sources: [colorado-ludo-257, colorado-hitmaps-api]
+        do: Coins, then charge and case from the shack
+        towards: [discover-colorado]
+        marks: ["item/coin#2", "item/coin#1"]
+        text: "Pick up the [[item/coin]] by the start and the second one a few steps away. In the small shed take the [[gear/breaching-charge]] and the empty briefcase it comes in. Pistol out, run north along the fence."
+        unverified: "That the pickup hands out the charge in a briefcase you can carry is the written route's word, not confirmed for a player who owns no case. If there is none, keep both coins: in the lure step throw a coin first and the charge second, with a quick save before it."
+        sources: [colorado-ludo-257, colorado-hitmaps]
+      - id: camera
+        aim: "object/camera#6"
+        quicksave: true
+        do: Shoot the east entrance camera
+        warn: [hostile-area, unseen]
+        text: "Just before the [[pickup/hay-shed|hay shed]], past a stack of pallets, angle right and stop at the fence. Look north to the east entrance and shoot its camera with your pistol before you go on."
+        note: "The written route shoots 'the camera at the corner of the shed' from this spot (ludo.guide part 257). On Professional the camera on the wall of the [[pickup/hay-shed|hay shed]] is not there (part 246); the east entrance camera, about ten metres north of the hay baler you run to next, is (HITMAPS, part 246)."
+        unverified: "Whether the east entrance camera is in sight from this spot is not written down. If it is not, shoot it from the top of the [[pickup/hay-shed|hay shed]] in the next step, before you drop down; never cross its view while it still works."
+        sources: [colorado-ludo-257, colorado-ludo-246, colorado-hitmaps]
       - id: to-garage
         at: area/garages
-        do: Through the hay shed and the planning room to the garages
-        text: "Run north into the [[pickup/hay-shed|hay shed]] and climb to the top; wait until the [[disguise/explosives-specialist|explosives specialist]] walks away from a bale. Drop down, run to the hay baler, then north-west to the building and west along its wall to the window of the planning room. Jump in, out of the opposite window, north-east past the taco van into the [[area/garages]] and out of the west door. Stop at once, sidestep right and press against the wall."
-        sources: [colorado-ludo-257]
-      - id: maya
         quicksave: true
+        do: Through the hay shed and a window
+        warn: [hostile-area, unseen]
+        text: "Into the [[pickup/hay-shed|hay shed]], up to its top; wait until the [[disguise/explosives-specialist|explosives specialist]] walks away from a bale. Drop down, run to the hay baler, then west along the building to its window: in, and out of the opposite window. Run past the taco van through the [[area/garages]], out of the west door, sidestep right and press against the wall."
+        note: "The written route calls the room behind the window the planning room (ludo.guide part 257); HITMAPS has no name for it."
+        sources: [colorado-ludo-257, colorado-ludo-246]
+      - id: maya
         aim: "object/hay-bale#1"
+        quicksave: true
         do: Hay bale on Maya at the barn door
-        text: "Wait for [[target/maya-parvati|Maya]] to leave the [[area/barn|Red Barn]]. Step up to the boards and aim at the rope that holds the hay bale above the door. When she walks through the door, shoot the rope: the bale kills her. An accident; if anyone saw you aim, load the quick save."
-        note: "[[challenge/someone-could-hurt-themselves]] and [[challenge/scare-tactics]] are already done."
-        sources: [colorado-ludo-257, colorado-hitmaps]
+        earns: [someone-could-hurt-themselves, the-instructor]
+        towards: [versatile-assassin]
+        warn: [hostile-area, unseen]
+        text: "Wait for [[target/maya-parvati|Maya]] to leave the [[area/barn]]. Step up to the boards and aim at the rope that holds the hay bale above the door. When she walks through the door, shoot the rope."
+        note: "Game data: a target's body found after an accident does not fail the rating. The written route lists [[challenge/someone-could-hurt-themselves]] for this kill (ludo.guide part 258). [[challenge/scare-tactics]] would need the [[disguise/scarecrow]] outfit; Run 7 does it."
+        sources: [colorado-ludo-257, colorado-ludo-258, colorado-hitmaps, colorado-peacock]
       - id: to-shed
         at: area/chemistry-shed
-        do: North past the gates to Ezra's shed
         quicksave: true
-        text: "Run east along the north side of the [[area/garages]] to the fence and north to the shed. Find the guard at the gate ahead with Instinct; when he moves left, run through to the next bale and left to the bale before two guards. When one walks away from the [[area/barn|Red Barn]] gate, run through it, west along the back of the [[area/shooting-range]], over the barriers, and stop behind the large square crate south-east of [[area/chemistry-shed|Ezra's shed]]."
+        do: North past the gates to Ezra's shed
+        warn: [hostile-area, unseen]
+        text: "East along the north side of the [[area/garages]] to the fence and north to the shed. When the gate guard ahead moves left, run through to the next bale, then left to the bale before two guards. When one walks away from the barn gate, run through it, west behind the [[area/shooting-range]] and stop behind the large crate south-east of [[area/chemistry-shed|Ezra's shed]]."
         sources: [colorado-ludo-257]
       - id: shed-guard
+        aim: "object/fusebox#2"
+        quicksave: true
         do: Outer guard asleep, fuse box shot
-        quicksave: true
-        text: "Drop the briefcase. When [[target/ezra-berg|Ezra]] goes into his shed, the guard inside is busy with him and the outer guard turns from the window: when he turns back, put the outer guard to sleep and dump him in the container (leave his weapon lying). Go east to the fence facing the shed. If a camera hangs above its door (HITMAPS shows none there on Professional), shoot it while it is barely in view; then sidestep left and shoot the fuse box. Back behind the crate."
-        note: "The guide writes \"subdue him\" right after \"when Ezra turns back\"; the man you put in the container is the outer guard, since [[target/ezra-berg|Ezra]] is shot in the next step."
-        sources: [colorado-ludo-257, colorado-hitmaps, colorado-hitmaps-api]
+        warn: [hostile-area, unseen]
+        text: "Drop the briefcase. When [[target/ezra-berg|Ezra]] goes in and keeps the inner guard busy, knock out the outer guard as he turns back to the window and dump him in the container; leave his weapon lying. From the fence east of the shed shoot the fuse box, then back behind the crate."
+        note: "The written route also shoots a camera above the shed door; on Professional it is not there (ludo.guide part 246, HITMAPS)."
+        sources: [colorado-ludo-257, colorado-ludo-246, colorado-hitmaps]
       - id: ezra
-        do: Shoot Ezra through the window
-        text: "The guard who comes to look at the fuse box finds the dropped weapon and carries it into the farm house. As he turns, run to the shed window, stop at its right side, crouch, aim through it and shoot [[target/ezra-berg|Ezra]] in the face."
-        sources: [colorado-ludo-257]
-      - id: hide-ezra
-        at: "item/basement-key#1"
-        do: Ezra into the closet, basement key
-        text: "Holster, climb in, dump [[target/ezra-berg|Ezra]] in the closet and take the keys he drops: one of them is the [[item/basement-key]]. Out of the window, turn the fuse box back on, pick up the briefcase and go back to the [[area/barn|Red Barn]] gate; wait until both guards stand together."
-        sources: [colorado-ludo-257, colorado-hitmaps]
-      - id: perimeter
-        do: North entrance and the coin over the fence
         quicksave: true
-        text: "Run through the gate and north; stop before the gate near the shed until its guard goes in. Sneak north towards the guards at the north entrance and stop by a small fence opening; find the guard who patrols the perimeter south of them. When he heads back and the entrance guards turn their backs, run round the corner and south along the fence; stop before the gate, facing its guard. Coin out, aim at the bush to his right; when he leaves, walk towards the bush, stop half-way, turn and toss the [[item/coin]] over the fence to draw the soldiers in the [[area/backyard]]. At once run to the outer fence, turn south and run past."
-        note: "The guide warns: without the coin the [[npc/drill-leader|drill leader]] in the [[area/backyard]] sees you."
+        do: Shoot Ezra through the window
+        earns: [straight-shot, the-interrogator]
+        towards: [versatile-assassin]
+        warn: [hostile-area, unseen]
+        text: "The guard who comes to the fuse box finds the dropped weapon and carries it into the farm house. As he turns, run to the right side of the shed window, crouch, and shoot [[target/ezra-berg|Ezra]] in the face."
+        sources: [colorado-ludo-257, colorado-peacock]
+      - id: hide-ezra
+        at: "item/nitroglycerin#2"
+        do: Ezra into the closet, keys, nitro and drugs
+        earns: [blasted, pill-pusher]
+        warn: [unseen]
+        text: "Climb in, dump [[target/ezra-berg|Ezra]] in the closet and take the keys he drops: one is the [[item/basement-key]]. Take the [[item/nitroglycerin]] and the [[item/hallucinogenic-drugs]] from the shelving next to the closet. Out of the window, turn the fuse box on again, take the briefcase."
+        note: "Both lie on the shelving next to the closet (ludo.guide part 240). Picking them up is suspicious in any outfit (HITMAPS): you are alone in the shed. Nothing later in this run needs them; they pay two discovery challenges."
+        sources: [colorado-ludo-257, colorado-ludo-240, colorado-hitmaps, colorado-peacock]
+      - id: north
+        quicksave: true
+        do: Round the north entrance
+        warn: [hostile-area, unseen]
+        text: "Back through the barn gate when both guards stand together, north to the gate near the shed and wait until its guard goes in. Sneak north to a small fence opening by the north entrance. When the perimeter guard south of the entrance heads back and the entrance guards turn away, run round the corner and south along the fence; stop before the next gate."
+        sources: [colorado-ludo-257]
+      - id: perimeter
+        quicksave: true
+        do: Coin over the fence, past the backyard
+        warn: [hostile-area, unseen]
+        text: "When the gate guard leaves the bush to his right, step towards it, turn and toss a [[item/coin]] over the fence into the [[area/backyard]]. At once run south along the outer fence, past the soldiers there."
+        note: "The written route: without the coin [[npc/drill-leader|the drill leader]] in the [[area/backyard]] sees you."
         sources: [colorado-ludo-257]
       - id: chimney
         quicksave: true
         do: Pick the gate, shoot the chimney camera
-        text: "Sneak-run to the gate at the south-west side of the farm house. If the soldier of the [[area/backyard]] is at the south end of his round near the barbecue with his back to you, pick the gate open with the [[item/lockpick-mk-iii]], shoot the camera on the chimney near the [[area/basement]] door, then run back out."
-        sources: [colorado-ludo-257]
-      - id: lure-door
-        do: Case and charge thrown, in at the basement door
+        warn: [hostile-area, unseen]
+        text: "At the gate on the south-west side of the farm house, when the [[area/backyard]] soldier is at the south end of his round with his back to you, pick the gate with your [[gear/lockpick]], shoot the camera on the chimney by the [[area/basement|basement]] door, and run back out."
+        sources: [colorado-ludo-257, colorado-ludo-246]
+      - id: tarp
         quicksave: true
-        text: "North along the perimeter: wait in the tall grass near the gate until the perimeter guards from the south have passed, then stand left of the gate. Watch the open window of the [[area/security-room]]; when a guard has appeared there and left, go through the gate and run to the blue tarp over a short white fence. Face the south corner of the farm house and toss the briefcase just over the fence at that corner; while it flies, switch to the charge, and when both guards look at the case, toss the charge too. One picks up the case, the other the charge, and both carry them inside. The moment the second turns his back, sneak to the [[area/basement]] door and open it with the [[item/basement-key]]."
-        note: "Part 258 of the guide goes on from where part 257 stops (its tips name the same briefcase and charge)."
-        unverified: "If neither guard picks up the case, load the earlier quick save (the guide says reload)."
+        do: Through the gate to the tarp
+        warn: [hostile-area, unseen]
+        text: "North along the perimeter; wait in the tall grass by the gate until the perimeter guards from the south have passed, then stand left of the gate. When a guard has shown at the open [[area/security-room]] window and left, run through the gate to the blue tarp on the short white fence."
+        sources: [colorado-ludo-258]
+      - id: lure-door
+        quicksave: true
+        do: Case and charge thrown, in at the basement door
+        warn: [hostile-area, unseen]
+        text: "Toss the briefcase just over the white fence at the south corner of the house; switch to the [[gear/breaching-charge]] and toss it while both guards look at the case. When the second guard turns his back, open the [[area/basement|basement]] door with the [[item/basement-key]]."
+        note: "One guard picks up the case, the other the charge, and both carry them inside (ludo.guide part 258)."
+        unverified: "If neither guard picks up the case, load the quick save (the written route says reload)."
         sources: [colorado-ludo-258]
       - id: basement-guard
         at: area/basement
         do: Basement guard asleep
-        text: "Stay behind the crates just inside the door until a guard comes to the crate near [[npc/herald|the prisoner]]. Sneak to the crate, press against it, put him to sleep, take his weapon and dump him in the container."
+        warn: [unseen]
+        text: "Behind the crates just inside the door, wait until a guard comes to the crate near [[npc/herald|the prisoner]]. Press against it, knock him out, take his weapon and dump him in the container."
         sources: [colorado-ludo-258]
       - id: syringe
         at: item/modern-lethal-syringe
-        do: Syringe from the workbench, phone at the stairs
-        text: "Take the [[item/modern-lethal-syringe]] from the workbench by the teddy bear. Put the [[item/ica-explosive-phone]] on the floor in the corner at the foot of the stairs, by the wastebasket."
-        sources: [colorado-ludo-255, colorado-ludo-258, colorado-hitmaps]
+        do: Syringe from the teddy bear, phone at the stairs
+        text: "Take the [[item/modern-lethal-syringe]] from the teddy bear on the workbench. Put your [[gear/explosive-phone]] on the floor in the corner at the foot of the stairs, by the wastebasket."
+        sources: [colorado-ludo-255, colorado-ludo-258, colorado-ludo-241, colorado-hitmaps]
       - id: hacker
-        do: Lure a hacker down, asleep behind the stairs
         quicksave: true
-        text: "Up to the door at the top of the stairs, set the phone off and open the door: one of the hackers in the [[area/war-room]] comes down. Hide behind the pillar near the shelter door; when he reaches the phone, put him to sleep, pick the phone up, put it back on the same spot and drag him behind the stairs."
-        note: "The phone lures only once per drop: pick it up and drop it again before each new lure (ludo.guide part 256)."
+        do: Lure a hacker down, asleep behind the stairs
+        warn: [unseen]
+        text: "Up to the door at the top of the stairs, ring the phone and open the door: a [[disguise/hacker|hacker]] from the [[area/war-room]] comes down. Behind the pillar near the shelter door, knock him out at the phone, drag him behind the stairs, and pick the phone up and put it down on the same spot."
+        note: "The phone draws only once per drop: pick it up and put it down again before each new lure (ludo.guide part 256)."
         sources: [colorado-ludo-258, colorado-ludo-256]
       - id: sean
         quicksave: true
         do: Lure Sean Rose down, syringe
-        earns: [tasteless-traceless]
-        text: "Wait at the top of the stairs. When [[target/sean-rose|Sean Rose]] comes down to the grandfather clock and looks at it, set the phone off and open the door. Hide behind the pillar; when he reaches the phone, stab him with the syringe: [[challenge/tasteless-traceless]]. Drag him behind the stairs; pick the phone up and put it down again."
-        note: "The guide breaks his neck or shoots him here; the syringe is this plan's change. For the rating it makes no difference: a target's kill by any weapon is allowed, and only a witness, a found body or a changed outfit fails it (game data). If anything goes wrong, load the quick save and break his neck as the guide does; [[challenge/tasteless-traceless]] then comes in Run 3."
-        sources: [colorado-ludo-258, colorado-peacock]
+        earns: [tasteless-traceless, the-commander]
+        towards: [versatile-assassin]
+        warn: [unseen]
+        text: "Wait at the top of the stairs. When [[target/sean-rose|Sean Rose]] comes down to the grandfather clock and looks at it, ring the phone and open the door; go behind the pillar. When he reaches the phone, stab him with the syringe and drag him behind the stairs. Pick the phone up and put it down again."
+        note: "The written route breaks his neck or shoots him here; the syringe is the same for the rating and also pays [[challenge/tasteless-traceless]] (game data: a syringe kill is poison)."
+        sources: [colorado-ludo-258, colorado-ludo-255, colorado-peacock]
       - id: penelope
-        do: Lure Penelope down, neck snap
         quicksave: true
-        text: "Back to the top of the stairs and set the phone off again. When [[target/penelope-graves|Penelope]] passes near the door on her way out, open it and run down behind the pillar. When she reaches the phone, break her neck and drag her behind the stairs."
-        sources: [colorado-ludo-258]
+        do: Lure Penelope down, neck snap
+        earns: [the-analyst]
+        warn: [unseen]
+        text: "Ring the phone again from the top of the stairs. When [[target/penelope-graves|Penelope]] passes near the door on her way out, open it and run down behind the pillar. When she reaches the phone, break her neck and drag her behind the stairs."
+        sources: [colorado-ludo-258, colorado-peacock]
+      - id: scanner
+        at: object/face-scanner
+        do: Rose's face at the shelter door
+        earns: [body-double]
+        text: "Carry [[target/sean-rose|Sean Rose]]'s body to the scanner by the shelter door: his face opens it."
+        note: "The written suit-only route opens the shelter with the body and ends the mission there (ludo.guide part 258); HITMAPS lets the scanner take the mask or the body."
+        unverified: "On your first playthrough the game data completes the objective to get [[target/sean-rose|Rose]]'s face only when you hold his printed face mask; no source says the body completes it too. The mask is the confirmed way, but it comes from the 3D printer in the [[area/hacker-room]] upstairs, which is out of reach on this route: in your suit the house is hostile, and a [[disguise/hacker]] outfit would cost [[challenge/suit-only]] and [[challenge/silent-assassin-suit-only]]. If the objective stays open and the mission will not end, the ratings of this run are lost: take a [[disguise/hacker|hacker]]'s outfit, print the mask (ludo.guide part 248), leave through the shelter, and play this run again on a later playthrough, when every exit opens once the targets are dead (ludo.guide part 258)."
+        sources: [colorado-ludo-258, colorado-ludo-248, colorado-hitmaps, colorado-peacock]
+      - id: shelter
+        at: intel/command-room#0
+        do: Investigate the command room
+        earns: [plot-twist]
+        text: "Walk into the shelter's command room and look at what lies there until the objective completes: the exit opens only then."
+        note: "Game data: on the first playthrough no exit opens when the targets die; the contract asks for Rose's face at the scanner, the shelter opened and its command room investigated (FREEDOMFIGHTERS.json). ludo.guide part 247: the shelter is the first playthrough's only way out."
+        sources: [colorado-ludo-247, colorado-ludo-248, colorado-peacock, colorado-hitmaps]
       - id: exit
         at: exit/tornado-shelter
-        do: Rose's body to the shelter door
-        earns: [silent-assassin-suit-only, suit-only]
-        text: "Carry [[target/sean-rose|Sean Rose]]'s body to the shelter door: his face opens it. Leave through the [[exit/tornado-shelter]]."
-        note: "Counts one step on the cross-map [[challenge/silent-assassin-suit-only]] tiers (5 of 12 in your profile). [[challenge/body-double]], [[challenge/the-long-way-out]] and [[challenge/plot-twist]] are already done."
-        sources: [colorado-ludo-258, colorado-hitmaps, colorado-peacock]
+        do: Out through the shelter
+        earns: [the-long-way-out, silent-assassin-suit-only, silent-assassin, suit-only]
+        towards: [the-classics, saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
+        text: "Leave through the [[exit/tornado-shelter]]. The three ratings pop at the mission end."
+        note: "Cross-map: this is your eleventh rating of each kind if you followed the earlier guides; the next tier is at twelve."
+        sources: [colorado-ludo-258, colorado-hitmaps, colorado-peacock, colorado-peacock-tiers]
 
   - id: run-2
-    title: "Run 2: Right in the Pie Hole, then Sniper Assassin"
+    title: "Run 2: Sniper Assassin from the water tower"
     scope: m20
-    status: { kills: "The soldier at the container dies, nothing else of line A is kept; the pumpkins only knock people over, and more than one hit can hurt.", seen: "Not rated in this line; quick save before each throw.", bodies: "Hide the [[npc/cook|cook]]: an alarm can send the targets into lockdown, out of reach of [[disguise/militia-cook|the cook's outfit]].", cameras: ok, clothes: "[[disguise/militia-cook]] for every throw", weapon: "a small pumpkin at the head, one hit per target", exit: "none: this line is loaded away", alive: "all four targets: they are only knocked over" }
-    goal: "Line A from the start save: the [[npc/cook|cook]]'s outfit at the [[poi/field-kitchen]], three small pumpkins at three different targets' heads: [[challenge/right-in-the-pie-hole]] and the [[unlock/pretzel]]. Load the start. Line B: up the [[area/water-tower]] to the rifle: [[target/sean-rose|Sean Rose]] at [[area/demolition-control|Demolitions Control]], [[target/penelope-graves|Penelope]] in front of the farm house and [[target/ezra-berg|Ezra]] next to her, a pause in a container, then [[target/maya-parvati|Maya]]. Out by the boat pier: [[challenge/sniper-assassin]] and [[challenge/the-classics]]."
+    ruleset: "Sniper Assassin"
+    requires: [{ start: start/undercover-in-the-garage }, { gear: sniper-rifle, with: [suppressed] }]
+    status:
+      kills: { is: forbidden, say: "Kill nobody but the targets" }
+      seen: { is: forbidden }
+      bodies: { is: allowed }
+      cameras: { is: forbidden, say: "Keep out of the view of the east entrance camera at the start and of the farm house cameras" }
+      clothes: { is: allowed }
+      weapon: "the sniper rifle for all four targets"
+      exit: "[[exit/river]]"
+      alive:
+        - { who: "Everyone but the four targets" }
+        - { who: "[[target/sean-rose|Sean Rose]], [[target/penelope-graves|Penelope]] and [[target/ezra-berg|Ezra]], until your first three shots", until: three }
+        - { who: "[[target/maya-parvati|Maya]], until the last shot", until: maya }
+    goal: "The published sniper route: up the [[area/water-tower]] by the [[area/barracks]] to the suppressed rifle at the [[pickup/water-tower]] pickup. [[target/sean-rose|Sean Rose]] at [[area/demolition-control]], [[target/penelope-graves|Penelope]] and [[target/ezra-berg|Ezra]] in front of the farm house, a pause in a container, then [[target/maya-parvati|Maya]]. Out by the boat pier: [[challenge/sniper-assassin]] and [[challenge/the-classics]]."
     rules:
-      - "Two playthroughs from one start save. Line A is not rated; line B is, and starts clean from the load."
-      - "Line A: every throw in the [[disguise/militia-cook]] outfit, three different targets (game data). A pumpkin only knocks a person over, but it does a little damage, so do not hit anyone twice (wiki). Around the farm house [[disguise/militia-cook|the cook's outfit]] is trespassing (ludo.guide part 244, forum): throw at targets away from the house."
-      - "Line B: all four kills with the rifle. The rating fails if anyone spots you, if anyone but a target dies (sleep only), or if a recording of you is left at the end. A found body costs nothing (game data)."
-      - "Camera check, line B: HITMAPS shows no Professional camera on this line's way; the guide's camera at the corner of the [[area/barracks]] appears in HITMAPS only in its Freelancer Alerted set. Shoot it if it hangs there."
+      - "All four kills with the rifle. The rating fails if anyone spots you, if anyone but a target dies, or if a recording of you is left at the end. A found body costs nothing (game data)."
+      - "Camera check: the start lies near the east entrance camera; leave it behind you. HITMAPS has no other Professional camera between the [[area/garages]], the [[area/barracks]] and the pier; the camera the written route shoots at the corner of the [[area/barracks]] hangs there only on Master (ludo.guide part 246)."
     loadout:
-      start: start/undercover-on-the-demolition-range
-      suit: "Start disguise: [[disguise/explosives-specialist]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/water-tower]] agency pickup"
+      start: start/undercover-in-the-garage
+      suit: "Start disguise: [[disguise/militia-technician]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: "Suppressed [[gear/sniper-rifle]] (the one The Cheveyo Calibration gives) at the [[pickup/water-tower]] agency pickup"
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "The sniper line's written loadout: the Krugermeier and the Sieger 300 Ghost placed on the tower, start at [[area/demolition-control|Demolitions Control]] (ludo.guide part 258). The rifle in the smuggled slot leaves both gear slots free; the coin lures the [[npc/cook|cook]] in line A. The demolition range is a short walk from the [[poi/field-kitchen]]."
-    saves:
-      - { id: sniper-start, name: START, kind: hard, captures: "At the start on the demolition range as an [[disguise/explosives-specialist]], nothing done yet. Loaded once, to start line B." }
+        - "Play it right after Run 1: mastery is then 7. Then The Vector. The written route starts on the demolition range (level 8); the garage start (level 6) gives the [[disguise/militia-technician]] outfit, which has the same access to the [[area/barracks]] (ludo.guide parts 244, 245). The tower pickup opens at level 2."
+        - "Nothing on this route needs a gear slot: lockpick and coins are spares."
     legs:
       - id: start
-        at: start/undercover-on-the-demolition-range
-        do: Start on the demolition range
-        text: "You start as an [[disguise/explosives-specialist]] on the demolition range. Save at once."
-        sources: [colorado-ludo-258, colorado-hitmaps]
-      - id: start-save
-        do: "Save to slot 1 (START)"
-        save: sniper-start
-      - id: cook
-        do: "Line A: the cook's outfit at the field kitchen"
-        quicksave: true
-        text: "Walk to the [[poi/field-kitchen]] at the south-east of the [[area/north-orchard]]. South-east of the stove stands a container that a soldier checks now and then: shoot him there, hide him, take his weapon and drop it in front of the container. Crouch nearby. When the other soldiers have moved away, toss the [[item/coin]] past the long planter and hide at its south-east end. When [[npc/cook|the cook]] walks to the dropped weapon, take him down from behind, hide him and put on the [[disguise/militia-cook]] outfit."
-        note: "The forum player lured [[npc/cook|the cook]] to a crate corner and warns of a soldier who walks back and forth; there is time to hide the body."
-        sources: [colorado-ludo-244, colorado-forum-pie]
-      - id: pumpkins
-        do: "Line A: three small pumpkins"
-        marks: ["item/small-pumpkin#2", "item/small-pumpkin#0", "item/small-pumpkin#1"]
-        text: "Two [[item/small-pumpkin|small pumpkins]] lie on the peppers in the tent of the [[poi/field-kitchen]]. The third is among the apricots in the tray by the [[disguise/scarecrow]] post outside the [[poi/communications-center]]. Spares: one in the orchard warehouse where the injured [[disguise/point-man|point man]] rests, one in the small building with the sink next to the demolition range. Instinct shows them."
-        sources: [colorado-wiki-pumpkins, colorado-forum-pie, colorado-hitmaps]
-      - id: penelope
-        do: "Line A: pumpkin at Penelope"
-        quicksave: true
-        text: "Find [[target/penelope-graves|Penelope]] on her round between the [[poi/greenhouse]], the [[poi/communications-center]] and the [[area/barracks]]. When few people look, throw a pumpkin at her head: she falls over and gets up again."
-        note: "The forum player hit her near the [[disguise/scarecrow|scarecrow]] post and reports no trouble from it; if her guards come at you, load the quick save and throw when she is alone."
-        sources: [colorado-forum-pie, colorado-wiki-pie-hole, colorado-wiki-small-pumpkin]
-      - id: maya
-        do: "Line A: pumpkin at Maya"
-        quicksave: true
-        text: "Find [[target/maya-parvati|Maya]] at the taco van by the [[area/garages]] or on her walk between the [[area/barn|Red Barn]] and the [[area/shooting-range]], outside the barn (its inside is off limits to you), and throw a pumpkin at her head."
-        sources: [colorado-ludo-243, colorado-ludo-244, colorado-wiki-pie-hole]
-      - id: sean
-        do: "Line A: pumpkin at Sean Rose"
-        earns: [right-in-the-pie-hole]
-        text: "Catch [[target/sean-rose|Sean Rose]] on his walk to [[area/demolition-control]] (the forum player hit him there; you may not go inside it) and throw the third pumpkin at his head: [[challenge/right-in-the-pie-hole]] pops and the [[unlock/pretzel]] is yours."
-        note: "Spare target: [[target/ezra-berg|Ezra]] near his shed (the forum player hit him there), but the farm house surroundings are trespassing in [[disguise/militia-cook|the cook's outfit]]. The count is kept if you change clothes between hits; only the hits themselves must be in [[disguise/militia-cook|the cook's outfit]] (game data)."
-        sources: [colorado-forum-pie, colorado-ludo-242, colorado-peacock]
-      - id: load-start
-        load: sniper-start
-        at: start/undercover-on-the-demolition-range
-        do: "Line B: load slot 1 (START)"
-        text: "Load slot 1: everything of line A is undone, [[challenge/right-in-the-pie-hole]] and the [[unlock/pretzel]] are kept. From here the run is rated."
-        status: { kills: "no", seen: "no", bodies: ok, cameras: "If a camera hangs at the corner of the [[area/barracks]], shoot it before it sees you.", clothes: ok, weapon: "sniper rifle for all four targets", exit: "[[exit/river]]", alive: "all four targets until their shot; everyone else for good" }
-      - id: barracks
-        do: "Line B: to the barracks roof"
-        text: "Run under the stairs up to the roof of the [[area/barracks]]. The guide shoots a camera at the corner of the building here with the [[item/krugermeier-2-2]]; HITMAPS shows none there on Professional. If one hangs there, shoot it."
-        sources: [colorado-ludo-258, colorado-hitmaps-api]
+        at: area/barracks
+        do: Across the orchard to the barracks
+        towards: [discover-colorado]
+        warn: [enforcer]
+        text: "Leave the courtyard of the [[area/garages]] by its west side, away from its enforcer and with your back to the east entrance camera. Walk west through the [[area/north-orchard]] to the [[area/barracks]] in the [[area/south-orchard]]: the building with the [[area/water-tower|water tower]]."
+        note: "Enforcers for the [[disguise/militia-technician]] outfit (ludo.guide part 245): one at the [[poi/communications-center]], one by the farm house and, on Professional, one in the courtyard."
+        unverified: "The written route starts on the demolition range as an [[disguise/explosives-specialist]] (mastery 8, not reached yet); this walk in the [[disguise/militia-technician]] outfit is this guide's. No source says what the technician may do at the [[area/barracks|barracks]] and its roof. If someone there grows suspicious, load the quick save and go round to the stairs out of his sight. Whether the east entrance camera sees the start spot is not written down; if a camera icon shows, shoot that camera before you leave (it costs no rating)."
+        sources: [colorado-ludo-237, colorado-ludo-244, colorado-ludo-245, colorado-hitmaps]
       - id: rifle
         at: pickup/water-tower
-        do: Up the tower, rifle out
-        text: "Climb the [[area/water-tower]] and take the rifle from its case."
+        quicksave: true
+        do: Up to the roof and the tower, rifle out
+        warn: [unseen]
+        text: "Run under the stairs up to the roof of the [[area/barracks]], climb the [[area/water-tower]] and take the rifle from its case at the [[pickup/water-tower]] pickup."
         sources: [colorado-ludo-258, colorado-hitmaps]
       - id: three
         quicksave: true
         do: Sean Rose, Penelope, Ezra
-        text: "[[target/sean-rose|Sean Rose]] walks to [[area/demolition-control|Demolitions Control]] while you climb. When he stops, shoot him in the head. At once look towards the front of the farm house and find [[target/penelope-graves|Penelope]] through the trees with Instinct; shoot her in the head. Quickly turn left and shoot [[target/ezra-berg|Ezra]]."
-        unverified: "The guide's timing: Rose is on his way when you reach the top; [[target/penelope-graves|Penelope]] and Ezra are at the front of the house a few seconds later. If either is not there, wait on the tower with the rifle down; if someone spots you, load the quick save."
+        warn: [unseen]
+        text: "[[target/sean-rose|Sean Rose]] walks to [[area/demolition-control]] while you climb: when he stops, shoot him in the head. At once look to the front of the farm house, find [[target/penelope-graves|Penelope]] through the trees with Instinct and shoot her in the head. Turn left and shoot [[target/ezra-berg|Ezra]]."
+        unverified: "The written route's timing: Rose is on his way when you reach the top, the other two at the front of the house a few seconds later. If one is not there, wait with the rifle lowered; if someone spots you, load the quick save."
         sources: [colorado-ludo-258]
       - id: hide
         do: Down the ladder into the container
-        text: "Drop the rifle, slide down the ladder and hide in the container under the stairs. People near the bodies may see you on the ladder but are too far to know you; by the time they reach the tower you are in the container."
+        text: "Drop the rifle, slide down the ladder and hide in the container under the stairs. When the soldiers have gone, climb back up and pick up the rifle."
+        note: "The written route: people near the bodies may see you on the ladder, but are too far to know you."
         sources: [colorado-ludo-258]
-      - id: back-up
-        do: Back up the tower
-        text: "When the soldiers have gone, leave the container, climb back up and pick up the rifle."
-        sources: [colorado-ludo-258]
-      - id: maya-shot
+      - id: maya
         quicksave: true
         do: Shoot Maya
-        text: "Shoot [[target/maya-parvati|Maya]] when she is at the taco van by the [[area/garages]] or west of the [[area/barn|Red Barn]]."
+        warn: [unseen]
+        text: "Shoot [[target/maya-parvati|Maya]] when she is at the taco van by the [[area/garages]] or west of the [[area/barn]]."
         sources: [colorado-ludo-259]
       - id: exit
         at: exit/river
         do: Out by the boat pier
         earns: [sniper-assassin, the-classics]
-        text: "Drop the rifle, go down to the ground, leave the compound by the west gate and take the boat at the pier nearby: the [[exit/river]] exit."
-        note: "Counts one step on the cross-map [[challenge/sniper-assassin]] tiers; your profile stands at 4 of 5, so this one completes the first tier and its item. The exit is read from the guide's \"west gate ... nearby boat pier\": the [[exit/river]] is the HITMAPS exit just west of the tower."
-        sources: [colorado-ludo-259, colorado-hitmaps, colorado-peacock]
+        towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17]
+        text: "Drop the rifle, climb down, leave the compound by the west gate and take the boat at the pier: the [[exit/river]] exit. [[challenge/sniper-assassin]] and, with Run 1's three ratings, [[challenge/the-classics]] pop at the mission end."
+        note: "Cross-map: your ninth [[challenge/sniper-assassin|Sniper Assassin]] if you followed the earlier guides; the next tier is at twelve."
+        sources: [colorado-ludo-259, colorado-hitmaps, colorado-peacock, colorado-peacock-tiers]
 
   - id: run-3
-    title: "Run 3: Accidents, then poison, from the garages"
-    scope: all
-    status: { kills: "Allowed: no challenge of this run forbids other kills.", seen: "Not rated; a fight can break a scripted scene, so quick save before the marked steps.", bodies: "Hide them only where the step says: an alarm can send the targets into lockdown and break the scenes still ahead.", cameras: ok, clothes: ok, weapon: "Line A: accidents only on the targets. Line B: lethal poison only.", exit: "[[exit/tornado-shelter]] at the end of line B", alive: "Line A: [[target/maya-parvati|Maya]] and [[target/sean-rose|Sean Rose]] until the ram, [[npc/herald|the prisoner]] until his overdose, [[target/penelope-graves|Penelope]] until the pit. Line B: all four until their poison." }
-    goal: "Line A, from the [[area/garages]]: [[target/maya-parvati|Maya]] under the car lift and in the fuel fire (both loaded away), [[target/ezra-berg|Ezra]] under the exploding mower and [[target/sean-rose|Sean Rose]] drowned in the basin, with the hoedown on the way (both loaded away), then the chain that stays: [[target/ezra-berg|Ezra]] blown up in his shed, [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]] under the ram, [[target/penelope-graves|Penelope]] pushed into the [[area/tar-pit|slurry pit]], and the other three bodies dragged in after her. Line B, from the same start save: all four poisoned."
+    title: "Run 3: Right in the Pie Hole, then Name Your Poison"
+    scope: m20
+    ruleset: none
+    requires: [{ start: start/undercover-by-the-greenhouse }, { gear: lethal-poison, with: [syringe] }, { gear: lethal-poison, with: [consumable] }, { gear: explosive-phone }]
+    status:
+      kills: { is: allowed, say: "Kill only where a step says; knock everyone else out" }
+      seen: { is: allowed, say: "Avoid it: an alarm sends the targets into lockdown" }
+      bodies: "Hide every one: the targets must keep their rounds, to their bottles and down the [[area/basement|basement]] stairs."
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: "Pumpkins in the branch; lethal poison for all four targets on the main line"
+      exit: "[[exit/tornado-shelter]]"
+      alive:
+        - { who: "All four targets in the pumpkin branch: they are only knocked over", until: vial }
+        - { who: "[[target/penelope-graves|Penelope]], until she drinks", until: bottle-penelope }
+        - { who: "[[target/maya-parvati|Maya]], until she drinks", until: bottle-maya }
+        - { who: "[[target/ezra-berg|Ezra]], until the syringe in his shed", until: ezra-syringe }
+        - { who: "[[target/sean-rose|Sean Rose]], until the [[area/basement|basement]]", until: sean-syringe }
+    goal: "From the greenhouse start, from [[save/poison-start]]: [[npc/cook|the cook]]'s outfit at the [[poi/field-kitchen]] and three small pumpkins at three targets' heads: [[challenge/right-in-the-pie-hole]] and the [[unlock/pretzel]] (loaded away). Then the published poison route: the vial in [[target/penelope-graves|Penelope]]'s bottle, the [[area/barracks|barracks]] pills in [[target/maya-parvati|Maya]]'s, your syringe on [[target/ezra-berg|Ezra]] in his shed and the [[area/basement|basement]] syringe on [[target/sean-rose|Sean Rose]]."
     rules:
-      - "Two playthroughs from one start save. Line A ends with [[challenge/the-perfect-alibi]] and [[challenge/swamp-thing]]; line B loads slot 1 and starts again from the garage."
-      - "[[challenge/name-your-poison]] and [[challenge/the-perfect-alibi]] count inside one playthrough: in each line, do not load a save made before that line's first counted kill after you have made it, except the loads written here."
-      - "[[challenge/the-perfect-alibi]] counts a target only if the game files the death as an accident (game data). Explosions of gas, the propane flask, falling and crushing set pieces, drowning and a push are accidents in the sources; the ram is the one kill no readable source settles, so the run checks right after it."
-      - "Kills are allowed, so the steps say \"take down\": the quick kill, unless a step needs the person alive. Bodies are hidden only where a target still has a scripted round ahead; after [[challenge/the-perfect-alibi]] pops, nothing needs hiding."
-      - "Large items: none until the bodies are dragged to the pit at the end of line A. Weapons you pick up are only lures; drop them as the steps say."
+      - "Not rated. The pumpkin branch is loaded away; the main line starts again from the greenhouse."
+      - "Pumpkin branch: every throw in the [[disguise/militia-cook]] outfit, three different targets (game data). A pumpkin only knocks a person over, but it does a little damage: one hit per target (wiki). Around the farm house [[npc/cook|the cook]]'s outfit is trespassing (forum): throw away from the house."
+      - "[[challenge/name-your-poison]] counts four targets killed by poison in one playthrough (game data): after the first dose, load only quick saves made after it."
     loadout:
-      start: start/undercover-in-the-garage
-      suit: "Start disguise: [[disguise/militia-technician]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/ica-explosive-phone, item/lethal-poison-vial]
-      smuggle: "[[item/modern-lethal-syringe]] in the [[pickup/orchard-road]] stash (line B)"
+      start: start/undercover-by-the-greenhouse
+      suit: "Start disguise: [[disguise/militia-soldier]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/explosive-phone, gear/lethal-poison]
+      smuggle: "A [[gear/lethal-poison]] vial or pills in the [[pickup/orchard-road]] stash"
       notes:
-        - "Line A follows ludo.guide parts 251 to 254 (garage start, Krugermeier, the phone as lure, the wrench from the map). Line B follows part 255, which brings the syringe as gear and the vial in the stash; here it is the other way round, same effect."
-        - "Four doses for line B: the vial ([[target/penelope-graves|Penelope]]'s bottle), the pill jar in the [[area/barracks]] (Maya's bottle), the stash syringe ([[target/ezra-berg|Ezra]]) and the syringe in the [[area/basement]] ([[target/sean-rose|Sean Rose]])."
+        - "The written poison route's loadout (ludo.guide part 255): a silenced pistol, the explosive phone, a lethal syringe, and the vial in the [[pickup/orchard-road|Orchard Road]] stash (mastery 4). The gear-slot poison must be a syringe (for [[target/ezra-berg|Ezra]]); the stash one a vial or pills (for a bottle)."
+        - "Start: by the greenhouse (mastery 11; you are at 12 after The Vector), next to the [[poi/field-kitchen]], the stash and [[target/penelope-graves|Penelope]]'s bottle. The [[disguise/militia-soldier]] outfit may go everywhere but [[area/demolition-control]], the barn, the [[area/shooting-range]], [[area/chemistry-shed|Ezra's shed]] and the farm house (ludo.guide part 244). The written route starts in the garage."
+        - "Four doses: the stash poison ([[target/penelope-graves|Penelope]]'s bottle), the [[item/lethal-poison-pill-jar]] in the [[area/barracks]] ([[target/maya-parvati|Maya]]'s), your syringe ([[target/ezra-berg|Ezra]]) and the [[item/modern-lethal-syringe]] in the [[area/basement]] ([[target/sean-rose|Sean Rose]])."
     saves:
-      - { id: acc-start, name: START, kind: hard, captures: "At the start in the [[area/garages]] as a [[disguise/militia-technician]], nothing done yet. Loaded twice in line A and once to start line B." }
-      - { id: acc-shed, name: SHED, kind: hard, captures: "In the [[disguise/militia-elite]] outfit by [[area/chemistry-shed|Ezra's shed]] with the wrench, the drugs and the [[item/basement-key]], its guards down and hidden, the gas canister not yet touched, all four targets alive." }
-      - { id: acc-ram, name: RAM, kind: checkpoint, captures: "As the [[disguise/point-man]] after the training run, the ram's safety off, [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]] in front of the ram, [[target/ezra-berg|Ezra]] dead by the gas, [[target/penelope-graves|Penelope]] alive." }
+      - { id: poison-start, name: START, captures: "At the start by the [[poi/greenhouse]] as a [[disguise/militia-soldier]], nothing done yet. Loaded once, to start the poison line." }
     legs:
-      - id: start
-        at: start/undercover-in-the-garage
-        do: Start in the garages
-        text: "You start as a [[disguise/militia-technician]] in the [[area/garages]]. Save at once."
-        sources: [colorado-ludo-254]
-      - id: start-save
-        do: "Save to slot 1 (START)"
-        save: acc-start
-      - id: tech
-        at: "item/wrench#3"
-        do: "Branch: technician lured into the small room"
-        text: "Go east into the small room and take the [[item/wrench]]. Put the [[item/ica-explosive-phone]] on the floor by the outer door, set it off and take cover left of the inner door. When the technician comes in, close the door, take him down and pick up the phone. Leave him there: the door is shut."
-        sources: [colorado-ludo-254, colorado-hitmaps]
-      - id: crushed
-        at: object/car-lift
-        do: "Branch: Maya under the car lift"
-        earns: [crushed-it]
+      - { id: start-save, at: start/undercover-by-the-greenhouse, do: "Save (START)", save: poison-start, text: "At the start, before you move." }
+      - id: cook
+        do: "Branch: the cook's outfit at the field kitchen"
+        towards: [chameleon, discover-colorado]
         quicksave: true
-        text: "Outside, put the phone on the south-east corner of the pallet stack by the door and set it off when the technician at the taco van walks to its hood; wait in the [[poi/storage-room]], take him down when he arrives and drop him in the nearby container ([[target/maya-parvati|Maya]] must not find him). Put the phone on the workbench closest to the car and stand by the lift switch. When Maya appears, wait a few steps, set the phone off to draw her; when she is under the car, release the suspension: [[challenge/crushed-it]]."
-        sources: [colorado-ludo-254, colorado-hitmaps]
-      - id: load-start-1
-        load: acc-start
-        at: start/undercover-in-the-garage
-        do: "Load slot 1 (START)"
-        text: "Load slot 1: [[target/maya-parvati|Maya]] alive again, [[challenge/crushed-it]] kept."
-      - id: scorched
-        at: object/fuel-tank
-        do: "Branch: Maya in the fuel tank fire"
-        earns: [scorched-earth]
+        text: "Walk to the [[poi/field-kitchen]]. A soldier checks the container south-east of the stove: take him down there, hide him in it and drop his weapon in front of it. When the others have moved off, toss an [[item/apricot]] from the counter past the long planter and hide at its south-east end. Take [[npc/cook|the cook]] down at the weapon, hide him, wear his [[disguise/militia-cook]] outfit."
+        note: "The written route (ludo.guide part 244) only says 'a throwable object'; apricots lie on the field kitchen counter (part 238). The forum player warns of a soldier who walks back and forth; there is time to hide the body."
+        sources: [colorado-ludo-244, colorado-ludo-238, colorado-forum-pie]
+      - id: pumpkins
+        marks: ["item/small-pumpkin#2", "item/small-pumpkin#0", "item/small-pumpkin#1"]
+        do: "Branch: three small pumpkins"
+        text: "Take the two [[item/small-pumpkin|small pumpkins]] from the tray in the [[poi/field-kitchen]] tent and the one among the apricots by the [[disguise/scarecrow]] post at the [[poi/communications-center]]. A spare lies by the [[area/barracks|barracks]], where the injured [[disguise/point-man|point man]] rests."
+        sources: [colorado-forum-pie, colorado-wiki-pumpkins, colorado-hitmaps]
+      - id: pie-penelope
         quicksave: true
-        text: "Fetch the [[item/wrench]] and take down the technician of the small room as before. After [[target/sean-rose|Sean Rose]] has passed [[area/demolition-control]], loosen the valve of the fuel tank with the wrench (the guide calls it the faucet; HITMAPS: \"Loosen Valve\"). Wait in the [[poi/storage-room]] until [[target/maya-parvati|Maya]] walks past the tank, then shoot the pool of fuel: she burns. [[challenge/scorched-earth]]."
-        note: "The guide: the valve cannot be shot open from a distance, the wrench is needed. If she does not walk through the pool, load the quick save."
-        sources: [colorado-ludo-253, colorado-hitmaps]
-      - id: load-start-2
-        load: acc-start
-        at: start/undercover-in-the-garage
-        do: "Load slot 1 (START)"
-        text: "Load slot 1 again: [[target/maya-parvati|Maya]] alive, both branches kept. Line A goes on from here."
-      - id: shotgun
-        do: Shotgun from the workbench north of the greenhouse
-        text: "Go to the workbench just north of the [[poi/greenhouse]] and pick up the shotgun lying there."
-        sources: [colorado-ludo-251]
-      - id: shed
-        at: area/chemistry-shed
-        do: "Ezra's shed: outfit, wrench, key, drugs"
+        do: "Branch: a pumpkin at Penelope"
+        towards: [right-in-the-pie-hole]
+        text: "Find [[target/penelope-graves|Penelope]] on her round between the [[poi/greenhouse]], the [[poi/communications-center]] and the [[area/barracks]]. When few people look, throw a pumpkin at her head: she falls and gets up again."
+        note: "The forum player hit her by the [[disguise/scarecrow|scarecrow]] post without trouble. If her guards turn on you, load the quick save and throw when she is alone."
+        sources: [colorado-forum-pie, colorado-wiki-pie-hole, colorado-wiki-small-pumpkin]
+      - id: pie-maya
         quicksave: true
-        text: "To [[area/chemistry-shed|Ezra's shed]] by the farm house. Drop the shotgun near the outer guard while he talks with another guard; take down the remaining guard, hide him ([[target/ezra-berg|Ezra]] comes back here) and take his [[disguise/militia-elite]] outfit and weapon. In the shed take the [[item/wrench]], the [[item/basement-key]] and the [[item/hallucinogenic-drugs]]. Do not touch the gas canister yet."
-        note: "The guide loosens the canister in the same breath; here it waits until after the save, so the mower and the basin branches cannot set it off."
-        sources: [colorado-ludo-251, colorado-ludo-254, colorado-hitmaps]
-      - id: shed-save
-        do: "Save to slot 2 (SHED)"
-        save: acc-shed
-      - id: mower
-        at: object/garden-tractor
-        do: "Branch: oil leak in the mower, Ezra smokes"
-        earns: [mowed-down]
-        text: "Out of the front door to the lawn mower. When nobody watches, make the oil leak on it with the wrench. Wait nearby: when [[target/ezra-berg|Ezra]] comes up from the [[area/basement]] and stands by the mower to smoke, it blows up with him: [[challenge/mowed-down]]."
-        note: "The guide lures the guard next to the mower away first (it plays for a rating); here a guard caught in the blast costs nothing, the branch is loaded away."
-        sources: [colorado-ludo-253, colorado-hitmaps]
-      - id: load-shed-1
-        load: acc-shed
-        at: area/chemistry-shed
-        do: "Load slot 2 (SHED)"
-        text: "Load slot 2: [[target/ezra-berg|Ezra]] alive, the mower whole, [[challenge/mowed-down]] kept."
-      - id: ocd
-        at: area/backyard
-        do: "Branch: cigarettes laced, the hoedown, Rose's room upset"
-        earns: [howdy-partner]
-        marks: ["item/apricot#2", "item/apricot#3", "object/grandfather-clock", "object/sean-roses-desk", "object/valve"]
-        quicksave: true
-        text: "Pick up two or three [[item/apricot|apricots]] in the [[area/backyard]] (marked). At the round table east of the [[poi/small-shed]], when the patrolling guard has left and the soldiers do push-ups, lace [[target/sean-rose|Sean Rose]]'s cigarettes with the [[item/hallucinogenic-drugs]]. Then crouch behind [[npc/drill-leader|the drill leader]], toss an apricot at his head and run to the radio nearby; turn it on: the soldiers dance, [[challenge/howdy-partner]]. Into the farm house: take [[item/roses-room-key|Rose's room key]] in the [[area/war-room]] and tamper with the grandfather clock. Upstairs, into the bathroom by its back door, take down the guard at the north window, tamper with the pencils on the desk in [[area/sean-roses-office|Rose's room]] and hide the guard in the closet. In the bathroom turn the water off at the valve."
-        note: "Laced cigarettes, then the hoedown, then the clock is the order of ludo.guide part 262, which does the dance as a [[disguise/militia-elite]] like here. If a soldier walks off to turn the radio off instead of dancing, try again when they exercise again. Two of the three upsets (clock, desk, water) are usually enough, three are safer (guide)."
-        sources: [colorado-ludo-254, colorado-ludo-262, colorado-wiki-cleaning-up, colorado-wiki-howdy, colorado-hitmaps]
-      - id: basin
-        do: "Branch: Sean Rose drowned in the basin"
-        earns: [cleaning-up, hold-my-hair]
-        text: "Wait in the [[poi/small-shed]]. When [[target/sean-rose|Sean Rose]] comes back, finds his things out of order and goes out to smoke, the drug makes him see insects and he runs into the shed to wash at the basin. Drown him there: [[challenge/cleaning-up]] and [[challenge/hold-my-hair]]. Leave by the window."
-        sources: [colorado-ludo-254, colorado-wiki-cleaning-up, colorado-peacock]
-      - id: load-shed-2
-        load: acc-shed
-        at: area/chemistry-shed
-        do: "Load slot 2 (SHED)"
-        text: "Load slot 2 once more: [[target/sean-rose|Sean Rose]] alive and calm, the three branch challenges kept. From here on nothing is loaded except the ram check."
-      - id: canister
-        at: "object/gas-canister#6"
-        do: Loosen the gas canister in the shed
-        text: "Back into [[area/chemistry-shed|Ezra's shed]] when nobody looks and loosen the valve of the gas canister with the wrench."
-        sources: [colorado-ludo-251, colorado-hitmaps]
-      - id: overdose
-        at: object/administer-overdose
-        do: Overdose for the prisoner, Ezra to his shed
-        earns: [oh-burn]
-        quicksave: true
-        text: "Into the farm house and down into the [[area/basement]]. Find its guard with Instinct; from behind the stairs turn off the fuse box on the north wall to draw him, take him down and hide him in the container. Give [[npc/herald|the prisoner]] the overdose. [[target/ezra-berg|Ezra]] comes to look, then goes back to his shed and lights his Bunsen burner: the gas explodes. [[challenge/oh-burn]], and the first accident of [[challenge/the-perfect-alibi]]."
-        note: "[[challenge/mission-story-tongue-tied]] is already done."
-        sources: [colorado-ludo-251, colorado-ludo-262, colorado-hitmaps]
-      - id: point-man
-        at: poi/point-man
-        do: Two spec ops down, Point Man outfit
-        quicksave: true
-        text: "To the [[area/barracks]]. In the restroom turn on the sink and take cover right of the door. When a spec ops soldier turns it off, take him down and dump him out of the window into the container below; drop any rifle. Back inside, pick up the other dropped rifle, turn the sink on again and do the same with the second one. Put on the [[disguise/point-man]] outfit."
-        sources: [colorado-ludo-251, colorado-hitmaps]
-      - id: barn-guard
-        do: Patrolling guard at the barn into a container
-        quicksave: true
-        text: "To the container at the south-east of the [[area/barn|Red Barn]] and wait for [[target/maya-parvati|Maya]]. When the guard who patrols there is away from the container, drop the rifle by it and step north. When he walks to the rifle, take him down and dump him in the container: he would otherwise see the ram fired."
-        sources: [colorado-ludo-251]
-      - id: training
-        at: object/safety-system
-        do: Safety off, the training run
-        text: "Talk to [[target/maya-parvati|Maya]]; she sends you to the [[poi/briefing-area]]. Instead go to the ram and wait. She calls [[target/sean-rose|Sean Rose]] and leaves for the briefing; when she and the two trainees are out of sight, turn off the ram's safety system. At the [[poi/briefing-area]] take the pistol from the table, go to your position and wait for the run to start: shoot the four dummies in the limousine with that pistol, open its door with the crowbar from the trunk and take the documents. Then go to the switch that ends the run."
-        note: "[[challenge/mission-story-point-man]] is already done."
-        sources: [colorado-ludo-251, colorado-gamepressure-achievements, colorado-hitmaps]
-      - id: ram-save
-        do: "Save to slot 3 (RAM)"
-        save: acc-ram
-      - id: ram
-        at: object/battering-ram
-        do: Sean Rose and Maya under the ram, check the count
-        earns: [watch-your-six]
-        text: "Go to the ram switch and crouch. [[target/sean-rose|Sean Rose]] stands near the limousine with [[target/maya-parvati|Maya]] in front of the ram: fire it. Both die: [[challenge/watch-your-six]]. Now look at the progress of [[challenge/the-perfect-alibi]] (the game keeps a counter for it): it should stand at 3 of 4."
-        unverified: "No source we could read says whether the ram kill is filed as an accident (the mission story calls the earlier injury \"a training accident\", wiki). If the counter did not move, load slot 3 ([[save/acc-ram|RAM]]) and do the next step instead; [[challenge/watch-your-six]] stays earned."
-        sources: [colorado-ludo-251, colorado-gamepressure-achievements, colorado-peacock, colorado-wiki-ff]
-      - id: propane
-        at: "item/propane-flask#3"
-        do: "Only if the ram did not count: propane flask on both"
-        quicksave: true
-        text: "After loading slot 3: pick up the [[item/propane-flask]] that lies a few steps from the ram, set it down on the floor next to [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]] where they stand in front of the ram, walk away to a safe distance with a clear line of sight and shoot it. The explosion kills both and counts as an accident (in-game item text: \"an explosion that will be considered accidental\"). Check the counter again: 3 of 4."
-        unverified: "Untested here: whether you can put the flask down beside them unnoticed in the [[disguise/point-man]] outfit. If they move off or someone sees you, load the quick save and set it down while they stand still."
-        sources: [colorado-hitmaps-api, colorado-wiki-propane, colorado-peacock]
-      - id: badge
-        do: Technician with the Interpol badge
-        quicksave: true
-        text: "Back to the [[area/barracks]]. Through the fence opening to its north, a technician sits on the right. Stand by the crates of apricots west of him; when a technician comes to stand near, drop a pistol by him and run to the weapons box inside the [[area/barracks]]. When he brings the pistol there, take him down and drag him into the closet ([[target/penelope-graves|Penelope]] must stay calm for her meeting). Take his [[disguise/militia-technician]] outfit and the [[item/interpol-badge]]."
-        unverified: "The guide does this before the ram (part 251) and only says \"subdue the technician holding the badge\" (part 252); HITMAPS has the badge on a technician at the [[poi/communications-center]], just north of the [[area/barracks]] fence. If this one has no badge, take down that one."
-        sources: [colorado-ludo-251, colorado-ludo-252, colorado-hitmaps]
-      - id: pit-guards
-        at: area/tar-pit
-        do: A guard at the slurry pit lured off
-        quicksave: true
-        text: "To the [[area/tar-pit|slurry pit]]. When its two guards talk, drop a weapon south of the pit: one picks it up and takes it towards the weapons box in the [[poi/storage-room]]. Take him down at the garage door and hide him in the small room next to it."
-        sources: [colorado-ludo-252]
-      - id: penelope
-        at: area/tar-pit
-        do: The Audition, Penelope into the pit
-        earns: [wild-rose, the-perfect-alibi]
-        quicksave: true
-        text: "Find [[target/penelope-graves|Penelope]] and talk to her: she agrees to meet at the [[area/tar-pit|slurry pit]]. Wait in the shed nearby; when she arrives, talk to her again and she sends her guards away. As she walks to the fence, step behind her. With Instinct, wait until both guards at the gate have their backs to it and her own guards are far enough off, then push her into the pit: [[challenge/wild-rose]], and the fourth accident: [[challenge/the-perfect-alibi]]."
-        note: "[[challenge/mission-story-the-audition]] is already done. [[challenge/wild-rose]] only counts while the game has her at the pit for this meeting (game data)."
-        sources: [colorado-ludo-252, colorado-wiki-wild-rose, colorado-peacock]
-      - id: swamp
-        at: area/tar-pit
-        do: The other three bodies into the pit
-        earns: [swamp-thing]
-        status: { kills: "Allowed: line A has nothing left to protect.", bodies: ok, seen: ok }
-        text: "Line A has nothing left to protect: shoot whoever gets in the way. Drag [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]] from the ram out of the [[area/barn|Red Barn]] to the [[area/tar-pit|slurry pit]] next to it and dump them in, one at a time. Then fetch [[target/ezra-berg|Ezra]]'s body from his shed and drag it the long way along the north fence past the [[area/shooting-range]] to the pit: [[challenge/swamp-thing]]. Stop as soon as it pops."
-        unverified: "The guide's own run for [[challenge/swamp-thing]] (part 250) drags the targets to the pit after clearing the compound, so dumping bodies there works; the way from [[area/chemistry-shed|Ezra's shed]] and whether his body is still whole after the gas are not written down. Quick save before each body. If [[challenge/swamp-thing]] has not popped after all four, the pushed [[target/penelope-graves|Penelope]] may not count as dumped; nothing more is known."
-        sources: [colorado-ludo-250, colorado-wiki-swamp, colorado-peacock]
-      - id: load-start-3
-        load: acc-start
+        do: "Branch: a pumpkin at Maya"
+        towards: [right-in-the-pie-hole]
+        text: "Find [[target/maya-parvati|Maya]] at the taco van by the [[area/garages]] or on her walk between the [[area/barn]] and the [[area/shooting-range]], outside the barn, and throw a pumpkin at her head."
+        sources: [colorado-ludo-243, colorado-wiki-pie-hole]
+      - id: pie-sean
+        do: "Branch: a pumpkin at Sean Rose"
+        earns: [right-in-the-pie-hole]
+        text: "Catch [[target/sean-rose|Sean Rose]] on his walk to [[area/demolition-control]] and throw the third pumpkin at his head: [[challenge/right-in-the-pie-hole]] pops and the [[unlock/pretzel]] is yours."
+        note: "The forum player hit him there; [[target/ezra-berg|Ezra]] by his shed is the spare, but the farm house surroundings are trespassing in this outfit. Only the throws must be in [[npc/cook|the cook]]'s outfit (game data)."
+        sources: [colorado-forum-pie, colorado-ludo-242, colorado-peacock]
+      - id: vial
+        load: poison-start
         at: pickup/orchard-road
-        do: "Line B: load slot 1, syringe from the stash"
-        status: { kills: "Allowed.", bodies: "Hide them only where the step says: the targets must keep walking to their drinks and their rounds.", seen: "Not rated; quick save before the marked steps." }
-        text: "Load slot 1 ([[save/acc-start|START]]): everyone alive again, every challenge of line A kept. Go to the [[pickup/orchard-road]] stash and take the [[item/modern-lethal-syringe]]."
+        do: Load START, poison from the stash
+        text: "Load [[save/poison-start]]. Take your vial or pills from the [[pickup/orchard-road]] stash."
         sources: [colorado-ludo-255, colorado-hitmaps]
       - id: bottle-penelope
         at: "object/water-bottle#1"
-        do: Vial into Penelope's bottle
         quicksave: true
-        text: "Pick up a weapon from the workbench just north of the [[poi/greenhouse]]. In the greenhouse drop it near the door, walk out and wait nearby: the guard inside picks it up and takes it to the weapons box. Go back in while he does and pour the [[item/lethal-poison-vial]] into [[target/penelope-graves|Penelope]]'s water bottle."
-        sources: [colorado-ludo-255, colorado-hitmaps]
+        do: Poison into Penelope's bottle
+        warn: [unseen]
+        towards: [name-your-poison]
+        text: "Take the [[item/tactical-bartoli-12g|shotgun]] from the workbench north of the [[poi/greenhouse]]. In the greenhouse drop it near the door and wait outside: the guard picks it up and carries it to the weapons box. Go back in meanwhile and pour your poison into [[target/penelope-graves|Penelope]]'s water bottle."
+        note: "Poisoning a bottle is suspicious unless you are [[npc/cook|the cook]] (HITMAPS). She dies when she drinks, later on."
+        sources: [colorado-ludo-255, colorado-ludo-238, colorado-hitmaps]
       - id: pills
         at: item/lethal-poison-pill-jar
-        do: Pill jar and a spec ops outfit at the barracks
         quicksave: true
-        text: "To the [[area/barracks]]: take the [[item/lethal-poison-pill-jar]] from its corner. In the restroom turn on the sink, take cover right of the door, and take down the spec ops soldier who turns it off; drop him out of the window into the container ([[target/penelope-graves|Penelope]]'s round passes the [[area/barracks]]). Put on his [[disguise/militia-spec-ops]] outfit."
-        sources: [colorado-ludo-255, colorado-hitmaps]
+        do: Pill jar and a spec ops outfit
+        towards: [chameleon]
+        warn: [unseen]
+        text: "To the [[area/barracks]]: take the [[item/lethal-poison-pill-jar]] from the table by the TV. In the restroom turn on the sink and take cover right of the door; knock out the spec ops soldier who turns it off, drop him out of the window into the container below and put on his [[disguise/militia-spec-ops]] outfit."
+        sources: [colorado-ludo-255, colorado-ludo-245, colorado-ludo-238]
       - id: bottle-maya
         at: "object/water-bottle#0"
-        do: Pills into Maya's bottle
-        text: "Into the [[area/barn|Red Barn]] by the main entrance while [[target/maya-parvati|Maya]] is outside (the guard who patrols the east side should be near the entrance), put the pills into the bottle by the ram switch and walk out."
-        sources: [colorado-ludo-255, colorado-hitmaps]
-      - id: ezra-syringe
-        at: area/chemistry-shed
-        do: Ezra stabbed in his shed
         quicksave: true
-        text: "To [[area/chemistry-shed|Ezra's shed]]. When [[target/ezra-berg|Ezra]] goes in and keeps the inner guard busy, take down the outer guard and hide him; take his weapon. When Ezra has left, wait at the window until the inner guard goes to the shelves, climb in and take him down; closet. Take his [[disguise/militia-elite]] outfit and the [[item/basement-key]] and wait outside. When Ezra comes back, follow him in with the syringe and stab him as the door closes; hide him in the closet."
+        do: Pills into Maya's bottle
+        towards: [name-your-poison]
+        warn: [unseen]
+        text: "Into the [[area/barn]] by the main entrance while [[target/maya-parvati|Maya]] is outside and the guard who walks its east side is near the entrance. Put the pills into the bottle by the ram switch and walk out."
+        sources: [colorado-ludo-255, colorado-hitmaps]
+      - id: shed-guards
+        at: area/chemistry-shed
+        quicksave: true
+        do: Both shed guards down, Elite outfit
+        earns: [assume-position]
+        towards: [chameleon]
+        warn: [trespassing, unseen]
+        text: "At [[area/chemistry-shed|Ezra's shed]], when [[target/ezra-berg|Ezra]] goes in and keeps the inner guard busy, knock out the outer guard and hide him in the container. When Ezra has left and the inner guard goes to the shelving, climb in by the window, knock him out and dump him in the closet. Wear his [[disguise/militia-elite]] outfit; take the [[item/basement-key]]."
+        sources: [colorado-ludo-255, colorado-ludo-246]
+      - id: ezra-syringe
+        quicksave: true
+        do: Ezra stabbed in his shed
+        towards: [name-your-poison]
+        warn: [unseen]
+        text: "Wait outside. When [[target/ezra-berg|Ezra]] comes back, follow him in, stab him with your syringe as the door closes and hide him in the closet."
         sources: [colorado-ludo-255]
       - id: basement
         at: item/modern-lethal-syringe
-        do: Basement guard, the second syringe, a hacker
         quicksave: true
-        text: "Into the farm house and down into the [[area/basement]]: take its guard down and hide him in the container at the far end. Take the [[item/modern-lethal-syringe]] from the teddy bear on the workbench. Put the phone on the floor by the wastebasket near the fuse box; from the top of the stairs set it off and open the door to draw a [[disguise/hacker|hacker]] from the [[area/war-room]]. Wait behind the pillar near the shelter door, take him down at the phone and hide him with the guard ([[target/sean-rose|Sean Rose]] comes down next). Put the phone back on the same spot."
+        do: Basement guard, the teddy bear syringe, a hacker
+        warn: [unseen]
+        text: "Into the farm house and down to the [[area/basement]]: knock out its guard and hide him in the container at the far end. Take the [[item/modern-lethal-syringe]] from the teddy bear. Put your [[gear/explosive-phone]] by the wastebasket at the foot of the stairs; from the top ring it and open the door. Knock out the [[disguise/hacker|hacker]] who comes down, hide him, and put the phone down again."
         sources: [colorado-ludo-255, colorado-hitmaps]
       - id: sean-syringe
+        quicksave: true
         do: Sean Rose lured down and stabbed
-        earns: [name-your-poison, tasteless-traceless]
-        text: "Back to the top of the stairs. When [[target/sean-rose|Sean Rose]] comes down and looks at the clock, set the phone off and open the door; go behind the pillar. When he reaches the phone, stab him: if [[target/penelope-graves|Penelope]] and [[target/maya-parvati|Maya]] have drunk by now, [[challenge/name-your-poison]] pops."
-        unverified: "The guide assumes both have drunk by the time Rose comes down. Check the kill notices; if one is still alive, wait for her before you go upstairs, and do not let anyone else drink from the bottles in the meantime."
+        towards: [name-your-poison]
+        text: "At the top of the stairs, when [[target/sean-rose|Sean Rose]] comes down to the clock, ring the phone and open the door; go behind the pillar by the shelter door. Stab him at the phone and drag him behind the stairs."
+        sources: [colorado-ludo-255, colorado-peacock]
+      - id: bottles
+        do: Wait until both have drunk
+        earns: [name-your-poison]
+        text: "Stay hidden in the [[area/basement]] until the kill notices have shown both [[target/penelope-graves|Penelope]] and [[target/maya-parvati|Maya]] dead. [[challenge/name-your-poison]] pops with the fourth poison death."
+        note: "The written route assumes both have drunk by the time [[target/sean-rose|Sean Rose]] dies (ludo.guide part 255). Each drinks on her own round; the exit also opens only once all four are dead."
         sources: [colorado-ludo-255, colorado-peacock]
       - id: exit
         at: exit/tornado-shelter
-        do: Rose's body to the shelter door
-        text: "Drag [[target/sean-rose|Sean Rose]] to the shelter door and leave through the [[exit/tornado-shelter]]."
+        do: Out through the shelter
+        text: "Drag [[target/sean-rose|Sean Rose]] to the scanner by the shelter door and leave through the [[exit/tornado-shelter]]."
         sources: [colorado-ludo-255, colorado-hitmaps]
 
   - id: run-4
-    title: "Run 4: Final sweep"
-    scope: all
-    status: { kills: "Allowed: no challenge of this run forbids other kills.", seen: "Not rated; a fight costs the garrote line, so quick save before the marked steps.", bodies: "Hide them only where the step says: a target still has to walk into the lure.", cameras: ok, clothes: ok, weapon: "the fiber wire for all four targets", exit: "none needed", alive: "all four targets until their garrote" }
-    goal: "Line A from the start save: [[target/maya-parvati|Maya]] lured into the small room of the [[area/garages]] and garrotted, [[target/ezra-berg|Ezra]] garrotted in his shed, then [[target/sean-rose|Sean Rose]] and [[target/penelope-graves|Penelope]] lured into the [[area/basement]] with the phone and garrotted: [[challenge/piano-man]] and [[challenge/versatile-assassin]] on the first, [[challenge/string-quartet]] on the fourth. Load the start. Line B: the axe thrown at [[target/penelope-graves|Penelope]] in the [[disguise/scarecrow]] outfit, then the alarm cleared: [[challenge/they-scream-they-cry]]."
+    title: "Run 4: The gas, the ram, the pit and Mr Raptor"
+    scope: m20
+    ruleset: none
+    requires: [{ start: start/undercover-in-the-garage }]
+    status:
+      kills: { is: allowed, say: "Kill only the targets and, with the overdose, the prisoner in the [[area/basement]]; knock everyone else out" }
+      seen: { is: allowed, say: "Avoid it: an alarm sends the targets into lockdown and breaks the scenes ahead" }
+      bodies: "Hide every sleeper where the step says: the targets must keep their rounds until the pit."
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: "the gas for [[target/ezra-berg|Ezra]], the ram for [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]], the pit for [[target/penelope-graves|Penelope]]"
+      exit: "[[exit/rep-tires]]"
+      alive:
+        - { who: "Everyone but the four targets: knock out, never kill" }
+        - { who: "[[npc/herald|The prisoner]] in the [[area/basement]], until the overdose", until: overdose }
+        - { who: "[[target/ezra-berg|Ezra]], until the gas in his shed", until: ezra-burns }
+        - { who: "[[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]], until the ram", until: ram }
+        - { who: "[[target/penelope-graves|Penelope]], until the pit", until: push }
+    goal: "The published accident route from the garage: [[area/chemistry-shed|Ezra's shed]] gassed and [[npc/herald|the prisoner]]'s overdose sends him there; the hoedown on the way; the [[disguise/point-man]]'s training and the ram on [[target/sean-rose|Sean Rose]] and [[target/maya-parvati|Maya]]; the Interpol badge, The Audition and [[target/penelope-graves|Penelope]] pushed into the pit. Then the farm house: the hackers, the video game, the face mask, ten apricots for Mr Raptor and out on his [[exit/quad-bike|quad bike]]."
     rules:
-      - "Line A: all four with the fiber wire in one playthrough (game data). Do not load a save made before the first garrote after you have made it."
-      - "[[challenge/they-scream-they-cry]] (game data): a thrown [[item/old-axe]] kills a target while you wear the [[disguise/scarecrow]] outfit; that outfit must be compromised before the kill or within five seconds after it, and then the compromise cleared. Any change of outfit from the moment it is compromised until the challenge pops fails it."
+      - "Not rated; no load anywhere: one playthrough, quick saves before the marked steps."
+      - "Large items: none. The weapons you pick up are lures; drop them where the steps say."
+      - "[[challenge/rep-tires]] and [[challenge/all-terrain-exit]] cannot be had in one playthrough (ludo.guide part 252): this run takes Mr Raptor's exit, Run 5 the [[exit/quad-bike|quad bike]]."
     loadout:
       start: start/undercover-in-the-garage
       suit: "Start disguise: [[disguise/militia-technician]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/ica-explosive-phone, item/fiber-wire]
-      smuggle: "[[item/tac-4-s-a]] at the [[pickup/southern-farm-perimeter-shack]] agency pickup (line B)"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: null
       notes:
-        - "Line A is the written route's loadout for [[challenge/string-quartet]]: Krugermeier, fiber wire, the phone, garage start (ludo.guide parts 255, 256). Line B is the written route for [[challenge/they-scream-they-cry]] (part 260): garage start, the TAC-4 S/A at the south shack for the guards who turn on you after the throw. The rifle waiting in the shack changes nothing in line A."
-    saves:
-      - { id: sweep-start, name: START, kind: hard, captures: "At the start in the [[area/garages]] as a [[disguise/militia-technician]], nothing done yet. Loaded once, to start line B." }
+        - "The written route brings a silenced pistol (the Krugermeier) and starts in the garage (ludo.guide part 251). Everything else comes from the map: a shotgun, the wrench, the keys, the drugs, the baseball, the apricots. Lockpick and coins are spares."
     legs:
-      - id: start
-        at: start/undercover-in-the-garage
-        do: Start in the garages
-        text: "You start as a [[disguise/militia-technician]] in the [[area/garages]]. Save at once."
-        sources: [colorado-ludo-255]
-      - id: start-save
-        do: "Save to slot 1 (START)"
-        save: sweep-start
+      - id: shotgun
+        at: "item/tactical-bartoli-12g#0"
+        do: A shotgun from the greenhouse workbench
+        towards: [discover-colorado]
+        text: "From the [[area/garages]] go to the workbench just north of the [[poi/greenhouse]] and take the [[item/tactical-bartoli-12g|shotgun]]."
+        sources: [colorado-ludo-251, colorado-ludo-238, colorado-hitmaps]
+      - id: shed
+        at: area/chemistry-shed
+        quicksave: true
+        do: Shed guard down, Elite outfit
+        warn: [trespassing, unseen]
+        text: "At [[area/chemistry-shed|Ezra's shed]] drop the shotgun near the outer guard while he talks with another guard: he carries it off. Knock out the remaining guard, hide him and put on his [[disguise/militia-elite]] outfit; take his weapon."
+        sources: [colorado-ludo-251, colorado-ludo-246]
+      - id: canister
+        at: "object/gas-canister#6"
+        do: Wrench, key and drugs; loosen the gas canister
+        warn: [unseen]
+        text: "In the shed take the [[item/wrench]], the [[item/basement-key]] and the [[item/hallucinogenic-drugs]]. Loosen the valve of the gas canister with the wrench."
+        sources: [colorado-ludo-251, colorado-ludo-240, colorado-hitmaps]
+      - id: howdy
+        at: area/backyard
+        marks: ["item/apricot#2", "item/apricot#3"]
+        quicksave: true
+        do: An apricot at the drill leader, the radio
+        earns: [howdy-partner]
+        text: "In the [[area/backyard]] pick up an [[item/apricot]] by a planter. When the soldiers drill, crouch behind [[npc/drill-leader|the drill leader]], toss the apricot at his head and run to the radio north of the soldiers; turn it on. The soldiers dance."
+        note: "ludo.guide part 262 does it in the [[disguise/militia-elite]] outfit, as here. If a soldier walks to the radio to turn it off instead, try again when they exercise again."
+        sources: [colorado-ludo-249, colorado-ludo-262, colorado-wiki-howdy]
+      - id: basement-guard
+        at: "object/fusebox#1"
+        quicksave: true
+        do: Basement guard lured with the fuse box
+        warn: [unseen]
+        text: "Into the farm house and down to the [[area/basement]]. From behind the stairs turn off the fuse box on the north wall; knock out the guard who comes to it and hide him in the container."
+        sources: [colorado-ludo-251, colorado-ludo-248, colorado-hitmaps]
+      - id: overdose
+        at: object/administer-overdose
+        do: The overdose, Ezra comes to look
+        earns: [mission-story-tongue-tied]
+        text: "Give [[npc/herald|the prisoner]] the overdose and wait behind the boiler. [[target/ezra-berg|Ezra]] comes back to look at him."
+        note: "ludo.guide part 262: the story pops when he returns to investigate."
+        sources: [colorado-ludo-251, colorado-ludo-262, colorado-peacock]
+      - id: ezra-burns
+        do: Leave; Ezra lights his burner
+        earns: [oh-burn]
+        text: "Leave the house by the front door while he is busy. [[target/ezra-berg|Ezra]] goes back to his shed and lights his Bunsen burner: the gas explodes."
+        sources: [colorado-ludo-251, colorado-ludo-262, colorado-peacock]
+      - id: point-man
+        at: poi/point-man
+        quicksave: true
+        do: Two spec ops down, Point Man outfit
+        earns: [take-point]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "To the [[area/barracks]]. In the restroom turn on the sink and take cover right of the door; knock out the spec ops soldier who turns it off, drop him out of the window into the container, drop his rifle. The same with the second; pick one rifle up. Put on the [[disguise/point-man]] outfit; leave the elite one there."
+        sources: [colorado-ludo-251, colorado-ludo-245, colorado-hitmaps]
+      - id: keys
+        at: item/quad-bike-keys
+        do: Quad bike keys and ten apricots
+        text: "Take the [[item/quad-bike-keys]] from the shelf in the [[poi/southwest-small-shed]]. On the way back pick up ten [[item/apricot|apricots]] from the crates in the orchards."
+        note: "Both are for Mr Raptor's exit at the end. Apricots lie in crates all over the orchards (ludo.guide parts 237, 238)."
+        sources: [colorado-ludo-251, colorado-ludo-237, colorado-ludo-238]
+      - id: barn-guard
+        quicksave: true
+        do: The guard by the barn into the container
+        warn: [unseen]
+        text: "To the container at the south-east of the [[area/barn]]. When the guard who patrols there is away from it, drop the rifle by it and step north. Knock him out when he walks to the rifle and dump him in the container: he would see the ram."
+        sources: [colorado-ludo-251]
+      - id: safety
+        at: object/safety-system
+        do: Talk to Maya, the ram's safety off
+        text: "Talk to [[target/maya-parvati|Maya]]: she sends you to the [[poi/briefing-area]]. Go to the ram instead and wait. When she has called [[target/sean-rose|Sean Rose]] and she and the two trainees are out of sight, turn off the ram's safety system."
+        sources: [colorado-ludo-251, colorado-hitmaps]
+      - id: training
+        quicksave: true
+        do: The training run
+        earns: [mission-story-point-man]
+        text: "At the [[poi/briefing-area]] take the pistol from the table, go to your position and wait for the run. Shoot the four dummies in the limousine with that pistol, open its door with the crowbar from the trunk and take the documents. Go to the switch that ends the run and listen to the debriefing."
+        note: "The story asks you to find out what the militia plans (wiki); ludo.guide part 252 lists it for this route."
+        unverified: "Game data pops it on a level event named for the limousine (Story_Limo); ludo.guide part 252 counts the debriefing after the run as part of the story. The exact moment is not written down. If it has not popped after the debriefing, load the quick save before the training and play it again."
+        sources: [colorado-ludo-251, colorado-ludo-252, colorado-gamepressure-achievements]
+      - id: ram
+        at: object/battering-ram
+        do: Sean Rose and Maya under the ram
+        earns: [just-pointless, watch-your-six]
+        text: "Go to the ram switch and crouch. When [[target/sean-rose|Sean Rose]] stands near the limousine with [[target/maya-parvati|Maya]] in front of the ram, fire it. Both die."
+        sources: [colorado-ludo-251, colorado-ludo-252, colorado-gamepressure-achievements, colorado-peacock]
+      - id: roof
+        at: area/barracks
+        aim: "object/fusebox#0"
+        quicksave: true
+        do: The barracks roof cleared, the fuse box shot
+        warn: [unseen]
+        text: "Back to the [[area/barracks]] and up to its roof. Drop the briefing pistol near the top of the stairs: the roof guards carry it down to the weapons box one at a time; knock out each there and drag him into the restroom. Pick the pistol up, drop it on the roof again and shoot the fuse box there."
+        note: "ludo.guide part 249 clears the roof this way (with the mannequin arm, which Run 7 uses) before it shoots the fuse box."
+        sources: [colorado-ludo-249, colorado-hitmaps]
+      - id: badge
+        quicksave: true
+        do: The technician with the Interpol badge
+        earns: [badge-of-dishonor, quite-technical]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Knock out the technician who comes to fix the fuse box and pick up the [[item/interpol-badge]] he drops. Put on his [[disguise/militia-technician]] outfit, hide him in the restroom and pick the pistol up from the roof."
+        note: "ludo.guide part 249: the technician lured to the roof fuse box drops the badge. HITMAPS: a technician carries it. In this outfit [[target/penelope-graves|Penelope]] takes you for the outside agent of The Audition."
+        sources: [colorado-ludo-249, colorado-ludo-252, colorado-hitmaps, colorado-peacock]
+      - id: pit-guards
+        at: area/tar-pit
+        quicksave: true
+        do: A guard at the tar pit lured off
+        warn: [unseen]
+        text: "To the [[area/tar-pit]]. When its two guards talk, drop the briefing pistol south of the pit: one picks it up and carries it toward the weapons box in the [[poi/storage-room]]. Knock him out at the garage door and hide him in the small room next to it."
+        sources: [colorado-ludo-252]
+      - id: audition
+        at: area/tar-pit
+        do: The Audition at the pit
+        earns: [mission-story-the-audition]
+        text: "Find [[target/penelope-graves|Penelope]] and talk to her: she agrees to meet at the [[area/tar-pit]]. Wait in the shed nearby. When she arrives, talk to her again: she sends her guards away."
+        sources: [colorado-ludo-252, colorado-peacock]
+      - id: push
+        at: area/tar-pit
+        quicksave: true
+        do: Penelope into the pit
+        earns: [wild-rose]
+        warn: [unseen]
+        text: "As she walks to the fence, step behind her. With Instinct, wait until both guards at the gate have their backs to it and her own guards are far enough off; push her into the pit."
+        note: "Game data: only a push while she is at the pit for this meeting counts. The wiki warns of a man across the pit who leans on the fence; a thrown object moves him."
+        sources: [colorado-ludo-252, colorado-wiki-wild-rose, colorado-peacock]
+      - id: hackers
+        at: object/server
+        quicksave: true
+        do: Elite outfit again, both server room hackers
+        warn: [unseen]
+        text: "Back to the [[area/barracks]] for the [[disguise/militia-elite]] outfit, then into the farm house. In the [[area/server-room]] turn off the server and take cover left of the door; knock out the [[disguise/hacker|hacker]] who comes before he turns it on and hide him behind the coolers. The second one comes too: the same."
+        sources: [colorado-ludo-252, colorado-ludo-248]
+      - id: enforcer
+        at: item/baseball
+        quicksave: true
+        do: Baseball, the top floor patrol asleep
+        warn: [enforcer, unseen]
+        text: "Upstairs take the [[item/baseball]] from its stand, out of the patrolling guard's sight, and hide in the [[area/hacker-room]]. When he passes, knock him out from behind with the ball and hide him there."
+        sources: [colorado-ludo-252, colorado-ludo-241]
+      - id: play-room
+        at: area/play-room
+        quicksave: true
+        do: The two in the play room asleep
+        warn: [unseen]
+        text: "At the bathroom door, face the [[area/play-room]] and throw the baseball to the floor near the beds left of its entrance. Knock out whoever comes, pick the ball up and knock out the other one with it. Dump both in the closet."
+        sources: [colorado-ludo-252, colorado-ludo-262]
+      - id: couch
+        at: area/play-room
+        do: Hacker outfit, sit on the couch
+        earns: [not-exactly-ulcer-pills]
+        towards: [chameleon]
+        text: "Put on the [[disguise/hacker]] outfit of the one in the closet and sit on the couch: you play the video game."
+        note: "The game needs the elite guard and the [[disguise/hacker|hacker]] of the room out of the way, the guard hidden, and you in the [[disguise/hacker]] outfit (ludo.guide parts 250, 251)."
+        sources: [colorado-ludo-250, colorado-ludo-251, colorado-peacock]
+      - id: mask
+        at: object/start-3d-printer
+        do: Print Sean Rose's face mask
+        earns: [face-off]
+        text: "In the [[area/hacker-room]] start the 3D printer and take [[target/sean-rose|Sean Rose]]'s face mask."
+        note: "The printer is suspicious unless you wear the [[disguise/hacker]] outfit (HITMAPS); both hackers of the room are asleep downstairs (ludo.guide part 248)."
+        sources: [colorado-ludo-248, colorado-hitmaps, colorado-peacock]
+      - id: raptor
+        at: object/mr-raptor
+        do: Ten apricots for Mr Raptor
+        warn: [unseen]
+        text: "Back in the [[area/play-room]], when nobody is near, feed the ten apricots to Mr Raptor, the blue toy dinosaur right of the TV. With the [[item/hallucinogenic-drugs]] on you, he disappears."
+        note: "Feeding him is suspicious in any outfit (HITMAPS, ludo.guide part 252). He reappears at the east entrance in place of the [[exit/quad-bike|quad bike]]."
+        unverified: "HITMAPS notes him as 'unavailable during Story mission', which no source explains; it may mean while a mission story is being followed. If he takes no apricots, turn off the mission story guidance in the menu and try again."
+        sources: [colorado-ludo-252, colorado-hitmaps]
+      - id: exit
+        at: exit/rep-tires
+        do: Out on Mr Raptor's quad bike
+        earns: [rep-tires]
+        text: "Go to the east entrance and leave on the [[exit/quad-bike|quad bike]] with the [[item/quad-bike-keys]]: the [[exit/rep-tires]] exit."
+        sources: [colorado-ludo-252, colorado-hitmaps, colorado-peacock]
+
+  - id: run-5
+    title: "Run 5: The Perfect Alibi, with the fuel tank, the watch, the mower and the chandelier"
+    scope: m20
+    ruleset: none
+    requires: [{ start: start/undercover-in-the-garage }, { gear: explosive-phone }]
+    status:
+      kills: { is: allowed, say: "Kill only the targets and, with the overdose, the prisoner in the [[area/basement]]; knock everyone else out. A guard caught in a blast costs nothing" }
+      seen: { is: allowed, say: "Avoid it: an alarm sends the targets into lockdown and breaks the scenes ahead" }
+      bodies: "Hide every sleeper where the step says."
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: "Main line: accidents only, the car lift, the basin, the gas in [[area/chemistry-shed|Ezra's shed]] and the gas canister; the fuel tank, the watch, the mower and the chandelier in the branches"
+      exit: "[[exit/quad-bike]]"
+      alive:
+        - { who: "Everyone but the four targets and the prisoner: knock out, never kill" }
+        - { who: "[[npc/herald|The prisoner]] in the [[area/basement]], until the overdose", until: overdose }
+        - { who: "[[target/maya-parvati|Maya]] on the main line until the car lift; the fuel tank branch is loaded away", until: lift }
+        - { who: "[[target/sean-rose|Sean Rose]] on the main line until the basin; the watch branch is loaded away", until: basin }
+        - { who: "[[target/ezra-berg|Ezra]] on the main line until the gas in his shed; the mower branch is loaded away", until: ezra-burns }
+        - { who: "[[target/penelope-graves|Penelope]] on the main line until the gas canister; the chandelier branch is loaded away", until: canister }
+    goal: "From the garage, four accidents in one playthrough for [[challenge/the-perfect-alibi]]: [[target/maya-parvati|Maya]] under the car lift, [[target/sean-rose|Sean Rose]] drowned in the basin, [[target/ezra-berg|Ezra]] in the gas of his shed, [[target/penelope-graves|Penelope]] at the gas canister. Loaded away from the saves: [[target/maya-parvati|Maya]] at the fuel tank ([[save/oops-start]]), the exploding watch ([[save/oops-house]]), the mower ([[save/oops-ezra]]) and the chandelier ([[save/oops-porch]]). Out on the [[exit/quad-bike|quad bike]]."
+    rules:
+      - "Not rated. The main line kills all four targets in accidents (game data: [[challenge/the-perfect-alibi]] counts four accident kills in one playthrough) and leaves by the [[exit/quad-bike]]. The branches after each save are loaded away, so they do not spoil the count."
+      - "The written routes: ludo.guide part 254 for the main line (car lift, basin, the overdose that sends [[target/ezra-berg|Ezra]] into his gassed shed, the gas canister), part 253 for the fuel tank, the watch, the mower and the chandelier."
+      - "Gas explosions count as accidents (wiki: Propane Flask, The Farley Crescendo). For the car lift and the basin no source says so: check the challenge's progress in the menu after each (see those steps)."
+    loadout:
+      start: start/undercover-in-the-garage
+      suit: "Start disguise: [[disguise/militia-technician]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/explosive-phone, item/coin]
+      smuggle: null
+      notes:
+        - "Play it after Run 4 (written route: ludo.guide part 254). The explosive phone lures the technicians and [[target/maya-parvati|Maya]]; the wrench comes from the small room of the [[area/garages]]. No other tool of yours is needed, so the second slot carries coins as a spare lure."
+    saves:
+      - { id: oops-start, name: START, captures: "In the [[area/garages]] as a [[disguise/militia-technician]], the technician of the small room asleep behind its closed door, wrench and phone in your pocket; all four targets alive." }
+      - { id: oops-house, name: HOUSE, captures: "In the [[disguise/militia-elite]] outfit in the [[area/backyard]] by the round table, the drugs, wrench, [[item/basement-key]], coins and phone in your pocket; [[target/maya-parvati|Maya]] dead under the car lift, the shed guards hidden; [[target/sean-rose|Sean Rose]], [[target/ezra-berg|Ezra]] and [[target/penelope-graves|Penelope]] alive and calm." }
+      - { id: oops-ezra, name: EZRA, captures: "In the [[disguise/militia-elite]] outfit by the [[poi/small-shed]], [[target/sean-rose|Sean Rose]] drowned in its basin; [[target/ezra-berg|Ezra]] and [[target/penelope-graves|Penelope]] alive, the gas canister in the shed still untouched." }
+      - { id: oops-porch, name: PORCH, captures: "In the [[disguise/militia-elite]] outfit in front of the farm house after the gas blast in [[area/chemistry-shed|Ezra's shed]]; only [[target/penelope-graves|Penelope]] alive." }
+    legs:
       - id: tech
         at: "item/wrench#3"
-        do: "Line A: technician lured into the small room"
+        do: Wrench, the technician into the small room
+        towards: [discover-colorado]
+        text: "Go east into the small room and take the [[item/wrench]]. Put your [[gear/explosive-phone]] on the floor by the outer door, ring it and take cover left of the inner door. When the technician comes in, close the door, knock him out and pick the phone up."
+        sources: [colorado-ludo-254, colorado-ludo-253, colorado-hitmaps]
+      - { id: start-save, do: "Save (START)", save: oops-start, text: "With the technician asleep behind the closed door." }
+      - id: fuel
+        at: object/fuel-tank
         quicksave: true
-        text: "Go east into the small room and take the [[item/wrench]]. Put the phone by the outer door, set it off and take cover left of the inner door. When the technician comes in, close the door and take him down; take his shotgun, drag him outside and dump him in the container ([[target/maya-parvati|Maya]] comes into this room next). Put the phone back on the same spot and wait for her."
-        sources: [colorado-ludo-255, colorado-ludo-259, colorado-hitmaps]
-      - id: maya
-        do: "Line A: Maya lured in and garrotted"
-        earns: [piano-man, versatile-assassin]
-        text: "When [[target/maya-parvati|Maya]] heads for the taco van, toss the wrench near the car lift button to bring her closer. When she arrives, set the phone off and take cover left of the door; when she comes in, garrote her: [[challenge/piano-man]]. Pick up the phone."
-        note: "[[challenge/versatile-assassin]] pops with this kill if [[challenge/hold-my-hair]] (Run 3) and [[challenge/tasteless-traceless]] (Run 1 or 3) are in; the other two are done."
-        sources: [colorado-ludo-255, colorado-ludo-259, colorado-peacock]
-      - id: ezra
+        do: "Branch: Maya at the fuel tank"
+        earns: [scorched-earth]
+        text: "After [[target/sean-rose|Sean Rose]] has passed [[area/demolition-control]], loosen the valve of the fuel tank with the wrench. Wait in the [[poi/storage-room]]; when [[target/maya-parvati|Maya]] walks past the tank, shoot the pool of fuel. Watch the popup, then load [[save/oops-start]]."
+        note: "The written route: the valve cannot be shot open, the wrench is needed (ludo.guide part 253)."
+        sources: [colorado-ludo-253, colorado-hitmaps, colorado-peacock]
+      - id: taco
+        load: oops-start
+        quicksave: true
+        do: Load START, the taco van technician into the container
+        warn: [unseen]
+        text: "Load [[save/oops-start]]. Outside, put the phone on the south-east corner of the pallet stack by the door. Ring it when the technician at the taco van walks to its hood and wait in the [[poi/storage-room]]. Knock him out when he comes and dump him in the nearby container: [[target/maya-parvati|Maya]] must not find him."
+        sources: [colorado-ludo-254]
+      - id: lift
+        at: object/car-lift
+        do: Maya under the car lift
+        earns: [crushed-it]
+        towards: [the-perfect-alibi]
+        text: "Put the phone on the workbench closest to the car and stand by the lift switch. When [[target/maya-parvati|Maya]] appears, let her take a few steps, then ring the phone; when she is under the car, release the suspension. Pick up the phone."
+        unverified: "No source says the car lift is filed as an accident. Look at [[challenge/the-perfect-alibi]] in the pause menu: if it shows no progress after this kill, it cannot pop on this line; play the run on for everything else, and earn it in Run 7, whose fire and hay bale line ludo.guide part 250 lists with that challenge."
+        sources: [colorado-ludo-254, colorado-hitmaps, colorado-peacock]
+      - id: shed-outer
         at: area/chemistry-shed
-        do: "Line A: Ezra garrotted in his shed"
         quicksave: true
-        text: "To [[area/chemistry-shed|Ezra's shed]]. When Ezra is going in and the inner guard is busy with him, take down the outer guard, take his rifle, dump him in the container and take his [[disguise/militia-elite]] outfit. Drop the rifle by the fuse box, go to the east corner of the shed and shoot the fuse box to draw the inner guard out. Run to the west corner, wire out. As the guard comes out, go in and garrote [[target/ezra-berg|Ezra]] by the shelves near the closet; dump him in the closet and take the [[item/basement-key]]."
-        note: "The guide warns: if the guard does not pick up the rifle from where it lies, the other guard may see you attack Ezra."
+        do: The outer shed guard asleep
+        warn: [trespassing, unseen]
+        text: "West along the north side of the [[area/garages]] and the barn entrance to [[area/chemistry-shed|Ezra's shed]]. When [[target/ezra-berg|Ezra]] goes in and keeps the inner guard busy, knock out the outer guard, dump him in the container and take his weapon."
+        note: "The [[disguise/militia-technician]] outfit may go to the courtyard and the [[poi/communications-center]] (ludo.guide part 245), not to the shed: keep out of sight until you wear the elite outfit."
+        sources: [colorado-ludo-254, colorado-ludo-245]
+      - id: shed-inner
+        quicksave: true
+        do: Inner guard asleep, Elite outfit, drugs and key
+        warn: [trespassing, unseen]
+        text: "When Ezra has left and the inner guard goes to the shelving, climb in by the window and knock him out; closet. Wear his [[disguise/militia-elite]] outfit and take the [[item/hallucinogenic-drugs]] and the [[item/basement-key]]."
+        sources: [colorado-ludo-254, colorado-ludo-240]
+      - { id: house-save, at: object/cigarette-pack, do: "Save (HOUSE)", save: oops-house, text: "In the [[area/backyard]] by the round table east of the [[poi/small-shed]]." }
+      - id: phone
+        at: item/hackers-phone
+        do: "Branch: room key and hacker's phone"
+        text: "Into the farm house: take [[item/roses-room-key|Rose's room key]] from the crates in the [[area/war-room]], go upstairs and take the [[item/hackers-phone]] in the [[area/hacker-room]]."
+        sources: [colorado-ludo-253, colorado-hitmaps]
+      - id: battery
+        at: item/explosive-watch-battery
+        quicksave: true
+        do: "Branch: into Rose's room, the battery"
+        earns: [factory-recall]
+        warn: [unseen]
+        text: "Into [[area/sean-roses-office|Rose's room]] through the bathroom. Knock out the lone guard and dump him in the closet. Take the [[item/cowboy-bust]] and the [[item/explosive-watch-battery]]."
+        sources: [colorado-ludo-253, colorado-hitmaps, colorado-peacock]
+      - id: bodyguard
+        quicksave: true
+        do: "Branch: lure the bodyguard with the bust"
+        warn: [unseen]
+        text: "When [[target/sean-rose|Sean Rose]]'s bodyguard comes near, toss the bust at the foot of the closet, knock him out when he looks and take his weapon."
+        sources: [colorado-ludo-253]
+      - id: watch
+        at: "object/sean-roses-smartwatch#0"
+        do: "Branch: the battery into his watch"
+        earns: [mission-story-doomsday-watch]
+        warn: [unseen]
+        text: "When [[target/sean-rose|Sean Rose]] goes into the bathroom, put the battery into his smartwatch."
+        sources: [colorado-ludo-253, colorado-ludo-262, colorado-hitmaps, colorado-peacock]
+      - id: email
+        at: area/play-room
+        do: "Branch: the email from the play room closet"
+        earns: [killing-time]
+        text: "Go to the [[area/play-room]], out of the patrolling guard's sight, step to its closet, send the email with the [[item/hackers-phone]] and climb in. When [[target/sean-rose|Sean Rose]] walks out of the bathroom, the battery explodes. Watch the popup, then load [[save/oops-house]]."
+        sources: [colorado-ludo-253, colorado-peacock]
+      - id: lace
+        load: oops-house
+        at: object/cigarette-pack
+        quicksave: true
+        do: Load HOUSE, lace Sean's cigarettes
+        warn: [unseen]
+        text: "Load [[save/oops-house]]. When the patrolling guard has left and the soldiers do push-ups, lace [[target/sean-rose|Sean Rose]]'s cigarettes on the round table with the drugs."
+        sources: [colorado-ludo-254, colorado-wiki-cleaning-up]
+      - id: clock
+        at: object/grandfather-clock
+        do: Room key, tamper with the clock
+        text: "Into the farm house: take [[item/roses-room-key|Rose's room key]] from the crates in the [[area/war-room]] and tamper with the grandfather clock."
+        sources: [colorado-ludo-254, colorado-ludo-241, colorado-hitmaps]
+      - id: desk
+        at: object/sean-roses-desk
+        quicksave: true
+        marks: [object/sean-roses-desk, object/valve]
+        do: The desk and the water upstairs
+        warn: [unseen]
+        text: "Upstairs into the bathroom by its back door. Knock out the guard at the north window. Tamper with the pencils on the desk in [[area/sean-roses-office|Rose's room]] and hide the guard in the closet. In the bathroom turn the water off at the valve."
+        note: "The written route: two of the three upsets (clock, desk, water) are usually enough, three are safer."
+        sources: [colorado-ludo-254, colorado-ludo-262, colorado-hitmaps]
+      - id: ocd
+        do: Wait in the small shed
+        earns: [mission-story-unclean]
+        text: "Go down and out to the [[area/backyard]] and wait in the [[poi/small-shed]]. [[target/sean-rose|Sean Rose]] comes back, finds his things out of order and gets upset."
+        unverified: "Game data: the story pops when the game completes the OCD opportunity; the sources do not say at which upset. It pops at the latest when he goes out to smoke."
+        sources: [colorado-ludo-254, colorado-wiki-unclean, colorado-peacock]
+      - id: basin
+        do: Sean Rose drowned in the basin
+        earns: [cleaning-up, hold-my-hair]
+        towards: [versatile-assassin, the-perfect-alibi]
+        text: "He goes out to smoke, the drug makes him see insects, and he runs into the shed to wash at the basin. Drown him there and leave by the window."
+        unverified: "No source says this drowning is filed as an accident. If [[challenge/the-perfect-alibi]] shows no new progress in the pause menu after it, the challenge cannot pop on this line: play on for the rest and earn it in Run 7 (ludo.guide part 250 lists it for that line)."
+        sources: [colorado-ludo-254, colorado-wiki-cleaning-up, colorado-peacock]
+      - { id: ezra-save, do: "Save (EZRA)", save: oops-ezra, text: "Outside the small shed, before you go to the front of the house." }
+      - id: mower
+        at: object/garden-tractor
+        quicksave: true
+        do: "Branch: oil leak in the mower, Ezra smokes"
+        earns: [mowed-down]
+        warn: [unseen]
+        text: "Go round to the lawn mower in front of the farm house. When nobody looks, make the oil leak on its south side with the wrench, then stand well away. When [[target/ezra-berg|Ezra]] comes up from the [[area/basement]] and smokes by the mower, it blows up. Watch the popup, then load [[save/oops-ezra]]."
+        note: "The written route first lures the guard next to the mower away for its rating; here a guard caught in the blast costs nothing."
+        sources: [colorado-ludo-253, colorado-hitmaps, colorado-peacock]
+      - id: gas
+        load: oops-ezra
+        at: "object/gas-canister#6"
+        quicksave: true
+        do: Load EZRA, loosen the gas canister in Ezra's shed
+        warn: [unseen]
+        text: "Load [[save/oops-ezra]]. Go to [[area/chemistry-shed|Ezra's shed]] while he is away and, when nobody looks, loosen the valve of its gas canister with the wrench."
+        note: "The written route sabotages it on its first visit to the shed (ludo.guide part 254); here it waits until after the mower branch, so that the gas cannot kill [[target/ezra-berg|Ezra]] in that branch."
+        sources: [colorado-ludo-254, colorado-ludo-251, colorado-hitmaps]
+      - id: overdose
+        at: object/administer-overdose
+        quicksave: true
+        do: Basement guard down, the overdose
+        warn: [unseen]
+        text: "Into the farm house and down to the [[area/basement]] with the [[item/basement-key]]. When [[target/ezra-berg|Ezra]] has left, knock out the guard and hide him in the container. Give [[npc/herald|the prisoner]] the overdose and wait behind the boiler."
+        sources: [colorado-ludo-254, colorado-ludo-251, colorado-hitmaps]
+      - id: ezra-burns
+        do: Leave; Ezra lights his burner
+        towards: [the-perfect-alibi]
+        text: "[[target/ezra-berg|Ezra]] comes back to look at the prisoner. Leave the house by the front door while he is busy: he goes back to his shed and lights his Bunsen burner, and the gas explodes."
+        note: "A gas explosion counts as an accident (wiki: Propane Flask; The Farley Crescendo calls a gas lamp blast an accident kill)."
+        sources: [colorado-ludo-251, colorado-ludo-262, colorado-wiki-propane, colorado-esc-wiki-farley]
+      - { id: porch-save, do: "Save (PORCH)", save: oops-porch, text: "After the blast, before you go after [[target/penelope-graves|Penelope]]." }
+      - id: chandelier
+        at: object/chandelier
+        quicksave: true
+        do: "Branch: the chandelier on Penelope"
+        earns: [carpet-bombing]
+        text: "Upstairs, out on the balcony over the mower, wait for [[target/penelope-graves|Penelope]]. When she comes into the house, aim at the chain of the chandelier above the grandfather clock; when she stops under it, shoot the chain. Watch the popup, then load [[save/oops-porch]]."
+        sources: [colorado-ludo-253, colorado-hitmaps, colorado-peacock]
+      - id: canister
+        load: oops-porch
+        at: "object/gas-canister#4"
+        quicksave: true
+        do: Load PORCH, Penelope at the gas canister
+        earns: [chemical-warfare, the-perfect-alibi]
+        warn: [unseen]
+        text: "Load [[save/oops-porch]]. Go to the red gas canister west of the [[poi/field-kitchen]]. When nobody looks, loosen its valve with the wrench and step back into cover. When [[target/penelope-graves|Penelope]] walks near it, shoot it with your pistol."
+        note: "HITMAPS: the valve needs a wrench and opening it is suspicious in any outfit. The written route makes the leak with a rifle shot from the [[area/water-tower|water tower]] and sets it off with a second shot (ludo.guide part 254)."
+        unverified: "That a pistol shot sets off the leaking gas is not written down (the written route uses a rifle). If you cannot reach the valve unseen, shoot the canister once instead to make it leak, as the written route does; if the gas does not go off, shoot again, closer."
+        sources: [colorado-ludo-254, colorado-hitmaps, colorado-peacock, colorado-wiki-propane]
+      - id: keys
+        at: item/quad-bike-keys
+        do: Quad bike keys
+        text: "Leave the [[area/north-orchard]] and take the [[item/quad-bike-keys]] from the shelf in the [[poi/southwest-small-shed]]."
+        sources: [colorado-ludo-253, colorado-ludo-237, colorado-hitmaps]
+      - id: exit
+        at: exit/quad-bike
+        do: Out on the quad bike
+        earns: [all-terrain-exit]
+        text: "To the east entrance and away on the [[exit/quad-bike|quad bike]]: the [[exit/quad-bike]] exit."
+        sources: [colorado-ludo-253, colorado-hitmaps, colorado-peacock]
+
+  - id: run-6
+    title: "Run 6: String Quartet, with the safe explosion"
+    scope: m20
+    ruleset: none
+    requires: [{ start: start/undercover-on-the-demolition-range }, { gear: fiber-wire }, { gear: explosive-phone }]
+    status:
+      kills: { is: allowed, say: "Kill only the targets; knock everyone else out" }
+      seen: { is: allowed, say: "Avoid it: a fight costs the wire line" }
+      bodies: "Hide every one where the step says: the next target must walk calmly into the lure."
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: "the fiber wire for all four targets; the overpowered gel in the branch"
+      exit: "[[exit/tornado-shelter]]"
+      alive:
+        - { who: "[[target/maya-parvati|Maya]], until the small room", until: maya }
+        - { who: "[[target/ezra-berg|Ezra]], until his shed", until: ezra }
+        - { who: "[[target/sean-rose|Sean Rose]] on the main line until the [[area/basement|basement]]; the safe branch is loaded away", until: sean }
+        - { who: "[[target/penelope-graves|Penelope]], until the [[area/basement|basement]]", until: penelope }
+    goal: "From the demolition range: [[target/maya-parvati|Maya]] lured into the small room of the [[area/garages]] and garrotted, [[target/ezra-berg|Ezra]] garrotted in his shed, the nitroglycerin and the invoice taken. From [[save/betty]] the explosive gel overpowered for [[target/sean-rose|Sean Rose]]'s test (loaded away). Then [[target/sean-rose|Sean Rose]] and [[target/penelope-graves|Penelope]] lured into the [[area/basement]] with the phone and garrotted."
+    rules:
+      - "[[challenge/string-quartet]]: all four with the fiber wire in one playthrough (game data). A load brings back the state at the save, so the branch after [[save/betty]] does not spoil the count."
+      - "Not rated. The written routes: ludo.guide parts 255 and 256 (the wire) and 256 (the safe)."
+    loadout:
+      start: start/undercover-on-the-demolition-range
+      suit: "Start disguise: [[disguise/explosives-specialist]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/fiber-wire, gear/explosive-phone]
+      smuggle: null
+      notes:
+        - "The written wire route brings a silenced pistol, the fiber wire and the phone and starts in the garage (ludo.guide part 255); this run starts on the demolition range (mastery 8), as the written route of part 259 does for the same lure on [[target/maya-parvati|Maya]], because the branch needs the [[disguise/explosives-specialist]] outfit: put on again, it also counts for [[challenge/chameleon]]."
+    saves:
+      - { id: betty, name: BETTY, captures: "In the [[disguise/militia-elite]] outfit by [[area/chemistry-shed|Ezra's shed]], your [[disguise/explosives-specialist]] outfit lying by its container; [[target/maya-parvati|Maya]] and [[target/ezra-berg|Ezra]] garrotted, nitroglycerin, invoice and [[area/basement|basement]] key in your pocket; [[target/sean-rose|Sean Rose]] and [[target/penelope-graves|Penelope]] alive." }
+    legs:
+      - id: start
+        at: "item/wrench#3"
+        do: North to the garages, the wrench
+        towards: [discover-colorado]
+        text: "From the demolition range run north to the [[area/garages]] and into the small room east of them; take the [[item/wrench]]."
+        sources: [colorado-ludo-259, colorado-ludo-255, colorado-hitmaps]
+      - id: tech
+        quicksave: true
+        do: Technician lured in, into the container
+        warn: [unseen]
+        text: "Put the phone by the outer door, ring it and take cover left of the inner door. When the technician comes in, close the door, knock him out, take his shotgun and dump him in the container outside. Put the phone back on the same spot."
+        sources: [colorado-ludo-255, colorado-ludo-259]
+      - id: maya
+        quicksave: true
+        do: Maya lured in and garrotted
+        earns: [piano-man, versatile-assassin]
+        towards: [string-quartet]
+        warn: [unseen]
+        text: "When [[target/maya-parvati|Maya]] heads for the taco van, toss the wrench near the car lift button to bring her closer. When she arrives, ring the phone and take cover left of the door; garrote her with your [[gear/fiber-wire]] when she comes in. Pick up the phone."
+        note: "[[challenge/versatile-assassin]] pops with [[challenge/piano-man]], its last part: the headshot, the accident and the poison came in Run 1, the drowning in Run 5."
+        sources: [colorado-ludo-255, colorado-peacock]
+      - id: shed-guard
+        at: area/chemistry-shed
+        quicksave: true
+        do: Outer shed guard down, Elite outfit
+        warn: [trespassing, unseen]
+        text: "To [[area/chemistry-shed|Ezra's shed]]. When [[target/ezra-berg|Ezra]] goes in and keeps the inner guard busy, knock out the outer guard, take his rifle, dump him in the container and put on his [[disguise/militia-elite]] outfit."
         sources: [colorado-ludo-255]
-      - id: basement
-        at: area/basement
-        do: "Line A: basement guard and a hacker"
+      - id: ezra
+        aim: "object/fusebox#2"
         quicksave: true
-        text: "Into the farm house by the front door and down into the [[area/basement]]. Take the guard down and drag him behind the stairs. Drop the phone near the wastebasket by the stairs, set it off and open the door at the top to draw a [[disguise/hacker|hacker]] down; hide behind the pillar near the shelter door, take him down at the phone, pick up the phone and drag him behind the stairs (the targets come down these stairs next)."
+        do: Fuse box lure, Ezra garrotted
+        towards: [string-quartet]
+        warn: [unseen]
+        text: "Drop the rifle by the fuse box, go to the east corner of the shed and shoot the fuse box. Wait at the west corner, wire out. When the inner guard comes out, go in and garrote [[target/ezra-berg|Ezra]] by the shelves near the closet. Dump him in the closet and take the [[item/basement-key]]."
+        note: "The written route: if the guard does not pick up the rifle, the other guard may see you attack Ezra."
+        sources: [colorado-ludo-255]
+      - id: nitro
+        at: intel/nitroglycerine-invoice
+        marks: ["item/nitroglycerin#2", intel/nitroglycerine-invoice]
+        quicksave: true
+        do: Nitroglycerin and its invoice
+        warn: [unseen]
+        text: "Take the [[item/nitroglycerin]] from the shelving next to the closet. Outside, pick up the nitroglycerine invoice from the crates by the ramp at the south-east corner of the farm house grounds when nobody looks."
+        note: "Both are suspicious to pick up in any outfit (HITMAPS). The written route takes the invoice; the explosive gel itself asks only for the nitroglycerin (HITMAPS)."
+        sources: [colorado-ludo-256, colorado-ludo-240, colorado-hitmaps]
+      - { id: betty-save, do: "Save (BETTY)", save: betty, text: "By the shed, before the farm house." }
+      - id: gel
+        at: object/breach-charge-mold
+        quicksave: true
+        do: "Branch: specialist outfit, overpower the gel"
+        earns: [mission-story-overpowered]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Put your [[disguise/explosives-specialist]] outfit on again by the shed container. Go to the [[poi/makeshift-lab]] at [[area/demolition-control]] and wait close by; when the specialist there walks far enough away, overpower the explosive gel with the nitroglycerin."
+        sources: [colorado-ludo-256, colorado-ludo-263, colorado-hitmaps, colorado-peacock]
+      - id: safe
+        at: poi/safe
+        do: "Branch: Sean Rose tests the gel"
+        earns: [bouncing-betty]
+        text: "Walk away from the safe on the demolition range and wait: when [[target/sean-rose|Sean Rose]] comes to test the gel on it, it blows up with him. Watch the popup, then load [[save/betty]]."
+        unverified: "The written route sets the gel before the other targets die and only says that he blows himself up some time later; when he comes after two targets are dead is not written down. If he has not come after a long wait, load the quick save before the gel, overpower it only once he is on his way to [[area/demolition-control]] (his round, ludo.guide part 242), and wait again."
+        sources: [colorado-ludo-256, colorado-hitmaps, colorado-peacock]
+      - id: basement
+        load: betty
+        at: area/basement
+        quicksave: true
+        do: Load BETTY, basement guard and a hacker
+        warn: [unseen]
+        text: "Load [[save/betty]]. In the elite outfit into the farm house by the front door and down to the [[area/basement]]. Knock out the guard and drag him behind the stairs. Phone by the wastebasket, ring it from the top and open the door; knock out the [[disguise/hacker|hacker]] who comes behind the pillar near the shelter door and drag him behind the stairs."
         sources: [colorado-ludo-256]
       - id: sean
-        do: "Line A: Sean Rose lured down and garrotted"
         quicksave: true
-        text: "Drop the phone on the same spot, set it off and open the door at the top to draw [[target/sean-rose|Sean Rose]] down. Behind the pillar; when he reaches the phone, garrote him, pick up the phone and drag him behind the stairs."
+        do: Sean Rose lured down and garrotted
+        towards: [string-quartet]
+        warn: [unseen]
+        text: "Put the phone down again on the same spot, ring it and open the door at the top to draw [[target/sean-rose|Sean Rose]] down. Behind the pillar; garrote him at the phone, pick up the phone and drag him behind the stairs."
         sources: [colorado-ludo-256]
       - id: penelope
-        do: "Line A: Penelope lured down and garrotted"
+        do: Penelope lured down and garrotted
         earns: [string-quartet]
-        text: "Drop the phone again, go up, and set it off and open the door when [[target/penelope-graves|Penelope]] is at the clock. Behind the pillar; garrote her at the phone: [[challenge/string-quartet]]. Nothing else is needed in this line."
+        warn: [unseen]
+        text: "Put the phone down again, go up, and ring it and open the door when [[target/penelope-graves|Penelope]] is at the clock. Behind the pillar; garrote her at the phone."
         sources: [colorado-ludo-256, colorado-peacock]
-      - id: load-start
-        load: sweep-start
-        at: start/undercover-in-the-garage
-        do: "Line B: load slot 1 (START)"
-        status: { kills: "Allowed.", seen: "Before the throw: not in the [[disguise/scarecrow]] outfit. After it: being seen is part of the challenge.", bodies: "Hide the two spec ops: [[target/penelope-graves|Penelope]] must come to the [[area/barracks]] sink calmly.", clothes: "From the moment the [[disguise/scarecrow]] outfit is compromised until the challenge pops, never change clothes.", weapon: "the [[item/old-axe]], thrown, for the kill", exit: "none needed", alive: "[[target/penelope-graves|Penelope]] until the axe" }
-        text: "Load slot 1: everyone alive again, the three challenges of line A kept."
+      - id: exit
+        at: exit/tornado-shelter
+        do: Out through the shelter
+        text: "Drag [[target/sean-rose|Sean Rose]] to the scanner by the shelter door and leave through the [[exit/tornado-shelter]]."
+        sources: [colorado-ludo-256, colorado-hitmaps]
+
+  - id: run-7
+    title: "Run 7: Final sweep as the Scarecrow"
+    scope: all
+    ruleset: none
+    requires: [{ gear: sniper-rifle }, { gear: fiber-wire }]
+    status:
+      kills: { is: allowed, say: "Kill any guard who gets in the way" }
+      seen: { is: allowed }
+      bodies: { is: allowed }
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: "Main line: the [[disguise/scarecrow|Scarecrow]]'s fire for three targets, the hay bale for [[target/maya-parvati|Maya]]; anything for the guards"
+      exit: "none: end the mission from the pause menu"
+      alive:
+        - { who: "[[target/penelope-graves|Penelope]] in the axe branch until the axe; on the main line until she burns", until: tstc-throw }
+        - { who: "[[target/sean-rose|Sean Rose]], until the fire at [[area/demolition-control]]", until: sean }
+        - { who: "[[target/maya-parvati|Maya]], asleep, until the hay bale", until: maya }
+        - { who: "[[target/ezra-berg|Ezra]], until the fire", until: ezra }
+    goal: "From the south perimeter: a soldier's outfit in the junkyard. From [[save/soldier]] the [[item/old-axe]] thrown at [[target/penelope-graves|Penelope]] in the [[disguise/scarecrow]] outfit (loaded away). Then the published [[disguise/scarecrow|scarecrow]] run: ten knockouts with the mannequin arm, the [[disguise/scarecrow|Scarecrow]] outfit and the four bells from the [[area/water-tower]], the targets burned and [[target/maya-parvati|Maya]] under the hay bale, all four in the pit, four bodies baled, the six posts, the bottles on the moose head and the last areas."
+    rules:
+      - "Not rated: kill and move on. The targets on the main line die by fire or the hay bale, as in ludo.guide part 250, which also earns [[challenge/the-perfect-alibi]] this way (part 248: kills by the [[disguise/scarecrow|Scarecrow]]'s power are accidents). Run 5 plans that challenge; if it did not pop there, it can pop here with the fourth target."
+      - "Once the four bells are shot, the [[disguise/scarecrow]] outfit sets anyone awake within twenty feet on fire; it does not work on people asleep and not in other outfits, and it does not make you bulletproof (ludo.guide part 248)."
+      - "[[challenge/they-scream-they-cry]] (game data): a thrown [[item/old-axe]] kills a target while you wear the [[disguise/scarecrow]] outfit, the outfit is compromised before the kill or within five seconds after it, then the compromise is cleared. Never change clothes in between."
+      - "Every block here is loaded away or played to the end; nothing needs an exit, so the run ends from the pause menu."
+    loadout:
+      start: start/southern-farm-perimeter
+      suit: "47's Signature Suit or the Tuxedo"
+      pistol: gear/silenced-pistol
+      gear: [gear/fiber-wire, item/coin]
+      smuggle: "A [[gear/sniper-rifle]] (the suppressed one The Cheveyo Calibration gives) at the [[pickup/water-tower]] agency pickup"
+      notes:
+        - "The written route's loadout (ludo.guide part 248): a silenced pistol, the fiber wire, the suppressed rifle of The Cheveyo Calibration. The written route, made for mastery 1, puts it in the shack and carries it up the [[area/water-tower|water tower]]; at mastery 20 the [[pickup/water-tower]] pickup (mastery 2) puts it where the bells are shot. Any silenced pistol does; you will shoot a lot of guards. The mannequin arm, the axe, a shotgun and the outfits come from the map."
+    saves:
+      - { id: soldier, name: SOLDIER, captures: "In the [[disguise/militia-soldier]] outfit in the junkyard, its guard dead and hidden, the rifle waiting at the [[pickup/water-tower]] pickup; all four targets alive, no alarm." }
+    legs:
+      - id: soldier
+        at: object/generator#1
+        quicksave: true
+        do: Junkyard generator, a soldier's outfit
+        towards: [chameleon, discover-colorado]
+        warn: [hostile-area]
+        text: "Through the shack into the junkyard. Turn off the generator north of the shed and hide behind junk nearby. When a guard turns it back on, garrote him and put on his [[disguise/militia-soldier]] outfit."
+        sources: [colorado-ludo-248, colorado-ludo-244, colorado-hitmaps]
+      - { id: soldier-save, do: "Save (SOLDIER)", save: soldier, text: "In the soldier's outfit, before anything else." }
       - id: axe
         at: item/old-axe
-        do: The axe from the slurry pit
-        text: "From the [[area/garages]] go to the shack at the [[area/tar-pit|slurry pit]] and take the [[item/old-axe]] from the tree beside it. Carry it to the [[area/barracks]] and leave it inside the restroom."
-        unverified: "Whether carrying the axe openly is suspicious in the technician's outfit is not written down; the guide carries it without comment. Keep out of sight of guards on the way."
+        do: "Branch: the axe to the barracks restroom"
+        warn: [illegal-item]
+        text: "Go to the shack at the [[area/tar-pit]] and take the [[item/old-axe]] from the tree beside it. Carry it to the [[area/barracks]] and leave it inside the restroom."
+        unverified: "Whether the axe in hand is suspicious in the soldier's outfit is not written down; the written route carries it without comment. Keep out of guards' sight on the way."
         sources: [colorado-ludo-260, colorado-wiki-tstc, colorado-hitmaps]
-      - id: spec-ops
-        do: Two spec ops down and hidden
+      - id: tstc-spec-ops
         quicksave: true
-        text: "In the [[area/barracks]] restroom turn on the sink and take cover right of the door; take down the spec ops soldier who turns it off and hide him in the container below the window; then the second, into the closet."
+        do: "Branch: both spec ops out of the barracks"
+        text: "In the restroom turn on the sink and take cover right of the door. Take down the spec ops soldier who turns it off and hide him in the container below the window; then the second, into the closet. Leave one of their rifles in the restroom."
         sources: [colorado-ludo-260, colorado-ludo-251]
-      - id: rifle
-        at: pickup/southern-farm-perimeter-shack
-        do: TAC-4 from the south shack
-        text: "To the [[pickup/southern-farm-perimeter-shack]] and take the [[item/tac-4-s-a]] from its case. Back to the [[area/barracks]]."
-        sources: [colorado-ludo-260, colorado-hitmaps]
-      - id: scarecrow
-        quicksave: true
+      - id: tstc-outfit
         at: disguise/scarecrow
-        do: The Scarecrow outfit, back to the barracks
-        text: "At the [[poi/communications-center]] put on the [[disguise/scarecrow]] outfit when nobody looks. Go to the [[area/barracks]] and climb in through the restroom window; take the axe."
+        do: "Branch: the Scarecrow outfit, back in with the axe"
+        text: "At the [[poi/communications-center]] put on the [[disguise/scarecrow]] outfit when nobody looks. Back to the [[area/barracks]], in through the restroom window, and take the axe."
         sources: [colorado-ludo-260, colorado-hitmaps]
-      - id: tstc
-        do: Axe at Penelope, then clear the alarm
+      - id: tstc-throw
+        quicksave: true
+        do: "Branch: seen, then the axe at Penelope"
+        text: "Wait until [[target/penelope-graves|Penelope]] is near the sink with only one guard. Let the guard see you, then throw the axe at her head."
+        note: "The wiki: the target herself may be the one who sees you; isolated with a lure, she is the only witness."
+        sources: [colorado-ludo-260, colorado-wiki-tstc]
+      - id: tstc-clear
+        do: "Branch: hide and clear the alarm"
         earns: [they-scream-they-cry]
-        text: "Wait until [[target/penelope-graves|Penelope]] is alone near the sink with one guard. Let the guard see you, then throw the axe at her head. Back into the restroom, take the TAC-4, out of the window and into the container until things calm down. Then shoot everyone Instinct shows in orange (those who saw you) until [[challenge/they-scream-they-cry]] pops. Do not change clothes before it does; if it fails, load the quick save."
-        sources: [colorado-ludo-260, colorado-wiki-tstc, colorado-peacock]
+        text: "Back into the restroom, take the rifle, out of the window and into the container until things calm down. Then shoot everyone Instinct shows in orange (those who saw you) until the challenge pops. Never change clothes before it does; then load [[save/soldier]]."
+        sources: [colorado-ludo-260, colorado-peacock]
+      - id: spec-ops
+        load: soldier
+        quicksave: true
+        do: Load SOLDIER, a spec ops outfit
+        text: "Load [[save/soldier]]. In at the [[area/barracks]] restroom window; turn on the sink and take cover. Garrote the spec ops soldier who turns it off, put on his [[disguise/militia-spec-ops]] outfit, take his rifle, and drop him out of the window into the container when the roof guard is away."
+        sources: [colorado-ludo-249]
+      - id: arm
+        at: item/mannequin-arm
+        quicksave: true
+        do: The mannequin arm, two guards on the barn floor
+        towards: [lending-a-hand]
+        text: "To the top floor of the [[area/barn]]. Drop the rifle near the middle bunk: one guard takes it away. Take the [[item/mannequin-arm]] from the bed, knock out the other guard with it and dump him in the container. Drop his rifle near the container and knock out the guard who comes for it."
+        sources: [colorado-ludo-249, colorado-ludo-240, colorado-hitmaps]
+      - id: arm-shed
+        at: area/chemistry-shed
+        quicksave: true
+        do: Arm on the outer guard at Ezra's shed
+        towards: [lending-a-hand]
+        text: "At [[area/chemistry-shed|Ezra's shed]], while [[target/ezra-berg|Ezra]] keeps the inner guard busy, knock out the outer guard with the arm and dump him in the container. That is three."
+        sources: [colorado-ludo-249]
+      - id: arm-barracks
+        quicksave: true
+        do: Arm at the barracks, Point Man outfit
+        towards: [lending-a-hand]
+        text: "Back to the [[area/barracks]] restroom: turn on the sink and knock out the other spec ops soldier with the arm when he turns it off (four). Drop the arm near the weapons box, put on the [[disguise/point-man]] outfit, pick up the dropped rifle and the arm."
+        sources: [colorado-ludo-249]
+      - id: arm-patrols
+        quicksave: true
+        do: Arm on the two patrolling guards
+        towards: [lending-a-hand]
+        text: "Drop the rifle at the top of the stairs by the truck outside. A patrolling guard takes it to the weapons box: knock him out with the arm as he drops it and drag him into the restroom. The same with the other patrolling guard (five, six)."
+        sources: [colorado-ludo-249]
+      - id: arm-roof
+        aim: "object/fusebox#0"
+        quicksave: true
+        do: Arm on the roof guards and a technician
+        towards: [lending-a-hand]
+        text: "On the roof drop the rifle near the top of the stairs: its guards come down to the weapons box one at a time; knock out each with the arm (seven, eight). Drop the rifle up there again and shoot the fuse box: knock out the technician who comes (nine)."
+        sources: [colorado-ludo-249, colorado-hitmaps]
+      - id: arm-tech
+        quicksave: true
+        do: Arm on a technician at the communications center
+        earns: [lending-a-hand]
+        text: "At the [[poi/communications-center]] drop the rifle in the middle of the equipment cluster and knock out the technician who comes to it: the tenth."
+        sources: [colorado-ludo-249, colorado-peacock]
+      - id: scarecrow
+        at: disguise/scarecrow
+        do: The Scarecrow outfit, its post
+        earns: [chameleon]
+        towards: [no-birds-here]
+        text: "At the [[poi/communications-center]], when nobody can see, put on the [[disguise/scarecrow]] outfit and stand on its post for a few seconds."
+        note: "The ninth outfit for [[challenge/chameleon]], with the soldier of this run and the seven of Runs 3, 4 and 6."
+        sources: [colorado-ludo-249, colorado-ludo-250, colorado-peacock]
+      - id: tower
+        at: pickup/water-tower
+        quicksave: true
+        do: Up the water tower, rifle out
+        warn: [illegal-item]
+        text: "In the [[disguise/scarecrow]] outfit, sneak to the [[area/barracks]] and up to the top of the [[area/water-tower]]. Take your rifle from its case at the [[pickup/water-tower]] pickup."
+        sources: [colorado-ludo-249, colorado-hitmaps, colorado-peacock-mastery]
+      - id: bells
+        at: area/water-tower
+        do: Four bells from the water tower
+        earns: [wicker-man]
+        text: "Shoot the four bells in this order: 1 south, on a telephone pole along the crossing over the water; 2 north-east, right of hay bales on a building behind the fence by the east entrance; 3 north-west, on a telephone pole towards the west crossing; 4 south-west, on a pole by a large rock past a white fence near the water."
+        note: "A jingle tells you it worked. From now on the [[disguise/scarecrow]] outfit sets people near you on fire. ludo.guide part 265 describes the same four bells from the tower."
+        sources: [colorado-ludo-249, colorado-ludo-265, colorado-peacock]
+      - id: penelope
+        quicksave: true
+        do: Penelope burned
+        warn: [hostile-area]
+        text: "Down, pistol out, crouch. Find [[target/penelope-graves|Penelope]] on her round by the [[poi/greenhouse]], the [[poi/communications-center]] or the [[area/barracks]]. Let her guards see you, then run up to her: she and anyone near burn. Shoot guards who come at you; hide in bushes."
+        sources: [colorado-ludo-261, colorado-ludo-249]
+      - id: posts-south
+        do: Three more scarecrow posts
+        towards: [no-birds-here]
+        warn: [hostile-area]
+        text: "Stand on the [[disguise/scarecrow|scarecrow]] posts in the [[area/north-orchard]], in the [[area/south-orchard]] by the [[start/old-orchard]] start (through the south-west entrance) and in the [[area/junk-yard]], a few seconds each. Shoot whoever stands in your way."
+        sources: [colorado-ludo-264, colorado-ludo-250]
+      - id: sean
+        at: area/demolition-control
+        quicksave: true
+        do: Sean Rose burned at Demolition Control
+        warn: [hostile-area]
+        text: "Wait for [[target/sean-rose|Sean Rose]] to come to [[area/demolition-control]]. Get close enough for him and his guards to see you, then run up to them: they burn."
+        sources: [colorado-ludo-261]
+      - id: baler
+        at: "object/hay-baler#1"
+        quicksave: true
+        do: Four bodies into the hay baler
+        earns: [hay-there]
+        warn: [hostile-area]
+        text: "Go to the east entrance. Kill the two guards by the hay baler south of it, drag a body to the baler, dump it and bale it. Do the same with three more bodies: the east entrance guard and the others lying near."
+        sources: [colorado-ludo-250, colorado-hitmaps, colorado-peacock]
+      - id: maya-ko
+        quicksave: true
+        do: Another outfit, Maya knocked out
+        warn: [hostile-area]
+        text: "Take the outfit of a dead guard near the [[area/garages]], so that the fire stops. When [[target/maya-parvati|Maya]] leaves the [[area/barn]], knock her out. Put the [[disguise/scarecrow]] outfit on again where you left it."
+        note: "The written route takes an [[disguise/explosives-specialist]] outfit; any outfit will do, as long as she is asleep when you wear the [[disguise/scarecrow|scarecrow]] again: the fire spares people who are not awake."
+        sources: [colorado-ludo-250, colorado-ludo-248]
+      - id: maya
+        aim: "object/hay-bale#1"
+        do: Maya under the hay bale
+        earns: [scare-tactics]
+        warn: [hostile-area]
+        text: "Drag [[target/maya-parvati|Maya]] in front of the barn door, kill any guard who comes, and shoot the rope of the hay bale above her."
+        sources: [colorado-ludo-250, colorado-hitmaps, colorado-peacock]
+      - id: ezra
+        at: area/chemistry-shed
+        quicksave: true
+        do: Ezra burned
+        warn: [hostile-area]
+        text: "Find [[target/ezra-berg|Ezra]] at his shed, in the [[area/basement]] or smoking in front of the farm house. Get close enough for him and his guards to see you, then run up to him: he burns."
+        note: "The fire takes anyone awake near you (ludo.guide part 248); part 261 burns three targets this way. Part 250 only says the remaining targets are found and dragged to the pit."
+        sources: [colorado-ludo-250, colorado-ludo-261, colorado-ludo-248]
+      - id: pit
+        at: area/tar-pit
+        do: All four into the tar pit
+        earns: [swamp-thing]
+        warn: [hostile-area]
+        text: "Drag the four bodies into the [[area/tar-pit]] one by one: [[target/maya-parvati|Maya]] from the barn door, [[target/ezra-berg|Ezra]], [[target/sean-rose|Sean Rose]] from [[area/demolition-control]] and [[target/penelope-graves|Penelope]]. Shoot whoever gets in the way."
+        note: "Game data: it pops on a level event the game sends; the wiki and ludo.guide part 250 have all four targets dumped."
+        sources: [colorado-ludo-250, colorado-wiki-swamp, colorado-peacock]
+      - id: posts-north
+        do: The posts at the pit and the shooting range
+        earns: [no-birds-here]
+        warn: [hostile-area]
+        text: "Stand on the [[disguise/scarecrow|scarecrow]] post at the [[area/tar-pit]] and the one behind the [[area/shooting-range]]: the sixth pays [[challenge/no-birds-here]]."
+        sources: [colorado-ludo-264, colorado-ludo-250, colorado-peacock]
+      - id: gunslinger
+        at: area/shooting-range
+        quicksave: true
+        do: The green bottles on the moose head
+        earns: [gunslinger]
+        text: "Take a shotgun from the table of the [[poi/briefing-area]] in the barn. In the [[area/shooting-range]] stand behind the moose head by the left fence post and shoot all its green bottles within five seconds, left to right. Load the quick save and try again if one stands."
+        note: "The written route: the brown bottles on the right look green from some angles; the noise brings guards, who stand down quickly."
+        sources: [colorado-ludo-250, colorado-ludo-264, colorado-ludo-239]
+      - id: areas
+        do: Walk the areas you have not found yet
+        earns: [discover-colorado]
+        text: "Open the map: every area still hidden is one you have not entered on this map. Walk into each of them."
+        note: "Game data: 21 areas, counted over all your playthroughs. HITMAPS has 21 area names for this map, from the [[area/backyard]] to the [[area/war-room]]."
+        sources: [colorado-ludo-250, colorado-peacock, colorado-hitmaps]
+      - id: end
+        do: End the mission from the menu
+        text: "Every challenge of this mission is earned. End the mission from the pause menu."
+        sources: [colorado-peacock]
