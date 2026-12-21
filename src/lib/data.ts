@@ -85,7 +85,7 @@ const Run = z.object({
   status: Status.default({}),
   loadout: z.object({
     start: z.string(), suit: z.string(), pistol: z.string(),
-    gear: z.array(z.string()), smuggle: z.string().nullable(), notes: z.array(z.string()).default([]),
+    gear: z.array(z.string()), smuggle: z.string().nullable(), inCase: z.string().optional(), notes: z.array(z.string()).default([]),
   }).strict(),
   saves: z.array(Save).default([]),
   legs: z.array(Leg),
@@ -249,7 +249,7 @@ export function loadMap(id: string) {
   for (const run of route.runs) {
     {
       // A disguise that comes with the starting location is not something the player has to own.
-      const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', /^Start disguise/.test(run.loadout.suit) ? '' : run.loadout.suit];
+      const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', run.loadout.inCase ?? '', /^Start disguise/.test(run.loadout.suit) ? '' : run.loadout.suit];
       const lacks: string[] = [];
       for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {
         const e = entities.get(ref) ?? fail(`${run.id} loadout: ${ref} does not exist`);
