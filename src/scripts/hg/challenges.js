@@ -13,7 +13,7 @@
   const cats = [...new Set(list.map((c) => c.cat))];
   const catIcon = (cat) => HG.entIcon(d.cards[`challenge/${list.find((c) => c.cat === cat).id}`]);
   const q = new URLSearchParams(location.search);
-  let cat = cats.includes(q.get('cat')) ? q.get('cat') : 'all', show = q.get('show') === 'all' ? 'all' : (q.get('show') ?? localStorage.getItem('hg:ch:show') ?? 'open'), find = q.get('q') ?? '';
+  let cat = cats.includes(q.get('cat')) ? q.get('cat') : 'all', show = q.get('show') === 'all' ? 'all' : (q.get('show') ?? HG.store.pref('chShow', 'open')), find = q.get('q') ?? '';
   let sel = q.get('c') ?? null;
   // Column sort (CI table rule: click a head to sort, the library arrow shows the direction). '' = route order.
   let sort = /^-?(name|xp)$/.test(q.get('sort') ?? '') ? q.get('sort') : '';
@@ -100,7 +100,7 @@
   }
 
   $('cats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; stay.clear(); draw(); } });
-  document.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => { show = b.dataset.show; stay.clear(); localStorage.setItem('hg:ch:show', show); draw(); }));
+  document.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => { show = b.dataset.show; stay.clear(); HG.store.setPref('chShow', show); draw(); }));
   $('find').addEventListener('input', (e) => { find = e.target.value.trim(); draw(); });
   $('tbox').addEventListener('click', (e) => {
     const h = e.target.closest('.sorth');

@@ -278,3 +278,21 @@ The app was redesigned and rebuilt on branch `redesign`, then merged to `main` o
 - Conditions band: one rule-set line (Silent Assassin, Suit Only, Sniper Assassin, A Tie to Die For, Back to Basics, or "No rating") with the white pistols emblem, then "Keep alive" in words, then only the conditions that deviate. The classification lives in `src/scripts/hg/conditions.js`.
 - Tests: `tests/check.cjs`, `tests/check-pages.cjs`, `tests/glyphs.cjs`, `tests/smoke.cjs`, run against `astro preview` with `BASE=http://localhost:4321/hitman-guide/`. Not part of the deploy.
 - Open with him (not decided): route data work found by the content evaluation ("keep alive" never ends at the step where the person may die; escalation level rules sit in run-wide conditions; warnings such as hands full, frisk, trespass hide in step text); the step total (the new home counts 2,171 steps the Play screen shows, the old one 2,420 with save-only legs); whether "next up" follows story order or his run-order rules; six rated runs that say cameras do not matter (Ambrose Run 2, Mutiny Runs 2 and 3, Embrace of the Serpent Runs 1 and 2, A House Built on Sand Run 2), unverified.
+
+## One data directory, live since 2026-12-21
+
+All content now lives under `data/`; `data/README.md` is the contract and the only document a guide writer needs besides this file. Older sections above still name the old paths: read them as follows.
+
+| Old | Now |
+| --- | --- |
+| `src/data/<unit>/route.yaml`, `challenges.yaml`, `entities.yaml`, `map.yaml`, `hitmaps.json` | `data/locations/<location>/<mission>/guide.yaml`, `challenges.yaml`, `entities.yaml`, `mission.yaml` (+ `location.yaml` one level up), `imported/hitmaps.json` |
+| `src/data/player.yaml`, `src/data/inventory.yaml` | `data/profiles/valentin.yaml` (the default profile baked into the site; `PROFILE=new-player` builds the from-zero site) |
+| `src/data/sources.yaml`, `achievements.yaml` | `data/game/` (also rule sets, condition types, warning tags, link types) |
+| `scripts/maps.config.mjs` | the `hitmaps` block of each `mission.yaml` |
+| `public/img`, `public/maps` | `data/media/img`, `data/media/maps` (served at the same URLs) |
+
+- Unit ids and URLs are unchanged. `src/lib/datadir.mjs` is the only code that knows the layout.
+- Browser state is one versioned document in localStorage (`hg:profile`), migrated from the old keys, which stay in place; export and import are in the status dialog.
+- Optional schema fields for from-zero guides exist (run `ruleset`, explicit condition states, `alive` with `until`, escalation `levels`, step `warn`, `requires`, `variants`); no real guide uses them yet. Examples: `tests/fixtures/features/guide.yaml`.
+- His plan (2026-12-21): every guide is to be rewritten as a complete from-zero walkthrough that does not depend on his unlocks. That writing is done by another session on the branch `walkthroughs` and stays OFF `main` until he has finished playing through the app as it is, escalations and bonus missions included (his word). Infrastructure that does not change what his current guides show goes to `main`.
+- Today's routes pay 912 of the 1,752 mission challenges; the rest have no route because he had done them.

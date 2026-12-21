@@ -1,8 +1,13 @@
-// Imports map floors, pins and item images from the HITMAPS API into the repo.
-// Usage: node scripts/import-hitmaps.mjs [map-id]
+// Imports map floors, pins and item images from the HITMAPS API into the data directory: the pins go to
+// data/locations/<location>/<mission>/imported/hitmaps.json, floor plans and pictures to data/media/.
+// Which HITMAPS mission a unit uses is the `hitmaps:` field of its mission.yaml (null: nothing to import).
+// Usage: node scripts/import-hitmaps.mjs [mission-id]
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import maps from './maps.config.mjs';
+import { units, p, MEDIA } from '../src/lib/datadir.mjs';
+
+const maps = [...units().values()].filter((u) => u.hitmaps).map((u) => ({ id: u.id, dir: u.dir, hitmaps: u.hitmaps }));
+const media = (f) => path.join(MEDIA, f);
 
 const API = 'https://api.hitmaps.com/api/games';
 const MEDIA = 'https://media.hitmaps.com/img';
@@ -39,7 +44,7 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
   const floors = [];
   for (let f = mission.lowestFloorNumber; f <= mission.highestFloorNumber; f++) {
     await download(`${MEDIA}/${h.game}/maps/${mission.mapFolderName}/${f}.${mission.tileType}`,
-      `public/maps/${map.id}/${f}.${mission.tileType}`);
+      media(`maps/${map.id}/${f}.${mission.tileType}`));
     floors.push(f);
   }
 
@@ -52,7 +57,7 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     if (n.icon) pin.icon = n.icon;
     if (['Camera', 'Destroy Evidence'].includes(n.group)) n.name = n.group;   // some camera pins have no name
     if (!type || !n.name) {
-      if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, `public/img/icons/hitmaps/${n.icon}.webp`).catch(() => {});
+      if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, media(`img/icons/hitmaps/${n.icon}.webp`)).catch(() => {});
       pins.push(pin); continue;
     }
     const id = `${type}/${slug(n.name)}`;
@@ -63,9 +68,9 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     if (n.image && !n.image.includes('/hitmaps-custom/')) {
       // Some HITMAPS file names contain an encoded space; a literal % in a served file name breaks the link.
       image = `img/hitmaps/${path.basename(new URL(n.image).pathname).replace(/%20/g, '')}`;
-      await download(n.image, `public/${image}`).catch(() => { image = undefined; });
+      await download(n.image, media(image)).catch(() => { image = undefined; });
     }
-    if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, `public/img/icons/hitmaps/${n.icon}.webp`).catch(() => {});
+    if (n.icon) await download(`${MEDIA}/hitmaps-custom/site/map-icons/${n.icon}.png`, media(`img/icons/hitmaps/${n.icon}.webp`)).catch(() => {});
     const e = (entities[id] ??= { id, type, name: n.name, kind: n.group, icon: n.icon || undefined, summary: desc, image, locations: [] });
     e.summary ??= desc; e.image ??= image;
     e.locations.push({ floor: n.level, x: pin.x, y: pin.y, ...(n.target ? { action: n.target } : {}), ...(notes.length ? { notes } : {}) });
@@ -83,6 +88,7 @@ for (const map of maps.filter((m) => !process.argv[2] || m.id === process.argv[2
     bounds, center: [+mission.mapCenterLatitude, +mission.mapCenterLongitude],
     entities: Object.values(entities).sort((a, b) => a.id.localeCompare(b.id)), pins,
   };
-  await fs.writeFile(`src/data/${map.id}/hitmaps.json`, JSON.stringify(out, null, 1));
+  await fs.mkdir(p(map.dir, 'imported'), { recursive: true });
+  await fs.writeFile(p(map.dir, 'imported', 'hitmaps.json'), JSON.stringify(out, null, 1));
   console.log(map.id, out.entities.length, 'entities,', pins.length, 'plain pins,', floors.length, 'floors');
 }

@@ -1,18 +1,19 @@
-// Downloads one image per `wiki:` page title used in the data files (Hitman wiki) into public/img/wiki.
+// Downloads one image per `wiki:` page title used in the data files (Hitman wiki) into data/media/img/wiki and records
+// it in data/game/imported/wiki-images.json ({ title: file below data/media }).
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
-import maps from './maps.config.mjs';
+import { units, p, MEDIA } from '../src/lib/datadir.mjs';
 
 const API = 'https://hitman.fandom.com/api.php';
 const UA = { 'User-Agent': 'Mozilla/5.0' };
-const out = 'src/data/wiki-images.json';
+const out = p('game', 'imported', 'wiki-images.json');
 const known = JSON.parse(await fs.readFile(out, 'utf8').catch(() => '{}'));
 
 const titles = new Set();
-for (const m of maps) {
+for (const m of units().values()) {
   for (const f of ['entities.yaml', 'challenges.yaml']) {
-    for (const e of YAML.parse(await fs.readFile(`src/data/${m.id}/${f}`, 'utf8'))) {
+    for (const e of YAML.parse(await fs.readFile(p(m.dir, f), 'utf8').catch(() => '[]')) ?? []) {
       const t = e.wiki ?? (f === 'challenges.yaml' ? e.name : null);
       if (t && !known[t]) titles.add(t);
     }
@@ -34,8 +35,8 @@ for (let i = 0; i < list.length; i += 40) {
     if (!res.ok) continue;
     const ext = (res.headers.get('content-type') ?? '').includes('png') ? 'png' : (res.headers.get('content-type') ?? '').includes('webp') ? 'webp' : 'jpg';
     const file = `img/wiki/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.${ext}`;
-    await fs.mkdir('public/img/wiki', { recursive: true });
-    await fs.writeFile(path.join('public', file), Buffer.from(await res.arrayBuffer()));
+    await fs.mkdir(path.join(MEDIA, 'img/wiki'), { recursive: true });
+    await fs.writeFile(path.join(MEDIA, file), Buffer.from(await res.arrayBuffer()));
     known[title] = file;
   }
 }

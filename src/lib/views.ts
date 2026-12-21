@@ -1,15 +1,15 @@
 // The data the pages of the redesign read, built from loadMap() at build time. The shapes are those of the prototype's
 // data files (design/prototype/data/*.json, which its tools/extract*.mjs scraped from the old site), so the browser code
 // of the prototype runs on them unchanged.
-import fs from 'node:fs';
-import { loadMap, mapIds, unitInfo, url, render, refLink, legRefs, legUrl, legTitle, card, SCOPES, STATUS_KEYS, TYPES, sources, entityUrl, type GuideMap } from './data.ts';
+import { readJson } from './datadir.mjs';
+import { loadMap, mapIds, unitInfo, url, render, refLink, legRefs, legUrl, legTitle, card, SCOPES, STATUS_KEYS, TYPES, WARNINGS, IS, sources, entityUrl, type GuideMap, type CondVal } from './data.ts';
 import { iconFile } from './icons.ts';
 
 const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = (n: number) => n.toLocaleString('en');
 
 /** Units without real location mastery: the Sniper Assassin maps (no floor plan either). */
-export const noMastery = (m: GuideMap) => !m.hasMap || unitInfo(m.id).game === 'Sniper Assassin';
+export const noMastery = (m: GuideMap) => !m.hasMap || !unitInfo(m.id).hasMastery;
 export const kindLabel = (id: string) => {
   const i = unitInfo(id);
   return i.game === 'Sniper Assassin' ? 'Sniper mission' : ({ story: 'Story', escalations: 'Escalations', extra: 'Extra mission' } as const)[i.kind];
@@ -23,7 +23,7 @@ const EXTRAS: Record<string, string[]> = {
 
 /** The map part: floors, plan files, the entities with pins (map icons), navigation layers. */
 export function mapData(m: GuideMap) {
-  const hm = JSON.parse(fs.readFileSync(`src/data/${m.id}/hitmaps.json`, 'utf8'));
+  const hm = readJson(`${m.dir}/imported/hitmaps.json`);
   const ico = (f: string | null | undefined) => (f ? url(`img/icons/${f}.webp`) : null);
   return {
     floors: m.floors, startFloor: m.startFloor, bounds: m.bounds, types: TYPES,
@@ -37,9 +37,18 @@ export function mapData(m: GuideMap) {
   };
 }
 
+/** A condition value as the band shows it: state ok / no / must and the sentence, plus `is` for the explicit form. */
+const shown = (v: CondVal | undefined) => v !== undefined && v !== 'none' && v !== '' && !(Array.isArray(v) && !v.length);
+function condItemOf(m: GuideMap, k: string, v: CondVal) {
+  if (typeof v === 'string') return { key: k, state: v === 'ok' || v === 'no' ? v : 'must', html: v === 'ok' || v === 'no' ? '' : render(m, v) };
+  if (Array.isArray(v)) return { key: k, state: 'must', html: v.map((x) => render(m, x.who)).join('; ') };
+  return { key: k, state: 'must', is: IS[v.is], html: v.say ? render(m, v.say) : '' };
+}
+
 /** Everything the Play page needs for one unit (the prototype's data/<unit>.json). */
 export function playData(m: GuideMap) {
   const r = (t: string) => render(m, t);
+  const condItem = (k: string, v: CondVal) => condItemOf(m, k, v);
   const ch = new Map(m.challenges.map((c) => [c.id, c]));
   const pinned = (id: string) => (m.entities.get(id)?.locations.length ?? 0) > 0;
   const placeName = (id?: string) => (id ? esc(m.entities.get(id)!.name) : null);
@@ -82,8 +91,13 @@ export function playData(m: GuideMap) {
     if (foreign.length) savePlan += `<p class="small">This run also loads saves from earlier runs: ${foreign.map((id) => refLink(m, `save/${id}`)).join(', ')}. Play those runs first.</p>`;
     if (run.saves.length || quick) savePlan += '<p class="small dim">Challenges count the moment they pop, so loading a save afterwards keeps them.</p>';
 
+    // What the run needs that the baked-in profile may lack: its own requirements and the loadout gear it does not own.
+    const needs = [...(run.requires ?? []).map((q) => m.reqView(q, run.id)),
+      ...(m.missingGear.get(run.id) ?? []).map((id: string) => ({ kind: 'item', id, name: m.entities.get(id)!.name, met: false, loadout: true }))];
     return {
       id: run.id, title: run.title, scope: run.scope,
+      ...(run.ruleset !== undefined ? { ruleset: run.ruleset === 'none' ? null : run.ruleset } : {}),
+      ...(needs.length ? { needs } : {}),
       refs: [run.loadout.start].filter(pinned), saves,
       meta: `${legs.length} steps${total ? ` · ${fmt(total)} XP` : ''}${items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}`,
       goal: r(run.goal),
@@ -93,7 +107,7 @@ export function playData(m: GuideMap) {
       loadout, loadoutNotes: run.loadout.notes.map(r), savePlan,
       legs: legs.map((l, i) => {
         // Escalation steps carry their level in the key ("run-2-l3-gas") or the title ("Level 3: ...").
-        const lv = l.key.match(/-l(\d+)-/)?.[1] ?? l.do.match(/^Level (\d+):/)?.[1];
+        const lv = run.levels ? l.level : l.key.match(/-l(\d+)-/)?.[1] ?? l.do.match(/^Level (\d+):/)?.[1];
         const prev = legs[i - 1];
         const fromto = l.load ? `From the loaded save, go to <b>${placeName(l.atId) ?? 'no fixed place'}</b>`
           : i === 0 || !prev.atId ? `Start at <b>${placeName(l.atId) ?? 'no fixed place'}</b>`
@@ -106,12 +120,16 @@ export function playData(m: GuideMap) {
           key: l.key, n: l.n, do: l.do, earns: l.earns, point: l.point ?? null, from: l.from ?? null, aim: l.aimPoint ?? null,
           at: l.atId ?? null, aimAt: l.aimId ?? null, load: l.load ?? null, save: l.save ?? null, quickSlot: l.quickSlot ?? null,
           loadName: l.load ? m.entities.get(`save/${l.load}`)!.name : null, saveName: l.save ? m.entities.get(`save/${l.save}`)!.name : null,
-          status: STATUS_KEYS.filter((k) => l.now[k] && l.now[k] !== 'none').map((k) => ({ key: k, state: l.now[k] === 'ok' || l.now[k] === 'no' ? l.now[k] : 'must', html: l.now[k] === 'ok' || l.now[k] === 'no' ? '' : render(m, l.now[k]) })),
+          status: STATUS_KEYS.filter((k) => shown(l.now[k])).map((k) => condItem(k, l.now[k])),
           refs: legRefs(l).filter(pinned), marks: l.marks,
           level: lv ? +lv : null, evt, fromto,
           tags: [l.atId && refLink(m, l.atId), l.aimId && `Aim at <span>${refLink(m, l.aimId)}</span>`].filter(Boolean),
           text: l.text ? r(l.text) : null, note: l.note ? r(l.note) : null, unv: l.unverified ? r(l.unverified) : null,
           sources: l.sources.map((k) => ({ label: sources[k].label, url: sources[k].url })),
+          // Stage 4 fields, present only when the step uses them.
+          ...(l.warn?.length ? { warn: l.warn.map((w) => ({ id: w, label: WARNINGS[w].label, text: WARNINGS[w].text })) } : {}),
+          ...(l.requires?.length ? { requires: l.requires.map((q) => m.reqView(q, l.key)) } : {}),
+          ...(l.variants?.length ? { variants: l.variants.map((v) => ({ requires: v.requires.map((q) => m.reqView(q, l.key)), do: v.do, text: v.text ? r(v.text) : null, note: v.note ? r(v.note) : null, replaces: v.replaces.map((x) => `${run.id}-${x}`) })) } : {}),
         };
       }),
     };

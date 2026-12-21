@@ -6,9 +6,9 @@ Checked 2026-12-21 against the whole file namespace of hitman.fandom.com (all 30
 
 ## Format and where the files are
 
-- `public/img/icons/wiki/*.webp`: 60 × 60 px, RGBA, lossless WebP. The 17 icons already in the repo turned out to be pixel-identical to the wiki's `Icon-*.png` files (checked on target and exit). The new ones use the same conversion. The two sources larger than 60 px (`Icon-Complication.png` at 200 px, `Method-icon-2021.png` at 230 px) were scaled down with Lanczos.
+- `data/media/img/icons/wiki/*.webp` (served at `/img/icons/wiki/`): 60 × 60 px, RGBA, lossless WebP. The 17 icons already in the repo turned out to be pixel-identical to the wiki's `Icon-*.png` files (checked on target and exit). The new ones use the same conversion. The two sources larger than 60 px (`Icon-Complication.png` at 200 px, `Method-icon-2021.png` at 230 px) were scaled down with Lanczos.
 - `design/prototype/assets/icons/wiki/`: a copy of all 28 wiki icons (the 17 old ones plus the 11 new ones).
-- HITMAPS icons stay at `public/img/icons/hitmaps/*.webp` (32 × 32). They were not copied into the prototype folder. Several needs below point to them.
+- HITMAPS icons stay at `data/media/img/icons/hitmaps/*.webp` (32 × 32, served at `/img/icons/hitmaps/`). They were not copied into the prototype folder. Several needs below point to them.
 
 ### New wiki icons added in this pass (11)
 

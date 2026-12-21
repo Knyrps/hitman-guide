@@ -1,6 +1,8 @@
 // "Export status": everything this browser knows about your progress, as JSON you can paste back to Claude.
-// "Import" restores it on another browser or after clearing site data. The format is unchanged from earlier versions.
-import { store } from './progress.ts';
+// "Import" restores it on another browser or after clearing site data. The export keeps every field of earlier versions
+// and adds `profile`, the whole stored document (src/scripts/progress.ts). Import accepts that, a bare profile document,
+// and the export of earlier versions (raw.done and raw.play per map, scope).
+import { store, normalise, type ProfileDoc } from './progress.ts';
 type Meta = Record<string, {
   name: string; asOf: string; masteryLevel: number; maxLevel: number; xpNeeded: number; baseline: string[];
   challenges: Record<string, { name: string; category: string; xp: number; reward: string | null }>;
@@ -29,15 +31,20 @@ export function buildStatus(meta: Meta) {
       raw: { done, play },
     };
   }
-  return { app: 'hitman-guide', exportedAt: new Date().toISOString(), page: location.pathname + location.search + location.hash, scope: store.scope(), maps };
+  return { app: 'hitman-guide', exportedAt: new Date().toISOString(), page: location.pathname + location.search + location.hash, scope: store.scope(), maps, profile: store.doc() };
 }
 /** Restores an export pasted into the dialog. Throws with a readable message on anything else. */
 export function importStatus(text: string) {
   const j = JSON.parse(text);
-  if (j.app !== 'hitman-guide' || !j.maps) throw new Error('not a status export');
+  if (j && j.v !== undefined && j.units) { store.replace(normalise(j)); return; }
+  if (j?.app !== 'hitman-guide' || !j.maps) throw new Error('not a status export');
+  if (j.profile) { store.replace(normalise(j.profile)); return; }
+  // Export of an earlier version: per map the stored ticks and the position, plus the scope.
+  const d: ProfileDoc = JSON.parse(JSON.stringify(store.doc()));
   for (const [id, m] of Object.entries<any>(j.maps)) {
-    if (Array.isArray(m.raw?.done)) localStorage.setItem(`hg:${id}:done`, JSON.stringify(m.raw.done));
-    if (m.raw?.play) localStorage.setItem(`hg:${id}:play`, JSON.stringify(m.raw.play));
+    if (Array.isArray(m.raw?.done)) (d.units[id] ??= {}).done = m.raw.done;
+    if (m.raw?.play) (d.units[id] ??= {}).play = m.raw.play;
   }
-  if (j.scope) store.setScope(j.scope);
+  if (j.scope) d.scope = j.scope;
+  store.replace(d);
 }

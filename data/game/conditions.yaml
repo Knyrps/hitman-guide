@@ -1,0 +1,21 @@
+# The standing conditions a run declares in `status:` and the condition band shows at every step. Closed set: a key
+# not listed here fails the build. The order here is the order on screen.
+# label: the tag; ok / no: the standard sentence when the value is "ok" (allowed) or "no" (forbidden); must: the word put
+# in front of the run's own sentence; fine: how the key is named in the "all fine" line of a run without a rating;
+# icon: interface icon key (src/scripts/hg/shell.js).
+types:
+  - { key: alive,   label: Keep alive, ok: "", no: "", must: "", icon: cond-alive }
+  - { key: kills,   label: Kills,      ok: "Other kills: fine",  no: Kill only the targets, must: "", icon: cond-kills, fine: other kills }
+  - { key: seen,    label: Spotted,    ok: "Spotted: fine",      no: Never get spotted,     must: "", icon: cond-seen, fine: being spotted }
+  - { key: bodies,  label: Bodies,     ok: "Found bodies: fine", no: No body may be found,  must: "", icon: cond-bodies, fine: bodies }
+  - { key: cameras, label: Cameras,    ok: "Cameras: fine",      no: No recordings,         must: "", icon: cond-cameras, fine: cameras }
+  - { key: clothes, label: Clothes,    ok: Any disguise,         no: Suit only,             must: Wear, icon: cond-clothes, fine: any disguise }
+  - { key: weapon,  label: Kill with,  ok: Any weapon,           no: "",                    must: "", icon: cond-weapon, fine: any weapon }
+  - { key: exit,    label: Exit,       ok: "No exit needed: quit from the menu", no: "", must: "", icon: cond-exit, fine: no exit needed (quit from the menu) }
+# The keys whose "allowed" state is listed in the "all fine" line of a run without a rating.
+fineKeys: [kills, seen, bodies, cameras]
+# A run's own sentence that starts with one of these words means "allowed", not a requirement (case does not matter;
+# not applied to `alive`). Prefer the explicit form { is: allowed, say: "..." } in new data.
+allowedStart: [any, none needed, none, no need, not needed, does not matter, "doesn't matter", fine, free]
+# An own sentence that is exactly one of these (a full stop allowed) is replaced by the standard "ok" sentence.
+allowedWhole: [none needed, not needed, no need, none, fine, free, does not matter]

@@ -1,15 +1,12 @@
 // Loads and validates all guide data. Everything the pages show comes through here,
 // so an unknown entity id or a malformed file fails the build instead of shipping a dead link.
-import fs from 'node:fs';
-import path from 'node:path';
-import YAML from 'yaml';
 import { z } from 'zod';
 import { marked } from 'marked';
 import { iconHtml, iconFile } from './icons.ts';
 
-const DATA = path.join(process.cwd(), 'src/data');
-const read = (f: string) => YAML.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-const exists = (f: string) => fs.existsSync(path.join(DATA, f));
+import { readYaml, readJson, exists as has, units as allUnits, loadGame } from './datadir.mjs';
+const read = (f: string) => readYaml(f);
+const exists = (f: string) => has(f);
 
 export const SCOPES = [
   { id: 'm20', label: 'Mastery 20 only' },
@@ -18,11 +15,9 @@ export const SCOPES = [
 ] as const;
 const Scope = z.enum(['m20', 'unlocks', 'all']);
 
-export const TYPES: Record<string, string> = {
-  target: 'Target', npc: 'Character', disguise: 'Disguise', area: 'Area', poi: 'Place', object: 'Interactable',
-  item: 'Item', intel: 'Intel', start: 'Starting location', pickup: 'Agency pickup / stash', exit: 'Exit',
-  shortcut: 'Shortcut', unlock: 'Unlock', challenge: 'Challenge', save: 'Save',
-};
+// Entity types, condition types and rule sets are game facts kept in data/game/.
+const GAME = loadGame();
+export const TYPES: Record<string, string> = GAME.linkTypes;
 
 const Location = z.object({
   floor: z.number(), x: z.number(), y: z.number(),
@@ -42,13 +37,31 @@ const AT = /^[a-z]+\/[a-z0-9-]+(#\d+)?$/;
 // Standing conditions shown at the edge of the map at all times. Each value is "ok" (allowed), "no" (forbidden),
 // or a short text for a requirement ("[[disguise/metal-worker]] until brazier 4"). A run sets them once; a leg can
 // change some of them, and the change holds from that leg on.
-export const STATUS_KEYS = ['alive', 'kills', 'seen', 'bodies', 'cameras', 'clothes', 'weapon', 'exit'] as const;
-const Status = z.object({
-  kills: z.string(), seen: z.string(), bodies: z.string(), cameras: z.string(),
-  clothes: z.string(), weapon: z.string(), exit: z.string(),
-  // People who must not die yet, because a later step needs them. "none" clears it.
-  alive: z.string(),
-}).partial().strict();
+// A value is "ok", "no", "none" (ends the condition from this step), a sentence of the run's own, or the explicit form
+// { is: allowed | forbidden | required, say: "..." }. `alive` may instead be a list of { who, until }: each line ends at
+// the step named by `until`, where that person may die.
+export const STATUS_KEYS = (GAME.conditions.types as { key: string }[]).map((t) => t.key);
+export const IS = { allowed: 'ok', forbidden: 'no', required: 'must' } as const;
+const CondValue = z.union([z.string(), z.object({ is: z.enum(['allowed', 'forbidden', 'required']), say: z.string().optional() }).strict()]);
+const AliveList = z.array(z.object({ who: z.string(), until: z.string().optional() }).strict());
+const Status = z.object(Object.fromEntries(STATUS_KEYS.map((k) => [k, k === 'alive' ? z.union([z.string(), AliveList]) : CondValue]))).partial().strict();
+export type CondVal = z.infer<typeof CondValue> | z.infer<typeof AliveList>;
+// What a run or step needs: an item or disguise the player owns (entity id), a mastery level, a starting location, or
+// a disguise start (both unlocked by mastery when the mission's mastery list names them).
+const Requirement = z.union([
+  z.object({ item: z.string().regex(/^(item|unlock|disguise)\/[a-z0-9-]+$/) }).strict(),
+  z.object({ mastery: z.number().int().min(1) }).strict(),
+  z.object({ start: z.string().regex(/^start\/[a-z0-9-]+$/) }).strict(),
+  z.object({ disguise: z.string().regex(/^disguise\/[a-z0-9-]+$/) }).strict(),
+]);
+export type Req = z.infer<typeof Requirement>;
+const WARN_IDS = Object.keys(GAME.warnings) as [string, ...string[]];
+export const WARNINGS: Record<string, { label: string; text: string }> = GAME.warnings;
+const Variant = z.object({
+  requires: z.array(Requirement).min(1), do: z.string(), text: z.string().default(''),
+  // Steps of the main line that this way makes unnecessary.
+  replaces: z.array(z.string()).default([]), note: z.string().optional(),
+}).strict();
 const Leg = z.object({
   id: z.string(), do: z.string(), text: z.string().default(''), at: z.string().regex(AT).optional(), aim: z.string().regex(AT).optional(),
   // The places this one step is about, when there are several (five tapes, six mole holes): entity ids, or "id#n" for
@@ -58,6 +71,9 @@ const Leg = z.object({
   earns: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
   note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
   status: Status.optional(),
+  warn: z.array(z.enum(WARN_IDS)).optional(),
+  requires: z.array(Requirement).optional(),
+  variants: z.array(Variant).optional(),
 }).strict();
 // The game's save slots cannot be renamed, so a save is identified by its slot. Slots 1 to 3 hold a run's fixed saves in
 // the order they are listed; slots 4 and 5 take turns for the throwaway saves before risky steps. `kind` is kept for old data.
@@ -73,6 +89,11 @@ const Run = z.object({
   }).strict(),
   saves: z.array(Save).default([]),
   legs: z.array(Leg),
+  // The rule set the run follows (a name from data/game/rulesets.yaml, or "none"). Absent: the classics it earns decide.
+  ruleset: z.string().optional(),
+  requires: z.array(Requirement).optional(),
+  // Escalation levels: each starts at step `from`; its `status` applies from that step on (before the step's own).
+  levels: z.array(z.object({ level: z.number().int().min(1), from: z.string(), status: Status.optional() }).strict()).optional(),
 }).strict();
 const Route = z.object({ intro: z.string(), rules: z.array(z.string()).default([]), runs: z.array(Run) }).strict();
 const MapMeta = z.object({
@@ -88,63 +109,60 @@ export type Entity = {
   save?: { slot: number; label: string; captures: string; run: string; madeAt?: string; loadedBy: string[] };
 };
 export type Point = { floor: number; x: number; y: number };
-export type ResolvedLeg = z.infer<typeof Leg> & { now: Record<string, string>; saveText?: string; quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
+export type ResolvedLeg = z.infer<typeof Leg> & { now: Record<string, CondVal>; level?: number; saveText?: string; quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
 export type GuideMap = ReturnType<typeof loadMap>;
 
-const wikiImages: Record<string, string> = exists('wiki-images.json')
-  ? JSON.parse(fs.readFileSync(path.join(DATA, 'wiki-images.json'), 'utf8')) : {};
-// Pictures of people and disguises found by scripts/import-people-images.mjs: { unit: { entityId: file } }.
-const peopleImages: Record<string, Record<string, string>> = exists('people-images.json')
-  ? JSON.parse(fs.readFileSync(path.join(DATA, 'people-images.json'), 'utf8')) : {};
-export const sources: Record<string, { label: string; url: string }> = read('sources.yaml');
-const player = read('player.yaml');
-// Everything he owns, flattened to a set of names, so a loadout can never list gear he does not have.
+const wikiImages: Record<string, string> = exists('game/imported/wiki-images.json') ? readJson('game/imported/wiki-images.json') : {};
+export const sources: Record<string, { label: string; url: string }> = read('game/sources.yaml');
+// The player profile baked into the site: data/profiles/<PROFILE>.yaml (default valentin). It says what is done, the
+// mastery per mission and the gear owned. The browser adds its own ticks on top (src/scripts/progress.ts).
+export const PROFILE = process.env.PROFILE || 'valentin';
+if (!exists(`profiles/${PROFILE}.yaml`)) throw new Error(`PROFILE=${PROFILE}: data/profiles/${PROFILE}.yaml does not exist`);
+const profile = read(`profiles/${PROFILE}.yaml`);
+const player = { asOf: String(profile.asOf), maps: profile.maps ?? {} };
+// Everything the profile owns, flattened to a set of lower-case names (the `notOwned` and `mastery` lists excluded).
 const flat = (v: unknown): string[] => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : typeof v === 'string' ? [v] : []);
-const inventory = exists('inventory.yaml') ? read('inventory.yaml') : null;
+const inventory = profile.inventory ?? null;
 const owned = new Set(inventory ? flat({ ...inventory, notOwned: [], mastery: [] }).map((n) => n.replace(/ \?$/, '').toLowerCase()) : []);
+/** True when the profile owns an item or disguise (by its name). */
+export const ownsName = (name: string) => owned.has(name.toLowerCase());
 
-// Locations in the order the story visits them. A unit id starts with its location's id (longest match wins);
-// units of one location are alphabetical, which puts the main mission first, with the escalations last.
-const STORY_ORDER = ['ica-facility', 'paris', 'sapienza', 'marrakesh', 'bangkok', 'colorado', 'hokkaido', 'hawkes-bay', 'miami',
-  'santa-fortuna', 'mumbai', 'whittleton-creek', 'ambrose-island', 'isle-of-sgail', 'new-york', 'haven-island', 'dubai',
-  'dartmoor', 'berlin', 'chongqing', 'mendoza', 'carpathian-mountains',
-  // The three maps of the Sniper Assassin game mode, after the story.
-  'himmelstein', 'singapore', 'siberia'];
-const storyRank = (id: string) => {
-  const i = STORY_ORDER.findIndex((l) => id === l || id.startsWith(l + '-'));
-  return i < 0 ? STORY_ORDER.length : i;
-};
-// Which game a location came with (as the game's own campaign menu groups them) and what kind of content a unit is.
-const GAME_FROM = [['hawkes-bay', 'HITMAN 2'], ['dubai', 'HITMAN 3'], ['himmelstein', 'Sniper Assassin']] as const;
-// The tutorial location has two story missions; every other location has one, the unit named like the location.
-const STORY_UNITS = new Set(['ica-facility-freeform-training', 'ica-facility-the-final-test']);
+// Missions ("units") by id, from data/locations/<location>/<mission>/mission.yaml. Locations are ordered by their
+// `order`; inside a location the escalations come last and the rest is alphabetical by id, which puts the main mission first.
+type UnitDef = { id: string; dir: string; mission: string; kind: 'story' | 'escalations' | 'extra'; wiki?: string; hitmaps: unknown;
+  mastery: { level: number; ref: string }[];
+  location: { id: string; name: string; region: string; game: string; order: number; hasMastery: boolean; xpPerLevel: number; maxLevel: number } };
+let unitIndex: Map<string, UnitDef> | null = null;
+const unitDefs = () => (unitIndex ??= allUnits() as Map<string, UnitDef>);
+const unitDef = (id: string) => unitDefs().get(id) ?? (() => { throw new Error(`unknown mission ${id}`); })();
 export function unitInfo(id: string) {
-  const rank = storyRank(id);
-  let game = 'HITMAN';
-  for (const [first, g] of GAME_FROM) if (rank >= STORY_ORDER.indexOf(first)) game = g;
-  const kind: 'story' | 'escalations' | 'extra' =
-    id.endsWith('-escalations') ? 'escalations'
-    : game !== 'Sniper Assassin' && (id === STORY_ORDER[rank] || STORY_UNITS.has(id)) ? 'story' : 'extra';
-  return { game, kind, location: STORY_ORDER[rank] ?? id };
+  const u = unitDef(id);
+  return { game: u.location.game, kind: u.kind, location: u.location.id, hasMastery: u.location.hasMastery };
 }
 export function mapIds(): string[] {
-  return fs.readdirSync(DATA, { withFileTypes: true })
-    // A unit counts once all four of its files exist, so a half-written one does not break the build.
-    .filter((d) => d.isDirectory() && ['map', 'entities', 'challenges', 'route'].every((f) => exists(`${d.name}/${f}.yaml`))).map((d) => d.name)
-    .sort((x, y) => storyRank(x) - storyRank(y) || +x.endsWith('-escalations') - +y.endsWith('-escalations') || x.localeCompare(y));
+  return [...unitDefs().values()]
+    // A mission counts once all its files exist, so a half-written one does not break the build.
+    .filter((u) => ['entities.yaml', 'challenges.yaml', 'guide.yaml', 'imported/hitmaps.json'].every((f) => exists(`${u.dir}/${f}`)))
+    .sort((x, y) => x.location.order - y.location.order || +(x.kind === 'escalations') - +(y.kind === 'escalations') || x.id.localeCompare(y.id))
+    .map((u) => u.id);
 }
 
 const cache = new Map<string, any>();
 export function loadMap(id: string) {
   if (cache.has(id)) return cache.get(id) as never;
   const fail = (msg: string): never => { throw new Error(`[${id}] ${msg}`); };
-  const meta = MapMeta.parse(read(`${id}/map.yaml`));
-  const hm = JSON.parse(fs.readFileSync(path.join(DATA, id, 'hitmaps.json'), 'utf8'));
+  const def = unitDef(id);
+  const meta = MapMeta.parse({ id, name: def.location.name, mission: def.mission, region: def.location.region, xpPerLevel: def.location.xpPerLevel,
+    maxLevel: def.location.maxLevel, ...(def.wiki !== undefined ? { wiki: def.wiki } : {}), mastery: def.mastery });
+  const dir = def.dir;
+  const hm = readJson(`${dir}/imported/hitmaps.json`);
+  // Pictures of people and disguises found by scripts/import-people-images.mjs: { entityId: file }.
+  const peopleImages: Record<string, string> = exists(`${dir}/imported/people-images.json`) ? readJson(`${dir}/imported/people-images.json`) : {};
 
   const entities = new Map<string, Entity>();
   for (const e of hm.entities) entities.set(e.id, { locations: [], ...EntityIn.parse(e) } as Entity);
   const pins: [string, string][] = [];
-  for (const raw of read(`${id}/entities.yaml`)) {
+  for (const raw of read(`${dir}/entities.yaml`)) {
     const e = EntityIn.parse(raw);
     const prev = entities.get(e.id);
     const { pin, ...rest } = e;
@@ -157,7 +175,7 @@ export function loadMap(id: string) {
     const src = entities.get(pin) ?? fail(`entity ${eid}: pin ${pin} does not exist`);
     entities.get(eid)!.locations = src.locations;
   }
-  const challenges = z.array(ChallengeIn).parse(read(`${id}/challenges.yaml`));
+  const challenges = z.array(ChallengeIn).parse(read(`${dir}/challenges.yaml`));
   for (const c of challenges) {
     if (c.reward && !entities.has(c.reward)) fail(`challenge ${c.id}: reward ${c.reward} does not exist`);
     entities.set(`challenge/${c.id}`, {
@@ -168,16 +186,26 @@ export function loadMap(id: string) {
   for (const e of entities.values()) {
     if (!TYPES[e.type]) fail(`entity ${e.id}: unknown type ${e.type}`);
     if (!e.image && e.wiki && wikiImages[e.wiki]) e.image = wikiImages[e.wiki];
-    if (!e.image && peopleImages[id]?.[e.id]) e.image = peopleImages[id][e.id];
+    if (!e.image && peopleImages[e.id]) e.image = peopleImages[e.id];
   }
   for (const m of meta.mastery) if (!entities.has(m.ref)) fail(`mastery ${m.level}: ${m.ref} does not exist`);
 
-  const route = Route.parse(read(`${id}/route.yaml`));
+  const route = Route.parse(read(`${dir}/guide.yaml`));
   const state: { masteryLevel: number; xpToNextLevel: number; done: string[]; progress?: Record<string, string> } =
     player.maps?.[id] ?? { masteryLevel: 1, xpToNextLevel: meta.xpPerLevel, done: [] };
   const cById = new Map(challenges.map((c) => [c.id, c]));
-  for (const d of state.done) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d}`);
-  for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d} in progress`);
+  // A requirement as the pages show it, with whether the baked-in profile meets it. `level`: the mastery that unlocks it.
+  const reqView = (q: Req, where: string) => {
+    const masteryOf = (ref: string) => meta.mastery.find((m) => m.ref === ref)?.level;
+    if ('mastery' in q) return { kind: 'mastery', name: `Mastery ${q.mastery}`, level: q.mastery, met: state.masteryLevel >= q.mastery };
+    const id = 'item' in q ? q.item : 'start' in q ? q.start : q.disguise;
+    const e = entities.get(id) ?? fail(`${where}: ${id} does not exist`);
+    if ('item' in q) return { kind: 'item', id, name: e.name, met: owned.has(e.name.toLowerCase()) };
+    const level = masteryOf(id);
+    return { kind: 'start' in q ? 'start' : 'disguise', id, name: e.name, ...(level ? { level } : {}), met: !level || state.masteryLevel >= level };
+  };
+  for (const d of state.done) if (!cById.has(d)) fail(`profile ${PROFILE}: unknown challenge ${d}`);
+  for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`profile ${PROFILE}: unknown challenge ${d} in progress`);
 
   // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
   for (const run of route.runs) {
@@ -215,25 +243,39 @@ export function loadMap(id: string) {
     return { eid, p: [...e.locations].sort((a, b) => d(a) - d(b))[0] };
   };
   const savePoint = new Map<string, Point | undefined>();
+  // Loadout gear the profile does not own, per run (only when the profile does not check loadouts).
+  const missingGear = new Map<string, string[]>();
   const legs = new Map<string, ResolvedLeg[]>();
   for (const run of route.runs) {
-    if (inventory) {
-      // A disguise that comes with the starting location is not something he has to own.
+    {
+      // A disguise that comes with the starting location is not something the player has to own.
       const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', /^Start disguise/.test(run.loadout.suit) ? '' : run.loadout.suit];
+      const lacks: string[] = [];
       for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {
         const e = entities.get(ref) ?? fail(`${run.id} loadout: ${ref} does not exist`);
-        if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) fail(`${run.id} loadout: "${e.name}" is not in inventory.yaml`);
+        if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) {
+          if (profile.checkLoadouts) fail(`${run.id} loadout: "${e.name}" is not in the inventory of profile ${PROFILE}`);
+          lacks.push(e.id);
+        }
       }
+      if (lacks.length) missingGear.set(run.id, [...new Set(lacks)]);
     }
     let prev: Point | undefined;
     let quick = 0;
-    let now: Record<string, string> = { ...run.status };
+    if (run.ruleset !== undefined && run.ruleset !== 'none' && !GAME.rulesets[run.ruleset]) fail(`${run.id}: unknown ruleset "${run.ruleset}" (one of ${Object.keys(GAME.rulesets).join(', ')}, or none)`);
+    for (const q of run.requires ?? []) reqView(q, `${run.id} requires`);
+    const levelAt = new Map((run.levels ?? []).map((L) => [L.from, L]));
+    for (const L of run.levels ?? []) if (!run.legs.some((l) => l.id === L.from)) fail(`${run.id}: level ${L.level} starts at unknown step ${L.from}`);
+    let level: number | undefined, levelStatus: Record<string, CondVal> = {};
+    let now: Record<string, CondVal> = { ...run.status };
     const out: ResolvedLeg[] = [];
     // A leg that only makes a save is not a step of its own. It is folded into the next real step, which then
     // shows "save first" as a divider. The save still remembers where it was made.
     let pending: { id: string; text: string; at?: string } | null = null;
     run.legs.forEach((raw) => {
       const where = `${run.id}/${raw.id}`;
+      const L = levelAt.get(raw.id);
+      if (L) { level = L.level; levelStatus = { ...levelStatus, ...(L.status ?? {}) }; }
       if (raw.save && !raw.earns.length && !raw.aim && !raw.load) {
         if (pending) fail(`${where}: two saves in a row with no step between them`);
         if (raw.status) fail(`${where}: put status on a real step, not on a save`);
@@ -249,8 +291,15 @@ export function loadMap(id: string) {
       }
       for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
       for (const src of leg.sources) if (!sources[src]) fail(`${where}: unknown source ${src}`);
-      now = { ...now, ...(leg.status ?? {}) };
+      now = { ...now, ...levelStatus, ...(leg.status ?? {}) };
+      levelStatus = {};
+      for (const q of leg.requires ?? []) reqView(q, `${where} requires`);
+      for (const v of leg.variants ?? []) {
+        for (const q of v.requires) reqView(q, `${where} variant requires`);
+        for (const x of v.replaces) if (!run.legs.some((l) => l.id === x)) fail(`${where}: variant replaces unknown step ${x}`);
+      }
       const r: ResolvedLeg = { ...leg, now, key: `${run.id}-${leg.id}`, n: out.length + 1, saveText: fold?.text };
+      if (level !== undefined) r.level = level;
       if (leg.quicksave) r.quickSlot = QUICK_SLOTS[quick++ % QUICK_SLOTS.length];
       if (leg.load) {
         const sv = entities.get(`save/${leg.load}`)?.save ?? fail(`${where}: loads unknown save ${leg.load}`);
@@ -277,11 +326,18 @@ export function loadMap(id: string) {
       out.push(r);
     });
     if (pending) fail(`${run.id}: the last leg is a save with no step after it`);
+    // Keep-alive lists: a line ends at the step named by its `until`.
+    out.forEach((r, i) => {
+      const a = r.now.alive;
+      if (!Array.isArray(a)) return;
+      for (const x of a) if (x.until && !out.some((o) => o.id === x.until)) fail(`${run.id}/${r.id}: keep alive until unknown step ${x.until}`);
+      r.now = { ...r.now, alive: a.filter((x) => !x.until || out.findIndex((o) => o.id === x.until) > i) };
+    });
     legs.set(run.id, out);
   }
 
   const result = {
-    id, meta, entities, challenges, route, legs, state, asOf: player.asOf as string,
+    id, dir, meta, entities, challenges, route, legs, state, asOf: player.asOf, missingGear, reqView,
     floors: hm.floors as number[], startFloor: hm.startFloor as number, tileType: hm.tileType as string,
     bounds: hm.bounds, hitmapsUrl: hm.source as string,
     // Some units have no floor plan (HITMAPS offers the Sniper Assassin maps only as tiles): no map is drawn for them.
@@ -331,6 +387,12 @@ export function unlinked(map: GuideMap, text: string) {
   return hits;
 }
 
+/** The guide texts inside a condition value ("ok", "no" and "none" carry none). */
+export function condTexts(v: CondVal): string[] {
+  if (typeof v === 'string') return ['ok', 'no', 'none'].includes(v) ? [] : [v];
+  if (Array.isArray(v)) return v.map((x) => x.who);
+  return v.say ? [v.say] : [];
+}
 /** All text blocks of a route, for linting and for collecting the refs a page uses. */
 export function routeTexts(map: GuideMap) {
   const out: { where: string; text: string }[] = [{ where: 'intro', text: map.route.intro }];
@@ -342,8 +404,15 @@ export function routeTexts(map: GuideMap) {
     if (run.loadout.smuggle) out.push({ where: `${run.id}/loadout`, text: run.loadout.smuggle });
     out.push({ where: `${run.id}/loadout suit`, text: run.loadout.suit });
     run.loadout.notes.forEach((n, i) => out.push({ where: `${run.id}/loadout note ${i + 1}`, text: n }));
-    for (const [k, v] of Object.entries(run.status)) if (!['ok', 'no', 'none'].includes(v)) out.push({ where: `${run.id}/status ${k}`, text: v });
-    for (const s of run.legs) for (const [k, v] of Object.entries(s.status ?? {})) if (!['ok', 'no', 'none'].includes(v)) out.push({ where: `${run.id}/${s.id}/status ${k}`, text: v });
+    const status = (st: Record<string, CondVal> | undefined, where: string) => {
+      for (const [k, v] of Object.entries(st ?? {})) for (const t of condTexts(v)) out.push({ where: `${where}status ${k}`, text: t });
+    };
+    status(run.status, `${run.id}/`);
+    for (const L of run.levels ?? []) status(L.status, `${run.id}/level ${L.level} `);
+    for (const s of run.legs) status(s.status, `${run.id}/${s.id}/`);
+    for (const s of run.legs) (s.variants ?? []).forEach((v, i) => {
+      for (const k of ['do', 'text', 'note'] as const) if (v[k]) out.push({ where: `${run.id}/${s.id}/variant ${i + 1} ${k}`, text: v[k]! });
+    });
     for (const s of run.legs) for (const k of ['text', 'note', 'unverified'] as const) {
       if (s[k]) out.push({ where: `${run.id}/${s.id}/${k}`, text: s[k]! });
     }
@@ -353,7 +422,7 @@ export function routeTexts(map: GuideMap) {
 /** Every entity a leg touches: its destination, its aim, the saves it makes or loads, and the refs in its text. */
 export function legRefs(leg: ResolvedLeg) {
   return [...new Set([leg.atId, leg.aimId, ...leg.marks.map((k) => k.split('#')[0]), leg.save && `save/${leg.save}`, leg.load && `save/${leg.load}`,
-    ...refsIn([leg.text, leg.note, leg.unverified].join(' '))].filter(Boolean) as string[])];
+    ...refsIn([leg.text, leg.note, leg.unverified, ...(leg.variants ?? []).flatMap((v) => [v.do, v.text, v.note])].join(' '))].filter(Boolean) as string[])];
 }
 export const legTitle = (map: GuideMap, key: string) => {
   for (const run of map.route.runs) for (const l of map.legs.get(run.id)!) if (l.key === key) return `${run.title.split(':')[0]}, step ${l.n}: ${l.do}`;
@@ -396,7 +465,7 @@ const AchievementIn = z.object({
   where: z.array(z.object({ map: z.string(), challenge: z.string().optional(), run: z.string().optional() }).strict()),
 }).strict();
 export function loadAchievements() {
-  const raw = read('achievements.yaml');
+  const raw = read('game/achievements.yaml');
   const have = new Set(mapIds());
   const list = z.array(AchievementIn).parse(raw.achievements).map((a) => ({
     ...a,
