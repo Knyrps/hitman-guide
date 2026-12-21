@@ -222,8 +222,9 @@ runs:
         at: area/the-data-core
         do: "Branch B: Bolt fired, Royce pushed into the coolant"
         earns: [cooling-down]
-        text: "Fire only [[npc/jeremy-bolt]] at the [[object/terminal]]: he argues with [[target/imogen-royce|Royce]]'s bodyguard, who then does not follow her. Back into the ventilation shaft, keep right, then right and twice left, open the grate on the left, cross the narrow passage and go through the next grate into the [[area/the-data-core]] room. Crouch and wait: [[target/imogen-royce|Royce]] walks to the [[object/terminal|terminal]] and then leans on a railing over the coolant. When [[npc/alicia-reynolds]] (at her computer on the left) looks away, step up behind [[target/imogen-royce|Royce]] and push her over the railing: [[challenge/cooling-down]]."
+        text: "Fire only [[npc/jeremy-bolt]] at the [[object/terminal]]: he argues with [[target/imogen-royce|Royce]]'s bodyguard, who then does not follow her. Go into the vent in [[area/royces-office]]: it only leads straight down into the [[area/core-control-room]]. From there go into the [[area/the-data-core]] room. Crouch and wait: [[target/imogen-royce|Royce]] walks to the [[object/terminal|terminal]] and then leans on a railing over the coolant. When [[npc/alicia-reynolds]] (at her computer on the left) looks away, step up behind [[target/imogen-royce|Royce]] and push her over the railing: [[challenge/cooling-down]]."
         note: "Game data: a push kill, after which the level reports her in the water. The push does not count as drowning for [[challenge/hold-my-hair]]."
+        unverified: "The shaft route the written guide gives (keep right, then right and twice left, two grates) does not exist: he found on 2026-12-21 that the vent in the office only drops into the [[area/core-control-room]]. How to get from there to the railing unseen is not written down by any source; that room has a Tier 3 door (HITMAPS), which your dongle opens. If you cannot reach the railing in time, load the save and try the other side of the core."
         sources: [chongqing-gp-royce, chongqing-wiki-cooling-down, chongqing-ppx-all, chongqing-peacock]
       - id: load-c
         load: s2-office
@@ -276,16 +277,18 @@ runs:
     loadout:
       start: start/the-block
       suit: "Start disguise: [[disguise/block-guard]]"
-      pistol: item/fiber-wire
-      gear: [item/ica-pen-syringe-emetic, item/lethal-pills]
-      smuggle: null
+      pistol: item/ica19-silverballer
+      gear: [item/fiber-wire, item/lethal-pills]
+      smuggle: "[[item/ica-pen-syringe-emetic]] at the [[pickup/corridor]] agency pickup (mastery 6)"
       notes:
         - "The start puts you inside the Block in the [[disguise/block-guard]] outfit (mastery 13), free to walk the whole building (gamepressure)."
-        - "The fiber wire in the concealed-weapon slot is for branch C: [[challenge/stick-it-to-the-man]] needs a kill, a choke is only a knock-out (game data)."
+        - "The fiber wire is gear and takes a gear slot (the game does not offer it as a concealed weapon). It is for the quiet kills and for branch C: [[challenge/stick-it-to-the-man]] needs a kill, a choke is only a knock-out (game data)."
+        - "With the wire and the pills in the two gear slots, the pen syringe travels as the smuggled item: it waits at the [[pickup/corridor]] pickup inside the Block (HITMAPS: level 3, the level you start on). Take it before anything else."
         - "The pen syringe is your own emetic (Chongqing mastery 5); PowerPyx's [[challenge/hold-my-hair]] uses it. The lethal pills poison the chamber's ventilation (gamepressure)."
     saves:
       - { id: s3-hush, name: HUSH, kind: hard, captures: "On level 5 near the [[area/therapy-room]] in the [[disguise/block-guard]] outfit, the [[item/fuse-cell|fuse cell]] in the chamber, the four feats done, every knocked-out person hidden, [[target/hush]] alive on his rounds, nobody alerted." }
     legs:
+      - { id: pen, at: pickup/corridor, do: "The pen syringe from the Corridor pickup", text: "Before anything else take your [[item/ica-pen-syringe-emetic]] from the [[pickup/corridor]] agency pickup on this level of the Block. Branch B needs it.", sources: [chongqing-hitmaps] }
       - id: hammer
         at: "item/hammer#3"
         do: "The hammer: five Block guards knocked out"

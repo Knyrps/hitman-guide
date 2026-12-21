@@ -274,6 +274,10 @@ export function loadMap(id: string) {
   for (const run of route.runs) {
     {
       // A disguise that comes with the starting location is not something the player has to own.
+      // The concealed-weapon slot takes a firearm. Fiber wire, poisons, tools and the like are gear and take a gear slot.
+      { const pe = entities.get(run.loadout.pistol.match(/[a-z]+\/[a-z0-9-]+/)?.[0] ?? '');
+        const cap = pe && Object.entries(GEAR).find(([k, g]) => !/pistol/.test(k) && Object.keys(g.items).some((n) => n.toLowerCase() === pe.name.toLowerCase()));
+        if (cap) fail(`${run.id} loadout: ${pe!.name} is gear (${cap[1].label}) and cannot go in the concealed-weapon slot`); }
       const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', run.loadout.inCase ?? '', /^Start disguise/.test(run.loadout.suit) ? '' : run.loadout.suit];
       const lacks: string[] = [];
       for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {

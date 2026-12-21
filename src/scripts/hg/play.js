@@ -44,16 +44,15 @@ import { prune } from '../../lib/prune.mjs';
   const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   const GRID = 16;
   function gridSpot(box, w, h, keep, own) {
-    const centre = (q) => [(q.left + q.right) / 2, (q.top + q.bottom) / 2];
-    const ref = own.length ? own : keep.filter((k) => k.important).slice(0, 1);
     let best = null;
     for (let y = box.top + 8; y + h <= box.bottom - 8 + 0.5; y += GRID) {
       for (let x = box.left + 8; x + w <= box.right - 8 + 0.5; x += GRID) {
         const c = { left: x, top: y, right: x + w, bottom: y + h };
         if (keep.some((k) => hit(c, k))) continue;
-        const [cx, cy] = centre(c);
-        const dist = ref.length ? Math.min(...ref.map((k) => { const [px, py] = centre(k); return Math.hypot(px - cx, py - cy); })) : -Math.hypot(x - box.left, y - box.top);
-        if (!best || dist > best.dist) best = { left: x, top: y, dist };
+        // The free spot nearest the bottom left corner of the map: right beside the step text the link is in, so the eye
+        // does not have to cross the screen. Pins and controls there push the card to the right or up.
+        const dist = Math.hypot(x - box.left, (y + h) - box.bottom);
+        if (!best || dist < best.dist) best = { left: x, top: y, dist };
       }
     }
     return best;
@@ -1075,18 +1074,30 @@ import { prune } from '../../lib/prune.mjs';
   const rq = new URLSearchParams(location.search).get('remote');
   if (rq === '1' || rq === '0') store.setPref('remote', { ...HG.remote(), on: rq === '1' });
   let remoteEs = null;
-  // Only the tab that is on screen listens: a guide tab in the background (another tab selected, window minimised)
-  // closes its connection, so one key press never moves two tabs and the helper's count is the truth.
+  // One guide tab answers the remote: the one that was on screen or focused last. It keeps answering while the game
+  // has the focus, even if the browser then reports the tab as hidden. Another guide tab takes over the moment it
+  // is shown or focused. The connection is watched: if the helper goes quiet or the browser drops it, it is rebuilt.
+  const tabId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const OWNER = 'hg:remote-owner';
+  const claim = () => { try { localStorage.setItem(OWNER, tabId); } catch {} remoteConnect(); };
+  let lastPing = 0;
   const remoteConnect = () => {
-    remoteEs?.close(); remoteEs = null;
-    const r = HG.remote(); if (!r.on || document.visibilityState !== 'visible') return;
+    remoteEs?.close(); remoteEs = null; lastPing = 0;
+    const r = HG.remote(); if (!r.on || localStorage.getItem(OWNER) !== tabId) return;
     const keys = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't', skip: 's' };
     remoteEs = new EventSource(`http://127.0.0.1:${r.port}/events`);
     remoteEs.onmessage = (e) => { if (keys[e.data]) document.dispatchEvent(new KeyboardEvent('keydown', { key: keys[e.data], bubbles: true })); };
+    remoteEs.addEventListener('ping', () => { lastPing = Date.now(); });
   };
-  remoteConnect();
+  if (document.visibilityState === 'visible' || !localStorage.getItem(OWNER)) claim(); else remoteConnect();
   window.addEventListener('hg:remote', remoteConnect);
-  document.addEventListener('visibilitychange', remoteConnect);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') claim(); });
+  window.addEventListener('focus', claim);
+  window.addEventListener('storage', (e) => { if (e.key === OWNER && e.newValue !== tabId) remoteConnect(); });
+  setInterval(() => {
+    const r = HG.remote(); if (!r.on || localStorage.getItem(OWNER) !== tabId) return;
+    if (!remoteEs || remoteEs.readyState === 2 || (lastPing && Date.now() - lastPing > 12000)) remoteConnect();
+  }, 4000);
   document.addEventListener('keydown', (e) => {
     if (HG.typing(e) || HG.modalOpen() || HG.dropOpen()) return;
     const k = e.key, r = run();
