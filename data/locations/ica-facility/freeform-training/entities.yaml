@@ -1,11 +1,31 @@
-# ICA Facility, "Freeform Training" (the yacht set). Areas, items, exits and the start come from HITMAPS (game slug hitman,
-# location ica-facility, mission freeform-training). This file adds the target, the fixed loadout and the suit that the one
-# open challenge unlocks. "Guided Training" and "Arrival" are the scripted first visit and have no challenges of their own.
+# ICA Facility, "Freeform Training" (the yacht set). Areas, items, exits, the start and most outfits come from HITMAPS (game
+# slug hitman, location ica-facility, mission freeform-training). This file adds the people, the two outfits HITMAPS does not
+# pin, the fixed loadout and the suit the speedrun unlocks. "Guided Training" and "Arrival" are the scripted first visit and
+# have no challenges of their own. People who move get no pin; the text says where to look.
 - { id: target/kalvin-ritter, type: target, name: Kalvin Ritter, wiki: Kalvin Ritter, aliases: [Ritter],
     locations: [{ floor: 2, x: 92.59, y: -100.46 }],
-    summary: "The only target. Starts on the south side of deck 2 with his bodyguard, fiddling with his phone. He does not move until you set foot on deck 1 or come close to its stairs, or until two minutes have passed; then he walks down to the bar on deck 1 to instruct the bartender, and back up." }
+    summary: "The only target. Starts on the south side of deck 2 with his bodyguard, fiddling with his phone (the pin, which is also where his glass of wine stands). He does not move until you set foot on deck 1 or come close to its stairs, or until two minutes have passed; then he walks down to the bar on deck 1 to instruct the bartender and waits on the south balcony of deck 2 for his visitor. After the meeting in his office he goes back and forth between that balcony, where he drinks, and his computer. He sees through the Yacht Crew outfit." }
+- { id: npc/terry-norfolk, type: npc, name: Terry Norfolk, wiki: Terry Norfolk, aliases: [Norfolk],
+    summary: "Ritter's visitor. At the start he stands on his phone by his car near the foot of the gangway, close to two guards (HITMAPS marks the spot). Later he boards, drinks a glass of red wine at the bar on deck 1 and meets Ritter in his office. His clothes let you take his place at the meeting." }
+- { id: npc/yacht-guard-generator, type: npc, name: Guard at the generator, pin: object/generator,
+    summary: "The Yacht Security guard who stands in the room with the generator behind the east gate. He comes over when the generator is switched off. A closet for his body stands in the same room." }
+- { id: disguise/terry-norfolk, type: disguise, name: Terry Norfolk outfit, wiki: Terry Norfolk (outfit),
+    summary: "Norfolk's own clothes. Every deck but Deck 00 is open to you; Ritter takes you to his office when you talk to him." }
+- { id: disguise/yacht-security, type: disguise, name: Yacht Security, wiki: Yacht Security (outfit),
+    summary: "The guards' uniform. Open to every deck; a few guards see through it, among them one of the two at the foot of the gangway." }
+- { id: disguise/yacht-crew, summary: "A loose one lies in the far corner of a cabin on Deck 00; putting it on there pays Join the Crew. Open to every deck and lets you touch drinks, but Ritter and two guards (one at the foot of the ramp, one on Deck 00) see through it." }
 - { id: exit/car, summary: "The red car on the dock, a few steps south of the start. An exit is a large button here." }
+- { id: exit/helicopter, summary: "On the roof (deck 3)." }
+- { id: object/generator, summary: "Behind the locked gate on the east side of the dock, through the northern entrance, on your right. Switching it off is suspicious in any outfit and brings the guard of that room over." }
+- { id: object/life-raft, summary: "Two on the roof. The one above the south balcony (location 1) hangs over the spot where Ritter drinks his wine; break its mounting with a crowbar to drop it on him." }
+- { id: object/glass-of-red-wine, summary: "Location 1, on deck 2, is Ritter's: on the table nearest the bar of the south balcony, not on the counter. Location 0, on deck 1, is the one Norfolk drinks. Touching them is suspicious unless you wear the Yacht Crew uniform." }
+- { id: item/coin, summary: "Not in the loadout. Two lie on the crate at the start (the wiki says three), three more on deck 1." }
+- { id: item/lockpick, summary: "On the crate at the start. Opens the gate in the fence on the east side of the dock." }
+- { id: item/ica-remote-explosive, summary: "On the crate at the start. Place it, walk away, set it off." }
+- { id: item/crowbar, summary: "Three on the map; the one on the Bridge on the roof is next to the life rafts." }
+- { id: item/emetic-rat-poison, summary: "In the big storage room on Deck 00, next to the cabin with the loose crew uniform. Picking it up pays Store Securely." }
 - { id: item/ica19, type: item, name: ICA19, wiki: ICA19, summary: "The silenced pistol of the fixed loadout." }
-- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Part of the fixed loadout. Not used." }
+- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Part of the fixed loadout." }
 - { id: unlock/tactical-turtleneck-with-gloves, type: unlock, name: Tactical Turtleneck with Gloves, wiki: Tactical Turtleneck with Gloves,
     summary: "A suit: black turtleneck, cargo pants and gloves. Reward of Initiate's First Speedrun, added to the game on 25 February 2026." }
+- { id: item/bartoli-75s, type: item, name: Bartoli 75S, wiki: Bartoli 75S, summary: "The pistol the yacht guards carry. The guard at the generator drops it when you subdue him; the wiki lays it in the path of the guard on the roof to pay Something Out of Place." }

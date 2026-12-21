@@ -5,7 +5,7 @@
 # ("Knight's bathroom", "the pipe"), gamepressure ("western gatehouse", "generator") and ludo.guide ("War Room Restroom",
 # "West Stairway", "Recreation Room", "East Path").
 # The loadout of this mission is fixed by the game data: ICA19, Fiber Wire and five coins (Freeform Training: ICA19 and
-# Fiber Wire only). Nothing from his inventory can be brought, and there is one start and one exit.
+# Fiber Wire only). No owned gear can be brought, and there is one start and one exit.
 
 - { id: target/jasper-knight, type: target, name: Jasper Knight, wiki: Jasper Knight, aliases: [Knight], pin: object/chess-game,
     summary: "The only target. Stays on the upper floor with one soldier as escort: mostly in the War Room at his chessboard (the pin) and papers, now and then out to the railing above the jet to smoke, and into the Office when slides are shown. He drinks vodka only with the KGB officer and only once his chess puzzle is solved." }
@@ -14,7 +14,7 @@
 - { id: npc/moses-butusov, type: npc, name: Moses Butusov, aliases: [Butusov],
     summary: "The soldier who escorts Knight everywhere. Stands in the War Room with his back to the windows. Knight sends him to look when something makes a noise in the restroom. Second target of the escalation from level 3." }
 - { id: npc/checkpoint-guard, type: npc, name: Checkpoint guard, pin: object/transistor-radio,
-    summary: "The single airfield security guard at the western gatehouse, just inside the fence (the pin is the radio in his booth). A soldier walks up to him from time to time. The classic source of the Airfield Security uniform; a container for his body stands beside the booth." }
+    summary: "The single airfield security guard at the western gatehouse, just inside the fence (pinned to the transistor radio HITMAPS shows a little west of the fence gap; no source says the radio stands in his booth). A soldier walks up to him from time to time. The classic source of the Airfield Security uniform; a container for his body stands beside the booth." }
 - { id: npc/generator-soldier, type: npc, name: Soldier at the generator, pin: object/floodlights,
     summary: "The soldier who comes to the floodlight switch (the pin) to switch the generator back on in the narrow yard on the east side. The classic source of the Soviet Soldier uniform and of a rifle." }
 - { id: npc/pipe-sentry, type: npc, name: Sentry under the War Room,
@@ -26,7 +26,7 @@
     summary: "The black uniform. Good for the grounds and the ground floor only; guards at the southern main entrance see through it. Needed for one pistol kill." }
 - { id: disguise/kgb-officer, type: disguise, name: KGB Officer, wiki: KGB Officer (outfit),
     summary: "Worn by Cilas Netzke alone. Access to the whole map and nobody sees through it. Needed to lead Knight to the Radio Room. The challenge text calls it the KGB Colonel." }
-- { id: disguise/airplane-mechanic, summary: "Lies on a bench in the Locker Room, where two security guards talk. Ground floor and upper floor, but not the Radio Room or the roofs; the other mechanics see through it. He has worn it before." }
+- { id: disguise/airplane-mechanic, summary: "Lies on a bench in the north-west corner of the Locker Room, where two security guards talk. Ground floor and upper floor, but not the Radio Room or the roofs; the other mechanics see through it. The only outfit that can lead Knight to the jet." }
 
 - { id: poi/west-fence-gap, type: poi, name: fence gap west of the start, locations: [{ floor: 0, x: 86.44, y: -107.55 }],
     summary: "Left of the start the fence has no barbed wire and can be vaulted. Two mechanics talk on the other side and then walk into the hangar." }
@@ -62,6 +62,10 @@
 - { id: object/overhead-projector, summary: "In the Office on the upper floor. Takes the projector slides; Netzke then fetches Knight to look at them." }
 - { id: object/serving-tray, summary: "On the desk in the War Room. The vodka bottle goes here." }
 - { id: object/chess-game, summary: "Knight's board in the War Room. One prompt moves the queen and solves his puzzle. Suspicious unless you wear the Soviet Soldier or KGB Officer uniform." }
+- { id: object/ejection-seat, summary: "Behind the jet in the Jet Hangar. Switching it on needs a wrench (two lie on a box beside the jet) and is suspicious unless you wear the Airplane Mechanic uniform. Switching it on pays the story Safety First." }
+- { id: object/initiate-safety-procedures, summary: "The clipboard at the jet. With Knight following you as a mechanic and the seat switched on, going through the procedures fires the seat: Mechanical Solutions and Flying Colors." }
+- { id: intel/fighter-jet-safety-protocol, summary: "The safety protocol on the clipboard at the jet. Reading it pays Fast and Low." }
+- { id: item/wrench, summary: "Four on the map; the two on a box beside the jet are the ones for the ejector seat." }
 - { id: object/vodka-glass, summary: "Two glasses on the tray. Location 1, the left one, is Knight's; location 0 is Netzke's. Poisoning is suspicious in any outfit." }
 - { id: object/spotlight, summary: "Many hang in the hangar. Only the two in the roof beams have a mounting to break, which needs a crowbar; the leftmost of them hangs above the railing where Knight smokes." }
 - { id: item/hammer, summary: "Six on the map. The one for the suit-only run lies on a small crate left of the start, before the fence." }
@@ -74,6 +78,8 @@
 - { id: item/ica19, type: item, name: ICA19, wiki: ICA19, summary: "The silenced pistol of the fixed loadout." }
 - { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Part of the fixed loadout." }
 - { id: item/shashka-a33, type: item, name: Shashka A33, wiki: Shashka A33, summary: "The assault rifle the soldiers carry. Not silenced." }
-- { id: unlock/lockpick, type: unlock, name: Lockpick, wiki: Lockpick (Tool), summary: "The plain lockpick. Reward for all four mission stories of the ICA Facility. His inventory holds the Classic, Mk II and Mk III versions, not this one." }
+- { id: unlock/lockpick, type: unlock, name: Lockpick, wiki: Lockpick (Tool), summary: "The plain lockpick, the first loadout tool a new player can earn. Reward for all four mission stories of the ICA Facility. It cannot be brought here (the loadout is fixed); it opens locked doors on every later map." }
+- { id: unlock/tactical-turtleneck, type: unlock, name: Tactical Turtleneck, wiki: Tactical Turtleneck, summary: "The training outfit as a suit for other maps: reward for completing The Final Test." }
+- { id: unlock/lethal-pills, type: unlock, name: Lethal Pills, wiki: Lethal Pills, summary: "Reward for Silent Assassin, Suit Only ×5 (counts across all maps)." }
 - { id: unlock/ica19-classicballer, type: unlock, name: ICA19 Classicballer, wiki: ICA19 Classicballer, summary: "Reward for Silent Assassin, Suit Only on 12 missions." }
 - { id: unlock/classic-all-black-suit, type: unlock, name: Classic All-Black Suit, wiki: Classic All-Black Suit, summary: "Reward for Silent Assassin, Suit Only on 17 missions." }

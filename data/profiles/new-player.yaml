@@ -5,11 +5,23 @@ asOf: 2026-12-21
 # Loadouts may name gear this profile does not own; the run is then marked with what is missing instead of failing the build.
 checkLoadouts: false
 inventory:
-  # The loadout a new profile has before any unlock (unverified: from memory of the game, not from a source; correct it
-  # from a fresh profile's Career > Inventory screen).
-  suits: [47's Signature Suit]
-  pistols: [ICA19 Silverballer]
+  # The gear a new profile has before any unlock. Settled 2026-12-21 from the game data as kept by the Peacock project
+  # (static/allunlockables.json, package PACKAGE_STARTING_PACKAGE, the package every new profile receives):
+  # TOKEN_FIBERWIRE, PROP_TOOL_COIN, FIREARMS_HERO_PISTOL_TACTICAL_ICA_19, TOKEN_OUTFIT_HITMANSUIT,
+  # TOKEN_OUTFIT_PARIS_HERO_PARISSUIT, FIREARMS_SC_HERO_SNIPER_HM and four emotes. Names as shown in the game, each from the
+  # Hitman wiki: ICA19, Coin and 47's Signature Suit ("immediately available to all players"); Fiber Wire; the Paris suit
+  # is the "Tuxedo" (wiki: "used as the default outfit in Paris"); the rifle is the Sniper Assassin version of the Sieger
+  # 300 Ghost (wiki: "the default sniper rifle for Agent 47 during The Last Yardbird"). The ICA19 Silverballer is NOT
+  # a default: it is the reward of Paris mastery level 11.
+  # Not checked against a fresh profile's Career > Inventory screen. Peacock also offers each location's own default suit on
+  # that location only (components/utils.ts, defaultSuits; on the ICA Facility the training gear); that is not an inventory
+  # item and is not listed.
+  suits: [47's Signature Suit, Tuxedo]
+  pistols: [ICA19]
   melee: [Fiber Wire]
   distractions: [Coin]
+  # Usable only in the Sniper Assassin mission The Last Yardbird. Named with its mode on purpose, so that it does not count
+  # as a sniper rifle for the loadouts of ordinary missions (the main-game Sieger 300 Ghost is an escalation reward).
+  sniperAssassinOnly: ["Sieger 300 Ghost (Sniper Assassin, The Last Yardbird)"]
 # Per mission: masteryLevel, xpToNextLevel, done, progress. A mission not listed starts at mastery 1 with nothing done.
 maps: {}

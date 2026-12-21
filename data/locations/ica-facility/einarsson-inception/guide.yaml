@@ -1,0 +1,125 @@
+# Route for the escalation "The Einarsson Inception" (ICA Facility, on the yacht of Freeform Training), written on 2026-12-21
+# as a from-zero walkthrough. Nobody has played it for this guide.
+# Rules from the contract files of all five levels as kept by the Peacock project (the game's own data, code name Snowdrop):
+# level 1 and on, Evan Holden by the kitchen knife in the Yacht Security uniform, any other death of his fails; level 2 adds
+# Big Brother (recorded on camera: erase or destroy the evidence within 120 seconds); level 3 adds Terry Norfolk, any method,
+# in the Yacht Crew uniform, any other death of his fails; level 4 adds the guard enforcers; level 5 adds a five-minute limit
+# from the end of the intro to the exit. Saving is switched off on every level.
+# Route: levels 1 and 2 from ludo.guide part 43 and the wiki; levels 3 to 5 from the one route ludo.guide part 44 writes for
+# the five-minute level (Norfolk knocked out on the dock first), used from level 3 so that the last level is learned twice.
+# Validation 2026-12-21: Norfolk is lured with coins and dragged into the shack by the start as in the wiki's Freeform
+# walkthrough (not left by the red car); the camera recorder is destroyed at the guard on every level from 2, as the wiki
+# places it there; the wiki's "you don't have a lockpick" is about the fixed loadout, not the crate at the start, so the
+# lockpick on that crate is offered as an unverified alternative only.
+# The escalation's scene differs from the mission's: cameras from level 2, a kitchen knife.
+intro: >-
+  The easier of the location's two escalations, five levels on the yacht of Freeform Training; play it before The Snorrason Ascension on the airfield. It opens once you have finished Guided Training, so it can even come before Freeform Training. It pays no XP and no item (the game data and the wiki agree), so it changes nothing on the hidden mastery track. What it gives is the feat [[challenge/the-einarsson-inception]] and one step on the cross-map escalation tiers of the HITMAN 1 locations (1, 3, 6, 9, 12, 15 completed escalations), which do unlock items. Saving is switched off in the contract, so there is no save anywhere in this plan, and every level has to end at an exit. The loadout is fixed: pistol, [[item/fiber-wire|fiber wire]], five coins; no unlocked gear can be brought, so nothing here depends on what you own. The official game still offers it: a Hitman Forum list of the legacy escalations carried into HITMAN 3 names it.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again."
+  - "[[target/evan-holden]] must die by the [[item/kitchen-knife]] while you wear [[disguise/yacht-security]]. In the contract file any other death of his fails the level."
+  - "From level 3 [[target/terry-norfolk]] must die while you wear [[disguise/yacht-crew]], by any method. Any other death of his fails the level; knocking him out does not."
+  - "Level 2 adds cameras: if one records you, destroy or erase the evidence within two minutes. Level 4 adds: every yacht guard sees through the guard's and the crew's uniform. Level 5 adds: leave within five minutes."
+  - "[[npc/kalvin-ritter|Ritter]] is not a target and is never needed."
+  - "Every level ends at an exit; the feat is awarded when the fifth ends there."
+runs:
+  - id: run-1
+    title: "Escalation 1: The Einarsson Inception"
+    scope: unlocks
+    ruleset: none
+    status:
+      kills: { is: allowed, say: "Other kills fail nothing; the targets only as the level demands" }
+      seen: { is: allowed }
+      bodies: { is: allowed }
+      cameras: { is: allowed }
+      clothes: "[[disguise/yacht-security]] when [[target/evan-holden|Holden]] dies; from level 3 [[disguise/yacht-crew]] when [[target/terry-norfolk|Norfolk]] dies"
+      weapon: "[[item/kitchen-knife]] for [[target/evan-holden|Holden]]"
+      exit: "an exit, on every level"
+    levels:
+      - { level: 1, from: l1-mechanic, status: { alive: [{ who: "[[target/evan-holden|Holden]], until you hold the knife and wear the guard's uniform", until: l1-holden }] } }
+      - { level: 2, from: l2-mechanic, status: { cameras: "If a camera records you, destroy or erase the evidence within two minutes", alive: [{ who: "[[target/evan-holden|Holden]], until you hold the knife and wear the guard's uniform", until: l2-holden }] } }
+      - { level: 3, from: l3-norfolk, status: { cameras: "If a camera records you, destroy or erase the evidence within two minutes", alive: [{ who: "[[target/evan-holden|Holden]], until you hold the knife and wear the guard's uniform", until: l3-holden }, { who: "[[target/terry-norfolk|Norfolk]]: knock him out, never kill him, until you wear the crew uniform", until: l3-terry }] } }
+      - { level: 4, from: l4-all, status: { cameras: "If a camera records you, destroy or erase the evidence within two minutes", alive: [{ who: "[[target/evan-holden|Holden]] and [[target/terry-norfolk|Norfolk]], as on level 3", until: l4-all }] } }
+      - { level: 5, from: l5-all, status: { cameras: "If a camera records you, destroy or erase the evidence within two minutes", exit: "[[exit/car]] within five minutes of the end of the intro", alive: [{ who: "[[target/evan-holden|Holden]] and [[target/terry-norfolk|Norfolk]], as on level 3", until: l5-all }] } }
+    goal: "In by the loading bay as a [[disguise/mechanic|mechanic]], the knife from the [[area/kitchen|kitchen]], the guard's uniform from the man at the [[object/generator|generator]] on Deck 00, and [[target/evan-holden|Holden]] in his corridor. From level 3 [[target/terry-norfolk|Norfolk]] is lured with coins into the shack by the start before he boards, knocked out there and shot there at the end, in the crew uniform from the [[area/kitchen|kitchen]]."
+    rules:
+      - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract."
+      - "Check your outfit before every kill. The wrong uniform at that moment fails the level."
+      - "From level 3 the order is fixed by the outfits: crew uniform first ([[area/kitchen]]), guard's uniform for [[target/evan-holden|Holden]], crew uniform again for [[target/terry-norfolk|Norfolk]]. An outfit you take off stays where you changed; go back for it."
+    loadout:
+      start: start/starting-location
+      suit: "Start disguise: training gear, the outfit the contract starts in"
+      pistol: item/ica19
+      gear: [item/fiber-wire, item/coin]
+      smuggle: null
+      notes:
+        - "Fixed by the contract on every level: pistol, [[item/fiber-wire|fiber wire]] and five coins."
+        - "Picked up on the way: the [[item/kitchen-knife]] and, from level 3, the [[item/hammer]] in the [[area/kitchen]]; on level 3 and later a [[item/crowbar]] by the locked gate."
+    legs:
+      - { id: l1-mechanic, at: disguise/mechanic, do: "Level 1: in by the loading bay as a mechanic", warn: [trespassing, enforcer],
+          text: "Rules of level 1: eliminate [[target/evan-holden]] with the [[item/kitchen-knife]] while wearing [[disguise/yacht-security]]. Go left from the start to the loading bay on the west side of the yacht, climb in through the window to the back area and subdue the [[npc/loading-bay-mechanic|mechanic]] there. Put on [[disguise/mechanic]] and walk in past the other three mechanics; they see through the uniform, so keep your distance.",
+          note: "The wiki: since the loadout has no [[item/lockpick|lockpick]], the only ways onto the yacht are this staff entrance and the gangway, each in a disguise. ludo.guide names the other mechanics as the ones who see through this uniform.",
+          unverified: "This way in is confirmed. Not confirmed is a shorter one: in the mission a [[item/lockpick]] lies on the crate at the start, and HITMAPS marks the two guns on that crate as missing in escalations but not the lockpick. If the escalation's own scene has it too, take it, pick the gate in the fence on the east side of the dock and go straight to the [[object/generator]] on Deck 00, as in the mission; the wiki's advice for level 4 (the staff entrance and the locked gate on the other side) points the same way. Unknown: whether the lockpick is on the crate in this escalation; nobody reports it. If it is not there, play the step as written.",
+          sources: [ica-ludo-43, ica-wiki-einarsson, ica-wiki-join-the-crew, ica-ludo-42, ica-hitmaps-freeform, ica-peacock-einarsson] }
+      - { id: l1-knife, at: area/kitchen, do: "Level 1: the knife from the kitchen",
+          text: "Up the stairs to deck 1 and into the [[area/kitchen]]. Subdue the [[npc/kitchen-crew|crew member]] at the stove from behind, put him into the container behind him and take the [[item/kitchen-knife]].",
+          sources: [ica-ludo-43, ica-wiki-einarsson, ica-wiki-ironic] }
+      - { id: l1-guard, at: object/generator, do: "Level 1: the guard's uniform at the generator", warn: [unseen],
+          text: "Down to Deck 00. The [[npc/yacht-guard-generator|guard]] who stands smoking by the [[object/generator]]: subdue him from behind, put on his [[disguise/yacht-security]] uniform and put him into the closet in the room.",
+          sources: [ica-ludo-43, ica-wiki-einarsson, ica-wiki-over-here] }
+      - { id: l1-holden, do: "Level 1: knife Holden in his corridor",
+          text: "[[target/evan-holden|Holden]] walks from one corridor of Deck 00 to the other. Kill him from behind with the [[item/kitchen-knife]] in the right-hand corridor, or lure him there with a coin: in the left one the mechanics can see the kill or the body. Hide him in a closet.",
+          note: "Hiding him is not required on this level; it only keeps the yacht calm for the walk out.",
+          sources: [ica-wiki-einarsson, ica-ludo-43, ica-peacock-einarsson] }
+      - { id: l1-exit, at: exit/boat, do: "Level 1: leave by the small boat", text: "The [[exit/boat]] is the nearest exit from Deck 00.", sources: [ica-ludo-43, ica-hitmaps-freeform] }
+
+      - { id: l2-mechanic, at: disguise/mechanic, do: "Level 2: in by the loading bay, as before", warn: [trespassing, enforcer],
+          text: "Rules of level 2: as level 1, and extra cameras watch the main entrance, the [[area/garage|garage]], the staff entrance, the pool area and the east stairs to the helipad. If one records you, destroy or erase the evidence within two minutes or the level fails. Same way in as on level 1.",
+          note: "The wiki: once you wear the [[disguise/mechanic]] uniform the cameras are no longer an obstacle.",
+          unverified: "No source says whether the camera at the staff entrance records you in your training gear before you have the [[disguise/mechanic|mechanic's uniform]]. If the screen says you were recorded, the two minutes run from then: go straight to the [[area/kitchen|kitchen]] and on to the [[object/generator|generator]], where the recorder stands, and destroy it before anything else there.",
+          sources: [ica-wiki-einarsson, ica-ludo-43, ica-peacock-einarsson, ica-peacock-gamechangers] }
+      - { id: l2-knife, at: area/kitchen, do: "Level 2: the knife, as before", text: "[[area/kitchen]], [[npc/kitchen-crew|crew member]] into the container, [[item/kitchen-knife]].", sources: [ica-ludo-43] }
+      - { id: l2-guard, at: object/generator, do: "Level 2: guard's uniform, then shoot the recorder", warn: [unseen],
+          text: "At the [[object/generator]] as before: subdue the [[npc/yacht-guard-generator|guard]], take his uniform, closet. The [[object/security-recorder|camera recorder]] of this level stands near him: shoot it with the [[item/ica19]], or erase the footage. Do it whether or not you saw a warning.",
+          sources: [ica-wiki-einarsson, ica-ludo-43, ica-peacock-gamechangers] }
+      - { id: l2-holden, do: "Level 2: Holden, as before", text: "Knife from behind in the right-hand corridor, closet.", sources: [ica-wiki-einarsson, ica-ludo-43] }
+      - { id: l2-exit, at: exit/boat, do: "Level 2: leave by the small boat", text: "As before.", sources: [ica-ludo-43] }
+
+      - { id: l3-norfolk, at: poi/terry-norfolk, do: "Level 3: lure Norfolk into the shack by the start", warn: [unseen],
+          text: "Rules of level 3: as level 2, and also eliminate [[target/terry-norfolk]] by any method while wearing [[disguise/yacht-crew]]. Start with him, before he walks on board. Throw a coin toward the middle of the dock; when he walks over, throw the next one in front of the shack by the start, and pick each coin up again before he reaches it. Once he is beside the shack, lay one more coin under its roof, subdue him from behind there and drag him inside, out of the guards' sight. He stays there, knocked out: he must not die before you wear the crew uniform.",
+          note: "The same lure the wiki describes for Freeform Training, where it drags him into this shack so that nobody finds him; the wiki page of this escalation gives the idea for level 3 (coins, before he boards, a hidden spot). ludo.guide's route for level 5 lures him to the red car instead and leaves him lying there in the open, a few steps from the guards.",
+          unverified: "Unknown: whether a patrol looks into the shack before you come back; no source says. If he is gone when you return, he has woken and boarded: then, dressed as crew, poison his [[object/glass-of-red-wine|glass of red wine]] at the bar on deck 1 with the rat poison from the storage room on Deck 00 (the wiki's way) and kill him where he goes to be sick.",
+          sources: [ica-wiki-freeform-walkthrough, ica-wiki-einarsson, ica-ludo-44-yacht, ica-peacock-einarsson] }
+      - { id: l3-mechanic, at: disguise/mechanic, do: "Level 3: in by the loading bay as a mechanic", warn: [trespassing, enforcer], text: "As on level 2.", sources: [ica-ludo-44-yacht, ica-ludo-43] }
+      - { id: l3-kitchen, at: area/kitchen, do: "Level 3: crew uniform, knife and hammer in the kitchen",
+          text: "Subdue the [[npc/kitchen-crew|crew member]] at the stove, put on his [[disguise/yacht-crew]] uniform and hide him in the container. Take the [[item/kitchen-knife]] and the [[item/hammer]].",
+          sources: [ica-ludo-44-yacht, ica-wiki-einarsson] }
+      - { id: l3-guard, at: object/generator, do: "Level 3: knock out the guard with the hammer", warn: [unseen],
+          text: "Down to the south storage room on Deck 00, keeping away from [[target/evan-holden|Holden]]. Go through its south-west door and round to the [[npc/yacht-guard-generator|guard]] who stands there. Knock him out with the [[item/hammer]], put on his [[disguise/yacht-security]] uniform and hide him. Then destroy the [[object/security-recorder|camera recorder]] that stands near him: shoot it with the [[item/ica19]], or erase the footage. Do it now, as on level 2, whether or not you saw a warning: the two minutes may already be running from the staff entrance.",
+          sources: [ica-ludo-44-yacht, ica-wiki-einarsson, ica-peacock-gamechangers] }
+      - { id: l3-holden, do: "Level 3: Holden",
+          text: "Kill [[target/evan-holden|Holden]] with the [[item/kitchen-knife]] from behind, in the right-hand corridor, as before.",
+          sources: [ica-ludo-44-yacht, ica-wiki-einarsson] }
+      - { id: l3-gate, at: "item/crowbar#0", do: "Level 3: crew uniform on, out by the south-west gate", warn: [noise],
+          text: "Put the [[disguise/yacht-crew]] uniform on again where you left it. Run to the gate at the south-west corner of the yacht, take the [[item/crowbar]] lying near it and break the gate open with it.",
+          note: "A [[item/crowbar|crowbar]] on a lock is loud and draws people near. If the crate at the start gave you a [[item/lockpick]] (see level 1), pick the gate instead: quiet.",
+          unverified: "Only ludo.guide describes breaking this gate open, in a machine-condensed text. HITMAPS backs the place: a locked gate on the dock at the south-west corner of the yacht with a [[item/crowbar|crowbar]] lying right beside it, the same gate the mission opens with the lockpick on its way to the [[object/generator|generator]]. Unknown: whether the crowbar lies there in the escalation's scene too, and whether the gate can be forced from the inside. If it cannot, leave by the loading bay you came in by.",
+          sources: [ica-ludo-44-yacht, ica-hitmaps-freeform, ica-wiki-over-here] }
+      - { id: l3-terry, do: "Level 3: shoot Norfolk in the shack",
+          text: "Run to the shack by the start, where [[target/terry-norfolk|Norfolk]] lies out cold, and shoot him in the head with the [[item/ica19]] inside it, out of the guards' sight. Check first that you wear the crew uniform.",
+          note: "ludo.guide shoots him with the pistol the same way, only by the red car.",
+          sources: [ica-ludo-44-yacht, ica-wiki-freeform-walkthrough, ica-peacock-einarsson] }
+      - { id: l3-exit, at: exit/car, do: "Level 3: leave by the red car", text: "A few steps away.", sources: [ica-ludo-44-yacht] }
+
+      - { id: l4-all, do: "Level 4: the same route, out of every guard's sight", warn: [enforcer],
+          text: "Rules of level 4: as level 3, and every yacht guard sees through both the guard's and the crew's uniform. Play level 3 again step for step, the camera recorder at the guard included. Keep away from the gangway; wear the [[disguise/mechanic]] uniform as long as you can; once you are in the crew's or the guard's uniform, no guard may see you.",
+          note: "The wiki's advice for this level: avoid the main entrance, keep to the staff entrance and the locked gate on the other side, use the [[disguise/mechanic|mechanic's uniform]] only up to the knife and change on Deck 00.",
+          sources: [ica-wiki-einarsson, ica-ludo-44-yacht, ica-peacock-einarsson] }
+      - { id: l4-exit, at: exit/car, do: "Level 4: leave by the red car", text: "As before.", sources: [ica-ludo-44-yacht] }
+
+      - { id: l5-all, do: "Level 5: the same route, inside five minutes", warn: [enforcer, timed],
+          text: "Rules of level 5: as level 4, and leave within five minutes of the end of the intro. The route of levels 3 and 4 is the one written for exactly this level: [[target/terry-norfolk|Norfolk]] first, before he moves, then straight through. Do not stop to hide anyone you do not have to, but do destroy the camera recorder at the guard, as on levels 2 to 4.",
+          note: "The wiki: the limit matters only if [[target/terry-norfolk|Norfolk]] boards, because alone with [[npc/kalvin-ritter|Ritter]] he takes longer than five minutes; deal with him before he moves.",
+          sources: [ica-ludo-44-yacht, ica-wiki-einarsson, ica-peacock-einarsson, ica-peacock-gamechangers] }
+      - { id: l5-exit, at: exit/car, do: "Level 5: leave by the red car", earns: [the-einarsson-inception], warn: [timed],
+          text: "The feat is awarded as the contract ends.",
+          sources: [ica-peacock-einarsson, ica-peacock-escalation-track, ica-wiki-einarsson] }

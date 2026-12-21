@@ -1,50 +1,153 @@
-# Route for "Freeform Training" (ICA Facility, the yacht). One challenge is open in his profile of 2026-12-18:
-# Initiate's First Speedrun, added on 25 February 2026. Built from the game's challenge data (Peacock), the Hitman wiki
-# (challenge page, Kalvin Ritter's routine) and the Hitman Forum (one player's route with a time, the bug reports, the patch
-# note of June 2026). No written guide covers this challenge yet; the fact-check could only compare the forum route with the
-# wiki's description of the target's routine, and they agree.
-# Validation, 2026-12-18: the game data confirms 120 seconds from the end of the intro cutscene to the mission end, and that
-# any change of outfit fails it. The speedrun.com leaderboard for this mission (Any% 5.2 s, Silent Assassin suit only 9.8 s)
-# shows the target is within pistol reach of the start, so the direct shot is now tried first and the forum route is the
-# fallback inside the same attempt. The line of fire itself is still unverified: the leaderboard has no route text.
+# Route for "Freeform Training" (ICA Facility, the yacht), written as a from-zero walkthrough on 2026-12-21: a new player,
+# nothing done, location mastery 1, and the loadout the game fixes for this mission (pistol and fiber wire, nothing else).
+# Sources: the game's own challenge and contract data (Peacock: _FACILITY_CHALLENGES.json, FREEFORMTRAINING.json), HITMAPS
+# pins and node notes, the Hitman wiki (mission walkthrough, single challenge pages, Kalvin Ritter's routine) and ludo.guide
+# parts 42 and 43 (one author, machine-condensed). Run 1 (the speedrun) was researched and validated on 2026-12-18 and is kept
+# as it was; Run 2 is new. Nobody has played Run 2 for this guide.
 intro: >-
-  Thirteen of the fourteen challenges of this mission are done. The one left is [[challenge/initiates-first-speedrun]]: finish within two minutes in your training gear. It pays 2,000 XP and the [[unlock/tactical-turtleneck-with-gloves]] suit. The location has no mastery left to earn, so this single short run is the whole plan. Skipped: Guided Training and Arrival, the scripted first visit, which have no challenges; the escalation on the yacht, The Einarsson Inception, which your profile shows as completed.
+  Freeform Training is the third mission of the prologue: Arrival and Guided Training come first (they have no challenges and must simply be played once: in the game data Guided Training opens both this mission and The Final Test), and finishing this mission opens The Snorrason Ascension, the escalation on the airfield. Fourteen challenges, 19,000 XP. Two runs. Run 1 is the speedrun, [[challenge/initiates-first-speedrun]], because it unlocks an item, the [[unlock/tactical-turtleneck-with-gloves]]. Run 2 is the final sweep: the other thirteen challenges in one playthrough, the kills on branches from two saves. XP and mastery: the ICA Facility has a hidden mastery track of four levels at 6,000 XP each (level 4 at 18,000 XP) with no unlock on any level, so mastery opens nothing here and nothing in these runs depends on it. Run 1 pays 2,000 XP (you stay at level 1); Run 2 pays 17,000 XP, 19,000 in all, which is level 4, the top. Left out: one more entry in the game data, a counter for discovering five areas of the yacht (2,000 XP), because it was added by the Peacock project and is not in the official game (the wiki says this mission has no discovery challenge).
 rules:
-  - "The clock: 120 seconds from the end of the opening cutscene to the mission end. The game data has no other condition except that you never change clothes."
-  - "Being seen, alarms and a found body cost nothing. There is no rating to protect."
-  - "A patch in June 2026 (version 3.270) fixed a fault that kept the challenge shut when the mission ended at 1:47 or later. If your game is older than that, 1:46 is the real limit."
-  - "Do not save and load inside the attempt; nobody knows how the clock treats a load. A failed attempt costs a minute: restart."
+  - "The loadout is fixed by the game: the [[item/ica19]] and the [[item/fiber-wire|fiber wire]], nothing else, no coin. Gear you unlock elsewhere cannot be brought, so this mission has no shortcuts for owned gear. Coins, a [[item/lockpick]] and an [[item/ica-remote-explosive]] lie on the crate at the start."
+  - "No challenge here is rated. Being seen, alarms and found bodies cost nothing, except where a step says otherwise."
+  - "Saving works in this mission (its contract has no switch against it). A challenge that does not need the mission end pops on the spot and stays earned after you load."
 runs:
   - id: run-1
     title: "Run 1: Initiate's First Speedrun"
-    scope: m20
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "[[item/ica19]]", exit: "[[exit/car]] inside two minutes", alive: "none" }
+    scope: unlocks
+    ruleset: none
+    status:
+      kills: { is: allowed }
+      seen: { is: allowed }
+      bodies: { is: allowed }
+      cameras: { is: allowed }
+      clothes: { is: forbidden, say: "Never change out of the training gear you start in" }
+      weapon: "[[item/ica19]]"
+      exit: "[[exit/car]] inside two minutes"
+      alive: []
     goal: "Shoot [[target/kalvin-ritter|Ritter]] from the dock and press the exit button of the red car. First try it straight from the start, where he stands in the open on deck 2; if you get no line on him, wake him by stepping onto the yacht and shoot him on his way down to the bartender, which one player did in about 1:13."
     rules:
-      - "Never change clothes, not even for a second."
+      - "The clock: 120 seconds from the end of the opening cutscene to the mission end. The game data has no other condition except that you never change clothes."
+      - "Never change clothes, not even for a second. How the target dies and whether you are seen do not matter."
       - "Run the whole time. The clock allows one try at the direct shot and, if that fails, the longer way in the same attempt."
       - "After the shot go straight to the car. Do not wait to see what the guards do."
+      - "Do not save and load inside the attempt; nobody knows how the clock treats a load. A failed attempt costs a minute: restart."
+      - "A patch in June 2026 (version 3.270) fixed a fault that kept the challenge shut when the mission ended at 1:47 or later. On an older version of the game, 1:46 is the real limit."
     loadout:
       start: start/starting-location
-      suit: "Training gear, the outfit the mission starts in"
+      suit: "Start disguise: training gear, the outfit the mission starts in"
       pistol: item/ica19
       gear: [item/fiber-wire]
       smuggle: null
       notes:
-        - "Fixed by the game: the silenced pistol and the [[item/fiber-wire|fiber wire]]. The items on the crate at the start are not needed."
+        - "Fixed by the game: the silenced pistol and the [[item/fiber-wire|fiber wire]]. The items on the crate at the start are not needed in this run."
     legs:
-      - { id: start, at: start/starting-location, do: Start on the dock, text: "The clock starts when the opening cutscene ends. The red car, your exit, is a few steps south of you.", sources: [ica-peacock-challenges, ica-wiki-speedrun, ica-hitmaps-freeform] }
-      - { id: direct, at: start/starting-location, aim: target/kalvin-ritter, do: Try the shot from the dock at once, earns: [],
+      - { id: start, at: start/starting-location, do: Start on the dock, warn: [timed], text: "The clock starts when the opening cutscene ends. The red car, your exit, is a few steps south of you.", sources: [ica-peacock-challenges, ica-wiki-speedrun, ica-hitmaps-freeform] }
+      - { id: direct, at: start/starting-location, aim: target/kalvin-ritter, do: Try the shot from the dock at once, warn: [timed],
           text: "[[target/kalvin-ritter|Ritter]] starts on the south side of deck 2, the end of the yacht nearest to you, busy with his phone, his bodyguard beside him. Draw the [[item/ica19]], aim at his head from the dock and shoot. If he drops, go to the next but one step.",
           note: "Why this should work: the leaderboard of speedrun.com lists finished runs of this mission in 5.2 seconds, and unseen suit-only runs in 9.8 seconds. In that time nobody boards a yacht; the target has to be within pistol reach of the start.",
           unverified: "The leaderboard gives times, not a description. Unknown: the exact place to stand and whether railing or awning hide his head from where you start; move a few steps along the dock to open the angle. Nothing is lost by trying: if you have no line within ten seconds, go on to the next step in the same attempt.",
           sources: [ica-speedrun-leaderboard, ica-wiki-ritter, ica-hitmaps-freeform] }
-      - { id: board, do: "Only if the direct shot failed: up the ramp onto the yacht and straight off again",
+      - { id: board, do: "Only if the direct shot failed: up the ramp onto the yacht and straight off again", warn: [timed, trespassing],
           text: "Past the guards, up the ramp, turn, back down. This is only to set [[target/kalvin-ritter|Ritter]] moving: he does not leave deck 2 until you are on board. Then go past the parked car of the visitor toward the red car and watch the yacht. He always walks down to the bartender on deck 1; before he reaches him you have a line of fire from the dock. Shoot him in the head.",
-          note: "The wiki gives the same trigger in its own words: he walks down to the [[area/bar]] on deck 1 once you reach deck 1 or come close to its stairs, or after two minutes, which would be too late. The player's words for the spot: 'past Norfolk car, more towards the exit vehicle'. He says running up and off again spooks the guards but does not make them shoot.",
+          note: "The wiki gives the same trigger in its own words: he walks down to the [[area/bar]] on deck 1 once you reach deck 1 or come close to its stairs, or after two minutes, which would be too late. The player's words for the spot: past the visitor's car, 'more towards the exit vehicle'. He says running up and off again spooks the guards but does not make them shoot.",
           unverified: "One player describes this, without a picture. Unknown: how far up you must go before he starts, the exact place to stand, and how long the gap stays open. If he has not moved by the time you are back on the dock, go a few steps further in, to the foot of the stairs. If you find no line from the dock, shoot him from the ramp and run for the car; the challenge does not care that the guards fire at you, but whether the exit button works while they do is not confirmed by anyone.",
           sources: [ica-forum-speedrun, ica-wiki-ritter, ica-hitmaps-freeform] }
-      - { id: exit, at: exit/car, do: Press the exit button of the red car, earns: [initiates-first-speedrun],
-          text: "At once. The challenge pops at the mission end if the clock shows less than two minutes and you still wear your training gear.",
+      - { id: exit, at: exit/car, do: Press the exit button of the red car, earns: [initiates-first-speedrun], warn: [timed],
+          text: "At once. The challenge pops at the mission end if the clock shows less than two minutes and you still wear your training gear. It unlocks the [[unlock/tactical-turtleneck-with-gloves]], and the finished mission opens The Snorrason Ascension.",
           note: "One player reported in February 2026, on two consoles, that the challenge stayed shut after a run inside the time, each time after he had shot his way on board with the guards still searching; another player had it pop normally. The June patch names one cause, an end time of 1:47 or later. A fast run without a firefight on board is safe either way, and the direct shot is the fastest there is.",
-          sources: [ica-forum-speedrun, ica-forum-speedrun-bug, ica-forum-patch-3270, ica-peacock-challenges] }
+          sources: [ica-forum-speedrun, ica-forum-speedrun-bug, ica-forum-patch-3270, ica-peacock-challenges, ica-peacock-access] }
+
+  - id: run-2
+    title: "Run 2: Final sweep"
+    scope: all
+    ruleset: none
+    status:
+      kills: { is: allowed, say: "Kill only on the branches you load away, until the last kill" }
+      seen: { is: allowed }
+      bodies: { is: allowed }
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: { is: allowed }
+      exit: "[[exit/helicopter]] on the roof, last of all"
+      alive:
+        - { who: "[[target/kalvin-ritter|Ritter]] on the main line; he dies only in the branches and in the last kill", until: drown }
+        - { who: "[[npc/yacht-guard-generator|The guard at the generator]], until he has picked up your pistol", until: uniform }
+    goal: "All thirteen open challenges in one playthrough. Dressed as [[npc/terry-norfolk|Norfolk]] you meet [[target/kalvin-ritter|Ritter]] in his office; dressed as a guard you board by the gangway; dressed as crew you wait at his bar on deck 2. Four kills: the [[item/fiber-wire|fiber wire]] in the office, the [[object/life-raft|life raft]], the remote explosive, and the rat poison with the drowning that ends the run."
+    rules:
+      - "Kills only on branches that you load away afterwards, except the last one, which ends the run."
+      - "The order follows [[target/kalvin-ritter|Ritter]]'s routine (wiki): at the start he walks down to the bar on deck 1, then waits on the south balcony of deck 2 for his visitor. Once the visitor has met him in his office, he goes back and forth between that balcony, where he drinks from a [[object/glass-of-red-wine|glass of red wine]], and his office. So the meeting comes first; everything after it uses the back-and-forth."
+      - "[[npc/terry-norfolk|Norfolk]] is knocked out at the start and never reaches the yacht; you take his place."
+      - "Guards and crew see through some outfits: one of the guards at the foot of the gangway sees through the guard's uniform, and [[target/kalvin-ritter|Ritter]] himself sees through the crew's. Each step says who."
+    loadout:
+      start: start/starting-location
+      suit: "Start disguise: training gear, the outfit the mission starts in"
+      pistol: item/ica19
+      gear: [item/fiber-wire]
+      smuggle: null
+      notes:
+        - "Fixed by the game: the [[item/ica19]] and the [[item/fiber-wire|fiber wire]]."
+        - "Picked up on the way: coins, the [[item/lockpick]] and the [[item/ica-remote-explosive]] from the crate at the start; the [[item/emetic-rat-poison]] on Deck 00; a [[item/crowbar]] on the roof."
+    saves:
+      - { id: office, name: OFFICE, kind: save, captures: "Dressed as [[npc/terry-norfolk|Norfolk]] in [[area/ritters-office]], the meeting has started, [[target/kalvin-ritter|Ritter]] at his computer, nobody hurt but [[npc/terry-norfolk|Norfolk]] (out cold in the shack)." }
+      - { id: balcony, name: BALCONY, kind: hard, captures: "On deck 2 in [[disguise/yacht-crew]], blending in at the bar, with rat poison, remote explosive and coins. The meeting is over and [[target/kalvin-ritter|Ritter]] goes back and forth between this balcony and his office." }
+    legs:
+      - { id: crate, at: start/starting-location, marks: ["item/coin#0", "item/lockpick"], do: "Take the coins and the lockpick from the crate",
+          text: "On the crate in front of you. You start with no coin; take every coin there (HITMAPS pins two, the wiki speaks of three) and the [[item/lockpick]]. Leave the [[item/ica-remote-explosive]] where it is for now: you walk up the gangway as a guest next, and no source says whether a guest is searched there. You fetch it after the meeting. The [[item/fusil-g2]] and the [[item/tactical-bartoli-12g]] beside it are not needed.",
+          sources: [ica-wiki-spare-change, ica-wiki-freeform-walkthrough, ica-hitmaps-freeform] }
+      - { id: norfolk, at: poi/terry-norfolk, do: "Lure Norfolk away with coins, knock him out, take his clothes", earns: [spare-change], warn: [unseen],
+          text: "[[npc/terry-norfolk|Norfolk]] stands by his car near the foot of the gangway, on his phone, close to two guards. Throw the first coin toward the middle of the dock; when he walks over, throw the next one in front of the shack by the start; pick each coin up again before he reaches it, or he pockets it. [[challenge/spare-change]] pops when he goes to look. Once he is beside the shack, lay one more coin under its roof, subdue him from behind there, drag him inside and put on [[disguise/terry-norfolk]].",
+          note: "As many coins as it takes: the aim is only to get him out of the guards' sight. Knocked out is enough; nothing needs him dead.",
+          sources: [ica-wiki-freeform-walkthrough, ica-wiki-private-meeting, ica-wiki-spare-change, ica-peacock-challenges] }
+      - { id: meeting, at: area/ritters-office, do: "Meet Ritter as Norfolk", earns: [the-private-meeting],
+          text: "Walk up the gangway: in this outfit nobody stops you, and every deck but Deck 00 is open to you. Find [[target/kalvin-ritter|Ritter]] on deck 2, at the bar on the south balcony, and talk to him. Follow him into [[area/ritters-office]]. The challenge pops as the meeting starts; he sits down at his computer and tries to remember his password.",
+          sources: [ica-wiki-private-meeting, ica-wiki-ritter, ica-wiki-freeform-walkthrough, ica-ludo-42, ica-peacock-challenges] }
+      - { id: office-save, at: area/ritters-office, do: "Save to slot 1 (OFFICE)", save: office, text: "While he sits at the computer. His bodyguard never comes into this room." }
+      - { id: wire, at: area/ritters-office, do: "Branch: fiber wire, then the closet", earns: [classic-hitman, the-cleaner],
+          text: "Walk up behind him at the computer and use the [[item/fiber-wire|fiber wire]]. Drag him through the door opposite the computer into the small bedroom and put him into the closet there. Watch both popups, then load.",
+          sources: [ica-wiki-private-meeting, ica-wiki-ritter, ica-ludo-42] }
+      - { id: leave, load: office, at: object/generator, marks: ["item/ica-remote-explosive"], do: "Leave the meeting, fetch the explosive, go to the generator", warn: [trespassing],
+          text: "Load slot 1. Let the meeting run out: [[target/kalvin-ritter|Ritter]] apologises and sends you back to the party. Walk down the gangway and back to the crate at the start for the [[item/ica-remote-explosive]]; it goes into your pocket. Then go along the dock past the three guards to the gate in the fence on the east side and open it with the [[item/lockpick]]. Behind it you are trespassing in any outfit. Take the northern entrance, not the southern door: the [[object/generator]] is on your right as you come in, and one guard stands in the room.",
+          sources: [ica-wiki-over-here, ica-wiki-something-out-of-place, ica-wiki-ritter, ica-hitmaps-freeform] }
+      - { id: generator, at: object/generator, do: "Switch the generator off and hide", earns: [over-here], warn: [unseen],
+          text: "Switch it off when the guard is not looking (suspicious in any outfit) and go back the way you came to hide behind the wall. He comes over to look: the challenge pops. Stay hidden; he switches it on again and goes back to his place.",
+          sources: [ica-wiki-over-here, ica-hitmaps-freeform, ica-peacock-challenges] }
+      - { id: guard, at: object/generator, do: "Drop your pistol by the generator and switch it off again", earns: [something-out-of-place], warn: [unseen],
+          text: "Draw the [[item/ica19]] and drop it on the floor right next to the [[object/generator]]. Switch the [[object/generator|generator]] off again and hide behind the wall. The guard comes, sees the pistol and picks it up: the challenge pops at that moment.",
+          note: "If you do nothing, he carries the pistol into the next room, puts it down at a fixed place and comes back to switch the [[object/generator|generator]] on; you can fetch it from there.",
+          unverified: "The wiki describes both challenges at this [[object/generator|generator]], each on its own page, each from a fresh start. Nobody describes the second trip with the same guard. If he does not come a second time, subdue him anyway, take his uniform and keep his own pistol, the [[item/bartoli-75s]]. The wiki's run for the life raft then pays this challenge on the roof: in the branch of the life raft, lay that pistol down in the path of the guard who patrols the roof instead of subduing him; he picks it up (the challenge pops, and stays earned after you load) and turns away while he puts it away, which is your moment for the raft. Quick save in slot 4 before you drop the pistol here.",
+          quicksave: true,
+          sources: [ica-wiki-something-out-of-place, ica-wiki-over-here, ica-wiki-freeform-walkthrough, ica-peacock-challenges] }
+      - { id: uniform, at: object/generator, do: "Subdue the guard, take his uniform and your pistol", warn: [unseen],
+          text: "As he turns away with your pistol, subdue him from behind. Take your [[item/ica19]] back, put on [[disguise/yacht-security]] and put him into the closet in the same room.",
+          sources: [ica-wiki-something-out-of-place, ica-wiki-over-here, ica-wiki-join-the-crew] }
+      - { id: gangway, at: area/bar, do: "Board by the gangway as a guard", earns: [security-bypassed], warn: [enforcer],
+          text: "Back out through the gate and along the dock to the gangway. One of the two guards at its foot sees through this uniform: sneak along the wall on the left until you are out of his view, or throw a coin to the right of them so that they look away, then walk up. The challenge pops as you board.",
+          sources: [ica-wiki-security-bypassed, ica-ludo-42, ica-peacock-challenges] }
+      - { id: cabin, at: disguise/yacht-crew, do: "Put on the crew uniform in the cabin on Deck 00", earns: [join-the-crew],
+          text: "Do not walk back down the gangway past the guard who sees through your uniform. Take the stairs inside the yacht down to Deck 00. There, the cabin is reached by the door to the left of the stairs at the end of the mechanics' room: a corridor, and the very first door on the left. The [[disguise/yacht-crew]] uniform lies on the floor in the far corner. Put it on here, inside the cabin: the challenge only counts it there.",
+          note: "In the game data the challenge pops only when you change into this uniform while standing inside that cabin; one taken off a crew member elsewhere does not count. The wiki's other way in is from the [[object/generator|generator]] room along the right side of Deck 00 to the first of two doors into one room; the same cabin.",
+          unverified: "The wiki describes the way to this cabin from the mechanics' room (door left of the stairs, first door on the left) and from the generator room (right side all the way), but not from the stairs down from deck 1. Unknown: whether the stairs you take down are the ones at the end of the mechanics' room. If you come out somewhere else, find the room with the three mechanics on Deck 00 and the stairs at its end; as a guard you may walk there.",
+          sources: [ica-wiki-join-the-crew, ica-hitmaps-freeform, ica-peacock-challenges] }
+      - { id: poison, at: item/emetic-rat-poison, do: "Take the rat poison in the storage room next door", earns: [store-securely],
+          text: "Out of the cabin and into the big storage room right after it. The [[item/emetic-rat-poison]] pops the challenge as you pick it up.",
+          sources: [ica-wiki-freeform-walkthrough, ica-hitmaps-freeform, ica-peacock-challenges] }
+      - { id: up, at: area/kitchen, do: "Up to deck 2 and blend in at the bar", warn: [enforcer],
+          text: "Up the stairs to the [[area/kitchen]] on deck 1, then up the next stairs to deck 2 and to the bar on the south balcony. [[target/kalvin-ritter|Ritter]] sees through this uniform: keep out of his sight and blend in at the bar. On the table nearest the bar stands his [[object/glass-of-red-wine|glass of red wine]].",
+          sources: [ica-wiki-ironic, ica-wiki-not-for-human-consumption, ica-hitmaps-freeform] }
+      - { id: balcony-save, at: "object/glass-of-red-wine#1", do: "Save to slot 2 (BALCONY)", save: balcony, text: "Blending in at the bar, nothing touched yet." }
+      - { id: raft, at: "object/life-raft#1", aim: "object/glass-of-red-wine#1", do: "Branch: drop the life raft on him", earns: [only-use-in-emergency-situations], warn: [trespassing, unseen],
+          text: "Go up to the roof. Subdue the guard on the helipad when he turns his back, and take the [[item/crowbar]] from the [[area/bridge]]. Stand at the mounting of the [[object/life-raft|life raft]] above his drinking spot. When [[target/kalvin-ritter|Ritter]] stops at his glass to drink, break the mounting with the [[item/crowbar|crowbar]] (suspicious in any outfit). Watch the popup, then load.",
+          note: "The wiki: when he drinks from that glass he stands right under a [[object/life-raft|life raft]] that can be dropped from the roof with a [[item/crowbar|crowbar]] or an explosive. HITMAPS ties the challenge to this raft.",
+          sources: [ica-ludo-43, ica-wiki-ritter, ica-wiki-freeform-walkthrough, ica-hitmaps-freeform] }
+      - { id: explosive, load: balcony, at: area/ritters-office, do: "Branch: the remote explosive on his desk", earns: [pay-that-stuntman-a-bonus], warn: [trespassing, unseen],
+          text: "Load slot 2. Wait until [[target/kalvin-ritter|Ritter]] is out on the balcony, then climb into [[area/ritters-office]] through its open window (you are trespassing inside in this uniform) and put the [[item/ica-remote-explosive]] on the desk next to the computer. Climb out again and wait out of sight. When he sits down at the computer, detonate. Watch the popup, then load.",
+          unverified: "ludo.guide sets it off while he sits at the computer with [[npc/terry-norfolk|Norfolk]] in the room; here [[npc/terry-norfolk|Norfolk]] is out cold and [[target/kalvin-ritter|Ritter]] comes to the computer on his own, which the wiki describes but nobody has tried with the explosive. The window: ludo.guide says the west side of the office, the wiki the south side; take the one that is open. If he never sits down long enough, use the wiki's own way for this kill: in his room lay one coin in front of the locker and one in front of the bed (the wiki's words), hide, and leave the door open; when he comes in to look, throw the [[item/ica-remote-explosive]] at him (it knocks him out), step outside and set it off.",
+          sources: [ica-ludo-43, ica-wiki-ritter, ica-wiki-classic-hitman, ica-wiki-freeform-walkthrough, ica-peacock-challenges] }
+      - { id: sick, load: balcony, at: "object/glass-of-red-wine#1", do: "Poison his wine and wait", earns: [not-for-human-consumption], warn: [unseen],
+          text: "Load slot 2. When [[target/kalvin-ritter|Ritter]] cannot see you, put the [[item/emetic-rat-poison]] into his glass on the table nearest the bar, not the glass on the counter itself. Blend in at the bar again. He drinks and turns sick: the challenge pops.",
+          note: "In this uniform nobody but [[target/kalvin-ritter|Ritter]] minds you touching drinks.",
+          sources: [ica-wiki-ironic, ica-wiki-not-for-human-consumption, ica-hitmaps-freeform, ica-peacock-challenges] }
+      - { id: drown, do: "Drown him in the toilet", earns: [ironic],
+          text: "He heads for the bathroom near his cabin. Follow him in, close the door, and while he is sick over the toilet use the drown prompt.",
+          sources: [ica-wiki-ironic, ica-wiki-not-for-human-consumption, ica-wiki-freeform-walkthrough] }
+      - { id: exit, at: exit/helicopter, do: "Leave by the helicopter on the roof", text: "Up to the roof and press the button of the [[exit/helicopter]]. Nothing pops here; the playthrough is simply closed.", sources: [ica-wiki-freeform-walkthrough, ica-hitmaps-freeform] }
