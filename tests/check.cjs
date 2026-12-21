@@ -240,12 +240,12 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
       await page.locator('[data-return]').click(); await settle(page);
       const s2 = await page.evaluate(() => HG.playState());
       J.push(['briefing mid-run (open, loadout tab, return)', 3, inBrief && s2.phase === 'play' && s2.leg === 13]);
-      // c) a save then a load branch (Run 1 step 10 saves to slot 2, step 11 loads it)
+      // c) a save then a load branch (Run 1 step 10 saves to slot 1, step 11 loads it)
       await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 9));
-      const sv = await page.evaluate(() => ({ evt: document.getElementById('evt').innerText.replace(/\s+/g, ' '), slot: document.querySelector('#slotbar .slot5:nth-child(2)')?.className }));
+      const sv = await page.evaluate(() => ({ evt: document.getElementById('evt').innerText.replace(/\s+/g, ' '), slot: document.querySelector('#slotbar .slot5:nth-child(1)')?.className }));
       await page.click(phone ? '#tnext' : '#next'); await settle(page);
-      const ld = await page.evaluate(() => ({ evt: document.getElementById('evt').innerText.replace(/\s+/g, ' '), slot: document.querySelector('#slotbar .slot5:nth-child(2)')?.className, branch: !!document.querySelector('#steps li.cur.inbranch') }));
-      J.push([`save then load (${sv.evt} → ${ld.evt})`, 1, /2 SAVE · TOILET/i.test(sv.evt) && /savenow/.test(sv.slot) && /2 LOAD · TOILET/i.test(ld.evt) && /loadnow/.test(ld.slot) && ld.branch]);
+      const ld = await page.evaluate(() => ({ evt: document.getElementById('evt').innerText.replace(/\s+/g, ' '), slot: document.querySelector('#slotbar .slot5:nth-child(1)')?.className, branch: !!document.querySelector('#steps li.cur.inbranch') }));
+      J.push([`save then load (${sv.evt} → ${ld.evt})`, 1, /1 SAVE · TOILET/i.test(sv.evt) && /savenow/.test(sv.slot) && /1 LOAD · TOILET/i.test(ld.evt) && /loadnow/.test(ld.slot) && ld.branch]);
       // d) debrief: finish the run, tick, next run
       await open(page, 'whittleton-creek', stepHash(WC, 'run-3', WC.runs[2].legs.length - 1));
       await page.click(phone ? '#tnext' : '#next'); await settle(page);
@@ -286,7 +286,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
       s = await press('n'); res.push(['N', s.leg === 7]);
       s = await press('ArrowLeft'); res.push(['←', s.leg === 6]);
       s = await press('p'); res.push(['P', s.leg === 5]);
-      s = await press('2'); res.push(['2 (slot 2 save step)', s.leg === 9]);
+      s = await press('1'); res.push(['1 (slot 1 save step)', s.leg === 9]);
       s = await press('4'); res.push(['4 (quick slot)', s.leg === 4]);
       s = await press('t'); res.push(['T (toast)', s.toast]);
       const f0 = s.floor; s = await press(']'); const f1 = s.floor; s = await press('['); res.push(['[ ]', phone || (f0 !== f1 && s.floor === f0)]);
@@ -686,7 +686,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
             const badC = chips.filter((c) => Math.round(c.getBoundingClientRect().height) !== 32).length;
             let cut, fade;
             if (!phone) { cut = [...db.children].some((e) => e.getBoundingClientRect().bottom > dr.bottom + 1); fade = db.classList.contains('more'); }
-            else { const f = document.getElementById('dfoot').getBoundingClientRect(); cut = [...db.querySelectorAll('.etile, .echip, p, .callout')].some((e) => e.getBoundingClientRect().bottom > f.top + 1); fade = document.getElementById('detail').classList.contains('more'); }
+            else { const f = document.getElementById('dfoot').getBoundingClientRect(); cut = [...db.querySelectorAll('.etile, .echip, p, .callout, .folds')].some((e) => e.getBoundingClientRect().bottom > f.top + 1); fade = document.getElementById('detail').classList.contains('more'); }
             return { tiles: tiles.length, chips: chips.length, badT, badC, cut, fade };
           }, phone);
           tilesSeen += r.tiles; chipsSeen += r.chips; badTiles += r.badT; badChips += r.badC;
@@ -910,7 +910,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
           n++;
           const r = await page.evaluate(() => {
             const vis = (e) => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden';
-            const full = document.getElementById('unvfull')?.innerText.replace(/^Unverified · fallback\s*/i, '').trim().slice(0, 40) ?? null;
+            const full = document.querySelector('#unvfull .fbody')?.textContent.trim().slice(0, 40) ?? null;
             const txt = document.getElementById('detail').innerText;
             const count = full ? txt.split(full).length - 1 : 0;
             const nm = [...document.querySelectorAll('#detail *, #mapwrap *')].filter((e) => e.children.length === 0 && /^No marker/i.test(e.textContent.trim()) && vis(e)).length;

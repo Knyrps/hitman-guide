@@ -588,7 +588,7 @@
     $('dtags').innerHTML = warns + (hp.tags.length ? hp.tags.map((t) => `<span class="tag">${t}</span>`).join('') : l.tags.length || hasMap ? '' : '<span class="tag nomark">No marker: see text</span>');
     const unv = $('unvline');
     // The full unverified text is in the body; the head line only points there, at every width (P11).
-    if (l.unv) { unv.hidden = false; unv.innerHTML = '<b>Unverified</b><span>fallback in the text below</span>'; unv.title = 'Show the full text and fallback'; }
+    if (l.unv) { unv.hidden = false; unv.innerHTML = '<b>Unverified</b><span>open the fallback</span>'; unv.title = 'Show the full text and fallback'; }
     else { unv.hidden = true; unv.innerHTML = ''; }
     // Body: the instruction first, then the unverified text with its fallback, the note, the sources, and the step's things.
     const body = [];
@@ -600,10 +600,14 @@
     if (l.requires?.length) body.push(`<div class="callout"><span class="k">Needs</span>${l.requires.map((q) => `${reqText(q)}${metReq(q) ? '' : ' <span class="tag warn">missing</span>'}`).join(', ')}</div>`);
     const text = way ? way.text : l.text;
     if (text) body.push(`<p class="instr">${boldFirst(text)}</p>`);
-    if (way?.note) body.push(`<div class="callout"><span class="k">Note</span>${way.note}</div>`);
     if (l.evt?.html) body.push(`<div class="evtline">${l.evt.kind === 'load' ? 'Load' : 'Save'} ${l.evt.html}</div>`);
-    if (l.unv) body.push(`<div class="callout unv" id="unvfull"><span class="k">Unverified · fallback</span>${l.unv}</div>`);
-    if (l.note) body.push(`<div class="callout"><span class="k">Note</span>${l.note}</div>`);
+    // Background (when the game counts it, why this way) and unverified parts are folded behind a chip each, so the
+    // step shows only what to do. Hover peeks, a click keeps it open.
+    const folds = [];
+    if (l.unv) folds.push(`<details class="fold unv" id="unvfull"><summary><span class="fi" aria-hidden="true">!</span>Unverified · fallback</summary><div class="fbody">${l.unv}</div></details>`);
+    const notes = [way?.note, l.note].filter(Boolean);
+    if (notes.length) folds.push(`<details class="fold"><summary><span class="fi" aria-hidden="true">i</span>Background</summary><div class="fbody">${notes.map((n) => `<p>${n}</p>`).join('')}</div></details>`);
+    if (folds.length) body.push(`<div class="folds">${folds.join('')}</div>`);
     if (l.sources.length) body.push(`<details><summary>Sources (${l.sources.length})</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${esc(s.label)}${HG.lib('external', 'tx', 'opens in a new tab')}</a></li>`).join('')}</ul></details>`);
     body.push(entityTiles(l));
     const db = $('dbody'); db.innerHTML = body.join(''); db.scrollTop = 0;
@@ -649,8 +653,14 @@
   $('pops').addEventListener('scroll', popsCue, { passive: true });
   const focusNext = () => $(innerWidth < 768 ? 'tnext' : 'next').focus({ preventScroll: true });
   $('coming').addEventListener('click', (e) => { const b = e.target.closest('button[data-leg]'); if (b) { go(+b.dataset.leg); focusNext(); } });
+  // Folded background: with a mouse, hovering opens it as an overlay and leaving closes it; a click pins it in the text.
+  const canHover = matchMedia('(hover: hover)').matches;
+  $('dbody').addEventListener('mouseover', (e) => { const d = e.target.closest('details.fold'); if (canHover && d && !d.open) { d.classList.add('peek'); d.open = true; } });
+  $('dbody').addEventListener('mouseout', (e) => { const d = e.target.closest('details.fold'); if (d && d.classList.contains('peek') && !d.contains(e.relatedTarget)) { d.open = false; d.classList.remove('peek'); } });
+  $('dbody').addEventListener('click', (e) => { const sm = e.target.closest('details.fold > summary'); if (!sm) return; const d = sm.parentElement; if (d.classList.contains('peek')) { e.preventDefault(); d.classList.remove('peek'); } });
   $('unvline').addEventListener('click', () => {
     const f = $('unvfull'); if (!f) return;
+    f.classList.remove('peek'); f.open = true;
     if (innerWidth < 768) f.scrollIntoView({ block: 'start' }); else { const db = $('dbody'); db.scrollTop = f.offsetTop - db.offsetTop - 8; }
     f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true });
   });

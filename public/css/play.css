@@ -547,3 +547,18 @@ li.div.optional { color: var(--dim); border-top: 1px solid var(--dim); }
 .callout.way .btn { margin-left: .4rem; }
 .srow .ok + .ok, li.covered .srow .t { color: var(--dim); }
 .runtile .rt-needs, .pg > div > .rt-needs { font-size: var(--fs-small); padding: .2rem .9rem 0; }
+
+/* Folded background and unverified parts of a step: a chip each, the text behind it. */
+.folds { display: flex; flex-wrap: wrap; gap: .4rem; position: relative; }
+.fold > summary { list-style: none; display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; padding: .15rem .55rem .15rem .3rem; background: var(--panel2); color: var(--dim); font-size: var(--fs-micro); text-transform: uppercase; font-weight: 700; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold .fi { display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1.5px solid currentColor; font-size: .7rem; font-weight: 800; text-transform: none; font-style: normal; }
+.fold.unv > summary { background: var(--warn); color: var(--on-light); }
+.fold[open] { flex: 1 1 100%; }
+.fold[open] > summary { color: var(--text); }
+.fold.unv[open] > summary { color: var(--on-light); }
+.fold .fbody { margin-top: .4rem; background: var(--panel2); padding: .6rem .75rem; border-left: 4px solid var(--dim); font-size: var(--fs-small); }
+.fold.unv .fbody { border-left-color: var(--warn); }
+.fold .fbody p + p { margin-top: .5rem; }
+.fold.peek { flex: 0 0 auto; }
+.fold.peek .fbody { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.45); max-height: 50vh; overflow: auto; }

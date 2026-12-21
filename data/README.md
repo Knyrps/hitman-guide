@@ -199,6 +199,15 @@ Slots 1 to 3: the run's fixed saves, assigned in order of `saves:` as they are m
 reused only when its save's last load lies behind). Slots 4 and 5: quick saves. Save ids must be unique across the
 whole mission. The build fails if no slot is free.
 
+### What goes where in a step (keep steps short)
+
+- `do`: the step in a few words. `text`: what to do, in the order you do it, and nothing else. Aim for three sentences;
+  a step that needs more is usually two steps.
+- `note`: background. When the game counts the challenge, why this way and not another, what a source says. Play folds
+  it behind an "i" chip (hover or click), so nothing the player must do may be only in a note.
+- `unverified`: what is not known and what to do if it fails. Folded behind a yellow chip in the same way.
+- `quicksave: "..."`: when to save, if it matters.
+
 ### Blocks (what a player who has done part of it still plays)
 
 Saves and loads cut a run into blocks. A block starts at the run's start, after a `save`, or at a `load`, and ends before
