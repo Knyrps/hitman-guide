@@ -1075,15 +1075,18 @@ import { prune } from '../../lib/prune.mjs';
   const rq = new URLSearchParams(location.search).get('remote');
   if (rq === '1' || rq === '0') store.setPref('remote', { ...HG.remote(), on: rq === '1' });
   let remoteEs = null;
+  // Only the tab that is on screen listens: a guide tab in the background (another tab selected, window minimised)
+  // closes its connection, so one key press never moves two tabs and the helper's count is the truth.
   const remoteConnect = () => {
     remoteEs?.close(); remoteEs = null;
-    const r = HG.remote(); if (!r.on) return;
+    const r = HG.remote(); if (!r.on || document.visibilityState !== 'visible') return;
     const keys = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't', skip: 's' };
     remoteEs = new EventSource(`http://127.0.0.1:${r.port}/events`);
     remoteEs.onmessage = (e) => { if (keys[e.data]) document.dispatchEvent(new KeyboardEvent('keydown', { key: keys[e.data], bubbles: true })); };
   };
   remoteConnect();
   window.addEventListener('hg:remote', remoteConnect);
+  document.addEventListener('visibilitychange', remoteConnect);
   document.addEventListener('keydown', (e) => {
     if (HG.typing(e) || HG.modalOpen() || HG.dropOpen()) return;
     const k = e.key, r = run();
