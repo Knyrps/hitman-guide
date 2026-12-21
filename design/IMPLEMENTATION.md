@@ -1,7 +1,8 @@
 # Implementation of the redesign in the app
 
 The prototype in `design/prototype/` is the specification. The app reproduces it for every unit, from `src/lib/data.ts`,
-with nothing scraped from a built site.
+with nothing scraped from a built site. All content (guides, game facts, profiles, pictures, floor plans) lives in `data/`;
+its contract is `data/README.md`.
 
 ## Prototype file → app file
 
@@ -10,10 +11,10 @@ with nothing scraped from a built site.
 | `css/ci.css`, `css/play.css`, `css/pages.css` | `public/css/ci.css`, `public/css/play.css`, `public/css/pages.css` | Linked in order by `Base.astro` (a `?v=` build stamp busts caches). Font URLs point at `public/fonts/`. |
 | `assets/fonts/*` | `public/fonts/*` | Inter Tight, self-hosted. |
 | `assets/icons/lib/*` | `public/img/icons/lib/*` (with LICENSE) | Material Symbols Sharp 600. |
-| `assets/icons/wiki/silent-assassin.png` | `public/img/icons/wiki/silent-assassin.png` | Rule-set emblem. |
+| `assets/icons/wiki/silent-assassin.png` | `data/media/img/icons/wiki/silent-assassin.png` | Rule-set emblem. Pictures and content icons are in `data/media/`, served from the site root by `src/integrations/data-media.mjs`. |
 | `assets/leaflet/*` | npm `leaflet` (`import L from 'leaflet'`, CSS via `?url`) | |
 | `js/shell.js` | `src/scripts/hg/shell.js` | Paths from `<html data-base>` (the configured base); the unit from `<body data-unit>`; URLs `/<unit>/`, `/<unit>/challenges/` and so on instead of `play.html?u=`. |
-| `js/conditions.js` | `src/scripts/hg/conditions.js` | Unchanged: the one module for rule-set classification and the "allowed" wording. |
+| `js/conditions.js` | `src/scripts/hg/conditions.js` | Applies the condition types, rule sets and "allowed" wording of `data/game/` (module `virtual:hg-game`). |
 | `js/map.js` | `src/scripts/hg/map.js` | Unchanged apart from the shared paths. |
 | `js/play.js` | `src/scripts/hg/play.js` | Data from `/<unit>/play.json`. |
 | `js/pages-common.js`, `js/progress-all.js` | same names in `src/scripts/hg/` | |
@@ -39,9 +40,9 @@ with nothing scraped from a built site.
 ## Build time vs browser
 
 - Build time: every JSON above, Glossary list and entries, Achievements, page skeletons.
-- Browser: top strip, Play (all phases), Home, Challenges, Unlocks, Map page, hover cards, progress (localStorage keys unchanged:
-  `hg:<unit>:play`, `hg:<unit>:done`, `hg:scope`, `hitman-guide:kinds`, `hitman-guide:sort`, `hitman-guide:hidedone`; ticks are
-  always merged with the profile baseline), status export and import.
+- Browser: top strip, Play (all phases), Home, Challenges, Unlocks, Map page, hover cards, progress (one document `hg:profile`
+  in localStorage, `src/scripts/progress.ts`; the keys of earlier versions are migrated on the first load; ticks are always
+  merged with the profile baseline), status export and import.
 
 ## Where the app deliberately differs from the prototype
 
