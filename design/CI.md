@@ -128,7 +128,7 @@ Rules for the canvas: pins are squares in their type colour with a dark outline;
 
 ## 9. Not in the CI
 
-The game's logo, emblems, icon drawings, photographs and typeface are not part of this identity and are not used. Icons are the app's own, one generic icon per link type.
+The game's logo, photographs and typeface are not part of this identity and are not used. Icons follow the rule in `ICONS.md`: the game's own interface icons from the Hitman wiki where an icon carries a game meaning, HITMAPS symbols on the map, a real icon library for generic interface glyphs, and nothing drawn or typed by hand.
 
 ## 10. Open points
 
