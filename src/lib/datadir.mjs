@@ -38,3 +38,12 @@ export function units() {
   return out;
 }
 
+/** Game facts shared by every map (data/game/): condition types, rule sets, link types. Read at build time; the browser
+ *  gets the same object through the virtual module `virtual:hg-game` (src/integrations/data-media.mjs). */
+export function loadGame() {
+  return {
+    conditions: readYaml('game', 'conditions.yaml'),
+    rulesets: readYaml('game', 'rulesets.yaml'),
+    linkTypes: readYaml('game', 'link-types.yaml'),
+  };
+}

@@ -1,0 +1,33 @@
+# The rated rule sets (the classics). A run follows one when it earns the challenge of the same name, or when it says so
+# with `ruleset:`. def: each condition's default state under the rule set (a step value equal to it is not repeated on
+# screen); summary: the one-line form; rules: the full list (the "Rules" pop-up); hidden: rules that no condition key
+# carries, shown as an extra line; replaces: rule sets this one includes, which are then not shown beside it.
+# Sources: game data (Peacock contractdata GLOBAL/_CLASSICS_CHALLENGES.json) and the Hitman wiki pages of each rating.
+Silent Assassin:
+  icon: preset-sa
+  def: { kills: "no", seen: "no", bodies: "no", cameras: "no" }
+  summary: only targets · never spotted · no body found · recordings wiped
+  rules: [Complete the mission, Kill only the targets, No body may be found, Never get spotted, Erase any camera recording before the exit]
+Silent Assassin, Suit Only:
+  icon: preset-sa
+  def: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no" }
+  summary: only targets · never spotted · no body found · recordings wiped · suit
+  rules: [Complete the mission, Kill only the targets, No body may be found, Never get spotted, Erase any camera recording before the exit, Start in the suit and never change]
+  replaces: [Silent Assassin]
+Sniper Assassin:
+  icon: preset-sniper
+  def: { kills: "no" }
+  summary: every target by sniper rifle · only targets · bodies may be found
+  rules: [Complete the mission, Kill every target with a sniper rifle, Kill only the targets, Found bodies do not matter]
+A Tie to Die For:
+  icon: preset-sa
+  def: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no" }
+  summary: fiber wire on every target · suit · only targets · never spotted · no body · no recording
+  rules: [Start in a suit and never change, Kill every target with the fiber wire, Any knock-out of anyone fails it, No other death you cause, "No witness, no body found, no recording", Exit the mission]
+  hidden:
+    - { key: kills, state: "no", label: No KO, html: "Any knock-out of anyone fails it, even a non-lethal one." }
+Back to Basics:
+  icon: preset-sa
+  def: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no" }
+  summary: sniper kills · suit · only targets · never spotted · no body · no recording
+  rules: [Start in a suit and never change, Kill every target with a sniper rifle, Kill only the targets, "No witness, no body found, no recording", Exit the mission]

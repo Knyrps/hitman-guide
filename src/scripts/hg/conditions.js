@@ -1,58 +1,40 @@
-// Conditions band: "preset plus deviations". All labels, standard sentences, presets and classification rules live
-// here, so the set or wording of condition types is a change to this file only.
+// Conditions band: "preset plus deviations". The condition types, their labels and standard sentences, the rule sets and
+// the "allowed" wording come from data/game/ (virtual:hg-game); this file only applies them.
+import GAME from 'virtual:hg-game';
 (function () {
   'use strict';
   const HG = (window.HG = window.HG || {});
 
   // key → label (tag), sentence when allowed (ok), when forbidden (no), prefix for the run's own sentence (must).
-  const COND = {
-    alive:   { label: 'Keep alive', ok: '', no: '', must: '', icon: 'cond-alive' },
-    kills:   { label: 'Kills',      ok: 'Other kills: fine',   no: 'Kill only the targets', must: '',          icon: 'cond-kills', fine: 'other kills' },
-    seen:    { label: 'Spotted',    ok: 'Spotted: fine',       no: 'Never get spotted',     must: '',          icon: 'cond-seen', fine: 'being spotted' },
-    bodies:  { label: 'Bodies',     ok: 'Found bodies: fine',  no: 'No body may be found',  must: '',          icon: 'cond-bodies', fine: 'bodies' },
-    cameras: { label: 'Cameras',    ok: 'Cameras: fine',       no: 'No recordings',         must: '',          icon: 'cond-cameras', fine: 'cameras' },
-    clothes: { label: 'Clothes',    ok: 'Any disguise',        no: 'Suit only',             must: 'Wear',      icon: 'cond-clothes', fine: 'any disguise' },
-    weapon:  { label: 'Kill with',  ok: 'Any weapon',          no: '',                      must: '',          icon: 'cond-weapon', fine: 'any weapon' },
-    exit:    { label: 'Exit',       ok: 'No exit needed: quit from the menu', no: '',       must: '',          icon: 'cond-exit', fine: 'no exit needed (quit from the menu)' },
-  };
-  const ORDER = ['alive', 'kills', 'seen', 'bodies', 'cameras', 'clothes', 'weapon', 'exit'];
+  const COND = Object.fromEntries(GAME.conditions.types.map(({ key, ...d }) => [key, d]));
+  const ORDER = GAME.conditions.types.map((t) => t.key);
+  const FINE_KEYS = GAME.conditions.fineKeys;
 
   // Rated presets. `def` is each key's default state under the preset: a step value equal to it is not repeated.
-  const SA = { kills: 'no', seen: 'no', bodies: 'no', cameras: 'no' };
-  const PRESETS = {
-    'Silent Assassin': { icon: 'preset-sa', def: { ...SA }, summary: 'only targets · never spotted · no body found · recordings wiped',
-      rules: ['Complete the mission', 'Kill only the targets', 'No body may be found', 'Never get spotted', 'Erase any camera recording before the exit'] },
-    'Silent Assassin, Suit Only': { icon: 'preset-sa', def: { ...SA, clothes: 'no' }, summary: 'only targets · never spotted · no body found · recordings wiped · suit',
-      rules: ['Complete the mission', 'Kill only the targets', 'No body may be found', 'Never get spotted', 'Erase any camera recording before the exit', 'Start in the suit and never change'] },
-    'Sniper Assassin': { icon: 'preset-sniper', def: { kills: 'no' }, summary: 'every target by sniper rifle · only targets · bodies may be found',
-      rules: ['Complete the mission', 'Kill every target with a sniper rifle', 'Kill only the targets', 'Found bodies do not matter'] },
-    'A Tie to Die For': { icon: 'preset-sa', def: { ...SA, clothes: 'no' }, summary: 'fiber wire on every target · suit · only targets · never spotted · no body · no recording',
-      rules: ['Start in a suit and never change', 'Kill every target with the fiber wire', 'Any knock-out of anyone fails it', 'No other death you cause', 'No witness, no body found, no recording', 'Exit the mission'],
-      hidden: [{ key: 'kills', state: 'no', label: 'No KO', html: 'Any knock-out of anyone fails it, even a non-lethal one.' }] },
-    'Back to Basics': { icon: 'preset-sa', def: { ...SA, clothes: 'no' }, summary: 'sniper kills · suit · only targets · never spotted · no body · no recording',
-      rules: ['Start in a suit and never change', 'Kill every target with a sniper rifle', 'Kill only the targets', 'No witness, no body found, no recording', 'Exit the mission'] },
-  };
+  const PRESETS = GAME.rulesets;
 
-  // A run is rated when the challenges its steps earn include the classic of that name. Replace with a `preset:` field later.
+  // A run is rated when the challenges its steps earn include the classic of that name, or when it names its rule set.
   HG.runPresets = function (run, challenges) {
+    if (run.ruleset !== undefined) return run.ruleset ? [run.ruleset] : [];
     const names = new Set(run.legs.flatMap((l) => l.earns).map((c) => challenges[c]?.name));
-    let ps = Object.keys(PRESETS).filter((n) => names.has(n));
-    if (ps.includes('Silent Assassin, Suit Only')) ps = ps.filter((p) => p !== 'Silent Assassin');
-    return ps;
+    const ps = Object.keys(PRESETS).filter((n) => names.has(n));
+    return ps.filter((p) => !ps.some((q) => (PRESETS[q].replaces ?? []).includes(p)));
   };
 
   // An own sentence that only says "allowed" is not a requirement (whole value or leading words, case-insensitive).
-  // Replace this one function once the data carries an explicit state.
-  const ALLOWED = /^(any|none needed|none|no need|not needed|does not matter|doesn't matter|fine|free)\b/i;
+  const words = (xs) => xs.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const ALLOWED = new RegExp(`^(${words(GAME.conditions.allowedStart)})\\b`, 'i');
+  const ALLOWED_WHOLE = new RegExp(`^(${words(GAME.conditions.allowedWhole)})\\.?$`, 'i');
   const plain = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.trim(); };
   function classify(s) {
+    if (s.is) return s.is;     // explicit state from the data: ok, no or must
     if (s.state === 'must' && s.key !== 'alive' && ALLOWED.test(plain(s.html))) return 'ok';
     return s.state;            // ok = allowed (green), no = forbidden (red), must = required (amber)
   }
   function sentence(s, state) {
     const d = COND[s.key] ?? { label: s.key, ok: '', no: '', must: '' };
     if (state === 'ok') {
-      if (s.state === 'ok' || /^(none needed|not needed|no need|none|fine|free|does not matter)\.?$/i.test(plain(s.html))) return HG.esc(d.ok || `${d.label}: fine`);
+      if (s.state === 'ok' || ALLOWED_WHOLE.test(plain(s.html))) return HG.esc(d.ok || `${d.label}: fine`);
       return s.html;
     }
     if (state === 'no' && s.state === 'no') return HG.esc(d.no || d.label);
@@ -79,7 +61,7 @@
       const isNew = !!was && sig(was.get(key)) !== sig(s);
       const base = def[key] ?? 'ok';
       // Equal to the preset's default (or allowed under no preset): not repeated.
-      if (state === base && state !== 'must') { if (state === 'ok' && ['kills', 'seen', 'bodies', 'cameras'].includes(key)) fine.push(d.fine); continue; }
+      if (state === base && state !== 'must') { if (state === 'ok' && FINE_KEYS.includes(key)) fine.push(d.fine); continue; }
       if (!presets.length && key === 'exit' && state === 'ok') { fine.push(d.fine); continue; }
       if (presets.length && base === 'no' && state === 'ok') broken = true;   // the step lifts one of the preset's rules
       rest.push({ key, state, label: d.label, icon: d.icon, html: sentence(s, state), isNew: isNew || (presets.length > 0 && base === 'no' && state === 'ok') });

@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MEDIA } from '../lib/datadir.mjs';
+import { MEDIA, DATA, loadGame } from '../lib/datadir.mjs';
 
 const TYPES = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 
@@ -13,6 +13,7 @@ export default function dataMedia() {
   return {
     name: 'data-media',
     hooks: {
+      'astro:config:setup': ({ updateConfig }) => updateConfig({ vite: { plugins: [gameModule()] } }),
       'astro:config:done': ({ config }) => { base = config.base.replace(/\/?$/, '/'); },
       'astro:server:setup': ({ server }) => {
         server.middlewares.use((req, res, next) => {
@@ -33,3 +34,16 @@ export default function dataMedia() {
   };
 }
 
+// `import GAME from 'virtual:hg-game'` in browser code: the game facts of data/game/ as one JSON object, built in.
+function gameModule() {
+  const ID = 'virtual:hg-game', RID = '\0' + ID;
+  return {
+    name: 'hg-game',
+    resolveId: (id) => (id === ID ? RID : undefined),
+    load(id) {
+      if (id !== RID) return undefined;
+      for (const f of ['conditions.yaml', 'rulesets.yaml', 'link-types.yaml']) this.addWatchFile(path.join(DATA, 'game', f));
+      return `export default ${JSON.stringify(loadGame())};`;
+    },
+  };
+}

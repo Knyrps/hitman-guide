@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { marked } from 'marked';
 import { iconHtml, iconFile } from './icons.ts';
 
-import { readYaml, readJson, exists as has, units as allUnits } from './datadir.mjs';
+import { readYaml, readJson, exists as has, units as allUnits, loadGame } from './datadir.mjs';
 const read = (f: string) => readYaml(f);
 const exists = (f: string) => has(f);
 
@@ -15,11 +15,9 @@ export const SCOPES = [
 ] as const;
 const Scope = z.enum(['m20', 'unlocks', 'all']);
 
-export const TYPES: Record<string, string> = {
-  target: 'Target', npc: 'Character', disguise: 'Disguise', area: 'Area', poi: 'Place', object: 'Interactable',
-  item: 'Item', intel: 'Intel', start: 'Starting location', pickup: 'Agency pickup / stash', exit: 'Exit',
-  shortcut: 'Shortcut', unlock: 'Unlock', challenge: 'Challenge', save: 'Save',
-};
+// Entity types, condition types and rule sets are game facts kept in data/game/.
+const GAME = loadGame();
+export const TYPES: Record<string, string> = GAME.linkTypes;
 
 const Location = z.object({
   floor: z.number(), x: z.number(), y: z.number(),
@@ -39,13 +37,8 @@ const AT = /^[a-z]+\/[a-z0-9-]+(#\d+)?$/;
 // Standing conditions shown at the edge of the map at all times. Each value is "ok" (allowed), "no" (forbidden),
 // or a short text for a requirement ("[[disguise/metal-worker]] until brazier 4"). A run sets them once; a leg can
 // change some of them, and the change holds from that leg on.
-export const STATUS_KEYS = ['alive', 'kills', 'seen', 'bodies', 'cameras', 'clothes', 'weapon', 'exit'] as const;
-const Status = z.object({
-  kills: z.string(), seen: z.string(), bodies: z.string(), cameras: z.string(),
-  clothes: z.string(), weapon: z.string(), exit: z.string(),
-  // People who must not die yet, because a later step needs them. "none" clears it.
-  alive: z.string(),
-}).partial().strict();
+export const STATUS_KEYS = (GAME.conditions.types as { key: string }[]).map((t) => t.key);
+const Status = z.object(Object.fromEntries(STATUS_KEYS.map((k) => [k, z.string()]))).partial().strict();
 const Leg = z.object({
   id: z.string(), do: z.string(), text: z.string().default(''), at: z.string().regex(AT).optional(), aim: z.string().regex(AT).optional(),
   // The places this one step is about, when there are several (five tapes, six mole holes): entity ids, or "id#n" for
