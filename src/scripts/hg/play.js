@@ -1,5 +1,7 @@
 // Play page: overview → briefing → play → debrief → next run / finished. State lives in the URL hash and localStorage.
 // Geometry rule: on Next, Back or a row click nothing moves but the highlight. Every region has a fixed size per run.
+import { prune } from '../../lib/prune.mjs';
+
 (async function () {
   'use strict';
   const HG = window.HG, $ = (id) => document.getElementById(id), esc = HG.esc, fmt = HG.fmt;
@@ -131,9 +133,13 @@
     if (q.met) return true;
     const own = store.owned(), lv = store.mastery(unit);
     if ((q.kind === 'item' || q.kind === 'disguise') && (own.has(q.name.toLowerCase()) || (q.id && own.has(q.id)))) return true;
+    // Gear by capability: any item of the reader's own that does the job.
+    if (q.kind === 'gear' && q.items.some((n) => own.has(n))) return true;
     return q.level != null && lv != null && lv >= q.level;
   };
-  const reqText = (q) => `${esc(q.name)}${q.kind !== 'mastery' && q.level ? ` (mastery ${q.level})` : ''}`;
+  // A capability names the reader's own item that fits ("Lockpick: your Lockpick Mk III") when there is one.
+  const yours = (q) => { if (q.kind !== 'gear') return ''; const own = store.owned(); const n = q.have ?? q.items.find((x) => own.has(x)); return n ? `: your ${esc(n)}` : ''; };
+  const reqText = (q) => `${esc(q.name)}${yours(q)}${q.kind !== 'mastery' && q.level ? ` (mastery ${q.level})` : ''}`;
   // A step's way: the first variant whose requirements are all met, unless the main line was chosen for this step.
   const mainWay = () => store.pref('mainWay', {});
   const variantOf = (l) => (l.variants ?? []).find((v) => v.requires.every(metReq)) ?? null;
@@ -141,6 +147,23 @@
   const doOf = (l) => wayOf(l)?.do ?? l.do;
   // Steps that an active variant of an earlier or later step of the run makes unnecessary: key → the covering step.
   const coveredBy = (r) => { const m = new Map(); r.legs.forEach((l, i) => { const v = wayOf(l); for (const k of v?.replaces ?? []) m.set(k, i); }); return m; };
+
+  // What is left for a player who has done part of a run (guides written to the block rules only): the steps of every
+  // block that still pays something, plus the path to it. Nothing is marked in a run that is untouched or finished.
+  let leftMemo = { sig: null, map: new Map() };
+  function leftOf(r) {
+    if (!D.blocks) return null;
+    const d = done(), sig = [...d].sort().join('|');
+    if (leftMemo.sig !== sig) {
+      const res = prune(D.runs.map((x) => ({ id: x.id, legs: x.legs.map((l) => ({ id: l.key, save: l.save, load: l.load, earns: l.earns, towards: l.towards })) })), { done: [...d] });
+      const map = new Map();
+      for (const x of res.runs) { const rows = new Map(x.steps.map((s) => [s.id, s])); map.set(x.run, { rows, saves: new Set(x.steps.map((s) => s.thenSave).filter(Boolean)) }); }
+      leftMemo = { sig, map };
+    }
+    const all = r.legs.flatMap((l) => l.earns);
+    if (!all.some((c) => d.has(c)) || all.every((c) => d.has(c))) return null;
+    return leftMemo.map.get(r.id);
+  }
 
   function needed() {
     const d = done(), seen = new Set(), left = xpLeft(), last = new Map();
@@ -274,7 +297,7 @@
   // ---------- step list (built once per run; Next only moves the highlight) ----------
   let builtFor = null;
   function buildList(r) {
-    const cut = cutOf(r), d = done(), covered = coveredBy(r);
+    const cut = cutOf(r), d = done(), covered = coveredBy(r), left = leftOf(r);
     let branch = false, html = '';
     const lv = levels(r);
     r.legs.forEach((l, i) => {
@@ -285,7 +308,8 @@
       for (const e of events(l)) html += `<li class="div ${e.kind}${e.kind === 'load' ? '' : ib}"><span class="key">${e.slot}</span>${esc(e.text)}</li>`;
       const all = l.earns.length && l.earns.every((c) => d.has(c));
       const cov = covered.has(l.key);
-      html += `<li class="row${ib}${i > cut ? ' spare' : ''}${cov ? ' covered' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(doOf(l))}</span>${all ? '<span class="ok">popped</span>' : cov ? '<span class="ok">skip</span>' : ''}</button></li>`;
+      const gone = left && !left.rows.get(l.key)?.keep;
+      html += `<li class="row${ib}${i > cut ? ' spare' : ''}${cov || gone ? ' covered' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(doOf(l))}</span>${gone ? '<span class="ok">skip</span>' : all ? '<span class="ok">popped</span>' : cov ? '<span class="ok">skip</span>' : ''}</button></li>`;
     });
     const top = builtFor === r.id ? stepsOl.scrollTop : null;
     stepsOl.innerHTML = html;
@@ -548,6 +572,7 @@
   $('dbody').addEventListener('load', bodyFade, true);
   // Switch a step between the main line and the way the profile's gear allows; remembered per step in this browser.
   $('dbody').addEventListener('click', (e) => {
+    const sk = e.target.closest('button[data-skipto]'); if (sk) { go(+sk.dataset.skipto); return; }
     const b = e.target.closest('button[data-main], button[data-variant]'); if (!b) return;
     const m = { ...mainWay() };
     if (b.dataset.main) m[b.dataset.main] = true; else delete m[b.dataset.variant];
@@ -574,6 +599,11 @@
     const i = st.leg, l = r.legs[i], d = done();
     $('stepno').textContent = `Step ${i + 1} / ${r.legs.length}`;
     $('evt').innerHTML = events(l).map((e) => evHtml(e)).join('');
+    // When exactly to save or load: behind the save bar (hover, or a click to keep it open), not in the step's text.
+    const ev = $('evt'); evtPin = false; evtPop.hidden = true;
+    ev.classList.toggle('hasinfo', !!l.evt?.html);
+    if (l.evt?.html) { ev.insertAdjacentHTML('beforeend', '<span class="fi" aria-hidden="true">i</span>'); evtPop.innerHTML = `${l.evt.kind === 'load' ? 'Load' : 'Save'} ${l.evt.html}`; }
+    ev.title = l.evt?.html ? 'When to save: hover, or click to keep it open' : '';
     const hp = headPlace(l, i);
     $('fromto').innerHTML = HG.arrows(hp.ft);
     const way = wayOf(l), alt = variantOf(l), cover = coveredBy(r).get(l.key);
@@ -584,11 +614,22 @@
     $('dtags').innerHTML = warns + (hp.tags.length ? hp.tags.map((t) => `<span class="tag">${t}</span>`).join('') : l.tags.length || hasMap ? '' : '<span class="tag nomark">No marker: see text</span>');
     const unv = $('unvline');
     // The full unverified text is in the body; the head line only points there, at every width (P11).
-    if (l.unv) { unv.hidden = false; unv.innerHTML = '<b>Unverified</b><span>fallback in the text below</span>'; unv.title = 'Show the full text and fallback'; }
+    if (l.unv) { unv.hidden = false; unv.innerHTML = '<b>Unverified</b><span>open the fallback</span>'; unv.title = 'Show the full text and fallback'; }
     else { unv.hidden = true; unv.innerHTML = ''; }
     // Body: the instruction first, then the unverified text with its fallback, the note, the sources, and the step's things.
     const body = [];
     // Variants: the way the active profile can take is shown, the main (from-zero) line one click away.
+    const left = leftOf(r), row = left?.rows.get(l.key);
+    if (left && !row.keep) {
+      const nx = r.legs.findIndex((x, j) => j > i && left.rows.get(x.key)?.keep);
+      body.push(`<div class="callout way" data-left="skip"><span class="k">Already done</span>Everything this part of the run pays is ticked, and nothing you still need continues from it. ${nx < 0 ? 'Nothing is left in this run after it.' : `<button type="button" class="btn small" data-skipto="${nx}">Skip to step ${nx + 1}</button>`}</div>`);
+    } else if (left) {
+      const tips = [];
+      if (l.load && row.load === null) tips.push('No load needed: the other branches from this save are done, so play straight on from the step before the save.');
+      if (l.save && !left.saves.has(l.save)) tips.push('This save is not needed any more: only one part of the run still continues from here.');
+      if (row.why === 'setup' && l.earns.length) tips.push('Nothing new pops here, but a later step you still need continues from this one.');
+      if (tips.length) body.push(`<div class="callout way" data-left="keep"><span class="k">What is left</span>${tips.join(' ')}</div>`);
+    }
     if (cover !== undefined) body.push(`<div class="callout way" data-covered><span class="k">Covered by your way</span>Step ${cover + 1} already does this with your gear: you can skip this step. The main line follows.</div>`);
     if (alt) body.push(way
       ? `<div class="callout way" data-way="variant"><span class="k">Your way</span>Uses ${alt.requires.map(reqText).join(', ')}. <button type="button" class="btn small" data-main="${l.key}">Show the main way</button></div>`
@@ -596,10 +637,13 @@
     if (l.requires?.length) body.push(`<div class="callout"><span class="k">Needs</span>${l.requires.map((q) => `${reqText(q)}${metReq(q) ? '' : ' <span class="tag warn">missing</span>'}`).join(', ')}</div>`);
     const text = way ? way.text : l.text;
     if (text) body.push(`<p class="instr">${boldFirst(text)}</p>`);
-    if (way?.note) body.push(`<div class="callout"><span class="k">Note</span>${way.note}</div>`);
-    if (l.evt?.html) body.push(`<div class="evtline">${l.evt.kind === 'load' ? 'Load' : 'Save'} ${l.evt.html}</div>`);
-    if (l.unv) body.push(`<div class="callout unv" id="unvfull"><span class="k">Unverified · fallback</span>${l.unv}</div>`);
-    if (l.note) body.push(`<div class="callout"><span class="k">Note</span>${l.note}</div>`);
+    // Background (when the game counts it, why this way) and unverified parts are folded behind a chip each, so the
+    // step shows only what to do. Hover peeks, a click keeps it open.
+    const folds = [];
+    if (l.unv) folds.push(`<details class="fold unv" id="unvfull"><summary><span class="fi" aria-hidden="true">!</span>Unverified · fallback</summary><div class="fbody">${l.unv}</div></details>`);
+    const notes = [way?.note, l.note].filter(Boolean);
+    if (notes.length) folds.push(`<details class="fold"><summary><span class="fi" aria-hidden="true">i</span>Background</summary><div class="fbody">${notes.map((n) => `<p>${n}</p>`).join('')}</div></details>`);
+    if (folds.length) body.push(`<div class="folds">${folds.join('')}</div>`);
     if (l.sources.length) body.push(`<details><summary>Sources (${l.sources.length})</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${esc(s.label)}${HG.lib('external', 'tx', 'opens in a new tab')}</a></li>`).join('')}</ul></details>`);
     body.push(entityTiles(l));
     const db = $('dbody'); db.innerHTML = body.join(''); db.scrollTop = 0;
@@ -608,8 +652,12 @@
     // Ticks: sized to this step (0 to 3 rows, more scroll inside); absent when the step pops nothing.
     const pops = $('pops');
     pops.hidden = !l.earns.length;
-    pops.style.setProperty('--rows', Math.min(3, l.earns.length));
-    pops.innerHTML = l.earns.length ? `<h3>Should pop here · tick when it does <kbd>T</kbd></h3>${l.earns.map((c) => tickRow(c, d)).join('')}<div class="popsmore" hidden></div>` : '';
+    // On a wide screen every row is shown: what should pop must never hide behind a scroll (twelve is only a guard).
+    // On a phone the block is pinned over the text, so it stays at three rows with the "+n more" cue.
+    pops.style.setProperty('--rows', Math.min(innerWidth < 768 ? 3 : 12, l.earns.length));
+    pops.innerHTML = l.earns.length ? `<h3>Should pop here · <kbd>T</kbd> tick <kbd>S</kbd> skip</h3>${l.earns.map((c) => tickRow(c, d)).join('')}<div class="popsmore" hidden></div>` : '';
+    if (tickAt !== l.key) { tickAt = l.key; tickCur = null; }
+    markTickCur();
     pops.scrollTop = 0; popsCue();
     // Coming up: always the next three steps; a save, load or level change before a step shows as a chip in its row.
     const items = [];
@@ -645,8 +693,20 @@
   $('pops').addEventListener('scroll', popsCue, { passive: true });
   const focusNext = () => $(innerWidth < 768 ? 'tnext' : 'next').focus({ preventScroll: true });
   $('coming').addEventListener('click', (e) => { const b = e.target.closest('button[data-leg]'); if (b) { go(+b.dataset.leg); focusNext(); } });
+  // Folded background: with a mouse, hovering opens it as an overlay and leaving closes it; a click pins it in the text.
+  const canHover = matchMedia('(hover: hover)').matches;
+  $('dbody').addEventListener('mouseover', (e) => { const d = e.target.closest('details.fold'); if (canHover && d && !d.open) { d.classList.add('peek'); d.open = true; } });
+  $('dbody').addEventListener('mouseout', (e) => { const d = e.target.closest('details.fold'); if (d && d.classList.contains('peek') && !d.contains(e.relatedTarget)) { d.open = false; d.classList.remove('peek'); } });
+  $('dbody').addEventListener('click', (e) => { const sm = e.target.closest('details.fold > summary'); if (!sm) return; const d = sm.parentElement; if (d.classList.contains('peek')) { e.preventDefault(); d.classList.remove('peek'); } });
+  const evtPop = Object.assign(document.createElement('div'), { id: 'evtpop', hidden: true }); detail.append(evtPop);
+  let evtPin = false;
+  const evtShow = (on) => { if (!$('evt').classList.contains('hasinfo')) return; evtPop.style.top = `${$('evt').getBoundingClientRect().bottom - detail.getBoundingClientRect().top + detail.scrollTop + 4}px`; evtPop.hidden = !on; };
+  $('evt').addEventListener('mouseenter', () => evtShow(true));
+  $('evt').addEventListener('mouseleave', () => { if (!evtPin) evtShow(false); });
+  $('evt').addEventListener('click', () => { evtPin = !evtPin; evtShow(evtPin); });
   $('unvline').addEventListener('click', () => {
     const f = $('unvfull'); if (!f) return;
+    f.classList.remove('peek'); f.open = true;
     if (innerWidth < 768) f.scrollIntoView({ block: 'start' }); else { const db = $('dbody'); db.scrollTop = f.offsetTop - db.offsetTop - 8; }
     f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true });
   });
@@ -688,21 +748,42 @@
   }
   function afterTicks() {
     const r = run(); if (!r) return;
-    if (st.phase === 'play') { buildList(r); markList(r, false); runStrip(r); }
+    if (st.phase === 'play') { buildList(r); markList(r, false); runStrip(r); markTickCur(); }
     else if (st.phase === 'debrief') renderPage();
     HG.wikiIcons(play);
   }
   window.addEventListener('hg:ticks', (e) => { if (e.detail === unit) refreshTicks(); });
+  // Tick cursor: one row of the step is marked. T ticks it and moves on to the next open row; S skips it without
+  // ticking. So "the first and the third popped" is T, S, T. Works the same from the remote control.
+  let tickCur = null, tickAt = null;
+  const stepEarns = () => { const r = run(); return r && st.phase === 'play' ? r.legs[st.leg].earns : []; };
+  function markTickCur() {
+    const earns = stepEarns(), d = done();
+    if (!earns.includes(tickCur)) tickCur = earns.find((x) => !d.has(x)) ?? null;
+    document.querySelectorAll('#pops .tick').forEach((row) => { const on = row.querySelector('input')?.dataset.ch === tickCur; row.classList.toggle('sel', on); if (on) row.scrollIntoView({ block: 'nearest' }); });
+    popsCue?.();
+  }
+  // The next row after the marked one (wrapping): any row when skipping, the next open one after a tick.
+  function tickMove(openOnly) {
+    const earns = stepEarns(), d = done(), n = earns.length; if (!n) return;
+    const from = Math.max(0, earns.indexOf(tickCur));
+    for (let k = 1; k <= n; k++) { const c = earns[(from + k) % n]; if (!openOnly || !d.has(c)) { tickCur = c; return; } }
+    tickCur = openOnly ? null : tickCur;
+  }
+  function tickSkip() { if (!stepEarns().length) return; tickMove(false); markTickCur(); }
   function tickFirst() {
     const r = run(); if (!r || st.phase !== 'play') return;
-    const c = r.legs[st.leg].earns.find((x) => !done().has(x));
+    markTickCur();
+    // On a row that is already ticked (reached with S), T takes the tick back.
+    if (tickCur && done().has(tickCur) && r.legs[st.leg].earns.includes(tickCur)) { setTick(tickCur, false); refreshTicks(); tickToast(tickCur, false); return; }
+    const c = tickCur && !done().has(tickCur) ? tickCur : r.legs[st.leg].earns.find((x) => !done().has(x));
     if (!c) {
       // Keep the Undo of the ticks just made; only say that nothing else is left.
       if (undoT.list.length && Date.now() - undoT.at <= 4000) { undoT.at = Date.now(); toast(`${undoT.list.length > 1 ? `${undoT.list.length} ticked` : `Ticked: ${chName(undoT.list[0][0])}`} · nothing else here`, undoAll); }
       else toast('Nothing left to tick at this step');
       return;
     }
-    setTick(c, true); refreshTicks();
+    tickCur = c; setTick(c, true); tickMove(true); refreshTicks();
     tickToast(c, true);
   }
 
@@ -987,7 +1068,7 @@
   document.addEventListener('pointerdown', (e) => { if (list.classList.contains('open') && !list.contains(e.target) && !e.target.closest('[data-act=list], #tsteps')) closeList(); });
 
   // ---------- keys (never scroll the page; inactive while typing or with a modifier) ----------
-  HG.keys = [['→ N', 'Next step'], ['← P', 'Previous step'], ['1 2 3 4 5', 'Jump to the step that makes that slot\'s save'], ['T', 'Tick the first open challenge of the step (Undo in the toast)'],
+  HG.keys = [['→ N', 'Next step'], ['← P', 'Previous step'], ['1 2 3 4 5', 'Jump to the step that makes that slot\'s save'], ['S', 'Skip the marked challenge without ticking it (first and third popped: T, S, T)'], ['T', 'Tick the marked challenge of the step, then mark the next open one (Undo in the toast)'],
     ['[ ]', 'Floor down / up'], ['L', 'Step list'], ['M', 'Map (phone)'], ['O', 'Overview'], ['B', 'Briefing, and back to the step'], ['/', 'Switch mission'], ['?', 'This list'], ['Esc', 'Close']];
   // Remote control (opt-in: More, Settings): a helper on this computer passes on desktop hotkeys, so Next, Back and
   // Tick work while the game has the focus. ?remote=1 in the address switches it on too, ?remote=0 off.
@@ -997,7 +1078,7 @@
   const remoteConnect = () => {
     remoteEs?.close(); remoteEs = null;
     const r = HG.remote(); if (!r.on) return;
-    const keys = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't' };
+    const keys = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't', skip: 's' };
     remoteEs = new EventSource(`http://127.0.0.1:${r.port}/events`);
     remoteEs.onmessage = (e) => { if (keys[e.data]) document.dispatchEvent(new KeyboardEvent('keydown', { key: keys[e.data], bubbles: true })); };
   };
@@ -1028,6 +1109,7 @@
         if (!e.target.closest?.('.dbody, .steps, .page, .pops, textarea, select')) handled(); break;
       case '1': case '2': case '3': case '4': case '5': if (r && st.phase === 'play') { handled(); slotJump(+k, r); } break;
       case 't': case 'T': handled(); tickFirst(); break;
+      case 's': case 'S': if (stepEarns().length) { handled(); tickSkip(); } break;
       case '[': handled(); mp?.floorStep(-1); break;
       case ']': handled(); mp?.floorStep(1); break;
       case 'l': case 'L': if (st.phase === 'play') { handled(); toggleList(); } break;

@@ -532,7 +532,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
           const e = run.legs[i].earns.length;
           const p = await page.evaluate(() => { const p = document.getElementById('pops'); return { hidden: p.hidden || p.getBoundingClientRect().height === 0, rows: p.querySelectorAll('.tick').length, h: p.getBoundingClientRect().height, text: p.innerText }; });
           const rowH = phone ? 44 : 36;
-          const ok = e === 0 ? p.hidden : !p.hidden && p.rows === e && p.h <= 26 + Math.min(3, e) * (rowH + 20) && !/Nothing pops/i.test(p.text);
+          const ok = e === 0 ? p.hidden : !p.hidden && p.rows === e && p.h <= 26 + Math.min(phone ? 3 : 12, e) * (rowH + 44) && !/Nothing pops/i.test(p.text);
           if (!ok) { bad++; where.push(`${r}#${i + 1}: ${e} pops, block ${p.hidden ? 'absent' : Math.round(p.h) + 'px'}`); }
         }
       }
@@ -686,7 +686,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
             const badC = chips.filter((c) => Math.round(c.getBoundingClientRect().height) !== 32).length;
             let cut, fade;
             if (!phone) { cut = [...db.children].some((e) => e.getBoundingClientRect().bottom > dr.bottom + 1); fade = db.classList.contains('more'); }
-            else { const f = document.getElementById('dfoot').getBoundingClientRect(); cut = [...db.querySelectorAll('.etile, .echip, p, .callout')].some((e) => e.getBoundingClientRect().bottom > f.top + 1); fade = document.getElementById('detail').classList.contains('more'); }
+            else { const f = document.getElementById('dfoot').getBoundingClientRect(); cut = [...db.querySelectorAll('.etile, .echip, p, .callout, .folds')].some((e) => e.getBoundingClientRect().bottom > f.top + 1); fade = document.getElementById('detail').classList.contains('more'); }
             return { tiles: tiles.length, chips: chips.length, badT, badC, cut, fade };
           }, phone);
           tilesSeen += r.tiles; chipsSeen += r.chips; badTiles += r.badT; badChips += r.badC;
@@ -714,16 +714,16 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
             return { rows: rows.length, full, cue: cue ? +cue.textContent.match(/\d+/)[0] : 0 };
           });
           if (r.cue) cued++;
-          const ok = r.full >= Math.min(3, r.rows) - (r.cue ? r.rows - r.full : 0) && r.full + r.cue === r.rows && (r.full >= Math.min(2, r.rows));
+          const ok = r.full >= Math.min(phone ? 3 : 12, r.rows) - (r.cue ? r.rows - r.full : 0) && r.full + r.cue === r.rows && (r.full >= Math.min(2, r.rows));
           if (!ok) { bad++; where.push(`${uid.slice(0, 6)}/${rid}#${i + 1}: ${r.full} of ${r.rows} in view, cue +${r.cue}`); }
           if (uid === 'whittleton-creek' && rid === 'run-1' && i === 11) where.push(`WC R1 step 12: ${r.full} of ${r.rows} in view, cue +${r.cue}`);
         }
       }
-      // No step of the data pops more than three; a synthetic five-row block checks the cue: three rows in view, "+2 more".
+      // No step of the data pops more than three; a synthetic five-row block checks that all five rows are in view and no "+n more" cue appears.
       await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 11));
       const syn = await page.evaluate(() => new Promise((res) => { const ps = document.getElementById('pops'), t = ps.querySelector('.tick'); for (let k = 0; k < 2; k++) ps.insertBefore(t.cloneNode(true), ps.querySelector('.popsmore')); ps.dispatchEvent(new Event('scroll'));
-        requestAnimationFrame(() => { const c = ps.querySelector('.popsmore'), cr = c.getBoundingClientRect(), pr = ps.getBoundingClientRect(); res({ cue: c.hidden ? 0 : +c.textContent.match(/\d+/)[0], full: [...ps.querySelectorAll('.tick')].filter((x) => { const r = x.getBoundingClientRect(); return r.top >= pr.top - 1 && r.bottom <= cr.top + 1; }).length }); }); }));
-      if (!(syn.cue === 2 && syn.full === 3)) bad++;
+        requestAnimationFrame(() => { const c = ps.querySelector('.popsmore'), cr = c.getBoundingClientRect(), pr = ps.getBoundingClientRect(); res({ cue: c.hidden ? 0 : +c.textContent.match(/\d+/)[0], full: [...ps.querySelectorAll('.tick')].filter((x) => { const r = x.getBoundingClientRect(); return r.top >= pr.top - 1 && r.bottom <= (c.hidden ? pr.bottom : cr.top) + 1; }).length }); }); }));
+      if (!(phone ? syn.cue === 2 && syn.full === 3 : syn.cue === 0 && syn.full === 5)) bad++;   // wide: every row shown; phone: three rows and "+2 more"
       where.push(`synthetic 5 rows: ${syn.full} in view, cue +${syn.cue}`);
       report('P3', vp, bad === 0, `${n} steps with pops, ${bad} with a row cut off and no matching cue, ${cued} with a "+n more" cue${where.length ? ' · ' + where.slice(-5).join(' | ') : ''}`);
     }
@@ -910,7 +910,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
           n++;
           const r = await page.evaluate(() => {
             const vis = (e) => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden';
-            const full = document.getElementById('unvfull')?.innerText.replace(/^Unverified · fallback\s*/i, '').trim().slice(0, 40) ?? null;
+            const full = document.querySelector('#unvfull .fbody')?.textContent.trim().slice(0, 40) ?? null;
             const txt = document.getElementById('detail').innerText;
             const count = full ? txt.split(full).length - 1 : 0;
             const nm = [...document.querySelectorAll('#detail *, #mapwrap *')].filter((e) => e.children.length === 0 && /^No marker/i.test(e.textContent.trim()) && vis(e)).length;

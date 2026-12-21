@@ -102,7 +102,9 @@ export function playData(m: GuideMap) {
 
     // What the run needs that the baked-in profile may lack: its own requirements and the loadout gear it does not own.
     const needs = [...(run.requires ?? []).map((q) => m.reqView(q, run.id)),
-      ...(m.missingGear.get(run.id) ?? []).map((id: string) => ({ kind: 'item', id, name: m.entities.get(id)!.name, met: false, loadout: true }))];
+      ...(m.missingGear.get(run.id) ?? []).map((id: string) => id.startsWith('gear/')
+        ? { ...m.reqView({ gear: id.slice(5) }, run.id), loadout: true }
+        : { kind: 'item', id, name: m.entities.get(id)!.name, met: false, loadout: true })];
     return {
       id: run.id, title: run.title, scope: run.scope,
       ...(run.ruleset !== undefined ? { ruleset: run.ruleset === 'none' ? null : run.ruleset } : {}),
@@ -124,9 +126,9 @@ export function playData(m: GuideMap) {
           : `${placeName(prev.atId)} → <b>${placeName(l.atId) ?? 'no fixed place'}</b>`;
         const evt = l.load ? { kind: 'load', html: refLink(m, `save/${l.load}`) }
           : l.save ? { kind: 'save', html: `to <span>${refLink(m, `save/${l.save}`)}</span>${l.saveText ? `<span class="why"> ${r(l.saveText)}</span>` : ''}` }
-          : l.quicksave ? { kind: 'save', html: `to slot ${l.quickSlot} <span class="why">in case this step goes wrong.</span>` } : null;
+          : l.quicksave ? { kind: 'save', html: `to slot ${l.quickSlot} <span class="why">${typeof l.quicksave === 'string' ? r(l.quicksave) : 'in case this step goes wrong.'}</span>` } : null;
         return {
-          key: l.key, n: l.n, do: l.do, earns: l.earns, point: l.point ?? null, from: l.from ?? null, aim: l.aimPoint ?? null,
+          key: l.key, n: l.n, do: l.do, earns: l.earns, towards: l.towards, point: l.point ?? null, from: l.from ?? null, aim: l.aimPoint ?? null,
           at: l.atId ?? null, aimAt: l.aimId ?? null, load: l.load ?? null, save: l.save ?? null, quickSlot: l.quickSlot ?? null,
           loadName: l.load ? m.entities.get(`save/${l.load}`)!.name : null, saveName: l.save ? m.entities.get(`save/${l.save}`)!.name : null,
           status: STATUS_KEYS.filter((k) => shown(l.now[k])).map((k) => condItem(k, l.now[k])),
@@ -152,7 +154,7 @@ export function playData(m: GuideMap) {
     baseline: m.state.done, xp: Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])),
     keep: m.challenges.filter((c) => c.reward || c.category === 'The Classics').map((c) => c.id),
     challenges: challengeMeta(m),
-    hasMap: m.hasMap,
+    hasMap: m.hasMap, blocks: m.route.blocks,
     noMapNote: m.hasMap ? null : `<b>No map for this mission</b><p>HITMAPS offers it only as a tiled map, which this guide cannot draw. Every step says in words where to look. The interactive map is on <a href="${esc(m.hitmapsUrl)}" rel="noreferrer">HITMAPS</a>.</p>`,
     intro: r(m.route.intro), rules: m.route.rules.map(r), scopes: SCOPES,
     map: mapData(m), runs, cards: cardsData(m),

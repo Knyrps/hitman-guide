@@ -1,6 +1,6 @@
 // Sends a key press to the open guide tab when a global hotkey fires. The guide's Play page listens on the document
-// for ArrowRight (next), ArrowLeft (back) and T (tick), so the extension only has to press those there.
-const KEYS = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't' };
+// for ArrowRight (next), ArrowLeft (back), T (tick the marked challenge) and S (skip it), so the extension only has to press those there.
+const KEYS = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't', skip: 's' };
 
 chrome.commands.onCommand.addListener(async (command) => {
   const key = KEYS[command];

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { marked } from 'marked';
 import { iconHtml, iconFile } from './icons.ts';
 
+import { blocks as saveBlocks } from './prune.mjs';
 import { readYaml, readJson, exists as has, units as allUnits, loadGame } from './datadir.mjs';
 const read = (f: string) => readYaml(f);
 const exists = (f: string) => has(f);
@@ -46,9 +47,14 @@ const CondValue = z.union([z.string(), z.object({ is: z.enum(['allowed', 'forbid
 const AliveList = z.array(z.object({ who: z.string(), until: z.string().optional() }).strict());
 const Status = z.object(Object.fromEntries(STATUS_KEYS.map((k) => [k, k === 'alive' ? z.union([z.string(), AliveList]) : CondValue]))).partial().strict();
 export type CondVal = z.infer<typeof CondValue> | z.infer<typeof AliveList>;
-// What a run or step needs: an item or disguise the player owns (entity id), a mastery level, a starting location, or
+// What a run or step needs: gear by capability (any item that does the job), an item or disguise the player owns (entity id), a mastery level, a starting location, or
 // a disguise start (both unlocked by mastery when the mission's mastery list names them).
+// Gear by what it does (data/game/gear.yaml): per capability its label, text and the items that provide it, each with perks.
+type Gear = { label: string; text: string; items: Record<string, string[]> };
+export const GEAR: Record<string, Gear> = Object.fromEntries(Object.entries(GAME.gear as Record<string, { label: string; text: string; items: string[] | Record<string, string[]> }>)
+  .map(([k, g]) => [k, { label: g.label, text: g.text, items: Array.isArray(g.items) ? Object.fromEntries(g.items.map((n) => [n, []])) : g.items }]));
 const Requirement = z.union([
+  z.object({ gear: z.string(), with: z.array(z.string()).min(1).optional() }).strict(),
   z.object({ item: z.string().regex(/^(item|unlock|disguise)\/[a-z0-9-]+$/) }).strict(),
   z.object({ mastery: z.number().int().min(1) }).strict(),
   z.object({ start: z.string().regex(/^start\/[a-z0-9-]+$/) }).strict(),
@@ -68,7 +74,7 @@ const Leg = z.object({
   // one of an entity's locations. Only these and the destination are highlighted on the map; other places the text
   // merely mentions stay small.
   marks: z.array(z.string().regex(AT)).default([]),
-  earns: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
+  earns: z.array(z.string()).default([]), towards: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.union([z.boolean(), z.string()]).optional(),
   note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
   status: Status.optional(),
   warn: z.array(z.enum(WARN_IDS)).optional(),
@@ -79,7 +85,7 @@ const Leg = z.object({
 // the order they are listed; slots 4 and 5 take turns for the throwaway saves before risky steps. `kind` is kept for old data.
 export const FIXED_SLOTS = 3;
 export const QUICK_SLOTS = [4, 5];
-const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard']).optional(), captures: z.string() }).strict();
+const Save = z.object({ id: z.string(), name: z.string(), kind: z.enum(['save', 'hard', 'checkpoint']).optional(), captures: z.string() }).strict();
 const Run = z.object({
   id: z.string(), title: z.string(), scope: Scope, goal: z.string(), rules: z.array(z.string()).default([]),
   status: Status.default({}),
@@ -95,7 +101,8 @@ const Run = z.object({
   // Escalation levels: each starts at step `from`; its `status` applies from that step on (before the step's own).
   levels: z.array(z.object({ level: z.number().int().min(1), from: z.string(), status: Status.optional() }).strict()).optional(),
 }).strict();
-const Route = z.object({ intro: z.string(), rules: z.array(z.string()).default([]), runs: z.array(Run) }).strict();
+// blocks: the guide is written to the block rules (data/README.md, Blocks), so Play may tell a player who has done part of it which steps to skip.
+const Route = z.object({ intro: z.string(), rules: z.array(z.string()).default([]), blocks: z.boolean().default(false), runs: z.array(Run) }).strict();
 const MapMeta = z.object({
   id: z.string(), name: z.string(), mission: z.string(), region: z.string(), xpPerLevel: z.number(),
   maxLevel: z.number(), wiki: z.string().optional(),
@@ -183,6 +190,11 @@ export function loadMap(id: string) {
       wiki: c.wiki ?? c.name, locations: [], challenge: c,
     });
   }
+  // Every capability is an entity too, so guide text and loadouts can refer to "a lockpick" as [[gear/lockpick]].
+  for (const [k, g] of Object.entries(GEAR)) {
+    entities.set(`gear/${k}`, { id: `gear/${k}`, type: 'gear', name: g.label, locations: [],
+      summary: `${g.text} Any of these does the job: ${Object.keys(g.items).join(', ')}.` } as Entity);
+  }
   for (const e of entities.values()) {
     if (!TYPES[e.type]) fail(`entity ${e.id}: unknown type ${e.type}`);
     if (!e.image && e.wiki && wikiImages[e.wiki]) e.image = wikiImages[e.wiki];
@@ -198,6 +210,16 @@ export function loadMap(id: string) {
   const reqView = (q: Req, where: string) => {
     const masteryOf = (ref: string) => meta.mastery.find((m) => m.ref === ref)?.level;
     if ('mastery' in q) return { kind: 'mastery', name: `Mastery ${q.mastery}`, level: q.mastery, met: state.masteryLevel >= q.mastery };
+    if ('gear' in q) {
+      const g = GEAR[q.gear] ?? fail(`${where}: unknown gear "${q.gear}" (data/game/gear.yaml)`);
+      const known = new Set(Object.values(g.items).flat());
+      for (const p of q.with ?? []) if (!known.has(p)) fail(`${where}: gear ${q.gear} has no item with the perk "${p}"`);
+      // The items that do the job (all perks asked for), lower-case, so the browser can match its own gear list.
+      const items = Object.entries(g.items).filter(([, perks]) => (q.with ?? []).every((p) => perks.includes(p))).map(([n]) => n);
+      const have = items.find((n) => owned.has(n.toLowerCase()));
+      return { kind: 'gear', id: `gear/${q.gear}`, name: q.with?.length ? `${g.label} (${q.with.join(', ')})` : g.label,
+        items: items.map((n) => n.toLowerCase()), ...(have ? { have } : {}), met: !!have };
+    }
     const id = 'item' in q ? q.item : 'start' in q ? q.start : q.disguise;
     const e = entities.get(id) ?? fail(`${where}: ${id} does not exist`);
     if ('item' in q) return { kind: 'item', id, name: e.name, met: owned.has(e.name.toLowerCase()) };
@@ -208,6 +230,8 @@ export function loadMap(id: string) {
   for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`profile ${PROFILE}: unknown challenge ${d} in progress`);
 
   // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
+  // Saves and loads cut the runs into blocks (see prune.mjs); a load of a save nothing has made yet has no block to continue from.
+  try { saveBlocks(route.runs); } catch (e) { fail((e as Error).message); }
   for (const run of route.runs) {
     // Slot assignment. Each fixed save gets a slot of its own as long as there are unused ones. Only when a run has
     // more fixed saves than slots is a slot reused, and then only one whose save is spent: its last load lies before
@@ -222,6 +246,7 @@ export function loadMap(id: string) {
     const ordered = [...run.saves].sort((a, b) => madeAt(a.id) - madeAt(b.id));
     for (const sv of ordered) {
       if (madeAt(sv.id) < 0) fail(`${run.id}: save ${sv.id} is declared but no leg makes it`);
+      // (On the walkthroughs branch the build fails on a fixed save nothing loads; these guides still keep fallbacks on slots 1 to 3.)
       let slot = holder.indexOf(null);
       if (slot < 0) slot = holder.findIndex((h) => lastLoad(h!) < madeAt(sv.id));
       if (slot < 0) fail(`${run.id}: no free slot for save ${sv.id}. All ${FIXED_SLOTS} fixed slots still hold a save that is loaded later or is a safety net.`);
@@ -253,6 +278,8 @@ export function loadMap(id: string) {
       const lacks: string[] = [];
       for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {
         const e = entities.get(ref) ?? fail(`${run.id} loadout: ${ref} does not exist`);
+        // A capability in a slot is met by any item that provides it.
+        if (e.type === 'gear') { if (!Object.keys(GEAR[ref.slice(5)].items).some((n) => owned.has(n.toLowerCase()))) { if (profile.checkLoadouts) fail(`${run.id} loadout: no ${e.name} in the inventory of profile ${PROFILE}`); lacks.push(e.id); } continue; }
         if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) {
           if (profile.checkLoadouts) fail(`${run.id} loadout: "${e.name}" is not in the inventory of profile ${PROFILE}`);
           lacks.push(e.id);
@@ -290,6 +317,7 @@ export function loadMap(id: string) {
         leg = { ...leg, save: fold.id };
       }
       for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
+      for (const c of leg.towards) { if (!cById.has(c)) fail(`${where}: towards names an unknown challenge ${c}`); if (leg.earns.includes(c)) fail(`${where}: ${c} is in both earns and towards; the step that finishes it only earns it`); }
       for (const src of leg.sources) if (!sources[src]) fail(`${where}: unknown source ${src}`);
       now = { ...now, ...levelStatus, ...(leg.status ?? {}) };
       levelStatus = {};
@@ -376,7 +404,7 @@ export function unlinked(map: GuideMap, text: string) {
   const plain = raw.toLowerCase();
   const hits: { id: string; name: string; strict: boolean }[] = [];
   for (const e of map.entities.values()) {
-    const strict = !['item', 'object', 'intel', 'poi', 'shortcut'].includes(e.type);
+    const strict = !['item', 'object', 'intel', 'poi', 'shortcut', 'gear'].includes(e.type);
     for (const name of [e.name, ...(e.aliases ?? [])]) {
       if (name.length < 5 && e.type !== 'save') continue;
       const re = new RegExp(`(^|[^a-z0-9])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`);

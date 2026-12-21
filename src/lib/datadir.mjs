@@ -46,5 +46,6 @@ export function loadGame() {
     rulesets: readYaml('game', 'rulesets.yaml'),
     linkTypes: readYaml('game', 'link-types.yaml'),
     warnings: readYaml('game', 'warnings.yaml'),
+    gear: readYaml('game', 'gear.yaml'),
   };
 }
