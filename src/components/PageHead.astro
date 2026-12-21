@@ -1,0 +1,7 @@
+---
+// The standard page header of the CI: white boxed wiki icon, kicker, title, optional line under it.
+import { url } from '../lib/data';
+interface Props { icon: string; kicker: string; title: string }
+const { icon, kicker, title } = Astro.props;
+---
+<div class="pagehead"><div class="box"><img class="ico" src={url(`img/icons/${icon}`)} alt="" /></div><div><div class="kicker">{kicker}</div><h1>{title}</h1>{Astro.slots.has('default') && <div class="sub"><slot /></div>}</div></div>
