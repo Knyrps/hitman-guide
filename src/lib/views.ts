@@ -9,7 +9,8 @@ const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'
 const fmt = (n: number) => n.toLocaleString('en');
 
 /** Units without real location mastery: the Sniper Assassin maps (no floor plan either). */
-export const noMastery = (m: GuideMap) => !m.hasMap || !unitInfo(m.id).hasMastery;
+// Whether a unit shows mastery is the location's own setting; a mission without a map still earns its location's mastery.
+export const noMastery = (m: GuideMap) => !unitInfo(m.id).hasMastery;
 export const kindLabel = (id: string) => {
   const i = unitInfo(id);
   return i.game === 'Sniper Assassin' ? 'Sniper mission' : ({ story: 'Story', escalations: 'Escalations', extra: 'Extra mission' } as const)[i.kind];
@@ -155,7 +156,7 @@ export function playData(m: GuideMap) {
     keep: m.challenges.filter((c) => c.reward || c.category === 'The Classics').map((c) => c.id),
     challenges: challengeMeta(m),
     hasMap: m.hasMap, blocks: m.route.blocks,
-    noMapNote: m.hasMap ? null : `<b>No map for this mission</b><p>HITMAPS offers it only as a tiled map, which this guide cannot draw. Every step says in words where to look. The interactive map is on <a href="${esc(m.hitmapsUrl)}" rel="noreferrer">HITMAPS</a>.</p>`,
+    noMapNote: m.hasMap ? null : (m.hitmapsUrl ? `<b>No map for this mission</b><p>HITMAPS offers it only as a tiled map, which this guide cannot draw. Every step says in words where to look. The interactive map is on <a href="${esc(m.hitmapsUrl)}" rel="noreferrer">HITMAPS</a>.</p>` : `<b>No map for this mission</b><p>HITMAPS has no map for it. Every step says in words where to look.</p>`),
     intro: r(m.route.intro), rules: m.route.rules.map(r), scopes: SCOPES,
     map: mapData(m), runs, cards: cardsData(m),
   };
