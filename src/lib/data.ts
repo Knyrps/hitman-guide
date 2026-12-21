@@ -1,15 +1,12 @@
 // Loads and validates all guide data. Everything the pages show comes through here,
 // so an unknown entity id or a malformed file fails the build instead of shipping a dead link.
-import fs from 'node:fs';
-import path from 'node:path';
-import YAML from 'yaml';
 import { z } from 'zod';
 import { marked } from 'marked';
 import { iconHtml, iconFile } from './icons.ts';
 
-const DATA = path.join(process.cwd(), 'src/data');
-const read = (f: string) => YAML.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-const exists = (f: string) => fs.existsSync(path.join(DATA, f));
+import { readYaml, readJson, exists as has, units as allUnits } from './datadir.mjs';
+const read = (f: string) => readYaml(f);
+const exists = (f: string) => has(f);
 
 export const SCOPES = [
   { id: 'm20', label: 'Mastery 20 only' },
@@ -91,60 +88,50 @@ export type Point = { floor: number; x: number; y: number };
 export type ResolvedLeg = z.infer<typeof Leg> & { now: Record<string, string>; saveText?: string; quickSlot?: number; key: string; n: number; point?: Point; aimPoint?: Point; from?: Point; atId?: string; aimId?: string };
 export type GuideMap = ReturnType<typeof loadMap>;
 
-const wikiImages: Record<string, string> = exists('wiki-images.json')
-  ? JSON.parse(fs.readFileSync(path.join(DATA, 'wiki-images.json'), 'utf8')) : {};
-// Pictures of people and disguises found by scripts/import-people-images.mjs: { unit: { entityId: file } }.
-const peopleImages: Record<string, Record<string, string>> = exists('people-images.json')
-  ? JSON.parse(fs.readFileSync(path.join(DATA, 'people-images.json'), 'utf8')) : {};
-export const sources: Record<string, { label: string; url: string }> = read('sources.yaml');
-const player = read('player.yaml');
+const wikiImages: Record<string, string> = exists('game/imported/wiki-images.json') ? readJson('game/imported/wiki-images.json') : {};
+export const sources: Record<string, { label: string; url: string }> = read('game/sources.yaml');
+const player = read('profiles/player.yaml');
 // Everything he owns, flattened to a set of names, so a loadout can never list gear he does not have.
 const flat = (v: unknown): string[] => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : typeof v === 'string' ? [v] : []);
-const inventory = exists('inventory.yaml') ? read('inventory.yaml') : null;
+const inventory = exists('profiles/inventory.yaml') ? read('profiles/inventory.yaml') : null;
 const owned = new Set(inventory ? flat({ ...inventory, notOwned: [], mastery: [] }).map((n) => n.replace(/ \?$/, '').toLowerCase()) : []);
 
-// Locations in the order the story visits them. A unit id starts with its location's id (longest match wins);
-// units of one location are alphabetical, which puts the main mission first, with the escalations last.
-const STORY_ORDER = ['ica-facility', 'paris', 'sapienza', 'marrakesh', 'bangkok', 'colorado', 'hokkaido', 'hawkes-bay', 'miami',
-  'santa-fortuna', 'mumbai', 'whittleton-creek', 'ambrose-island', 'isle-of-sgail', 'new-york', 'haven-island', 'dubai',
-  'dartmoor', 'berlin', 'chongqing', 'mendoza', 'carpathian-mountains',
-  // The three maps of the Sniper Assassin game mode, after the story.
-  'himmelstein', 'singapore', 'siberia'];
-const storyRank = (id: string) => {
-  const i = STORY_ORDER.findIndex((l) => id === l || id.startsWith(l + '-'));
-  return i < 0 ? STORY_ORDER.length : i;
-};
-// Which game a location came with (as the game's own campaign menu groups them) and what kind of content a unit is.
-const GAME_FROM = [['hawkes-bay', 'HITMAN 2'], ['dubai', 'HITMAN 3'], ['himmelstein', 'Sniper Assassin']] as const;
-// The tutorial location has two story missions; every other location has one, the unit named like the location.
-const STORY_UNITS = new Set(['ica-facility-freeform-training', 'ica-facility-the-final-test']);
+// Missions ("units") by id, from data/locations/<location>/<mission>/mission.yaml. Locations are ordered by their
+// `order`; inside a location the escalations come last and the rest is alphabetical by id, which puts the main mission first.
+type UnitDef = { id: string; dir: string; mission: string; kind: 'story' | 'escalations' | 'extra'; wiki?: string; hitmaps: unknown;
+  mastery: { level: number; ref: string }[];
+  location: { id: string; name: string; region: string; game: string; order: number; hasMastery: boolean; xpPerLevel: number; maxLevel: number } };
+let unitIndex: Map<string, UnitDef> | null = null;
+const unitDefs = () => (unitIndex ??= allUnits() as Map<string, UnitDef>);
+const unitDef = (id: string) => unitDefs().get(id) ?? (() => { throw new Error(`unknown mission ${id}`); })();
 export function unitInfo(id: string) {
-  const rank = storyRank(id);
-  let game = 'HITMAN';
-  for (const [first, g] of GAME_FROM) if (rank >= STORY_ORDER.indexOf(first)) game = g;
-  const kind: 'story' | 'escalations' | 'extra' =
-    id.endsWith('-escalations') ? 'escalations'
-    : game !== 'Sniper Assassin' && (id === STORY_ORDER[rank] || STORY_UNITS.has(id)) ? 'story' : 'extra';
-  return { game, kind, location: STORY_ORDER[rank] ?? id };
+  const u = unitDef(id);
+  return { game: u.location.game, kind: u.kind, location: u.location.id, hasMastery: u.location.hasMastery };
 }
 export function mapIds(): string[] {
-  return fs.readdirSync(DATA, { withFileTypes: true })
-    // A unit counts once all four of its files exist, so a half-written one does not break the build.
-    .filter((d) => d.isDirectory() && ['map', 'entities', 'challenges', 'route'].every((f) => exists(`${d.name}/${f}.yaml`))).map((d) => d.name)
-    .sort((x, y) => storyRank(x) - storyRank(y) || +x.endsWith('-escalations') - +y.endsWith('-escalations') || x.localeCompare(y));
+  return [...unitDefs().values()]
+    // A mission counts once all its files exist, so a half-written one does not break the build.
+    .filter((u) => ['entities.yaml', 'challenges.yaml', 'guide.yaml', 'imported/hitmaps.json'].every((f) => exists(`${u.dir}/${f}`)))
+    .sort((x, y) => x.location.order - y.location.order || +(x.kind === 'escalations') - +(y.kind === 'escalations') || x.id.localeCompare(y.id))
+    .map((u) => u.id);
 }
 
 const cache = new Map<string, any>();
 export function loadMap(id: string) {
   if (cache.has(id)) return cache.get(id) as never;
   const fail = (msg: string): never => { throw new Error(`[${id}] ${msg}`); };
-  const meta = MapMeta.parse(read(`${id}/map.yaml`));
-  const hm = JSON.parse(fs.readFileSync(path.join(DATA, id, 'hitmaps.json'), 'utf8'));
+  const def = unitDef(id);
+  const meta = MapMeta.parse({ id, name: def.location.name, mission: def.mission, region: def.location.region, xpPerLevel: def.location.xpPerLevel,
+    maxLevel: def.location.maxLevel, ...(def.wiki !== undefined ? { wiki: def.wiki } : {}), mastery: def.mastery });
+  const dir = def.dir;
+  const hm = readJson(`${dir}/imported/hitmaps.json`);
+  // Pictures of people and disguises found by scripts/import-people-images.mjs: { entityId: file }.
+  const peopleImages: Record<string, string> = exists(`${dir}/imported/people-images.json`) ? readJson(`${dir}/imported/people-images.json`) : {};
 
   const entities = new Map<string, Entity>();
   for (const e of hm.entities) entities.set(e.id, { locations: [], ...EntityIn.parse(e) } as Entity);
   const pins: [string, string][] = [];
-  for (const raw of read(`${id}/entities.yaml`)) {
+  for (const raw of read(`${dir}/entities.yaml`)) {
     const e = EntityIn.parse(raw);
     const prev = entities.get(e.id);
     const { pin, ...rest } = e;
@@ -157,7 +144,7 @@ export function loadMap(id: string) {
     const src = entities.get(pin) ?? fail(`entity ${eid}: pin ${pin} does not exist`);
     entities.get(eid)!.locations = src.locations;
   }
-  const challenges = z.array(ChallengeIn).parse(read(`${id}/challenges.yaml`));
+  const challenges = z.array(ChallengeIn).parse(read(`${dir}/challenges.yaml`));
   for (const c of challenges) {
     if (c.reward && !entities.has(c.reward)) fail(`challenge ${c.id}: reward ${c.reward} does not exist`);
     entities.set(`challenge/${c.id}`, {
@@ -168,11 +155,11 @@ export function loadMap(id: string) {
   for (const e of entities.values()) {
     if (!TYPES[e.type]) fail(`entity ${e.id}: unknown type ${e.type}`);
     if (!e.image && e.wiki && wikiImages[e.wiki]) e.image = wikiImages[e.wiki];
-    if (!e.image && peopleImages[id]?.[e.id]) e.image = peopleImages[id][e.id];
+    if (!e.image && peopleImages[e.id]) e.image = peopleImages[e.id];
   }
   for (const m of meta.mastery) if (!entities.has(m.ref)) fail(`mastery ${m.level}: ${m.ref} does not exist`);
 
-  const route = Route.parse(read(`${id}/route.yaml`));
+  const route = Route.parse(read(`${dir}/guide.yaml`));
   const state: { masteryLevel: number; xpToNextLevel: number; done: string[]; progress?: Record<string, string> } =
     player.maps?.[id] ?? { masteryLevel: 1, xpToNextLevel: meta.xpPerLevel, done: [] };
   const cById = new Map(challenges.map((c) => [c.id, c]));
@@ -281,7 +268,7 @@ export function loadMap(id: string) {
   }
 
   const result = {
-    id, meta, entities, challenges, route, legs, state, asOf: player.asOf as string,
+    id, dir, meta, entities, challenges, route, legs, state, asOf: player.asOf as string,
     floors: hm.floors as number[], startFloor: hm.startFloor as number, tileType: hm.tileType as string,
     bounds: hm.bounds, hitmapsUrl: hm.source as string,
     // Some units have no floor plan (HITMAPS offers the Sniper Assassin maps only as tiles): no map is drawn for them.
@@ -396,7 +383,7 @@ const AchievementIn = z.object({
   where: z.array(z.object({ map: z.string(), challenge: z.string().optional(), run: z.string().optional() }).strict()),
 }).strict();
 export function loadAchievements() {
-  const raw = read('achievements.yaml');
+  const raw = read('game/achievements.yaml');
   const have = new Set(mapIds());
   const list = z.array(AchievementIn).parse(raw.achievements).map((a) => ({
     ...a,

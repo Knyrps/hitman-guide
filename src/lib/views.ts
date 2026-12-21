@@ -1,7 +1,7 @@
 // The data the pages of the redesign read, built from loadMap() at build time. The shapes are those of the prototype's
 // data files (design/prototype/data/*.json, which its tools/extract*.mjs scraped from the old site), so the browser code
 // of the prototype runs on them unchanged.
-import fs from 'node:fs';
+import { readJson } from './datadir.mjs';
 import { loadMap, mapIds, unitInfo, url, render, refLink, legRefs, legUrl, legTitle, card, SCOPES, STATUS_KEYS, TYPES, sources, entityUrl, type GuideMap } from './data.ts';
 import { iconFile } from './icons.ts';
 
@@ -9,7 +9,7 @@ const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'
 const fmt = (n: number) => n.toLocaleString('en');
 
 /** Units without real location mastery: the Sniper Assassin maps (no floor plan either). */
-export const noMastery = (m: GuideMap) => !m.hasMap || unitInfo(m.id).game === 'Sniper Assassin';
+export const noMastery = (m: GuideMap) => !m.hasMap || !unitInfo(m.id).hasMastery;
 export const kindLabel = (id: string) => {
   const i = unitInfo(id);
   return i.game === 'Sniper Assassin' ? 'Sniper mission' : ({ story: 'Story', escalations: 'Escalations', extra: 'Extra mission' } as const)[i.kind];
@@ -23,7 +23,7 @@ const EXTRAS: Record<string, string[]> = {
 
 /** The map part: floors, plan files, the entities with pins (map icons), navigation layers. */
 export function mapData(m: GuideMap) {
-  const hm = JSON.parse(fs.readFileSync(`src/data/${m.id}/hitmaps.json`, 'utf8'));
+  const hm = readJson(`${m.dir}/imported/hitmaps.json`);
   const ico = (f: string | null | undefined) => (f ? url(`img/icons/${f}.webp`) : null);
   return {
     floors: m.floors, startFloor: m.startFloor, bounds: m.bounds, types: TYPES,

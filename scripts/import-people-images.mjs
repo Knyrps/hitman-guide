@@ -1,16 +1,15 @@
 // Finds a picture for every person (target, npc) and disguise in the guide that has none yet, and records it in
-// src/data/people-images.json ({ unit: { entityId: file } }). Disguises: the HITMAPS disguise list of the unit's mission
+// data/locations/<location>/<mission>/imported/people-images.json ({ entityId: file below data/media }). Disguises: the HITMAPS disguise list of the unit's mission
 // (and of the other missions on the same location), matched by name. People and the remaining disguises: the lead image of
 // their Hitman wiki page. Nothing is guessed: no exact page or name match, no picture.
 import fs from 'node:fs/promises';
 import fss from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
-import maps from './maps.config.mjs';
+import { units as allUnits, p, MEDIA } from '../src/lib/datadir.mjs';
 
 const UA = { 'User-Agent': 'Mozilla/5.0' };
 const WIKI = 'https://hitman.fandom.com/api.php';
-const OUT = 'src/data/people-images.json';
 const TYPES = new Set(['target', 'npc', 'disguise']);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (s) => s.toLowerCase().replace(/\(outfit\)|\(disguise\)/g, '').replace(/^the /, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -24,10 +23,13 @@ async function download(src, file) {
   return true;
 }
 
-const known = JSON.parse(await fs.readFile(OUT, 'utf8').catch(() => '{}'));
-const wikiImages = JSON.parse(await fs.readFile('src/data/wiki-images.json', 'utf8').catch(() => '{}'));
-const units = fss.readdirSync('src/data').filter((u) => fss.existsSync(`src/data/${u}/entities.yaml`));
-const cfg = new Map(maps.map((m) => [m.id, m.hitmaps]));
+const defs = allUnits();
+const OUT = (u) => p(defs.get(u).dir, 'imported', 'people-images.json');
+const known = {};
+for (const u of defs.keys()) known[u] = JSON.parse(await fs.readFile(OUT(u), 'utf8').catch(() => '{}'));
+const wikiImages = JSON.parse(await fs.readFile(p('game', 'imported', 'wiki-images.json'), 'utf8').catch(() => '{}'));
+const units = [...defs.keys()].filter((u) => fss.existsSync(p(defs.get(u).dir, 'entities.yaml')));
+const cfg = new Map([...defs.values()].filter((d) => d.hitmaps).map((d) => [d.id, d.hitmaps]));
 
 // 1. HITMAPS disguise lists, per location (all missions of a location share their outfits).
 const byLocation = new Map();
@@ -42,10 +44,10 @@ for (const [id, h] of cfg) {
 
 const todo = [];   // { unit, id, type, title }
 for (const u of units) {
-  const hm = JSON.parse(await fs.readFile(`src/data/${u}/hitmaps.json`, 'utf8'));
+  const hm = JSON.parse(await fs.readFile(p(defs.get(u).dir, 'imported', 'hitmaps.json'), 'utf8'));
   const hmImage = new Map(hm.entities.map((e) => [e.id, e.image]));
   const loc = cfg.get(u)?.location;
-  for (const e of YAML.parse(await fs.readFile(`src/data/${u}/entities.yaml`, 'utf8')) ?? []) {
+  for (const e of YAML.parse(await fs.readFile(p(defs.get(u).dir, 'entities.yaml'), 'utf8')) ?? []) {
     const type = e.type ?? e.id.split('/')[0];
     if (!TYPES.has(type)) continue;
     if (e.image || hmImage.get(e.id) || (e.wiki && wikiImages[e.wiki]) || known[u]?.[e.id]) continue;
@@ -55,7 +57,7 @@ for (const u of units) {
       const src = byLocation.get(loc)?.get(norm(name));
       if (src) {
         const file = `img/hitmaps/${path.basename(new URL(src).pathname).replace(/%20/g, '')}`;
-        if (await download(src, `public/${file}`)) { (known[u] ??= {})[e.id] = file; continue; }
+        if (await download(src, path.join(MEDIA, file))) { (known[u] ??= {})[e.id] = file; continue; }
       }
     }
     // A wiki page is looked up only by an explicit `wiki:` title, or by a full name (two words or more): a bare first
@@ -84,8 +86,8 @@ for (let i = 0; i < titles.length; i += 40) {
     if (!res.ok) continue;
     const ct = res.headers.get('content-type') ?? '';
     const file = `img/wiki/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.${ct.includes('png') ? 'png' : ct.includes('webp') ? 'webp' : 'jpg'}`;
-    await fs.mkdir('public/img/wiki', { recursive: true });
-    await fs.writeFile(path.join('public', file), Buffer.from(await res.arrayBuffer()));
+    await fs.mkdir(path.join(MEDIA, 'img/wiki'), { recursive: true });
+    await fs.writeFile(path.join(MEDIA, file), Buffer.from(await res.arrayBuffer()));
     found.set(title, file);
     await sleep(60);
   }
@@ -93,7 +95,11 @@ for (let i = 0; i < titles.length; i += 40) {
 }
 for (const t of todo) if (found.has(t.title)) (known[t.unit] ??= {})[t.id] = found.get(t.title);
 
-await fs.writeFile(OUT, JSON.stringify(Object.fromEntries(Object.entries(known).sort()), null, 1) + '\n');
+for (const [u, m] of Object.entries(known)) {
+  if (!Object.keys(m).length) continue;
+  await fs.mkdir(path.dirname(OUT(u)), { recursive: true });
+  await fs.writeFile(OUT(u), JSON.stringify(m, null, 1) + '\n');
+}
 const have = Object.values(known).reduce((n, m) => n + Object.keys(m).length, 0);
 const miss = todo.filter((t) => !found.has(t.title));
 console.log(`${have} pictures recorded; ${miss.length} looked up without a result`);
