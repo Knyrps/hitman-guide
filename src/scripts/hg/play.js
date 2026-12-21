@@ -449,7 +449,7 @@
     const used = r.saves.length || r.legs.some((l) => l.quickSlot || l.load);
     if (!used) { bar.innerHTML = '<p class="nosave">No saves in this run</p>'; return; }
     const out = [];
-    const box = (n, label, sub, cls, title, jump) => out.push(`<button type="button" class="slot5 ${cls}" title="${esc(title)}"${jump === null ? ' disabled' : ` data-leg="${jump}"`} aria-label="Slot ${n}: ${esc(label)}, ${esc(sub)}"><span class="key">${n}</span><span class="lbl">${esc(label)}</span><span class="sub">${esc(sub)}</span><span class="short">${/savenow|quicknow/.test(cls) ? 'Save' : /loadnow/.test(cls) ? 'Load' : /spent/.test(cls) ? 'done' : /filled/.test(cls) ? 'set' : /empty/.test(cls) ? 'free' : '–'}</span></button>`);
+    const box = (n, label, sub, cls, title, jump) => out.push(`<button type="button" class="slot5 ${cls}" title="${esc(title)}"${jump === null ? ' disabled' : ` data-leg="${jump}"`} aria-label="Slot ${n}: ${esc(label)}, ${esc(sub)}"><span class="key">${n}</span><span class="lbl">${esc(label)}</span><span class="sub">${esc(sub)}</span><span class="short">${/savenow|quicknow/.test(cls) ? 'Save' : /loadnow/.test(cls) ? 'Load' : /spent/.test(cls) ? 'done' : /filled/.test(cls) ? 'set' : /empty/.test(cls) ? 'free' : 'off'}</span></button>`);
     for (let n = 1; n <= 3; n++) {
       const here = r.saves.filter((s) => s.slot === n).map((s) => ({ s, made: r.legs.findIndex((l) => l.save === s.id) })).sort((a, b) => a.made - b.made);
       const loadedHere = cur.load && saveById.get(cur.load)?.slot === n && !here.some((h) => h.s.id === cur.load);

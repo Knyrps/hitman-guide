@@ -42,3 +42,17 @@ with nothing scraped from a built site.
 - Browser: top strip, Play (all phases), Home, Challenges, Unlocks, Map page, hover cards, progress (localStorage keys unchanged:
   `hg:<unit>:play`, `hg:<unit>:done`, `hg:scope`, `hitman-guide:kinds`, `hitman-guide:sort`, `hitman-guide:hidedone`; ticks are
   always merged with the profile baseline), status export and import.
+
+## Where the app deliberately differs from the prototype
+
+- Glossary list and entries are rendered at build time (real pages at `/<unit>/glossary/<type>/<slug>/`); the prototype drew
+  them in the browser on one page with `#type/slug`. Same markup and CSS; the list filter hides rendered sections instead of
+  re-rendering, and Back to the list restores scroll from sessionStorage as before.
+- An unknown address shows the site's 404 page (in the shell) instead of the prototype's in-page "Not found" entry.
+- Units without a floor plan (himmelstein, singapore, siberia) have no Map tab in the strip or in the Home detail panel
+  (CLAUDE.md, "Units without a floor plan"); the prototype showed the tab and a "no map" note behind it. `/<unit>/map/`
+  still exists for them and shows that note.
+- The Home "Continue" row has no "not in the prototype" fallback: it offers the next mission in story order whose next run
+  can be played now (a mission whose open runs all wait for the Codename 47 chain is skipped).
+- `/<unit>/pages.json` carries "used in" lists only for entities with a pin (the Map page card is the only reader); the
+  glossary entries compute their own at build time.
