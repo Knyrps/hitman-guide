@@ -259,3 +259,10 @@ Private copy in the scratchpad as before (profile.json is now this one; profile-
 ## His status export of 2026-12-20 (pasted in chat) and the baseline merge
 
 The app's "Export status" holds his own ticks. From it: ICA Freeform Training complete, The Final Test complete (20 ticks), Paris The Showstopper complete (17 ticks); entered into player.yaml with a comment that they come from ticks, not from a profile sync; SASO tier counter set to 9. The export also showed challenges "unticked from baseline" on Mumbai, Whittleton and Ambrose: his browser's stored tick list predated later status updates and replaced the baseline. Fixed in code (progress.ts, the play page, status.ts): stored ticks are now merged with the baseline, so what a profile sync marked done always shows as done.
+
+## Sniper rifles, perks per the Hitman wiki (looked up 2026-12-21)
+
+- Hackl Leviathan Sniper Rifle Covert: Suppressor, Subsonic, Piercing, Marksman, Extended Scope. The only rifle with suppressor, subsonic and piercing together. Unlocked at Chongqing mastery 20 (he reaches it at the end of Chongqing Run 1); also lies on the Laundromat roof there. Once owned, it replaces both the Sieger 300 Ghost and the Jaeger 7 Lancer in future plans.
+- ICA Bartoli Woodsman Hunting Rifle Covert: Piercing, Suppressor, Marksman, Versatile Scope; not subsonic. Reward of Sniper Assassin x17.
+- Sieger 300 Ghost: Suppressor, Subsonic, Marksman, Extended Scope; highest damage, no piercing. Owned.
+- Druzhina 34 DTI: Piercing only, not suppressed (Dubai mastery 15). Owned.
