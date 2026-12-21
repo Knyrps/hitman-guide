@@ -9,17 +9,19 @@
   const all = await HG.allData();
   const main = document.getElementById('main');
   const LS = { kinds: 'hitman-guide:kinds', sort: 'hitman-guide:sort', hide: 'hitman-guide:hidedone', fold: 'hg:home:fold', sel: 'hg:home:sel', seen: 'hg:home:seen' };
-  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  // Stored in the profile document (src/scripts/progress.ts); LS maps the names of earlier versions to its preferences.
+  const PREF = { 'hitman-guide:kinds': 'kinds', 'hitman-guide:sort': 'sort', 'hitman-guide:hidedone': 'hidedone', 'hg:home:fold': 'fold', 'hg:home:sel': 'sel', 'hg:home:seen': 'seen' };
+  const get = (k, d) => HG.store.pref(PREF[k], d);
+  const put = (k, v) => HG.store.setPref(PREF[k], v);
   const KINDS = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
   const SORTS = [['story', 'Story order'], ['steps', 'Fewest steps left'], ['runs', 'Fewest runs left'], ['open', 'Most open challenges'], ['xp', 'Most XP left'], ['value', 'Most challenges per step']];
   const ASC = { steps: 1, runs: 1, open: -1, xp: -1, value: -1 };
   const KEY = { steps: 'stepsLeft', runs: 'runsLeft', open: 'open', xp: 'xpLeft', value: 'value' };
   const savedKinds = get(LS.kinds, {});
   const on = Object.fromEntries(KINDS.map(([k]) => [k, savedKinds[k] ?? true]));
-  let sort = localStorage.getItem(LS.sort) ?? 'story'; if (sort.startsWith('"')) sort = JSON.parse(sort);
+  let sort = get(LS.sort, 'story');
   if (!SORTS.some((s) => s[0] === sort)) sort = 'story';
-  let hide = !!localStorage.getItem(LS.hide);
+  let hide = !!get(LS.hide, false);
   const fold = new Set(get(LS.fold, []));
   let sel = get(LS.sel, null), pinned = null, peek = null, J = null;
   const GAMES = [...new Set(all.locations.map((l) => l.game))];
@@ -362,8 +364,8 @@
   function drawContinue() {
     const box = $('cont');
     const JA = HG.journey(all, { story: true, escalations: true, extra: true });
-    const lastPlay = HG.store.last(), lastTick = get('hg:lastTick', null);
-    const pT = +localStorage.getItem('hg:lastAt') || 0;
+    const lastPlay = HG.store.last(), lastTick = HG.store.lastTick();
+    const pT = HG.store.lastAt();
     const row = (k, u, s, href, label, extra = '') => {
       box.innerHTML = `<div class="k">${k}</div><div class="t" title="${esc(`${u.locName} ${u.mission} · ${s.replace(/<[^>]+>/g, '')}`)}"><b>${esc(u.locName)}</b> <small>${esc(u.mission)}</small><span class="s"> · ${s}</span></div>${extra}` +
         (href ? `<a class="btn primary" href="${href}">${label}</a>` : `<button class="btn primary" type="button" disabled>${label}</button>`);
@@ -474,8 +476,8 @@
   }
   function jumpToLocation(locId) {
     const u = all.units.find((x) => x.loc === locId && on[x.kind] && J.nums.get(x.id).d < J.nums.get(x.id).t) ?? all.units.find((x) => x.loc === locId && on[x.kind]);
-    if (sort !== 'story') { sort = 'story'; $('sortby').value = 'story'; localStorage.setItem(LS.sort, sort); }
-    if (u) { if (hide && !J.nums.get(u.id).stepsLeft) { hide = false; $('hidedone').setAttribute('aria-pressed', 'false'); localStorage.setItem(LS.hide, ''); } select(u.id, true); }
+    if (sort !== 'story') { sort = 'story'; $('sortby').value = 'story'; put(LS.sort, sort); }
+    if (u) { if (hide && !J.nums.get(u.id).stepsLeft) { hide = false; $('hidedone').setAttribute('aria-pressed', 'false'); put(LS.hide, false); } select(u.id, true); }
   }
   $('tablebox').addEventListener('click', (e) => {
     const f = e.target.closest('[data-fold]');
@@ -498,8 +500,8 @@
   document.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => {
     on[b.dataset.kind] = !on[b.dataset.kind]; b.setAttribute('aria-pressed', String(on[b.dataset.kind])); put(LS.kinds, on); render();
   }));
-  $('sortby').addEventListener('change', (e) => { sort = e.target.value; localStorage.setItem(LS.sort, sort); drawTable(); });
-  $('hidedone').addEventListener('click', (e) => { hide = !hide; e.currentTarget.setAttribute('aria-pressed', String(hide)); localStorage.setItem(LS.hide, hide ? '1' : ''); drawTable(); });
+  $('sortby').addEventListener('change', (e) => { sort = e.target.value; put(LS.sort, sort); drawTable(); });
+  $('hidedone').addEventListener('click', (e) => { hide = !hide; e.currentTarget.setAttribute('aria-pressed', String(hide)); put(LS.hide, hide); drawTable(); });
   window.addEventListener('hg:ticks', () => { render(); drawContinue(); });
   HG.onBreak(drawTable);
   let rw = jbar.clientWidth;          // the first draw is render() below; only later width changes redraw (keeps the sweep)

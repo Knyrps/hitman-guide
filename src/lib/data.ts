@@ -83,11 +83,18 @@ export type GuideMap = ReturnType<typeof loadMap>;
 
 const wikiImages: Record<string, string> = exists('game/imported/wiki-images.json') ? readJson('game/imported/wiki-images.json') : {};
 export const sources: Record<string, { label: string; url: string }> = read('game/sources.yaml');
-const player = read('profiles/player.yaml');
-// Everything he owns, flattened to a set of names, so a loadout can never list gear he does not have.
+// The player profile baked into the site: data/profiles/<PROFILE>.yaml (default valentin). It says what is done, the
+// mastery per mission and the gear owned. The browser adds its own ticks on top (src/scripts/progress.ts).
+export const PROFILE = process.env.PROFILE || 'valentin';
+if (!exists(`profiles/${PROFILE}.yaml`)) throw new Error(`PROFILE=${PROFILE}: data/profiles/${PROFILE}.yaml does not exist`);
+const profile = read(`profiles/${PROFILE}.yaml`);
+const player = { asOf: String(profile.asOf), maps: profile.maps ?? {} };
+// Everything the profile owns, flattened to a set of lower-case names (the `notOwned` and `mastery` lists excluded).
 const flat = (v: unknown): string[] => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : typeof v === 'string' ? [v] : []);
-const inventory = exists('profiles/inventory.yaml') ? read('profiles/inventory.yaml') : null;
+const inventory = profile.inventory ?? null;
 const owned = new Set(inventory ? flat({ ...inventory, notOwned: [], mastery: [] }).map((n) => n.replace(/ \?$/, '').toLowerCase()) : []);
+/** True when the profile owns an item or disguise (by its name). */
+export const ownsName = (name: string) => owned.has(name.toLowerCase());
 
 // Missions ("units") by id, from data/locations/<location>/<mission>/mission.yaml. Locations are ordered by their
 // `order`; inside a location the escalations come last and the rest is alphabetical by id, which puts the main mission first.
@@ -156,8 +163,8 @@ export function loadMap(id: string) {
   const state: { masteryLevel: number; xpToNextLevel: number; done: string[]; progress?: Record<string, string> } =
     player.maps?.[id] ?? { masteryLevel: 1, xpToNextLevel: meta.xpPerLevel, done: [] };
   const cById = new Map(challenges.map((c) => [c.id, c]));
-  for (const d of state.done) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d}`);
-  for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`player.yaml: unknown challenge ${d} in progress`);
+  for (const d of state.done) if (!cById.has(d)) fail(`profile ${PROFILE}: unknown challenge ${d}`);
+  for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`profile ${PROFILE}: unknown challenge ${d} in progress`);
 
   // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
   for (const run of route.runs) {
@@ -195,15 +202,22 @@ export function loadMap(id: string) {
     return { eid, p: [...e.locations].sort((a, b) => d(a) - d(b))[0] };
   };
   const savePoint = new Map<string, Point | undefined>();
+  // Loadout gear the profile does not own, per run (only when the profile does not check loadouts).
+  const missingGear = new Map<string, string[]>();
   const legs = new Map<string, ResolvedLeg[]>();
   for (const run of route.runs) {
-    if (inventory) {
-      // A disguise that comes with the starting location is not something he has to own.
+    {
+      // A disguise that comes with the starting location is not something the player has to own.
       const slots = [run.loadout.pistol, ...run.loadout.gear, run.loadout.smuggle ?? '', /^Start disguise/.test(run.loadout.suit) ? '' : run.loadout.suit];
+      const lacks: string[] = [];
       for (const ref of slots.flatMap((v) => v.match(/[a-z]+\/[a-z0-9-]+/g) ?? [])) {
         const e = entities.get(ref) ?? fail(`${run.id} loadout: ${ref} does not exist`);
-        if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) fail(`${run.id} loadout: "${e.name}" is not in inventory.yaml`);
+        if (['item', 'disguise'].includes(e.type) && !owned.has(e.name.toLowerCase())) {
+          if (profile.checkLoadouts) fail(`${run.id} loadout: "${e.name}" is not in the inventory of profile ${PROFILE}`);
+          lacks.push(e.id);
+        }
       }
+      if (lacks.length) missingGear.set(run.id, [...new Set(lacks)]);
     }
     let prev: Point | undefined;
     let quick = 0;
@@ -261,7 +275,7 @@ export function loadMap(id: string) {
   }
 
   const result = {
-    id, dir, meta, entities, challenges, route, legs, state, asOf: player.asOf as string,
+    id, dir, meta, entities, challenges, route, legs, state, asOf: player.asOf, missingGear,
     floors: hm.floors as number[], startFloor: hm.startFloor as number, tileType: hm.tileType as string,
     bounds: hm.bounds, hitmapsUrl: hm.source as string,
     // Some units have no floor plan (HITMAPS offers the Sniper Assassin maps only as tiles): no map is drawn for them.

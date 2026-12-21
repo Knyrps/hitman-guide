@@ -617,10 +617,9 @@
 
   // Ticks: shared with the challenges page through localStorage; T ticks the first open one with an Undo toast.
   function setTick(c, on) {
-    const d = store.done(unit, []); // only the stored list; the baseline is merged on read
-    const cur = new Set(JSON.parse(localStorage.getItem(`hg:${unit}:done`) ?? '[]'));
+    const cur = new Set(store.ticks(unit)); // only the stored list; the baseline is merged on read
     if (on) cur.add(c); else cur.delete(c);
-    void d; store.setDone(unit, cur);
+    store.setDone(unit, cur);
   }
   // Toasts: at the bottom of the detail column; on the phone at the top of the detail, so a tick row is never covered (P10).
   function toast(text, undo) {

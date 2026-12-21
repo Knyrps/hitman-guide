@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { glyphCheck } = require('./glyphs.cjs');
 const APP = require('./app-urls.cjs');
+const ST = require('./store.cjs');
 
 const BASE = APP.BASE;
 const OUT = process.env.OUT || path.join(__dirname, 'shots');
@@ -335,14 +336,14 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
     // F1: a mouse tick must not swallow the step keys
     if (wantF(1) && !phone) {
       await open(page, 'isle-of-sgail', stepHash(SG, 'run-1', 6));
-      await page.evaluate(() => localStorage.removeItem('hg:isle-of-sgail:done')); await open(page, 'isle-of-sgail', stepHash(SG, 'run-1', 6));
+      await ST.setTicks(page, 'isle-of-sgail', null); await open(page, 'isle-of-sgail', stepHash(SG, 'run-1', 6));
       await page.locator('#pops input[type=checkbox]').first().click(); await settle(page);
       const focusAfter = await page.evaluate(() => document.activeElement?.tagName + (document.activeElement?.type ? ':' + document.activeElement.type : ''));
       const keys = [];
       for (const [k, want] of [['n', 7], ['ArrowRight', 8], ['p', 7], ['ArrowLeft', 6]]) { await page.keyboard.press(k); await settle(page); keys.push((await S()).leg === want); }
       await page.locator('#pops input[type=checkbox]').first().click(); await settle(page);
       await page.keyboard.press('t'); await settle(page); const toast = await page.evaluate(() => !!document.querySelector('.toast.show'));
-      await page.evaluate(() => localStorage.removeItem('hg:isle-of-sgail:done'));
+      await ST.setTicks(page, 'isle-of-sgail', null);
       report('F1', vp, keys.every(Boolean) && toast, `focus after tick: ${focusAfter}; N → ← P after tick: ${keys.map((k) => (k ? 'ok' : 'FAIL')).join(' ')}; T after a second tick shows a toast: ${toast}`);
     }
     // F2: zoom button and map drag must not steal the arrow keys
@@ -623,7 +624,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
       if (W < 600) { await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 2)); if (phone) await page.tap('.floorpick').catch(() => {}); else await page.click('.floorpick').catch(() => {}); await settle(page); await g('phone floor list'); await shot('floor-list'); }
       // the toast with Undo after a tick
       await open(page, 'whittleton-creek', stepHash(WC, 'run-1', 1)); await page.keyboard.press('t').catch(() => {}); await settle(page); await g('tick toast'); await page.keyboard.press('t').catch(() => {});
-      await page.evaluate(() => { localStorage.removeItem('hg:whittleton-creek:done'); });
+      await ST.setTicks(page, 'whittleton-creek', null);
       report('GLYPHS', vp, bad === 0, bad ? notes.slice(0, 4).join(' || ') : `Play: every state free of typed or drawn glyphs, library icons loaded${notes.length ? ' · ' + notes.join('; ') : ''}`);
     }
 
@@ -743,16 +744,16 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
       const meta = data('status-meta.json')['isle-of-sgail'];
       const ids = [...new Set(SG.runs.slice(0, 2).flatMap((r) => r.legs.flatMap((l) => l.earns)))].filter((c) => !SG.baseline.includes(c));
       await open(page, 'isle-of-sgail', '#/all/overview');
-      await page.evaluate((ids) => localStorage.setItem('hg:isle-of-sgail:done', JSON.stringify(ids)), ids);
+      await ST.setTicks(page, 'isle-of-sgail', ids);
       const earned = ids.reduce((a, c) => a + (meta.challenges[c]?.xp ?? 0), 0), left = Math.max(0, meta.xpNeeded - earned);
       const want = left ? Math.max(meta.masteryLevel, 20 - Math.ceil(left / 6000)) : 20;
       await open(page, 'isle-of-sgail', '#/all/run-2/debrief'); await page.reload(); await page.waitForFunction(() => !document.getElementById('play')?.hasAttribute('aria-busy')); await page.waitForTimeout(300);
       const a = await page.evaluate(() => ({ badge: document.querySelector('#strip .badge b')?.textContent, deb: document.querySelector('.debrief .mt-head b')?.textContent, on: document.querySelectorAll('#strip .badge .mtrack i.on').length }));
       // live: untick everything of run 2 by T-less route (storage event path): set and dispatch
-      await page.evaluate(() => { localStorage.setItem('hg:isle-of-sgail:done', '[]'); window.dispatchEvent(new CustomEvent('hg:ticks', { detail: 'isle-of-sgail' })); });
+      await ST.setTicks(page, 'isle-of-sgail', []); await page.evaluate(() => window.dispatchEvent(new CustomEvent('hg:ticks', { detail: 'isle-of-sgail' })));
       await page.waitForTimeout(200);
       const b = await page.evaluate(() => document.querySelector('#strip .badge b')?.textContent);
-      await page.evaluate(() => localStorage.removeItem('hg:isle-of-sgail:done'));
+      await ST.setTicks(page, 'isle-of-sgail', null);
       const ok = a.badge === `${want} / 20` && a.on === want && (a.deb ?? '').endsWith(`${want} / 20`) && b === `${meta.masteryLevel} / 20`;
       report('P5', vp, ok, `${ids.length} challenges of Sgail Runs 1–2 ticked: badge "${a.badge}" (${a.on} segments), debrief "${a.deb}", expected ${want}; after unticking live: "${b}"`);
     }
@@ -833,7 +834,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
 
     // P9: overview: Enter starts or continues; the start button shows the Enter cap; the picker folds accents and matches any word
     if (wantP('P9')) {
-      await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (/:play$/.test(k)) localStorage.removeItem(k); });
+      await ST.clearPlay(page);
       await open(page, 'isle-of-sgail', '#/all/overview');
       const cap = await page.evaluate(() => { const b = document.querySelector('[data-enter]'); const k = b?.querySelector('kbd'); return { kbd: !!k, shown: !!k && k.offsetParent !== null, text: b?.innerText.replace(/\s+/g, ' ') }; });
       await page.evaluate(() => document.activeElement?.blur());
@@ -854,17 +855,17 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
     // P10: toasts never cover a tick row; T twice keeps one Undo for both
     if (wantP('P10')) {
       const i12 = 11;
-      await page.evaluate(() => localStorage.removeItem('hg:whittleton-creek:done'));
+      await ST.setTicks(page, 'whittleton-creek', null);
       await open(page, 'whittleton-creek', stepHash(WC, 'run-1', i12));
       // untick so there is something to tick (the baseline has them all): use Sgail run 1 step with 3 pops instead
       const run = SG.runs[0]; const idx = run.legs.findIndex((l) => l.earns.filter((c) => !SG.baseline.includes(c)).length >= 2);
-      await page.evaluate(() => localStorage.removeItem('hg:isle-of-sgail:done'));
+      await ST.setTicks(page, 'isle-of-sgail', null);
       await open(page, 'isle-of-sgail', stepHash(SG, 'run-1', idx));
       const box = page.locator('#pops input[type=checkbox]:not(:checked)').first();
       if (phone) await box.tap(); else await box.click();
       await settle(page);
       const cover = await page.evaluate(() => { const t = document.querySelector('.toast.show'); if (!t) return -1; const r = t.getBoundingClientRect(); const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; return [...document.querySelectorAll('.tick')].filter((x) => x.offsetParent && hit(r, x.getBoundingClientRect())).length; });
-      await page.evaluate(() => localStorage.removeItem('hg:isle-of-sgail:done')); await open(page, 'isle-of-sgail', stepHash(SG, 'run-1', idx));
+      await ST.setTicks(page, 'isle-of-sgail', null); await open(page, 'isle-of-sgail', stepHash(SG, 'run-1', idx));
       const before = await page.evaluate(() => document.querySelectorAll('#pops input:checked').length);
       await page.keyboard.press('t'); await settle(page); await page.keyboard.press('t'); await settle(page);
       const two = await page.evaluate(() => ({ checked: document.querySelectorAll('#pops input:checked').length, undo: !!document.querySelector('.toast.show .undo'), text: document.querySelector('.toast.show')?.innerText.replace(/\s+/g, ' ') }));
@@ -874,7 +875,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
       if (still) await page.click('.toast.show .undo');
       await settle(page);
       const after = await page.evaluate(() => document.querySelectorAll('#pops input:checked').length);
-      await page.evaluate(() => localStorage.removeItem('hg:isle-of-sgail:done'));
+      await ST.setTicks(page, 'isle-of-sgail', null);
       const ok = cover === 0 && two.checked === before + 2 && two.undo && still && after === before;
       report('P10', vp, ok, `tick toast over ${cover} tick rows; T,T: ${before}→${two.checked} ticked, toast "${two.text}"; Undo still offered after T with nothing left: ${still}; after Undo ${after} ticked`);
     }

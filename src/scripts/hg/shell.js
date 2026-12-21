@@ -120,8 +120,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
   HG.json = async (p) => { const r = await fetch(p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
   HG.reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- Stored progress: src/scripts/progress.ts (same keys as every earlier version; ticks merged with the baseline).
-  const read = store.read;
+  // ---- Stored progress: src/scripts/progress.ts (one profile document; ticks merged with the baseline).
   HG.store = store;
 
   const SECTIONS = [['play', 'Play'], ['challenges', 'Challenges'], ['unlocks', 'Unlocks'], ['map', 'Map'], ['glossary', 'Glossary']];
@@ -232,7 +231,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
     const u = home?.units.find((x) => x.id === id); if (!u || u.masteryLevel == null) return null;
     meta ??= await HG.json(HG.url('status-meta.json'));
     const m = meta[id]; if (!m) return u.masteryLevel;
-    const done = new Set([...read(`hg:${id}:done`, []), ...m.baseline]);
+    const done = store.done(id, m.baseline);
     const earned = [...done].filter((c) => !m.baseline.includes(c) && m.challenges[c]).reduce((a, c) => a + m.challenges[c].xp, 0);
     const left = Math.max(0, (m.xpNeeded ?? 0) - earned), max = u.maxLevel;
     if (!left) return max;

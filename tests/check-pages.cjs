@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { glyphCheck } = require('./glyphs.cjs');
 const APP = require('./app-urls.cjs');
+const ST = require('./store.cjs');
 
 const BASE = APP.BASE;
 const OUT = path.join(__dirname, 'shots');
@@ -105,7 +106,7 @@ const box = (page, sel) => page.evaluate((s) => { const e = document.querySelect
       const shotG = async (n) => { if ([1440, 390].includes(W)) await page.screenshot({ path: path.join(OUT, `glyphs-${n}-${W}.png`) }); };
       const states = [];
       const g = async (label, n) => { const r = await glyphCheck(page, label); states.push(r); if (!r.ok) report('glyphs', vp, false, r.detail); if (n) await shotG(n); };
-      await page.evaluate(() => { localStorage.removeItem('hg:home:fold'); localStorage.removeItem('hitman-guide:sort'); localStorage.removeItem('hitman-guide:hidedone'); });
+      await ST.clearPrefs(page, ['fold', 'sort', 'hidedone']);
       await open(page, 'index.html');
       await page.locator('.hm-game').first().scrollIntoViewIfNeeded();
       const fb = page.locator('.fold[data-fold]').nth(1);
@@ -288,7 +289,7 @@ const box = (page, sel) => page.evaluate((s) => { const e = document.querySelect
       report('jr 5 load sweep', vp, mid.lit < mid.all && end.lit === mid.all, `after ~150 ms ${mid.lit} of ${mid.all} played ticks lit, % reads ${mid.pct}; after 1 s ${end.lit} lit, ${end.pct}`);
       // 6. "+N since last visit" after ticks made since the visit before.
       const sg = data('status-meta.json')['isle-of-sgail'];
-      await page.evaluate((ids) => localStorage.setItem('hg:isle-of-sgail:done', JSON.stringify(ids)), sg.runs[0].steps.flatMap((x) => x.earns));
+      await ST.setTicks(page, 'isle-of-sgail', sg.runs[0].steps.flatMap((x) => x.earns));
       await page.evaluate(() => sessionStorage.clear());
       await open(page, 'index.html');
       const nw = await page.evaluate(() => { const e = document.getElementById('jnew'); return e.hidden ? null : e.textContent; });
@@ -365,7 +366,7 @@ const box = (page, sel) => page.evaluate((s) => { const e = document.querySelect
       const s1 = await page.textContent('#sum');
       const tb = await page.evaluate(() => { const t = document.querySelector('.pagetoast .toast.show')?.getBoundingClientRect(); return [...document.querySelectorAll('main input[type=checkbox]')].filter((c) => { const r = c.getBoundingClientRect(); return t && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right; }).length; });
       await page.click('.pagetoast .undo'); await page.waitForTimeout(80);
-      const u13 = await page.evaluate((id) => ({ box: document.querySelector(`input[data-ch="${id}"]`)?.checked ?? 'gone', stored: JSON.parse(localStorage.getItem('hg:isle-of-sgail:done') || '[]').includes(id), sum: document.getElementById('sum').textContent }), id13);
+      const u13 = await page.evaluate((id) => ({ box: document.querySelector(`input[data-ch="${id}"]`)?.checked ?? 'gone', stored: (JSON.parse(localStorage.getItem('hg:profile') || '{}').units?.['isle-of-sgail']?.done ?? []).includes(id), sum: document.getElementById('sum').textContent }), id13);
       await open(page, 'unlocks.html?u=isle-of-sgail');
       const m0 = await page.textContent('#mxp'), ich = await page.getAttribute('#items input:not([disabled])', 'data-ch');
       await page.check(`#items input[data-ch="${ich}"]`); await page.waitForTimeout(80);
