@@ -1,5 +1,5 @@
-// Link-type icons. In-game UI icons come from the Hitman wiki, map symbols from HITMAPS.
-// Saves have no in-game icon, so that one is drawn here.
+// Link-type icons. Rule (design/ICONS.md): an icon with a game meaning is the Hitman wiki file; HITMAPS symbols only on the
+// map canvas and its legend. Nothing is drawn here. Saves have no in-game icon, so their links carry none.
 const FILE: Record<string, string> = {
   target: 'wiki/target', npc: 'wiki/character', disguise: 'wiki/disguise', area: 'wiki/discovery', poi: 'hitmaps/location',
   object: 'hitmaps/interaction', item: 'hitmaps/misc-item', intel: 'wiki/intel', start: 'wiki/start-location',
@@ -9,16 +9,41 @@ const CHALLENGE: Record<string, string> = {
   Assassination: 'wiki/assassination', Discovery: 'wiki/discovery', Feats: 'wiki/disguise', Targets: 'wiki/target',
   'The Classics': 'wiki/classic', 'Cloud Nine': 'wiki/objective',
 };
-const SAVE = '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/>';
 
-/** Path (below /img/icons/) of the icon for an entity. Always the generic symbol of its type, never one per item. */
+/** Path (below /img/icons/) of the MAP icon for an entity: the generic symbol of its type, never one per item. Used on the
+ *  map canvas and its legend only. */
 export function iconFile(e: { type: string; kind?: string }) {
   if (e.type === 'save') return null;
   if (e.type === 'challenge') return CHALLENGE[e.kind ?? ''] ?? FILE.challenge;
   return FILE[e.type] ?? null;
 }
-export function iconHtml(e: { type: string; kind?: string }, base: string, size = 16) {
-  const f = iconFile(e);
-  if (f) return `<img class="ico" src="${base}img/icons/${f}.webp" width="${size}" height="${size}" alt="">`;
-  return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SAVE}</svg>`;
+
+// Outside the map: always a wiki icon. Same rules as HG.linkIcon in src/scripts/hg/shell.js (keep the two in step).
+const NAME_RULES: [string, RegExp][] = [
+  ['disguise', /\b(suit|outfit)\b/i],
+  ['poison', /\b(poison|syringe|pills?|vial|toxin|emetic|sedative|lethal (pills|vial|syringe)|chloroform|insecticide|rat poison|frog)\b/i],
+  ['tool', /\b(lockpick|crowbar|wrench|screwdriver|keys?|keycard|key hacker|hacker|scrambler|dongle|manypass)\b/i],
+  ['container', /\b(briefcase|toolbox|suitcase)\b/i],
+  ['sniper', /\b(sniper|jaeger 7|sieger|druzhina|leviathan|woodsman|hunting rifle|kazo trg|kalmer 2)\b/i],
+  ['explosive', /\b(explosive|grenade|bomb|demo block|c4|mine|breaching charge|emp charge|concussion|gunpowder|nitroglycerin|propane)\b/i],
+  ['pistol', /\b(pistol|ica19|silverballer|sieker|kalmer|bartoli 75|dak x|hackl 9|el matador|krugermeier|custom 5mm|rude ruby|striker)/i],
+  ['melee', /\b(fiber wire|knife|axe|sword|saber|katana|dagger|scalpel|cleaver|machete)\b/i],
+];
+const KIND_ICON: Record<string, string> = { poison: 'poison', explosive: 'explosive', 'lethal melee': 'melee', 'non-lethal melee': 'melee' };
+/** Path (below /img/icons/) of the icon shown for an entity OUTSIDE the map canvas, or null (saves). */
+export function linkIconFile(e: { type: string; kind?: string; name?: string }) {
+  if (e.type === 'save') return null;
+  if (e.type === 'item' || e.type === 'unlock') {
+    for (const [f, re] of NAME_RULES) if (re.test(e.name ?? '')) return `wiki/${f}`;
+    const k = KIND_ICON[(e.kind ?? '').toLowerCase()];
+    return `wiki/${k ?? 'inventory'}`;
+  }
+  if (e.type === 'object') return 'wiki/tool';
+  if (e.type === 'shortcut') return 'wiki/exit';
+  if (e.type === 'poi') return 'wiki/location';
+  return iconFile(e);
+}
+export function iconHtml(e: { type: string; kind?: string; name?: string }, base: string, size = 16) {
+  const f = linkIconFile(e);
+  return f ? `<img class="ico" src="${base}img/icons/${f}.webp" width="${size}" height="${size}" alt="">` : '';
 }

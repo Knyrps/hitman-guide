@@ -1,7 +1,10 @@
 ---
+// One glossary entry: picture and facts, what the guide says about it, the steps that use it, and a mini map.
 import Base from '../../../../layouts/Base.astro';
-import MapPanel from '../../../../components/MapPanel.astro';
-import { mapIds, loadMap, TYPES, url, card, refLink, legRefs, legUrl } from '../../../../lib/data';
+import PageHead from '../../../../components/PageHead.astro';
+import { mapIds, loadMap, TYPES, url, card, refLink } from '../../../../lib/data';
+import { usedIn } from '../../../../lib/views';
+import { linkIconFile } from '../../../../lib/icons';
 export const getStaticPaths = () => mapIds().flatMap((map) =>
   [...loadMap(map).entities.keys()].map((id) => ({ params: { map, type: id.split('/')[0], slug: id.split('/')[1] } })));
 const m = loadMap(Astro.params.map!);
@@ -9,40 +12,59 @@ const id = `${Astro.params.type}/${Astro.params.slug}`;
 const e = m.entities.get(id)!;
 const c = card(m, e);
 const ch = e.challenge;
-// Back-links: every leg that goes to, aims at, mentions, saves or loads this entity, or earns this challenge.
-const used = m.route.runs.flatMap((run) => m.legs.get(run.id)!
-  .filter((l) => legRefs(l).includes(id) || (ch && l.earns.includes(ch.id)))
-  .map((l) => ({ run: run.title.split(':')[0], title: `${l.n}. ${l.do}`, href: legUrl(m.id, run.id, l.id) })));
-const rewardOf = m.challenges.filter((x) => x.reward === id);
-const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [])]).filter(Boolean))];
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Plain text that may hold [[type/slug|label]] references (save summaries do).
+const linkify = (t: string) => t.split(/(\[\[[a-z]+\/[a-z0-9-]+(?:\|[^\]]+)?\]\])/).map((p) => {
+  const x = p.match(/^\[\[([a-z]+\/[a-z0-9-]+)(?:\|([^\]]+))?\]\]$/);
+  return x ? refLink(m, x[1], x[2]) : esc(p);
+}).join('');
+const paras: string[] = [];
+if (e.summary) paras.push(linkify(e.summary));
+if (e.save) paras.push(`<span class="dim">A fixed save of ${esc(e.save.run)}. Keep slot ${e.save.slot} untouched until that run is over. The name ${esc(e.save.label)} is only a label in this guide; the game cannot rename slots.</span>`);
+if (ch?.reward) paras.push(`Reward: ${refLink(m, ch.reward)}`);
+for (const x of m.challenges.filter((y) => y.reward === id)) paras.push(`Unlocked by ${refLink(m, `challenge/${x.id}`)}`);
+const notes = [...new Set(e.locations.flatMap((l) => [l.action, ...(l.notes ?? [])]).filter(Boolean))] as string[];
+const used = usedIn(m, id);
+const hasMap = m.hasMap && e.locations.length > 0;
+const floors = [...new Set(e.locations.map((l) => l.floor))];
+const icon = linkIconFile(e);
+const listHref = url(`${m.id}/glossary/`);
+const wiki = e.wiki ? `https://hitman.fandom.com/wiki/${encodeURIComponent(e.wiki.replace(/ /g, '_'))}` : null;
 ---
-<Base title={e.name} mapId={m.id} section="Glossary">
-  <div class="crumbs"><a href={url(`${m.id}/glossary/`)}>Glossary</a> · {TYPES[e.type]}</div>
-  <h1>{e.name}</h1>
-  <p><span class={`badge t-${e.type}`}>{c.typeLabel}{c.kind ? ` · ${c.kind}` : ''}</span></p>
-  <div class="entry">
-    <div>
-      {e.image && <img class="hero" src={url(e.image)} alt={e.name} />}
-      {c.facts.length > 0 && <ul class="small dim">{c.facts.map((f) => <li>{f}</li>)}</ul>}
-      {e.wiki && <p class="small"><a href={`https://hitman.fandom.com/wiki/${encodeURIComponent(e.wiki.replace(/ /g, '_'))}`} rel="noreferrer">Hitman wiki page</a></p>}
+<Base title={`${e.name} · ${m.meta.name}: ${m.meta.mission}`} unit={m.id} section="glossary" css={hasMap ? ['play', 'pages'] : ['pages']} leaflet={hasMap}>
+  <main id="main">
+    <div class={`sheet t-${e.type}`} id="entry" data-id={id} data-map={hasMap ? url(`${m.id}/map.json`) : undefined}>
+      <PageHead icon="wiki/intel.webp" kicker={`Glossary · ${m.meta.name} · ${m.meta.mission}`} title={e.name}>
+        <span class="typetag">{icon && <img src={url(`img/icons/${icon}.webp`)} alt="" />}{c.typeLabel}{c.kind ? ` · ${c.kind}` : ''}</span> <a class="alllink" href={listHref}>All entries</a> <a class="alllink" href={`${listHref}?t=${e.type}`}>{TYPES[e.type]} list</a>
+      </PageHead>
+      <div class:list={['ent', { nomap: !hasMap }]}>
+        <div class="col">
+          {c.image && <img class="hero" src={c.image} alt={e.name} />}
+          {c.facts.length > 0 && <ul class="facts">{c.facts.map((f) => <li>{f}</li>)}</ul>}
+          {wiki && <p class="small" style="margin-top:.6rem"><a href={wiki} rel="noreferrer">Hitman wiki page<i class="li tx" data-li="external" aria-hidden="true"></i></a></p>}
+        </div>
+        <div class="col">
+          {paras.length > 0 && <><h2>About</h2>{paras.map((p) => <p set:html={p} />)}</>}
+          {notes.length > 0 && <><h2>Map notes</h2><ul class="notes">{notes.map((n) => <li>{n}</li>)}</ul></>}
+          <h2>Used in the route <span class="dim">{used.length || ''}</span></h2>
+          {used.length ? <div class="used">{used.map((x) => { const [r, ...t] = x.label.split(': '); return <a href={x.href}><span class="r">{r}</span><span>{t.join(': ')}</span></a>; })}</div>
+            : <p class="dim small">No step of the route names it.</p>}
+        </div>
+        {hasMap && (
+          <div class="col side">
+            <h2>On the map</h2>
+            <div class="mapwrap mini" id="mini"></div><div class="minicap">{e.locations.length} location{e.locations.length > 1 ? 's' : ''} · floor{floors.length > 1 ? 's' : ''} {floors.join(', ')}. <a href={`${url(`${m.id}/map/`)}?focus=${encodeURIComponent(id)}`}>Open on the map</a></div>
+          </div>
+        )}
+      </div>
+      {!hasMap && <p class="dim small" style="margin-top:1rem">{!m.hasMap ? 'This mission has no floor plan in the guide.' : 'No marker on the map: no source gives its place.'}</p>}
     </div>
-    <div>
-      {e.summary && <p>{e.summary}</p>}
-      {e.save && <p class="dim">A fixed save of {e.save.run}. Keep slot {e.save.slot} untouched until that run is over. The name {e.save.label} is only a label in this guide; the game cannot rename slots.</p>}
-      {ch?.reward && <p>Reward: <Fragment set:html={refLink(m, ch.reward)} /></p>}
-      {rewardOf.map((x) => <p>Unlocked by <Fragment set:html={refLink(m, `challenge/${x.id}`)} /></p>)}
-      {notes.length > 0 && (<><h2>Map notes</h2><ul>{notes.map((n) => <li>{n}</li>)}</ul></>)}
-      {used.length > 0 && (<><h2>Used in the route</h2><ul>{used.map((u) => <li><a href={u.href}>{u.run}: {u.title}</a></li>)}</ul></>)}
-      {e.locations.length > 0 && (<><h2>On the map</h2><MapPanel mapId={m.id} /></>)}
-    </div>
-  </div>
-  {e.locations.length > 0 && (
-    <script define:vars={{ id }}>window.__hgFocus = id;</script>
-    <script>
-      import { initMap } from '../../../../scripts/map.ts';
-      const mapRoot = document.querySelector<HTMLElement>('.hgmap')!;
-      mapRoot.addEventListener('hg:pin', (e) => { location.href = `${mapRoot.dataset.glossary}${(e as CustomEvent).detail}/`; });
-      initMap(mapRoot).then((mp) => { mp.setVisible([(window as any).__hgFocus]); mp.focus((window as any).__hgFocus); });
-    </script>
-  )}
+  </main>
+  <script>
+    import '../../../../scripts/hg/leaflet.js';
+    import '../../../../scripts/hg/shell.js';
+    import '../../../../scripts/hg/pages-common.js';
+    import '../../../../scripts/hg/map.js';
+    import '../../../../scripts/hg/glossary.js';
+  </script>
 </Base>

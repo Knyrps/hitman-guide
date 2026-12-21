@@ -1,44 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { mapIds, loadMap, refLink, TYPES } from '../../lib/data';
+import { mapIds, loadMap } from '../../lib/data';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
 const m = loadMap(Astro.params.map!);
-const rewards = m.challenges.filter((c) => c.reward);
 ---
-<Base title={`${m.meta.name} unlocks`} mapId={m.id} section="Unlocks">
-  <h1>{m.meta.name} unlocks</h1>
-  <p class="dim">You are at mastery {m.state.masteryLevel}. Mastery rewards come with the level; challenge items only come from their challenge.</p>
-  <h2>Mastery</h2>
-  <table>
-    <thead><tr><th>Level</th><th>Unlock</th><th>Type</th><th></th></tr></thead>
-    <tbody>
-      {m.meta.mastery.map((l) => (
-        <tr class={l.level <= m.state.masteryLevel ? 'isdone' : ''}>
-          <td>{l.level}</td>
-          <td set:html={refLink(m, l.ref)} />
-          <td>{TYPES[m.entities.get(l.ref)!.type]}</td>
-          <td class="dim small">{l.level <= m.state.masteryLevel ? 'unlocked' : ''}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <h2>Challenge items</h2>
-  <div id="route" data-map={m.id} data-baseline={JSON.stringify(m.state.done)}></div>
-  <table>
-    <thead><tr><th></th><th>Item</th><th>Challenge</th><th>What to do</th></tr></thead>
-    <tbody>
-      {rewards.map((c) => (
-        <tr data-ch={c.id}>
-          <td><input type="checkbox" data-ch={c.id} data-xp={c.xp ?? 0} aria-label={`Done: ${c.name}`} /></td>
-          <td set:html={refLink(m, c.reward!)} />
-          <td set:html={refLink(m, `challenge/${c.id}`)} />
-          <td>{c.summary}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+<Base title={`Unlocks · ${m.meta.name}: ${m.meta.mission}`} unit={m.id} section="unlocks">
+  <main id="main"></main>
   <script>
-    import { initProgress } from '../../scripts/progress.ts';
-    initProgress(document.getElementById('route')!)();
+    import '../../scripts/hg/shell.js';
+    import '../../scripts/hg/pages-common.js';
+    import '../../scripts/hg/unlocks.js';
   </script>
 </Base>

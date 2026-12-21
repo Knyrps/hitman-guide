@@ -1,34 +1,45 @@
 ---
+// Steam achievements still locked at the last sync, grouped by how the guide pays them, each linked to the Play steps.
+// Rendered here; src/scripts/hg/achievements.js adds the group chips (?g=).
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { loadAchievements } from '../lib/data';
 const { asOf, list } = loadAchievements();
-const groups = [
-  ['plan', 'A step in the guide pays it'],
-  ['doubt', 'Planned, but it may not pop'],
-  ['manual', 'No route needed'],
-  ['blocked', 'Cannot be planned'],
-] as const;
+const groups = ([
+  ['plan', 'A step in the guide pays it', ''],
+  ['doubt', 'Planned, but it may not pop', '<span class="tag warn">May not pop</span>'],
+  ['manual', 'No route needed', '<span class="tag">No route</span>'],
+  ['blocked', 'Cannot be planned', '<span class="tag alert">Blocked</span>'],
+] as const).map(([state, title, tag]) => ({ state, title, tag, list: list.filter((a) => a.state === state) })).filter((g) => g.list.length);
+const intro = `The ${list.length} achievements that were still locked on ${asOf}, and where the guide pays each. An achievement pops when the last challenge behind it completes.`;
 ---
-<Base title="Achievements" section="Achievements">
-  <h1>Steam achievements</h1>
-  <p class="dim">The {list.length} achievements that were still locked on {asOf}, and where the guide pays each. An achievement pops when the last challenge behind it completes.</p>
-  {groups.map(([state, title]) => list.some((a) => a.state === state) && (
-    <section class="game">
-      <h2>{title} <span class="dim small">{list.filter((a) => a.state === state).length}</span></h2>
-      <table class="achlist">
-        <thead><tr><th>Achievement</th><th>Where</th></tr></thead>
-        <tbody>
-          {list.filter((a) => a.state === state).map((a) => (
-            <tr>
-              <td><b>{a.name}</b><div class="dim small">{a.text}</div></td>
-              <td>
-                {a.links.map((l) => <div><a href={l.href}>{l.label}</a>{l.done && <span class="dim small"> · already done</span>}</div>)}
-                {a.note && <div class="small" style="margin-top:.25rem">{a.note}</div>}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  ))}
+<Base title="Achievements" section="achievements">
+  <main id="main">
+    <div class="sheet">
+      <PageHead icon="wiki/classic.webp" kicker="Steam" title="Achievements">{intro}</PageHead>
+      <div class="toolbar"><div class="grp" role="group" aria-label="Group" id="gs">
+        <button type="button" class="chip" data-g="" aria-pressed="true">All<span class="n">{list.length}</span></button>
+        {groups.map((g, i) => <button type="button" class="chip" data-g={String(i)} aria-pressed="false">{g.title}<span class="n">{g.list.length}</span></button>)}
+      </div></div>
+      <div id="list">
+        {groups.map((g, i) => (
+          <section class="ac-group" data-g={String(i)}><h2>{g.title}<span>{g.list.length}</span></h2>
+            <table class="tbl ac"><colgroup><col class="c-name" /><col /></colgroup><thead><tr><th>Achievement</th><th>Where the guide pays it</th></tr></thead><tbody>
+              {g.list.map((a) => (
+                <tr><td><div class="t">{a.name} <Fragment set:html={g.tag} /></div><div class="d">{a.text}</div></td>
+                  <td>{a.links.length ? a.links.map((l) => { const [where, ...rest] = l.label.split(': '); return (
+                      <div class="lk"><a href={l.href}><b>{where}</b>{rest.length ? ` · ${rest.join(': ')}` : ''}</a>{l.done && <span class="tag ok">already done</span>}</div>); })
+                    : <span class="dim small">No step</span>}
+                    {a.note && <div class="nt">{a.note}</div>}</td></tr>
+              ))}
+            </tbody></table>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+  <script>
+    import '../scripts/hg/shell.js';
+    import '../scripts/hg/achievements.js';
+  </script>
 </Base>

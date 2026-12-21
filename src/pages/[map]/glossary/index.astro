@@ -1,37 +1,50 @@
 ---
+// Glossary list: every entity of the unit as a tile (people, outfits, items with pictures) or a row (types where most
+// entries have no picture). Rendered here; src/scripts/hg/glossary.js filters it and keeps the scroll for browser Back.
 import Base from '../../../layouts/Base.astro';
-import { mapIds, loadMap, TYPES, entityUrl, url } from '../../../lib/data';
+import PageHead from '../../../components/PageHead.astro';
+import { mapIds, loadMap, TYPES, url } from '../../../lib/data';
+import { cardsData } from '../../../lib/views';
+import { linkIconFile } from '../../../lib/icons';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
 const m = loadMap(Astro.params.map!);
-const all = [...m.entities.values()].sort((a, b) => a.name.localeCompare(b.name));
-const order = Object.keys(TYPES).filter((t) => all.some((e) => e.type === t));
+const cards = cardsData(m);
+const ids = Object.keys(cards).sort((a, b) => cards[a].name.localeCompare(cards[b].name));
+const order = Object.keys(TYPES).filter((t) => ids.some((id) => cards[id].type === t));
+const icon = (c: { type: string; kind?: string; name?: string }) => { const f = linkIconFile(c); return f ? url(`img/icons/${f}.webp`) : null; };
+const typeIcon = (t: string) => (ids.some((id) => cards[id].type === t && cards[id].icon) ? icon({ type: t, name: '' }) : null);
+// Types where most entries have no picture (saves, challenges, areas and the like) are listed as rows, not tiles.
+const rowType = new Set(order.filter((t) => { const xs = ids.filter((id) => cards[id].type === t); return xs.filter((id) => cards[id].image).length * 2 < xs.length; }));
 ---
-<Base title={`${m.meta.name} glossary`} mapId={m.id} section="Glossary">
-  <h1>{m.meta.name} glossary</h1>
-  <input class="filter" id="q" type="search" placeholder={`Filter ${all.length} entries`} aria-label="Filter glossary" />
-  {order.map((t) => (
-    <section data-sec>
-      <h2>{TYPES[t]}</h2>
-      <div class="grid">
-        {all.filter((e) => e.type === t).map((e) => (
-          <a class={`tile t-${e.type}`} href={entityUrl(m.id, e.id)} data-name={e.name.toLowerCase()}>
-            {e.image ? <img src={url(e.image)} alt="" loading="lazy" /> : <div class="noimg" />}
-            <div class="t">{e.name}</div>
-          </a>
-        ))}
+<Base title={`Glossary · ${m.meta.name}: ${m.meta.mission}`} unit={m.id} section="glossary">
+  <main id="main">
+    <div class="sheet" id="gl" data-types={JSON.stringify(order)}>
+      <PageHead icon="wiki/intel.webp" kicker={`${m.meta.name} · ${m.meta.mission}`} title="Glossary">Everything the route names: people, outfits, places, items, saves and challenges. Every link in the guide opens its entry here.</PageHead>
+      <div class="toolbar"><span class="srch"><i class="li" data-li="search" aria-hidden="true"></i><input class="field" id="find" type="search" placeholder={`Filter ${ids.length} entries`} aria-label="Filter the glossary" /></span><span class="dim small" id="cnt">{ids.length} shown</span></div>
+      <div class="toolbar"><div class="grp" role="group" aria-label="Type" id="types">
+        <button type="button" class="chip" data-t="all" aria-pressed="true">All<span class="n">{ids.length}</span></button>
+        {order.map((t) => <button type="button" class="chip" data-t={t} aria-pressed="false">{typeIcon(t) && <img class="ico" src={typeIcon(t)} alt="" />}{TYPES[t]}<span class="n">{ids.filter((id) => cards[id].type === t).length}</span></button>)}
+      </div></div>
+      <div id="grid">
+        {order.map((t) => { const xs = ids.filter((id) => cards[id].type === t); return (
+          <section class="gl-sec" data-t={t}><h2 class={`t-${t}`}>{TYPES[t]}<span>{xs.length}</span></h2>
+            {rowType.has(t)
+              ? <div class="gl-rows">{xs.map((id) => { const c = cards[id]; return (
+                  <a class:list={['grow', `t-${c.type}`, { noth: !c.image && !c.icon }]} href={c.url} data-name={c.name.toLowerCase()} data-kind={(c.kind ?? '').toLowerCase()}>
+                    {c.image ? <img class="th" src={c.image} alt="" loading="lazy" /> : c.icon ? <span class="th"><img src={icon(c)} alt="" /></span> : null}
+                    <span class="n">{c.name}</span><span class="k">{c.kind ?? c.typeLabel}</span></a>); })}</div>
+              : <div class="gl-grid">{xs.map((id) => { const c = cards[id]; return (
+                  <a class={`tile t-${c.type}`} href={c.url} data-name={c.name.toLowerCase()} data-kind={(c.kind ?? '').toLowerCase()}>
+                    <div class="im">{c.image ? <img class="pic" src={c.image} alt="" loading="lazy" /> : c.icon ? <img class="tyi" src={icon(c)} alt="" /> : null}</div>
+                    <div class="lb">{c.icon ? <img src={icon(c)} alt="" /> : <span></span>}<span class="k">{c.kind ?? c.typeLabel}</span><span class="n">{c.name}</span></div></a>); })}</div>}
+          </section>); })}
+        <p class="dim" id="none" hidden>Nothing matches.</p>
       </div>
-    </section>
-  ))}
+    </div>
+  </main>
   <script>
-    const q = document.getElementById('q') as HTMLInputElement;
-    const apply = () => {
-      const v = q.value.trim().toLowerCase();
-      const u = new URL(location.href); v ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
-      document.querySelectorAll<HTMLElement>('.tile').forEach((t) => { t.hidden = !!v && !t.dataset.name!.includes(v); });
-      document.querySelectorAll<HTMLElement>('[data-sec]').forEach((s) => { s.hidden = !s.querySelector('.tile:not([hidden])'); });
-    };
-    q.addEventListener('input', apply);
-    q.value = new URLSearchParams(location.search).get('q') ?? '';
-    if (q.value) apply();
+    import '../../../scripts/hg/shell.js';
+    import '../../../scripts/hg/pages-common.js';
+    import '../../../scripts/hg/glossary.js';
   </script>
 </Base>

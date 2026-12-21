@@ -1,70 +1,28 @@
 ---
-import '../styles/global.css';
-import { mapIds, loadMap, url } from '../lib/data';
-interface Props { title: string; mapId?: string; section?: string; play?: boolean }
-const { title, mapId, section, play } = Astro.props;
-const maps = mapIds().map((id) => loadMap(id));
-const here = maps.find((m) => m.id === mapId)?.meta.name;   // the location being viewed, if any
-const sections = [['', 'Play'], ['challenges/', 'Challenges'], ['unlocks/', 'Unlocks'], ['map/', 'Map'], ['glossary/', 'Glossary']];
+// Page frame of the redesign: the stylesheets in a fixed order, the base path for the browser code, and the top strip
+// (drawn by src/scripts/hg/shell.js). Each page puts its own content and its own <script> into the slot.
+import leafletCss from 'leaflet/dist/leaflet.css?url';
+import { url } from '../lib/data';
+interface Props { title: string; unit?: string; section: string; css?: ('play' | 'pages')[]; leaflet?: boolean; bodyClass?: string }
+const { title, unit, section, css = ['pages'], leaflet = false, bodyClass } = Astro.props;
+// Cache buster for the stylesheets under public/ (they are not hashed by the bundler).
+const V = (globalThis as any).__hgBuild ??= Date.now().toString(36);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base={url()}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Hitman guide</title>
+    <title>{title} · Hitman mastery guide</title>
+    <link rel="preload" href={url('fonts/inter-tight-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    {leaflet && <link rel="stylesheet" href={leafletCss} />}
+    <link rel="stylesheet" href={url(`css/ci.css?v=${V}`)} />
+    {css.includes('play') && <link rel="stylesheet" href={url(`css/play.css?v=${V}`)} />}
+    {css.includes('pages') && <link rel="stylesheet" href={url(`css/pages.css?v=${V}`)} />}
   </head>
-  <body data-map={mapId} data-nomap={maps.find((m) => m.id === mapId)?.hasMap === false ? '' : undefined} data-cards={mapId ? url(`${mapId}/cards.json`) : undefined} data-mapurl={mapId ? url(`${mapId}/map/`) : undefined}>
-    <div class:list={["shell", { playshell: play }]}>
-      <aside class="side">
-        <a class="brand" href={url()}><b>47</b> · Mastery guide</a>
-        <button class="navtoggle" type="button" aria-label="Menu">Menu</button>
-        <nav aria-label="Maps">
-          <a href={url()} aria-current={!mapId && section !== 'Achievements' ? 'page' : undefined}>All maps</a>
-          <a href={url('achievements/')} aria-current={section === 'Achievements' ? 'page' : undefined}>Achievements</a>
-          {maps.map((m, i) => (
-            <>
-              {/* A location can hold several missions: its name is shown once, the missions under it. */}
-              {maps[i - 1]?.meta.name !== m.meta.name && <span class:list={["loc", { other: m.meta.name !== here }]}>{m.meta.name}</span>}
-              <a class:list={["mapname", { other: m.meta.name !== here }]} href={url(`${m.id}/`)} aria-current={m.id === mapId && !section ? 'page' : undefined}>{m.meta.mission}</a>
-              {m.id === mapId && (
-                <div class="sub">
-                  {sections.filter(([p]) => p !== 'map/' || m.hasMap).map(([p, label]) => (
-                    <a href={url(`${m.id}/${p}`)} aria-current={section === label ? 'page' : undefined}>{label}</a>
-                  ))}
-                </div>
-              )}
-            </>
-          ))}
-          <button class="btn ghost" id="exportstatus" type="button" data-meta={url('status-meta.json')}>Export status</button>
-        </nav>
-      </aside>
-      <main>
-        <slot />
-      </main>
-    </div>
-    <dialog class="wiz" id="statusdlg">
-      <div class="wpage">
-        <div class="whead"><div class="kicker">Status</div><h2>Export or import your progress</h2></div>
-        <div class="wbody">
-          <p class="statusmsg dim"></p>
-          <textarea spellcheck="false" aria-label="Status as JSON"></textarea>
-        </div>
-        <div class="wfoot">
-          <button class="btn" type="button" id="statusclose">Close</button>
-          <span style="display:flex;gap:.5rem">
-            <button class="btn" type="button" id="statusimport">Import from box</button>
-            <button class="btn" type="button" id="statusdl">Download</button>
-            <button class="btn primary" type="button" id="statuscopy" style="flex:0 0 auto">Copy</button>
-          </span>
-        </div>
-      </div>
-    </dialog>
-    <div id="hovercard" role="tooltip" popover="manual"></div>
-    <script>
-      import '../scripts/hovercard.ts';
-      import '../scripts/status.ts';
-      document.querySelector('.navtoggle')?.addEventListener('click', () => document.querySelector('.side')?.classList.toggle('open'));
-    </script>
+  <body class={bodyClass} data-unit={unit} data-section={section}>
+    <slot name="first" />
+    <header class="strip" id="strip"></header>
+    <slot />
   </body>
 </html>

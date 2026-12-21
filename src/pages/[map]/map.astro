@@ -1,74 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import MapPanel from '../../components/MapPanel.astro';
-import { mapIds, loadMap, TYPES, SCOPES } from '../../lib/data';
+import { mapIds, loadMap } from '../../lib/data';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
 const m = loadMap(Astro.params.map!);
-const types = [...new Set([...m.entities.values()].filter((e) => e.locations.length).map((e) => e.type))];
 ---
-<Base title={`${m.meta.name} map`} mapId={m.id} section="Map">
-  <h1>{m.meta.name} map</h1>
-  {!m.hasMap ? (
-    <p>This mission has no map in the guide: HITMAPS offers it only as a tiled map, which cannot be drawn here. The interactive map is on <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>.</p>
-  ) : (<>
-  <div class="toolbar" id="mapbar">
-    <div class="seg" role="radiogroup" aria-label="Scope">
-      {SCOPES.map((s, i) => <label><input type="radio" name="scope" value={s.id} checked={i === 0} />{s.label}</label>)}
-    </div>
-    <input class="filter" id="find" type="search" list="entlist" placeholder="Find anything on the map" aria-label="Find on map" style="max-width:260px" />
-    <datalist id="entlist"></datalist>
-  </div>
-  <MapPanel mapId={m.id} full />
-  <div class="layers" id="types">
-    <b>Also show:</b>
-    {types.map((t) => <label class={`t-${t}`} style="color:var(--c)"><input type="checkbox" value={t} /> {TYPES[t]}</label>)}
-  </div>
-  <div class="layers" id="extras"><b>Navigation:</b></div>
-  <p class="small dim">Everything the route touches in the chosen scope. Floor plans, symbols and pin positions from <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>. Click a pin for its glossary entry; faded pins are on another floor.</p>
+<Base title={`Map · ${m.meta.name}: ${m.meta.mission}`} unit={m.id} section="map" css={['play', 'pages']} leaflet bodyClass="mapbody">
+  <main id="main"></main>
   <script>
-    import { initMap } from '../../scripts/map.ts';
-    const order = ['m20', 'unlocks', 'all'];
-    const root = document.querySelector<HTMLElement>('.hgmap')!;
-    initMap(root).then((mp) => {
-      const scope = () => (document.querySelector('input[name=scope]:checked') as HTMLInputElement).value;
-      const refresh = () => {
-        localStorage.setItem('hg:scope', scope());
-        const ids = new Set<string>();
-        for (const r of mp.runs) if (order.indexOf(r.scope) <= order.indexOf(scope())) { r.refs.forEach((i) => ids.add(i)); r.legs.forEach((l) => l.refs.forEach((i) => ids.add(i))); }
-        const on = new Set([...document.querySelectorAll<HTMLInputElement>('#types input:checked')].map((c) => c.value));
-        mp.entities.filter((e) => on.has(e.type)).forEach((e) => ids.add(e.id));
-        mp.setVisible(ids);
-        mp.setExtras([...document.querySelectorAll<HTMLInputElement>('#extras input:checked')].map((c) => c.value));
-      };
-      const ex = document.getElementById('extras')!;
-      mp.extras.forEach((label) => { const l = document.createElement('label'); l.innerHTML = '<input type="checkbox"> '; (l.firstChild as HTMLInputElement).value = label; l.append(label); ex.append(l); });
-      const dl = document.getElementById('entlist')!;
-      mp.entities.forEach((e) => { const o = document.createElement('option'); o.value = e.name; dl.append(o); });
-      const find = document.getElementById('find') as HTMLInputElement;
-      find.addEventListener('change', () => {
-        const v = find.value.trim().toLowerCase();
-        const hit = mp.entities.find((e) => e.name.toLowerCase() === v) ?? mp.entities.find((e) => e.name.toLowerCase().includes(v));
-        if (hit && v) mp.focus(hit.id);
-      });
-      // Page state lives in the URL: ?scope=all&types=item,exit&nav=Cameras&focus=item/hook&floor=1
-      const q = new URLSearchParams(location.search);
-      const wantScope = q.get('scope') ?? localStorage.getItem('hg:scope');
-      if (wantScope) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${wantScope}]`); if (i) i.checked = true; }
-      const pre = (sel: string, vals: string | null) => vals?.split(',').forEach((v) => { const i = [...document.querySelectorAll<HTMLInputElement>(sel)].find((c) => c.value === v); if (i) i.checked = true; });
-      pre('#types input', q.get('types')); pre('#extras input', q.get('nav'));
-      root.addEventListener('hg:mapstate', (e) => {
-        const d = (e as CustomEvent).detail, u = new URL(location.href), set = (k: string, v: string | null) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
-        const vals = (sel: string) => [...document.querySelectorAll<HTMLInputElement>(sel)].filter((c) => c.checked).map((c) => c.value).join(',');
-        set('scope', scope()); set('types', vals('#types input')); set('nav', vals('#extras input')); set('focus', d.focus); set('floor', String(d.floor));
-        history.replaceState(null, '', u.toString().replace(/%2C/g, ',').replace(/%2F/g, '/'));
-      });
-      document.querySelectorAll('input[name=scope], #types input, #extras input').forEach((i) => i.addEventListener('change', refresh));
-      root.addEventListener('hg:pin', (e) => { location.href = `${root.dataset.glossary}${(e as CustomEvent).detail}/`; });
-      document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin) mp.focus(d.id, false); });
-      refresh();
-      if (q.get('focus')) mp.focus(q.get('focus')!);
-      if (q.get('floor')) mp.setFloor(+q.get('floor')!);
-    });
+    import '../../scripts/hg/leaflet.js';
+    import '../../scripts/hg/shell.js';
+    import '../../scripts/hg/pages-common.js';
+    import '../../scripts/hg/map.js';
+    import '../../scripts/hg/mappage.js';
   </script>
-  </>)}
 </Base>

@@ -1,471 +1,58 @@
 ---
+// Play: overview, briefing, steps, debrief and finished page of one unit. Drawn in the browser by src/scripts/hg/play.js
+// from /<unit>/play.json; this file is the frame (DECISION.md: three fixed regions that never resize each other).
 import Base from '../../layouts/Base.astro';
-import MapPanel from '../../components/MapPanel.astro';
-import { mapIds, loadMap, render, SCOPES, sources, refLink, legTitle } from '../../lib/data';
+import { mapIds, loadMap } from '../../lib/data';
 export const getStaticPaths = () => mapIds().map((map) => ({ params: { map } }));
 const m = loadMap(Astro.params.map!);
-const ch = new Map(m.challenges.map((c) => [c.id, c]));
-const r = (t: string) => render(m, t);
-// A run may bring fewer than two gear items (some missions fix the loadout); an empty slot is shown as such.
-const slot = (v?: string) => (!v ? 'Empty' : v.includes('/') || v.includes('[[') ? r(v) : v);
-const xp = (n?: number) => (n ? `+${n.toLocaleString('en')}` : 'item');
-const runs = m.route.runs.map((run, i) => {
-  const legs = m.legs.get(run.id)!;
-  const earns = [...new Set(legs.flatMap((l) => l.earns))];
-  return { run, legs, earns, i, xp: earns.reduce((a, c) => a + (ch.get(c)!.xp ?? 0), 0), items: earns.filter((c) => ch.get(c)!.reward) };
-});
-// Loadout slots, each checked against the current mastery level of this map.
-const lockNote = (v: string) => {
-  const id = v.match(/[a-z]+\/[a-z0-9-]+/)?.[0];
-  const lvl = id ? m.meta.mastery.find((x) => x.ref === id)?.level : undefined;
-  return lvl && lvl > m.state.masteryLevel ? `Locked: needs mastery ${lvl}, you have ${m.state.masteryLevel}` : null;
-};
-const placeName = (id?: string) => (id ? m.entities.get(id)!.name : null);
-// The item a challenge unlocks, as a link, shown wherever the challenge is listed as a reward of a step or run.
-const unlocks = (id: string) => (ch.get(id)!.reward ? `<span class="unl">unlocks ${refLink(m, ch.get(id)!.reward!)}</span>` : '');
-const earnBoxes = (ids: string[]) => ids.map((id) =>
-  `<label class="chk"><input type="checkbox" data-ch="${id}" data-xp="${ch.get(id)!.xp ?? 0}">${refLink(m, `challenge/${id}`)}<span class="xpv">${ch.get(id)!.xp ? xp(ch.get(id)!.xp) : ''}</span>${unlocks(id)}</label>`).join('');
 ---
-<Base title={`${m.meta.name}`} mapId={m.id} section="Play" play>
-  <div class:list={["play", { nomap: !m.hasMap }]} id="play" data-map={m.id} data-need={m.xpNeeded} data-baseline={JSON.stringify(m.state.done)}
-       data-xp={JSON.stringify(Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])))}
-       data-keep={JSON.stringify(m.challenges.filter((c) => c.reward || c.category === 'The Classics').map((c) => c.id))}>
-    <aside class="legpanel">
-      <header>
-        <div class="row">
-          <span class="runname" id="runname">{m.meta.name}</span>
-          <button class="btn ghost" id="openoverview" type="button">Overview</button>
+<Base title={`Play · ${m.meta.name}: ${m.meta.mission}`} unit={m.id} section="play" css={['play']} leaflet bodyClass="playbody">
+  <a slot="first" class="skiplink" id="skiplink" href="#next">Skip to step controls</a>
+  <div class="play" id="play" aria-busy="true">
+    <div class="runstrip" id="runstrip"></div>
+    <div class="bandtop" id="bandtop"></div>
+    <div class="cols" id="cols">
+      <nav class="list" id="list" aria-label="Steps of this run">
+        <div class="listhead"><span class="kicker" id="listtitle">Steps</span><button type="button" class="btn small" id="listclose">Close <kbd>Esc</kbd></button></div>
+        <ol class="steps" id="steps"></ol>
+      </nav>
+      <section class="detail" id="detail" aria-label="Current step">
+        <div class="dhead" id="dhead">
+          <div class="drow1"><span class="stepno" id="stepno"></span><div class="evt" id="evt"></div></div>
+          <div class="fromto" id="fromto"></div>
+          <h1 class="stitle" id="stitle"></h1>
+          <div class="dtags" id="dtags"></div>
+          <button type="button" class="unvline" id="unvline" hidden></button>
         </div>
-        <div class="row small dim"><span id="legcount"></span><button class="btn ghost" id="openbrief" type="button">Briefing</button></div>
-        <div class="progress"><i id="legbar"></i></div>
-      </header>
-      {/* The step's card stays in view; only the step list below it scrolls. */}
-      <div class="legcard">
-        {runs.map(({ run, legs }) => legs.map((l, i) => (
-          <article class="leg" data-run={run.id} data-key={l.key} hidden>
-            {l.load && <div class="evt load"><span class="k">Load</span><span set:html={refLink(m, `save/${l.load}`)} /></div>}
-            {l.save && <div class="evt save"><span class="k">Save</span><span>to <span set:html={refLink(m, `save/${l.save}`)} />{l.saveText && <span class="why"> <Fragment set:html={r(l.saveText)} /></span>}</span></div>}
-            {l.quicksave && <div class="evt save"><span class="k">Save</span><span>to slot {l.quickSlot} <span class="why">in case this step goes wrong.</span></span></div>}
-            <div class="fromto">
-              {l.load ? <>From the loaded save, go to <b>{placeName(l.atId) ?? 'no fixed place'}</b></>
-                : i === 0 || !legs[i - 1].atId ? <>Start at <b>{placeName(l.atId) ?? 'no fixed place'}</b></>
-                : legs[i - 1].atId === l.atId && legs[i - 1].point?.x === l.point?.x ? <>Stay at <b>{placeName(l.atId)}</b></>
-                : <>{placeName(legs[i - 1].atId)} → <b>{placeName(l.atId) ?? 'no fixed place'}</b></>}
-            </div>
-            <h2>{l.do}</h2>
-            <div class="tags">
-              {l.atId && <span class="tag" set:html={refLink(m, l.atId)} />}
-              {l.aimId && <span class="tag">Aim at <span set:html={refLink(m, l.aimId)} /></span>}
-            </div>
-            {l.text && <p set:html={r(l.text)} />}
-            {l.note && <div class="callout" set:html={r(l.note)} />}
-            {l.unverified && <div class="callout unv"><b>Unverified.</b> <span set:html={r(l.unverified)} /></div>}
-            {l.earns.length > 0 && <><div class="small dim" style="margin-top:.8rem">Should pop here (tick when it does):</div><div class="earns" set:html={earnBoxes(l.earns)} /></>}
-            {l.sources.length > 0 && (
-              <div class="srcs">Sources: {l.sources.map((k, j) => (<>{j > 0 && ', '}<a href={sources[k].url} rel="noreferrer">{sources[k].label}</a></>))}</div>
-            )}
-          </article>
-        )))}
-      </div>
-      <div class="legscroll">
-        <ol class="leglist" id="leglist"></ol>
-      </div>
-      <div class="legnav">
-        <button class="btn" id="prev" type="button">Back</button>
-        <button class="btn primary" id="next" type="button">Next</button>
-      </div>
-    </aside>
-    <div class="playmap">
-      <MapPanel mapId={m.id} full />
-      {!m.hasMap && <div class="nomapnote"><b>No map for this mission</b><p>HITMAPS offers it only as a tiled map, which this guide cannot draw. Every step says in words where to look. The interactive map is on <a href={m.hitmapsUrl} rel="noreferrer">HITMAPS</a>.</p></div>}
-      <div class="xpchip" id="xpchip"></div>
-      <div class="slotbar" id="slotbar" aria-label="Save slots"></div>
-      <div class="statusrail" id="statusrail" aria-label="Conditions that hold right now"></div>
+        <div class="dbody" id="dbody" tabindex="-1"></div>
+        <div class="dfoot" id="dfoot">
+          <div class="pops" id="pops"></div>
+          <div class="coming" id="coming"></div>
+          <div class="nav"><button type="button" class="btn" id="prev"><span>Back</span></button><button type="button" class="btn primary" id="next"><span>Next</span></button></div>
+        </div>
+        <div class="toasthost" id="toasthost"></div>
+      </section>
+      <section class="page" id="page" hidden></section>
+      <section class="mapcol" id="mapcol" aria-label="Map">
+        <div class="band" id="band" aria-label="Conditions that hold at this step"></div>
+        <div class="mapwrap" id="mapwrap"></div>
+        <div class="slotbar" id="slotbar" aria-label="Save slots"></div>
+        <button type="button" class="btn small mapclose" id="mapclose">Close map <kbd>M</kbd></button>
+      </section>
     </div>
+    <nav class="thumb" id="thumb" aria-label="Step controls">
+      <button type="button" class="btn" id="tback">Back</button>
+      <button type="button" class="btn" id="tsteps">Steps</button>
+      <button type="button" class="btn" id="tmap">Map</button>
+      <button type="button" class="btn primary" id="tnext">Next</button>
+    </nav>
+    <div class="condpop" id="condpop" role="dialog" aria-label="Condition" hidden></div>
   </div>
-
-  <dialog class="wiz" id="wiz">
-    <section class="wpage" data-page="overview">
-      <div class="whead"><div class="kicker">{m.meta.region} · {m.meta.mission}</div><h2>{m.meta.name}: the plan</h2></div>
-      <div class="wbody">
-        <div class="seg" role="radiogroup" aria-label="Scope" style="margin-bottom:.8rem">
-          {SCOPES.map((s, i) => <label><input type="radio" name="scope" value={s.id} checked={i === 0} />{s.label}</label>)}
-        </div>
-        <p set:html={r(m.route.intro)} />
-        <p class="small dim" id="ovxp"></p>
-        {runs.map(({ run, legs, earns, xp: total, items }) => (
-          <div class="runcard" data-run={run.id} data-scope={run.scope}>
-            <h3><span>{run.title} <span class="optbadge" hidden></span></span><span class="meta">{legs.length} steps{total ? ` · ${total.toLocaleString('en')} XP` : ''}{items.length ? ` · ${items.length} item${items.length > 1 ? 's' : ''}` : ''}</span></h3>
-            <div set:html={r(run.goal)} />
-            {items.length > 0 && <div class="small" style="margin-top:.3rem">Unlocks: <Fragment set:html={items.map((id) => refLink(m, ch.get(id)!.reward!)).join(', ')} /></div>}
-            <details>
-              <summary>All {legs.length} steps</summary>
-              <ol>{legs.map((l) => <li>{l.load && <span class="dim">[load {m.entities.get(`save/${l.load}`)!.name}] </span>}{l.save && <span class="dim">[save to {m.entities.get(`save/${l.save}`)!.name}] </span>}{l.do}{l.earns.length > 0 && <span> ({l.earns.map((c) => ch.get(c)!.name).join(', ')})</span>}</li>)}</ol>
-            </details>
-            <button class="btn" type="button" data-startrun={run.id} style="margin-top:.5rem">Play this run</button>
-          </div>
-        ))}
-        <ul class="rules small dim">{m.route.rules.map((rule) => <li set:html={r(rule)} />)}</ul>
-      </div>
-      <div class="wfoot"><span class="small dim">Your position is remembered in this browser.</span><button class="btn primary" style="flex:0 0 auto" type="button" id="startgame">Start</button></div>
-    </section>
-
-    {runs.map(({ run, legs, earns, items }) => (
-      <>
-        <section class="wpage" data-page="goal" data-run={run.id} hidden>
-          <div class="whead"><div class="kicker">Briefing 1 of 3 · Objectives and rules</div><h2>{run.title}</h2></div>
-          <div class="wbody">
-            <p set:html={r(run.goal)} />
-            <h3>Rules for this run</h3>
-            <ul class="rules">{run.rules.map((rule) => <li set:html={r(rule)} />)}</ul>
-            <h3>What it earns</h3>
-            <div class="earns" set:html={earns.map((id) => `<span class="chk">${refLink(m, `challenge/${id}`)}<span class="xpv">${ch.get(id)!.xp ? xp(ch.get(id)!.xp) : ''}</span>${unlocks(id)}</span>`).join('')} />
-            {items.length > 0 && (<><h3>What it unlocks</h3><div class="earns" set:html={items.map((id) => `<span class="chk">${refLink(m, ch.get(id)!.reward!)}</span>`).join('')} /></>)}
-          </div>
-        </section>
-        <section class="wpage" data-page="loadout" data-run={run.id} hidden>
-          <div class="whead"><div class="kicker">Briefing 2 of 3 · Loadout</div><h2>{run.title}</h2></div>
-          <div class="wbody">
-            <p class="dim">Set this on the planning screen. One smuggled item, two gear slots, one concealed weapon.</p>
-            <div class="slots">
-              {[['Starting location', run.loadout.start], ['Suit', run.loadout.suit], ['Concealed weapon', run.loadout.pistol],
-                ['Gear 1', run.loadout.gear[0] ?? 'Empty'], ['Gear 2', run.loadout.gear[1] ?? 'Empty'], ['Smuggled item', run.loadout.smuggle ?? 'None']].map(([k, v]) => (
-                <div class="slot"><div class="k">{k}</div><div set:html={slot(v)} />{lockNote(v) && <div class="lock">{lockNote(v)}</div>}</div>
-              ))}
-            </div>
-            {run.loadout.notes.length > 0 && (<><h3 style="margin-top:1rem">Why this loadout</h3><ul class="rules">{run.loadout.notes.map((n) => <li set:html={r(n)} />)}</ul></>)}
-          </div>
-        </section>
-        <section class="wpage" data-page="saves" data-run={run.id} hidden>
-          <div class="whead"><div class="kicker">Briefing 3 of 3 · Save plan</div><h2>{run.title}</h2></div>
-          <div class="wbody">
-            {run.saves.length === 0 && !legs.some((l) => l.quickSlot) ? <p>This run cannot be saved. There is no save, no load and no quick save anywhere in it; see the run's rules.</p> : <>
-            <p class="dim">The game's save slots cannot be renamed, so the plan goes by slot number. Slots 1 to 3 are this run's fixed saves: do not overwrite them until the run is over. Slots 4 and 5 take turns for the throwaway saves before risky steps, so the previous one is always still there. Saves and loads are not steps; they appear as coloured dividers between the steps.</p>
-            {run.saves.length === 0 && <p>This run has no fixed saves, only throwaway saves to slot 4 or 5.</p>}
-            </>}
-            {run.saves.map((sv) => {
-              const e = m.entities.get(`save/${sv.id}`)!;
-              return (
-                <div class="savecard">
-                  <div><span set:html={refLink(m, e.id)} /> <span class="tag">keep until the run is over</span></div>
-                  <div set:html={r(sv.captures)} />
-                  <div class="small dim">{e.save!.madeAt && <>Made at {legTitle(m, e.save!.madeAt)}. </>}
-                    {e.save!.loadedBy.length ? <>Loaded for: {e.save!.loadedBy.map((k) => legTitle(m, k)).join('; ')}.</> : 'Nothing loads it; it is a safety net.'}</div>
-                </div>
-              );
-            })}
-            {legs.filter((l) => l.load && !run.saves.some((sv) => sv.id === l.load)).length > 0 && (
-              <p class="small">This run also loads saves from earlier runs: <Fragment set:html={[...new Set(legs.filter((l) => l.load && !run.saves.some((sv) => sv.id === l.load)).map((l) => l.load!))].map((id) => refLink(m, `save/${id}`)).join(', ')} />. Play those runs first.</p>
-            )}
-            {(run.saves.length > 0 || legs.some((l) => l.quickSlot)) && <p class="small dim">Challenges count the moment they pop, so loading a save afterwards keeps them.</p>}
-          </div>
-        </section>
-        <section class="wpage" data-page="debrief" data-run={run.id} hidden>
-          <div class="whead"><div class="kicker">Debrief</div><h2>{run.title}: what popped?</h2></div>
-          <div class="wbody">
-            <p class="dim">Tick everything that showed its popup. Anything left open stays in the plan.</p>
-            <div class="earns" set:html={earnBoxes(earns)} />
-          </div>
-        </section>
-      </>
-    ))}
-    <section class="wpage" data-page="finished" hidden>
-      <div class="whead"><div class="kicker">Done</div><h2>That was the last run in this scope</h2></div>
-      <div class="wbody"><p id="finxp"></p><p class="dim">Widen the scope in the overview to keep going.</p></div>
-    </section>
-    <div class="wfoot" id="wfoot" hidden>
-      <button class="btn" type="button" id="wback">Back</button>
-      <div class="dots" id="wdots"></div>
-      <button class="btn primary" style="flex:0 0 auto" type="button" id="wnext">Next</button>
-    </div>
-  </dialog>
-
   <script>
-    import { initMap, type Leg, type Run } from '../../scripts/map.ts';
-    import { initProgress } from '../../scripts/progress.ts';
-    const ORDER = ['m20', 'unlocks', 'all'];
-    const BRIEF = ['goal', 'loadout', 'saves'];
-    const el = document.getElementById('play')!;
-    const mapId = el.dataset.map!;
-    const need = +el.dataset.need!, baseline: string[] = JSON.parse(el.dataset.baseline!), xpOf: Record<string, number> = JSON.parse(el.dataset.xp!);
-    const keep = new Set<string>(JSON.parse(el.dataset.keep!));
-    const BUFFER = 4000;   // XP planned beyond the mastery goal before the rest counts as optional
-    const wiz = document.getElementById('wiz') as HTMLDialogElement;
-    const root = document.querySelector<HTMLElement>('.hgmap')!;
-    const $ = (id: string) => document.getElementById(id)!;
-    const fmt = (n: number) => n.toLocaleString('en');
-    const key = `hg:${mapId}:play`;
-    type State = { phase: 'overview' | 'brief' | 'play' | 'debrief' | 'finished'; run: string | null; leg: number; page: number };
-    let st: State = { phase: 'overview', run: null, leg: 0, page: 0, ...JSON.parse(localStorage.getItem(key) ?? '{}') };
-    const syncBoxes = initProgress(el);
-    const done = () => new Set<string>([...(JSON.parse(localStorage.getItem(`hg:${mapId}:done`) ?? 'null') ?? []), ...baseline]);
-
-    initMap(root).then((mp) => {
-      const scope = () => (document.querySelector('input[name=scope]:checked') as HTMLInputElement).value;
-      const runs = (): Run[] => mp.runs.filter((r) => ORDER.indexOf(r.scope) <= ORDER.indexOf(scope()));
-      const run = (): Run | undefined => mp.runs.find((r) => r.id === st.run);
-      const runDone = (r: Run, d: Set<string>) => { const e = r.legs.flatMap((l) => l.earns); return e.length > 0 && e.every((c) => d.has(c)); };
-      const save = () => localStorage.setItem(key, JSON.stringify(st));
-
-      // The whole page state is in the URL hash, so any view can be bookmarked, shared or reached with Back:
-      //   #/m20/overview · #/m20/run-2/briefing/loadout · #/m20/run-2/step/light · #/m20/run-2/debrief · #/m20/finished
-      const legId = (r: Run, i: number) => r.legs[i].key.slice(r.id.length + 1);
-      function toHash() {
-        const r = run(), s = scope();
-        if (st.phase === 'overview' || !r) return `#/${s}/overview`;
-        if (st.phase === 'finished') return `#/${s}/finished`;
-        if (st.phase === 'brief') return `#/${s}/${r.id}/briefing/${BRIEF[st.page]}`;
-        if (st.phase === 'debrief') return `#/${s}/${r.id}/debrief`;
-        return `#/${s}/${r.id}/step/${legId(r, Math.max(0, Math.min(st.leg, r.legs.length - 1)))}`;
-      }
-      function fromHash(): boolean {
-        const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-        if (!parts.length) return false;
-        if (ORDER.includes(parts[0])) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${parts.shift()}]`); if (i) i.checked = true; }
-        const [a, view, arg] = parts;
-        if (!a || a === 'overview') { st.phase = 'overview'; return true; }
-        if (a === 'finished') { st.phase = 'finished'; return true; }
-        const r = mp.runs.find((x) => x.id === a);
-        if (!r) return false;
-        // A link into a run outside the chosen scope widens the scope instead of failing.
-        if (ORDER.indexOf(r.scope) > ORDER.indexOf(scope())) (document.querySelector(`input[name=scope][value=${r.scope}]`) as HTMLInputElement).checked = true;
-        st.run = r.id;
-        if (view === 'briefing') { st.phase = 'brief'; st.page = Math.max(0, BRIEF.indexOf(arg ?? 'goal')); }
-        else if (view === 'debrief') st.phase = 'debrief';
-        else { st.phase = 'play'; const i = r.legs.findIndex((l) => l.key === `${r.id}-${arg}`); st.leg = i >= 0 ? i : 0; }
-        return true;
-      }
-      let firstRender = true;
-      function syncUrl() {
-        const h = toHash();
-        if (location.hash !== h) history[firstRender ? 'replaceState' : 'pushState'](null, '', location.pathname + h);
-        firstRender = false;
-      }
-
-      // Which steps are still needed? Walk the runs in order and add up the XP that is still open. Once the mastery
-      // goal plus a buffer is covered, later steps are optional. In the "unlocks" scope, steps that earn an item or a
-      // classic are never optional; in "all" nothing is. Returns, per run, the index of the last needed step (-1 = none).
-      function needed() {
-        const d = done(), sc = scope(), seen = new Set<string>();
-        const left = Math.max(0, need - [...d].filter((c) => !baseline.includes(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0));
-        let running = 0;
-        const last = new Map<string, number>();
-        for (const r of runs()) {
-          let cut = -1;
-          r.legs.forEach((l, i) => {
-            const open = l.earns.filter((c) => !d.has(c) && !seen.has(c));
-            if (!open.length) return;
-            const must = sc === 'all' || (left > 0 && running < left + BUFFER) || (sc === 'unlocks' && open.some((c) => keep.has(c)));
-            open.forEach((c) => { seen.add(c); running += xpOf[c] ?? 0; });
-            if (must) cut = i;
-          });
-          last.set(r.id, cut);
-        }
-        return last;
-      }
-
-      function xpText() {
-        const d = done();
-        const earned = [...d].filter((c) => !baseline.includes(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0);
-        const left = Math.max(0, need - earned);
-        const open = [...new Set(runs().flatMap((r) => r.legs.flatMap((l) => l.earns)))].filter((c) => !d.has(c)).reduce((a, c) => a + (xpOf[c] ?? 0), 0);
-        $('xpchip').textContent = left ? `${fmt(left)} XP to mastery 20` : 'Mastery 20 reached';
-        $('ovxp').textContent = left ? `${fmt(left)} XP to mastery 20. This scope still holds ${fmt(open)} XP.` : 'Mastery 20 reached.';
-        $('finxp').textContent = left ? `${fmt(left)} XP still missing for mastery 20.` : 'Mastery 20 reached.';
-        const nd = needed();
-        document.querySelectorAll<HTMLElement>('.runcard').forEach((c) => {
-          const r = mp.runs.find((x) => x.id === c.dataset.run)!;
-          c.hidden = ORDER.indexOf(r.scope) > ORDER.indexOf(scope());
-          c.classList.toggle('done', runDone(r, d));
-          const cut = nd.get(r.id) ?? -1, badge = c.querySelector<HTMLElement>('.optbadge')!;
-          const text = runDone(r, d) ? 'done' : cut < 0 ? 'optional' : cut < r.legs.length - 1 && r.legs.slice(cut + 1).some((l) => l.earns.some((x) => !d.has(x))) ? `needed up to step ${cut + 1}` : '';
-          badge.hidden = !text; badge.textContent = text; c.classList.toggle('opt', text === 'optional');
-        });
-      }
-
-      function wizard(page: string, runId: string | null) {
-        wiz.querySelectorAll<HTMLElement>('.wpage').forEach((p) => { p.hidden = !(p.dataset.page === page && (p.dataset.run ?? null) === (['overview', 'finished'].includes(page) ? null : runId)); });
-        const foot = $('wfoot');
-        foot.hidden = page === 'overview';
-        const i = BRIEF.indexOf(page);
-        $('wdots').innerHTML = i >= 0 ? BRIEF.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('') : '';
-        ($('wback') as HTMLButtonElement).textContent = i === 0 || page !== 'saves' && page !== 'loadout' ? 'Overview' : 'Back';
-        ($('wnext') as HTMLButtonElement).textContent = page === 'saves' ? 'Begin run' : page === 'debrief' ? 'Next run' : page === 'finished' ? 'Close' : 'Next';
-        if (!wiz.open) wiz.showModal();
-        wiz.querySelector<HTMLElement>('.wpage:not([hidden]) .wbody')?.scrollTo(0, 0);
-      }
-
-      function render() {
-        save(); syncUrl(); xpText(); syncBoxes();
-        const r = run();
-        document.querySelectorAll<HTMLElement>('.leg').forEach((a) => { a.hidden = true; });
-        if (st.phase === 'overview' || !r) { st.phase = 'overview'; mp.showLeg(null); showAllPins(); wizard('overview', null); panel(null); return; }
-        if (st.phase === 'finished') { wizard('finished', null); panel(r); return; }
-        if (st.phase === 'brief') { wizard(BRIEF[st.page], r.id); panel(r); return; }
-        if (st.phase === 'debrief') { wizard('debrief', r.id); panel(r); return; }
-        if (wiz.open) wiz.close();
-        panel(r);
-      }
-      function showAllPins() { const ids = new Set<string>(); runs().forEach((r) => r.legs.forEach((l) => l.refs.forEach((i) => ids.add(i)))); mp.setVisible(ids); }
-
-      let keptTop: number | null = null;   // where the step list sat on screen when one of its rows was clicked
-      function panel(r: Run | null) {
-        $('runname').textContent = r ? r.title : 'No run selected';
-        ($('openbrief') as HTMLButtonElement).hidden = !r;
-        const list = $('leglist');
-        list.innerHTML = '';
-        if (!r) { $('slotbar').innerHTML = ''; $('statusrail').innerHTML = ''; $('legcount').textContent = 'Open the overview to pick a run'; ($('legbar') as HTMLElement).style.width = '0'; ($('next') as HTMLButtonElement).disabled = ($('prev') as HTMLButtonElement).disabled = true; return; }
-        st.leg = Math.max(0, Math.min(st.leg, r.legs.length - 1));
-        const leg: Leg = r.legs[st.leg];
-        document.querySelector<HTMLElement>(`.leg[data-key="${leg.key}"]`)!.hidden = false;
-        $('legcount').textContent = `Step ${st.leg + 1} of ${r.legs.length}`;
-        ($('legbar') as HTMLElement).style.width = `${((st.leg + 1) / r.legs.length) * 100}%`;
-        ($('prev') as HTMLButtonElement).disabled = st.leg === 0;
-        ($('next') as HTMLButtonElement).disabled = false;
-        ($('next') as HTMLButtonElement).textContent = st.leg === r.legs.length - 1 ? 'Finish run' : 'Next';
-        // A finished run is done, not optional: only runs with something still open get the optional marking.
-        const finished = runDone(r, done());
-        const cut = finished ? r.legs.length : needed().get(r.id) ?? r.legs.length;
-        if (finished) $('legcount').textContent += ' · already done';
-        else if (cut < r.legs.length - 1) $('legcount').textContent += cut < 0 ? ' · this whole run is optional' : ` · optional after step ${cut + 1}`;
-        // Everything after a load, up to the next load, is one branch: those rows share an indent and a side line.
-        let branch = false;
-        const divider = (cls: string, kind: string, text: string) => { const d = document.createElement('li'); d.className = `evtrow ${cls}${branch && !cls.startsWith('load') ? ' inbranch' : ''}`; d.innerHTML = '<span class="k"></span><span class="t"></span>'; d.querySelector('.k')!.textContent = kind; d.querySelector('.t')!.textContent = text; list.append(d); };
-        r.legs.forEach((l, i) => {
-          if (l.load) { branch = true; divider('load', 'Load', l.loadName ?? ''); }
-          if (l.save) divider('save', 'Save', `to ${(l.saveName ?? '').replace(/^S/, 's')}`);
-          if (l.quickSlot) divider('save quick', 'Save', `to slot ${l.quickSlot}`);
-          const li = document.createElement('li');
-          li.className = (i === st.leg ? 'cur' : i < st.leg ? 'past' : '') + (i > cut ? ' spare' : '') + (branch ? ' inbranch' : '');
-          const b = document.createElement('button');
-          b.type = 'button'; b.innerHTML = `<span class="n">${l.n}</span>`; b.append(l.do);
-          b.addEventListener('click', () => { st.leg = i; st.phase = 'play'; keptTop = list.getBoundingClientRect().top; render(); });
-          li.append(b); list.append(li);
-        });
-        if (st.phase === 'play') {
-          mp.showLeg(leg);
-          // The card always starts at its top. The list keeps its place when one of its rows was clicked;
-          // after Next or Back it moves only as far as needed to show the current row.
-          document.querySelector('.legcard')!.scrollTo(0, 0);
-          // (The card above may have changed height, which moves the list on screen: scroll by that much, so the
-          // clicked row stays under the cursor.)
-          if (keptTop === null) list.querySelector('li.cur')?.scrollIntoView({ block: 'nearest' });
-          else document.querySelector('.legscroll')!.scrollTop += list.getBoundingClientRect().top - keptTop;
-        }
-        keptTop = null;
-        slots(r);
-        rail(leg);
-      }
-
-      // The status rail: conditions that hold at this step, colour coded. Green = allowed, red = forbidden, amber = required.
-      const STATUS: Record<string, { ok: string; no: string; must: string; icon: string }> = {
-        alive: { ok: '', no: '', must: 'Keep alive', icon: '<path d="M12 20s-7-4.400-7-9.500A4 4 0 0112 8a4 4 0 017 2.500C19 15.600 12 20 12 20z"/>' },
-        kills: { ok: 'Other kills are fine', no: 'Kill only the targets', must: '', icon: '<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>' },
-        seen: { ok: 'Being seen is fine', no: 'Never get spotted', must: '', icon: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>' },
-        bodies: { ok: 'Found bodies are fine', no: 'No body may be found', must: '', icon: '<circle cx="12" cy="7" r="3.2"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.500 7 6.500"/>' },
-        cameras: { ok: 'Cameras do not matter', no: 'No recordings', must: '', icon: '<rect x="3" y="7" width="13" height="10" rx="1.500"/><path d="M16 10.500l5-2.500v8l-5-2.500"/>' },
-        clothes: { ok: 'Any disguise', no: 'Suit only', must: 'Wear', icon: '<path d="M8 3l4 3 4-3 5 4-3 4-2-1.500V21H8V9.500L6 11 3 7z"/>' },
-        weapon: { ok: 'Any weapon', no: '', must: 'Kill with', icon: '<path d="M3 9h14l4 2v2H11l-1 5H6l1-5H3z"/>' },
-        exit: { ok: 'No need to exit', no: '', must: 'Finish by', icon: '<path d="M10 4H5v16h5"/><path d="M10 12h10M16 8l4 4-4 4"/>' },
-      };
-      function rail(leg: Leg) {
-        const box = $('statusrail');
-        box.innerHTML = '';
-        for (const s of leg.status) {
-          const def = STATUS[s.key];
-          if (!def) continue;
-          const d = document.createElement('div');
-          d.className = `stat ${s.state}`;
-          const mark = s.state === 'ok' ? '<path d="M5 12.500l4.500 4.500L19 7.500"/>' : s.state === 'no' ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M12 5v9M12 18v.500"/>';
-          d.innerHTML = `<svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${def.icon.replace(/\.(\d)00/g, '.$1')}</svg>`
-            + `<svg class="smark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${mark.replace(/\.500/g, '.5')}</svg>`
-            + `<span class="stxt"></span>`;
-          const t = d.querySelector('.stxt')!;
-          // A run's own wording: with a label where the line has one ("Wear: ..."), otherwise the text stands alone.
-          if (s.state === 'must') t.innerHTML = def.must ? `${def.must}: ${s.html}` : s.html; else t.textContent = s.state === 'ok' ? def.ok : def.no;
-          box.append(d);
-        }
-      }
-
-      // The slot bar: what each of the five save slots holds at the current step, and which one this step uses.
-      function slots(r: Run) {
-        const bar = $('slotbar'), cur = r.legs[st.leg];
-        bar.innerHTML = '';
-        const box = (n: number, label: string, sub: string, cls: string, title: string, jump: number | null) => {
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = `slot5 ${cls}`; b.title = title; b.disabled = jump === null;
-          b.innerHTML = `<span class="num">${n}</span><span class="lbl"></span><span class="sub"></span>`;
-          b.querySelector('.lbl')!.textContent = label; b.querySelector('.sub')!.textContent = sub;
-          if (jump !== null) b.addEventListener('click', () => { st.leg = jump; st.phase = 'play'; render(); });
-          bar.append(b);
-        };
-        for (let n = 1; n <= 3; n++) {
-          // A slot can hold more than one save over a run (reused once the earlier one is spent): show the one that
-          // is in it at this step, or the next one that will be.
-          const here = r.saves.filter((s) => s.slot === n).map((s) => ({ s, made: r.legs.findIndex((l) => l.save === s.id) })).sort((a, b) => a.made - b.made);
-          if (!here.length) { box(n, 'not used', 'in this run', 'off', `Slot ${n} is not used in this run.`, null); continue; }
-          const { s: sv, made } = [...here].reverse().find((h) => h.made <= st.leg) ?? here[0];
-          const now = cur.save === sv.id ? 'savenow' : cur.load === sv.id ? 'loadnow' : '';
-          const filled = made >= 0 && made <= st.leg;
-          const spent = filled && !now && sv.lastLoad >= 0 && st.leg > sv.lastLoad;
-          box(n, sv.label, now === 'savenow' ? 'save here now' : now === 'loadnow' ? 'load this now' : spent ? 'no longer needed' : filled ? `since step ${made + 1}` : `free until step ${made + 1}`,
-            `${spent ? 'spent' : filled ? 'filled' : 'empty'} ${now}`, sv.captures + (spent ? ' Nothing loads it any more, so this slot may be overwritten.' : ''), made >= 0 ? made : null);
-        }
-        for (const n of [4, 5]) {
-          let last = -1;
-          r.legs.forEach((l, i) => { if (l.quickSlot === n && i <= st.leg) last = i; });
-          const now = cur.quickSlot === n;
-          const next = r.legs.findIndex((l, i) => l.quickSlot === n && i > st.leg);
-          box(n, 'quick', now ? 'save here now' : last >= 0 ? `from step ${last + 1}` : next >= 0 ? `free until step ${next + 1}` : 'not used',
-            `${last >= 0 ? 'filled' : next >= 0 ? 'empty' : 'off'} ${now ? 'savenow' : ''}`,
-            last >= 0 ? `Throwaway save made before step ${last + 1}: ${r.legs[last].do}` : 'Throwaway slot for saves before risky steps.', last >= 0 ? last : null);
-        }
-      }
-
-      const startRun = (id: string) => { st = { phase: 'brief', run: id, leg: 0, page: 0 }; render(); };
-      function nextRun() {
-        const rs = runs(), d = done();
-        const i = rs.findIndex((r) => r.id === st.run);
-        const nxt = rs.slice(i + 1).find((r) => !runDone(r, d)) ?? rs.slice(i + 1)[0];
-        if (nxt) startRun(nxt.id); else { st.phase = 'finished'; render(); }
-      }
-      $('startgame').addEventListener('click', () => {
-        const d = done();
-        if (st.run && runs().some((r) => r.id === st.run) && st.leg > 0) { st.phase = 'play'; render(); return; }
-        const first = runs().find((r) => !runDone(r, d)) ?? runs()[0];
-        startRun(first.id);
-      });
-      document.querySelectorAll<HTMLElement>('[data-startrun]').forEach((b) => b.addEventListener('click', () => startRun(b.dataset.startrun!)));
-      $('wnext').addEventListener('click', () => {
-        if (st.phase === 'brief') { if (st.page < BRIEF.length - 1) st.page++; else st.phase = 'play'; render(); }
-        else if (st.phase === 'debrief') nextRun();
-        else if (st.phase === 'finished') { st.phase = 'play'; render(); }
-      });
-      $('wback').addEventListener('click', () => {
-        if (st.phase === 'brief' && st.page > 0) st.page--; else st.phase = 'overview';
-        render();
-      });
-      $('next').addEventListener('click', () => { const r = run(); if (!r) return; if (st.leg < r.legs.length - 1) st.leg++; else st.phase = 'debrief'; render(); });
-      $('prev').addEventListener('click', () => { if (st.leg > 0) st.leg--; render(); });
-      $('openoverview').addEventListener('click', () => { st.phase = 'overview'; render(); });
-      $('openbrief').addEventListener('click', () => { st.phase = 'brief'; st.page = 0; render(); });
-      wiz.addEventListener('cancel', (e) => { e.preventDefault(); if (run()) { st.phase = 'play'; render(); } });
-      document.addEventListener('keydown', (e) => {
-        if (wiz.open || (e.target as HTMLElement).matches('input, textarea')) return;
-        if (e.key === 'ArrowRight') $('next').click();
-        if (e.key === 'ArrowLeft') $('prev').click();
-      });
-      document.querySelectorAll('input[name=scope]').forEach((i) => i.addEventListener('change', () => { localStorage.setItem('hg:scope', scope()); syncUrl(); xpText(); }));
-      window.addEventListener('popstate', () => { if (fromHash()) { firstRender = true; render(); } });
-      document.addEventListener('change', (e) => { if ((e.target as HTMLElement).dataset?.ch) xpText(); });
-      root.addEventListener('hg:pin', (e) => { location.href = `${root.dataset.glossary}${(e as CustomEvent).detail}/`; });
-      document.addEventListener('hg:ref', (e) => { const d = (e as CustomEvent).detail; if (d.pin && !wiz.open) mp.focus(d.id, false); });
-
-      const saved = localStorage.getItem('hg:scope');
-      if (saved) { const i = document.querySelector<HTMLInputElement>(`input[name=scope][value=${saved}]`); if (i) i.checked = true; }
-      fromHash();   // a hash in the URL wins over the remembered position
-      localStorage.setItem('hg:scope', scope());
-      render();
-    });
+    import '../../scripts/hg/leaflet.js';
+    import '../../scripts/hg/shell.js';
+    import '../../scripts/hg/map.js';
+    import '../../scripts/hg/conditions.js';
+    import '../../scripts/hg/play.js';
   </script>
 </Base>
