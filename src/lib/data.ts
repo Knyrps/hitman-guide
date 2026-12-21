@@ -492,31 +492,56 @@ export function card(map: GuideMap, e: Entity) {
   };
 }
 
-// Chains (data/game/chains.yaml): challenges played on several missions in a fixed order, each stop resolved to the run and
-// the step that pays it. A wrong unit or challenge id fails the build.
+// Chains (data/game/chains.yaml): everything played over more than one mission, each stop resolved to a run. A wrong unit,
+// run or challenge id fails the build; a unit that is not in the data set is skipped.
 const ChainIn = z.object({
-  id: z.string(), name: z.string(), text: z.string(), reward: z.string().optional(),
-  stops: z.array(z.object({ map: z.string(), challenge: z.string() }).strict()).min(2),
+  id: z.string(), name: z.string(), text: z.string(), reward: z.string().optional(), kind: z.enum(['ordered', 'tally']).default('ordered'),
+  stops: z.array(z.object({ map: z.string(), challenge: z.string().optional(), run: z.string().optional() }).strict()).optional(),
+  collect: z.object({ challenge: z.string().optional(), escalations: z.string().optional() }).strict().optional(),
+  tiers: z.array(z.object({ at: z.number().int().min(1), reward: z.string().optional() }).strict()).optional(),
 }).strict();
 export function loadChains() {
   const raw = read('game/chains.yaml');
-  // A unit that is not in the data set is skipped (as on the achievements page), and a chain needs two stops to be one.
-  const have = new Set(mapIds());
-  return z.array(ChainIn).parse(raw.chains).map((c) => ({
-    id: c.id, name: c.name, text: c.text, reward: c.reward ?? null,
-    stops: c.stops.filter((w) => have.has(w.map)).map((w, i) => {
-      const m = loadMap(w.map);
-      const run = m.route.runs.find((r) => r.legs.some((l) => l.earns.includes(w.challenge)));
-      if (!run) throw new Error(`chains.yaml: ${c.name}, stop ${i + 1}: no step in ${w.map} earns ${w.challenge}`);
-      const legs = m.legs.get(run.id)!, leg = legs.find((l) => l.earns.includes(w.challenge))!;
-      const ch = m.challenges.find((x) => x.id === w.challenge)!;
-      return {
-        unit: m.id, place: m.meta.name, mission: m.meta.mission, run: run.id, runNo: m.route.runs.indexOf(run) + 1, runTitle: run.title,
-        steps: legs.length, step: leg.n, challenge: ch.id, challengeName: ch.name, xp: ch.xp ?? 0, baseline: m.state.done.includes(ch.id),
-        runHref: url(`${m.id}/#/all/${run.id}/briefing/goal`), stepHref: legUrl(m.id, run.id, leg.id),
-      };
-    }),
-  })).filter((c) => c.stops.length > 1);
+  const all = mapIds(), have = new Set(all);
+  const stop = (unit: string, w: { challenge?: string; run?: string }, where: string) => {
+    const m = loadMap(unit);
+    const run = w.run ? m.route.runs.find((r) => r.id === w.run) : m.route.runs.find((r) => r.legs.some((l) => l.earns.includes(w.challenge!)));
+    const ch = w.challenge ? m.challenges.find((x) => x.id === w.challenge) ?? null : null;
+    // A tally also counts a mission whose challenge is done although no run of the guide pays it (done before the guide).
+    if (!run && ch && m.state.done.includes(ch.id)) return {
+      unit: m.id, place: m.meta.name, mission: m.meta.mission, run: null, runNo: null, runTitle: 'Done before this guide', steps: 0, step: null,
+      challenge: ch.id, challengeName: ch.name, xp: ch.xp ?? 0, need: [ch.id], baseline: [ch.id], runHref: null, stepHref: null,
+    };
+    // A stop that only names the mission: its first run, done as soon as anything of the mission is ticked.
+    if (!w.run && !w.challenge) { const r0 = m.route.runs[0]; return {
+      unit: m.id, place: m.meta.name, mission: m.meta.mission, run: r0.id, runNo: 1, runTitle: r0.title, steps: m.legs.get(r0.id)!.length, step: null,
+      challenge: null, challengeName: null, xp: 0, need: [], played: true, baseline: m.state.done.slice(0, 1), runHref: url(`${m.id}/#/all/${r0.id}/briefing/goal`), stepHref: null,
+    }; }
+    if (!run) throw new Error(`chains.yaml: ${where}: nothing in ${unit} matches ${w.run ?? w.challenge}`);
+    const legs = m.legs.get(run.id)!, leg = w.challenge ? legs.find((l) => l.earns.includes(w.challenge!))! : legs[0];
+    // What has to be ticked for the stop to count: its challenge, or everything its run earns.
+    const need = ch ? [ch.id] : [...new Set(legs.flatMap((l) => l.earns))];
+    return {
+      unit: m.id, place: m.meta.name, mission: m.meta.mission, run: run.id, runNo: m.route.runs.indexOf(run) + 1, runTitle: run.title,
+      steps: legs.length, step: ch ? leg.n : null, challenge: ch?.id ?? null, challengeName: ch?.name ?? null, xp: ch?.xp ?? 0,
+      need, baseline: need.filter((c) => m.state.done.includes(c)),
+      runHref: url(`${m.id}/#/all/${run.id}/briefing/goal`), stepHref: ch ? legUrl(m.id, run.id, leg.id) : null,
+    };
+  };
+  return z.array(ChainIn).parse(raw.chains).map((c) => {
+    let stops: any[];
+    if (c.kind === 'tally') {
+      if (!c.collect || !c.tiers?.length) throw new Error(`chains.yaml: ${c.name}: a tally needs collect and tiers`);
+      // A unit that does not load is left to its own pages to report; the tally just does not count it.
+      const ok = all.filter((u) => { try { loadMap(u); return true; } catch { return false; } });
+      const id = c.collect.challenge;
+      if (id) stops = ok.filter((u) => { const m = loadMap(u); return m.route.runs.some((r) => r.legs.some((l) => l.earns.includes(id))) || (m.challenges.some((x) => x.id === id) && m.state.done.includes(id)); }).map((u) => stop(u, { challenge: id }, c.name));
+      else stops = ok.filter((u) => unitInfo(u).kind === 'escalations' && unitInfo(u).game === c.collect!.escalations).flatMap((u) => loadMap(u).route.runs.map((r) => stop(u, { run: r.id }, c.name)));
+    } else {
+      stops = (c.stops ?? []).filter((w) => have.has(w.map)).map((w, i) => stop(w.map, w, `${c.name}, stop ${i + 1}`));
+    }
+    return { id: c.id, name: c.name, text: c.text, reward: c.reward ?? null, kind: c.kind, tiers: c.tiers ?? [], stops };
+  }).filter((c) => c.stops.length > 1);
 }
 
 // Steam achievements still locked, each resolved to the steps that pay it. A wrong unit, run or challenge id fails the build.

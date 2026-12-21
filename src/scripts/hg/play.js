@@ -909,8 +909,11 @@ import { prune } from '../../lib/prune.mjs';
     }
     // A run that pays a stop of a chain says where the chain goes next.
     const chainBox = (D.chains ?? []).filter((c) => c.run === r.id).map((c) => {
-      const got = d.has(c.challenge);
-      return `<div class="callout way chainbox"><span class="k">${esc(c.name)} · stop ${c.n} of ${c.total}</span>${got ? (c.next ? `This stop is done. Next stop: <a class="btn small" href="${esc(c.next.href)}">${esc(c.next.label)}</a>` : 'This was the last stop: the chain is complete.') : 'Tick its challenge above when it has popped; then the next stop opens here.'} <a href="${esc(c.page)}">All stops</a></div>`;
+      const got = c.played ? d.size > 0 : c.need.length > 0 && c.need.every((x) => d.has(x));
+      const body = c.kind === 'tally' ? (got ? 'This run counts for it.' : 'This run counts for it once its challenge above is ticked.')
+        : got ? (c.next ? `Stop ${c.n} of ${c.total} is done. Next stop: <a class="btn small" href="${esc(c.next.href)}">${esc(c.next.label)}</a>` : `Stop ${c.n} of ${c.total} was the last: the chain is complete.`)
+        : `Stop ${c.n} of ${c.total}. Tick what this run pays above; then the next stop opens here.`;
+      return `<div class="callout way chainbox"><span class="k">${esc(c.name)}</span>${body} <a href="${esc(c.page)}">${c.kind === 'tally' ? 'Where it stands' : 'All stops'}</a></div>`;
     }).join('');
     const nxt = nextRunOf(r);
     return `<div class="pg debrief"><div class="announce">Run ${runNo(r)} · Complete</div>
