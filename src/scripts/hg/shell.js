@@ -215,7 +215,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
       ...(u ? sections(u).map((s) => ({ label: s[1], href: HG.sectionUrl(s[0], u.id), current: ctx.section === s[0] })) : []),
     ]));
     document.getElementById('utilmenu').addEventListener('click', (e) => menu(e.currentTarget, [
-      { label: 'Export status', run: exportStatus }, { label: 'Keyboard keys', key: '?', run: keyHelp },
+      { label: 'Export status', run: exportStatus }, { label: 'Settings', run: settings }, { label: 'Keyboard keys', key: '?', run: keyHelp },
     ]));
     HG.unitInfo = u;
     if (u && u.masteryLevel != null) HG.refreshBadge();
@@ -250,6 +250,32 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
     const d = document.createElement('dialog'); d.className = 'dlg'; d.innerHTML = html; document.body.append(d);
     d.addEventListener('close', () => d.remove());
     d.showModal(); return d;
+  }
+  // Settings of this browser. Remote control: a helper on this computer (extras/hotkeys/helper.py) passes desktop
+  // hotkeys on to the Play page, which connects to it on the port given here.
+  HG.remote = () => { const r = store.pref('remote', null) ?? {}; return { on: !!r.on, port: +r.port || 47047 }; };
+  function settings() {
+    const r = HG.remote();
+    const d = dialog(`<div class="body"><div class="kicker">Settings</div><h2>This browser</h2>
+      <label class="setrow"><input type="checkbox" id="rc-on"${r.on ? ' checked' : ''}> <span><b>Remote control</b><br><span class="dim small">Next, Back and Tick from desktop hotkeys while the game has the focus. Needs the helper from extras/hotkeys running on this computer.</span></span></label>
+      <label class="setrow" id="rc-portrow"${r.on ? '' : ' hidden'}><span>Port of the helper</span> <input class="field" type="number" id="rc-port" min="1024" max="65535" value="${r.port}" style="max-width:8rem"></label>
+      <p class="dim small" id="rc-state" aria-live="polite"></p></div>
+      <div class="foot"><button class="btn primary block" data-a="save">Save</button><button class="btn block" data-a="close">Close</button></div>`);
+    const on = d.querySelector('#rc-on'), port = d.querySelector('#rc-port'), row = d.querySelector('#rc-portrow'), state = d.querySelector('#rc-state');
+    const probe = async () => {
+      if (!on.checked) { state.textContent = ''; return; }
+      state.textContent = 'Looking for the helper…';
+      try { await fetch(`http://127.0.0.1:${+port.value || 47047}/ping`, { signal: AbortSignal.timeout(1500) }); state.textContent = 'The helper answers on this port.'; }
+      catch { state.textContent = 'No helper answers on this port. Start it, or check the port.'; }
+    };
+    on.addEventListener('change', () => { row.hidden = !on.checked; probe(); });
+    port.addEventListener('change', probe);
+    d.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+      if (a === 'save') { store.setPref('remote', { on: on.checked, port: Math.min(65535, Math.max(1024, +port.value || 47047)) }); window.dispatchEvent(new CustomEvent('hg:remote')); }
+      d.close();
+    });
+    probe();
   }
   async function exportStatus() {
     const d = dialog(`<div class="body"><div class="kicker">Status</div><h2>Export or import your progress</h2><p class="dim small msg" style="margin-bottom:.5rem">This is your current status. Copy it and paste it to Claude.</p>

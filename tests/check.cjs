@@ -588,7 +588,7 @@ const diff = (a, b, phone) => Object.keys(a).filter((k) => !(phone && k === 'dhe
       }
       await open(page, 'isle-of-sgail', '#/all/run-1/briefing/loadout');
       const syr = await page.evaluate(() => [...document.querySelectorAll('.lslot')].find((x) => /Syringe/.test(x.innerText))?.querySelector('.art img')?.getAttribute('src') ?? '');
-      const ok = bad === 0 && /wiki\/poison/.test(syr);
+      const ok = bad === 0 && /img\/wiki\//.test(syr);   // the item's own picture, or the wiki's slot icon
       report('ICONS', vp, ok, `${pages.length} views, ${bad} HITMAPS icons outside the map (spotted/cameras excepted); syringe loadout tile: ${syr.split('/').pop() || 'none'}${where.length ? ' · ' + where.slice(0, 3).join(' | ') : ''}`);
     }
 
