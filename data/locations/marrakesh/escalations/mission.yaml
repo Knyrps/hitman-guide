@@ -2,8 +2,11 @@ id: marrakesh-escalations
 mission: Escalations
 kind: escalations
 wiki: Escalation_Contracts
-# The Bahadur Dexterity and The Ignatiev Integrity play on the map of A Gilded Cage, so they share its HITMAPS mission.
+# The Bahadur Dexterity and The Ignatiev Integrity play on the map of A Gilded Cage, so they share its HITMAPS mission. The
+# night escalation, The Cheveyo Calibration, plays on the scene of A House Built on Sand and is its own unit
+# (marrakesh-cheveyo-calibration).
 hitmaps: { game: hitman, location: marrakesh, mission: a-gilded-cage, variant: Professional }
-# The two daytime escalation contracts the official game offers on this location. They play on the map of A Gilded Cage, so
-# the HITMAPS data is that mission's. Location mastery is shared and already 20, so there is no mastery list here.
-mastery: []
+# Location mastery is shared with A Gilded Cage, whose mission.yaml lists everything each level unlocks (game data,
+# _MARRAKESH_MASTERY.json). Repeated here only for the start these runs ask for, so that its requirement is checked.
+mastery:
+  - { level: 8, ref: start/undercover-in-zaydans-compound }

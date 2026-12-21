@@ -315,7 +315,7 @@ His words: "viel zu viel Wall of Text in manchen Schritten". `text` holds only w
 
 ## From-zero walkthroughs: progress (branch `walkthroughs`)
 
-ICA Facility, Paris and Sapienza done 2026-12-21 (reports in the session scratchpad only). Method per location: independent planner and drafter (Opus), then an attacker, then a validator that fixes; the lead settles differences. Next in story order: Marrakesh. The Author (Sapienza) opens only after The Source (Bangkok); its guide assumes ICA, Paris, Sapienza, Marrakesh and Bangkok at mastery 20. Known gaps: `scripts/import-hitmaps.mjs` has a syntax error (MEDIA declared twice), and `data/profiles/valentin.yaml` has no entry for the new unit `ica-facility-einarsson-inception` (that session may not edit his profile).
+ICA Facility, Paris, Sapienza and Marrakesh done 2026-12-21 (reports in the session scratchpad only). Method per location: independent planner and drafter (Opus), then an attacker, then a validator that fixes; the lead settles differences. Next in story order: Bangkok. The Author (Sapienza) opens only after The Source (Bangkok); its guide assumes ICA, Paris, Sapienza, Marrakesh and Bangkok at mastery 20. Known gaps: `scripts/import-hitmaps.mjs` has a syntax error (MEDIA declared twice), and `data/profiles/valentin.yaml` has no entry for the new units `ica-facility-einarsson-inception` and `marrakesh-cheveyo-calibration` nor for the cross-map tier challenges added to the units (that session may not edit his profile), so his build shows them as open.
 
 ## Loadout tiles and item pictures (his decisions, 2026-12-21; on `main` and `walkthroughs`)
 
