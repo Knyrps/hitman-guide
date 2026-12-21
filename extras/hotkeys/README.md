@@ -5,9 +5,9 @@ Two ways. The helper works with every browser; the extension is for Chrome/Chrom
 ## Helper (Firefox and every other browser)
 
 1. Run `python3 helper.py` (on NixOS without Python installed: `nix run nixpkgs#python3 -- helper.py`). It listens on
-   this computer only, port 47047.
-2. Switch the remote on in the guide once: open a mission's Play page with `?remote=1` before the `#`, for example
-   `https://knyrps.github.io/hitman-guide/paris/?remote=1`. The browser remembers it; `?remote=0` turns it off.
+   this computer only, port 47047; another port: `python3 helper.py 5000`.
+2. Switch it on in the guide: More, Settings, tick "Remote control" and, if you changed it, enter the port. The page says
+   whether the helper answers. The browser remembers the setting.
 3. Bind three keys in your desktop's own shortcut settings to these commands:
 
    ```
