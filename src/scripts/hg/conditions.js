@@ -33,6 +33,11 @@ import GAME from 'virtual:hg-game';
   }
   function sentence(s, state) {
     const d = COND[s.key] ?? { label: s.key, ok: '', no: '', must: '' };
+    // Explicit state from the data: its own sentence as written, or the standard one of that state.
+    if (s.is) {
+      if (!s.html) return HG.esc(state === 'ok' ? d.ok || `${d.label}: fine` : state === 'no' ? d.no || d.label : d.label);
+      return state === 'must' && d.must ? `${HG.esc(d.must)}: ${s.html}` : s.html;
+    }
     if (state === 'ok') {
       if (s.state === 'ok' || ALLOWED_WHOLE.test(plain(s.html))) return HG.esc(d.ok || `${d.label}: fine`);
       return s.html;

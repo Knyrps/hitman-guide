@@ -42,7 +42,7 @@ function gameModule() {
     resolveId: (id) => (id === ID ? RID : undefined),
     load(id) {
       if (id !== RID) return undefined;
-      for (const f of ['conditions.yaml', 'rulesets.yaml', 'link-types.yaml']) this.addWatchFile(path.join(DATA, 'game', f));
+      for (const f of ['conditions.yaml', 'rulesets.yaml', 'link-types.yaml', 'warnings.yaml']) this.addWatchFile(path.join(DATA, 'game', f));
       return `export default ${JSON.stringify(loadGame())};`;
     },
   };

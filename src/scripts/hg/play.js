@@ -126,6 +126,21 @@
   const legId = (r, i) => r.legs[i].key.slice(r.id.length + 1);
   const levels = (r) => [...new Set(r.legs.map((l) => l.level).filter(Boolean))];
   const chName = (c) => D.challenges[c]?.name ?? c;
+  // Requirements (runs, steps, variants): met by the built-in profile, or by gear and mastery set in this browser.
+  const metReq = (q) => {
+    if (q.met) return true;
+    const own = store.owned(), lv = store.mastery(unit);
+    if ((q.kind === 'item' || q.kind === 'disguise') && (own.has(q.name.toLowerCase()) || (q.id && own.has(q.id)))) return true;
+    return q.level != null && lv != null && lv >= q.level;
+  };
+  const reqText = (q) => `${esc(q.name)}${q.kind !== 'mastery' && q.level ? ` (mastery ${q.level})` : ''}`;
+  // A step's way: the first variant whose requirements are all met, unless the main line was chosen for this step.
+  const mainWay = () => store.pref('mainWay', {});
+  const variantOf = (l) => (l.variants ?? []).find((v) => v.requires.every(metReq)) ?? null;
+  const wayOf = (l) => { const v = variantOf(l); return v && !mainWay()[l.key] ? v : null; };
+  const doOf = (l) => wayOf(l)?.do ?? l.do;
+  // Steps that an active variant of an earlier or later step of the run makes unnecessary: key → the covering step.
+  const coveredBy = (r) => { const m = new Map(); r.legs.forEach((l, i) => { const v = wayOf(l); for (const k of v?.replaces ?? []) m.set(k, i); }); return m; };
 
   function needed() {
     const d = done(), seen = new Set(), left = xpLeft(), last = new Map();
@@ -259,7 +274,7 @@
   // ---------- step list (built once per run; Next only moves the highlight) ----------
   let builtFor = null;
   function buildList(r) {
-    const cut = cutOf(r), d = done();
+    const cut = cutOf(r), d = done(), covered = coveredBy(r);
     let branch = false, html = '';
     const lv = levels(r);
     r.legs.forEach((l, i) => {
@@ -269,7 +284,8 @@
       const ib = branch ? ' inbranch' : '';
       for (const e of events(l)) html += `<li class="div ${e.kind}${e.kind === 'load' ? '' : ib}"><span class="key">${e.slot}</span>${esc(e.text)}</li>`;
       const all = l.earns.length && l.earns.every((c) => d.has(c));
-      html += `<li class="row${ib}${i > cut ? ' spare' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(l.do)}</span>${all ? '<span class="ok">popped</span>' : ''}</button></li>`;
+      const cov = covered.has(l.key);
+      html += `<li class="row${ib}${i > cut ? ' spare' : ''}${cov ? ' covered' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(doOf(l))}</span>${all ? '<span class="ok">popped</span>' : cov ? '<span class="ok">skip</span>' : ''}</button></li>`;
     });
     const top = builtFor === r.id ? stepsOl.scrollTop : null;
     stepsOl.innerHTML = html;
@@ -493,12 +509,12 @@
     const dh = $('dhead'), ft = $('fromto'), tg = $('dtags');
     if (!r || innerWidth < 768) { $('stitle').style.webkitLineClamp = ''; dh.style.gridTemplateRows = ''; ft.style.display = ''; tg.style.display = ''; play.style.removeProperty('--head-h'); return; }
     const places = r.legs.map((l, i) => headPlace(l, i));
-    const hasFT = places.some((p) => p.ft), hasTags = r.legs.some((l, i) => places[i].tags.length || (!l.tags.length && !hasMap)), hasUnv = r.legs.some((l) => l.unv);
+    const hasFT = places.some((p) => p.ft), hasTags = r.legs.some((l, i) => places[i].tags.length || l.warn?.length || (!l.tags.length && !hasMap)), hasUnv = r.legs.some((l) => l.unv);
     ft.style.display = hasFT ? '' : 'none'; tg.style.display = hasTags ? '' : 'none';
     const t = $('stitle'), keep = t.textContent, line = parseFloat(getComputedStyle(t).lineHeight) || 28.8;
     let lines = 1;
     t.style.webkitLineClamp = '3';
-    for (const l of r.legs) { t.textContent = l.do; lines = Math.max(lines, Math.min(3, Math.round(t.scrollHeight / line))); if (lines === 3) break; }
+    for (const title of r.legs.flatMap((l) => [l.do, ...(l.variants ?? []).map((v) => v.do)])) { t.textContent = title; lines = Math.max(lines, Math.min(3, Math.round(t.scrollHeight / line))); if (lines === 3) break; }
     t.textContent = keep; t.style.webkitLineClamp = String(lines);
     const rows = [32, hasFT && 20, Math.ceil(lines * line), hasTags && 26, hasUnv && 28].filter(Boolean);
     dh.style.gridTemplateRows = rows.map((x) => `${x}px`).join(' ');
@@ -530,6 +546,15 @@
   detail.addEventListener('scroll', () => { if (innerWidth < 768) bodyFade(); }, { passive: true });
   $('dbody').addEventListener('scroll', bodyFade, { passive: true });
   $('dbody').addEventListener('load', bodyFade, true);
+  // Switch a step between the main line and the way the profile's gear allows; remembered per step in this browser.
+  $('dbody').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-main], button[data-variant]'); if (!b) return;
+    const m = { ...mainWay() };
+    if (b.dataset.main) m[b.dataset.main] = true; else delete m[b.dataset.variant];
+    store.setPref('mainWay', m);
+    builtFor = null; render(false, { keepFloor: true });
+    $('dbody').querySelector('button[data-main], button[data-variant]')?.focus({ preventScroll: true });
+  });
   new ResizeObserver(bodyFade).observe($('dbody'));
   // The place is named once: the destination in the "From → To" line becomes the link, and its tag is dropped.
   function headPlace(l, i) {
@@ -551,16 +576,27 @@
     $('evt').innerHTML = events(l).map((e) => evHtml(e)).join('');
     const hp = headPlace(l, i);
     $('fromto').innerHTML = HG.arrows(hp.ft);
-    $('stitle').textContent = l.do;
+    const way = wayOf(l), alt = variantOf(l), cover = coveredBy(r).get(l.key);
+    $('stitle').textContent = way ? way.do : l.do;
     // "No marker" appears once: on the map chip where there is a map, in the head only for units without one.
-    $('dtags').innerHTML = hp.tags.length ? hp.tags.map((t) => `<span class="tag">${t}</span>`).join('') : l.tags.length || hasMap ? '' : '<span class="tag nomark">No marker: see text</span>';
+    // Step warnings (data/game/warnings.yaml) come first, one short tag each.
+    const warns = (l.warn ?? []).map((w) => `<span class="tag warn wn" data-warn="${w.id}" title="${esc(w.text)}">${esc(w.label)}</span>`).join('');
+    $('dtags').innerHTML = warns + (hp.tags.length ? hp.tags.map((t) => `<span class="tag">${t}</span>`).join('') : l.tags.length || hasMap ? '' : '<span class="tag nomark">No marker: see text</span>');
     const unv = $('unvline');
     // The full unverified text is in the body; the head line only points there, at every width (P11).
     if (l.unv) { unv.hidden = false; unv.innerHTML = '<b>Unverified</b><span>fallback in the text below</span>'; unv.title = 'Show the full text and fallback'; }
     else { unv.hidden = true; unv.innerHTML = ''; }
     // Body: the instruction first, then the unverified text with its fallback, the note, the sources, and the step's things.
     const body = [];
-    if (l.text) body.push(`<p class="instr">${boldFirst(l.text)}</p>`);
+    // Variants: the way the active profile can take is shown, the main (from-zero) line one click away.
+    if (cover !== undefined) body.push(`<div class="callout way" data-covered><span class="k">Covered by your way</span>Step ${cover + 1} already does this with your gear: you can skip this step. The main line follows.</div>`);
+    if (alt) body.push(way
+      ? `<div class="callout way" data-way="variant"><span class="k">Your way</span>Uses ${alt.requires.map(reqText).join(', ')}. <button type="button" class="btn small" data-main="${l.key}">Show the main way</button></div>`
+      : `<div class="callout way" data-way="main"><span class="k">Main way</span>You can also do this with ${alt.requires.map(reqText).join(', ')}. <button type="button" class="btn small" data-variant="${l.key}">Use your way</button></div>`);
+    if (l.requires?.length) body.push(`<div class="callout"><span class="k">Needs</span>${l.requires.map((q) => `${reqText(q)}${metReq(q) ? '' : ' <span class="tag warn">missing</span>'}`).join(', ')}</div>`);
+    const text = way ? way.text : l.text;
+    if (text) body.push(`<p class="instr">${boldFirst(text)}</p>`);
+    if (way?.note) body.push(`<div class="callout"><span class="k">Note</span>${way.note}</div>`);
     if (l.evt?.html) body.push(`<div class="evtline">${l.evt.kind === 'load' ? 'Load' : 'Save'} ${l.evt.html}</div>`);
     if (l.unv) body.push(`<div class="callout unv" id="unvfull"><span class="k">Unverified · fallback</span>${l.unv}</div>`);
     if (l.note) body.push(`<div class="callout"><span class="k">Note</span>${l.note}</div>`);
@@ -581,7 +617,7 @@
       const n = r.legs[j];
       const chips = [...(n.level && n.level !== r.legs[j - 1].level ? [`<span class="cev level">Level ${n.level}</span>`] : []),
         ...events(n).map((e) => `<span class="cev ${e.kind}"><span class="key">${e.slot}</span>${esc(e.text)}</span>`)].join('');
-      items.push(`<li${chips ? ' class="has"' : ''}><span class="n">${j + 1}</span>${chips}<button type="button" data-leg="${j}">${esc(n.do)}</button></li>`);
+      items.push(`<li${chips ? ' class="has"' : ''}><span class="n">${j + 1}</span>${chips}<button type="button" data-leg="${j}">${esc(doOf(n))}</button></li>`);
     }
     if (!items.length) items.push('<li class="end">Last step: Next finishes the run.</li>');
     $('coming').innerHTML = `<h3>Coming up</h3><ol>${items.join('')}</ol>`;
@@ -722,7 +758,7 @@
       const cut = nd.get(r.id) ?? -1;
       const badge = runDone(r, d) ? '<span class="tag ok">Done</span>' : cut < 0 ? '<span class="tag">Optional</span>' : cut < r.legs.length - 1 && r.legs.slice(cut + 1).some((l) => l.earns.some((x) => !d.has(x))) ? `<span class="tag">Needed up to step ${cut + 1}</span>` : '';
       return `<article class="runtile${r.id === st.run ? ' cur' : ''}"><div class="rt-head"><div><div class="kicker">Run ${runNo(r)} of ${D.runs.length}</div><h2>${esc(r.title)}</h2></div>${badge}</div>
-        <div class="rt-meta">${esc(r.meta ?? `${r.legs.length} steps`)} · ${earns.filter((c) => !d.has(c)).length} of ${earns.length} challenges open</div>
+        <div class="rt-meta">${esc(r.meta ?? `${r.legs.length} steps`)} · ${earns.filter((c) => !d.has(c)).length} of ${earns.length} challenges open</div>${needsHtml(r)}
         <div class="rt-goal">${r.goal ?? ''}</div>${r.unlocks ? `<div class="rt-unl">${r.unlocks}</div>` : ''}
         <details><summary>All ${r.legs.length} steps</summary><ol>${r.legs.map((l) => `<li>${events(l).map((e) => `<span class="ev">[${e.slot}] ${esc(e.text)}</span> `).join('')}${esc(l.do)}${l.earns.length ? ` <span class="ev">(${l.earns.map((c) => esc(chName(c))).join(', ')})</span>` : ''}</li>`).join('')}</ol></details>
         <div class="rt-act"><button class="btn" type="button" data-start="${r.id}">Play this run</button></div></article>`;
@@ -744,13 +780,18 @@
       ${tiles}
       ${D.rules.length ? `<h3>Rules for the whole map</h3><ul class="rules small">${D.rules.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
   }
+  // What a run needs that this profile lacks (run requirements, loadout gear not owned); nothing when all is met.
+  function needsHtml(r) {
+    const miss = (r.needs ?? []).filter((q) => !metReq(q));
+    return miss.length ? `<div class="rt-needs" data-needs><span class="tag warn">Needs</span> ${miss.map(reqText).join(', ')}</div>` : '';
+  }
   function briefHtml(r) {
     const p = st.page;
     const tabs = `<div class="tabs" role="tablist">${BRIEF.map((b, i) => `<button type="button" role="tab" aria-selected="${i === p}" data-tab="${i}">${HG.icon(['objectives', 'loadout', 'saveplan'][i], 'ico')}<span>${BRIEF_LABEL[i]}</span></button>`).join('')}</div>`;
     let body = '';
     if (p === 0) {
       const earns = [...new Set(r.legs.flatMap((l) => l.earns))];
-      body = `<p>${r.goal ?? ''}</p>${r.rules.length ? `<h3>Rules for this run</h3><ul class="rules">${r.rules.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
+      body = `${needsHtml(r)}<p>${r.goal ?? ''}</p>${r.rules.length ? `<h3>Rules for this run</h3><ul class="rules">${r.rules.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
         ${earns.length ? `<h3>What it earns</h3><div>${earns.map((c) => tickRow(c, done())).join('')}</div>` : ''}
         ${r.items.length ? `<h3>What it unlocks</h3><ul class="rules">${r.items.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}`;
     } else if (p === 1) {
@@ -761,7 +802,7 @@
         const art = c?.image ? `<img src="${c.image}" alt="">` : c && /^(item|unlock)$/.test(c.type) ? `<img class="icon" src="${HG.linkIcon(c)}" alt="">` : HG.icon(role[s.k], 'icon');
         return `<div class="lslot${s.lock ? ' locked' : ''}"><div class="art">${art}${s.lock ? `<span class="lock tag warn">${esc(s.lock)}</span>` : ''}</div><div class="lbl"><div class="kicker">${esc(s.k)}</div><div class="nm">${s.html}</div></div></div>`;
       }).join('');
-      body = `<p class="dim">${esc(r.loadoutIntro)}</p><div class="loadout">${tiles}</div>${r.loadoutNotes.length ? `<h3>Why this loadout</h3><ul class="rules small">${r.loadoutNotes.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}`;
+      body = `${needsHtml(r)}<p class="dim">${esc(r.loadoutIntro)}</p><div class="loadout">${tiles}</div>${r.loadoutNotes.length ? `<h3>Why this loadout</h3><ul class="rules small">${r.loadoutNotes.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}`;
     } else {
       body = `<div class="saveplan">${(r.savePlan ?? '').replace(/class="tag"/g, 'class="tag"')}</div>`;
     }
