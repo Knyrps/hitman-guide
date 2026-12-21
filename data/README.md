@@ -98,6 +98,7 @@ the text where to look.
 ```yaml
 intro: "..."                # overview text
 rules: ["..."]              # rules for the whole map
+blocks: true                # optional: written to the block rules below; Play then shows a player who has done part of a run what to skip
 runs: [ ... ]
 ```
 

@@ -101,7 +101,8 @@ const Run = z.object({
   // Escalation levels: each starts at step `from`; its `status` applies from that step on (before the step's own).
   levels: z.array(z.object({ level: z.number().int().min(1), from: z.string(), status: Status.optional() }).strict()).optional(),
 }).strict();
-const Route = z.object({ intro: z.string(), rules: z.array(z.string()).default([]), runs: z.array(Run) }).strict();
+// blocks: the guide is written to the block rules (data/README.md, Blocks), so Play may tell a player who has done part of it which steps to skip.
+const Route = z.object({ intro: z.string(), rules: z.array(z.string()).default([]), blocks: z.boolean().default(false), runs: z.array(Run) }).strict();
 const MapMeta = z.object({
   id: z.string(), name: z.string(), mission: z.string(), region: z.string(), xpPerLevel: z.number(),
   maxLevel: z.number(), wiki: z.string().optional(),

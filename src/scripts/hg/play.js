@@ -1,5 +1,7 @@
 // Play page: overview → briefing → play → debrief → next run / finished. State lives in the URL hash and localStorage.
 // Geometry rule: on Next, Back or a row click nothing moves but the highlight. Every region has a fixed size per run.
+import { prune } from '../../lib/prune.mjs';
+
 (async function () {
   'use strict';
   const HG = window.HG, $ = (id) => document.getElementById(id), esc = HG.esc, fmt = HG.fmt;
@@ -146,6 +148,23 @@
   // Steps that an active variant of an earlier or later step of the run makes unnecessary: key → the covering step.
   const coveredBy = (r) => { const m = new Map(); r.legs.forEach((l, i) => { const v = wayOf(l); for (const k of v?.replaces ?? []) m.set(k, i); }); return m; };
 
+  // What is left for a player who has done part of a run (guides written to the block rules only): the steps of every
+  // block that still pays something, plus the path to it. Nothing is marked in a run that is untouched or finished.
+  let leftMemo = { sig: null, map: new Map() };
+  function leftOf(r) {
+    if (!D.blocks) return null;
+    const d = done(), sig = [...d].sort().join('|');
+    if (leftMemo.sig !== sig) {
+      const res = prune(D.runs.map((x) => ({ id: x.id, legs: x.legs.map((l) => ({ id: l.key, save: l.save, load: l.load, earns: l.earns, towards: l.towards })) })), { done: [...d] });
+      const map = new Map();
+      for (const x of res.runs) { const rows = new Map(x.steps.map((s) => [s.id, s])); map.set(x.run, { rows, saves: new Set(x.steps.map((s) => s.thenSave).filter(Boolean)) }); }
+      leftMemo = { sig, map };
+    }
+    const all = r.legs.flatMap((l) => l.earns);
+    if (!all.some((c) => d.has(c)) || all.every((c) => d.has(c))) return null;
+    return leftMemo.map.get(r.id);
+  }
+
   function needed() {
     const d = done(), seen = new Set(), left = xpLeft(), last = new Map();
     let running = 0;
@@ -278,7 +297,7 @@
   // ---------- step list (built once per run; Next only moves the highlight) ----------
   let builtFor = null;
   function buildList(r) {
-    const cut = cutOf(r), d = done(), covered = coveredBy(r);
+    const cut = cutOf(r), d = done(), covered = coveredBy(r), left = leftOf(r);
     let branch = false, html = '';
     const lv = levels(r);
     r.legs.forEach((l, i) => {
@@ -289,7 +308,8 @@
       for (const e of events(l)) html += `<li class="div ${e.kind}${e.kind === 'load' ? '' : ib}"><span class="key">${e.slot}</span>${esc(e.text)}</li>`;
       const all = l.earns.length && l.earns.every((c) => d.has(c));
       const cov = covered.has(l.key);
-      html += `<li class="row${ib}${i > cut ? ' spare' : ''}${cov ? ' covered' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(doOf(l))}</span>${all ? '<span class="ok">popped</span>' : cov ? '<span class="ok">skip</span>' : ''}</button></li>`;
+      const gone = left && !left.rows.get(l.key)?.keep;
+      html += `<li class="row${ib}${i > cut ? ' spare' : ''}${cov || gone ? ' covered' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(doOf(l))}</span>${gone ? '<span class="ok">skip</span>' : all ? '<span class="ok">popped</span>' : cov ? '<span class="ok">skip</span>' : ''}</button></li>`;
     });
     const top = builtFor === r.id ? stepsOl.scrollTop : null;
     stepsOl.innerHTML = html;
@@ -552,6 +572,7 @@
   $('dbody').addEventListener('load', bodyFade, true);
   // Switch a step between the main line and the way the profile's gear allows; remembered per step in this browser.
   $('dbody').addEventListener('click', (e) => {
+    const sk = e.target.closest('button[data-skipto]'); if (sk) { go(+sk.dataset.skipto); return; }
     const b = e.target.closest('button[data-main], button[data-variant]'); if (!b) return;
     const m = { ...mainWay() };
     if (b.dataset.main) m[b.dataset.main] = true; else delete m[b.dataset.variant];
@@ -593,6 +614,17 @@
     // Body: the instruction first, then the unverified text with its fallback, the note, the sources, and the step's things.
     const body = [];
     // Variants: the way the active profile can take is shown, the main (from-zero) line one click away.
+    const left = leftOf(r), row = left?.rows.get(l.key);
+    if (left && !row.keep) {
+      const nx = r.legs.findIndex((x, j) => j > i && left.rows.get(x.key)?.keep);
+      body.push(`<div class="callout way" data-left="skip"><span class="k">Already done</span>Everything this part of the run pays is ticked, and nothing you still need continues from it. ${nx < 0 ? 'Nothing is left in this run after it.' : `<button type="button" class="btn small" data-skipto="${nx}">Skip to step ${nx + 1}</button>`}</div>`);
+    } else if (left) {
+      const tips = [];
+      if (l.load && row.load === null) tips.push('No load needed: the other branches from this save are done, so play straight on from the step before the save.');
+      if (l.save && !left.saves.has(l.save)) tips.push('This save is not needed any more: only one part of the run still continues from here.');
+      if (row.why === 'setup' && l.earns.length) tips.push('Nothing new pops here, but a later step you still need continues from this one.');
+      if (tips.length) body.push(`<div class="callout way" data-left="keep"><span class="k">What is left</span>${tips.join(' ')}</div>`);
+    }
     if (cover !== undefined) body.push(`<div class="callout way" data-covered><span class="k">Covered by your way</span>Step ${cover + 1} already does this with your gear: you can skip this step. The main line follows.</div>`);
     if (alt) body.push(way
       ? `<div class="callout way" data-way="variant"><span class="k">Your way</span>Uses ${alt.requires.map(reqText).join(', ')}. <button type="button" class="btn small" data-main="${l.key}">Show the main way</button></div>`
