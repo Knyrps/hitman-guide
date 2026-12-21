@@ -332,3 +332,11 @@ Loadout tiles follow the game's planning screen: start, smuggled item, gear 1 on
 ## His profile file is kept in sync by the session (his word, 2026-12-21)
 
 "halt sie immer in sync, based on your knowledge": `data/profiles/valentin.yaml` is updated by the session whenever it learns something about his state (a run he reports, an end screen, a counter he names, a unit added for something he has already done), on `walkthroughs` and on `main`. This replaces the earlier "do not edit valentin.yaml" of the walkthrough prompt. Enter only what he said or what a sync shows; say in a comment where each change comes from; never guess. Subagents still do not edit it. Script used on 2026-12-21: scratchpad `sync-profile.cjs` (new units Einarsson and Cheveyo as done, shared tier counters Silent Assassin Suit Only 10 and Sniper Assassin 6, Chongqing Run 1 done, mastery 20, panels 51/53).
+
+## Corrections from his play of 2026-12-21 (Chongqing)
+
+- Fiber wire is GEAR: it cannot go in the concealed-weapon slot (the build now rejects any gear item there). A run that needs wire plus two other gear items sends one by an agency pickup.
+- End of an Era Run 2 branch B: the shaft route of the written guide does not exist; the vent in Royce's office only drops into the Core Control Room.
+- Always Have an Escape Plan: he stood at 51 of 53 after hours of searching; the guide needs a checkable list of the 53 panels (candidate list from HITMAPS in scratchpad `walk/chongqing-panels.md`, mostly unconfirmed).
+- Hover cards open at the bottom left of the map, beside the step text (he found the far corner pulled the eye away).
+- Remote control: Firefox on his machine dropped the helper connection after a few minutes; the page now reconnects by itself and one tab (shown or focused last) answers. With the helper on Steam launch options, numpad 1 and 2 (tick, skip) worked and plus and minus (next, back) did not: unresolved, probably his niri binds.

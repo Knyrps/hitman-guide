@@ -20,7 +20,7 @@ Two ways. The helper works with every browser; the extension is for Chrome/Chrom
    Tick marks the highlighted challenge of the step and moves on to the next open one; skip moves on without
    ticking. First and third popped: tick, skip, tick.
 
-Only a guide tab that is on screen listens; a tab in the background does not react. Each command answers with how many guide tabs it reached. "0 guide tab(s)" means the Play page is not open or the
+Only one guide tab answers: the one that was on screen or focused last. Each command answers with how many guide tabs it reached. "0 guide tab(s)" means the Play page is not open or the
 remote is not switched on in that browser.
 
 ## Extension (Chrome/Chromium)
