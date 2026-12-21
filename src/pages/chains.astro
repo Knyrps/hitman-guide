@@ -1,0 +1,18 @@
+---
+// Chains: challenges played over several missions in a fixed order. The list is drawn in the browser
+// (src/scripts/hg/chains.js), because which stop is next depends on the ticks stored there.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="Chains" section="chains">
+  <main id="main">
+    <div class="sheet">
+      <PageHead icon="wiki/classic.webp" kicker="Across missions" title="Chains">Challenges that run over several missions in a fixed order. Each stop is one run; the button takes you straight into the next one that is still open.</PageHead>
+      <div id="chains" aria-busy="true"></div>
+    </div>
+  </main>
+  <script>
+    import '../scripts/hg/shell.js';
+    import '../scripts/hg/chains.js';
+  </script>
+</Base>
