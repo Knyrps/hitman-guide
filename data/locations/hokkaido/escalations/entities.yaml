@@ -1,7 +1,8 @@
 # Hokkaido escalations. Areas, objects, map items, starts, pickups and exits come from HITMAPS (the data of Situs Inversus, same
-# map). This file adds the escalation targets, the outfits the levels need, places without a HITMAPS node (no pin) and his gear.
+# map). This file adds the escalation targets, the outfits the levels need and places without a HITMAPS node (no pin). Your own gear
+# is named by what it does (data/game/gear.yaml).
 # Target names from the Hitman wiki pages of the escalations, matched to the target ids in the contract files (Peacock folders
-# KOSUMOSU and TUMBLEWEED; names from Peacock's static/EscalationCodenames.json). People who walk a round get no map pin.
+# ASAGAO, KOSUMOSU and TUMBLEWEED; names from Peacock's static/EscalationCodenames.json). People who walk a round get no map pin.
 - { id: target/akira-nakamura, type: target, name: Akira Nakamura, wiki: Akira Nakamura, aliases: [Nakamura, Akira],
     summary: "Every level of The Meiko Incarnation. The Hospital Director: starts by the foyer, talks to Yuki by the corridor to the cable car, walks to the garden bridge and the Sakura bar and back. Can be drawn into the restrooms by the foyer with thrown scissors (wiki; ludo.guide part 295). From level 2 he only becomes a target when you take the contents of the safe." }
 - { id: target/shoudai-kurosawa, type: target, name: Shoudai Kurosawa, wiki: The Meiko Incarnation,
@@ -26,13 +27,8 @@
 - { id: poi/stem-cell-stairwell, type: poi, name: Stem Cell Controls stairwell, summary: "The stairwell from the morgue up to Stem Cell Controls, with a fusebox (ludo.guide parts 282, 295)." }
 - { id: poi/47s-bathroom, type: poi, name: Your bathroom, summary: "The bathroom of your suite. With its door and the suite's front door closed, nobody outside hears even the Striker (wiki)." }
 
-- { id: item/krugermeier-2-2, type: item, name: Krugermeier 2-2, wiki: Krugermeier 2-2, summary: "Your small silenced pistol. Not for kills on levels 3 to 5 of The Meiko Incarnation." }
-- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol." }
-- { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Your garrote." }
-- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick, summary: "Your lockpick; opens the safe in the staff quarters (ludo.guide part 295)." }
-- { id: item/remote-breaching-charge, type: item, name: Remote Breaching Charge, wiki: Remote Breaching Charge, summary: "Detonated next to the unconscious Nakamura (level 2), or next to a propane flask by him for an accident (levels 3 to 5, wiki)." }
 - { id: item/shuriken, type: item, name: Shuriken, wiki: Shuriken, summary: "Three throwing stars, concealable. Allowed kills on levels 3 to 5 (game data); none lie on the map (wiki)." }
-- { id: item/disposable-scrambler, summary: "Opens one RFID door the outfit you wear does not open (ludo.guide part 281). You own it as gear." }
+- { id: item/disposable-scrambler, summary: "Opens one RFID door the outfit you wear does not open (ludo.guide part 281). One lies in a cabinet in the foyer's security room (HITMAPS); you also own it (Colorado mastery 10)." }
 - { id: item/striker, type: item, name: Striker, wiki: Striker, summary: "Amos Dexter's loud, body-piercing revolver in his suite. One bullet can pass through two people (wiki)." }
 - { id: item/propane-flask, summary: "Lies east of the morgue's security room, on the morgue floor (HITMAPS). Shot or blown up it makes an explosion the game counts as an accident (HITMAPS)." }
 
@@ -40,3 +36,14 @@
 
 # The restaurant the written guides name is the Sakura Sushi area of HITMAPS.
 - { id: area/sakura-sushi, aliases: [Restaurant] }
+
+# The Yuuma Tenacity (game data ASAGAO; names from ludo.guide part 297 and the wiki's Situs Inversus page).
+- { id: target/nails, type: target, name: Nails,
+    summary: "Every level of The Yuuma Tenacity (game data target 5561ba7b): the helicopter pilot. Stands on the helipad; when the chief surgeon asks him for a pill he goes down to the guard room under the helipad for his stash and comes back (wiki). Killed only while you wear the Surgeon or Chief Surgeon outfit." }
+- { id: target/nicholas-laurent, type: target, name: Nicholas Laurent, wiki: Nicholas Laurent, aliases: [Laurent],
+    summary: "Levels 3 to 5 of The Yuuma Tenacity (game data target 2debbe58): the chief surgeon of Soders' operation, by the operating theater; he meets the helicopter pilot on the helipad (wiki; ludo.guide parts 278, 297)." }
+- { id: disguise/surgeon, type: disguise, name: Surgeon, wiki: Surgeon (outfit), summary: "The start outfit in the operating theater. One of the two outfits The Yuuma Tenacity accepts for Nails (game data)." }
+- { id: disguise/chief-surgeon, type: disguise, name: Chief Surgeon, wiki: Chief Surgeon (outfit), summary: "Nicholas Laurent's outfit; the other outfit The Yuuma Tenacity accepts for Nails (game data)." }
+- { id: disguise/helicopter-pilot, type: disguise, name: Helicopter Pilot, wiki: Helicopter Pilot (outfit), summary: "Taken in the guard room under the helipad after its sleeping guard is knocked out (ludo.guide part 277). On levels 4 and 5 of The Yuuma Tenacity Laurent must die while you wear it, and it may be put on once and worn 60 seconds (game data)." }
+- { id: start/undercover-in-the-operating-theater, summary: "Hokkaido mastery 19: in the surgeon's outfit in the operating theater (game data)." }
+- { id: item/masamune, type: item, name: Masamune, wiki: Masamune, summary: "An engraved katana, Hokkaido mastery 7 (game data: PROP_MELEE_KATANA_ENGRAVED). Allowed by Ninja Style and by Cottonmouth (game data); smuggled to an agency pickup." }

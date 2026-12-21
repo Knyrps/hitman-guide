@@ -315,7 +315,7 @@ His words: "viel zu viel Wall of Text in manchen Schritten". `text` holds only w
 
 ## From-zero walkthroughs: progress (branch `walkthroughs`)
 
-ICA Facility, Paris, Sapienza, Marrakesh, Bangkok and Colorado done 2026-12-21 (reports in the session scratchpad only). Method per location: independent planner and drafter (Opus), then an attacker, then a validator that fixes; the lead settles differences. Next in story order: Hokkaido. The Author (Sapienza) opens only after The Source (Bangkok); its guide assumes ICA, Paris, Sapienza, Marrakesh and Bangkok at mastery 20. Known gaps: `scripts/import-hitmaps.mjs` has a syntax error (MEDIA declared twice), and `data/profiles/valentin.yaml` has no entry for the new units `ica-facility-einarsson-inception` and `marrakesh-cheveyo-calibration` nor for the cross-map tier challenges added to the units (that session may not edit his profile), so his build shows them as open.
+ICA Facility, Paris, Sapienza, Marrakesh, Bangkok, Colorado and Hokkaido done 2026-12-21 (all of HITMAN 1) (reports in the session scratchpad only). Method per location: independent planner and drafter (Opus), then an attacker, then a validator that fixes; the lead settles differences. Next in story order: Hawke's Bay (HITMAN 2). The Author (Sapienza) opens only after The Source (Bangkok); its guide assumes ICA, Paris, Sapienza, Marrakesh and Bangkok at mastery 20. Known gaps: `scripts/import-hitmaps.mjs` has a syntax error (MEDIA declared twice), and `data/profiles/valentin.yaml` has no entry for the new units `ica-facility-einarsson-inception` and `marrakesh-cheveyo-calibration` nor for the cross-map tier challenges added to the units (that session may not edit his profile), so his build shows them as open.
 
 ## Loadout tiles and item pictures (his decisions, 2026-12-21; on `main` and `walkthroughs`)
 
@@ -343,3 +343,5 @@ Loadout tiles follow the game's planning screen: start, smuggled item, gear 1 on
 
 - Coins (corrects an instruction the session gave its agents on 2026-12-21): his rule is only that a coin must not take a gear slot from a real tool the run uses. Where a slot would otherwise be spare, the coin of the published route is carried. "No coin in a gear slot" was too strict and produced needless unverified detours in the Bangkok draft.
 - A session-wide usage limit (5-hour window) can stop a subagent mid-work; resume it with SendMessage after the reset instead of starting a new one.
+
+- Hokkaido (game data): below location mastery 20, Situs Inversus, its escalations and Snow Festival have no concealed-weapon slot and no gear slots (start, suit and one smuggled item only); Patient Zero is not limited. A unit-local challenge that only an escalation can pay gets a run of its own in its unit that points to the escalation level (Pipe Dreams in Marrakesh, Cottonmouth in Hokkaido).

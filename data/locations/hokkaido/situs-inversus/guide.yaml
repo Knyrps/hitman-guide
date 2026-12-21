@@ -1,478 +1,1143 @@
-# Route for "Situs Inversus" (Hokkaido). Nobody has played it for this guide. Built on 2026-12-18 from the synced profile (19 of
-# 63 challenges open, mastery 20), the game's challenge definitions as kept by the Peacock project, the Hitman wiki challenge pages,
-# HITMAPS node notes and one written guide (ludo.guide parts 267 to 294 and 330 to 337, machine-condensed, one author; parts 282 to
-# 294 are walkthroughs). Hitman Forum posts for Kick Back Kimono and Fortune Favors the Bald.
+# Route for "Situs Inversus" (Hokkaido), rewritten on 2026-12-21 as a from-zero walkthrough for a new player: the inventory of
+# profiles/new-player.yaml, the ICA Facility, Paris, Sapienza (all four missions), Marrakesh, Bangkok and Colorado (Freedom
+# Fighters, The Vector, The Farley Crescendo) finished at mastery 20 with every challenge their from-zero guides pay, Hokkaido
+# mastery 1, nothing done here. Nobody has played it for this guide. Validated the same day against the sources below (door
+# notes, item pins, the wiki walkthroughs saved for One Last Time, (Not) Malpractice, Silent Ninja and Don't Look Down).
+# Sources: the game's challenge, mastery, access and contract data as kept by the Peacock project, HITMAPS node notes (items, and
+# which outfits open each RFID door), the Hitman wiki (mission and challenge pages, Erich Soders), one written guide (ludo.guide
+# parts 267 to 294, machine-condensed, one author; parts 282 to 294 are walkthroughs, 282 to 284 and 293 to 294 a mastery-1
+# sweep) and Hitman Forum posts for Kick Back Kimono and Fortune Favors the Bald.
 # Planning notes that must not be lost:
-# - Silent Assassin is done; Suit Only, Silent Assassin, Suit Only and Sniper Assassin are open, so the classics are two runs and
-#   The Classics pops after Run 2.
-# - Soders' death is a set piece of the level: the mission objective waits for the level's own "Soders dead" event and lists only
-#   Yuki as a kill target, and his finished Silent Assassin run recorded only Yuki as a killed target. So killing Soders with the
-#   stem cells does not break Sniper Assassin (the written route does exactly that, ludo.guide part 291).
-# - Run 3 is built so that one save before anything touches Yuki pays four Yuki kills as branches. Ice Cold Cowboy needs her to die
-#   while you wear Dexter's robe and then the snowmobile, so it is the last branch: the sauna trap, which the suit-only route
-#   already plays in a robe (part 288), then the springs down to the snowmobiles (part 291).
-# - Amos Dexter's room opens only for Dexter himself: the Director's outfit does not open it (part 336). That is why Run 3 saves in
-#   Dexter's robe inside his room with the Director's outfit at your feet.
-# - Once Yuki's escape starts the mission fails unless she dies within 45 seconds (game data, escape objective). What starts it
-#   is not in the data; the written guides start it with commotion (ludo.guide part 284), and a found body raises an alarm. Bodies are hidden in every run while she is alive and a later step needs her calm; nothing else is hidden.
-# - The Groom is left out: game data fails it for any kill not made with a katana in the Motorcyclist outfit, any found body, being
-#   spotted or a recording. The wiki says it also counts in the main mission, but no written route does it there: the only one is
-#   a player-made contract (ludo.guide part 292). The outfit makes the whole facility hostile (ludo.guide part 333, written for
-#   Patient Zero), the katanas are at the ninja start and in Yuki's room, and Yuki's body must not be found.
-# - Merges checked (validation 2026-12-18): Runs 1, 2 and 4 cannot share a playthrough (suit, sniper, ninja start; Silent Ninja
-#   fails on Yuki's found body after the bridge shot). Run 3's four branches could hang off the end of Run 5 in theory, but Run 5
-#   starts in the morgue for the beds, sets off the spa fire alarm, which may change Yuki's round, and would need a fourth fixed
-#   save; so they stay two runs.
-# - Fortune Favors the Bald: the pond is outside the RFID door from the garden into the hospital, the statue is just inside to
-#   the right (Hitman Forum 27090 posts 205, 560, 597). Post 560 does it from the restaurant start in the robe with a key hacker
-#   from the restaurant restroom stash; Run 5 copies that.
+# - What the player owns on arrival (game data): from the starting package Fiber Wire, Coin, ICA19, 47's suit and the Tuxedo;
+#   the ICA Facility's Lockpick; Paris mastery (Lethal Poison Vial, Modern Sedative Syringe, ICA19 Silverballer, HWK21, ICA
+#   Remote Explosive), Sapienza mastery (Modern Lethal Syringe, Remote Breaching Charge, Jaeger 7 Lancer, Antique Emetic
+#   Syringe), Marrakesh mastery (Emetic Poison Vial, proximity explosives), the Sieger 300 Ghost (The Cheveyo Calibration),
+#   Bangkok mastery (Modern Emetic Syringe, ICA Explosive Phone, Krugermeier 2-2, ICA Remote Audio Distraction), Colorado
+#   mastery (Concealable Baton, Disposable Scrambler, ICA19 F/A Stealth, Sieger 300, Remote CX Demo Block), the Pretzel, and the
+#   classics rewards Classic Lockpick, Lethal Pills, Remote Explosive Classic Rubber Duck and Classic Coin (Silent Assassin ×12
+#   paid in The Vector). Classics tiers on arrival: Silent Assassin 12, Silent Assassin Suit Only 11, Sniper Assassin 9. No
+#   briefcase, no wrench, crowbar or screwdriver, no key hacker other than the scrambler.
+# - Access (game data): Situs Inversus needs ACCESS_HIT_SNOW_CRANE (Freedom Fighters drops it); Patient Zero needs ACCESS_HIT_FLU
+#   (The Vector drops it); the Snow Festival needs nothing; the escalations need ACCESS_HIT_SNOW_CRANE.
+# - Loadout lock (game data): below Hokkaido mastery 20 the planning screen removes the concealed weapon and both gear slots on
+#   this map; start, suit and the smuggled item stay. Runs 1 to 3 therefore bring nothing and use only what lies on the map.
+#   Patient Zero has no such lock.
+# - XP and mastery: 6,000 XP per level, level 20 at 114,000, shared with Patient Zero, the Snow Festival and the escalations.
+#   Play order and running total: Run 1 30,000 (level 6), Patient Zero Run 1 19,000 (49,000, level 9), Run 2 46,000 (95,000,
+#   level 16), Patient Zero Run 2 9,000 (104,000, level 18), Run 3 20,000 (124,000, level 20 with 10,000 to spare), Run 4 15,000,
+#   Run 5 21,000, Run 6 8,000, Run 7 16,000; then Patient Zero Run 3, the Snow Festival, the escalations, and Run 8 (Cottonmouth,
+#   played as level 5 of The Meiko Incarnation). This mission pays 160,000 of its 166,000 XP.
+#   If pops before Run 3's end fail and level 20 is not reached, play Patient Zero Run 3 (18,000) next, then Run 4.
+# - Soders' death is a set piece of the level: the mission objective waits for the level's "Soders dead" event and lists only
+#   Yuki as a kill target, so killing Soders with the heart or the stem cells does not break Sniper Assassin (ludo.guide part 291
+#   kills him with the stem cells). The heart destroyed first makes every later Soders kill pay only I Think He is Dead Now; a
+#   kill first and the heart later pays Overkill (game data; ludo.guide part 282).
+# - Chameleon (game data: 16 outfits, every outfit of the map but the patient's, scope hit, kept across playthroughs; a start
+#   outfit counts only when put on again): Run 2 resort security, VIP Dexter, VIP Portman, surgeon, Director, baseball player,
+#   motorcyclist, chef; Run 3 yoga instructor, helicopter pilot, chief surgeon; Run 5 bodyguard, resort staff, handyman; Run 7
+#   morgue doctor and doctor, last.
+# - Wrench: HITMAPS has two; the one in the staff-area cabinet is locked (lockpick, crowbar or blast), so every run takes the one
+#   on the garage tool stand (ludo.guide parts 287, 330). The bathroom cabinet of your suite is locked too (coins, rat poison):
+#   only Run 5, at mastery 20, opens it with a lockpick.
+# - One Last Time, Mr. Soders: the wiki's walkthrough (Restaurant start in 47's Signature Suit, chefs, rat poison in the
+#   Director's snacks, the RFID Master Chip, back into the suit, the nurse subdued, the reveal at the foot of the table) is
+#   branch B of Run 3, which starts at the Restaurant for it. Only six suits work (wiki); the robe is not one of them.
+# - Cottonmouth (game data: put on the Motorcyclist outfit, a target killed with one of six katanas in it, no outfit change until
+#   the contract ends; it counts in every contract on this map) is Run 8: level 5 of The Meiko Incarnation already wants Kurosawa
+#   killed in that outfit, so the escalation guide does it with the Masamune smuggled to Morgue Storage. No published route does.
+# - Left out: The Groom (every kill by katana in the motorcyclist's outfit under Silent Assassin rules; no published route, only
+#   player contracts, ludo.guide part 292), Bye-Cicle (no source has a target of this mission walk under one of the map's
+#   icicles; the wiki lists it for the Snow Festival too, but the game data files it under this mission only), A Tie to Die For
+#   and Back to Basics (cross-map, not planned here), The Controller (Sarajevo Six, PlayStation add-on).
 intro: >-
-  Location mastery is 20, so this plan is only about the challenges still open: 18 of the 19 open, 58,000 XP in five runs. Run 1 is
-  [[challenge/silent-assassin-suit-only]] (with [[challenge/suit-only]]) on the published route: [[npc/katashi-ito|the Curator]]
-  sent into [[area/organ-storage]] with the remote and the heart destroyed, [[target/yuki-yamazaki|Yuki]] trapped in the sauna.
-  Run 2 is [[challenge/sniper-assassin]]: [[target/yuki-yamazaki|Yuki]] shot on the [[poi/garden-bridge]] from the
-  [[pickup/mountain-path]], which pays [[challenge/expert-marksman]] and [[challenge/the-classics]]. Run 3 takes the
-  [[unlock/white-sunset]] at the KAI mainframe and then plays [[target/yuki-yamazaki|Yuki]] four ways from one save: pushed off the
-  [[poi/cable-car-platform]] as the Director, poisoned sushi, the gas heater, and the sauna in [[npc/amos-dexter]]'s robe with the
-  [[exit/snowmobile]] for the [[unlock/polar-survival-suit]]. Run 4 is [[challenge/silent-ninja]]. Run 5 is the final sweep from
-  the [[start/morgue]]: the five beds for [[challenge/kick-back-kimono]], [[challenge/guardian-angel]], five coins for
-  [[challenge/fortune-favors-the-bald]], the sakura trail of [[challenge/hanami-hitman]], [[challenge/techman]] and
-  [[challenge/namaste]]. Left out: [[challenge/the-groom]] ([[target/yuki-yamazaki|Yuki]] killed by katana in the
-  [[disguise/motorcyclist-outfit]], an outfit that turns the whole facility hostile, with [[challenge/silent-assassin]]
-  conditions; the only written route is a player-made contract, none exists for this mission), the Elusive Targets, The
-  Controller (Sarajevo Six, paid add-on, none of its challenges done), and two cross-map classics that list this mission, A Tie
-  to Die For and Back to Basics ([[challenge/silent-assassin-suit-only]] conditions with every target kill by wire or by rifle; we found no written route for either
-  here, and each only has to be done once on any map). [[poi/patient-zero|Patient Zero]], the Hokkaido Snow Festival and the
-  escalations have their own units.
+  Sixty-one challenges, 160,000 XP planned in eight runs, from mastery 1 to 20; below 20 this map lets you bring nothing but
+  one smuggled item, so Runs 1 to 3 live off what lies on the map. Run 1 is [[challenge/silent-assassin-suit-only]] in your
+  robe: the remote, [[npc/katashi-ito|the Curator]] sent into [[area/organ-storage]], the heart, [[target/yuki-yamazaki|Yuki]]
+  in the sauna. Run 2 is the long one: the [[area/foyer|foyer]] restrooms, [[npc/jason-portman]]'s check-up, the
+  [[disguise/hospital-director]]'s KAI and robot arms, the heart, [[npc/carlton-smith|Mr. Smith]], the fugu, then
+  [[target/yuki-yamazaki|Yuki]] six ways from one save. Run 3 starts in the [[start/restaurant|restaurant]] in 47's suit: the
+  yoga lesson, [[challenge/namaste]], [[npc/nicholas-laurent|Laurent]]'s pills, then [[target/erich-soders]] by your own
+  surgery or by the reveal ([[challenge/one-last-time-mr-soders]]). Run 4 is [[challenge/sniper-assassin]] from the
+  [[start/undercover-in-the-operating-theater|operating theater]]; [[challenge/the-classics]] pops there. Run 5 starts in the
+  [[start/morgue|morgue]]: the five beds, the Curator saved, the sakura trail, the dance mat, five coins, [[target/erich-soders|Soders]] two ways. Run 6
+  is [[challenge/silent-ninja]], Run 7 the final sweep, Run 8 [[challenge/cottonmouth]] inside an escalation. Play order across
+  Hokkaido: Run 1, [[poi/patient-zero|Patient Zero]] Run 1, Run 2, [[poi/patient-zero|Patient Zero]] Run 2, Runs 3 to 7,
+  [[poi/patient-zero|Patient Zero]] Run 3, the Snow Festival, the escalations, Run 8. Levels: 6 after Run 1, 9, 16, 18, and 20
+  after Run 3 with 10,000 XP to spare; if you are short, play [[poi/patient-zero|Patient Zero]] Run 3 before Run 4. Left out:
+  [[challenge/the-groom]] and [[challenge/bye-cicle]] (no published route), and the cross-map A Tie to Die For and Back to Basics.
 rules:
-  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. Only the ratings of Runs 1, 2 and 4, [[challenge/ice-cold-cowboy]] and [[challenge/guardian-angel]] need the mission end."
-  - "Mastery 20 opens the loadout slots here; below it the hospital lets nothing through the planning screen (ludo.guide part 282). Every start, pickup and stash is open to you."
-  - "Doors open by outfit (RFID). The runs only rely on what a source states: the Director's outfit opens the KAI mainframe and every room but [[npc/amos-dexter]]'s; a [[disguise/bodyguard]] goes everywhere outside the hospital but [[npc/amos-dexter]]'s room (ludo.guide parts 284, 336, 337)."
-  - "Cameras on Professional: nine, recorded in two security rooms, by the [[area/foyer|foyer]] and in the [[area/morgue|morgue]] (ludo.guide part 280). The [[area/morgue|morgue]] recorder can be shot through the window from the top of the stairs that come up from the staff floor."
-  - "On an alarm [[target/yuki-yamazaki|Yuki]] runs for the [[exit/cable-car]]; if she gets away the mission fails (game data). Hide the bodies the steps say while she lives."
-  - "You own no wrench and no screwdriver; the runs take them from the map: the wrench from the tool stand in the [[pickup/garage|garage]], the screwdriver from the [[area/morgue|morgue]] area."
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings, [[challenge/the-classics]], [[challenge/ice-cold-cowboy]], [[challenge/guardian-angel]] and [[challenge/cottonmouth]] need the mission end, and an exit opens only when both targets are dead."
+  - "Below mastery 20 the planning screen offers no concealed weapon and no gear on this map, only the start, the suit and one smuggled item (game data). Runs 1 to 3 bring nothing; pistols in those runs come from guards you knock out."
+  - "Doors open by outfit (RFID). HITMAPS names the outfits each door takes; a step that needs a door says which outfit opens it. The RFID Master Chip from [[npc/carlton-smith|Mr. Smith]] opens every door."
+  - "Cameras on Professional: nine, recorded in two security rooms, by the [[area/foyer|foyer]] and in the [[area/morgue|morgue]]; none hangs inside the [[area/morgue|morgue]] (ludo.guide part 280). The [[area/morgue|morgue]] recorder can be shot through the window from the top of the stairs that come up from the staff floor."
+  - "On an alarm [[target/yuki-yamazaki|Yuki]] runs for the [[exit/cable-car]]; once her escape starts the mission fails unless she dies within 45 seconds (game data). Hide the bodies the steps say while she lives."
+  - "You own no wrench and no screwdriver: the runs take the [[item/wrench]] from the tool stand of the [[pickup/garage|garage]] (the other one is in a locked cabinet) and the [[item/screwdriver]] from [[pickup/morgue-storage|Morgue Storage]]."
+blocks: true
 runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: "Hide [[npc/katashi-ito|the Curator]] in the closet of [[area/organ-storage]]; nobody else is touched.", cameras: "Keep out of the view of the two cameras marked at the first and the sauna step; shoot the [[area/morgue|morgue]] recorder from the stairs as insurance.", clothes: "no", weapon: "the heart for [[target/erich-soders]], the sauna for [[target/yuki-yamazaki|Yuki]]", exit: "[[exit/cable-car]]", alive: "everyone but the two targets, for good; the Curator only goes to sleep" }
-    goal: "In your robe from the suite: down the [[poi/garden-pipe]] into the [[area/medical-staff-sleeping-quarters]] for the remote, [[npc/katashi-ito|the Curator]] sent into [[area/organ-storage]], the heart destroyed, then up the [[poi/east-stairs]] to the sauna: [[target/yuki-yamazaki|Yuki]] locked in. Out by the [[exit/cable-car]]: [[challenge/silent-assassin-suit-only]], [[challenge/suit-only]] and [[challenge/jeg-sauna-hende-ikke]]."
+    ruleset: "Silent Assassin, Suit Only"
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: "Hide [[npc/katashi-ito|the Curator]] in the closet of [[area/organ-storage]]; nobody else is touched."
+      cameras: { is: forbidden, say: "Keep out of the view of the camera over the staff entrance and the one over the hospital entrance on the [[area/garden|garden]]" }
+      clothes: { is: forbidden }
+      weapon: "the heart for [[target/erich-soders]], the sauna for [[target/yuki-yamazaki|Yuki]]"
+      exit: "[[exit/cable-car]]"
+      alive:
+        - { who: "Everyone but the two targets; [[npc/katashi-ito|the Curator]] only goes to sleep" }
+        - { who: "[[target/erich-soders]], until the heart", until: heart }
+        - { who: "[[target/yuki-yamazaki|Yuki]], until the sauna", until: sauna }
+    goal: "The published suit-only route in your robe: down the [[poi/garden-pipe]] into the [[area/medical-staff-sleeping-quarters]] for the remote, [[npc/katashi-ito|the Curator]] sent into [[area/organ-storage]], the heart destroyed, then up the [[poi/east-stairs]] to the sauna: [[target/yuki-yamazaki|Yuki]] locked in. Out by the [[exit/cable-car]]."
     rules:
-      - "Never change clothes. Kill only the two targets. Nobody may see you do anything illegal, and no recording of you may be left at the end (game data: a found murdered body fails it; an accident body does not)."
-      - "Camera check: the route passes the camera over the staff entrance on the west side of the [[area/garden]] and the one by the [[area/maintenance-room]] (HITMAPS). The [[area/morgue|morgue]] recorder lies on the route, at the top of the stairs from the staff floor, so it is shot there as insurance (ludo.guide part 280); which recorder stores which camera is not documented, so staying out of view is the main rule."
+      - "Play it first. Never change clothes. Kill only the two targets. Nobody may see you do anything illegal, and no recording of you may be left at the end (game data: a found murdered body fails it; an accident body does not)."
+      - "Camera check: the route passes the camera over the staff entrance on the west side of the [[area/garden]] and the one above the hospital entrance on its east side (ludo.guide part 280; both marked at their steps). It walks through the [[area/morgue|morgue]] past its recorder, but on Professional no camera covers the [[area/morgue|morgue]]; you carry no pistol, so the rule is to stay out of the two cameras' view."
     loadout:
       start: start/tobias-riepers-suite
-      suit: "Mission default: [[unlock/vip-patient-suit]] (the robe you start in; it is your suit here)"
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii, item/disposable-scrambler]
+      suit: "Mission default: the hospital robe you start in"
+      pistol: "none: locked on this map below mastery 20"
+      gear: []
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "The written route needs no gear (ludo.guide part 288). The pistol is for the [[area/morgue|morgue]] recorder; the coins move a guard who stands in the way; the scrambler opens one RFID door if a door on the route does not open for the robe."
+        - "Nothing to bring and nothing needed: the written route uses no item at all (ludo.guide part 288). The robe the mission puts you in counts as your suit for the rating."
     legs:
       - id: garden
         do: Through the garden to the pipe
+        towards: [discover-hokkaido]
         marks: ["object/camera#0"]
+        warn: [unseen]
         text: "Out of [[area/47s-room]], up to the [[area/foyer]] and into the [[area/garden]]. Go to its west corner by the gasoline drum: a gap in the railing by the [[area/sakura-sushi|restaurant]] leads to the [[poi/garden-pipe]]. Mind the marked camera over the staff entrance on the west side."
         note: "The written route warns of cameras near the [[area/sakura-sushi|restaurant]] and the sushi bar on the way to the [[area/garden|garden]] (ludo.guide part 288)."
-        sources: [hokkaido-ludo-281, hokkaido-ludo-288, hokkaido-hitmaps]
+        sources: [hokkaido-ludo-281, hokkaido-ludo-288, hokkaido-ludo-280, hokkaido-hitmaps]
       - id: remote
         at: item/neurochip-remote-control
-        do: Down the pipe, in through the window, take the remote
+        do: Down the pipe, in at the window, the remote
+        earns: [mood-alteration]
+        warn: [trespassing, unseen]
         text: "Climb down the pipe to the ledge, walk along it and climb in through the window of the [[area/medical-staff-sleeping-quarters]]. Take the [[item/neurochip-remote-control]] from the lower bunk."
-        sources: [hokkaido-ludo-288, hokkaido-hitmaps]
-      - id: recorder
-        aim: "object/destroy-evidence#1"
-        do: Shoot the morgue recorder from the stairs
-        quicksave: true
-        text: "Head north to the stairs up to the [[area/morgue]]. At the top, keep behind the wall on your left, find the recorder in the [[area/morgue|morgue]]'s [[area/security-room]] with Instinct and shoot it through the window when the patrolling guard is not near. Go back down the stairs until things are calm again."
-        unverified: "That this recorder holds the footage of the cameras on this route is not documented; the written suit-only route on Professional does not shoot it at all (ludo.guide part 288). If the shot draws a search, load the quick save and skip this step: staying out of camera view is enough."
-        sources: [hokkaido-ludo-280, hokkaido-ludo-291]
+        sources: [hokkaido-ludo-288, hokkaido-hitmaps, hokkaido-peacock]
       - id: coolers
         at: object/incinerator
+        quicksave: true
         do: Into the Incinerator Room, then the coolers
-        text: "In the [[area/morgue]] wait until the doctors turn their backs, sneak into the [[poi/incinerator-room]] and on into the [[poi/mortuary-coolers]]."
+        warn: [trespassing, unseen]
+        text: "North to the [[area/morgue]]. Wait until the doctors turn their backs, sneak into the [[poi/incinerator-room]] and on into the [[poi/mortuary-coolers]]."
         sources: [hokkaido-ludo-288]
       - id: curator
         at: area/organ-storage
-        do: Remote on the Curator, he walks into Organ Storage
-        text: "Use the remote on [[npc/katashi-ito|the Curator]]: he walks into [[area/organ-storage]] and the guards there leave. Follow him in, put him to sleep from behind and hide him in the closet."
-        note: "Sleep, not death: this run may kill only the targets."
-        sources: [hokkaido-ludo-288, hokkaido-ludo-294]
+        quicksave: true
+        do: Remote on the Curator, into Organ Storage
+        earns: [mission-story-tell-tale-heart]
+        warn: [unseen]
+        text: "Use the remote on [[npc/katashi-ito|the Curator]]: he walks into [[area/organ-storage]] and the guards there leave. Follow him in, knock him out from behind and hide him in the closet."
+        note: "The mission story pops when he walks into [[area/organ-storage]] and the guards leave (ludo.guide part 294). Knocked out, not killed: this run may kill only the targets."
+        sources: [hokkaido-ludo-288, hokkaido-ludo-294, hokkaido-peacock]
       - id: heart
         at: object/donor-heart
         do: Destroy Soders' heart
+        earns: [no-heart-feelings, the-operative, someone-could-hurt-themselves]
+        towards: [versatile-assassin]
+        warn: [unseen]
         text: "Destroy the replacement heart in its storage unit. [[target/erich-soders]] dies on the operating table."
-        sources: [hokkaido-ludo-288, hokkaido-hitmaps]
+        note: "Game data: the destroyed heart is the level's own event; it counts as an accident for [[challenge/someone-could-hurt-themselves]] and makes every later [[target/erich-soders]] kill worthless for his other kill challenges, so later runs never touch the heart first."
+        sources: [hokkaido-ludo-288, hokkaido-ludo-282, hokkaido-hitmaps, hokkaido-peacock]
       - id: to-sauna
         at: area/maintenance-room
-        do: Up the East Stairs to the sauna controls
         marks: ["object/camera#9"]
-        text: "South-east to the [[poi/east-stairs]] and up to the ground floor. Wait by the door, find the two bodyguards with Instinct and walk down the hallway, stopping before the window over the [[area/garden]]. When the [[disguise/handyman|handyman]] outside moves away, go down the slope into the [[area/maintenance-room]] by the sauna and turn up the sauna's heat at the controls. Mind the marked camera near its door."
-        sources: [hokkaido-ludo-288, hokkaido-hitmaps]
-      - id: sauna
         quicksave: true
+        do: Up the East Stairs to the sauna controls
+        warn: [trespassing, unseen]
+        text: "South-east to the [[poi/east-stairs]], up to the ground floor and wait by the door; find the two [[disguise/bodyguard|bodyguards]] with Instinct. Walk down the hallway to the window over the [[area/garden]]. When the [[disguise/handyman|handyman]] outside moves away, go down the slope and through the door at its foot into the [[area/maintenance-room]]; turn up the sauna's heat."
+        note: "The marked camera hangs above the hospital entrance on the east side of the [[area/garden]] (ludo.guide part 280). Leave the hallway when its lens points away. The door at the foot of the ramp is the maintenance room's rear door, open to anyone (wiki); its front door takes only staff outfits (HITMAPS)."
+        sources: [hokkaido-ludo-288, hokkaido-ludo-280, hokkaido-wiki-sauna, hokkaido-wiki-ninja, hokkaido-hitmaps]
+      - id: sauna
         at: object/sauna
+        quicksave: true
         do: Yuki in the sauna, block the door
-        earns: [jeg-sauna-hende-ikke]
-        text: "The two men in the sauna leave. Wait for [[target/yuki-yamazaki|Yuki]] to go in; her bodyguards stay outside. Block the sauna door: she dies in the heat, an accident. [[challenge/jeg-sauna-hende-ikke]] pops nine seconds later."
+        earns: [jeg-sauna-hende-ikke, the-herald]
+        warn: [unseen]
+        text: "The two men in the sauna leave. Wait for [[target/yuki-yamazaki|Yuki]] to go in; her [[disguise/bodyguard|bodyguards]] stay outside. Block the sauna door: she dies in the heat, an accident. [[challenge/jeg-sauna-hende-ikke]] pops nine seconds later."
         sources: [hokkaido-ludo-288, hokkaido-wiki-sauna, hokkaido-peacock]
       - id: exit
         at: exit/cable-car
         do: Out by the cable car
-        earns: [silent-assassin-suit-only, suit-only]
-        text: "Back through the [[area/garden]] and the [[area/foyer]] to the [[exit/cable-car]]."
-        sources: [hokkaido-ludo-288]
+        earns: [silent-assassin-suit-only, silent-assassin, suit-only]
+        towards: [the-classics, saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
+        text: "Back through the [[area/garden]] and the [[area/foyer]] to the [[exit/cable-car]]. The three ratings pop at the mission end."
+        note: "Cross-map: your twelfth [[challenge/silent-assassin-suit-only|Silent Assassin, Suit Only]] if you followed the earlier guides, which pays the [[unlock/ica19-classicballer]], and your thirteenth [[challenge/silent-assassin|Silent Assassin]]."
+        sources: [hokkaido-ludo-288, hokkaido-peacock, hokkaido-peacock-tiers]
 
   - id: run-2
-    title: "Run 2: Sniper Assassin"
+    title: "Run 2: The Director's day, then Yuki six ways"
+    scope: unlocks
+    ruleset: none
+    status:
+      kills: { is: allowed, say: "Knock people out on the main line; the branches kill as they say" }
+      seen: { is: allowed, say: "Avoid it: an alarm sends Yuki to the [[exit/cable-car|cable car]]" }
+      bodies: "Hide every body in a closet or container: a found body can send [[target/yuki-yamazaki|Yuki]] running, and the branches need her on her round."
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: { is: allowed }
+      exit: "[[exit/snowmobile]] on the last branch"
+      alive:
+        - { who: "[[target/erich-soders]], until the robot arms", until: arms }
+        - { who: "[[target/yuki-yamazaki|Yuki]], until each branch's kill; the main line never touches her" }
+        - { who: "[[npc/katashi-ito|The Curator]] and everyone else: knock out, never kill" }
+    goal: "From your suite with nothing: the [[area/foyer|foyer]] restrooms emptied for five outfits, [[npc/amos-dexter]]'s cigarettes from his room, [[npc/jason-portman]]'s check-up with a smuggled pistol, the [[disguise/hospital-director]]'s keycard and KAI, [[target/erich-soders]] killed by the robot arms, the heart destroyed after him, [[npc/carlton-smith|Mr. Smith]] freed, the fugu cut, a wrench. One save, then [[target/yuki-yamazaki|Yuki]] six ways: pushed off the [[poi/cable-car-platform]], the fugu sushi, pushed off her balcony while she smokes, the gas heater, the [[exit/cable-car|cable car]] shot down, and last the sauna in [[npc/amos-dexter]]'s robe with the [[exit/snowmobile]]."
+    rules:
+      - "No rating. On the main line knock out and hide; nobody needs to die but [[target/erich-soders]]. A found body raises an alarm and alarms send [[target/yuki-yamazaki|Yuki]] running for the [[exit/cable-car|cable car]] (ludo.guide part 284; game data: the mission fails if she gets away)."
+      - "[[challenge/overkill]] needs [[target/erich-soders]] dead by the arms before the heart is destroyed; [[challenge/daisy-daisy]] fails if the heart goes first (game data)."
+      - "[[challenge/ice-cold-cowboy]]: [[target/yuki-yamazaki|Yuki]] must die while you wear the [[disguise/vip-patient-dexter]] robe, by any method; after that only the [[exit/snowmobile]] pays it (game data). [[challenge/watch-your-back]]: a push off the [[poi/cable-car-platform]] in the [[disguise/hospital-director]] outfit (game data)."
+    loadout:
+      start: start/tobias-riepers-suite
+      suit: "Mission default: the hospital robe you start in"
+      pistol: "none: locked on this map below mastery 20"
+      gear: []
+      smuggle: null
+      notes:
+        - "Nothing to bring: the written mastery-1 route does all of this from your suite (ludo.guide parts 282 to 284, 293, 294). The scissors lie in your bathroom; the guard drawn into the restrooms drops a pistol; the cigarettes lie in [[npc/amos-dexter]]'s room, the wrench in the [[pickup/garage|garage]], the [[item/kitchen-knife]] in the [[poi/kitchen-freezer]]."
+    saves:
+      - { id: s2-yuki, name: YUKI, captures: "In the [[disguise/hospital-director]]'s outfit by the [[area/foyer|foyer]]; [[target/erich-soders]] dead (arms, then heart), KAI down; in your pockets the scissors, the guard's pistol, the fugu poison, the wrench and [[npc/amos-dexter]]'s cigarettes; the chef's outfit on the floor of the [[poi/kitchen-freezer]]; your own robe and [[npc/amos-dexter]]'s robe in the [[poi/foyer-restrooms]]. [[target/yuki-yamazaki|Yuki]] alive and calm." }
+    legs:
+      - id: scissors
+        at: "item/scissors#0"
+        do: The scissors from your bathroom
+        text: "Take the [[item/scissors]] from your bathroom and go up the ramp to the [[area/foyer]]."
+        note: "The coins and the rat poison in the bathroom cabinet stay there: the cabinet is locked (HITMAPS), and this run has no lockpick."
+        sources: [hokkaido-ludo-293, hokkaido-hitmaps]
+      - id: patient
+        do: The patient in the restrooms
+        warn: [unseen]
+        text: "Bump into [[npc/akira-nakamura]] to stop him, then go into the [[poi/foyer-restrooms]], close the door, knock out the lone man inside and hide him in the closet of an empty stall. Put on his [[disguise/patient]] outfit; your robe stays here."
+        note: "The [[disguise/patient|patient]]'s outfit is not on the game's [[challenge/chameleon]] list (game data)."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-282, hokkaido-peacock]
+      - id: director
+        do: The Director lured in with the scissors
+        warn: [unseen]
+        text: "When [[npc/akira-nakamura|the Director]] stands at the window east of the restrooms, open the east door, toss the scissors at the wall by the bonsai and stand by the sink. When he comes in, close the door, knock him out and hide him in a stall's closet."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-278]
+      - id: portman
+        do: Jason Portman lured in after his call
+        warn: [unseen]
+        text: "Find [[npc/jason-portman]] on the phone south of the restrooms and wait for his call to end. Lure him in through the west door, stand by the occupied stall and knock him out when he turns to leave; hide him in a stall."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-287]
+      - id: guard
+        do: The guard, his pistol and outfit
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Open the west door and toss the scissors at the wall right of the bonsai to draw the nearby guard. When he reaches them, close the door, knock him out, take his pistol and the scissors and drag him into the empty stall. Put on his [[disguise/resort-security]] outfit."
+        sources: [hokkaido-ludo-293]
+      - id: dexter
+        do: Dexter lured in, his robe
+        towards: [chameleon]
+        warn: [unseen]
+        text: "[[npc/amos-dexter]] phones south of the west door; after the call he walks north. Toss the scissors at the wall right of the bonsai to draw him in, close the door, knock him out, take the scissors and drag him into a stall. Put on his [[disguise/vip-patient-dexter]] robe."
+        sources: [hokkaido-ludo-293]
+      - id: dexter-room
+        at: "item/pack-of-cigarettes#0"
+        do: His cigarettes from his room
+        earns: [stacking-up]
+        text: "In his robe walk to [[area/amos-dexters-room]]; its door opens for his robe. Take the [[item/pack-of-cigarettes]] there and go back to the [[poi/foyer-restrooms]]."
+        note: "HITMAPS: on Professional the pack lies in his room (on Master he carries it); its door takes his robe or a doctor's outfit. Picking any pack up pays [[challenge/stacking-up]] (game data). The written route takes the pack from the [[disguise/handyman|handyman]] at the [[area/helipad|helipad]] instead (ludo.guide part 293)."
+        sources: [hokkaido-hitmaps, hokkaido-peacock, hokkaido-ludo-293]
+      - id: checkup
+        at: object/chair#0
+        quicksave: true
+        do: As Portman with the pistol, to the check-up
+        earns: [fresh-faced, armed-and-dangerous, mission-story-makeover]
+        towards: [chameleon]
+        warn: [illegal-item]
+        text: "In the restrooms put on [[npc/jason-portman]]'s [[disguise/vip-patient-portman]] outfit; [[npc/amos-dexter]]'s robe stays there. Keep the guard's pistol holstered. Find the doctor outside the hospital and follow her up to the check-up on the top floor. Sit down and let the [[disguise/surgeon|surgeon]] take off the bandages."
+        note: "Game data: [[challenge/armed-and-dangerous]] pops on the level's own 'gun smuggled' event; the written mastery-1 route lists it for this walk with the guard's weapon (ludo.guide parts 285, 294). [[challenge/fresh-faced]] pops when the outfit goes on."
+        unverified: "No source says at which moment the smuggling counts or whether a frisk on the way finds the pistol. If someone frisks you, load the quick save and walk in again behind the doctor; if it fails twice, go on without it: [[challenge/armed-and-dangerous]] (1,000 XP) then stays open."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-287, hokkaido-ludo-285, hokkaido-ludo-294, hokkaido-hitmaps]
+      - id: surgeon
+        do: The surgeon knocked out, his outfit
+        towards: [chameleon]
+        warn: [unseen]
+        text: "When he has finished, get up and crouch behind the examination table. Toss the scissors into the south corner to draw the [[disguise/surgeon|surgeon]]; knock him out and put on his [[disguise/surgeon]] outfit. Hide him in the closet when nobody in the research rooms looks."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-284, hokkaido-ludo-277]
+      - id: director-on
+        do: Back to the restrooms for the Director's outfit
+        earns: [under-new-direction]
+        towards: [chameleon]
+        text: "Down through the hospital and out to the [[poi/foyer-restrooms]]. Put on [[npc/akira-nakamura|the Director]]'s [[disguise/hospital-director]] outfit."
+        note: "Surgeons may be outside the hospital except in the [[area/kitchen|kitchen]], behind the sushi bar and in the [[disguise/patient|patient]] rooms (ludo.guide part 277)."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-277]
+      - id: office
+        at: item/nondescript-keycard
+        quicksave: true
+        do: The Director's Office, keycard and baseball outfit
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Up the [[poi/west-stairs]] to the top floor and into the [[area/directors-office]]; its door opens for the Director's outfit. Take the [[item/nondescript-keycard]] from the desk. Put on the [[disguise/baseball-player]] outfit from the wall and at once put the Director's outfit back on."
+        note: "The keycard is only unsuspicious to pick up in the Director's outfit (HITMAPS). The baseball outfit makes the whole map hostile (HITMAPS): change only inside the office with the door shut."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-272, hokkaido-hitmaps]
+      - id: kai
+        at: object/mainframe
+        quicksave: true
+        do: Bring down the KAI mainframe
+        earns: [mission-story-ghost-in-the-machine, nothing-but-clear-kais]
+        warn: [unseen]
+        text: "Go to the KAI mainframe. Each of its four sections has a panel; pull them in the order the four segments under KAI's eye show. A wrong panel hurts you a little and KAI reboots in a new order: read it again and repeat."
+        note: "Nobody may see you at the mainframe: it is suspicious in any outfit (HITMAPS). One event pays both challenges (game data)."
+        sources: [hokkaido-ludo-284, hokkaido-ludo-294, hokkaido-hitmaps, hokkaido-wiki-kais, hokkaido-peacock]
+      - id: arms
+        at: object/operation-controls
+        do: Soders killed by the robot arms
+        earns: [daisy-daisy]
+        text: "Go out to the control panel outside the mainframe and use it: the robotic arms kill [[target/erich-soders]]."
+        sources: [hokkaido-ludo-284, hokkaido-ludo-294, hokkaido-hitmaps, hokkaido-peacock]
+      - id: overkill
+        at: object/donor-heart
+        quicksave: true
+        do: Down to Organ Storage, destroy the heart
+        earns: [overkill]
+        warn: [unseen]
+        text: "Down the [[poi/west-stairs]] into the [[poi/mortuary-coolers]]. Run into [[area/organ-storage]], knock out [[npc/katashi-ito|the Curator]], hide him in the closet and destroy the heart."
+        note: "The written route runs straight in after the arms (ludo.guide part 284)."
+        sources: [hokkaido-ludo-284, hokkaido-ludo-294, hokkaido-peacock]
+      - id: smith
+        at: object/refrigerator-no-2
+        do: Refrigerator No. 2, Mr. Smith, the motorcyclist's outfit
+        earns: [we-meet-again]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "In the [[poi/mortuary-coolers]] open Refrigerator No. 2 with the keycard and let [[npc/carlton-smith|Mr. Smith]] talk until he hands you the RFID Master Chip. Put on the [[disguise/motorcyclist-outfit]] from the body here and at once the Director's outfit again."
+        note: "Opening the refrigerator is suspicious in any outfit (HITMAPS). The motorcyclist's outfit makes the whole map hostile: change back before anyone sees you."
+        sources: [hokkaido-ludo-293, hokkaido-ludo-285, hokkaido-ludo-281, hokkaido-hitmaps, hokkaido-peacock]
+      - id: chefs
+        at: object/deadly-fugu-fish
+        do: Two chefs knocked out in the freezer
+        warn: [unseen]
+        text: "Down to the [[area/kitchen]] and into the [[poi/kitchen-freezer]]. Hold the door open and toss the scissors into a corner when a chef is near the door; knock him out when he bends for them and put him in the container. Draw the other chef the same way."
+        sources: [hokkaido-ludo-284, hokkaido-hitmaps]
+      - id: fugu
+        at: object/deadly-fugu-fish
+        do: A chef's outfit, the fugu cut
+        earns: [smell-something-fishy]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Put on a chef's outfit, take the [[item/kitchen-knife]] from the counter and cut the fugu: you get its lethal poison. Put the Director's outfit back on; the chef's outfit stays on the freezer floor for the sushi branch."
+        sources: [hokkaido-ludo-284, hokkaido-hitmaps, hokkaido-peacock]
+      - id: wrench
+        at: "item/wrench#0"
+        do: The wrench from the garage
+        warn: [enforcer]
+        text: "Along the staff floor to the [[pickup/garage|garage]] and take the [[item/wrench]] from the tool stand when its enforcer looks away. Then up to the [[area/foyer]]."
+        note: "One enforcer for the Director's outfit stands in the [[pickup/garage|garage]] (ludo.guide part 278). The other wrench on the map is in a locked cabinet in the staff area (HITMAPS)."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-278, hokkaido-hitmaps]
+      - id: yuki-save
+        do: "Save to slot 1 (YUKI)"
+        save: s2-yuki
+      - id: push
+        do: "Branch 1: as the Director, push Yuki off the platform"
+        earns: [watch-your-back]
+        warn: [unseen]
+        text: "Find [[target/yuki-yamazaki|Yuki]] and talk to her. She leads you to the [[poi/cable-car-platform]]; when she turns her back, push her off."
+        sources: [hokkaido-wiki-watch, hokkaido-ludo-287, hokkaido-peacock]
+      - id: sushi
+        load: s2-yuki
+        at: object/plate-of-sushi
+        do: "Branch 2: load slot 1, the fugu sushi"
+        earns: [mission-story-thrill-seeker, sushi-honshu-style, tasteless-traceless]
+        towards: [versatile-assassin]
+        text: "To the [[poi/kitchen-freezer]]; put on the chef's outfit. Take the stairs by the restrooms up to the sushi bar of [[area/sakura-sushi]]. Poison the sushi with the fugu and prepare it. When [[target/yuki-yamazaki|Yuki]] comes, offer it to her and walk away: she dies of it."
+        note: "Preparing the sushi pays [[challenge/mission-story-thrill-seeker]]; her death pays the other two (ludo.guide part 294; game data)."
+        unverified: "When she comes to the sushi bar is not stated; the written route waits there (ludo.guide parts 284, 294). If she has not come after a full round of hers, load slot 1 and try again later in her round."
+        sources: [hokkaido-ludo-284, hokkaido-ludo-294, hokkaido-wiki-sushi, hokkaido-hitmaps, hokkaido-peacock]
+      - id: smoke-push
+        load: s2-yuki
+        at: "object/empty-pack-of-cigarettes#1"
+        do: "Branch 3: load slot 1, cigarettes in her room, push her off the balcony"
+        earns: [mission-story-no-smoking, smoking-kills]
+        warn: [unseen]
+        text: "As the Director go to [[area/yukis-room]] while she is away; its door opens for his outfit. Put [[npc/amos-dexter]]'s pack in place of her empty one and leave. When she comes back, finds it and goes out on her balcony to smoke, her guards go inside: push her over the railing."
+        note: "Placing the pack pays the mission story (HITMAPS, game data). Game data: [[challenge/smoking-kills]] counts a push only while the level has her smoking."
+        unverified: "That the guards go in while she smokes is from the written route (ludo.guide part 284), which then lets the heater kill her; no source describes the push itself, nor how her guards treat the Director in her room. If a guard stays on the balcony, wait until he turns away. If they react to the Director, load slot 1 and fetch the lone [[disguise/bodyguard]]'s outfit from the [[area/morgue|morgue]]'s [[area/security-room]] first (bodyguards may enter her room, ludo.guide part 279)."
+        sources: [hokkaido-ludo-284, hokkaido-ludo-279, hokkaido-wiki-smoke, hokkaido-hitmaps, hokkaido-peacock]
+      - id: heater
+        load: s2-yuki
+        at: object/gas-heater-lamp
+        do: "Branch 4: load slot 1, the pack and the gas heater"
+        earns: [up-in-smoke]
+        warn: [unseen]
+        text: "As in branch 3, as the Director, put the pack in her room. On the balcony, when both of her guards look away, use the wrench on the gas heater, then leave. When she lights up next to it, it explodes."
+        note: "The heater is suspicious to touch in any outfit but the [[disguise/handyman]]'s (HITMAPS). The blast may kill her two guards too; that costs nothing here (ludo.guide part 284)."
+        unverified: "As in branch 3, no source says how her guards treat the Director in her room; the fallback is the [[disguise/bodyguard]]'s outfit from the [[area/morgue|morgue]]'s [[area/security-room]]."
+        sources: [hokkaido-ludo-284, hokkaido-wiki-smoke, hokkaido-hitmaps, hokkaido-peacock]
+      - id: cablecar
+        load: s2-yuki
+        at: area/47s-room
+        do: "Branch 5: load slot 1, shoot the cable car down from your balcony"
+        warn: [noise, timed]
+        text: "In the [[poi/foyer-restrooms]] put your own robe back on; your suite's door opens for it. Go out on the balcony of [[area/47s-room]] and shoot one of the guards on [[target/yuki-yamazaki|Yuki]]'s balcony with the guard's pistol: she flees to the [[exit/cable-car|cable car]]."
+        note: "The wiki's route for [[challenge/dont-look-down]] starts from 47's own balcony; its door takes the robe you started in or a doctor's outfit (HITMAPS)."
+        sources: [hokkaido-wiki-dontlook, hokkaido-hitmaps, hokkaido-peacock]
+      - id: cable-shot
+        at: exit/cable-car
+        do: The cable connector shot
+        earns: [dont-look-down]
+        warn: [noise, timed]
+        text: "Shoot the large connector on top of the car where it hangs on the cable, best before the car starts to move, until it speeds away out of control. She must die within 45 seconds of starting to flee."
+        note: "Game data: once her escape starts she must die within 45 seconds, or the mission fails. Branch 6 loads slot 1, so a failure costs nothing but this branch."
+        sources: [hokkaido-wiki-dontlook, hokkaido-ludo-284, hokkaido-peacock]
+      - id: cowboy
+        load: s2-yuki
+        at: exit/snowmobile
+        do: "Branch 6: load slot 1, Dexter's robe, down to the snowmobiles"
+        warn: [unseen]
+        text: "In the [[poi/foyer-restrooms]] put on [[npc/amos-dexter]]'s robe. Go through the [[area/onsen-hot-spring]] and down the passage to the [[exit/snowmobile|snowmobiles]]."
+        note: "The springs to the snowmobiles is the written routes' way out (ludo.guide part 291)."
+        unverified: "Whether anyone on the way minds [[npc/amos-dexter]]'s robe outdoors is not documented (it is a guest's robe, like your own). If someone reacts, load slot 1 and walk the same way out of their sight."
+        sources: [hokkaido-ludo-291, hokkaido-wiki-cowboy]
+      - id: cowboy-pipe
+        at: area/loading-bay
+        do: Up the pipe by the vehicle bay, to the sauna controls
+        warn: [trespassing, unseen]
+        text: "Along the outside of the hospital to the vehicle bay. Climb the pipe right of the bay entrance to the open window, climb in and go through the door in the corner into the [[area/maintenance-room]] behind the sauna."
+        note: "The wiki's route for [[challenge/silent-ninja]] reaches the maintenance room this way, by its rear door; the front door takes only staff outfits (HITMAPS)."
+        sources: [hokkaido-wiki-ninja, hokkaido-wiki-sauna, hokkaido-hitmaps]
+      - id: cowboy-heat
+        at: object/sauna
+        quicksave: true
+        do: Heat up, the door propped with the wrench
+        warn: [unseen]
+        text: "Raise the sauna's heat at the panel; the two men leave. Open the door on the left to the short hallway in front of the sauna and drop the wrench in it to keep it open. Hide in the maintenance room."
+        note: "The wiki: that door opens for an outsider only from the inside, so without something heavy in it you are shut out after the kill."
+        unverified: "The wiki props it with a crowbar or another heavy object; that the wrench holds it is not stated. If the door closes, take the [[item/crowbar]] from the [[area/guard-room]] under the [[area/helipad|helipad]] (load slot 1 first)."
+        sources: [hokkaido-wiki-ninja, hokkaido-wiki-sauna]
+      - id: cowboy-kill
+        at: object/sauna
+        do: Yuki blocked in, in Dexter's robe
+        warn: [unseen]
+        text: "When [[target/yuki-yamazaki|Yuki]] has gone in and her guard waits outside the hallway, walk to the sauna door and block it. She dies while you wear [[npc/amos-dexter]]'s robe."
+        sources: [hokkaido-wiki-ninja, hokkaido-wiki-sauna, hokkaido-wiki-cowboy, hokkaido-peacock]
+      - id: cowboy-exit
+        at: exit/snowmobile
+        do: Back out the window to the snowmobiles
+        earns: [ice-cold-cowboy]
+        text: "Back through the maintenance room, out of the window and down the pipe, and leave on a [[exit/snowmobile]]: [[challenge/ice-cold-cowboy]] and the [[unlock/polar-survival-suit]]."
+        note: "After her death only the [[exit/snowmobile|snowmobile]] exit counts; changing clothes on the way does not matter (game data)."
+        sources: [hokkaido-wiki-ninja, hokkaido-peacock]
+
+  - id: run-3
+    title: "Run 3: In 47's suit: the yoga lesson, Laurent's pills, Soders two ways"
+    scope: unlocks
+    ruleset: none
+    requires: [{ start: start/restaurant }]
+    status:
+      kills: { is: allowed, say: "Kill only the targets; knock out everyone else" }
+      seen: { is: allowed, say: "Avoid it: an alarm sends Yuki to the [[exit/cable-car|cable car]]" }
+      bodies: "Hide every body in a closet or container."
+      cameras: { is: allowed }
+      clothes: { is: allowed, say: "Branch B: 47's Signature Suit at the reveal" }
+      weapon: { is: allowed }
+      exit: "[[exit/snowmobile]] on the last branch"
+      alive:
+        - { who: "[[target/yuki-yamazaki|Yuki]], until the yoga lesson", until: stretch }
+        - { who: "[[target/erich-soders]], until each branch's kill" }
+        - { who: "Everyone else: knock out, never kill" }
+    goal: "From the [[start/restaurant]] in 47's Signature Suit: the chefs, rat poison in the Director's snacks, his outfit, keycard and the RFID Master Chip; the [[disguise/yoga-instructor|yoga instructor]], the cold water and [[target/yuki-yamazaki|Yuki]] pushed off the [[area/yoga-platform]]; the meditation circle; the [[disguise/helicopter-pilot|pilot]] and [[npc/nicholas-laurent]] led to his pills. One save, then [[target/erich-soders]] by your own surgery, and by the reveal in your suit, out on the [[exit/snowmobile]]."
+    rules:
+      - "No rating. Knock out and hide; only the two targets die."
+      - "[[challenge/namaste]] needs the cold water to the springs off, the sauna turned up and the fire alarm, then the people sitting down in a circle (wiki)."
+      - "[[challenge/one-last-time-mr-soders]] works only in six suits, 47's Signature Suit among them; any other outfit or the robe gives no prompt (wiki). So this run starts in the suit, not in your robe."
+    loadout:
+      start: start/restaurant
+      suit: "47's Signature Suit"
+      pistol: "none: locked on this map below mastery 20"
+      gear: []
+      smuggle: null
+      notes:
+        - "The [[start/restaurant|restaurant]] start (Hokkaido mastery 8) in 47's Signature Suit is the wiki's start for [[challenge/one-last-time-mr-soders]]; the slots are still locked. The rat poison, the wrench and the crowbar lie on the map; the keycard opens [[npc/carlton-smith|Mr. Smith]]'s refrigerator for the chip."
+    saves:
+      - { id: s3-surgery, name: SURGERY, captures: "In [[npc/nicholas-laurent]]'s [[disguise/chief-surgeon]] outfit by the [[area/guard-room]] under the [[area/helipad|helipad]]; [[target/yuki-yamazaki|Yuki]] dead off the yoga platform, [[target/erich-soders]] alive; the RFID Master Chip in your pocket; your suit in the [[poi/kitchen-freezer]], the Director's outfit in the [[area/guard-room]]." }
+    legs:
+      - id: chefs
+        at: object/deadly-fugu-fish
+        do: Two chefs, a chef's outfit
+        warn: [trespassing, unseen]
+        text: "When the staff of [[area/sakura-sushi]] look away, sneak down into the [[area/kitchen]]. When the two chefs turn their backs, knock both out and put them in the container in the [[poi/kitchen-freezer]]. Put on a chef's outfit; your suit stays in the freezer."
+        sources: [hokkaido-wiki-olt, hokkaido-ludo-284]
+      - id: snacks
+        at: object/snacks
+        marks: ["item/emetic-rat-poison#1"]
+        do: Rat poison in the Director's snacks
+        warn: [enforcer, unseen]
+        text: "Take the [[item/emetic-rat-poison]] just outside the [[area/kitchen|kitchen]] (marked). Go back up to the bar of [[area/sakura-sushi]] and, when the chef there looks away, put it in the [[object/snacks]]."
+        note: "The snacks are [[npc/akira-nakamura|the Director]]'s and unsuspicious to poison only as a chef (HITMAPS); the chef behind the bar is an enforcer (wiki)."
+        sources: [hokkaido-wiki-olt, hokkaido-hitmaps, hokkaido-esc-wiki-meiko]
+      - id: director
+        quicksave: true
+        do: The Director sick in the toilet, his outfit
+        warn: [unseen]
+        text: "Wait for [[npc/akira-nakamura|the Director]] to eat; he goes down the small stairs in the middle of [[area/sakura-sushi]] to the toilets to throw up. Follow him, knock him out, put him in the locker and put on his [[disguise/hospital-director]] outfit."
+        sources: [hokkaido-wiki-olt, hokkaido-esc-wiki-meiko]
+      - id: keycard
+        at: item/nondescript-keycard
+        do: The keycard from his office
+        warn: [enforcer, unseen]
+        text: "Up the [[poi/west-stairs]] to the top floor and into the [[area/directors-office]]; take the [[item/nondescript-keycard]] from the desk."
+        note: "Unsuspicious to pick up only in the Director's outfit (HITMAPS). The top floor holds several enforcers (wiki)."
+        sources: [hokkaido-ludo-272, hokkaido-hitmaps, hokkaido-wiki-olt]
+      - id: chip
+        at: object/refrigerator-no-2
+        do: Mr. Smith and the RFID Master Chip
+        warn: [unseen]
+        text: "Down the [[poi/west-stairs]] into the [[poi/mortuary-coolers]]. Open Refrigerator No. 2 with the keycard when nobody looks and let [[npc/carlton-smith|Mr. Smith]] talk until he hands you the RFID Master Chip. It opens every door the suit will need in branch B."
+        note: "The wiki's walkthrough fetches the same chip with a scrambler; HITMAPS: [[npc/carlton-smith|Mr. Smith]] hands it over after his dialogue."
+        sources: [hokkaido-hitmaps, hokkaido-wiki-olt, hokkaido-ludo-281]
+      - id: yoga-ko
+        do: The yoga instructor knocked out
+        warn: [unseen]
+        text: "Go to the maintenance room on the south side of the springs. When the [[disguise/yoga-instructor|yoga instructor]] stops there to drink, knock him out and hide him in the closet. Do not take his outfit yet."
+        note: "Knocking him out starts the Hot Springs opportunity (ludo.guide part 293)."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-293]
+      - id: wrench
+        at: "item/wrench#0"
+        do: The wrench from the garage
+        warn: [enforcer]
+        text: "Take the [[item/wrench]] from the tool stand of the [[pickup/garage|garage]] when its enforcer looks away."
+        note: "The written route does the same; one enforcer for the Director's outfit stands in the [[pickup/garage|garage]] (ludo.guide parts 287, 278)."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-278, hokkaido-hitmaps]
+      - id: water
+        at: object/spa-water-supply
+        do: Cold water to the springs off
+        warn: [unseen]
+        text: "In the [[area/maintenance-room]] by the sauna turn off the cold water to the springs with the wrench: the people in the springs leave. Close all doors but the centre one."
+        note: "The valve is suspicious in any outfit but the [[disguise/handyman]]'s (HITMAPS): use it when nobody looks."
+        sources: [hokkaido-ludo-287, hokkaido-wiki-namaste, hokkaido-hitmaps]
+      - id: lesson
+        at: area/yoga-platform
+        do: As the yoga instructor, lead Yuki to the platform
+        earns: [whats-up-dog, mission-story-hot-springs]
+        towards: [chameleon]
+        text: "Back in the springs maintenance room put on the [[disguise/yoga-instructor]] outfit; leave the Director's outfit there. When [[target/yuki-yamazaki|Yuki]] arrives at the springs, talk to her, lead her to the [[area/yoga-platform]] and start the lesson."
+        note: "The mission story pops when she is on the platform with you (ludo.guide part 294)."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-294, hokkaido-peacock]
+      - id: stretch
+        quicksave: true
+        do: The tree pose, the push
+        earns: [a-bit-of-a-stretch]
+        warn: [unseen]
+        text: "Do the poses with her; they move you closer to the edge. During the tree pose push her off."
+        sources: [hokkaido-ludo-287, hokkaido-peacock]
+      - id: namaste
+        at: object/sauna
+        quicksave: true
+        do: Sauna up, fire alarm, the meditation circle
+        earns: [namaste]
+        warn: [unseen]
+        text: "Put the Director's outfit back on in the springs maintenance room. In the [[area/maintenance-room]] by the sauna turn up the sauna at the gauge, set off the fire alarm and hide in the container. When things have calmed down, the people moved to the central spa sit in a circle."
+        sources: [hokkaido-ludo-287, hokkaido-wiki-namaste, hokkaido-peacock]
+      - id: guard-room
+        at: "item/crowbar#0"
+        do: Crowbar, the sleeping guard
+        warn: [unseen]
+        text: "Down to the staff floor and out to the [[area/guard-room]] under the [[area/helipad]]. Take the [[item/crowbar]], throw it at the sleeping guard to knock him out and hide him in the closet."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-277, hokkaido-hitmaps]
+      - id: pilot
+        do: The pilot followed in, his outfit
+        earns: [turn-on-auto-pilot]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Wait near the bottom of the stairs. When the pilot walks into the [[area/guard-room]], follow him in, knock him out, hide him in the closet and put on his [[disguise/helicopter-pilot]] outfit; the Director's outfit stays here."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-277, hokkaido-peacock]
+      - id: laurent
+        at: object/pill-stash
+        quicksave: true
+        do: Laurent led to his pills, his outfit
+        earns: [mission-story-malpractice]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Go up to the [[area/helipad]] and wait for [[npc/nicholas-laurent]]. When he talks to you, lead him down to the [[object/pill-stash]] in the [[area/guard-room]]; when he stops at the desk, knock him out. Put on his [[disguise/chief-surgeon]] outfit and hide him."
+        note: "HITMAPS: escorting him to the pill stash completes the mission story."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-278, hokkaido-hitmaps, hokkaido-peacock]
+      - id: surgery-save
+        do: "Save to slot 1 (SURGERY)"
+        save: s3-surgery
+      - id: surgery
+        at: object/operate-as-chief-surgeon
+        do: "Branch A: the surgery, done by you"
+        earns: [not-human-error]
+        warn: [enforcer]
+        text: "Into the hospital by the research department door and on to [[area/robot-surgery-control]], keeping away from the enforcers. At the surgery console pick the right procedure (robotic arm), then the centre (inject cardiac syringe), then the left (extract blood): [[target/erich-soders]] dies. Then load slot 1."
+        note: "The console needs the [[disguise/chief-surgeon|chief surgeon]]'s outfit (HITMAPS), which has enforcers in the [[area/operating-theater]] (ludo.guide part 278)."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-278, hokkaido-hitmaps, hokkaido-peacock]
+      - id: suit-on
+        load: s3-surgery
+        at: object/deadly-fugu-fish
+        do: "Branch B: load slot 1, back into your suit"
+        warn: [unseen]
+        text: "In the [[area/guard-room]] put the Director's outfit back on and walk along the staff floor to the [[poi/kitchen-freezer]]. Put on 47's Signature Suit there."
+        note: "The Director may enter the [[area/kitchen|kitchen]] (HITMAPS door notes); the [[disguise/chief-surgeon|chief surgeon]] may not (ludo.guide part 278)."
+        sources: [hokkaido-wiki-olt, hokkaido-hitmaps, hokkaido-ludo-278]
+      - id: to-morgue
+        at: "area/security-room#1"
+        do: Spa, garage, up to the morgue security room
+        warn: [trespassing, unseen]
+        text: "Sneak up to the spa, into the [[pickup/garage|garage]], through the door on the right and up the stairs to the [[area/morgue|morgue]]'s [[area/security-room]]. Knock out the lone [[disguise/bodyguard|bodyguard]] there when no [[area/morgue|morgue]] doctor looks through the window and hide him in the closet."
+        note: "The chip opens every RFID door on the way; in the suit you are a trespasser everywhere here, so stay unseen (wiki)."
+        sources: [hokkaido-wiki-olt, hokkaido-ludo-282]
+      - id: nurse
+        at: poi/erich-soders
+        quicksave: true
+        do: Up to Soders, the nurse subdued
+        warn: [trespassing, unseen]
+        text: "In the [[area/morgue|morgue]] the door to the right of the two doctors at the body leads upstairs to [[target/erich-soders]]. Go up, sneak behind the lone nurse and knock her out; hide her."
+        sources: [hokkaido-wiki-olt]
+      - id: reveal
+        at: poi/erich-soders
+        do: Crouch at the foot of the table, reveal yourself
+        earns: [one-last-time-mr-soders]
+        warn: [unseen]
+        text: "Crouch towards [[target/erich-soders]]' legs, at the foot of the operating table, until the prompt appears, and reveal yourself as 47 to kill him."
+        note: "Game data: the level's own reveal kill pays it; it fails once the heart has been destroyed."
+        unverified: "The wiki says the prompt appears only at one very specific spot near the foot of the table and recommends watching a video; we could not watch one. Move along the foot of the table in small steps with the quick save behind you; if you are seen, load it."
+        sources: [hokkaido-wiki-olt, hokkaido-peacock]
+      - id: exit
+        at: exit/snowmobile
+        do: Back the way you came, out on a snowmobile
+        text: "Back down through the [[area/morgue|morgue]]'s [[area/security-room]], out through the [[pickup/garage|garage]] and leave on a [[exit/snowmobile]]. Mastery 20 is reached by now (124,000 XP) if every pop of Runs 1 to 3 came; if the bar is short, play [[poi/patient-zero|Patient Zero]] Run 3 before Run 4."
+        sources: [hokkaido-wiki-olt, hokkaido-peacock-mastery]
+
+  - id: run-4
+    title: "Run 4: Sniper Assassin"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: ok, cameras: "Shoot the [[area/morgue|morgue]] recorder at the first step.", clothes: "Start disguise [[disguise/surgeon]]; no other outfit needed.", weapon: "the rifle for [[target/yuki-yamazaki|Yuki]]; [[target/erich-soders]] by the stem cells", exit: "[[exit/snowmobile]]", alive: "everyone but the two targets, for good" }
-    goal: "From the operating theater as a [[disguise/surgeon|surgeon]]: the [[area/morgue|morgue]] recorder shot, the stem cells poisoned, then up the mountain to the rifle: [[target/yuki-yamazaki|Yuki]] shot on the [[poi/garden-bridge]], [[target/erich-soders]] killed by the poisoned stem cells, out on the [[exit/snowmobile]]. [[challenge/sniper-assassin]], [[challenge/expert-marksman]] and [[challenge/the-classics]]."
+    ruleset: "Sniper Assassin"
+    requires: [{ mastery: 20 }, { start: start/undercover-in-the-operating-theater }, { gear: lethal-poison, with: [consumable] }, { gear: sniper-rifle, with: [suppressed] }]
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: { is: allowed }
+      cameras: { is: forbidden, say: "Shoot the [[area/morgue|morgue]] recorder at the first step" }
+      clothes: { is: allowed }
+      weapon: "the rifle for [[target/yuki-yamazaki|Yuki]]; [[target/erich-soders]] by the stem cells"
+      exit: "[[exit/snowmobile]]"
+      alive:
+        - { who: "Everyone but the two targets" }
+        - { who: "[[target/yuki-yamazaki|Yuki]], until the bridge", until: yuki }
+        - { who: "[[target/erich-soders]], until the pump", until: pump }
+    goal: "The published sniper route from the [[start/undercover-in-the-operating-theater|operating theater]] as a [[disguise/surgeon|surgeon]]: the [[area/morgue|morgue]] recorder shot, the stem cells poisoned, up the mountain to the rifle: [[target/yuki-yamazaki|Yuki]] shot in the head on the [[poi/garden-bridge]], [[target/erich-soders]] killed by the poisoned stem cells, out on the [[exit/snowmobile]]."
     rules:
       - "Kill only the targets, and [[target/yuki-yamazaki|Yuki]] only with the rifle. Nobody may see you do anything illegal; no recording at the end (game data). Bodies may be found."
-      - "[[target/erich-soders]] may die by the stem cells: his death is the level's own event, not a kill of a listed target (game data; the written route does it, ludo.guide part 291)."
+      - "[[target/erich-soders]] may die by the stem cells: his death is the level's own event, not a kill of a listed target (game data; ludo.guide part 291)."
+      - "Play it as soon as mastery 20 is reached: the published route needs the operating theater start (19) and a lethal poison vial in a gear slot (20). Run 3 ends with 10,000 XP over level 20 if every pop came. If a pop failed and you are short of 20, play [[poi/patient-zero|Patient Zero]] Run 3 first."
       - "Camera check: the route passes the [[area/morgue|morgue]]; its recorder is shot at the first step, as the written route does."
     loadout:
       start: start/undercover-in-the-operating-theater
       suit: "Start disguise: [[disguise/surgeon]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/lethal-poison-vial, item/lockpick-mk-iii]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/mountain-path]] agency pickup"
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, item/coin]
+      smuggle: "Suppressed [[gear/sniper-rifle]] (the Sieger 300 Ghost) at the [[pickup/mountain-path]] agency pickup"
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "Exactly the written route's loadout (ludo.guide part 291) plus coins. The rifle uses only the smuggled slot."
+        - "The written route's loadout (ludo.guide part 291): a small silenced pistol, a lethal poison vial (not a syringe: it goes into the stem cells) and the suppressed rifle at the pickup. No other tool of yours is needed, so the second slot carries a coin."
     legs:
       - id: recorder
         aim: "object/destroy-evidence#1"
         do: To the morgue, shoot the recorder
-        text: "When the enforcer has passed, leave the room and go down to the [[area/morgue]]. At the door to the stairs that lead down to the staff floor, use the corner as cover and shoot the recorder in the [[area/morgue|morgue]]'s [[area/security-room]]. Go down the stairs until things settle."
+        text: "When the enforcer has passed, leave the room and go down to the [[area/morgue]]. At the door to the stairs down to the staff floor, use the corner as cover and shoot the recorder in the [[area/morgue|morgue]]'s [[area/security-room]] with your [[gear/silenced-pistol]]. Go down the stairs until things settle."
         sources: [hokkaido-ludo-291, hokkaido-ludo-280]
       - id: cells
         at: area/stem-cell-supply
-        do: Poison the stem cells, take the ruined batch
-        text: "Back up and into [[area/stem-cell-supply]] while the patrolling [[disguise/bodyguard|bodyguard]] looks away. Pour the [[item/lethal-poison-vial]] into the cells and take the ruined batch."
+        do: Poison the stem cells, take the batch
+        warn: [unseen]
+        text: "Back up and into [[area/stem-cell-supply]] while the patrolling [[disguise/bodyguard|bodyguard]] looks away; its door opens for the [[disguise/surgeon|surgeon]]. Pour your [[gear/lethal-poison]] vial into the cells and take the ruined batch."
         sources: [hokkaido-ludo-291, hokkaido-hitmaps]
       - id: rifle
         at: pickup/mountain-path
         do: Out the East Stairs, up to the rifle
-        text: "Up and out of the [[poi/east-stairs]] by its outside door and up the [[pickup/mountain-path]]. Take the [[item/sieger-300-ghost]] and find the [[poi/garden-bridge]] in the scope."
-        sources: [hokkaido-ludo-291]
+        text: "Up and out of the [[poi/east-stairs]] by its outside door and up the [[pickup/mountain-path|mountain path]]. Take the rifle and find the [[poi/garden-bridge]] in the scope."
+        sources: [hokkaido-ludo-291, hokkaido-hitmaps]
       - id: yuki
         quicksave: true
-        do: Shoot Yuki on the garden bridge
-        earns: [expert-marksman]
+        do: Shoot Yuki in the head on the garden bridge
+        earns: [expert-marksman, straight-shot]
+        towards: [versatile-assassin]
+        warn: [unseen, timed]
         text: "About six minutes into the mission [[target/yuki-yamazaki|Yuki]] meets [[npc/akira-nakamura]] in the [[area/garden]]. Shoot her in the head while she stands on the [[poi/garden-bridge]]. Drop the rifle."
-        note: "[[challenge/expert-marksman]] counts only while the game has her on the bridge (game data). The written route shoots when she and the Director start talking."
-        unverified: "Whether that conversation takes place on the bridge itself is not stated; the wiki has her reach the bridge after the talk. If she is not on the bridge when they talk, wait until she is. If the shot misses or someone sees you, load the quick save."
+        note: "[[challenge/expert-marksman]] counts only while the game has her on the bridge; a headshot on a target pays [[challenge/straight-shot]] (game data; the written route lists both). The wiki has her reach the bridge about five minutes 45 seconds in when you start from your suite."
+        unverified: "Whether the talk takes place on the bridge itself is not stated; the written route shoots when they start talking. If she is not on the bridge then, wait until she is. If the shot misses or someone sees you, load the quick save."
         sources: [hokkaido-ludo-291, hokkaido-wiki-marksman, hokkaido-peacock]
       - id: pump
         at: object/stem-cell-pump
         do: Back in, refill the stem cell pump
-        text: "Go down but stop near the end of the path. Wait for the two doctors from the research department, one of them an enforcer, to go back in. Then through the [[poi/east-stairs]] into the [[area/operating-theater]] and on to [[area/stem-cell-controls]]; when the nurse is away, refill the pump with the ruined batch. [[target/erich-soders]] dies."
-        sources: [hokkaido-ludo-291, hokkaido-hitmaps]
+        earns: [kiss-of-death]
+        warn: [enforcer, unseen]
+        text: "Go down but stop near the end of the path. Wait for the two doctors from the research department, one an enforcer, to go back in. Then through the [[poi/east-stairs]] into the [[area/operating-theater]] and on to [[area/stem-cell-controls]]; when the nurse is away, refill the pump with the ruined batch. [[target/erich-soders]] dies."
+        sources: [hokkaido-ludo-291, hokkaido-hitmaps, hokkaido-peacock]
       - id: exit
         at: exit/snowmobile
         do: Out to the snowmobiles
         earns: [sniper-assassin, the-classics]
-        text: "Back out through the [[area/operating-theater]] and the [[poi/east-stairs]] and down to the [[exit/snowmobile]]."
-        note: "[[challenge/the-classics]] pops with the third open classic ([[challenge/silent-assassin]] was already done)."
-        sources: [hokkaido-ludo-291]
+        towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17]
+        text: "Back out through the [[area/operating-theater]] and the [[poi/east-stairs]] and down to the [[exit/snowmobile]]. [[challenge/sniper-assassin]] and, with Run 1's three ratings, [[challenge/the-classics]] pop at the mission end."
+        note: "Cross-map: your eleventh [[challenge/sniper-assassin|Sniper Assassin]] if you followed the earlier guides and played [[poi/patient-zero|Patient Zero]] Run 2 first."
+        sources: [hokkaido-ludo-291, hokkaido-peacock, hokkaido-peacock-tiers]
 
-  - id: run-3
-    title: "Run 3: White Sunset, then Yuki four ways"
+  - id: run-5
+    title: "Run 5: From the morgue: beds, the Curator saved, the sakura trail"
     scope: unlocks
-    status: { kills: ok, seen: ok, bodies: "Hide each body the step names: a found body can send [[target/yuki-yamazaki|Yuki]] to the [[exit/cable-car|cable car]], and the branches need her on her normal round.", cameras: ok, clothes: ok, weapon: any, exit: "[[exit/snowmobile]] on the last branch", alive: "[[target/yuki-yamazaki|Yuki]] until each branch's kill" }
-    goal: "As the Director: the KAI mainframe brought down for the [[unlock/white-sunset]], [[target/erich-soders]] killed by the robot arms, the fugu poison, a wrench and the gas heater fixed, then [[npc/amos-dexter]]'s robe. One save, four branches: [[challenge/watch-your-back]], [[challenge/sushi-honshu-style]], [[challenge/up-in-smoke]], and last the sauna in [[npc/amos-dexter]]'s robe with the [[exit/snowmobile]] for [[challenge/ice-cold-cowboy]]."
+    ruleset: none
+    requires: [{ mastery: 20 }, { start: start/morgue }, { gear: silenced-pistol }, { gear: lockpick }]
+    status:
+      kills: { is: allowed, say: "Kill only where a step says; never harm the Curator" }
+      seen: { is: allowed, say: "Avoid it: an alarm sends Yuki to the [[exit/cable-car|cable car]]" }
+      bodies: "Hide every body while [[target/yuki-yamazaki|Yuki]] lives; a found body can send her to the [[exit/cable-car|cable car]]."
+      cameras: { is: allowed }
+      clothes: { is: allowed, say: "The robe until the bed in your suite; then any" }
+      weapon: { is: allowed }
+      exit: "[[exit/snowmobile]] on the last branch"
+      alive:
+        - { who: "[[npc/katashi-ito|The Curator]], to the end: [[challenge/guardian-angel]] fails if he dies" }
+        - { who: "[[target/yuki-yamazaki|Yuki]], until her bathroom", until: drown }
+        - { who: "[[target/erich-soders]], until each branch's shot" }
+    goal: "From the [[start/morgue]] in your robe: the four [[area/morgue|morgue]] tables, the remote and [[npc/katashi-ito|the Curator]] saved at the railing, your own bed (the [[unlock/vip-patient-suit]]) and your bathroom cabinet picked, the sakura trail with the [[area/morgue|morgue]] [[disguise/bodyguard|bodyguard]]'s outfit, the dance mat, [[target/yuki-yamazaki|Yuki]] drowned in her bathroom, five coins and the bald statue. One save, then [[target/erich-soders]] two ways: a headshot, and the heart shot through the door followed by the headshot. Out on the [[exit/snowmobile]]."
     rules:
-      - "No rating. Kill whoever is in the way and move on; hide the bodies the steps name, because a found body raises an alarm and alarms send [[target/yuki-yamazaki|Yuki]] running for the [[exit/cable-car|cable car]] (ludo.guide part 284; game data: the mission fails if she gets away)."
-      - "[[challenge/ice-cold-cowboy]]: [[target/yuki-yamazaki|Yuki]] must die while you wear the [[disguise/vip-patient-dexter]] robe, by any method; after that only the [[exit/snowmobile]] pays it (game data)."
-      - "[[challenge/watch-your-back]]: a push off the [[poi/cable-car-platform]] while you wear the [[disguise/hospital-director]] outfit (game data)."
+      - "[[challenge/kick-back-kimono]]: each of the five beds counts only while you wear the robe you started in, all in this playthrough (game data). Do the five beds before you change clothes."
+      - "[[challenge/guardian-angel]]: once he has been saved at the railing, the Curator must not die before the mission end (game data). Never use the remote on him again after the rescue: if he turns sad once more, the challenge starts over (game data)."
+      - "[[challenge/hanami-hitman]]: the [[area/sakura-sushi|restaurant]] couch, the [[area/foyer|foyer]] [[area/security-room]], the [[area/morgue|morgue]] [[area/security-room]], the [[area/changing-room]], then the [[area/sakura-sushi|restaurant]] again; each sit lasts until the light beside you turns pink (HITMAPS, wiki)."
+      - "[[challenge/a-personal-goodbye]] needs a headshot before the heart; [[challenge/i-think-he-is-dead-now]] the heart before another kill (game data). Two branches from one save."
     loadout:
-      start: start/tobias-riepers-suite
-      suit: "Mission default: [[unlock/vip-patient-suit]]"
-      pistol: item/ica19-silverballer
-      gear: [item/fiber-wire, item/lockpick-mk-iii]
+      start: start/morgue
+      suit: "Mission default: the hospital robe you start in"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "The wire kills quietly in the restrooms, the freezer and [[npc/amos-dexter]]'s room; the coins draw the chefs. The wrench comes from the [[pickup/garage|garage]] (you own none); the scissors, the [[item/kitchen-knife|kitchen knife]] and the cigarettes lie on the map."
+        - "The pistol shoots the heart through the door and [[target/erich-soders]] in the head. The [[gear/lockpick]] opens the locked cabinet in your bathroom: two coins and the [[item/emetic-rat-poison]] for [[target/yuki-yamazaki|Yuki]]'s bottle (HITMAPS; ludo.guide part 268). With the bar coin and the two on [[target/yuki-yamazaki|Yuki]]'s bed that is five; the loadout coin is a spare (no other tool of yours is needed)."
     saves:
-      - { id: s3-yuki, name: YUKI, kind: hard, captures: "In [[area/amos-dexters-room]] wearing [[npc/amos-dexter]]'s robe, the Director's outfit at your feet, [[target/erich-soders]] dead, KAI down, the gas heater on Yuki's balcony fixed, the fugu poison, the wrench and [[npc/amos-dexter]]'s cigarettes in your pocket, a chef's outfit in the [[poi/kitchen-freezer]]. [[target/yuki-yamazaki|Yuki]] alive and calm." }
+      - { id: s5-soders, name: SODERS, captures: "In the [[disguise/bodyguard]] outfit by the [[area/morgue|morgue]], [[target/yuki-yamazaki|Yuki]] dead and hidden, the Curator saved and alive, the five coins thrown, [[target/erich-soders]] alive, the pistol loaded." }
     legs:
-      - id: scissors
-        at: "item/scissors#0"
-        do: Scissors from your bathroom
-        text: "Take the [[item/scissors]] from the bathroom of [[area/47s-room]] and go up the ramp to the [[area/foyer]]."
-        sources: [hokkaido-ludo-293, hokkaido-hitmaps]
-      - id: director
-        do: Patient and Director dead in the foyer restrooms
-        text: "Bump into [[npc/akira-nakamura]] to stop him, then go into the [[poi/foyer-restrooms]], close the door and kill the lone man inside with the wire; put him in the closet of an empty stall. When the Director stands at the window east of the restrooms, open the east door, throw the scissors at the wall by the bonsai and wait by the sink. When he comes in, close the door, kill him and put him in the other closet. Take his outfit."
-        note: "The closets matter here: a found body can send [[target/yuki-yamazaki|Yuki]] to the [[exit/cable-car|cable car]]."
-        sources: [hokkaido-ludo-293, hokkaido-ludo-282, hokkaido-peacock]
-      - id: kai
-        at: object/mainframe
-        do: West Stairs up, bring down the KAI mainframe
-        earns: [nothing-but-clear-kais]
-        text: "In the [[disguise/hospital-director]] outfit take the [[poi/west-stairs]] up to the KAI mainframe. Each of its four sections has a panel; pull them in the order the four segments under KAI's eye show. A wrong panel hurts you a little and KAI reboots in a new order: read it again and repeat. Four right panels bring KAI down: [[challenge/nothing-but-clear-kais]]."
-        note: "Nobody may see you at the mainframe: it is suspicious in any outfit (HITMAPS)."
-        sources: [hokkaido-ludo-284, hokkaido-ludo-294, hokkaido-hitmaps, hokkaido-wiki-kais]
-      - id: arms
-        at: object/operation-controls
-        do: Soders killed by the robot arms
-        text: "Go out to the control panel outside the mainframe and kill [[target/erich-soders]] with the robotic arms."
-        sources: [hokkaido-ludo-284, hokkaido-hitmaps]
-      - id: chefs
-        at: object/deadly-fugu-fish
-        do: Two chefs in the freezer, fugu poison
-        text: "Down to the [[area/kitchen]] and into the [[poi/kitchen-freezer]]. Hold the door open and throw a coin into a corner when a chef is near the door; kill him with the wire when he bends for it and put him in the container. Kill the other chef the same way. Put on a chef's outfit, take the [[item/kitchen-knife]] from the counter and cut the fugu: you get the lethal poison. Put the Director's outfit back on; the chef's outfit stays on the freezer floor."
-        sources: [hokkaido-ludo-284, hokkaido-ludo-330, hokkaido-hitmaps]
-      - id: wrench
-        at: "item/wrench#0"
-        do: Wrench from the garage
-        text: "Take the [[item/wrench]] from the tool stand in the [[pickup/garage|garage]]."
-        sources: [hokkaido-ludo-330, hokkaido-hitmaps]
-      - id: heater
-        at: object/gas-heater-lamp
-        do: Fix the gas heater on Yuki's balcony
+      - id: tables
+        at: start/morgue
+        do: Lie down on the four morgue tables
+        towards: [kick-back-kimono]
+        text: "You start on a stretcher in the [[area/morgue]] in your robe. Lie down on each of the four [[area/morgue|morgue]] tables in turn."
+        unverified: "No written route describes the [[area/morgue|morgue]] part. A forum player says the [[area/morgue|morgue]] start makes it quick (Hitman Forum 19658/18); whether the [[area/morgue|morgue]] doctors react to a robe getting up and lying down again is not stated. Quick save before each table; if a doctor reacts, wait until both turn away."
+        sources: [hokkaido-forum-kimono, hokkaido-forum-kimono2, hokkaido-peacock]
+      - id: remote
+        at: item/neurochip-remote-control
         quicksave: true
-        text: "Go to [[area/yukis-room]] while she is away on her round; the Director's outfit opens it. On the balcony, when nobody looks, use the wrench on the gas heater. Leave her empty pack where it is."
-        unverified: "The written route fixes the heater while her two guards stand on the balcony and turn away (ludo.guide part 284); with her away the guards may be with her. That the heater stays harmless until she lights a new cigarette next to it is the written route's sequence, not tested here: if she dies before the save, load the quick save and do this step inside the [[challenge/up-in-smoke]] branch instead."
-        sources: [hokkaido-ludo-284, hokkaido-ludo-336, hokkaido-hitmaps]
-      - id: dexter
-        at: area/amos-dexters-room
-        do: Into Dexter's room behind him, his robe
-        text: "Wait by the door of [[area/amos-dexters-room]] and walk in right behind [[npc/amos-dexter]] before the door closes. When it has closed, kill him with the wire and put him in the closet. Take the [[item/pack-of-cigarettes]] that lies in his room and put on his robe; the Director's outfit stays on his floor."
-        note: "His room opens only for him, so his robe is what lets you back in later (ludo.guide part 336)."
-        sources: [hokkaido-ludo-284, hokkaido-ludo-336, hokkaido-hitmaps]
-      - id: yuki-save
-        do: "Save to slot 1 (YUKI)"
-        save: s3-yuki
-      - id: push
-        do: "Branch 1: as the Director, push Yuki off the platform"
-        earns: [watch-your-back]
-        text: "Put on the Director's outfit, find [[target/yuki-yamazaki|Yuki]] and talk to her. She leads you to the [[poi/cable-car-platform]]; when she turns her back, push her off."
-        sources: [hokkaido-wiki-watch, hokkaido-ludo-287, hokkaido-peacock]
-      - id: sushi-load
-        load: s3-yuki
-        at: object/plate-of-sushi
-        do: "Branch 2: load slot 1, sushi with fugu"
-        earns: [sushi-honshu-style]
-        text: "Put on the Director's outfit and go to the [[poi/kitchen-freezer]]; change into the chef's outfit. Take the stairs by the restrooms up to the sushi bar of [[area/sakura-sushi]]. Poison the sushi with the fugu, prepare it and wait. When [[target/yuki-yamazaki|Yuki]] comes by, offer it to her and walk away: she dies of it."
-        unverified: "When she comes to the sushi bar is not stated; the written route waits there (ludo.guide part 284)."
-        sources: [hokkaido-ludo-284, hokkaido-wiki-sushi, hokkaido-hitmaps]
-      - id: smoke-load
-        load: s3-yuki
-        at: area/yukis-room
-        do: "Branch 3: load slot 1, a full pack in her room"
-        earns: [up-in-smoke]
-        text: "Put on the Director's outfit, go to [[area/yukis-room]] while she is away and put [[npc/amos-dexter]]'s pack in place of her empty one. Leave and wait out of sight. She finds it, goes out on her balcony to smoke and the fixed heater blows up next to her."
-        note: "The blast may kill her two guards too; that costs nothing here."
-        sources: [hokkaido-ludo-284, hokkaido-wiki-smoke, hokkaido-hitmaps]
-      - id: cowboy-load
-        load: s3-yuki
-        at: object/sauna
-        do: "Branch 4: load slot 1, the sauna in Dexter's robe"
-        text: "Stay in [[npc/amos-dexter]]'s robe. Go through the [[area/garden]] to the [[area/maintenance-room]] by the sauna and turn up the heat. The two men inside leave; when [[target/yuki-yamazaki|Yuki]] goes in alone, block the door. She dies while you wear [[npc/amos-dexter]]'s robe."
-        unverified: "Whether the guards by the maintenance room let [[npc/amos-dexter]]'s robe pass is not documented; the suit-only route reaches it unseen in a robe (ludo.guide part 288), so keep out of sight the same way."
-        sources: [hokkaido-ludo-288, hokkaido-wiki-cowboy, hokkaido-peacock]
-      - id: cowboy-exit
+        do: The remote from the sleeping quarters
+        warn: [trespassing, unseen]
+        text: "South from the [[area/morgue]] to the [[area/medical-staff-sleeping-quarters]] and take the [[item/neurochip-remote-control]] from the lower bunk, the way Run 1 came in, backwards."
+        sources: [hokkaido-ludo-288, hokkaido-hitmaps]
+      - id: curator
+        at: area/organ-storage
+        do: Two doses, the Curator heads for the railing
+        warn: [trespassing, unseen]
+        text: "Back to the [[poi/mortuary-coolers]]. Stand behind the motorcyclist's body and use the remote on [[npc/katashi-ito|the Curator]] to make him happy; hide in the [[poi/incinerator-room]]. When he is inside [[area/organ-storage]], use the remote again to make him depressed: he heads for the [[area/garden]] to jump."
+        sources: [hokkaido-ludo-294, hokkaido-ludo-283, hokkaido-wiki-guardian]
+      - id: rescue
+        at: area/garden
+        quicksave: true
+        do: At "a fitting end", dose him happy again
+        warn: [trespassing, timed]
+        text: "Up the [[poi/east-stairs]] and out to the [[area/garden]]; wait by the bridge or the large arch. When he leans over the railing and says \"a fitting end\", make him happy with the remote: he walks away alive. If he jumps, load the quick save."
+        note: "[[challenge/guardian-angel]] now waits for the mission end. Game data: only a new sad dose starts it over, not time; the written route even knocks him out later and still gets it (ludo.guide part 294)."
+        sources: [hokkaido-ludo-283, hokkaido-ludo-294, hokkaido-wiki-guardian, hokkaido-peacock]
+      - id: bed
+        at: area/47s-room
+        do: Your own bed, still in the robe
+        earns: [kick-back-kimono]
+        text: "Through the [[area/foyer]] to [[area/47s-room]]; its door opens for your robe. Lie down on your bed: the fifth bed pays [[challenge/kick-back-kimono]] and the [[unlock/vip-patient-suit]]."
+        sources: [hokkaido-wiki-kimono, hokkaido-peacock, hokkaido-hitmaps]
+      - id: cabinet
+        at: "item/coin#1"
+        marks: ["item/emetic-rat-poison#2"]
+        do: Your bathroom cabinet picked
+        text: "Pick the cabinet in your bathroom with your [[gear/lockpick]]. Take the two [[item/coin|coins]] and the [[item/emetic-rat-poison]] from it."
+        note: "HITMAPS: the cabinet needs a lockpick, a crowbar or a blast; the written guide counts two coins in it (ludo.guide part 268)."
+        sources: [hokkaido-hitmaps, hokkaido-ludo-268]
+      - id: couch
+        at: area/sakura-sushi
+        marks: ["item/coin#2"]
+        do: "Sakura trail 1: the restaurant couch; the bar coin"
+        towards: [hanami-hitman]
+        text: "Go to [[area/sakura-sushi]] and blend in on the couch by the cherry tree enclosure until the light on the table turns pink. Take the [[item/coin]] from the plate behind the bar."
+        unverified: "HITMAPS says this first sit must be done 'as a [[disguise/patient]]'. Whether the robe counts is not stated; if no blend-in prompt appears, knock out the man in the [[poi/foyer-restrooms]] for his [[disguise/patient]] outfit (ludo.guide part 293) and try again."
+        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps, hokkaido-ludo-270]
+      - id: bodyguard
+        at: "area/security-room#1"
+        quicksave: true
+        do: The morgue bodyguard's outfit, the screwdriver
+        towards: [chameleon]
+        warn: [trespassing, unseen]
+        text: "Down the [[poi/garden-pipe]] and north into the [[area/morgue]]. In its [[area/security-room]] knock out the lone [[disguise/bodyguard|bodyguard]] when no [[area/morgue|morgue]] doctor looks through the window, hide him in the closet and put on his outfit. Take the [[item/screwdriver]] in [[pickup/morgue-storage|Morgue Storage]]."
+        note: "Do not sit down here yet: the trail wants the [[area/foyer|foyer]] room first."
+        sources: [hokkaido-ludo-282, hokkaido-ludo-283, hokkaido-ludo-279, hokkaido-hitmaps]
+      - id: foyer-sit
+        at: "object/sit-down#0"
+        do: "Sakura trail 2: the foyer security room"
+        towards: [hanami-hitman]
+        text: "As a [[disguise/bodyguard]] go to the [[area/foyer|foyer]]'s [[area/security-room]] and sit down by the bonsai until the light above it turns pink."
+        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps, hokkaido-ludo-279]
+      - id: morgue-sit
+        at: "object/sit-down#1"
+        do: "Sakura trail 3: the morgue security room"
+        towards: [hanami-hitman]
+        text: "Back to the [[area/morgue|morgue]]'s [[area/security-room]] and sit down by its bonsai until the light turns pink."
+        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps]
+      - id: changing-sit
+        at: "object/sit-down#2"
+        do: "Sakura trail 4: the staff showers"
+        towards: [hanami-hitman]
+        text: "Down to the [[area/changing-room]] by the staff showers and sit down by the bonsai; turn the camera about 45 degrees right to see the wall light turn pink. A small cherry tree now stands in [[area/sakura-sushi]]."
+        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps]
+      - id: dance-prep
+        at: object/game-console
+        quicksave: true
+        do: The dance mat sabotaged
+        towards: [chameleon]
+        warn: [enforcer]
+        text: "In the [[poi/game-room]] wait until the [[disguise/handyman|handyman]] dances. Throw something at the north door to draw out the [[disguise/resort-staff|resort staff]] member; knock him out, put on his outfit and off again, hide him in the south closet. Draw the dancer away with a thrown item, expose the mat's power wire with the screwdriver and set the console to expert mode."
+        note: "Not in the [[disguise/ninja|ninja]] outfit (ludo.guide part 285). The dancing employee is an enforcer (wiki)."
+        sources: [hokkaido-ludo-283, hokkaido-ludo-285, hokkaido-wiki-techman, hokkaido-hitmaps]
+      - id: dance
+        at: object/game-console
+        do: The handyman electrocuted, then dance alone
+        earns: [techman]
+        towards: [chameleon]
+        text: "When the [[disguise/handyman|handyman]] dances again he is electrocuted. Put on his outfit and off, drag him to the staff room, repair the wire with the screwdriver and dance alone."
+        sources: [hokkaido-ludo-283, hokkaido-wiki-techman, hokkaido-peacock]
+      - id: tree
+        at: area/sakura-sushi
+        do: "Sakura trail 5: back to the restaurant tree"
+        earns: [hanami-hitman]
+        text: "Back up to [[area/sakura-sushi]] and blend in by the sakura tree, now hung with guns: [[challenge/hanami-hitman]] and [[unlock/the-cherry-blossom-baller|the Cherry Blossom Baller]]."
+        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps, hokkaido-peacock]
+      - id: bottle
+        at: "object/water-bottle#3"
+        marks: ["item/coin#0"]
+        quicksave: true
+        do: Her two coins, rat poison into her bottle
+        warn: [unseen]
+        text: "Go to [[area/yukis-room]] while she is away; its door opens for the [[disguise/bodyguard|bodyguard]]. Take the two [[item/coin|coins]] from her bed and pour the [[item/emetic-rat-poison]] into the water bottle on her desk. Go into her bathroom and wait behind the wall."
+        note: "Bodyguards may enter her room (ludo.guide part 279; HITMAPS door note). Poisoning the bottle is suspicious unless you are a chef (HITMAPS): do it unseen."
+        sources: [hokkaido-ludo-290, hokkaido-ludo-279, hokkaido-ludo-269, hokkaido-hitmaps]
+      - id: drown
+        do: Yuki drowned at the toilet
+        earns: [hold-my-hair]
+        towards: [versatile-assassin]
+        warn: [unseen]
+        text: "She comes back, drinks and runs to the toilet. Drown her there and drag her behind the wall, out of view of the door. Leave the bathroom carefully: an enforcer stands nearby."
+        sources: [hokkaido-ludo-290, hokkaido-ludo-291]
+      - id: coins
+        at: item/lucky-coin
+        quicksave: true
+        do: Five coins in the pool, bow at the bald statue
+        earns: [fortune-favors-the-bald]
+        text: "Into the [[area/garden]] to the RFID door into the hospital where the doctor greets [[npc/jason-portman]]; the [[poi/garden-pool]] lies beside it. Throw five coins into it, one after another. Go in at that door and look right: blend in at the bald (Buddha) statue until three gold coins drop."
+        note: "Nobody needs to die, and any coin counts (Hitman Forum 27090, posts 572 and 588). The [[disguise/bodyguard|bodyguard]] outfit opens that door (HITMAPS). HITMAPS pins the reward at the marked place."
+        unverified: "The pool and the statue come from three forum players' descriptions (posts 205, 560, 597) and the HITMAPS reward pin, not from a map of the pool itself. Count your coins before you throw: two from the cabinet, the bar coin, two from her bed and your own; if one is missing, any other coin counts."
+        sources: [hokkaido-forum-bald, hokkaido-hitmaps, hokkaido-wiki-bald, hokkaido-forum-herbalist, hokkaido-peacock]
+      - id: soders-save
+        do: "Save to slot 1 (SODERS) by the morgue"
+        text: "Go back to the [[area/morgue]] in the [[disguise/bodyguard|bodyguard]]'s outfit and save."
+        save: s5-soders
+      - id: headshot
+        at: area/stem-cell-controls
+        do: "Branch 1: Soders shot in the head"
+        earns: [a-personal-goodbye]
+        warn: [noise]
+        text: "Up the stairs from the [[area/morgue|morgue]] to [[area/stem-cell-controls]]. When the nurse goes into the [[area/operating-theater]] next to [[target/erich-soders]], shoot her, then shoot [[target/erich-soders]] in the head. Then load slot 1."
+        note: "The written route does exactly this and then loads (ludo.guide part 283); the wiki's route for [[challenge/silent-ninja]] walks up to them from the [[area/morgue|morgue]] the same way. Game data: a headshot on [[target/erich-soders]] pays [[challenge/a-personal-goodbye]] only while the heart is intact."
+        unverified: "Whether the shot goes through the operating theater glass is not stated; the written route does it. If it fails, load slot 1 and shoot from the doorway of the [[area/operating-theater]]."
+        sources: [hokkaido-ludo-283, hokkaido-wiki-ninja, hokkaido-ludo-282, hokkaido-peacock]
+      - id: heart-door
+        load: s5-soders
+        at: object/donor-heart
+        do: "Branch 2: load slot 1, the heart through the door"
+        warn: [unseen]
+        text: "From the [[poi/mortuary-coolers]] shoot the heart through the door of [[area/organ-storage]] and leave before anyone comes to look. The Curator is untouched."
+        sources: [hokkaido-ludo-289]
+      - id: dead-now
+        at: area/stem-cell-controls
+        do: Then Soders shot in the head
+        earns: [i-think-he-is-dead-now]
+        warn: [noise]
+        text: "At once up to [[area/stem-cell-controls]] and, as in branch 1, shoot the nurse and then [[target/erich-soders]] in the head."
+        note: "Game data: a second kill after the heart pays [[challenge/i-think-he-is-dead-now]] (ludo.guide part 282 says the same; HITMAPS lists it for the [[disguise/chief-surgeon|chief surgeon]]'s console after the heart too)."
+        unverified: "How long he lives after the heart is destroyed is not stated; the written routes treat the heart as his death, and only ludo.guide part 282 says a second kill is still possible. If he is already dead when you get there, the challenge stays open (4,000 XP, no unlock): load slot 1 only if you want to try again faster, otherwise go on to the exit."
+        sources: [hokkaido-ludo-282, hokkaido-ludo-283, hokkaido-hitmaps, hokkaido-peacock]
+      - id: exit
         at: exit/snowmobile
         do: Through the springs to the snowmobiles
-        earns: [ice-cold-cowboy]
-        text: "Go into the [[area/onsen-hot-spring]] and down to the [[exit/snowmobile]]. Leave on it."
-        note: "After her death only the [[exit/snowmobile|snowmobile]] exit counts; changing clothes on the way does not matter (game data)."
+        earns: [guardian-angel]
+        text: "Out through the [[area/onsen-hot-spring]] down to the [[exit/snowmobile]]. The mission end pays [[challenge/guardian-angel]]."
         sources: [hokkaido-ludo-291, hokkaido-peacock]
 
-  - id: run-4
-    title: "Run 4: Silent Ninja"
+  - id: run-6
+    title: "Run 6: Silent Ninja"
     scope: all
-    status: { kills: "no", seen: "no", bodies: "no", cameras: "Keep out of camera view; if a camera sees you, shoot the [[area/morgue|morgue]] recorder before you leave.", clothes: "[[disguise/ninja]] from start to exit; any change fails it", weapon: "the heart shot through the door for [[target/erich-soders]], the sauna for [[target/yuki-yamazaki|Yuki]]", exit: "[[exit/hiking-route]]", alive: "everyone but the two targets, for good" }
-    goal: "From the mountain in the [[disguise/ninja|ninja]] outfit: down the clearing, the heart shot through the door of [[area/organ-storage]], then the sauna for [[target/yuki-yamazaki|Yuki]], and back up the mountain: [[challenge/silent-ninja]]."
+    requires: [{ mastery: 20 }, { start: start/infiltrating-along-the-mountain-path }, { gear: key-hacker }, { gear: silenced-pistol }, { item: item/shuriken }]
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: { is: forbidden }
+      cameras: { is: forbidden, say: "Shoot the camera below the [[pickup/mountain-path|mountain path]] first; if a camera still records you, destroy the [[area/morgue|morgue]] recorder before you leave" }
+      clothes: "[[disguise/ninja]] from start to exit; any change fails it"
+      weapon: "the heart shot through the door for [[target/erich-soders]]; a shuriken or the sauna for [[target/yuki-yamazaki|Yuki]]"
+      exit: "[[exit/hiking-route]]"
+      alive:
+        - { who: "Everyone but the two targets" }
+        - { who: "[[target/yuki-yamazaki|Yuki]], until each branch's kill" }
+    goal: "From the mountain in the [[disguise/ninja|ninja]] outfit: the camera below the path shot, the roof climb by the [[poi/east-stairs]], the heart shot through the door of [[area/organ-storage]], then [[target/yuki-yamazaki|Yuki]] at the sauna: once by shuriken, then, after a load, in the heat; back up the mountain."
     rules:
-      - "Only the [[start/infiltrating-along-the-mountain-path]] start counts; never change clothes; kill only the targets; no body may be found; nobody may spot you; no recording at the end (game data)."
-      - "Camera check: no written route shoots a camera here. HITMAPS has a camera by the [[area/maintenance-room]]; keep out of its view. If a camera still records you, the [[area/morgue|morgue]] recorder is the evidence point nearest the route."
+      - "[[challenge/silent-ninja]]: only the [[start/infiltrating-along-the-mountain-path]] start counts; never change clothes; kill only the targets; no body may be found; nobody may spot you; no recording at the end (game data)."
+      - "[[challenge/cut-throat]]: a target killed by a shuriken while you wear the [[disguise/ninja|ninja]] outfit, never spotted (game data). It pops on the kill, so its branch comes first and the sauna branch that exits comes last."
+      - "Camera check: the wiki's route shoots the camera in the corner below the [[pickup/mountain-path|mountain path]] first (marked at the first step); if a camera records you anyway, it erases the evidence in the [[area/morgue|morgue]]'s [[area/security-room]], whose lone guard is easy to surprise."
+    ruleset: "Silent Assassin"
     loadout:
       start: start/infiltrating-along-the-mountain-path
       suit: "Start disguise: [[disguise/ninja]]"
-      pistol: item/ica19-silverballer
-      gear: [item/disposable-scrambler, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [gear/key-hacker, item/shuriken]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "Exactly the written route's loadout (ludo.guide part 289) plus coins. The [[item/katana]] lies at the start."
+        - "The written route's loadout (ludo.guide part 289): a silenced pistol and the [[item/disposable-scrambler]]; the [[item/shuriken]] (Hokkaido mastery 2) takes the second slot for [[challenge/cut-throat]]. The [[item/katana]] lies at the start."
+    saves:
+      - { id: s6-yuki, name: SAUNA, captures: "In the [[area/maintenance-room]] by the sauna in the [[disguise/ninja|ninja]] outfit, unseen; the path camera shot, [[target/erich-soders]] dead by the heart, the roof climbed, the sauna turned up and its two men gone, the door jammed open with the katana; [[target/yuki-yamazaki|Yuki]] alive on her way." }
     legs:
       - id: start
         at: "item/katana#1"
-        do: Katana, down to the clearing
-        text: "Take the [[item/katana]], holster it and follow the dirt path down to the clearing and the outside door of the [[poi/east-stairs]]."
-        sources: [hokkaido-ludo-289, hokkaido-hitmaps]
+        aim: "object/camera#8"
+        do: Katana, shoot the camera below
+        warn: [unseen]
+        text: "Take the [[item/katana]] and holster it. Shoot the camera in the corner below the path (marked) with your [[gear/silenced-pistol]] before it sees you, then follow the dirt path down to the clearing and the outside door of the [[poi/east-stairs]]."
+        note: "The wiki's walkthrough of [[challenge/silent-ninja]] shoots this camera first; the written route does not mention it (ludo.guide part 289)."
+        sources: [hokkaido-wiki-ninja, hokkaido-ludo-289, hokkaido-hitmaps]
+      - id: roof
+        do: The beam to the roof and back
+        earns: [impossible-heights]
+        warn: [unseen]
+        text: "Right of the [[poi/east-stairs]] door climb the beam (only there in the [[disguise/ninja|ninja]] outfit, not shown by Instinct) up to the roof, and come straight back down."
+        sources: [hokkaido-ludo-289, hokkaido-peacock]
       - id: door
         do: Scrambler on the door, to the coolers
-        text: "Use the [[item/disposable-scrambler]] on the door and sneak to the [[poi/mortuary-coolers]]."
+        warn: [unseen]
+        text: "Use the [[gear/key-hacker]] on the door and sneak to the [[poi/mortuary-coolers]]."
         sources: [hokkaido-ludo-289]
       - id: heart
         at: object/donor-heart
         do: Shoot the heart through the door
+        warn: [unseen]
         text: "At the door of [[area/organ-storage]] shoot the heart through the door. Hide in the [[poi/incinerator-room]] while a [[area/morgue|morgue]] doctor comes to look; [[target/erich-soders]] dies."
         sources: [hokkaido-ludo-289, hokkaido-hitmaps]
       - id: up
-        do: Up the East Stairs, past the bodyguards
         quicksave: true
-        text: "When the doctor has gone back, up the [[poi/east-stairs]] to the ground floor and wait left of the door. Find the two bodyguards with Instinct; when the patrolling one is far west and the other in the restrooms or the waiting area, go out to the [[area/maintenance-room]] by the sauna, keeping clear of the [[disguise/handyman|handyman]] in the [[area/garden]]."
+        do: Up the East Stairs, past the bodyguards
+        warn: [unseen]
+        text: "When the doctor has gone back, up the [[poi/east-stairs]] to the ground floor and wait left of the door. When the patrolling [[disguise/bodyguard|bodyguard]] is far west and the other in the restrooms or the waiting area, go out to the [[area/maintenance-room]] by the sauna, clear of the [[disguise/handyman|handyman]] in the [[area/garden]]."
         sources: [hokkaido-ludo-289]
-      - id: sauna
+      - id: jam
         at: object/sauna
-        do: Heat up, jam the door, block Yuki in
-        text: "Turn up the sauna at the controls; the two men leave. Open the maintenance room door and lay the katana in the doorway to keep it open. Crouch by the container. When [[target/yuki-yamazaki|Yuki]] goes into the sauna and her [[disguise/bodyguard|bodyguard]] leaves, block the sauna door. Take the katana back so the door closes."
+        do: Heat up, jam the door with the katana
+        warn: [unseen]
+        text: "Turn up the sauna at the controls; the two men leave. Open the maintenance room door and lay the katana in the doorway to keep it open. Crouch by the container."
+        sources: [hokkaido-ludo-289, hokkaido-wiki-ninja]
+      - id: sauna-save
+        do: "Save to slot 1 (SAUNA)"
+        save: s6-yuki
+      - id: shuriken
+        do: "Branch 1: a shuriken into Yuki"
+        earns: [cut-throat]
+        warn: [unseen]
+        text: "When [[target/yuki-yamazaki|Yuki]] has gone into the sauna and her [[disguise/bodyguard|bodyguard]] has left, open the sauna door and kill her with the [[item/shuriken]]; close the door. Then load slot 1."
+        note: "Game data: the kill pays at once. Whatever happens next, load slot 1 for the rated branch."
+        unverified: "No source describes this kill; the place is the one where the written [[challenge/silent-ninja]] route finds her alone (ludo.guide part 289). If someone sees it, it does not matter: load slot 1 anyway."
+        sources: [hokkaido-ludo-289, hokkaido-peacock]
+      - id: block
+        load: s6-yuki
+        do: "Branch 2: load slot 1, block Yuki in the sauna"
+        text: "When [[target/yuki-yamazaki|Yuki]] goes into the sauna and her [[disguise/bodyguard|bodyguard]] leaves, block the sauna door. Take the katana back so the maintenance room door closes."
         sources: [hokkaido-ludo-289]
       - id: exit
         at: exit/hiking-route
         do: Back up the mountain
         earns: [silent-ninja]
         text: "Carefully back to the [[poi/east-stairs]] and hide underneath; when the outside guards have walked from the north to the south end of the clearing, run north up the dirt path to the [[exit/hiking-route]]."
-        sources: [hokkaido-ludo-289]
+        sources: [hokkaido-ludo-289, hokkaido-peacock]
 
-  - id: run-5
-    title: "Run 5: Final sweep"
-    scope: unlocks
-    status: { kills: ok, seen: ok, bodies: "Hide every body while [[target/yuki-yamazaki|Yuki]] lives (a found body can send her to the [[exit/cable-car|cable car]]); never harm [[npc/katashi-ito|the Curator]].", cameras: ok, clothes: "the robe until the bed in your suite; then any", weapon: any, exit: "[[exit/snowmobile]]", alive: "[[npc/katashi-ito|the Curator]] to the end ([[challenge/guardian-angel]] fails if he dies); [[target/yuki-yamazaki|Yuki]] until the sauna" }
-    goal: "From the [[start/morgue]] in your robe: the four [[area/morgue|morgue]] tables, five coins in the [[poi/garden-pool]], the remote and the Curator saved at the railing, your own bed (the [[unlock/vip-patient-suit]] and the [[item/lucky-coin]]); then a [[disguise/bodyguard]]'s outfit for the sakura trail ([[unlock/the-cherry-blossom-baller]]), the heart, the dance mat, the spa's meditation circle and Yuki in the sauna; out on the [[exit/snowmobile]]."
+  - id: run-7
+    title: "Run 7: Final sweep"
+    scope: all
+    ruleset: none
+    requires: [{ mastery: 20 }, { start: start/undercover-in-the-operating-theater }, { gear: fiber-wire }, { gear: emetic-poison, with: [consumable] }, { gear: key-hacker }]
+    status:
+      kills: { is: allowed, say: "Knock out; only the targets die" }
+      seen: { is: allowed, say: "Avoid it: an alarm sends Yuki to the [[exit/cable-car|cable car]]" }
+      bodies: "Hide every body in a closet or container."
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: { is: allowed }
+      exit: "[[exit/cable-car]] on the last branch"
+      alive:
+        - { who: "[[target/yuki-yamazaki|Yuki]], until the wire", until: wire }
+        - { who: "[[target/erich-soders]], until each branch's end" }
+        - { who: "[[npc/nicholas-laurent]]: never harm him; branch 1 needs him" }
+    goal: "From the operating theater as a [[disguise/surgeon]]: the screwdriver, the last two outfits for [[challenge/chameleon]], [[target/yuki-yamazaki|Yuki]] garrotted in her bathroom with her kill list in your pocket, the areas you have not seen yet, the kill list loaded into the surgery computer, the pilot knocked out. One save, then [[target/erich-soders]] two ways: [[npc/nicholas-laurent]] led to his pills kills him himself, and electrocuted. Out by the [[exit/cable-car]]."
     rules:
-      - "[[challenge/kick-back-kimono]]: each of the five beds counts only while you wear the robe you started in, all in this playthrough (game data). Do the five beds before you change clothes."
-      - "[[challenge/guardian-angel]]: once he has been saved at the railing, the Curator must not die before the mission end (game data). So [[target/erich-soders]] dies by the heart shot through the door, not by the Curator. Never use the remote on him again after the rescue: if he turns sad once more, the challenge starts over (game data)."
-      - "[[challenge/hanami-hitman]]: the order is the [[area/sakura-sushi|restaurant]] couch, the [[area/foyer|foyer]] [[area/security-room]], the [[area/morgue|morgue]] [[area/security-room]], the [[area/changing-room]], then the [[area/sakura-sushi|restaurant]] again; each sit lasts until the light beside you turns pink (HITMAPS, wiki)."
+      - "[[challenge/not-malpractice]]: the kill list loaded into the computer in [[area/robot-surgery-control]], then [[npc/nicholas-laurent]] led to the pill stash by the [[disguise/helicopter-pilot|helicopter pilot]]: he kills [[target/erich-soders]] himself (wiki). [[challenge/flatlined]] needs the electrocution. Both fail if the heart goes first (game data). Two branches from one save, the electrocution last."
     loadout:
-      start: start/morgue
-      suit: "Mission default: [[unlock/vip-patient-suit]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii, item/classic-coin]
-      smuggle: "[[item/electronic-key-hacker]] in the [[pickup/restaurant-restroom]] stash"
+      start: start/undercover-in-the-operating-theater
+      suit: "Start disguise: [[disguise/surgeon]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/fiber-wire, gear/emetic-poison]
+      smuggle: "The Disposable Scrambler ([[gear/key-hacker]]) in the [[pickup/operating-theater-restroom]] stash"
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "Two coin slots for the five coins of [[challenge/fortune-favors-the-bald]]: any coin counts, and a forum player brings two sets of coins for it (Hitman Forum 27090, posts 560 and 588). The key hacker opens the RFID door from the [[area/garden]] into the hospital for the statue, as that player does in the robe. The wrench and the screwdriver come from the map."
+        - "The wire for [[target/yuki-yamazaki|Yuki]] ([[challenge/piano-man]]), the emetic vial for her bottle (ludo.guide part 290). The scrambler waits in the stash next to the start in case the [[area/robot-surgery-control|Robot Surgery Control]] door stays shut for the [[disguise/surgeon|surgeon]]. The screwdriver lies in [[pickup/morgue-storage|Morgue Storage]], the crowbar in the [[area/guard-room]]."
     saves:
-      - { id: s5-saved, name: SAVED, kind: checkpoint, captures: "In the [[area/garden]] in your robe, the Curator saved at the railing and walking away, five coins in the pool and the bald statue done, the remote in your pocket." }
+      - { id: s7-soders, name: SURGERY, captures: "In the [[disguise/helicopter-pilot]] outfit in the [[area/guard-room]] under the [[area/helipad|helipad]], your [[disguise/surgeon]] outfit lying there; the kill list loaded into the surgery computer, the screwdriver in your pocket, the sleeping guard and the pilot knocked out and hidden; [[target/yuki-yamazaki|Yuki]] dead and hidden, [[target/erich-soders]] and [[npc/nicholas-laurent]] alive." }
     legs:
-      - id: tables
-        at: start/morgue
-        do: Lie down on the four morgue tables
-        text: "You start on a stretcher in the [[area/morgue]] in your robe. Lie down on each of the four [[area/morgue|morgue]] tables in turn (the interaction on each table)."
-        unverified: "No written route describes the [[area/morgue|morgue]] part. A forum player says the [[area/morgue|morgue]] start makes it quick (Hitman Forum 19658/18); whether the [[area/morgue|morgue]] doctors react to someone in a robe getting up and lying down again is not stated. Quick save before each table; if a doctor reacts, wait until both turn away."
-        sources: [hokkaido-forum-kimono, hokkaido-forum-kimono2, hokkaido-peacock]
-      - id: up-garden
+      - id: screwdriver
+        at: "item/screwdriver#0"
+        do: Down to the morgue, the screwdriver
+        text: "When the enforcer has passed, leave the room and go down to the [[area/morgue]]. Take the [[item/screwdriver]] in [[pickup/morgue-storage|Morgue Storage]]."
+        sources: [hokkaido-ludo-289, hokkaido-ludo-291, hokkaido-hitmaps]
+      - id: morgue-doctor
         quicksave: true
-        at: area/garden
-        do: Up the East Stairs to the garden
-        text: "Through the [[poi/incinerator-room]] to the [[poi/east-stairs]], up to the ground floor and out to the [[area/garden]], keeping out of sight in the hospital as in Run 1."
-        unverified: "The robe is trespassing in the [[area/morgue|morgue]] and the hospital; Run 1 does this way in the other direction (ludo.guide part 288)."
-        sources: [hokkaido-ludo-288]
-      - id: stash
-        at: pickup/restaurant-restroom
-        do: The key hacker from the restaurant restroom stash
-        text: "Into [[area/sakura-sushi]] and its restroom: take the [[item/electronic-key-hacker]] from the stash."
-        sources: [hokkaido-forum-bald, hokkaido-hitmaps]
-      - id: coins
-        at: item/lucky-coin
-        do: Five coins in the pool, bow at the bald statue
-        earns: [fortune-favors-the-bald]
-        quicksave: true
-        text: "Back into the [[area/garden]] to the door where the doctor comes out to greet [[npc/jason-portman]]: the RFID door into the hospital. The water of the [[poi/garden-pool]] lies right beside it (coming out of that door, it is on your left). Throw five coins into it, one after another. Open the door with the [[item/electronic-key-hacker]], go in and look right: blend in at the bald (Buddha) statue. After about three seconds three gold coins drop: [[challenge/fortune-favors-the-bald]] and the [[item/lucky-coin]]."
-        note: "Nobody needs to die for it, and any coin counts (Hitman Forum 27090, posts 572 and 588). The robe is trespassing inside the hospital: go in when nobody in the hallway faces the door, and leave the same way at once."
-        unverified: "The place comes from three forum players' descriptions (posts 205, 560, 597), not from a map: one of them did it as a guard, one in the robe with a key hacker. If the door does not open for the hacker, the [[disguise/bodyguard]] outfit later in this run opens the hospital (ludo.guide part 337); do this step then instead."
-        sources: [hokkaido-forum-bald, hokkaido-hitmaps, hokkaido-wiki-bald, hokkaido-forum-herbalist]
-      - id: pipe
-        at: item/neurochip-remote-control
-        do: Down the garden pipe for the remote
-        text: "As in Run 1: the [[poi/garden-pipe]], the ledge, the window, the [[item/neurochip-remote-control]] from the lower bunk in the [[area/medical-staff-sleeping-quarters]]."
-        sources: [hokkaido-ludo-288]
-      - id: curator
-        at: area/organ-storage
-        do: Two doses, the Curator heads for the railing
-        text: "North into the [[area/morgue]] and on to the [[poi/mortuary-coolers]] as in Run 1. Stand behind the motorcyclist's body and use the remote on [[npc/katashi-ito|the Curator]] to make him happy; hide in the [[poi/incinerator-room]]. He goes into [[area/organ-storage]] and the guards leave. When he is inside, use the remote again to make him depressed: he heads for the [[area/garden]] to jump."
-        sources: [hokkaido-ludo-294, hokkaido-ludo-283, hokkaido-wiki-guardian]
-      - id: rescue
-        at: area/garden
-        do: At "a fitting end", dose him happy again
-        text: "Go up to the [[area/garden]] the same way and wait by the bridge or the large arch. When he leans over the railing and says \"a fitting end\", make him happy with the remote: he walks away alive. [[challenge/guardian-angel]] is now waiting for the mission end."
-        unverified: "Game data resets [[challenge/guardian-angel]] if the Curator turns sad again after the rescue (state Curator_Sad); whether the dose wears off over the long rest of this run is not documented. If he walks back to the railing, wait there and dose him happy again at 'a fitting end' (the state starts over and pays at the mission end); if he already jumped, load [[save/s5-saved]]."
-        sources: [hokkaido-ludo-283, hokkaido-ludo-294, hokkaido-wiki-guardian, hokkaido-peacock]
-      - id: saved-save
-        do: "Save to slot 1 (SAVED)"
-        save: s5-saved
-      - id: bed
-        at: area/47s-room
-        do: Your own bed, still in the robe
-        earns: [kick-back-kimono]
-        text: "Back through the [[area/foyer]] to [[area/47s-room]] and lie down on your bed: the fifth bed pays [[challenge/kick-back-kimono]] and the [[unlock/vip-patient-suit]]."
-        sources: [hokkaido-wiki-kimono, hokkaido-peacock]
-      - id: couch
-        at: area/sakura-sushi
-        do: "Sakura trail 1: blend in on the restaurant couch"
-        text: "Go to [[area/sakura-sushi]] and blend in on the couch by the cherry tree enclosure until the light on the table turns pink."
-        unverified: "HITMAPS says this first sit must be done 'as a [[disguise/patient]]'. Whether the robe counts is not stated; if no blend-in prompt appears, take the [[disguise/patient]] outfit that lies by the [[area/foyer|foyer]] (HITMAPS) and try again."
-        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps]
+        do: A morgue doctor drawn to the fusebox
+        towards: [chameleon]
+        warn: [enforcer, unseen]
+        text: "In the stairwell up to [[area/stem-cell-controls]] switch off the fusebox. Knock out the [[area/morgue|morgue]] doctor who comes to look, put on his outfit and at once the [[disguise/surgeon|surgeon]]'s again; hide him in a closet."
+        note: "Two of the four [[area/morgue|morgue]] doctors are enforcers on Professional (ludo.guide part 280)."
+        unverified: "HITMAPS pins one fusebox, on the staff floor; the stairwell fusebox of the written routes (ludo.guide parts 276, 282) has no pin, so none is marked. Look for it on the wall of the stairs."
+        sources: [hokkaido-ludo-276, hokkaido-ludo-282, hokkaido-ludo-280]
       - id: bodyguard
         at: "area/security-room#1"
-        do: The morgue Bodyguard's outfit, the screwdriver
-        text: "Back down the [[poi/garden-pipe]] and into the [[area/morgue|morgue]] as before. In the [[area/morgue|morgue]]'s [[area/security-room]] shoot the lone [[disguise/bodyguard|bodyguard]] in the head with the [[item/krugermeier-2-2]] when no [[area/morgue|morgue]] doctor looks through the window, put him in the closet and take his outfit. Take a [[item/screwdriver]] from the [[area/morgue|morgue]] area on the way out."
-        note: "Do not sit down here yet: the trail wants the [[area/foyer|foyer]] room first. The [[area/morgue|morgue]] doctors and the two [[area/morgue|morgue]] bodyguards see through the [[disguise/bodyguard]] outfit (ludo.guide part 337): keep out of their sight in the [[area/morgue|morgue]]."
-        sources: [hokkaido-ludo-282, hokkaido-ludo-283, hokkaido-ludo-337, hokkaido-hitmaps]
-      - id: heart
-        at: object/donor-heart
-        do: Shoot the heart through the door
-        text: "From the [[poi/mortuary-coolers]] shoot [[target/erich-soders]]' heart through the door of [[area/organ-storage]] and leave before anyone comes to look. [[target/erich-soders]] dies; the Curator is untouched."
-        sources: [hokkaido-ludo-289]
-      - id: foyer-sit
-        at: "object/sit-down#0"
-        do: "Sakura trail 2: the foyer security room"
-        text: "As a [[disguise/bodyguard]] go to the [[area/foyer|foyer]]'s [[area/security-room]] and sit down by the bonsai until the light above it turns pink."
-        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps, hokkaido-ludo-337]
-      - id: morgue-sit
-        at: "object/sit-down#1"
-        do: "Sakura trail 3: the morgue security room"
-        text: "Back to the [[area/morgue|morgue]]'s [[area/security-room]] and sit down by its bonsai until the light turns pink."
-        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps]
-      - id: changing-sit
-        at: "object/sit-down#2"
-        do: "Sakura trail 4: the staff showers"
-        text: "Down to the [[area/changing-room]] by the staff showers and sit down by the bonsai; turn the camera about 45 degrees right to see the wall light turn pink. A small cherry tree now stands in [[area/sakura-sushi]]."
-        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps]
-      - id: dance
-        at: object/game-console
-        do: The dance mat
-        earns: [techman]
-        text: "In the [[poi/game-room]] wait until the [[disguise/handyman|handyman]] dances. Throw something towards the north door to draw the staff member out, shoot him and put him in the south closet; draw the dancing [[disguise/handyman|handyman]] away with a thrown object, expose the wire of the mat's power supply with the screwdriver and set the console to expert mode. When the [[disguise/handyman|handyman]] dances again he is electrocuted. Hide him in the staff room, repair the power supply with the screwdriver and dance alone: [[challenge/techman]]."
-        note: "Not in the [[disguise/ninja|ninja]] outfit (ludo.guide part 285); the dancing employee is an enforcer (wiki): stay out of his sight while you work on the power supply."
-        sources: [hokkaido-ludo-283, hokkaido-ludo-285, hokkaido-wiki-techman, hokkaido-hitmaps]
-      - id: tree
-        at: area/sakura-sushi
-        do: "Sakura trail 5: back to the restaurant tree"
-        earns: [hanami-hitman]
-        text: "Back up to [[area/sakura-sushi]] and blend in by the sakura tree, now hung with guns: [[challenge/hanami-hitman]] and [[unlock/the-cherry-blossom-baller]]."
-        sources: [hokkaido-wiki-hanami, hokkaido-hitmaps]
-      - id: wrench
-        at: "item/wrench#0"
-        do: Wrench from the garage, to the spa controls
-        text: "Take the [[item/wrench]] from the [[pickup/garage|garage]] and go up to the [[area/maintenance-room]] by the sauna."
-        sources: [hokkaido-ludo-330, hokkaido-wiki-sauna]
-      - id: namaste
+        do: The morgue bodyguard's outfit
+        warn: [unseen]
+        text: "Into the [[area/morgue|morgue]]'s [[area/security-room]] when no doctor looks through the window: knock out the lone [[disguise/bodyguard|bodyguard]], hide him in the closet and put on his outfit."
+        sources: [hokkaido-ludo-282, hokkaido-ludo-279]
+      - id: drive
+        at: intel/erich-soders-kill-list
+        marks: ["object/water-bottle#3"]
+        do: In Yuki's room, the kill list and her bottle
+        warn: [unseen]
+        text: "Go to [[area/yukis-room]] while she is away; its door opens for the [[disguise/bodyguard|bodyguard]]. Take her flash drive with [[target/erich-soders]]' kill list from her laptop and pour your [[gear/emetic-poison]] into the water bottle on her desk. Wait behind the wall in her bathroom."
+        note: "The wiki: the kill list is taken from her laptop and loaded into the computer in Robot Controls."
+        sources: [hokkaido-wiki-notmal, hokkaido-wiki-soders, hokkaido-ludo-290, hokkaido-hitmaps]
+      - id: wire
         quicksave: true
-        at: object/spa-water-supply
-        do: Cold water off, sauna up, fire alarm
-        earns: [namaste]
-        text: "Turn off the cold water to the springs with the wrench, turn up the sauna, then set off the fire alarm and hide in the container. When the alarm has ended, the people moved to the central spa sit down in a meditation circle: [[challenge/namaste]]."
-        note: "The cold water valve is suspicious in any outfit but the [[disguise/handyman]]'s (HITMAPS): use it when nobody looks."
-        sources: [hokkaido-wiki-namaste, hokkaido-ludo-287, hokkaido-hitmaps]
-      - id: yuki
-        at: object/sauna
-        do: Yuki in the sauna, block the door
-        text: "Wait in the maintenance room. When [[target/yuki-yamazaki|Yuki]] goes into the empty sauna, block the door."
-        unverified: "After the fire alarm her round may have changed; if she does not come, kill her any way that keeps the alarm quiet."
-        sources: [hokkaido-ludo-288]
+        do: Yuki garrotted at the toilet
+        earns: [piano-man, versatile-assassin]
+        warn: [unseen]
+        text: "When she has drunk and is at the toilet, garrotte her with the [[gear/fiber-wire]] and drag her behind the wall, out of view of the door. Leave carefully: an enforcer stands nearby."
+        note: "[[challenge/versatile-assassin]] pops with its fifth part: the accident (Run 1), poison (Run 2), headshot (Run 4) and drowning (Run 5) are done by now."
+        sources: [hokkaido-ludo-290, hokkaido-peacock]
+      - id: doctor
+        do: A doctor drawn to the Intensive Care sink
+        earns: [chameleon]
+        warn: [unseen]
+        text: "Back into the [[disguise/surgeon|surgeon]]'s outfit in the [[area/morgue|morgue]] security room. In the hospital go into Intensive Care, turn on the sink in the corner and step into the supervision room; knock out the doctor who comes to turn it off, put on his outfit and the [[disguise/surgeon|surgeon]]'s again, hide him."
+        note: "With the doctor's and the [[area/morgue|morgue]] doctor's outfits all 16 of the game's list are worn. If [[challenge/chameleon]] does not pop, its counter on the challenge screen shows what is missing."
+        sources: [hokkaido-ludo-276, hokkaido-ludo-277, hokkaido-peacock]
+      - id: areas
+        marks: ["area/47s-room", "area/amos-dexters-room", "area/cable-line", "area/changing-room", "area/defibrillator-power", "area/directors-office", "area/foyer", "area/gama-hospital#0", "area/gama-hospital#1", "area/garden", "area/guard-room", "area/guest-room", "area/helipad", "area/kitchen", "area/laundry-room", "area/loading-bay", "area/maintenance-room", "area/medical-staff-sleeping-quarters", "area/morgue", "area/onsen-hot-spring", "area/operating-theater", "area/organ-storage", "area/rehabilitation-supervisor", "area/robot-surgery-control", "area/sakura-sushi", "area/security-room#0", "area/security-room#1", "area/staff-area", "area/stem-cell-controls", "area/stem-cell-supply", "area/walkway", "area/yoga-platform", "area/yukis-room"]
+        do: Every area you have not seen yet
+        earns: [discover-hokkaido]
+        text: "Open the map in the pause menu and walk into each area it still shows as unexplored; all 31 are marked. The [[disguise/surgeon|surgeon]]'s outfit opens most of the hospital, the [[disguise/bodyguard|bodyguard]]'s the rest outside; the guest suites open for a doctor's outfit (HITMAPS door notes)."
+        note: "Game data: 31 areas, counted across all your playthroughs (ludo.guide part 285)."
+        sources: [hokkaido-ludo-285, hokkaido-hitmaps, hokkaido-peacock]
+      - id: load-drive
+        at: object/erich-soders-kill-list
+        quicksave: true
+        do: The kill list into the surgery computer
+        warn: [unseen]
+        text: "In the [[disguise/surgeon|surgeon]]'s outfit go to [[area/robot-surgery-control]] through the surgery control room next to the [[area/helipad|helipad]] doorway, and load the kill list into the computer when nobody looks."
+        note: "HITMAPS: loading it is a suspicious action, and the [[disguise/chief-surgeon|chief surgeon]] reading it leads to [[challenge/not-malpractice]]."
+        unverified: "HITMAPS says the door of this room opens only for the [[disguise/chief-surgeon|chief surgeon]]; the wiki has a [[disguise/surgeon|surgeon]] walk in. If it stays shut, take the scrambler from the [[pickup/operating-theater-restroom]] stash and use it on the door. If that fails too, only [[npc/nicholas-laurent]]'s own outfit opens it, which gives up branch 1: play branch 2 alone."
+        sources: [hokkaido-wiki-notmal, hokkaido-hitmaps]
+      - id: pilot
+        at: "item/crowbar#0"
+        do: The sleeping guard and the pilot knocked out
+        warn: [unseen]
+        text: "Out to the [[area/guard-room]] under the [[area/helipad]]. Take the [[item/crowbar]] and throw it at the sleeping guard; hide him in the closet. When the pilot walks in, follow him, knock him out, put on his [[disguise/helicopter-pilot]] outfit and hide him; the [[disguise/surgeon|surgeon]]'s outfit stays here."
+        note: "As in Run 3 (ludo.guide parts 287, 277). The wiki: the pilot can be subdued here without disturbing the guard."
+        sources: [hokkaido-ludo-287, hokkaido-ludo-277, hokkaido-wiki-notmal, hokkaido-hitmaps]
+      - id: surgery-save
+        do: "Save to slot 1 (SURGERY)"
+        save: s7-soders
+      - id: laurent
+        at: object/pill-stash
+        do: "Branch 1: as the pilot, lead Laurent to his pills"
+        earns: [not-malpractice]
+        text: "Wait on the [[area/helipad]] in the pilot's outfit. When [[npc/nicholas-laurent]] talks to you, lead him down to the [[object/pill-stash]] in the [[area/guard-room]] and leave him there: having read the kill list, he goes and kills [[target/erich-soders]] himself. Then load slot 1."
+        note: "The wiki's walkthrough of [[challenge/not-malpractice]]: kill list uploaded, then the Malpractice story as the pilot; once he is led to the stash he murders [[target/erich-soders]]. His round passes the console in [[area/robot-surgery-control]] before he walks out to the [[area/helipad|helipad]] (wiki, The Yuuma Tenacity), so he has read the list by the time he comes."
+        sources: [hokkaido-wiki-notmal, hokkaido-esc-wiki-yuuma, hokkaido-hitmaps, hokkaido-peacock]
+      - id: safety
+        load: s7-soders
+        at: object/safety-module
+        do: "Branch 2: load slot 1, the defibrillator's safety off"
+        warn: [unseen]
+        text: "Put the [[disguise/surgeon|surgeon]]'s outfit back on in the [[area/guard-room]]. Up to [[area/defibrillator-power]] on the top floor and disable the safety module on the central tower with the screwdriver."
+        sources: [hokkaido-ludo-289, hokkaido-hitmaps]
+      - id: respirator
+        at: object/respirator
+        do: The respirator off
+        warn: [unseen]
+        text: "Down to Surgery Life Support and turn off the respirator: [[target/erich-soders]] flatlines and KAI starts its resuscitation."
+        sources: [hokkaido-ludo-289, hokkaido-hitmaps]
+      - id: overcharge
+        at: object/power-supply-controls
+        do: Overcharge the defibrillator
+        earns: [flatlined]
+        warn: [timed]
+        text: "Back up to [[area/defibrillator-power]]. Wait for KAI to say \"ready\", then turn the current up to lethal at the console: [[target/erich-soders]] is electrocuted."
+        sources: [hokkaido-ludo-289, hokkaido-ludo-290, hokkaido-hitmaps, hokkaido-peacock]
       - id: exit
-        at: exit/snowmobile
-        do: Through the springs to the snowmobiles
-        earns: [guardian-angel]
-        text: "Through the [[area/onsen-hot-spring]] down to the [[exit/snowmobile]]. The mission end pays [[challenge/guardian-angel]]."
-        sources: [hokkaido-ludo-291, hokkaido-peacock]
+        at: exit/cable-car
+        do: Out by the cable car
+        text: "Down through the hospital and out to the [[exit/cable-car]]."
+        sources: [hokkaido-ludo-290]
+
+  - id: run-8
+    title: "Run 8: Cottonmouth, inside The Meiko Incarnation"
+    scope: all
+    ruleset: none
+    requires: [{ mastery: 20 }, { item: item/masamune }, { gear: key-hacker }, { gear: breaching-charge }]
+    status:
+      kills: "Only by katana, shuriken or accident, for everyone (escalation rule)."
+      seen: { is: allowed }
+      bodies: "Never put [[npc/akira-nakamura]] in a container (escalation rule)."
+      cameras: { is: allowed }
+      clothes: "[[disguise/motorcyclist-outfit]] from the moment you put it on to the exit: any change loses [[challenge/cottonmouth]]"
+      weapon: "the [[item/masamune]] for [[npc/shoudai-kurosawa]]"
+      exit: "[[exit/helicopter]]"
+      alive: [{ who: "[[npc/akira-nakamura]], until the safe" }]
+    goal: "Played as level 5 of the escalation The Meiko Incarnation (its own guide has every step): [[npc/shoudai-kurosawa]] killed with the [[item/masamune]] while you wear the [[disguise/motorcyclist-outfit]], which you then keep on until the level ends at the exit."
+    rules:
+      - "[[challenge/cottonmouth]] (game data): put on the [[disguise/motorcyclist-outfit]], kill a target with one of six katanas in it (the [[item/masamune]] is one), and change nothing until the contract ends. It is a challenge of this map, so it counts in the escalation, whose level 5 wants both targets killed in that outfit anyway (wiki)."
+      - "Play The Meiko Incarnation levels 1 to 4 first, from the escalation guide; this run is its level 5."
+    loadout:
+      start: start/tobias-riepers-suite
+      suit: "Mission default: the hospital robe you start in"
+      pistol: gear/silenced-pistol
+      gear: [gear/key-hacker, gear/breaching-charge]
+      smuggle: "The [[item/masamune]] at the [[pickup/morgue-storage]] agency pickup"
+      notes:
+        - "The loadout of the escalation guide's level 5: the scrambler for the door of the [[area/medical-staff-sleeping-quarters]], the breaching charge for the propane accident, the Masamune (Hokkaido mastery 7) at the [[pickup/morgue-storage|Morgue Storage]] pickup (mastery 16), right next to the [[poi/mortuary-coolers]]."
+    legs:
+      - id: setup
+        do: Level 5 set up as the escalation guide says
+        text: "Play level 5 of The Meiko Incarnation as its guide says, up to the step with the motorcyclist's outfit: the restroom man and [[npc/akira-nakamura]] knocked out, the flask and the charge by him, the safe key, the guards and [[npc/shoudai-kurosawa|Kurosawa]]'s colleague out of the way."
+        sources: [hokkaido-esc-wiki-meiko, hokkaido-esc-peacock]
+      - id: kill
+        at: pickup/morgue-storage
+        do: The motorcyclist's outfit, Kurosawa by the Masamune
+        warn: [hostile-area]
+        text: "Take the [[item/masamune]] from [[pickup/morgue-storage|Morgue Storage]], put on the [[disguise/motorcyclist-outfit]] in the [[poi/mortuary-coolers]] and kill [[npc/shoudai-kurosawa]] with the Masamune."
+        unverified: "No published route does this: the challenge's game data and the escalation's level 5 fit together, but nobody documents playing them as one. If you have to change clothes before the exit, [[challenge/cottonmouth]] fails while the level still counts; the challenge then stays open."
+        sources: [hokkaido-peacock, hokkaido-wiki-cottonmouth, hokkaido-esc-wiki-meiko]
+      - id: exit
+        at: exit/helicopter
+        do: The safe, the charge, out in the same outfit
+        earns: [cottonmouth]
+        warn: [hostile-area, timed]
+        text: "Still in the motorcyclist's outfit: the safe, the diamonds and the charge as the escalation guide says, then out by the [[exit/helicopter]] without changing. The level's end pays [[challenge/cottonmouth]]."
+        sources: [hokkaido-peacock, hokkaido-esc-wiki-meiko]

@@ -1,10 +1,17 @@
-# Route for "Patient Zero" (Hokkaido). Nobody has played it for this guide. Built on 2026-12-18 from the synced profile (all 18
-# challenges open; location mastery 20), the game's challenge definitions and contract file as kept by the Peacock project, the
-# Hitman wiki challenge pages, HITMAPS node notes and one written guide (ludo.guide parts 330 to 344, machine-condensed, one
-# author; parts 339 to 344 are walkthroughs).
+# Route for "Patient Zero" (Hokkaido), rewritten on 2026-12-21 as a from-zero walkthrough for a new player who arrives with the
+# inventory described at the top of the Situs Inversus guide (ICA Facility to Colorado finished at mastery 20) and has finished
+# The Vector, which unlocks this mission (game data: THEVECTOR drops ACCESS_HIT_FLU). Nobody has played it for this guide.
+# Sources: the game's challenge definitions and contract file as kept by the Peacock project, the Hitman wiki challenge pages,
+# HITMAPS node notes and one written guide (ludo.guide parts 330 to 344, machine-condensed, one author; parts 339 to 344 are
+# walkthroughs).
 # Planning notes that must not be lost:
-# - One start (Infiltrating Below The Helipad) and one agency pickup (the garage) in this mission (game data: contract file).
-#   Since patch 3.150 you may start in your own suit (wiki), which the suit-only run needs.
+# - No loadout lock here: the location of this mission (LOCATION_HOKKAIDO_FLU) has LimitedLoadout false (game data), so Run 1
+#   brings its pistol and gear at Hokkaido mastery 6. One start (Infiltrating Below The Helipad) and one agency pickup, the
+#   garage (game data: contract file; it is the Situs Inversus garage pickup, AGENCYPICKUP_HOKKAIDO_SNOWCRANE_GARAGE, which
+#   opens at Hokkaido mastery 13). Since patch 3.150 you may start in your own suit (wiki), which the suit-only run needs.
+# - Play order across Hokkaido: Situs Inversus Run 1, this Run 1 (19,000 XP; 49,000 in all, level 9), Situs Inversus Run 2,
+#   this Run 2 (9,000; 104,000, level 18), Situs Inversus Runs 3 to 7, this Run 3 (18,000), the Snow Festival, the escalations.
+#   Its challenges pay Hokkaido location mastery (game data: LocationId LOCATION_PARENT_HOKKAIDO).
 # - Run 1 is the written suit-only route (part 342): Owen shot through the head before he infects anybody, Klaus drawn by the ice
 #   machine. It pays both silent ratings, Suit Only, Containment, No Rubber and Straight Shot together.
 # - Run 2 is the written Containment set-up of part 343 with the save when Owen is called to Surgery; Inferno and Needle Work are
@@ -15,8 +22,10 @@
 #   The written route injects at 0:12, which would be too early.
 # - Part 339 names Owen where it lures a man into Robot Controls and takes the safe key and his outfit from him; the safe key and
 #   the black suit are Klaus's (HITMAPS, part 337), so the route says Klaus and keeps the step marked.
+# - Classics tiers: this mission's three ratings count (game data). With the earlier guides Run 1 is your fourteenth Silent
+#   Assassin and thirteenth Silent Assassin Suit Only, Run 2 your tenth Sniper Assassin.
 intro: >-
-  All 18 challenges of the last Patient Zero mission are open: 46,000 XP and one unlock in three runs. Run 1 is
+  Eighteen challenges, 46,000 XP and one unlock in three runs; they count for Hokkaido mastery. Run 1 is
   [[challenge/silent-assassin-suit-only]] on the published route: [[target/owen-cage|Owen]] shot through the head in
   [[poi/intensive-care]] before he infects anybody, [[target/klaus-liebleid|Klaus]] drawn to the ice machine; it also pays
   [[challenge/silent-assassin]], [[challenge/suit-only]], [[challenge/containment]], [[challenge/no-rubber]] and
@@ -25,16 +34,20 @@ intro: >-
   last both targets shot with the rifle ([[challenge/sniper-assassin]]). Run 3 is the final sweep: you catch the virus on purpose,
   spread it, lie on a [[area/morgue|morgue]] table and inject the vaccine in the last ten seconds ([[challenge/patient-47]],
   [[challenge/lucky-shot]]), collect all 16 outfits ([[challenge/chameleon]]), finish [[challenge/versatile-assassin]] and kill at
-  least 47 infected ([[challenge/you-know-the-number]]). Nothing is left out.
+  least 47 infected ([[challenge/you-know-the-number]]). Play order: Run 1 right after Situs Inversus Run 1 (Hokkaido mastery
+  6 is enough: this mission has no loadout lock), Run 2 after Situs Inversus Run 2 (it needs the [[pickup/garage]], mastery
+  13), Run 3 after Situs Inversus Run 7. Nothing is left out but the cross-map A Tie to Die For and Back to Basics.
 rules:
   - "Kill and feat challenges pop on the spot and stay earned after a load. The ratings, [[challenge/containment]], [[challenge/no-rubber]], [[challenge/patient-47]] and [[challenge/you-know-the-number]] need the mission end."
   - "Whoever gets near [[target/owen-cage|Owen]] without a [[disguise/bio-suit|bio suit]] is infected and becomes a target that must die before you can leave; if you are infected, the vaccine in [[area/stem-cell-supply]] must be used within five minutes (ludo.guide part 338)."
   - "One start, one pickup: [[start/infiltrating-below-the-helipad]] and the [[pickup/garage]] (game data). HITMAPS shows the other Hokkaido pickups too; this mission does not offer them."
   - "You own no wrench and no screwdriver; Run 3 takes the wrench from the [[pickup/garage|garage]]."
+blocks: true
 runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
+    ruleset: "Silent Assassin, Suit Only"
     status: { kills: "no", seen: "no", bodies: "Hide the bio lab man and [[target/owen-cage|Owen]] in the closet of [[poi/intensive-care-supervision]] and every sleeper you drag from the ice machine in [[poi/intensive-care]].", cameras: "Keep out of camera view; one hangs over the [[area/helipad|helipad]] door.", clothes: "no", weapon: "the pistol for [[target/owen-cage|Owen]], the scalpel for [[target/klaus-liebleid|Klaus]]", exit: "[[exit/hiking-route]]", alive: "everyone but the two targets, for good; the others only go to sleep" }
     goal: "In your suit: along the ledge into the hospital, the bio lab man knocked out and [[target/owen-cage|Owen]] shot through the head from the door, then the ice machine draws people one at a time until [[target/klaus-liebleid|Klaus]] comes and dies by the scalpel. Back out and up the mountain past two guards. Six challenges at the end."
     rules:
@@ -44,16 +57,17 @@ runs:
     loadout:
       start: start/infiltrating-below-the-helipad
       suit: Any suit
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii, item/disposable-scrambler]
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/key-hacker]
       smuggle: null
       notes:
-        - "Exactly the written route's loadout (ludo.guide part 342). Any suit of yours counts; the start allows suits since patch 3.150 (wiki)."
+        - "The written route's loadout (ludo.guide part 342): a small silenced pistol, a lockpick and the Disposable Scrambler (Colorado mastery 10). Any suit of yours counts; the start allows suits since patch 3.150 (wiki). This mission has no loadout lock, so Hokkaido mastery 6 is enough."
     legs:
       - id: hammer
         at: item/claw-hammer
         do: Claw hammer and a soda can
-        text: "Run to the [[area/helipad]] and take the [[item/claw-hammer]] by the vent, then a [[item/soda-can]] from the dirt path. Mind the camera over the [[area/helipad|helipad]] door (ludo.guide part 338); HITMAPS does not make clear which of its camera pins that is, so none is marked."
+        text: "Run to the [[area/helipad]] and take the [[item/claw-hammer]] by the vent, then a [[item/soda-can]] from the dirt path. Keep out of the view of the camera over the [[area/helipad|helipad]] door."
+        note: "The camera is named by ludo.guide part 338; HITMAPS does not make clear which of its camera pins that is, so none is marked."
         sources: [hokkaido-pz-ludo-342, hokkaido-pz-hitmaps]
       - id: ledge
         do: Behind the smoking doctors, along the ledge, in at the window
@@ -63,12 +77,13 @@ runs:
         quicksave: true
         do: Bio lab man stunned, Owen shot from the door
         earns: [straight-shot]
+        towards: [versatile-assassin]
         text: "[[target/owen-cage|Owen]] and a bio lab man are in [[poi/intensive-care]]; do not walk in while Owen is there. Open the door, turn quickly to the bio lab man and knock him out with the thrown claw hammer. Shoot Owen in the head with the pistol at once. Drag both into the closet of [[poi/intensive-care-supervision]]."
         sources: [hokkaido-pz-ludo-342, hokkaido-pz-peacock]
       - id: lock
         at: object/ice-machine
         do: Scalpel, lockpick the door, to the ice machine
-        text: "Take the [[item/scalpel]] in [[poi/intensive-care]] and pick the lock of its door to the [[poi/waiting-area]] with the [[item/lockpick-mk-iii]]."
+        text: "Take the [[item/scalpel]] in [[poi/intensive-care]] and pick the lock of its door to the [[poi/waiting-area]] with your [[gear/lockpick]]."
         sources: [hokkaido-pz-ludo-342, hokkaido-pz-hitmaps]
       - id: klaus
         quicksave: true
@@ -90,12 +105,14 @@ runs:
         at: exit/hiking-route
         do: Out by the hiking route
         earns: [silent-assassin-suit-only, silent-assassin, suit-only, containment, no-rubber]
+        towards: [saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
         text: "On to the [[exit/hiking-route]]."
         sources: [hokkaido-pz-ludo-342, hokkaido-pz-peacock]
 
   - id: run-2
     title: "Run 2: Owen in Surgery three ways"
     scope: all
+    requires: [{ mastery: 13 }]
     status: { kills: "no", seen: "no", bodies: ok, cameras: "Shoot the [[area/morgue|morgue]] recorder at the step that says so.", clothes: "[[disguise/bio-suit]] from early on; [[disguise/head-researcher]] for [[challenge/needle-work]]", weapon: "the incineration, the syringe or the rifle, one per branch", exit: "[[exit/snowmobile]]", alive: "both targets until the branch's kill; everyone else only goes to sleep" }
     goal: "In a [[disguise/bio-suit|bio suit]]: the nurse, a guard, a doctor and four bio lab people knocked out and hidden so that Owen infects nobody, the [[area/morgue|morgue]] recorder shot, the rifle fetched. One save when Owen is called to Surgery, three branches: the incineration, the lethal injection in [[target/klaus-liebleid]]'s suit, and last both targets shot with the rifle."
     rules:
@@ -104,13 +121,13 @@ runs:
     loadout:
       start: start/infiltrating-below-the-helipad
       suit: Any suit
-      pistol: item/krugermeier-2-2
-      gear: [item/ica-explosive-phone, item/lockpick-mk-iii]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/garage]] agency pickup"
+      pistol: gear/silenced-pistol
+      gear: [gear/explosive-phone, gear/lockpick]
+      smuggle: "Suppressed [[gear/sniper-rifle]] (the Sieger 300 Ghost) at the [[pickup/garage]] agency pickup"
       notes:
         - "The written route's loadout (ludo.guide parts 342 and 343): the phone draws one person at a time, the rifle waits in a briefcase in the [[pickup/garage|garage]]."
     saves:
-      - { id: pz2-surgery, name: SURGERY, kind: hard, captures: "In the east stall of the [[poi/hospital-restroom]] in a [[disguise/bio-suit|bio suit]] with the rifle's briefcase, the phone and the claw hammer, the [[area/morgue|morgue]] recorder shot, the vaccine taken; Owen just called and at the Surgery doors, nobody infected, both targets alive." }
+      - { id: pz2-surgery, name: SURGERY, captures: "In the east stall of the [[poi/hospital-restroom]] in a [[disguise/bio-suit|bio suit]] with the rifle's briefcase, the phone and the claw hammer, the [[area/morgue|morgue]] recorder shot, the vaccine taken; Owen just called and at the Surgery doors, nobody infected, both targets alive." }
     legs:
       - id: hammer
         at: item/claw-hammer
@@ -124,12 +141,22 @@ runs:
       - id: nurse
         do: Hold up the nurse, then the ice machine
         quicksave: true
-        text: "Go to the [[poi/east-stairs]]. The [[npc/nurse]] is coming down to her post: when she is halfway between the stairs and the door, walk into her and circle her to keep her there until Owen has passed the plastic sheeting near the Surgery doors. Then to the [[poi/waiting-area]]: when she is at her post and Owen's escort is in Surgery, switch on the [[object/ice-machine]], crouch behind a chair and knock her out when she switches it off. Hide her in the closet of [[poi/intensive-care-supervision]]."
+        text: "Go to the [[poi/east-stairs]]. The [[npc/nurse]] is coming down to her post: when she is halfway between the stairs and the door, walk into her and circle her to keep her there until Owen has passed the plastic sheeting near the Surgery doors."
+        sources: [hokkaido-pz-ludo-343]
+      - id: nurse-ko
+        at: object/ice-machine
+        do: The ice machine draws the nurse
+        text: "To the [[poi/waiting-area]]: when the [[npc/nurse]] is at her post and Owen's escort is in Surgery, switch on the [[object/ice-machine]], crouch behind a chair and knock her out when she switches it off. Hide her in the closet of [[poi/intensive-care-supervision]]."
         sources: [hokkaido-pz-ludo-343]
       - id: clear
         do: Enforcer, two bio lab people and a bodyguard
         quicksave: true
-        text: "Knock out the enforcer near the [[poi/west-stairs]] and hide him in the restroom's east stall. Draw a bio lab person into the restroom with the phone by the sinks and knock him out there. As Owen goes back to his room, call the next bio lab person with the phone when he reaches the Supervision door, and knock him out. Toss the hammer at the wall left of the West Stairs door to draw the patrolling [[disguise/bodyguard|bodyguard]]; knock him out and hide both in the east stall."
+        text: "Knock out the enforcer near the [[poi/west-stairs]] and hide him in the restroom's east stall. Draw a bio lab person into the restroom with the phone by the sinks and knock him out there."
+        sources: [hokkaido-pz-ludo-343]
+      - id: clear-2
+        quicksave: true
+        do: Another bio lab person and the bodyguard
+        text: "As Owen goes back to his room, call the next bio lab person with the phone when he reaches the Supervision door, and knock him out. Toss the hammer at the wall left of the [[poi/west-stairs]] door to draw the patrolling [[disguise/bodyguard|bodyguard]]; knock him out and hide both in the east stall."
         sources: [hokkaido-pz-ludo-343]
       - id: doctor
         do: The doctor from upstairs
@@ -149,12 +176,12 @@ runs:
         at: object/vaccine
         do: The vaccine in Stem Cell Supply
         text: "Go into [[area/stem-cell-supply]] and use the [[object/vaccine]]."
-        unverified: "Why the written route takes the vaccine here, before anyone is infected, is not explained; it costs nothing to follow."
+        note: "The written route takes the vaccine here, before anyone is infected, without saying why; it costs nothing to follow."
         sources: [hokkaido-pz-ludo-343]
       - id: rifle
         at: pickup/garage
         do: The rifle's briefcase from the garage
-        text: "Down to the [[pickup/garage]] for the briefcase with the [[item/sieger-300-ghost]], then back up to the east stall of the [[poi/hospital-restroom]]. Put the briefcase in the corner and wait."
+        text: "Down to the [[pickup/garage]] for the briefcase with your rifle, then back up to the east stall of the [[poi/hospital-restroom]]. Put the briefcase in the corner and wait."
         sources: [hokkaido-pz-ludo-343]
       - id: surgery-save
         do: "Save to slot 1 (SURGERY) when Owen reaches the Surgery doors"
@@ -167,26 +194,38 @@ runs:
         sources: [hokkaido-pz-ludo-344, hokkaido-pz-hitmaps, hokkaido-pz-peacock]
       - id: needle
         load: pz2-surgery
-        do: "Branch 2: load slot 1, Klaus shot, the syringe from the safe"
-        earns: [needle-work, tasteless-traceless]
-        text: "Put the phone on the floor of [[poi/robot-controls]] about three metres from the door; take cover on its left so the door stays open. When [[target/klaus-liebleid]] makes the call to send Owen to Surgery again, ring the phone; shoot [[target/klaus-liebleid]] when he reaches it. Take the [[item/safe-key]] he drops and his [[disguise/head-researcher]] suit. Open the safe in [[area/stem-cell-controls]] for the [[item/modern-lethal-syringe]]. Go to the middle of Surgery, wait for Owen to sit down and inject him."
+        do: "Branch 2: load slot 1, Klaus shot for his key and suit"
+        text: "Put the phone on the floor of [[poi/robot-controls]] about three metres from the door; take cover on its left so the door stays open. When [[target/klaus-liebleid]] makes the call to send Owen to Surgery again, ring the phone; shoot [[target/klaus-liebleid]] when he reaches it. Take the [[item/safe-key]] he drops and his [[disguise/head-researcher]] suit."
         note: "The game data checks only its own event for the injection; the wiki and part 343 say it must be done in [[target/klaus-liebleid]]'s suit in the main surgery room, so wear it."
         sources: [hokkaido-pz-ludo-344, hokkaido-pz-ludo-343, hokkaido-pz-wiki-needle, hokkaido-pz-hitmaps]
+      - id: inject
+        do: The syringe from the safe into Owen
+        earns: [needle-work, tasteless-traceless]
+        towards: [versatile-assassin]
+        text: "Open the safe in [[area/stem-cell-controls]] with the key and take the [[item/modern-lethal-syringe]]. In [[target/klaus-liebleid]]'s suit go to the middle of Surgery, wait for Owen to sit down and inject him."
+        sources: [hokkaido-pz-ludo-344, hokkaido-pz-wiki-needle, hokkaido-pz-hitmaps, hokkaido-pz-peacock]
       - id: snipe
         load: pz2-surgery
         do: "Branch 3: load slot 1, both shot with the rifle"
-        text: "Pick up the briefcase and run to the Surgery Control doors and into [[poi/robot-controls]]. Put the phone on the floor about three metres from the door and take cover on its left. When [[target/klaus-liebleid]] comes back into Surgery Control, ring the phone and open the door: knock him out with the briefcase, take out the rifle and shoot him in the head. Holster the rifle and run to the doors of [[poi/intensive-care-supervision]]; when Owen's escort walks back in, knock him out with the hammer, then shoot Owen in the head through the glass door."
+        text: "Pick up the briefcase and run to the Surgery Control doors and into [[poi/robot-controls]]. Put the phone on the floor about three metres from the door and take cover on its left. When [[target/klaus-liebleid]] comes back into Surgery Control, ring the phone and open the door: knock him out with the briefcase, take out the rifle and shoot him in the head."
+        sources: [hokkaido-pz-ludo-343]
+      - id: snipe-owen
+        do: Owen shot through the glass door
+        text: "Holster the rifle and run to the doors of [[poi/intensive-care-supervision]]. When Owen's escort walks back in, knock him out with the hammer, then shoot Owen in the head through the glass door with the rifle."
         sources: [hokkaido-pz-ludo-343]
       - id: exit
         at: exit/snowmobile
         do: Out by the East Stairs to the snowmobiles
         earns: [sniper-assassin]
+        towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17]
         text: "Out through the outside door of the [[poi/east-stairs]] and down to the [[exit/snowmobile]]."
         sources: [hokkaido-pz-ludo-344]
 
   - id: run-3
     title: "Run 3: Final sweep, the infection"
     scope: all
+    ruleset: none
+    requires: [{ mastery: 13 }]
     status: { kills: ok, seen: ok, bodies: "Hide bodies only where the step says: the lures and the ice machine need people walking calmly (ludo.guide part 341).", cameras: ok, clothes: ok, weapon: any, exit: "any", alive: "everyone you can infect, until you have caught and spread the virus; knock out rather than kill before that" }
     goal: "Catch the virus on purpose and spread it through the map, lie on a [[area/morgue|morgue]] table, inject the vaccine with ten seconds or less left, collect all 16 outfits, finish the versatile kills, then kill every infected person (at least 47) and leave."
     rules:
@@ -197,11 +236,11 @@ runs:
     loadout:
       start: start/infiltrating-below-the-helipad
       suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/disposable-scrambler, item/fiber-wire]
-      smuggle: "[[item/modern-emetic-syringe]] at the [[pickup/garage]] agency pickup"
+      pistol: gear/silenced-pistol
+      gear: [gear/key-hacker, gear/fiber-wire]
+      smuggle: "An emetic syringe ([[gear/emetic-poison]]) at the [[pickup/garage]] agency pickup"
       notes:
-        - "Exactly the written route's loadout (ludo.guide part 339). The scrambler opens the [[area/directors-office]]; the wire is for [[target/klaus-liebleid]] and the staff in the restrooms; the syringe for the helicopter pilot."
+        - "The written route's loadout (ludo.guide part 339): a silenced pistol, the Disposable Scrambler, the wire and an emetic syringe. The scrambler opens the [[area/directors-office]]; the wire is for [[target/klaus-liebleid]] and the staff in the restrooms; the syringe for the helicopter pilot."
     saves:
       - { id: pz3-infect, name: INFECT, kind: checkpoint, captures: "Not yet infected, the [[disguise/bodyguard|bodyguard]]'s and Resort Security outfits worn once, the [[area/morgue|morgue]] doctor knocked out by the [[area/morgue|morgue]], at the [[area/helipad|helipad]] ready to walk into the clearing." }
     legs:
@@ -216,23 +255,28 @@ runs:
         text: "Go to the [[area/morgue]], drop your pistol just inside and throw the hammer near it to draw the [[area/morgue|morgue]] doctor. He sends a [[disguise/bodyguard|bodyguard]] to carry the pistol to the weapons box at the foot of the stairs: knock him out there, take his [[disguise/bodyguard]] outfit and put him in a closet. Take your pistol back from the box."
         sources: [hokkaido-pz-ludo-339, hokkaido-pz-ludo-341]
       - id: morgue-doctor
-        do: Morgue doctor knocked out, Resort Security outfit
-        text: "Take the hammer and the cleaver in the [[area/morgue|morgue]]. Put the coin down, throw the cleaver near it to draw the [[area/morgue|morgue]] doctor and knock him out with the hammer; leave him there and do not take his outfit yet. Then draw the patrolling guard outside the [[area/walkway|walkway]] door with the hammer, knock him out, put on his Resort Security outfit, take it off again and put him in a closet."
+        do: Morgue doctor knocked out with the hammer
+        text: "Take the hammer and the cleaver in the [[area/morgue|morgue]]. Put the coin down, throw the cleaver near it to draw the [[area/morgue|morgue]] doctor and knock him out with the hammer; leave him there and do not take his outfit yet."
+        sources: [hokkaido-pz-ludo-339]
+      - id: security
+        do: The walkway guard, Resort Security outfit
+        text: "Draw the patrolling guard outside the [[area/walkway|walkway]] door with the hammer, knock him out, put on his Resort Security outfit, take it off again and put him in a closet."
         sources: [hokkaido-pz-ludo-339]
       - id: infect-save
         do: "Save to slot 1 (INFECT)"
         save: pz3-infect
       - id: infect
         do: Catch the virus, spread it
-        text: "Go to the [[area/helipad]] and on into the clearing and walk up to the two patrolling guards: you are infected and the five-minute timer starts. Infect as many as you can: everyone on the top floor of the hospital, then outside at the springs (the yoga instructor too), the [[area/foyer]], the [[area/sakura-sushi|restaurant]] and the [[area/walkway]] behind the sushi bar, then the canteen and the staff quarters."
+        text: "Go to the [[area/helipad]] and on into the clearing and walk up to the two patrolling guards: you are infected and the five-minute timer starts. Infect as many as you can, in this order: the top floor of the hospital, the springs (the yoga instructor too), the [[area/foyer]], the [[area/sakura-sushi|restaurant]], the [[area/walkway]], the canteen, the staff quarters."
         unverified: "That the clearing guards infect you is the written route's word (parts 339, 341); it does not say how they caught it. If nothing happens, go near [[target/owen-cage|Owen]] without a [[disguise/bio-suit|bio suit]]."
         sources: [hokkaido-pz-ludo-339, hokkaido-pz-ludo-341, hokkaido-pz-ludo-338]
+
       - id: table
         at: object/vaccine
         do: Morgue doctor's outfit, a morgue table, the vaccine at about 0:05
         earns: [lucky-shot]
-        text: "Back to the unconscious [[area/morgue|morgue]] doctor: take his outfit (that infects him), infect the [[disguise/bodyguard|bodyguard]] in [[area/stem-cell-supply]], and lie down on one of the [[area/morgue|morgue]] tables in the [[area/morgue]]. Wait in [[area/stem-cell-supply]] next to the [[object/vaccine]] and use it when the timer shows about 0:05 (0:10 or less, never 0:00)."
-        unverified: "Whether loading a save made while infected keeps the challenge's own clock is not known: the challenge times itself from the moment you are infected. Do not count on a quick save here; if you miss the window, [[challenge/lucky-shot]] needs another infection (load [[save/pz3-infect]])."
+        text: "Take the sleeping [[area/morgue|morgue]] doctor's outfit (that infects him), infect the [[disguise/bodyguard|bodyguard]] in [[area/stem-cell-supply]] and lie down on a [[area/morgue|morgue]] table. Wait by the [[object/vaccine]] in [[area/stem-cell-supply]] and use it at about 0:05 (0:10 or less, never 0:00). If you miss the window, load [[save/pz3-infect]] and catch the virus again."
+        unverified: "Whether loading a save made while infected keeps the challenge's own clock is not known: the challenge times itself from the moment you are infected. Do not count on a quick save here; [[save/pz3-infect]] is from before the infection."
         note: "The [[area/morgue|morgue]] table while infected is the first half of [[challenge/patient-47]]; the mission end pays it."
         sources: [hokkaido-pz-ludo-339, hokkaido-pz-wiki-patient47, hokkaido-pz-peacock, hokkaido-pz-hitmaps]
       - id: incinerator
@@ -243,12 +287,17 @@ runs:
       - id: klaus
         do: Klaus garrotted, his suit, the safe
         earns: [piano-man]
+        towards: [versatile-assassin]
         text: "Draw [[target/klaus-liebleid|Klaus]] into [[poi/robot-controls]] with the thrown hammer, kill him with the wire and put him in the closet; put on his [[disguise/head-researcher]] suit. Take the [[item/safe-key]] and open the safe in [[area/stem-cell-controls]] for the [[item/modern-lethal-syringe]]."
-        unverified: "The written route names Owen here (part 339); the safe key and the black suit belong to [[target/klaus-liebleid]] (HITMAPS, part 337), so this guide reads it as [[target/klaus-liebleid]]."
+        note: "The written route names Owen here (part 339), a slip: the safe key and the black suit are [[target/klaus-liebleid]]'s (HITMAPS, part 337)."
         sources: [hokkaido-pz-ludo-339, hokkaido-pz-ludo-337, hokkaido-pz-hitmaps]
       - id: top
         do: Doctor, Director and Surgeon outfits
-        text: "Upstairs: draw the standing [[disguise/bodyguard|bodyguard]] and the male doctor near the [[area/directors-office]] one at a time with the hammer and kill them; put on the doctor's outfit and take it off. Open the [[area/directors-office]] with the [[item/disposable-scrambler]] while he stands at the window, knock him out with the hammer and put on his outfit and off. In the Physical Research Center, draw the [[disguise/bodyguard|bodyguard]] in with the hammer and kill him, wait in the surgeon's office and kill him when he walks into the corner; put on his outfit and off."
+        text: "Upstairs: draw the standing [[disguise/bodyguard|bodyguard]] and the male doctor near the [[area/directors-office]] one at a time with the hammer and kill them; put on the doctor's outfit and take it off. Open the [[area/directors-office]] with your [[gear/key-hacker|scrambler]] while he stands at the window, knock him out with the hammer and put on his outfit and off."
+        sources: [hokkaido-pz-ludo-340, hokkaido-pz-ludo-336]
+      - id: surgeon
+        do: The surgeon's outfit
+        text: "In the Physical Research Center draw the [[disguise/bodyguard|bodyguard]] in with the hammer and kill him; wait in the surgeon's office and kill the surgeon when he walks into the corner. Put on his outfit and off."
         sources: [hokkaido-pz-ludo-340, hokkaido-pz-ludo-336]
       - id: owen
         do: Owen shot when alone
@@ -259,23 +308,37 @@ runs:
         do: The infected pilot drowned, his outfit
         earns: [hold-my-hair, someone-could-hurt-themselves, versatile-assassin]
         text: "Back into the [[disguise/bodyguard|bodyguard]]'s outfit, down through the [[area/morgue|morgue]] to the showers. Toss a coin to draw [[npc/infected|the infected]] helicopter pilot to the restroom door; stab him with the emetic syringe as he picks it up, follow him into the restroom and drown him in the toilet. Put on his outfit and off and put him in the container."
-        note: "[[challenge/versatile-assassin]] pays here only if the other four are already done: [[challenge/straight-shot]] (Run 1) and [[challenge/tasteless-traceless]] (Run 2) are not repeated in this run, [[challenge/piano-man]] is earned earlier in it. Play Runs 1 and 2 first."
+        note: "[[challenge/versatile-assassin]] pays here only if the other four are already done: [[challenge/straight-shot]] (Run 1) and [[challenge/tasteless-traceless]] (Run 2, the injection branch) are not repeated in this run, [[challenge/piano-man]] is earned earlier in it. Play Runs 1 and 2 first."
         sources: [hokkaido-pz-ludo-340]
       - id: staff
         do: Resort staff, handyman, chef
-        text: "Open the south door and toss the hammer at the restroom door to draw the resort staff member from the sleeping quarters; kill him with the wire and put on his outfit and off. Do the same with the handyman. At the [[area/walkway]] behind the sushi bar kill the handyman by the door and the standing guard with the cleaver and drop both over the railing. Switch off the fusebox to draw the chef; kill him with the cleaver when he switches it back on, put on his outfit and off."
+        text: "Open the south door and toss the hammer at the restroom door to draw the resort staff member from the sleeping quarters; kill him with the wire and put on his outfit and off. Do the same with the handyman."
+        sources: [hokkaido-pz-ludo-340]
+      - id: staff-2
+        do: Walkway handyman, guard and the chef
+        text: "At the [[area/walkway]] behind the sushi bar kill the handyman by the door and the standing guard with the cleaver and drop both over the railing. Switch off the fusebox to draw the chef; kill him with the cleaver when he switches it back on, put on his outfit and off."
         sources: [hokkaido-pz-ludo-340]
       - id: guests
         do: Dexter, a patient, the yoga instructor
+        text: "Wait at the door of [[area/amos-dexters-room]], follow Dexter in and kill him with the wire when the door closes; put on his robe and off. In the restroom by the [[area/foyer]] kill the man who comes in alone with the wire when the door closes and put on his outfit and off."
+        sources: [hokkaido-pz-ludo-340]
+      - id: yoga
+        at: area/maintenance-room
+        do: The yoga instructor, the 16th outfit
         earns: [chameleon]
-        text: "Wait at the door of [[area/amos-dexters-room]], follow Dexter in and kill him with the wire when the door closes; put on his robe and off. In the restroom by the [[area/foyer]] kill the man who comes in alone with the wire when the door closes and put on his outfit and off. In the [[area/maintenance-room]] by the sauna turn off the cold water pipe with the wrench so the others leave the yoga instructor, close the doors, shoot him in the head and put on his outfit: [[challenge/chameleon]] with the 16th."
+        text: "In the [[area/maintenance-room]] by the sauna turn off the cold water pipe with the wrench so the others leave the yoga instructor, close the doors, shoot him in the head and put on his outfit: [[challenge/chameleon]] with the 16th."
         sources: [hokkaido-pz-ludo-340]
       - id: number
+        do: Kill the infected you can reach
+        text: "Check that the infection counter reads 47 or more. Kill every infected person still alive near you; they are all targets now."
+        note: "[[challenge/you-know-the-number]] needs the counter at 47 or more; the exit opens only when every infected person is dead (game data; ludo.guide part 338)."
+        sources: [hokkaido-pz-ludo-340, hokkaido-pz-ludo-338, hokkaido-pz-peacock]
+      - id: ice
         at: object/ice-machine
-        do: Kill every infected person
-        text: "Kill every infected person who is still alive; they are all targets now. For the ones spread over the map, switch on the [[object/ice-machine]] in the [[poi/waiting-area]]: it draws one person at a time from anywhere; kill each one when he switches it off. [[challenge/you-know-the-number]] needs the infection counter at 47 or more; the exit opens only when every infected person is dead."
+        do: The ice machine draws the rest
+        text: "For [[npc/infected|the infected]] spread over the map, switch on the [[object/ice-machine]] in the [[poi/waiting-area]]: it draws one person at a time from anywhere. Kill each one when he switches it off, until none is left."
         note: "The written guide's ice-machine run takes a long time because it clears all 140 people (part 341); you only need [[npc/infected|the infected]] ones."
-        sources: [hokkaido-pz-ludo-341, hokkaido-pz-ludo-340, hokkaido-pz-peacock]
+        sources: [hokkaido-pz-ludo-341, hokkaido-pz-peacock]
       - id: exit
         at: exit/snowmobile
         do: Leave
