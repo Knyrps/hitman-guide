@@ -71,9 +71,18 @@ export function playData(m: GuideMap) {
       lastLoad: m.route.runs.some((o) => o !== run && o.legs.some((l) => l.load === sv.id)) ? -1 : Math.max(-1, ...legs.map((l, i) => (l.load === sv.id ? i : -1))),
       captures: sv.captures.replace(/\[\[[^\]|]*\|?([^\]]*)\]\]/g, (_, l) => l || 'it'),
     }));
-    const loadout = ([['Starting location', run.loadout.start], ['Suit', run.loadout.suit], ['Concealed weapon', run.loadout.pistol],
-      ['Gear 1', run.loadout.gear[0] ?? 'Empty'], ['Gear 2', run.loadout.gear[1] ?? 'Empty'], ['Smuggled item', run.loadout.smuggle ?? 'None']] as [string, string][])
-      .map(([k, v]) => { const html = slot(v); return { k, html, lock: lockNote(v), refs: refsOf(html) }; });
+    // Tile order as on the game's planning screen: start, smuggled item, gear 1 on top; suit (or the starting disguise),
+    // concealed weapon, gear 2 below.
+    const loadout = ([['Starting location', run.loadout.start], ['Smuggled item', run.loadout.smuggle ?? 'None'], ['Gear 1', run.loadout.gear[0] ?? 'Empty'],
+      /^Start disguise:\s*/.test(run.loadout.suit) ? ['Starting disguise', run.loadout.suit.replace(/^Start disguise:\s*/, '')] : ['Suit', run.loadout.suit], ['Concealed weapon', run.loadout.pistol], ['Gear 2', run.loadout.gear[1] ?? 'Empty']] as [string, string][])
+      .map(([k, v]) => { const html = slot(v); return { k, html, lock: lockNote(v), refs: refsOf(html) } as { k: string; html: string; lock: string | null; refs: string[]; inside?: { html: string; refs: string[] } }; });
+    // What rides in the briefcase: shown in the corner of the tile of the gear slot that holds the case (the game
+    // gives it a slot of its own next to the case).
+    if (run.loadout.inCase) {
+      const caseTile = loadout.find((t) => /^Gear/.test(t.k) && /case/i.test(t.html)) ;
+      if (!caseTile) throw new Error(`${run.id} loadout: inCase needs a briefcase in a gear slot`);
+      const html = slot(run.loadout.inCase); caseTile.inside = { html, refs: refsOf(html) };
+    }
     // Save plan (briefing page 3).
     const quick = legs.some((l) => l.quickSlot);
     let savePlan = '';

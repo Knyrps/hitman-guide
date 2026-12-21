@@ -115,7 +115,7 @@ runs: [ ... ]
 | `requires` | requirement list, optional | What the run needs (see Requirements). |
 | `status` | conditions | Standing conditions from the first step (see Conditions). |
 | `levels` | list, optional | Escalation levels: `[{ level, from: <step id>, status? }]`; `status` applies from that step on. |
-| `loadout` | object | `{ start, suit, pistol, gear: [two], smuggle, notes? }`. Entity ids or text with references. `suit` starting "Start disguise" is not checked against owned gear. `smuggle: null` for none. |
+| `loadout` | object | `{ start, suit, pistol, gear: [two], smuggle, inCase?, notes? }`. `inCase` is what is packed in the briefcase of a gear slot (the game gives it its own slot next to the case); Play shows it in the corner of that tile. Entity ids or text with references. `suit` starting "Start disguise" is not checked against owned gear. `smuggle: null` for none. |
 | `saves` | list | Fixed saves `{ id, name, captures, kind? }`. `name` is an all-caps label (BASE); `captures` says what the save holds. |
 | `legs` | step list | The steps. |
 

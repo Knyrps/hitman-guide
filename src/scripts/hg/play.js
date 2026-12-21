@@ -841,12 +841,15 @@ import { prune } from '../../lib/prune.mjs';
         ${earns.length ? `<h3>What it earns</h3><div>${earns.map((c) => tickRow(c, done())).join('')}</div>` : ''}
         ${r.items.length ? `<h3>What it unlocks</h3><ul class="rules">${r.items.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}`;
     } else if (p === 1) {
-      const role = { 'Starting location': 'lo-start', Suit: 'lo-suit', 'Concealed weapon': 'lo-pistol', 'Gear 1': 'lo-gear', 'Gear 2': 'lo-gear', 'Smuggled item': 'lo-smuggle' };
+      const role = { 'Starting location': 'lo-start', Suit: 'lo-suit', 'Starting disguise': 'lo-suit', 'Concealed weapon': 'lo-pistol', 'Gear 1': 'lo-gear', 'Gear 2': 'lo-gear', 'Smuggled item': 'lo-smuggle' };
       const tiles = r.loadout.map((s) => {
-        const ref = s.refs.find((x) => D.cards[x]) ?? null, c = ref ? D.cards[ref] : null;
         // The item's real picture; without one, the slot's own wiki icon large on the slate (never the link-type icon).
-        const art = c?.image ? `<img src="${c.image}" alt="">` : c && /^(item|unlock)$/.test(c.type) ? `<img class="icon" src="${HG.linkIcon(c)}" alt="">` : HG.icon(role[s.k], 'icon');
-        return `<div class="lslot${s.lock ? ' locked' : ''}"><div class="art">${art}${s.lock ? `<span class="lock tag warn">${esc(s.lock)}</span>` : ''}</div><div class="lbl"><div class="kicker">${esc(s.k)}</div><div class="nm">${s.html}</div></div></div>`;
+        const artOf = (refs, k) => { const ref = refs.find((x) => D.cards[x]) ?? null, c = ref ? D.cards[ref] : null;
+          return c?.image ? `<img src="${c.image}" alt="">` : c && /^(item|unlock)$/.test(c.type) ? `<img class="icon" src="${HG.linkIcon(c)}" alt="">` : HG.icon(role[k], 'icon'); };
+        const lbl = (k, html) => `<div class="lbl"><div class="kicker">${esc(k)}</div><div class="nm">${html}</div></div>`;
+        // A briefcase with something packed in it: the case fills the tile, what it hides sits in the corner.
+        if (s.inside) return `<div class="lslot packed"><div class="art">${artOf(s.refs, s.k)}<span class="inside">${artOf(s.inside.refs, 'Gear 1')}</span></div>${lbl(s.k, `${s.html} <span class="with">with ${s.inside.html} inside</span>`)}</div>`;
+        return `<div class="lslot${s.lock ? ' locked' : ''}"><div class="art">${artOf(s.refs, s.k)}${s.lock ? `<span class="lock tag warn">${esc(s.lock)}</span>` : ''}</div>${lbl(s.k, s.html)}</div>`;
       }).join('');
       body = `${needsHtml(r)}<p class="dim">${esc(r.loadoutIntro)}</p><div class="loadout">${tiles}</div>${r.loadoutNotes.length ? `<h3>Why this loadout</h3><ul class="rules small">${r.loadoutNotes.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}`;
     } else {
