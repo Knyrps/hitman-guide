@@ -266,3 +266,15 @@ The app's "Export status" holds his own ticks. From it: ICA Freeform Training co
 - ICA Bartoli Woodsman Hunting Rifle Covert: Piercing, Suppressor, Marksman, Versatile Scope; not subsonic. Reward of Sniper Assassin x17.
 - Sieger 300 Ghost: Suppressor, Subsonic, Marksman, Extended Scope; highest damage, no piercing. Owned.
 - Druzhina 34 DTI: Piercing only, not suppressed (Dubai mastery 15). Owned.
+
+## Redesign, live since 2026-12-21
+
+The app was redesigned and rebuilt on branch `redesign`, then merged to `main` on his word ("take it live").
+
+- Design rules: `design/CI.md` (identity), `design/ICONS.md` (icon sources), `design/debate/DECISION.md` plus the FIX files (layout decisions and what the test rounds changed), `design/IMPLEMENTATION.md` (which file does what). The clickable prototype the app was built from is `design/prototype/`.
+- Icon rule (his): game meaning = Hitman wiki files in `public/img/icons/wiki`; HITMAPS symbols only on the map canvas and legend, and for the conditions "spotted" and "cameras"; generic interface glyphs = Material Symbols Sharp in `public/img/icons/lib`; nothing drawn or typed by hand. A control with a keyboard shortcut shows its label plus one key cap and no decorative icon.
+- The journey bar on the home page matters to him: keep its design (large percentage with four figures, game names as a scale, white tick fill, white block for a finished location, one red position line with flag, count-up and sweep on load). No glow, no slanted segments.
+- Play: step list, step detail and map are three regions that never resize each other; nothing but the highlight may move on Next, Back or a row click. His standing concern: nothing gets hidden, moved or covered when he interacts.
+- Conditions band: one rule-set line (Silent Assassin, Suit Only, Sniper Assassin, A Tie to Die For, Back to Basics, or "No rating") with the white pistols emblem, then "Keep alive" in words, then only the conditions that deviate. The classification lives in `src/scripts/hg/conditions.js`.
+- Tests: `tests/check.cjs`, `tests/check-pages.cjs`, `tests/glyphs.cjs`, `tests/smoke.cjs`, run against `astro preview` with `BASE=http://localhost:4321/hitman-guide/`. Not part of the deploy.
+- Open with him (not decided): route data work found by the content evaluation ("keep alive" never ends at the step where the person may die; escalation level rules sit in run-wide conditions; warnings such as hands full, frisk, trespass hide in step text); the step total (the new home counts 2,171 steps the Play screen shows, the old one 2,420 with save-only legs); whether "next up" follows story order or his run-order rules; six rated runs that say cameras do not matter (Ambrose Run 2, Mutiny Runs 2 and 3, Embrace of the Serpent Runs 1 and 2, A House Built on Sand Run 2), unverified.
