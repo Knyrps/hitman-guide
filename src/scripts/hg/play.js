@@ -1035,6 +1035,14 @@ import { prune } from '../../lib/prune.mjs';
   // ---------- keys (never scroll the page; inactive while typing or with a modifier) ----------
   HG.keys = [['→ N', 'Next step'], ['← P', 'Previous step'], ['1 2 3 4 5', 'Jump to the step that makes that slot\'s save'], ['T', 'Tick the first open challenge of the step (Undo in the toast)'],
     ['[ ]', 'Floor down / up'], ['L', 'Step list'], ['M', 'Map (phone)'], ['O', 'Overview'], ['B', 'Briefing, and back to the step'], ['/', 'Switch mission'], ['?', 'This list'], ['Esc', 'Close']];
+  // Remote control (opt-in, extras/hotkeys): a helper on this computer passes on desktop hotkeys, so Next, Back and
+  // Tick work while the game has the focus. ?remote=1 switches it on in this browser, ?remote=0 off.
+  const rq = new URLSearchParams(location.search).get('remote');
+  if (rq === '1') localStorage.setItem('hg:remote', '1'); else if (rq === '0') localStorage.removeItem('hg:remote');
+  if (localStorage.getItem('hg:remote')) {
+    const keys = { next: 'ArrowRight', back: 'ArrowLeft', tick: 't' };
+    new EventSource('http://127.0.0.1:47047/events').onmessage = (e) => { if (keys[e.data]) document.dispatchEvent(new KeyboardEvent('keydown', { key: keys[e.data], bubbles: true })); };
+  }
   document.addEventListener('keydown', (e) => {
     if (HG.typing(e) || HG.modalOpen() || HG.dropOpen()) return;
     const k = e.key, r = run();
