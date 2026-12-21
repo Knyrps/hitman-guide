@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { marked } from 'marked';
 import { iconHtml, iconFile } from './icons.ts';
 
+import { blocks as saveBlocks } from './prune.mjs';
 import { readYaml, readJson, exists as has, units as allUnits, loadGame } from './datadir.mjs';
 const read = (f: string) => readYaml(f);
 const exists = (f: string) => has(f);
@@ -73,7 +74,7 @@ const Leg = z.object({
   // one of an entity's locations. Only these and the destination are highlighted on the map; other places the text
   // merely mentions stay small.
   marks: z.array(z.string().regex(AT)).default([]),
-  earns: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
+  earns: z.array(z.string()).default([]), towards: z.array(z.string()).default([]), save: z.string().optional(), load: z.string().optional(), quicksave: z.boolean().optional(),
   note: z.string().optional(), unverified: z.string().optional(), sources: z.array(z.string()).default([]),
   status: Status.optional(),
   warn: z.array(z.enum(WARN_IDS)).optional(),
@@ -228,6 +229,8 @@ export function loadMap(id: string) {
   for (const d of Object.keys(state.progress ?? {})) if (!cById.has(d)) fail(`profile ${PROFILE}: unknown challenge ${d} in progress`);
 
   // Saves are entities too, so "load SUMMIT" links to a card that says where it was made and what loads it.
+  // Saves and loads cut the runs into blocks (see prune.mjs); a load of a save nothing has made yet has no block to continue from.
+  try { saveBlocks(route.runs); } catch (e) { fail((e as Error).message); }
   for (const run of route.runs) {
     // Slot assignment. Each fixed save gets a slot of its own as long as there are unused ones. Only when a run has
     // more fixed saves than slots is a slot reused, and then only one whose save is spent: its last load lies before
@@ -312,6 +315,7 @@ export function loadMap(id: string) {
         leg = { ...leg, save: fold.id };
       }
       for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
+      for (const c of leg.towards) { if (!cById.has(c)) fail(`${where}: towards names an unknown challenge ${c}`); if (leg.earns.includes(c)) fail(`${where}: ${c} is in both earns and towards; the step that finishes it only earns it`); }
       for (const src of leg.sources) if (!sources[src]) fail(`${where}: unknown source ${src}`);
       now = { ...now, ...levelStatus, ...(leg.status ?? {}) };
       levelStatus = {};

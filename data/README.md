@@ -128,6 +128,7 @@ runs: [ ... ]
 | `at`, `aim` | id or `id#n` | Where to go; what to aim at. |
 | `marks` | id list | When the step is about several places: they are highlighted, nothing else. One step, never one step per place. |
 | `earns` | challenge ids | What pops here. Only in a step every playthrough of the run passes. |
+| `towards` | challenge ids | This step counts for a challenge without finishing it (one of five kill methods, one of several discoveries). The step that finishes it has it in `earns`. See Blocks. |
 | `save` | save id | Save before this step. A step with only `save` (and `text`, `at`) is folded into the next step. |
 | `load` | save id | Load this save at the start of the step (a branch). |
 | `quicksave` | bool | Throwaway save before this step (slots 4 and 5 alternate). |
@@ -193,6 +194,28 @@ Slots 1 to 3: the run's fixed saves, assigned in order of `saves:` as they are m
 reused only when its save's last load lies behind). Slots 4 and 5: quick saves. Save ids must be unique across the
 whole mission. The build fails if no slot is free.
 
+### Blocks (what a player who has done part of it still plays)
+
+Saves and loads cut a run into blocks. A block starts at the run's start, after a `save`, or at a `load`, and ends before
+the next one. The block after a save, and every block that loads that save, continue from the block that ends at it. So
+a block depends on exactly the blocks on its path back to the mission start, and on nothing else. `src/lib/prune.mjs`
+uses this: a block stays when one of its steps pays an open challenge (`earns`) or counts for one (`towards`); every
+block on the path to it stays as setup; the rest is skipped. `npm run test:prune` shows the cases.
+
+For that to be true, write guides so that:
+
+- A step relies only on what happened on its own path. Never on a sibling block ("the guard you knocked out before
+  the load" is gone after the load).
+- `earns` sits on the step where the challenge pops. A challenge that needs things from several blocks (a counter that
+  survives loads) has `towards` on every step that counts and `earns` on the one that finishes it.
+- Put a save where the paths part, not earlier and not later: steps before the save are replayed by everyone who needs
+  any block after it.
+- One block, one purpose where the map allows it. A block that pays one challenge is skipped as soon as that challenge
+  is done; a block that pays six is replayed for the last of them.
+- A run may load a save of an earlier run of the same mission. Then the path to that save is setup for it.
+- Something a later run needs that is not a save (a shortcut opened for good, an unlock) is a `requires` of that run,
+  and the step that provides it earns the challenge or unlock it comes with.
+
 ## game/
 
 - `conditions.yaml`: `types` (key, label, ok/no sentences, `must` prefix, icon, `fine`), `fineKeys`, `allowedStart`, `allowedWhole`.
@@ -244,5 +267,5 @@ fields have a worked example in `tests/fixtures/features/guide.yaml`, a test cop
 
 The loader (`src/lib/data.ts`) fails the build on: unknown references, entities or challenges; unlinked names; an unknown
 condition key, warn tag, rule set, explicit state, gear key or perk; a requirement, `until`, level `from` or variant `replaces` naming
-something that does not exist; a save that is declared but never made, two saves in a row, no free save slot; a marked place
+something that does not exist; a save that is loaded before it is made, a `towards` that names no challenge, a save that is declared but never made, two saves in a row, no free save slot; a marked place
 without a pin; an unknown source key; a profile challenge id that does not exist; with `checkLoadouts: true`, gear not owned.

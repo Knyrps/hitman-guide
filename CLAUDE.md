@@ -300,3 +300,7 @@ All content now lives under `data/`; `data/README.md` is the contract and the on
 ## Gear by what it does (his decision, 2026-12-21; on branch `walkthroughs` only so far)
 
 Guides ask for a capability, not a model: `{ gear: lockpick }`, `{ gear: sniper-rifle, with: [suppressed, piercing] }`, `gear/lockpick` in a loadout slot, `[[gear/lockpick]]` in text. Capabilities and their items are in `data/game/gear.yaml`; the contract section is "Gear by what it does" in `data/README.md`. Name one particular item only when a challenge names it, when it lies on the map, or when the game fixes the loadout. The code for it (loader, Play, schema test) lives on `walkthroughs` and has to come to `main` with the walkthroughs, or be cherry-picked earlier.
+
+## Blocks: guides must work for any save state, not only from zero (his decision, 2026-12-21)
+
+A player who has done part of a mission should only be shown what is left. Saves and loads cut a run into blocks; a block depends only on its path back to the start. `src/lib/prune.mjs` computes what stays (`npm run test:prune`, 17 cases); the writing rules are in `data/README.md` under "Blocks", with the new step field `towards`. Not wired into Play yet. Still open: a tick "I still have this save", and whether a challenge counts without finishing the mission (assumed yes, not checked).

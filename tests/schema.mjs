@@ -54,6 +54,7 @@ const bad = {
   'bad-require': good.replace('{ item: item/lockpick }', '{ item: item/crowbar }'),
   'bad-level': good.replace('from: kill,', 'from: later,'),
   'bad-state': good.replace('is: allowed', 'is: maybe'),
+  'bad-towards': good.replace('earns: [kill-boss]', 'earns: [kill-boss], towards: [no-such]'),
   'bad-gear': good.replace('{ gear: lockpick }', '{ gear: skeleton-key }'),
   'bad-perk': good.replace('with: [piercing]', 'with: [homing]'),
 };
