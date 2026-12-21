@@ -214,8 +214,12 @@ npm run build                         # check + build into dist/ (PROFILE=new-pl
 npx astro preview                     # serve dist/ at http://localhost:4321/hitman-guide/
 npm run test:schema                   # loader test of the optional fields
 BASE=http://localhost:4321/hitman-guide/ node tests/smoke.cjs       # every unit, every step
-BASE=... node tests/check.cjs --vp=1440x900; node tests/check-pages.cjs; node tests/profile.cjs; node tests/features.cjs
+BASE=... node tests/check.cjs --vp=1440x900; node tests/check-pages.cjs; node tests/profile.cjs
+node tests/fixtures/make-data.mjs /tmp/fx   # a data directory with an example of every optional field (see tests/features.cjs)
 ```
+
+`DATA_DIR=<dir>` points the loader, the check and the build at another data directory (default `data/`). The optional
+fields have a worked example in `tests/fixtures/features/guide.yaml`, a test copy of the Whittleton Creek escalations guide.
 
 The loader (`src/lib/data.ts`) fails the build on: unknown references, entities or challenges; unlinked names; an unknown
 condition key, warn tag, rule set or explicit state; a requirement, `until`, level `from` or variant `replaces` naming

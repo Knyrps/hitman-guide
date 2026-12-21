@@ -21,12 +21,7 @@ runs:
   - id: run-1
     title: "Escalation 1: The Covert Dispersal"
     scope: m20
-    # No escalation here has a rating (map rule 3); said explicitly instead of derived from the challenges.
-    ruleset: none
-    status:
-      { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: { is: allowed }, exit: "[[exit/bridge]], on every level",
-        alive: [{ who: "[[target/barton-rentz|Rentz]] until [[target/lance-hanson|Hanson]]'s body has been found (level 3)", until: l3-rentz }] }
-    levels: [{ level: 1, from: l1-hanson }, { level: 2, from: l2-hanson }, { level: 3, from: l3-blumberg }]
+    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/bridge]], on every level", alive: "[[target/barton-rentz|Rentz]] until [[target/lance-hanson|Hanson]]'s body has been found (level 3)" }
     goal: "The plain one: up to three undercover bodyguards at the Wilsons' party, any method, any disguise, no complication. Players call it as straightforward as an escalation can be."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
@@ -60,7 +55,7 @@ runs:
       - { id: l3-hanson, do: "Level 3: kill Hanson where he will be found",
           text: "This time his body is the bait. Kill [[target/lance-hanson|Hanson]] with the syringe in the open, a few steps north-west of his place at the fence where a coin has pulled him, and walk away. A guest finds him and reports to [[target/barton-rentz|Rentz]]: the wiki calls him the first guard a civilian reports that death to.",
           sources: [wiki-covert-dispersal, ludo-wc-576] }
-      - { id: l3-rentz, at: "area/janus-property#1", do: "Level 3: follow Rentz and the body", earns: [the-covert-dispersal], warn: [trespassing],
+      - { id: l3-rentz, at: "area/janus-property#1", do: "Level 3: follow Rentz and the body", earns: [the-covert-dispersal],
           text: "[[target/barton-rentz|Rentz]] carries the body to the shed in the back yard of the [[area/janus-property]]. The written route gets there before him: over the fence from the Wilsons' yard, in through the shed window, and one of the two guards who stand near the shed is pulled inside with a thrown item and killed behind the closed door (snap his neck). Then wait outside the window. When [[target/barton-rentz|Rentz]] has dragged the body in, follow, close the door, snap his neck and leave by the window. The feat is awarded when the level ends at the exit.",
           unverified: "One written route (ludo.guide parts 576 and 577), machine-condensed; the wiki confirms only that he is the guard who comes to the body. That yard is guarded and off limits in your outfit, and the route does not say how long he takes. Nothing here is rated, so being seen fails nothing, but a firefight can kill you. Fallback that needs no body and no yard: pull him away from the gazebo with coins like the other two, as the last of the three.",
           sources: [ludo-wc-576, ludo-wc-577, wiki-covert-dispersal] }
@@ -69,12 +64,7 @@ runs:
   - id: run-2
     title: "Escalation 2: The Nolan Disinfection"
     scope: m20
-    status: { seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the fumigator only", exit: "[[exit/bridge]], on every level" }
-    # The kill and keep-alive rules change with the level: from level 2 Spencer Green must live (map rules above).
-    levels:
-      - { level: 1, from: l1-fence, status: { kills: "Kill no target by hand: only the gas may kill them. Others may die.", alive: "all targets until the gas runs; [[npc/nolan-cassidy|Cassidy]] and his personal bodyguard" } }
-      - { level: 2, from: l2-garage, status: { kills: "Kill no target by hand: only the gas may kill them. Others may die, except [[npc/spencer-green]].", alive: "all targets until the gas runs; [[npc/spencer-green]] always; [[npc/nolan-cassidy|Cassidy]] and his personal bodyguard" } }
-      - { level: 3, from: l3-inside }
+    status: { kills: "Kill no target by hand: only the gas may kill them. Others may die, except [[npc/spencer-green]] from level 2.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the fumigator only", exit: "[[exit/bridge]], on every level", alive: "all targets until the gas runs; [[npc/spencer-green]] always from level 2; [[npc/nolan-cassidy|Cassidy]] and his personal bodyguard" }
     goal: "Gas the [[area/cassidy-property|Cassidy house]] with its own [[object/fumigation-machine|fumigator]] while the right people are inside and the wrong ones are not. Easy to work out and plain to carry out, players say; the waiting is the hard part."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
@@ -99,17 +89,8 @@ runs:
       - { id: l1-fence, at: "object/camera#4", do: "Level 1: through the reservoir to the machine",
           text: "Rules of level 1: all six bodyguards, [[npc/spencer-green]] included, must die by the fumigator; nobody may be killed another way. From [[target/james-batty|Batty]]'s garden go through the [[area/protected-reservoir]], climb over the fence into the [[area/cassidy-property|Cassidy grounds]] and shoot the camera that watches the machine on the south side of the house.",
           sources: [ludo-wc-574, wiki-nolan-disinfection] }
-      - id: l1-poison
-        at: "object/fumigation-machine#1"
-        do: "Level 1: poison the machine and wait"
-        text: "Put the [[item/lethal-poisonous-frog]] from the [[area/protected-reservoir]] in, then hide in the bush beside it. Do not switch on yet."
-        unverified: "The loadout notes name the frog as the map's fallback for the pills; no source shows it going into the fumigator. If the machine does not take it, look for another lethal poison on the map."
-        variants:
-          - requires: [{ item: item/lethal-pills }]
-            do: "Level 1: poison the machine and wait"
-            text: "Put the [[item/lethal-pills]] in, then hide in the bush beside it. Do not switch on yet."
-        sources: [ludo-wc-574, hitmaps-wc]
-      - { id: l1-gas, at: "object/fumigation-machine#0", do: "Level 1: switch on at the right moment", warn: [timed],
+      - { id: l1-poison, at: "object/fumigation-machine#1", do: "Level 1: poison the machine and wait", text: "Put the [[item/lethal-pills]] in, then hide in the bush beside it. Do not switch on yet.", sources: [ludo-wc-574, hitmaps-wc] }
+      - { id: l1-gas, at: "object/fumigation-machine#0", do: "Level 1: switch on at the right moment",
           text: "At the start [[npc/nolan-cassidy|Cassidy]] and his personal bodyguard are inside and one target, [[target/keven-body]], is out patrolling the back yard. Stay in the bush until he walks away from the machine, then go and stand at it. The moment he walks back into the house, switch on: by then [[npc/nolan-cassidy|Cassidy]] should be outside. Get back over the fence.",
           note: "The wiki names the same two conditions: [[target/keven-body]] indoors, [[npc/nolan-cassidy|Cassidy]] and his bodyguard out. If you switch on too early, [[target/keven-body]] may still walk into the gas by himself, but [[npc/exterminator|the other exterminator]] may have switched it off by then.",
           sources: [ludo-wc-574, wiki-nolan-disinfection, whittleton-creek-escalations-peacock-nolan] }
@@ -118,7 +99,7 @@ runs:
           text: "Rules of level 2: the five bodyguards without [[npc/spencer-green]] must die by the fumigator, and [[npc/spencer-green]] must stay alive. Run west out of [[target/james-batty|Batty]]'s garden to the street and into the garage of the [[area/cassidy-property]], close the garage door behind you and start the generator inside. One target comes out of the house to switch it off; [[npc/spencer-green]] does not come this time. Subdue the man, switch the generator off and drag him back into the house: asleep or awake, he has to be indoors for the gas.",
           note: "The generator stands inside the garage, next to its door into the house; the map pin and a forum player's description agree on that.",
           sources: [ludo-wc-574, hitmaps-wc, whittleton-creek-escalations-forum-garage-generator, whittleton-creek-escalations-peacock-nolan] }
-      - { id: l2-spencer, at: area/security-room, do: "Level 2: put Spencer in the garage", warn: [trespassing], requires: [{ item: item/modern-sedative-syringe }],
+      - { id: l2-spencer, at: area/security-room, do: "Level 2: put Spencer in the garage",
           text: "[[npc/nolan-cassidy|Cassidy]] has left by now and [[npc/spencer-green]] is in the [[area/security-room]]. Use the [[item/modern-sedative-syringe]] on him from behind, shoot the recorder, and drag him into the garage, where the gas does not reach. Close the garage door, go back in, close the inner door and leave through the window.",
           note: "The wiki's other hiding place is the closet of the sleeping quarters upstairs, after dealing with that room's camera.",
           sources: [ludo-wc-574, wiki-nolan-disinfection, forum-esc-nolan-tip] }

@@ -36,7 +36,7 @@ Importers: `npm run import` (HITMAPS pins, floor plans and wiki pictures) and `n
 read the missions from `data/` and write into `data/`.
 
 Tests run against a built site (`npx astro preview`): `tests/smoke.cjs`, `tests/check.cjs`, `tests/check-pages.cjs`,
-`tests/profile.cjs`, `tests/features.cjs` (set `BASE`), and `npm run test:schema` without a server.
+`tests/profile.cjs` (set `BASE`), `tests/features.cjs` (against a build of the fixture made by `tests/fixtures/make-data.mjs`, see its header), and `npm run test:schema` without a server.
 
 ## Profile export script
 

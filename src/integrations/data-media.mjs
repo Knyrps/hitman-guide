@@ -28,7 +28,7 @@ export default function dataMedia() {
       'astro:build:done': ({ dir }) => {
         const out = fileURLToPath(dir);
         // A file that public/ already put there wins; the two folders hold different files (README of data/).
-        fs.cpSync(MEDIA, out, { recursive: true, force: false });
+        fs.cpSync(MEDIA, out, { recursive: true, force: false, dereference: true });
       },
     },
   };

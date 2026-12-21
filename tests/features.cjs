@@ -1,8 +1,11 @@
-// The optional schema features of data/README.md, on their example in whittleton-creek-escalations (Runs 1 and 2):
+// The optional schema features of data/README.md, on their example: the TEST FIXTURE guide of whittleton-creek-escalations
+// (tests/fixtures/features/guide.yaml, Runs 1 and 2; the real guide carries none of it):
 // explicit rule set, explicit condition state, keep-alive lines that end at a step, escalation levels with their own
 // conditions, step warnings, step requirements and variants (with the main line one click away), run requirements.
-// Run against a build with the default profile (BASE) and, if given, one built with PROFILE=new-player (NP_BASE):
-//   BASE=http://localhost:4321/hitman-guide/ NP_BASE=http://localhost:4322/hitman-guide/ node tests/features.cjs
+// Build the fixture, once with the default profile (BASE) and, if given, once with PROFILE=new-player (NP_BASE):
+//   node tests/fixtures/make-data.mjs /tmp/fx && DATA_DIR=/tmp/fx npx astro build --outDir /tmp/fx-site
+//   DATA_DIR=/tmp/fx PROFILE=new-player npx astro build --outDir /tmp/fx-np   (serve both under /hitman-guide/)
+//   BASE=http://localhost:4323/hitman-guide/ NP_BASE=http://localhost:4324/hitman-guide/ node tests/features.cjs
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:4321/hitman-guide/';
 const NP = process.env.NP_BASE;
