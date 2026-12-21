@@ -155,10 +155,11 @@ export function playData(m: GuideMap) {
     baseline: m.state.done, xp: Object.fromEntries(m.challenges.map((c) => [c.id, c.xp ?? 0])),
     keep: m.challenges.filter((c) => c.reward || c.category === 'The Classics').map((c) => c.id),
     challenges: challengeMeta(m),
-    // Chains this unit is a stop of: shown at the debrief of the run that pays the stop, with the way to the next one.
-    chains: loadChains().flatMap((c) => c.stops.map((st, i) => ({ st, i, c })).filter((x) => x.st.unit === m.id).map(({ st, i, c }) => ({
-      id: c.id, name: c.name, n: i + 1, total: c.stops.length, run: st.run, challenge: st.challenge,
-      next: c.stops[i + 1] ? { unit: c.stops[i + 1].unit, challenge: c.stops[i + 1].challenge, label: `${c.stops[i + 1].place}, Run ${c.stops[i + 1].runNo}`, href: c.stops[i + 1].runHref } : null,
+    // Chains this unit is a stop of: shown at the debrief of the run that pays the stop. An ordered chain names the stop
+    // after it; a tally only says that the run counts (which stop is next depends on the ticks).
+    chains: loadChains().flatMap((c) => c.stops.map((st, i) => ({ st, i, c })).filter((x) => x.st.unit === m.id && x.st.run).map(({ st, i, c }) => ({
+      id: c.id, name: c.name, kind: c.kind, n: i + 1, total: c.stops.length, run: st.run, need: st.need, played: !!st.played,
+      next: c.kind === 'ordered' && c.stops[i + 1] ? { label: `${c.stops[i + 1].place}, Run ${c.stops[i + 1].runNo}`, href: c.stops[i + 1].runHref } : null,
       page: url(`chains/#${c.id}`),
     }))),
     hasMap: m.hasMap, blocks: m.route.blocks,

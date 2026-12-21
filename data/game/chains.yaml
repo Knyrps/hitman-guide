@@ -1,6 +1,13 @@
-# Chains: challenges that are played on several missions in a fixed order. Each stop names a unit and the challenge that
-# is paid there; the build finds the run and the step that earns it. The Chains page walks the stops in order and sends
-# the player straight into the run of the next open one. A wrong unit or challenge id fails the build.
+# Chains: everything that is played over more than one mission. The Chains page walks each one and sends the player
+# straight into the run of the next open stop. A wrong unit, run or challenge id fails the build; a unit that is not in
+# the data set is skipped.
+#
+# kind: ordered (default)  the stops are played in this order. A stop is { map, challenge } (the build finds the run and
+#                          step that earns it), { map, run } (done when everything that run earns is ticked) or
+#                          just { map } (a mission to play: done as soon as any of its challenges is ticked).
+# kind: tally              any stops count, in any order; `tiers` are the counts at which the game pays a reward.
+#                          `collect: { challenge: <id> }` takes every unit with a step that earns that challenge;
+#                          `collect: { escalations: <game> }` takes every run of every escalation unit of that game.
 chains:
   - id: codename-47
     name: Codename 47
@@ -12,3 +19,47 @@ chains:
       - { map: bangkok, challenge: traditions-of-the-trade }
       - { map: berlin, challenge: explosions-run-loose }
       - { map: carpathian-mountains, challenge: the-setup }
+
+  - id: patient-zero
+    name: Patient Zero campaign
+    text: "Four bonus missions that open one after the other (game data): The Source opens The Author, The Author opens The Vector, The Vector opens Patient Zero. A stop counts as soon as anything of that mission is ticked; the button opens its first run."
+    stops:
+      - { map: bangkok-the-source }
+      - { map: sapienza-the-author }
+      - { map: colorado-the-vector }
+      - { map: hokkaido-patient-zero }
+
+  - id: silent-assassin
+    name: Silent Assassin on many missions
+    kind: tally
+    text: "The Silent Assassin rating counts once per mission. The game pays a reward at 5, 12 and 17 missions (game data: 39 missions count)."
+    collect: { challenge: silent-assassin }
+    tiers: [{ at: 5 }, { at: 12, reward: Classic Coin }, { at: 17, reward: Fiber Wire Classic }]
+
+  - id: silent-assassin-suit-only
+    name: Silent Assassin, Suit Only on many missions
+    kind: tally
+    text: "Silent Assassin in the suit counts once per mission. The game pays a reward at 5, 12 and 17 missions (game data: 38 missions count)."
+    collect: { challenge: silent-assassin-suit-only }
+    tiers: [{ at: 5 }, { at: 12 }, { at: 17 }]
+
+  - id: sniper-assassin
+    name: Sniper Assassin on many missions
+    kind: tally
+    text: "Sniper Assassin counts once per mission. The game pays a reward at 5, 12 and 17 missions (game data: 35 missions count)."
+    collect: { challenge: sniper-assassin }
+    tiers: [{ at: 5 }, { at: 12, reward: Black Leather Briefcase }, { at: 17 }]
+
+  - id: escalation-track-1
+    name: Escalation track 1
+    kind: tally
+    text: "Every finished escalation on a HITMAN 1 location counts (ICA Facility to Hokkaido). The game pays a reward at 1, 3, 6, 9, 12 and 15. Only escalations that have a guide here are listed; one you finished before the guide was written is not counted."
+    collect: { escalations: HITMAN }
+    tiers: [{ at: 1 }, { at: 3 }, { at: 6 }, { at: 9 }, { at: 12 }, { at: 15 }]
+
+  - id: escalation-track-2
+    name: Escalation track 2
+    kind: tally
+    text: "Every finished escalation on a HITMAN 2 location counts (Hawke's Bay to Haven Island). The game pays a reward at 1, 3, 6, 9, 12, 15, 18, 21, 24, 26 and 28. Only escalations that have a guide here are listed; one you finished before the guide was written is not counted."
+    collect: { escalations: HITMAN 2 }
+    tiers: [{ at: 1 }, { at: 3 }, { at: 6 }, { at: 9 }, { at: 12 }, { at: 15 }, { at: 18 }, { at: 21 }, { at: 24 }, { at: 26 }, { at: 28 }]
