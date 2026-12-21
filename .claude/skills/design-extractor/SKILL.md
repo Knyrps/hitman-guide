@@ -37,8 +37,13 @@ Colour: background, panel, raised panel, line, text, dim text, accent, focus or 
 Type: display heading, section heading, label, body, number or counter.
 Components: menu tile, list row, tab bar, button and key prompt, objective line, notification popup, progress bar, minimap frame, tooltip.
 Geometry: corner radius, border, spacing scale, grid.
+States: focused, unfocused, hover, pressed, disabled, locked, under a modal scrim.
+Elevation: shadows and layering, or their measured absence.
+Iconography: style, frame, size, colour on each surface.
+Voice: case rules, how numbers, units and option values are written.
 Imagery: how photos are cropped, tinted and overlaid with text.
 Motion: transitions, popups, selection.
+Screens, for a game: main menu and every top tab, every Options page including Controls and key bindings, planning and loadout, the HUD in calm and alert states, map, pause, dialogs, mission end, loading, save list.
 
 ## DESIGN.md sections
 
@@ -50,8 +55,9 @@ Motion: transitions, popups, selection.
 6. Imagery
 7. Motion
 8. Mapping to this app (which guide element takes which component: run cards, step list, status rail, map pins, save slots)
-9. Open points (everything `unverified`, and surfaces without a reference)
+9. Completeness check: a table with one row per checklist line, each `measured`, `covered`, `not present in the source`, `no reference` or `unverified`, with its reference. The extraction is whole only when no row is left without a status.
+10. Open points (everything `unverified` or `no reference`, and what would close each)
 
 ## Boundaries
 
-This is a fan guide with its own identity *based on* the game's UI. Extract the language: proportions, colour roles, type character, layout logic. The game's own assets stay in the game: its logo and wordmarks, icon artwork, UI textures and its licensed typefaces are described in DESIGN.md but never copied into the repo; use open-licence typefaces and the app's own icons (one generic icon per link type, as CLAUDE.md says). Reference images in `design/refs/` that he did not make himself are listed in `design/refs/SOURCES.md` with their origin.
+This is a fan guide with its own identity *based on* the game's UI. Extract the language: proportions, colour roles, type character, layout logic. The game's own assets stay in the game: its logo and wordmarks, icon artwork, UI textures and its licensed typefaces are described in DESIGN.md but never copied into the repo; use open-licence typefaces and the app's own icons (one generic icon per link type, as CLAUDE.md says). Reference images he did not make himself stay out of git (`design/refs/*.jpg` and `*.png` are ignored); `design/refs/SOURCES.md` records their origin, date and the file names DESIGN.md cites, so the set can be restored. Sites that refuse automated access are left alone: he downloads from them in his own browser and uploads the files.

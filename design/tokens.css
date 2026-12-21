@@ -1,0 +1,62 @@
+/* Design tokens extracted from the HITMAN 3 / World of Assassination UI.
+   Evidence and rules: design/DESIGN.md. Names match src/styles/global.css
+   where the role is the same, so a later switch is a file swap. */
+:root {
+  /* surfaces: opaque values measured over the dark menu background */
+  --bg: #0b0f10;            /* menu background, mid screen */
+  --bg-top: #192229;        /* same background at the top edge (vertical gradient) */
+  --bg-bottom: #050608;
+  --strip: #1c262f;         /* full-width navigation strip */
+  --panel: #2d3039;         /* tiles, dialog, unselected buttons */
+  --panel2: #3e4148;        /* raised: item tile image area */
+  --track: #363940;         /* progress and slider track */
+  --line: #3a3f48;          /* hairline between panels (derived, not sampled) */
+  --panel-alpha: rgb(45 48 57 / 0.88);   /* panels are translucent over artwork; opacity unverified */
+  --strip-alpha: rgb(28 38 47 / 0.80);
+  --scrim: rgb(0 0 0 / 0.5);             /* behind a dialog: red #fa000e reads as #7d0006 */
+
+  /* text */
+  --text: #ffffff;
+  --dim: #b9bdc2;           /* game uses #c4c4c4 for unfocused labels; adjusted for the panel */
+  --disabled: #5c6063;      /* game value; 3.0:1 on --bg, decoration and disabled only */
+  --on-light: #000000;      /* text on white and yellow bars */
+
+  /* accent and states */
+  --accent: #fa000e;        /* selection, focus, targets, alerts */
+  --accent-small: #e0000c;  /* same role behind text under 18px: white on it is 5.0:1 (game value 4.1:1) */
+  --accent-text: #ff6b73;   /* red as text on dark: 4.8:1 on --panel (game value 3.2:1) */
+  --accent-dim: #7d0006;    /* selection seen through the scrim */
+  --ok: #32ff49;            /* "online", positive status */
+  --warn: #fec900;          /* hostile area, trespassing: black text on it */
+  --info: #00ffdc;          /* opportunities, mission stories, agency pickups */
+  --inverse: #ffffff;       /* white bar with black text: titles, personal best */
+
+  /* type: the game's typeface is licensed; Inter Tight is the open stand-in (unverified match) */
+  --font: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --tracking: -0.01em;   /* -0.02em rendered visibly tighter than the game in the specimen */
+  --w-body: 500;
+  --w-label: 700;
+  --w-title: 800;
+  --fs-prompt: 0.875rem;    /* 14-15px at a 1024px-high frame */
+  --fs-body: 1rem;
+  --fs-label: 1rem;         /* tabs, chips: bold caps */
+  --fs-row: 1.3rem;         /* list rows, sidebar: bold caps */
+  --fs-kicker: 1.2rem;
+  --fs-title: 2.75rem;      /* page and selection title: heavy caps */
+  --lh-tight: 1.05;
+
+  /* geometry */
+  --radius: 0;              /* every panel, tile, bar and button is square */
+  --radius-key: 4px;        /* only key caps and icon frames are rounded */
+  --gap-hair: 3px;          /* gap between tiles and between chips */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2.5rem;
+  --row: 3.4rem;            /* 55px: nav strip, list row, tile label, button */
+  --chip: 1.6rem;           /* 26px: category chips */
+  --margin: 4.25vw;         /* left and right page margin */
+  --icon: 2rem;             /* boxed icon beside a label */
+  --bar: 4px;               /* progress bar thickness */
+
+  /* motion: not measured (stills only) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+}
