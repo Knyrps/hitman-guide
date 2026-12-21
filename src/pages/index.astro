@@ -8,6 +8,15 @@ const own = (m: M) => m.challenges.filter((c) => !c.crossMap);
 const open = (m: M) => own(m).filter((c) => !m.state.done.includes(c.id)).length;
 // Item and suit unlocks still to be had in a mission: the rewards of its own unfinished challenges.
 const unlocks = (m: M) => own(m).filter((c) => c.reward && !m.state.done.includes(c.id)).map((c) => m.entities.get(c.reward!)?.name ?? c.reward!);
+// What is left to play: the runs that still pay an unfinished challenge, and the steps in them.
+const left = (m: M) => {
+  const runs = m.route.runs.filter((r) => r.legs.some((l) => l.earns.some((c) => !m.state.done.includes(c))));
+  const openIds = new Set(runs.flatMap((r) => r.legs.flatMap((l) => l.earns)).filter((c) => !m.state.done.includes(c)));
+  const xp = m.challenges.filter((c) => openIds.has(c.id)).reduce((n, c) => n + (c.xp ?? 0), 0);
+  // `pays` counts what those runs actually earn, which can be less than what is open (some challenges are left out on purpose).
+  return { runs: runs.length, steps: runs.reduce((n, r) => n + r.legs.length, 0), xp, pays: openIds.size };
+};
+const sorts = [['story', 'Story order'], ['steps', 'Fewest steps left'], ['runs', 'Fewest runs left'], ['open', 'Most open challenges'], ['xp', 'Most XP left'], ['value', 'Most challenges per step']];
 const groupBy = <T,>(xs: T[], key: (x: T) => string) => [...new Set(xs.map(key))].map((k) => [k, xs.filter((x) => key(x) === k)] as const);
 const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
 const kindLabel: Record<string, string> = { story: 'Story', escalations: 'Escalations', extra: 'Extra mission' };
@@ -18,16 +27,36 @@ const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindL
   <p class="dim">Challenge routes per location. Pick a mission.</p>
   <p class="kindfilter">
     {kinds.map(([k, label]) => <label><input type="checkbox" data-kind={k} checked /> {label}</label>)}
+    <label class="sortby">Sort by <select id="sortby">{sorts.map(([v, t]) => <option value={v}>{t}</option>)}</select></label>
+    <label><input type="checkbox" id="hidedone" /> Hide finished</label>
   </p>
+  <section id="flat" hidden>
+    <table class="maplist flatlist">
+      <thead><tr><th>Mission</th><th>Kind</th><th>Runs left</th><th>Steps left</th><th>Unfinished challenges</th><th>XP left</th><th>Unlocks left</th></tr></thead>
+      <tbody>
+        {maps.map((m, i) => { const l = left(m); return (
+          <tr data-kind={m.kind} data-i={i} data-runs={l.runs} data-steps={l.steps} data-open={open(m)} data-xp={l.xp} data-value={l.steps ? l.pays / l.steps : 0}>
+            <td><a href={url(`${m.id}/`)}><b>{m.meta.mission}</b></a> <span class="dim small">{m.meta.name}</span></td>
+            <td class="dim">{label(m)}</td>
+            <td>{l.runs || <span class="dim">none</span>}</td>
+            <td>{l.steps || <span class="dim">none</span>}</td>
+            <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {own(m).length}</span></> : <span class="dim">all done</span>}</td>
+            <td>{l.xp ? l.xp.toLocaleString('en') : <span class="dim">none</span>}</td>
+            <td>{unlocks(m).length ? <><b>{unlocks(m).length}</b> <span class="dim small">{unlocks(m).join(', ')}</span></> : <span class="dim">none</span>}</td>
+          </tr>
+        ); })}
+      </tbody>
+    </table>
+  </section>
   {groupBy(maps, (m) => m.game).map(([g, inGame]) => (
     <section class="game">
       <h2>{g}</h2>
       <table class="maplist">
-        <thead><tr><th>Mission</th><th>Kind</th><th>Unfinished challenges</th><th>Unlocks left</th></tr></thead>
+        <thead><tr><th>Mission</th><th>Kind</th><th>Runs · steps left</th><th>Unfinished challenges</th><th>Unlocks left</th></tr></thead>
         {groupBy(inGame, (m) => m.location).map(([, units]) => (
           <tbody class="loc">
             <tr class="lochead">
-              <th colspan="4">
+              <th colspan="5">
                 <span class="locname">{units[0].meta.name}</span>
                 <span class="dim small">{units[0].hasMap && <>Mastery {units[0].state.masteryLevel}/{units[0].meta.maxLevel}
                   {units[0].xpNeeded > 0 && <> · {units[0].xpNeeded.toLocaleString('en')} XP still needed</>}
@@ -35,9 +64,10 @@ const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindL
               </th>
             </tr>
             {units.map((m) => (
-              <tr data-kind={m.kind}>
+              <tr data-kind={m.kind} data-steps={left(m).steps}>
                 <td><a href={url(`${m.id}/`)}><b>{m.meta.mission}</b></a></td>
                 <td class="dim">{label(m)}</td>
+                <td>{left(m).runs ? <>{left(m).runs} · {left(m).steps}</> : <span class="dim">none</span>}</td>
                 <td>{open(m) ? <><b>{open(m)}</b> <span class="dim small">of {own(m).length}</span></> : <span class="dim">all done</span>}</td>
                 <td>{unlocks(m).length ? <><b>{unlocks(m).length}</b> <span class="dim small">{unlocks(m).join(', ')}</span></> : <span class="dim">none</span>}</td>
               </tr>
@@ -49,18 +79,31 @@ const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindL
   ))}
   <script is:inline>
     (() => {
-      const KEY = 'hitman-guide:kinds';
-      const boxes = [...document.querySelectorAll('.kindfilter input')];
+      const KEY = 'hitman-guide:kinds', SKEY = 'hitman-guide:sort', HKEY = 'hitman-guide:hidedone';
+      const boxes = [...document.querySelectorAll('.kindfilter input[data-kind]')];
+      const sel = document.getElementById('sortby'), hide = document.getElementById('hidedone');
+      const flat = document.getElementById('flat'), body = flat.querySelector('tbody');
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+      // Ascending for effort (steps, runs), descending for what there is to gain. Finished missions always sink to the end.
+      const asc = { steps: 1, runs: 1, open: -1, xp: -1, value: -1 };
       const apply = () => {
         const on = Object.fromEntries(boxes.map((b) => [b.dataset.kind, b.checked]));
-        for (const tr of document.querySelectorAll('tr[data-kind]')) tr.hidden = !on[tr.dataset.kind];
+        const by = sel.value, story = by === 'story';
+        for (const tr of document.querySelectorAll('tr[data-kind]')) tr.hidden = !on[tr.dataset.kind] || (hide.checked && +tr.dataset.steps === 0);
+        flat.hidden = story;
         // A location or a game with nothing left to show disappears with its heading.
-        for (const s of document.querySelectorAll('tbody.loc, section.game')) s.hidden = !s.querySelector('tr[data-kind]:not([hidden])');
-        try { localStorage.setItem(KEY, JSON.stringify(on)); } catch {}
+        for (const s of document.querySelectorAll('tbody.loc, section.game')) s.hidden = !story || !s.querySelector('tr[data-kind]:not([hidden])');
+        if (!story) {
+          const rows = [...body.children];
+          rows.sort((a, b) => (+a.dataset.steps === 0) - (+b.dataset.steps === 0) || asc[by] * (+a.dataset[by] - +b.dataset[by]) || +a.dataset.i - +b.dataset.i);
+          body.append(...rows);
+        }
+        try { localStorage.setItem(KEY, JSON.stringify(on)); localStorage.setItem(SKEY, by); localStorage.setItem(HKEY, hide.checked ? '1' : ''); } catch {}
       };
       for (const b of boxes) { if (b.dataset.kind in saved) b.checked = saved[b.dataset.kind]; b.addEventListener('change', apply); }
+      try { const v = localStorage.getItem(SKEY); if (v && asc[v] || v === 'story') sel.value = v; hide.checked = !!localStorage.getItem(HKEY); } catch {}
+      sel.addEventListener('change', apply); hide.addEventListener('change', apply);
       apply();
     })();
   </script>
