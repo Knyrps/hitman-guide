@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { url } from '../lib/data';
+---
+<Base title="Not found" section="none">
+  <main id="main">
+    <div class="sheet">
+      <PageHead icon="wiki/intel.webp" kicker="Hitman mastery guide" title="Not found" />
+      <p class="lead">No page of the guide lives at this address. <a href={url()}>All maps</a> lists every mission.</p>
+    </div>
+  </main>
+  <script>
+    import '../scripts/hg/shell.js';
+    (async () => { await (window as any).HG.shell({ section: 'none' }); document.body.dataset.ready = '1'; })();
+  </script>
+</Base>

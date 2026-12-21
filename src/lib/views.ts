@@ -171,7 +171,7 @@ export function homeData() {
   for (const [i, id] of mapIds().entries()) {
     const m = loadMap(id);
     const nm = noMastery(m);
-    units.push({ id, loc: m.meta.name, mission: m.meta.mission, masteryLevel: nm ? null : m.state.masteryLevel, maxLevel: m.meta.maxLevel,
+    units.push({ id, loc: m.meta.name, mission: m.meta.mission, hasMap: m.hasMap, masteryLevel: nm ? null : m.state.masteryLevel, maxLevel: m.meta.maxLevel,
       xpPerLevel: nm ? null : m.meta.xpPerLevel, ...(nm ? { noMastery: true } : {}) });
     const left = leftOf(m);
     const own = m.challenges.filter((c) => !c.crossMap);
@@ -197,7 +197,7 @@ export function journeyData() {
       locations.push(loc);
     }
     loc.units.push(id);
-    units.push({ id, loc: info.location, locName: m.meta.name, game: info.game, mission: m.meta.mission, kind: info.kind, kindLabel: kindLabel(id),
+    units.push({ id, loc: info.location, locName: m.meta.name, game: info.game, mission: m.meta.mission, hasMap: m.hasMap, kind: info.kind, kindLabel: kindLabel(id),
       crossMap: m.challenges.filter((c) => c.crossMap).map((c) => c.id) });
   }
   for (const l of locations) {

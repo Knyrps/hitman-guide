@@ -455,7 +455,7 @@
       ${n.unlocks.length ? `<div><h3 style="margin-bottom:.3rem">Unlocks left</h3><ul class="plain">${n.unlocks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${runs.length ? `<div><h3 style="margin-bottom:.3rem">Runs</h3><div class="runs">${runs.map(runRow).join('')}</div></div>` : ''}
       <div class="dfoot"><a class="btn primary block" href="${HG.playHref(all.meta, u.id, n.runs)}">${cont}</a>
-        <div class="links">${['challenges', 'unlocks', 'map', 'glossary'].map((s) => `<a href="${HG.sectionUrl(s, u.id)}">${s[0].toUpperCase()}${s.slice(1)}</a>`).join('')}</div></div>`;
+        <div class="links">${['challenges', 'unlocks', 'map', 'glossary'].filter((s) => s !== 'map' || u.hasMap !== false).map((s) => `<a href="${HG.sectionUrl(s, u.id)}">${s[0].toUpperCase()}${s.slice(1)}</a>`).join('')}</div></div>`;
   }
   /** Select a mission. scroll: bring it to the middle (jumps from the bar). Otherwise the clicked row stays exactly where
    *  it was on screen, although the detail panel under the old row closes and a new one opens under this one. */

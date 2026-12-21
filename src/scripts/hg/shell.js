@@ -125,6 +125,8 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
   HG.store = store;
 
   const SECTIONS = [['play', 'Play'], ['challenges', 'Challenges'], ['unlocks', 'Unlocks'], ['map', 'Map'], ['glossary', 'Glossary']];
+  // Units without a floor plan (the Sniper Assassin maps) have no Map section (CLAUDE.md, "Units without a floor plan").
+  const sections = (u) => SECTIONS.filter((s) => s[0] !== 'map' || u.hasMap !== false);
 
   let home = null, drop = null, dropBtn = null;
   HG.home = async () => (home ??= await HG.json(HG.url('home.json')));
@@ -150,7 +152,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
       d.innerHTML = `<span class="srch">${HG.lib('search')}<input type="search" placeholder="Filter missions and locations" aria-label="Filter units"></span><div class="scroll" role="listbox"></div>`;
       const box = d.querySelector('.scroll'), inp = d.querySelector('input');
       const sect = SECTIONS.find((s) => s[0] === ctx.section) ?? SECTIONS[0];
-      const href = (id) => HG.sectionUrl(sect[0], id);
+      const href = (id) => HG.sectionUrl(sect[0] === 'map' && home.units.find((x) => x.id === id)?.hasMap === false ? 'play' : sect[0], id);
       function fill() {
         // Accents folded and every typed word matched anywhere ("sgail" finds Isle of Sgàil, "pill whittleton" finds A Bitter Pill).
         const fold = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -203,7 +205,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
       `<a class="glob" href="${HG.url('achievements/')}"${ctx.section === 'achievements' ? ' aria-current="page"' : ''}>Achievements</a>` +
       (u ? `<button class="unitsw" type="button" id="unitsw" aria-haspopup="dialog" aria-expanded="false" title="Switch mission (/)"><span><span class="lc">${HG.esc(u.loc)} </span><small>${HG.esc(u.mission)}</small></span><kbd>/</kbd></button>`
          : `<button class="unitsw" type="button" id="unitsw" aria-haspopup="dialog" aria-expanded="false" title="Switch mission (/)"><span>Pick a mission</span><kbd>/</kbd></button>`) +
-      (u ? SECTIONS.map(sec).join('') : '') +
+      (u ? sections(u).map(sec).join('') : '') +
       `<button class="secmenu" type="button" id="secmenu" aria-haspopup="dialog" aria-expanded="false"><span>${HG.esc((SECTIONS.find((s) => s[0] === ctx.section) ?? ['', 'Menu'])[1])}</span><span class="caret"></span></button>` +
       '<span class="spacer"></span>' +
       (u && u.masteryLevel != null ? `<span class="badge" title="Mastery level of ${HG.esc(u.loc)}"><span class="bt">Mastery</span><span class="bnum"><b>${u.masteryLevel} / ${u.maxLevel}</b><span class="mtrack mini" aria-hidden="true">${Array.from({ length: u.maxLevel }, (_, k) => `<i${k < u.masteryLevel ? ' class="on"' : ''}></i>`).join('')}</span></span></span>` : '') +
@@ -211,7 +213,7 @@ import { buildStatus as buildStatusOf, importStatus } from '../status.ts';
     document.getElementById('unitsw').addEventListener('click', (e) => switcher(e.currentTarget, ctx));
     document.getElementById('secmenu').addEventListener('click', (e) => menu(e.currentTarget, [
       { label: 'All maps', href: HG.homeUrl(), current: ctx.section === 'home' }, { label: 'Achievements', href: HG.url('achievements/'), current: ctx.section === 'achievements' },
-      ...(u ? SECTIONS.map((s) => ({ label: s[1], href: HG.sectionUrl(s[0], u.id), current: ctx.section === s[0] })) : []),
+      ...(u ? sections(u).map((s) => ({ label: s[1], href: HG.sectionUrl(s[0], u.id), current: ctx.section === s[0] })) : []),
     ]));
     document.getElementById('utilmenu').addEventListener('click', (e) => menu(e.currentTarget, [
       { label: 'Export status', run: exportStatus }, { label: 'Keyboard keys', key: '?', run: keyHelp },
