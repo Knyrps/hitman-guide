@@ -8,6 +8,7 @@ const own = (m: M) => m.challenges.filter((c) => !c.crossMap);
 const open = (m: M) => own(m).filter((c) => !m.state.done.includes(c.id)).length;
 // Item and suit unlocks still to be had in a mission: the rewards of its own unfinished challenges.
 const unlocks = (m: M) => own(m).filter((c) => c.reward && !m.state.done.includes(c.id)).map((c) => m.entities.get(c.reward!)?.name ?? c.reward!);
+const groupBy = <T,>(xs: T[], key: (x: T) => string) => [...new Set(xs.map(key))].map((k) => [k, xs.filter((x) => key(x) === k)] as const);
 // What is left to play: the runs that still pay an unfinished challenge, and the steps in them.
 const left = (m: M) => {
   const runs = m.route.runs.filter((r) => r.legs.some((l) => l.earns.some((c) => !m.state.done.includes(c))));
@@ -16,8 +17,30 @@ const left = (m: M) => {
   // `pays` counts what those runs actually earn, which can be less than what is open (some challenges are left out on purpose).
   return { runs: runs.length, steps: runs.reduce((n, r) => n + r.legs.length, 0), xp, pays: openIds.size };
 };
+// The whole journey, by steps: every run that pays a challenge counts with its steps; a run counts as done once nothing it
+// pays is open any more. Summed per location in story order, for the bar at the top of the page.
+const span = (m: M) => {
+  const paying = m.route.runs.filter((r) => r.legs.some((l) => l.earns.length));
+  const total = paying.reduce((n, r) => n + r.legs.length, 0);
+  return { total, done: total - left(m).steps, runsTotal: paying.length, runsDone: paying.length - left(m).runs };
+};
+const journey = groupBy(maps, (m) => m.location).map(([, units]) => {
+  const t = units.reduce((a, m) => { const x = span(m); return { total: a.total + x.total, done: a.done + x.done }; }, { total: 0, done: 0 });
+  return { name: units[0].meta.name, game: units[0].game, href: url(`${units[0].id}/`), ...t };
+}).filter((l) => l.total);
+const J = journey.reduce((a, l) => ({ total: a.total + l.total, done: a.done + l.done }), { total: 0, done: 0 });
+const R = maps.reduce((a, m) => { const x = span(m); return { total: a.total + x.runsTotal, done: a.done + x.runsDone }; }, { total: 0, done: 0 });
+const missionsDone = maps.filter((m) => span(m).total && !left(m).steps).length;
+const pct = (J.done / J.total) * 100;
+// A segment shows its location's name only if it is wide enough for it (the bar is about 1,300 px on a desktop), else a
+// three-letter code, else nothing; the full name and the numbers are in the tooltip either way.
+const fits = (l: { name: string; total: number }) => {
+  const w = (l.total / J.total) * 1300;
+  return w > l.name.length * 7.6 + 16 ? l.name : w > 44 ? l.name.replace(/^(The|Isle of) /, '').slice(0, 3) : '';
+};
+// The place to go on: the first location in story order that is started but not finished, else the first unfinished one.
+const nextUp = journey.find((l) => l.done > 0 && l.done < l.total) ?? journey.find((l) => l.done < l.total);
 const sorts = [['story', 'Story order'], ['steps', 'Fewest steps left'], ['runs', 'Fewest runs left'], ['open', 'Most open challenges'], ['xp', 'Most XP left'], ['value', 'Most challenges per step']];
-const groupBy = <T,>(xs: T[], key: (x: T) => string) => [...new Set(xs.map(key))].map((k) => [k, xs.filter((x) => key(x) === k)] as const);
 const kinds = [['story', 'Story missions'], ['escalations', 'Escalations'], ['extra', 'Extra missions']];
 const kindLabel: Record<string, string> = { story: 'Story', escalations: 'Escalations', extra: 'Extra mission' };
 const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindLabel[m.kind]);
@@ -25,6 +48,27 @@ const label = (m: M) => (m.game === 'Sniper Assassin' ? 'Sniper mission' : kindL
 <Base title="Maps">
   <h1>Mastery guide</h1>
   <p class="dim">Challenge routes per location. Pick a mission.</p>
+  <section class="journey" aria-label="Overall progress">
+    <div class="jhead">
+      <div class="jpct"><b>{pct.toFixed(1)}</b><i>%</i></div>
+      <div class="jfacts">
+        <div class="jline"><b>{J.done.toLocaleString('en')}</b> of {J.total.toLocaleString('en')} steps played</div>
+        <div class="dim small">{R.done} of {R.total} runs · {missionsDone} of {maps.filter((m) => span(m).total).length} missions finished · {(J.total - J.done).toLocaleString('en')} steps to go{nextUp && <> · next up: <a href={nextUp.href}>{nextUp.name}</a></>}</div>
+      </div>
+    </div>
+    <div class="jtotal" aria-hidden="true"><span class="jtfill" style={`width:${pct}%`}></span><span class="jnow" style={`left:${pct}%`}><b>{pct.toFixed(1)}%</b></span></div>
+    <div class="jtrack" role="img" aria-label={`${pct.toFixed(1)} percent of all steps played`}>
+      {journey.map((l, i) => (
+        <a class:list={["jseg", { full: l.done === l.total, part: l.done > 0 && l.done < l.total, newgame: journey[i - 1] && journey[i - 1].game !== l.game }]}
+           href={l.href} style={`flex-grow:${l.total};--f:${(l.done / l.total) * 100}%`}
+           title={`${l.name}: ${l.done} of ${l.total} steps`}>
+          <span class="jfill"></span>
+          <span class="jname">{fits(l)}</span>
+        </a>
+      ))}
+    </div>
+    <div class="jscale small dim"><span>Start</span><span>{[...new Set(journey.map((l) => l.game))].join(' · ')}</span><span>100%</span></div>
+  </section>
   <p class="kindfilter">
     {kinds.map(([k, label]) => <label><input type="checkbox" data-kind={k} checked /> {label}</label>)}
     <label class="sortby">Sort by <select id="sortby">{sorts.map(([v, t]) => <option value={v}>{t}</option>)}</select></label>
