@@ -34,6 +34,7 @@ intro: >-
   game's own scoring as the Peacock server implements it, a challenge finished in a run already counts for that run's score. Saving
   is off: a failed attempt is a restart. Single player only (HITMAN 3 dropped the co-op). No floor plan: no step has a marker.
 rules:
+  - "Places: this mission has no map and no labels, so places are described as you see them from your post above the prison. Left and right are your left and right, near is low in the view. Main building: at the back, left of the middle, with the red star over its door and the flag on its roof. Leftmost building: left of that. Security building: in the centre, with a large painting on its wall. Top right building: long and low, right of it, behind the walled yards. Main gate: near you, right of the middle, with a building beside it. [[target/roman-khabko]]'s yard with its wooden barracks: near you, lower left."
   - "No saving. A challenge counts only if it is finished inside one playthrough, but once earned it stays earned even if that run then fails."
   - "Each challenge adds its value to this mission's score multiplier for good: 1.0 with none, 3.0 with all 27. That is why the score run comes last."
   - "Ammunition (wiki): the standard round is Body-Piercing, unlimited; it goes through one person into the one behind. Wall-Piercing rounds (through walls and bodies) and Shockwave rounds (a blast that pushes) are few. Switch with X on the default keys (Polish guide)."
@@ -67,37 +68,38 @@ runs:
         - "None of your inventory can be brought into Sniper Assassin. The mode issues the [[item/druzhina-34-ica-arctic]]: unlimited Body-Piercing rounds (the standard round), a few Wall-Piercing and Shockwave rounds, Marksman slow-time aim, all from rifle level 1 (wiki)."
     legs:
       - { id: flag, do: "Lower the flag", earns: [false-flag],
-          text: "Shoot the mechanism at the base of the [[object/flag]] on top of the main building (the one with the Soviet star). [[target/roman-khabko]]'s release starts: he walks to the main building to meet the warden.",
+          text: "Shoot the mechanism at the base of the [[object/flag]] on top of the main building (at the back, left of the middle, with the red star over its door). [[target/roman-khabko]]'s release starts: he walks to the main building to meet the warden.",
           sources: [siberia-steam-text, siberia-steam-pl] }
       - { id: pants, do: "Shoot Khabko's clothes", earns: [where-are-my-pants],
-          text: "[[object/khabko-clothes|His clothes]] lie on a desk on the ground floor of the leftmost building, or on the upper floor of the building by the main gate. Shoot what you find in both places; it gets him to the main building faster.",
-          unverified: "The guide names the two places as alternatives and, in its section on [[challenge/this-is-fine]], speaks of shooting 'both of them'. Shoot both.",
-          sources: [siberia-steam-text] }
+          text: "[[object/khabko-clothes|His clothes]] lie on a desk on the ground floor of the leftmost building, and on the upper floor of the building beside the main gate (near you, right of the middle). Shoot them in both places; it gets him to the main building faster.",
+          unverified: "The guide names the two places as alternatives and, in its section on [[challenge/this-is-fine]], speaks of shooting 'both of them'; HITMAPS marks clothes in both. Shoot both.",
+          sources: [siberia-steam-text, siberia-hitmaps] }
       - { id: pills, do: "Spike their drink",
-          text: "Before [[target/roman-khabko]] arrives, shoot the [[object/sedative-pills]] in the right-most window of the main building's upper floor. The two meet there, drink and fall asleep: [[target/roman-khabko]] on the floor, [[target/vitaly-reznikov]] in a chair. Their guards stay with them; that does not matter.",
+          text: "Before [[target/roman-khabko]] arrives, shoot the [[object/sedative-pills]] in the right-most window on the main building's upper floor. The two meet there, drink and fall asleep: [[target/roman-khabko]] on the floor, [[target/vitaly-reznikov]] in a chair. Their guards stay with them; that does not matter.",
           unverified: "No source says how long the two sleep. The Polish guide has them wake once the fire starts, 'but it will be too late'. If they are awake and walking before the main building burns, repeat the run and spike the drink later, just before the last gate.",
           note: "This drink does not count for [[challenge/prison-food]]: a 2024 comment under the guide says only poisoned food does. That feat is in Run 4.",
           sources: [siberia-steam-text, siberia-steam-pl] }
       - { id: gates, do: "Open the gates, not the main one",
-          text: "Free the prisoners section by section: shoot the panels that open the inner gates and the padlock of the tower in the middle. Leave closed the main gate, the box at the bottom right and the gate behind the leftmost building. Prisoners pour out and riot.",
-          unverified: "The sources differ on the order for [[challenge/instigator]]. The guide opens every gate but the main one; a 2024 comment by a player who tried dozens of times says it only worked without pre-opening the gate behind the main building or shooting the bottom right box, opening that fence only once the riot had set it on fire. This step follows the comment.",
-          sources: [siberia-steam-text, siberia-steam-pl] }
+          text: "Free the prisoners section by section: shoot the panels that open the gates between the walled yards, and the padlock on the door of the security building in the centre. Leave closed the main gate, the box at the bottom right and the padlocked gate between the leftmost building and the main building. Prisoners pour out and riot.",
+          unverified: "Which box 'all the way to the bottom right' is, the comment does not say; if a panel sits lowest or furthest right, leave it. The sources differ on the order for [[challenge/instigator]]. The guide opens every gate but the main one; a 2024 comment by a player who tried dozens of times says it only worked without pre-opening the gate behind the main building or shooting the bottom right box, opening that fence only once the riot had set it on fire. This step follows the comment.",
+          sources: [siberia-steam-text, siberia-steam-pl, siberia-hitmaps] }
       - { id: fusil, do: "A Tiger into the rioting crowd", earns: [fusil-for-everyone],
           text: "While the prisoners riot below, shoot a [[target/siberian-tigers|Tiger]] standing on a catwalk above them so his body falls into the crowd: [[challenge/fusil-for-everyone]].",
-          unverified: "The wiki gives only 'off the catwalk'; which catwalk is not named. Pick a guard on any walkway over a section where prisoners riot.",
-          sources: [siberia-wiki-challenges, siberia-peacock-challenges] }
+          unverified: "The wiki gives only 'off the catwalk'; which catwalk is not named. HITMAPS marks the crowd in the walled yards between the main building and the main gate: pick a guard on any walkway along their walls.",
+          sources: [siberia-wiki-challenges, siberia-peacock-challenges, siberia-hitmaps] }
       - { id: buildings, do: "Four buildings on fire, one extinguisher", earns: [frothy-blanket],
           towards: [burning-down-the-house],
-          text: "Bottom-most building: shoot the explosive stuff piled outside it. Leftmost: the flammable material on its upper floor. The security building in the centre: the lock of the door at its base. Right of the main building: the [[object/gasoline-tanks]] on the truck bed. When guards spray a fire, shoot a [[object/fire-extinguishers|fire extinguisher]] in one's hands: [[challenge/frothy-blanket]].",
-          note: "The top right building has two guards on its roof doing this. The wiki calls [[challenge/frothy-blanket]] impossible; both Steam guides describe it working, and in the game data it completes on the explosion of a carried extinguisher, with no kill needed.",
-          sources: [siberia-steam-text, siberia-steam-pl, siberia-peacock-challenges, siberia-wiki-challenges] }
+          text: "Beside the main gate: shoot the explosives piled outside and the [[object/gasoline-tanks]] on the truck to its right. Leftmost: the canisters on its upper floor. Security building, centre: the padlock at its base, if still shut. Top right: the gate panel in front of it. When guards spray a fire, shoot a [[object/fire-extinguishers|fire extinguisher]] in one's hands: [[challenge/frothy-blanket]].",
+          note: "The top right building has two guards on its roof doing this (Steam guide 2240287899). The wiki calls [[challenge/frothy-blanket]] impossible; both Steam guides describe it working, and in the game data it completes on the explosion of a carried extinguisher, with no kill needed.",
+          unverified: "Which building the truck sets on fire is not said: the English guide calls it the building in the lower part of the map, HITMAPS puts the truck right of the main gate, and the Polish guide only says the building on the right. That the top right building burns through its gate panel is from HITMAPS and the English guide. If one of the five does not burn, look for canisters at it with Instinct.",
+          sources: [siberia-steam-text, siberia-steam-pl, siberia-hitmaps, siberia-peacock-challenges, siberia-wiki-challenges] }
       - { id: main-fire, do: "Let the riot burn the main building", earns: [this-is-fine, burning-down-the-house, instigator],
-          text: "With both main targets asleep inside, open the gate behind the leftmost building: the riot reaches the main building and sets it on fire. Both burn: [[challenge/this-is-fine]]; the fifth building pays [[challenge/burning-down-the-house]], and the riot in every part of the prison [[challenge/instigator]].",
+          text: "With both main targets asleep inside, shoot the padlock on the gate between the leftmost building and the main building: the riot reaches the main building and sets it on fire. Both burn: [[challenge/this-is-fine]]; the fifth building pays [[challenge/burning-down-the-house]], and the riot in every part of the prison [[challenge/instigator]].",
           note: "Shooting the canisters on the main building's upper floor is optional; the prisoners do it. The guide says a body in a burning building counts as hidden, which would pay [[challenge/in-the-cut]] here already; Run 4 pays it in any case.",
           unverified: "If [[challenge/instigator]] does not pop, try the guide's order (every inner gate open) in a later attempt.",
           sources: [siberia-steam-text, siberia-steam-pl] }
       - { id: escape, do: "The main gate last", earns: [the-great-escape],
-          text: "Shoot the [[object/main-gate-panel]] behind the door of the building next to the main gate (yellow in Instinct). The prisoners break out: [[challenge/the-great-escape]]. Then finish the [[target/siberian-tigers]] any way.",
+          text: "The main gate is near you, right of the middle, with two pairs of water tanks on its catwalk. Shoot the [[object/main-gate-panel]] behind the door of the building next to it (yellow in Instinct). The prisoners break out: [[challenge/the-great-escape]]. Then finish the [[target/siberian-tigers]] any way.",
           sources: [siberia-steam-text, siberia-steam-pl] }
 
   - id: run-2
@@ -114,6 +116,7 @@ runs:
       alive: [{ who: "every target until something other than a bullet can kill him" }]
     goal: "[[target/roman-khabko]] and two guards by the car battery at the start, [[target/vitaly-reznikov]] by an extinguisher, then every other target by the environment, with the rats, ten lamps and an icicle on the way."
     rules:
+      - "Where things are, from your post: main building at the back, left of the middle, with the red star over its door; leftmost building left of it; security building in the centre; walled yards right of that; main gate near you, right of the middle, with a building beside it."
       - "[[challenge/hold-your-fire]] (game data): all 17 targets must die; one target death filed as your murder fails it at once, as does a mercenary escaping. Accidents and kills by others (rioting prisoners) count. Treat every bullet that hits a target as a murder: whether an unnoticed rifle kill is filed differently is not known. No source plans it target by target: expect several attempts. The other challenges of the run stay earned even if it fails."
     loadout:
       start: "Fixed sniper position (the mode has no other)"
@@ -124,25 +127,25 @@ runs:
       notes: ["Standard rounds, shot only at objects. A shockwave round that hits a person probably counts as a shot; do not use them near targets."]
     legs:
       - { id: battery, do: "Khabko and two guards by the battery", earns: [shocking-violence, electric-boogaloo],
-          text: "Right at the start, while [[target/roman-khabko]] beats a prisoner with a car battery, shoot open the [[object/faucet]] a little to the left by the barrack. When he stands in the wet with two guards, shoot the [[object/car-battery]], with the beaten prisoner still alive if you can: all three are electrocuted, which pays [[challenge/shocking-violence]] and [[challenge/electric-boogaloo]].",
+          text: "While [[target/roman-khabko]] beats a prisoner with a car battery in the yard at the lower left, shoot open the [[object/faucet]] a little to the left by the barrack. When he stands in the wet with two guards, shoot the [[object/car-battery]], with the beaten prisoner still alive if you can: all three are electrocuted, which pays [[challenge/shocking-violence]] and [[challenge/electric-boogaloo]].",
           note: "The English guide's order. The Polish guide shoots the battery first; [[target/roman-khabko]] throws it down by the water hose after the beating, and the faucet then kills all three. Both report three electrocuted.",
           unverified: "The challenge's game event is called 'save Schevchenko', so it may need the prisoner he beats to be alive when [[target/roman-khabko]] dies; both guides shoot during or after the beating and do not say. Shoot as soon as the three stand in the wet. If it does not pop, play this run again and shoot earlier.",
           sources: [siberia-steam-text, siberia-steam-pl, siberia-peacock-challenges] }
       - { id: icicle, do: "One guard under an icicle", earns: [shanked],
-          text: "Wait until a guard stands under one of the [[object/icicles]]; the one outside the leftmost building is away from other eyes. Shoot the icicle.",
+          text: "Wait until a guard stands under one of the [[object/icicles]]; the one outside the leftmost building, far left at the back, is away from other eyes. Shoot the icicle.",
           sources: [siberia-steam-text, siberia-steam-pl] }
       - { id: rats, do: "The six rats", earns: [snitches-get-stitches],
-          text: "One on a barrel next to the kitchen building; one inside that kitchen when there is food and the cook is away; one by the padlock near the main building, a few seconds after you shoot the [[object/gasoline-tanks]] in the middle window of the building to its left; three under the truck with tanks on its bed, after you shoot those tanks.",
+          text: "One on a barrel next to the kitchen, the last barrack up the yard on the left; one inside it when there is food and the cook is away; one by the padlock between the leftmost and the main building, seconds after you shoot the [[object/gasoline-tanks]] in the leftmost building's middle window; three under the truck right of the main gate, after you shoot the tanks on its bed.",
           note: "The tanks start fires. A target who dies in one is a kill without a shot, which suits this run.",
-          sources: [siberia-steam-feats] }
+          sources: [siberia-steam-feats, siberia-hitmaps] }
       - { id: reznikov, do: "Reznikov by an extinguisher", earns: [foam-party],
-          text: "Bring [[target/vitaly-reznikov]] near one of the [[object/fire-extinguishers]]: one stands outside the left side of the main building, or he comes to look when the bottom building burns, where extinguishers lie on the ground. Shoot the extinguisher: [[challenge/foam-party]].",
+          text: "Bring [[target/vitaly-reznikov]] near one of the [[object/fire-extinguishers]]: one stands outside the left side of the main building, or he comes to look when the building beside the main gate burns (near you, right), where extinguishers lie on the ground. Shoot the extinguisher: [[challenge/foam-party]].",
           note: "Game data: the challenge completes on any accident explosion that kills him.",
           sources: [siberia-steam-text, siberia-steam-pl, siberia-peacock-challenges] }
       - { id: lamps, do: "Ten small lamps", earns: [black-site],
           towards: [hold-your-fire],
-          text: "Over the course of the run shoot all ten [[object/small-lamps]]; one that falls on a guard kills him, so drop them on guards where you can. The tenth pays [[challenge/black-site]].",
-          sources: [siberia-steam-text, siberia-peacock-challenges] }
+          text: "Over the course of the run shoot ten [[object/small-lamps]], most of them along the walkways of the walled yards; one that falls on a guard kills him, so drop them on guards where you can. The tenth pays [[challenge/black-site]].",
+          sources: [siberia-steam-text, siberia-peacock-challenges, siberia-hitmaps] }
       - { id: rest, do: "The remaining guards without a shot", earns: [hold-your-fire],
           text: "Every guard left dies by the environment: a building set on fire while he is inside, an extinguisher he carries or stands next to, explosive barrels, water tanks shot into puddles and then the cables or sockets. For the last few, open the inner gates as in Run 1 (never the main gate) and let the prisoners do it.",
           unverified: "No source gives a target-by-target plan; the guide calls it self-explanatory. The riot for the last guards rests on the game data (kills by others count), not on a player report. Whether mercenaries flee during a riot is not described; one who escapes fails the challenge, so open the gates only for the last few and watch for runners. If one guard can only be reached with a bullet, the challenge is lost for this attempt: finish and repeat.",
@@ -164,6 +167,7 @@ runs:
         - { who: "every one of the [[target/siberian-tigers]]", until: hunt }
     goal: "Shoot the ducks, crows and bottles while nothing is happening, drop the Soviet star on both main targets, then start combat without having killed a mercenary and hunt all fifteen."
     rules:
+      - "Where things are, from your post: main building at the back, left of the middle, with the red star over its door; leftmost building left of it; security building in the centre; walled yards right of that; main gate near you, right of the middle, with a building beside it."
       - "[[challenge/tiger-hunter]] (game data): a mercenary dying before combat starts fails it, whoever kills him, and so does one escaping. So no riot and no fire in this run."
     loadout:
       start: "Fixed sniper position (the mode has no other)"
@@ -174,20 +178,20 @@ runs:
       notes: ["Standard rounds; save the few wall-piercing and shockwave rounds for the hunt at the end."]
     legs:
       - { id: ducks, do: "Ten rubber ducks", earns: [lullaby-of-birdland],
-          text: "Fuse box on the leftmost building; shelf in its top right window; trash can in the lower left yard; desk in the main building's upper left window; the window on its roof; the chair behind its doors (shoot them open); under a desk in the right window of the red-writing building by the main gate; that building's chimney; the factory chimney with the red light; the burning barrel in section 2.",
-          note: "Shots near people draw them over; these are all objects, so shoot when nobody stands right next to one.",
+          text: "Fuse box on the leftmost building; shelf in its top right window; trash can in [[target/roman-khabko]]'s yard, lower left; main building: desk in the upper left window, window on the roof, chair behind the doors (shoot them open); building beside the main gate: under a desk in the right window, and the chimney; the tall chimney with the red light; the burning barrel in the walled yard numbered 2.",
+          note: "The tall chimney is at the back, on the right. In the official artwork of the mission the 2 is painted large on a wall of its yard. The building beside the main gate also has red writing on it (Siberia feats guide). Shots near people draw them over; these are all objects, so shoot when nobody stands right next to one.",
           sources: [siberia-steam-feats, siberia-hitmaps] }
       - { id: crows, do: "Eight crows", earns: [a-feat-for-crows],
-          text: "On the radio tower to the left by the light; on the light post between the toilet and the cook; on top of the big middle tower with the bluish light; on the first silo right of the main building; on the chimney with the painting; on the big electricity pylon; on the antenna of the red-writing building; on the sign of the main gate.",
+          text: "On the radio tower at the far left, by its light; on the light post between toilet and kitchen, left; on top of the tall light tower right of the main building; on the first silo right of the main building; on the chimney of the security building (the one with the painting); on the big electricity pylon, back right; on the antenna of the building beside the main gate; on the sign of the main gate.",
           sources: [siberia-steam-feats, siberia-hitmaps] }
       - { id: bottles, do: "Five bottles", earns: [na-zdorovje],
-          text: "Vodka by the fire barrel in the lower left yard; vodka in the left window of the guard tower in the middle below the main building; wine in the warden's office, top right window of the main building; beer in the top right window of the building with the painting; vodka on the table of section 5.",
-          sources: [siberia-steam-feats] }
+          text: "Vodka by the fire barrel in [[target/roman-khabko]]'s yard, lower left; vodka in the left window of the guard tower just below the main building; wine in [[target/vitaly-reznikov]]'s office, top right window of the main building; beer in the top right window of the security building in the centre; vodka on the table in the walled yard numbered 5, right of the centre.",
+          sources: [siberia-steam-feats, siberia-hitmaps] }
       - { id: flag, do: "Lower the flag and hurry Khabko",
-          text: "Shoot the base of the [[object/flag]] and then [[object/khabko-clothes|his clothes]] in both places, so that [[target/roman-khabko]] walks to the main building quickly.",
+          text: "Shoot the base of the [[object/flag]] on the main building, then [[object/khabko-clothes|his clothes]] on the ground floor of the leftmost building and the upper floor of the building beside the main gate, so that [[target/roman-khabko]] walks to the main building quickly.",
           sources: [siberia-steam-text] }
       - { id: star, do: "Drop the star on both", earns: [collapse-of-the-union, wish-upon-a-star],
-          text: "The two main targets meet in the main building and then come out. When they are one step outside the main entrance, shoot the [[object/soviet-star]]: both are crushed, which pays [[challenge/collapse-of-the-union]] and [[challenge/wish-upon-a-star]].",
+          text: "The two main targets meet in the main building and then come out. When they are one step outside its entrance, shoot the [[object/soviet-star]] above it: both are crushed, which pays [[challenge/collapse-of-the-union]] and [[challenge/wish-upon-a-star]].",
           unverified: "The English guide does it this way without a riot. The Polish guide starts a riot while [[target/roman-khabko]] walks over. If they do not come out together within a few minutes, that is the fallback, but a riot puts [[challenge/tiger-hunter]] at risk for this attempt.",
           sources: [siberia-steam-text, siberia-steam-pl] }
       - { id: hunt, do: "Start combat, then all fifteen mercenaries", earns: [tiger-hunter],
@@ -221,21 +225,22 @@ runs:
       notes: ["Standard rounds for every kill: whether a shockwave round to the head counts as a headshot is not known. Shockwave rounds push a body that did not land out of sight (both guides)."]
     legs:
       - { id: food, do: "Poison Khabko's food", earns: [prison-food],
-          text: "At the start, look up the courtyard from [[target/roman-khabko]]'s barrack to the last barrack, where a prisoner cooks behind a window. Shoot the [[object/rat-poison]] on the shelf beside him. The cook serves the food, [[target/roman-khabko]] eats and goes to a toilet to vomit.",
-          sources: [siberia-steam-text, siberia-steam-pl] }
+          text: "At the start, find [[target/roman-khabko]]'s barrack at the lower left and look up the yard from it to the last barrack, where a prisoner cooks behind a window. Shoot the [[object/rat-poison]] on the shelf beside him. The cook serves the food, [[target/roman-khabko]] eats and goes to a toilet to vomit.",
+          sources: [siberia-steam-text, siberia-steam-pl, siberia-hitmaps] }
       - { id: toilets-start, do: "A guard in a toilet by Khabko's barrack",
           towards: [porcelain-king, hidden-tiger, pink-mist],
-          text: "Two [[object/worker-camp-toilets]] stand just above and just below [[target/roman-khabko]]'s barrack, and a guard comes to one of them a few seconds into the mission. Headshot him inside; the toilet closes on him. Leave the other toilet for [[target/roman-khabko]].",
+          text: "Two [[object/worker-camp-toilets]] stand just above and just below [[target/roman-khabko]]'s barrack at the lower left, and a guard comes to one of them a few seconds into the mission. Headshot him inside; the toilet closes on him. Leave the other toilet for [[target/roman-khabko]].",
           unverified: "The English guide does not say which guard uses which toilet. A toilet closes once someone is killed inside, so a guard in the toilet [[target/roman-khabko]] needs would block him: shoot only the guard who enters the other one. If you miss the chance, use the bottom right toilet twice later.",
-          sources: [siberia-steam-text, siberia-steam-pl] }
+          sources: [siberia-steam-text, siberia-steam-pl, siberia-hitmaps] }
       - { id: khabko, do: "Khabko while he vomits",
           towards: [porcelain-king, in-the-cut, pink-mist],
           text: "Headshot [[target/roman-khabko]] in the second worker camp toilet while he vomits: hidden at once, the second body in a worker camp toilet.",
           sources: [siberia-steam-text] }
       - { id: toilet-three, do: "A third toilet, bottom right", earns: [porcelain-king],
           towards: [hidden-tiger, pink-mist],
-          text: "The third worker camp toilet is in the bottom right part of the map, and a guard's routine leads him there; or bring one closer with shots near it. If the body does not drop inside, push it with a shockwave round.",
-          sources: [siberia-steam-text] }
+          text: "The third worker camp toilet is on the right, beyond the main gate, and a guard's routine leads him there; or bring one closer with shots near it. If the body does not drop inside, push it with a shockwave round.",
+          note: "The guide says 'in the bottom right part of the map'; HITMAPS marks four toilets there, right of the main gate.",
+          sources: [siberia-steam-text, siberia-hitmaps] }
       - { id: reznikov, do: "Reznikov into a snow pile", earns: [in-the-cut],
           towards: [cold-war, pink-mist],
           text: "Headshot [[target/vitaly-reznikov]] while he walks next to one of the [[object/snow-piles]]. Both main targets hidden pays [[challenge/in-the-cut]]. The clock stops.",
@@ -243,10 +248,11 @@ runs:
           sources: [siberia-steam-text] }
       - { id: snow, do: "Guards into snow piles", earns: [cold-war],
           towards: [hidden-tiger, pink-mist],
-          text: "The guide's spots: the guard patrolling the bottom-most border passes many [[object/snow-piles]]; one relieves himself in front of a pile in the middle of the map; one takes a break by a pile at a burning bin, bottom right; the one who welcomes the pilot stands by a pile. With [[target/vitaly-reznikov]], the fifth body in snow pays [[challenge/cold-war]].",
+          text: "The guide's spots: the guard patrolling the border nearest to you passes many [[object/snow-piles]]; one relieves himself in front of a pile in the middle; one takes a break by a pile at a burning bin, lower right; the one who welcomes the pilot stands by a pile. With [[target/vitaly-reznikov]], the fifth body in snow pays [[challenge/cold-war]].",
+          unverified: "Where the pilot arrives is not said in any source: if you do not see that guard, use another pile. A body that lands beside one can be pushed in with a shockwave round.",
           sources: [siberia-steam-text] }
       - { id: tigers, do: "The rest, headshot and hidden", earns: [hidden-tiger, pink-mist],
-          text: "The three watchtower guards can be shot over the rail into a pile below (on the tower with a civilian, first draw the civilian to the right and the guard to the back); guards on the top-most buildings over the edge. The fifteenth Tiger out of sight pays [[challenge/hidden-tiger]], the seventeenth headshot [[challenge/pink-mist]].",
+          text: "The three watchtower guards can be shot over the rail into a pile below (on the tower with a civilian, first draw the civilian to the right and the guard to the back); guards on the roofs of the buildings at the back over the edge. The fifteenth Tiger out of sight pays [[challenge/hidden-tiger]], the seventeenth headshot [[challenge/pink-mist]].",
           unverified: "No source checks that every mercenary passes a hiding place, and a body a guard walks up to may start a search. If the rating is gone, the challenges of this run still count; repeat the run for the achievements.",
           sources: [siberia-steam-text, siberia-steam-pl] }
       - { id: finish, do: "Results screen",
