@@ -1,24 +1,29 @@
-# Challenges of Apex Predator (Berlin), main mission. Names and descriptions from the Hitman wiki mission page (read 2026-12-19;
-# 59 challenges: 14 Assassination, 15 Discovery, 13 Feats, 11 Targets, 5 The Classics, 1 Codename 47). XP from the game's own
-# definitions as kept by Peacock (contractdata/BERLIN/_BERLIN_CHALLENGES.json and the Argentum pack); they match the wiki.
+# Challenges of Apex Predator (Berlin), main mission. Names and descriptions from the Hitman wiki mission page; XP and conditions
+# from the game's own definitions as kept by the Peacock project (contractdata/BERLIN/_BERLIN_CHALLENGES.json and the Argentum
+# pack). 59 challenges, 138,000 XP: 14 Assassination, 15 Discovery, 13 Feats, 11 Targets, 5 The Classics, 1 Codename 47.
 # Internal names: the agents carry fruit code names in the game data (COCONUT = Thames, LEMON = Tremaine, GRAPE = Rhodes,
-# MANGO = Chamberlin, BANANA = Swan, PLUM = Lowenthal: Peacock's escalation files show PLUM's id with Lowenthal's portrait; APPLE,
-# FIG and DURIAN are Banner, Green and Davenport in an order the data does not reveal). Open: MANGO, PLUM, APPLE. So The Joker and
-# The Englishman are open, and exactly one of The Scout and The Rookie (Banner, done through How the Turntables, is FIG or DURIAN).
-# The two door shortcuts: the profile has DOOR_B done and DOOR_A open. HITMAPS shows the Biker Basement Door with the image
-# Edgy_persistentdoor_a and the Entrance Backdoor with Edgy_persistentdoor_b, the game's images for DOOR_A and DOOR_B: the
-# Entrance Backdoor is done (player.yaml does not list it yet), the Biker Basement Door is open.
-# What counts inside one playthrough (game data): Drive It Home (6 agents killed in one session), T-47 (5 agents by shotgun in
-# the Biker outfit, then the motorcycle), Concrete Ornithology (7 photos). Chameleon (10 outfits) and Versatile Assassin add up over
-# all playthroughs. Clean House needs the ten agent challenges, done in any playthroughs (Agent Price has none).
-# Not listed: the two Elusive Targets of this location (The Liability, The Drop: time-limited) and two Peacock-only challenges.
+# MANGO = Chamberlin, BANANA = Swan, PLUM = Lowenthal; APPLE, FIG and DURIAN are Banner, Green and Davenport). The eleventh
+# agent, Price, has no challenge of his own.
+# What counts inside one playthrough (game data): Drive It Home (six of the eleven agents, Price included, in one session),
+# T-47 (five agents killed by a shotgun while you wear the Biker outfit, then the motorcycle exit in it), Rule of Threes (three
+# agents by sniper rifle while you stand in the radio tower volume), Concrete Ornithology (7 photos). Chameleon (10 outfits),
+# Discover Berlin (22 areas), Versatile Assassin and Clean House add up over all playthroughs.
+# The central rule (APEXPREDATOR.json): the exits open once five agents are dead, Price included. After the fifth death the
+# others run for the exits, but a hidden objective lists all eleven as targets again, so a sixth or later agent's death is a
+# target kill and fails no rating; from the Bus Stop every agent is a target from the start, named or not.
+# Counted by the target flag (any agent, the fifth or a later one): Suck a Bag of Bricks, Waaagh!, Straight Shot, Tasteless
+# Traceless, Someone Could Hurt Themselves, Hold My Hair, Piano Man, Rule of Threes, T-47. Counted by agent id: the ten target
+# challenges, Crane Trauma, Who's Sniping the Sniper?, The 47th Trick in the Book, Drive It Home, Explosions Run Loose.
+# crossMap: true = counters shared by every map (the classics tiers; A Tie to Die For and Back to Basics, both earned once in the
+# whole game, in Hawke's Bay). Not listed: the Elusive Targets of this location (The Liability, The Drop: time-limited) and two
+# Peacock-only challenges.
 - { id: whos-sniping-the-sniper, name: "Who's Sniping the Sniper?", category: Assassination, xp: 2000, reward: unlock/jaeger-7-covert, summary: "Eliminate Agent Tremaine with a sniper rifle headshot." }
-- { id: crane-trauma, name: Crane Trauma, category: Assassination, xp: 2000, summary: "Eliminate Agent Thames by setting up a crane accident. The wiki and PowerPyx tie it to the hidden Steam achievement Partied Out, with How the Turntables and The 47th Trick in the Book (both done in your profile)." }
+- { id: crane-trauma, name: Crane Trauma, category: Assassination, xp: 2000, summary: "Eliminate Agent Thames by setting up a crane accident. One of the three challenges behind the hidden Steam achievement Partied Out (wiki; PowerPyx)." }
 - { id: how-the-turntables, name: How the Turntables, category: Assassination, xp: 4000, summary: "Eliminate Agent Montgomery and Agent Banner in the light show grand finale." }
-- { id: drive-it-home, name: Drive It Home, category: Assassination, xp: 4000, summary: "Eliminate ICA Agents as they evacuate the area. Game data: six of the eleven agents killed in one playthrough (the evacuation starts at the fifth)." }
+- { id: drive-it-home, name: Drive It Home, category: Assassination, xp: 4000, summary: "Eliminate ICA Agents as they evacuate the area. Game data: six of the eleven agents, Price included, killed in one playthrough; the evacuation starts at the fifth, and the sixth is still a target." }
 - { id: rule-of-threes, name: Rule of Threes, category: Assassination, xp: 4000, summary: "Eliminate 3 Agents from the radio tower using a sniper rifle." }
 - { id: the-47th-trick-in-the-book, name: The 47th Trick in the Book, category: Assassination, xp: 2000, summary: "Eliminate Agent Tremaine with his own rifle." }
-- { id: versatile-assassin, name: Versatile Assassin, category: Assassination, xp: 4000, summary: "Complete Piano Man, Someone Could Hurt Themselves, Hold My Hair, Straight Shot and Tasteless, Traceless in Berlin. Your profile has the headshot and the accident." }
+- { id: versatile-assassin, name: Versatile Assassin, category: Assassination, xp: 4000, summary: "Complete Piano Man, Someone Could Hurt Themselves, Hold My Hair, Straight Shot and Tasteless, Traceless in Berlin." }
 - { id: suck-a-bag-of-bricks, name: Suck a Bag of Bricks, category: Assassination, xp: 1000, summary: "Eliminate a target with a bag of bricks (any agent; game data: a target killed by the bag set piece)." }
 - { id: waaagh, name: "Waaagh!", category: Assassination, xp: 2000, summary: "Eliminate a target with the scrap sword." }
 - { id: straight-shot, name: Straight Shot, category: Assassination, xp: 2000, summary: "Assassinate a target with a headshot in Berlin." }
@@ -28,13 +33,13 @@
 - { id: piano-man, name: Piano Man, category: Assassination, xp: 2000, summary: "Assassinate a target with the fiber wire in Berlin." }
 - { id: the-golden-ticket, name: The Golden Ticket, category: Discovery, xp: 1000, summary: "Obtain a juice bar ticket." }
 - { id: the-wurst-getaway, name: The Wurst Getaway, category: Discovery, xp: 2000, summary: "Exfiltrate on the scooter." }
-- { id: shortcut-entrance-backdoor, name: "Shortcut: Entrance Backdoor", category: Discovery, xp: 1000, summary: "Unlock the door shortcut at the entrance. HITMAPS: it must be unlocked from inside. Done in your profile (the game data's DOOR_B: HITMAPS shows this door with that challenge's image); no run opens it." }
+- { id: shortcut-entrance-backdoor, name: "Shortcut: Entrance Backdoor", category: Discovery, xp: 1000, summary: "Unlock the door shortcut at the entrance. HITMAPS: it must be unlocked from inside the club; a lockpick or crowbar does not open it from outside (gamepressure). Stays open in every later playthrough." }
 - { id: scavenger, name: Scavenger, category: Discovery, xp: 2000, summary: "Obtain the scrap sword." }
 - { id: the-candy-man, name: The Candy Man, category: Discovery, xp: 2000, summary: "Disguise yourself as the Dealer." }
-- { id: discover-berlin, name: Discover Berlin, category: Discovery, xp: 2000, summary: "Reveal all undiscovered areas in Berlin (22 in the game data). Done in your profile: all 22 areas are recorded as discovered. The Steam achievement Followed the Trails belongs to it; with nothing left to reveal no run can fire it." }
+- { id: discover-berlin, name: Discover Berlin, category: Discovery, xp: 2000, summary: "Reveal all undiscovered areas in Berlin (22 in the game data, counted over all playthroughs). Its Steam achievement is Followed the Trails." }
 - { id: full-throttle, name: Full Throttle, category: Discovery, xp: 2000, summary: "Exfiltrate on the motorcycle." }
-- { id: chameleon, name: Chameleon, category: Discovery, xp: 4000, summary: "Find and equip all disguises in Berlin (10). Missing in your profile: Bartender, Technician, Florida Man, Dealer and Rolf Hirschmüller. A start outfit counts only once you put it on again." }
-- { id: shortcut-biker-basement-door, name: "Shortcut: Biker Basement Door", category: Discovery, xp: 1000, summary: "Unlock the door shortcut at the biker basement. HITMAPS: it must be unlocked from the stairwell side. Open in your profile (the game data's DOOR_A: HITMAPS shows this door with that challenge's image)." }
+- { id: chameleon, name: Chameleon, category: Discovery, xp: 4000, summary: "Find and equip all disguises in Berlin (10: Club Security, Club Crew, Technician, Bartender, Biker, Dealer, DJ, Florida Man, Delivery Guy, Rolf Hirschmüller), over all playthroughs. A start outfit counts only once you put it on again." }
+- { id: shortcut-biker-basement-door, name: "Shortcut: Biker Basement Door", category: Discovery, xp: 1000, summary: "Unlock the door shortcut at the biker basement. HITMAPS: it must be unlocked from the stairwell side. Stays open in every later playthrough." }
 - { id: the-party-starter, name: The Party Starter, category: Discovery, xp: 2000, summary: "Disguise yourself as a DJ." }
 - { id: shortcut-skylight-ladder, name: "Shortcut: Skylight Ladder", category: Discovery, xp: 1000, summary: "Unlock the ladder shortcut at the skylight. HITMAPS: needs a crowbar." }
 - { id: der-ami, name: Der Ami, category: Discovery, xp: 1000, summary: "Disguise yourself as Florida Man." }
@@ -44,7 +49,7 @@
 - { id: the-wurst-delivery, name: The Wurst Delivery, category: Feats, xp: 1000, summary: "Deliver food to the bikers." }
 - { id: rave-on, name: Rave On, category: Feats, xp: 2000, reward: unlock/rave-on-suit, summary: "Use the Club Entrance starting location. Become the DJ. Trigger the climax and make the crowd go wild." }
 - { id: whiteout, name: Whiteout, category: Feats, xp: 2000, summary: "Envelop Agent Chamberlin in a cloud of cocaine." }
-- { id: t-47, name: T-47, category: Feats, xp: 4000, summary: "As a Biker, complete the mission using only a shotgun. Exfiltrate on the motorcycle. Game data: five agents killed by a shotgun while you wear the Biker outfit, then the motorcycle exit in that outfit; other kills do not fail it." }
+- { id: t-47, name: T-47, category: Feats, xp: 4000, summary: "As a Biker, complete the mission using only a shotgun. Exfiltrate on the motorcycle. Game data: five agents killed by a shotgun while you wear the Biker outfit, then the motorcycle exit in that outfit; any five agents, the fifth or later; other kills do not fail it." }
 - { id: paging-dr-greenthumb, name: Paging Dr. Greenthumb, category: Feats, xp: 2000, summary: "Fumigate Agent Rhodes in the growhouse (the sprinkler unit outside the Grow House)." }
 - { id: there-was-a-fire-fight, name: "There was a Fire Fight!", category: Feats, xp: 4000, summary: "Confront Agent Montgomery (as Rolf Hirschmüller, in the office meeting). Its reward is the Steam achievement Last Call (wiki challenge page; gamepressure)." }
 - { id: herr-ziegler-plus-one, name: Herr Ziegler Plus One, category: Feats, xp: 1000, summary: "Get on the guest list." }
@@ -59,15 +64,26 @@
 - { id: the-wall, name: The Wall, category: Targets, xp: 2000, summary: "Eliminate Agent Banner." }
 - { id: the-sniper, name: The Sniper, category: Targets, xp: 2000, summary: "Eliminate Agent Tremaine." }
 - { id: clean-house, name: Clean House, category: Targets, xp: 4000, summary: "Eliminate all ICA Agents: the ten agent challenges, over any number of playthroughs (Agent Price does not count)." }
-- { id: the-scout, name: The Scout, category: Targets, xp: 2000, summary: "Eliminate Agent Green. Exactly one of The Scout and The Rookie is open in your profile; the data does not say which." }
+- { id: the-scout, name: The Scout, category: Targets, xp: 2000, summary: "Eliminate Agent Green." }
 - { id: the-professional, name: The Professional, category: Targets, xp: 2000, summary: "Eliminate Agent Thames." }
 - { id: the-joker, name: The Joker, category: Targets, xp: 2000, summary: "Eliminate Agent Chamberlin." }
 - { id: the-leader, name: The Leader, category: Targets, xp: 2000, summary: "Eliminate Agent Montgomery." }
-- { id: the-englishman, name: The Englishman, category: Targets, xp: 2000, summary: "Eliminate Agent Lowenthal. Open in your profile (game data PLUM)." }
-- { id: the-rookie, name: The Rookie, category: Targets, xp: 2000, summary: "Eliminate Agent Davenport. Exactly one of The Scout and The Rookie is open in your profile; the data does not say which." }
+- { id: the-englishman, name: The Englishman, category: Targets, xp: 2000, summary: "Eliminate Agent Lowenthal." }
+- { id: the-rookie, name: The Rookie, category: Targets, xp: 2000, summary: "Eliminate Agent Davenport." }
 - { id: silent-assassin, name: Silent Assassin, category: The Classics, xp: 4000, wiki: Silent Assassin (Challenge), summary: "Complete 'Apex Predator'. Only eliminate the targets. No bodies found. Do not get spotted. If you are detected by cameras, erase or destroy the evidence." }
 - { id: suit-only, name: Suit Only, category: The Classics, xp: 4000, summary: "Assassinate the targets and complete the mission. Do it all in your suit." }
 - { id: sniper-assassin, name: Sniper Assassin, category: The Classics, xp: 4000, summary: "Complete 'Apex Predator'. Assassinate your targets with a sniper rifle. Only eliminate the targets. Do not get spotted. If you are detected by cameras, erase or destroy the evidence. Game data: found bodies do not matter." }
 - { id: silent-assassin-suit-only, name: "Silent Assassin, Suit Only", category: The Classics, xp: 4000, summary: "Complete 'Apex Predator'. Only eliminate the targets. No bodies found. Do not get spotted. If you are detected by cameras, erase or destroy the evidence. Do it all in your suit. Game data: a body found at the moment of an accident does not fail it." }
 - { id: the-classics, name: The Classics, category: The Classics, xp: 4000, summary: "Complete Silent Assassin, Silent Assassin Suit Only, Sniper Assassin and Suit Only for 'Apex Predator'." }
-- { id: explosions-run-loose, name: Explosions Run Loose, category: Codename 47, xp: 4000, wiki: Explosions Runs Loose, summary: "Complete 'Traditions of the Trade' (Bangkok) first. Then eliminate 5 ICA Agents with explosives in one session. Planned as Run 6, to be played after Traditions of the Trade (Bangkok, Run 4 there). Game data: five of the eleven agents killed by an explosion, Apex Predator only." }
+- { id: explosions-run-loose, name: Explosions Run Loose, category: Codename 47, xp: 4000, wiki: Explosions Runs Loose, summary: "Complete 'Traditions of the Trade' (Bangkok) first. Then eliminate 5 ICA Agents with explosives in one session. Game data: five of the eleven agents killed by an explosion, Apex Predator only, and only after the chain's active event. Step 4 of the Codename 47 chain (Chongqing, Santa Fortuna, Bangkok, Berlin, Carpathian Mountains)." }
+- { id: silent-assassin-x5, name: Silent Assassin ×5, wiki: Silent Assassin (Challenge), category: The Classics, crossMap: true, reward: unlock/classic-lockpick, summary: "5 Silent Assassin completions across all maps." }
+- { id: silent-assassin-x12, name: Silent Assassin ×12, wiki: Silent Assassin (Challenge), category: The Classics, crossMap: true, reward: unlock/classic-coin, summary: "12 Silent Assassin completions across all maps." }
+- { id: silent-assassin-x17, name: Silent Assassin ×17, wiki: Silent Assassin (Challenge), category: The Classics, crossMap: true, reward: unlock/fiber-wire-classic, summary: "17 Silent Assassin completions across all maps." }
+- { id: saso-x5, name: "Silent Assassin, Suit Only ×5", wiki: "Silent Assassin, Suit Only", category: The Classics, crossMap: true, reward: unlock/lethal-pills, summary: "5 SASO completions across all maps." }
+- { id: saso-x12, name: "Silent Assassin, Suit Only ×12", wiki: "Silent Assassin, Suit Only", category: The Classics, crossMap: true, reward: unlock/ica19-classicballer, summary: "12 SASO completions across all maps." }
+- { id: saso-x17, name: "Silent Assassin, Suit Only ×17", wiki: "Silent Assassin, Suit Only", category: The Classics, crossMap: true, reward: unlock/classic-all-black-suit, summary: "17 SASO completions across all maps." }
+- { id: sniper-assassin-x5, name: Sniper Assassin ×5, wiki: Sniper Assassin, category: The Classics, crossMap: true, reward: unlock/remote-explosive-classic-rubber-duck, summary: "5 Sniper Assassin completions across all maps." }
+- { id: sniper-assassin-x12, name: Sniper Assassin ×12, wiki: Sniper Assassin, category: The Classics, crossMap: true, reward: unlock/black-leather-briefcase, summary: "12 Sniper Assassin completions across all maps." }
+- { id: sniper-assassin-x17, name: Sniper Assassin ×17, wiki: Sniper Assassin, category: The Classics, crossMap: true, reward: unlock/bartoli-woodsman-covert, summary: "17 Sniper Assassin completions across all maps." }
+- { id: a-tie-to-die-for, name: A Tie to Die For, category: The Classics, crossMap: true, reward: unlock/fiber-wire-red-tie, summary: "Any main mission on its list (Apex Predator is on it): fiber wire kills only, no bodies found, not compromised, no pacifying, in your suit. Judged in one playthrough and earned once in the whole game: the from-zero guides pay it in Hawke's Bay (Nightcall Run 3), so it is not played here." }
+- { id: back-to-basics, name: Back to Basics, category: The Classics, crossMap: true, reward: unlock/rifle-case, summary: "Any main mission on its list (Apex Predator is on it): Silent Assassin, Suit Only conditions with every target killed by a sniper rifle; knock-outs are allowed. Judged in one playthrough and earned once in the whole game: the from-zero guides pay it in Hawke's Bay (Nightcall Run 2), so it is not played here." }
