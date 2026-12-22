@@ -16,26 +16,28 @@ intro: >-
   Location mastery is 20, so this plan is only about the 31 challenges still open: the two classics ratings that are missing
   with [[challenge/the-classics]], fourteen named kills, four item unlocks ([[unlock/ica-impact-explosive]],
   [[unlock/sapienza-fc-sanguine-boot]], [[unlock/plague-doctor-suit]], [[unlock/church-morgue-start]]) and the town errands.
-  Six runs, 88,000 XP. Run 1 is the suit-only rating on a published route, Run 2 the sniper rating (lab and [[area/bell-tower|bell tower]]), Run 3
+  Six runs, 88,000 XP. Run 1 is the suit-only rating through the [[area/observatory|observatory]] and the [[area/cave]], Run 2 the sniper rating (lab and [[area/bell-tower|bell tower]]), Run 3
   the item unlocks together with the town errands, Run 4 the therapy session, Run 5 the cannons at the [[area/ruins|ruins]], Run 6 the final
   sweep. Skipped: the Elusive Target contracts and their challenges (time-limited), Freelancer, the sniper maps, and one
   Peacock-only challenge-pack entry. The bonus missions and the three official escalations have their own units.
 rules:
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings of Runs 1 and 2 need the mission end. [[challenge/surgical-procedure]] (Run 3) is earned on the third kill, but a known bug shows it only at the mission end or when you quit to the menu (wiki)."
   - "Every mission end needs both targets dead and the virus destroyed. The guides destroy it by shooting down the stalactite above the [[area/virus-chamber]]."
-  - "Cameras: seventeen on Professional and four recorders ([[area/church|church]] basement, [[area/town-hall|town hall]] office, the break and security room of the biolab, the security room on [[area/the-mansion|the mansion]]'s top floor). Destroying any one recorder switches off every camera, ludo.guide says; he confirmed the same on Whittleton Creek only. What is certain from the game data: the ratings check the recording at the mission end, and destroying a recorder clears every sighting before it."
+  - "Cameras: seventeen on Professional and four recorders ([[area/church|church]] basement, [[area/town-hall|town hall]] office, the guard building in the [[area/cave]], the security room on [[area/the-mansion|the mansion]]'s top floor). Destroying any one recorder switches off every camera, ludo.guide says; he confirmed the same on Whittleton Creek only. What is certain from the game data: the ratings check the recording at the mission end, and destroying a recorder clears every sighting before it."
   - "You own no wrench. Wrenches lie in the garage, the [[area/garden|garden]] shed and the biolab."
   - "Run 1 counts one step on the cross-map tiers of the suit-only rating, Run 2 one on the sniper tiers."
 runs:
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: "no", cameras: "Shoot the cameras on the route before they see you; the biolab recorder goes last.", clothes: "no", weapon: "pistol for cameras, chain, ship model, stalactite and the recorder", exit: "[[exit/seaplane]]", alive: "both targets until their step; everyone else for good" }
-    goal: "The published suit-only route through the tunnels under the courtyard into the [[area/observatory|observatory]]. [[target/silvio-caruso|Caruso]] dies under the solar system model, which pays [[challenge/bring-down-the-sky]]; [[target/francesca-de-santis|De Santis]] dies by the virus prototype in her office. An explosive golf ball opens the blocked tunnel to the biolab for the stalactite."
+    status: { kills: "no", seen: "no", bodies: "no", cameras: "Shoot the cameras you must pass; the biolab recorder clears every sighting before it.", clothes: "no", weapon: "pistol for cameras, chain, recorder and both stalactites", exit: "[[exit/seaplane]]", alive: "both targets until their step; everyone else for good" }
+    goal: "In through the tunnel under the villa courtyard to the [[area/observatory]]. The [[item/vhs-tape]] sends [[target/silvio-caruso|Caruso]]'s bodyguards out; you knock him out, drag him under the [[object/solar-system]] and drop it on him ([[challenge/bring-down-the-sky]]). The stairs in the same building lead down to the [[area/cave]]: one stalactite destroys the virus, [[target/francesca-de-santis|De Santis]] comes to look, and a second one falls on her."
     rules:
       - "Never change clothes. Kill nobody but the two targets; knocking people out unseen is allowed, and every sleeper goes into a container."
-      - "Camera check: the route shoots the cameras it passes ([[area/observatory|observatory]] and villa) and destroys the biolab recorder near the end. The game data checks the recording only at the mission end, and a recorder destroyed late clears every earlier sighting; so a camera you miss costs nothing as long as the recorder goes before you leave."
-      - "The written route was made for Master. Professional differs (ludo.guide part 109): the extra Master guards on the [[area/observatory|observatory]] walkway and on the roof by the [[area/attic]] are not there, while Professional has extra guards on the first and second floors and in the [[area/attic]]; ludo.guide's Professional camera list has no camera above the stairway door. If a guard or camera a step names is not there, skip that part. The guide names one more difference itself: only on Master does [[target/silvio-caruso|Caruso]] need luring to the middle of the room."
+      - "Everywhere past the tower at the villa gate you are trespassing in the suit: anyone who sees you is a problem, not only the guards."
+      - "Camera check: any camera that sees you counts, until a recorder is destroyed; a shot camera sends nothing (game data). So the biolab recorder goes first when you reach the [[area/cave]], and after that no camera may see you any more: shoot the one on your way to the [[exit/seaplane]] from cover. ludo.guide says one destroyed recorder switches off all cameras; do not rely on it."
+      - "Nobody but the two targets may die, not even by accident: look who stands under a stalactite before you shoot it."
+      - "The last four steps, marked FALLBACK, are only for when the stairs in the [[area/observatory]] stay blocked. Otherwise the run ends at the [[exit/seaplane]]."
     loadout:
       start: start/main-square
       suit: Any suit
@@ -43,95 +45,213 @@ runs:
       gear: [item/ica-remote-audio-distraction, item/lockpick-mk-iii]
       smuggle: null
       notes:
-        - "The written route names the start [[area/town-hall-square|Town Hall Square]]; the game calls it [[start/main-square]], the square in front of the [[area/town-hall|town hall]]."
-        - "The noise maker lures the two guards of the [[area/observatory|observatory]] to where you can take them one at a time. The lockpick opens the tunnel gate and the bathroom door of [[area/silvios-bedroom]]."
+        - "The noise maker lures the guard outside the [[area/observatory]] into the villa. The lockpick opens the tunnel gate and the lab's doors, if they are shut."
+        - "The [[item/biolab-keycard]] for the stairs to the [[area/cave]] lies in the [[area/observatory]] lab, so it needs no slot."
     saves:
-      - { id: sky, name: SKY, kind: hard, captures: "In the [[area/observatory|observatory]] doorway, both [[area/observatory|observatory]] guards asleep in containers, cameras on the way shot, [[target/silvio-caruso|Caruso]] about to come back to his computer." }
-      - { id: office, name: OFFICE, kind: save, captures: "Outside [[area/francescas-office]] with the [[item/virus-prototype]], [[target/silvio-caruso|Caruso]] dead under the model, nobody has seen you." }
+      - { id: north-door, name: NORTH DOOR, kind: hard, captures: "In the [[object/hiding-spot|container]] outside the north door of the [[area/observatory]] lab, [[target/silvio-caruso|Caruso]] dead under the [[object/solar-system]], [[item/biolab-keycard]] in your pocket, nobody has seen you." }
     legs:
       - id: start
-        at: start/main-square
-        do: Into the watchtower and down to the tunnels
-        text: "Run to the watchtower at the town gate, climb the ledge into it when nobody looks, sneak down the stairs and out. Pick up the bricks there, pick the gate to the tunnels under the courtyard and go through to the boiler room."
-        sources: [sapienza-ludo-121]
+        at: "object/scale#0"
+        marks: ["object/scale#0", "object/climb-through#0"]
+        do: Into the tower beside the villa gate
+        text: "Go south-west from the [[start/main-square]] to the white [[exit/car]] at the villa's front gate. The square stone tower stands right behind it. On its south side, facing the [[area/car-crash-site]], climb the ledge when nobody looks and go in through the window."
+        note: "The game map gives this tower no name; ludo.guide calls it the watchtower."
+        sources: [sapienza-ludo-121, sapienza-hitmaps]
+      - id: gate
+        at: "object/locked-door#0"
+        marks: ["item/brick#0", "item/brick#1", "item/brick#2", "item/brick#10", "object/locked-door#0"]
+        do: Bricks, then the tunnel gate
+        quicksave: true
+        text: "Sneak down the tower stairs and out at the bottom. Pick up three [[item/brick|bricks]] on the path to the west. At its end drop one level, pick the [[object/locked-door|gate]] and follow the tunnel north until stairs lead up."
+        sources: [sapienza-ludo-121, sapienza-hitmaps]
       - id: pipe
         at: "item/lead-pipe#0"
-        do: Take the lead pipe and cross the wine cellar
+        marks: ["item/lead-pipe#0", "object/hiding-spot#0"]
+        do: Lead pipe in the green plumber's room
         quicksave: true
-        text: "Take the [[item/lead-pipe]] in the boiler room (HITMAPS pins it beside [[npc/green-plumber|the green plumber]]'s post there). Sneak into the [[area/wine-cellar]] and stop at the small group of barrels in the corner. When the man of the [[disguise/mansion-staff|mansion staff]] standing there steps forward, slip past him into the laundry room and up the stairs into the hallway."
-        sources: [sapienza-ludo-121, sapienza-hitmaps]
+        text: "The stairs end in the cellar room where [[npc/green-plumber|the green plumber]] works. Wait on the stairs until his back is turned, subdue him and put him in the [[object/hiding-spot|container]] in the room. Take the [[item/lead-pipe]]."
+        note: "ludo.guide's suit-only route does not mention him, but HITMAPS pins him beside the pipe. You may also slip past him; do not take his outfit."
+        sources: [sapienza-ludo-121, sapienza-ludo-126, sapienza-hitmaps]
+      - id: cellar
+        at: "object/stairwell#0"
+        marks: ["object/stairwell#0", "disguise/housekeeper#0"]
+        do: Through the wine cellar and up the stairs
+        quicksave: true
+        text: "Go north along the corridor into the [[area/wine-cellar]] and stop behind the barrels at the corner. Several [[disguise/mansion-staff]] men work here: find them all with Instinct. When the nearest one steps forward and no other looks, slip past to the small room on the west side, where a spare [[disguise/housekeeper]] outfit lies by the washing machines. Take the [[object/stairwell|stairs]] in it up to the ground floor of [[area/the-mansion]]."
+        unverified: "The written route names only one man, by the barrels; another part of the same guide has several in the cellar. If two block the way, toss a brick to a far corner and go when they turn; if one sees you, load the quick save."
+        sources: [sapienza-ludo-121, sapienza-ludo-126, sapienza-ludo-95, sapienza-hitmaps]
       - id: hallway-guard
-        do: Lure the hallway guard in and put him away
+        at: "object/hiding-spot#1"
+        marks: ["object/hiding-spot#1", "object/camera#2"]
+        do: Lure in the guard outside the door
         quicksave: true
-        text: "A guard stands outside the door by a large planter. Look down the hallway for the metal cart with cardboard boxes; at its south end two rows of tiles run straight across. Put the [[item/ica-remote-audio-distraction]] on that row, trigger it, open the door, toss the pipe just inside and hide behind the low wall nearby. Subdue him when he comes, pick up the pipe, the noise maker and his pistol, and put him in the container on the other side of the wall."
+        text: "Through the door at the top of the stairs you see a guard by a large planter, between the villa and the [[area/observatory]]. Look south down the hallway to the large metal cart with cardboard boxes: at its south end two rows of floor tiles run straight across, not diagonally. Put the [[item/ica-remote-audio-distraction]] on them, trigger it, open the door, toss the pipe just inside and hide behind the low wall. Subdue him when he comes in, use the [[object/hiding-spot|container]] behind that wall, and take the pipe and the noise maker back."
+        unverified: "Two parts of the same written guide describe this lure; no second source. If he does not come, toss a brick into the doorway as well; if he sees you, load the quick save."
         sources: [sapienza-ludo-121, sapienza-ludo-125]
       - id: cameras
-        do: Shoot two cameras and slip into the observatory
+        at: "object/climb-through#1"
+        marks: ["object/camera#2", "object/climb-through#1"]
+        do: One camera, then in through the window
         quicksave: true
-        text: "Step a few feet out of the door, turn right and shoot the camera visible through the window, then the camera on the [[area/observatory]] wall while the patrolling guard is inside. Go in through the open window. At the stairway, shoot the camera above the door from below without going through, if there is one (ludo.guide lists it only for Master)."
-        sources: [sapienza-ludo-122, sapienza-ludo-125]
+        text: "The [[area/observatory]] is straight across from the door. Wait until the patrolling guard walks into the [[area/observatory]], then step out and shoot the [[object/camera]] on its east wall. Run across and climb through the open [[object/climb-through|window]] just south of that camera, into the bathroom of [[area/francescas-bedroom]]."
+        note: "Professional has one more, on the curved west wall of the [[area/observatory]], not far from the lab's north door. If it sees you, the recorder in the [[area/cave]] clears it later. The cameras on the villa's north wall and in the stairwell exist only on Master."
+        sources: [sapienza-ludo-122, sapienza-ludo-125, sapienza-ludo-109, sapienza-ludo-110, sapienza-hitmaps]
       - id: guards
-        do: Take the two observatory guards
+        at: "object/hiding-spot#2"
+        do: The first observatory guard
         quicksave: true
-        text: "Put the noise maker halfway up the stairs. When the guard on the outside walkway is at the door, trigger it, open the door, toss the pipe in and hide in the study. Stun him with a brick as he investigates, pick everything up and hide him in the container of [[area/francescas-bedroom]]. When [[target/silvio-caruso|Caruso]] is not in the [[area/observatory|observatory]], subdue the guard who walks in and out and put him in the nearby container."
-        sources: [sapienza-ludo-122, sapienza-ludo-125]
-      - id: sky-save
-        do: "Save to slot 1 (SKY)"
-        save: sky
-        text: "Stand in the open doorway."
+        text: "Wait in [[area/francescas-bedroom]] and watch with Instinct. One guard keeps walking into the [[area/observatory]] and out again. When he is inside with his back to you, subdue him and hide him in the [[object/hiding-spot|container]] in the bedroom."
+        note: "A guard on the outside walkway is an extra of Master. If you do see one, wait until he has walked off."
+        sources: [sapienza-ludo-125, sapienza-ludo-123, sapienza-ludo-128, sapienza-ludo-109]
+      - id: upstairs-guard
+        at: "object/hiding-spot#7"
+        marks: ["object/hiding-spot#7", "object/hiding-spot#8"]
+        do: The second guard, upstairs
+        quicksave: "When Caruso is out of the building."
+        text: "Look at the floors above with Instinct: another guard walks in and out up there, as far as the telescope. Take the stairs north of the bedroom up one floor, subdue him from behind and hide him in the [[object/hiding-spot|container]] on that floor, or in the one beside the telescope."
+        note: "The written routes put him by the telescope or have him enter and leave the top floor. Do not start the tape while he is awake."
+        sources: [sapienza-ludo-122, sapienza-ludo-123, sapienza-ludo-125, sapienza-hitmaps]
+      - id: tape
+        at: item/vhs-tape
+        do: The VHS tape at the telescope
+        text: "Go up the curved ramp in the round tower to the telescope. Pick up the [[item/vhs-tape]] beside it."
+        sources: [sapienza-steam-saso-thread, sapienza-ludo-96, sapienza-ludo-123, sapienza-hitmaps]
+      - id: player
+        at: object/vhs-player
+        marks: ["object/vhs-player", "item/biolab-keycard#6", "object/locked-door#1", "object/hiding-spot#9"]
+        do: Tape in the player, keycard, out the north door
+        quicksave: "When Caruso is out of the building."
+        text: "Back down to the lab, the large room on the ground floor with the [[object/solar-system]]. While [[target/silvio-caruso|Caruso]] is away, take the [[item/biolab-keycard]] from the counter in the south-west and put the tape in the [[object/vhs-player]]. Leave by the lab's [[object/locked-door|north door]] and hide in the [[object/hiding-spot|container]] just east of it."
+        note: "He walks a loop: golf lawn, lab, then a smoke at the grill or the [[area/dining-hall]] (wiki). A guard may come out by the north door (ludo.guide part 125), so do not wait in the open."
+        sources: [sapienza-ludo-123, sapienza-ludo-125, sapienza-ludo-96, sapienza-wiki-silvio, sapienza-hitmaps]
+      - id: caruso
+        at: object/vhs-player
+        do: Knock Caruso out under the model
+        quicksave: "In the container, when Caruso is on his way to the lab."
+        text: "[[target/silvio-caruso|Caruso]] comes in, watches the tape and sends his guards out. When Instinct shows him alone, go in behind him and subdue him, do not kill him. Drag him a few steps east until he lies right under the [[object/solar-system]]."
+        note: "Put together from two sources. Out by the north door, wait, back in and knock him out is ludo.guide part 123. Dragging him under the model is a Steam guide of 2025, which waits hidden as the [[disguise/plague-doctor]], a disguise you may not wear here, and loads a save afterwards."
+        unverified: "Whether one of his guards looks back in while you drag him. If one does, load the quick save."
+        sources: [sapienza-ludo-123, sapienza-steam-challenges, sapienza-steam-saso-thread, sapienza-peacock]
       - id: sky
-        at: object/solar-system
-        do: Drop the solar system on Caruso
+        at: "object/locked-door#1"
+        aim: object/solar-system
+        marks: ["object/locked-door#1", "object/hiding-spot#9"]
+        do: Drop the solar system on him
         earns: [bring-down-the-sky]
-        text: "[[target/silvio-caruso|Caruso]] comes back to his computer. Shoot the electrical box under the dome ([[object/observatory-controls]]), go back into the lab and aim at the chain of the [[object/solar-system]]. When he walks to the middle of the room to look at the box, shoot the chain."
-        note: "An accident: his body may be found without costing the rating."
-        unverified: "One written route only. It says the lure to the middle is needed on Master, which implies that on Professional he walks under the model by himself to look at the box; no Professional source shows it. If he stops short, load slot 1 and throw a coin under the model before you shoot the box."
-        sources: [sapienza-ludo-122, sapienza-hitmaps, sapienza-peacock]
-      - id: prototype
-        at: item/virus-prototype
-        do: Over the roof to the virus prototype
         quicksave: true
-        text: "Out of the [[area/observatory|observatory]] and up the pipe to the roof; stay at the top. Shoot the camera on the corner of the villa when the roof guard walks away from the edge. Pick the bathroom door of [[area/silvios-bedroom]], go through to the storeroom, shoot the large ship model and take the [[item/virus-prototype]]."
-        sources: [sapienza-ludo-122, sapienza-hitmaps]
-      - id: office-save
-        do: "Save to slot 2 (OFFICE)"
-        save: office
-        text: "Sneak to the small office next to [[area/francescas-office]]."
-      - id: francesca
-        at: area/francescas-office
-        do: Throw the prototype at De Santis
-        text: "When she goes to her desk and her guard goes into the corner, open the door, toss the [[item/virus-prototype]] at her and close the door again. The vial breaks and releases a gas that kills only her (HITMAPS: harmful only to the target); the wiki calls it an unnoticed poison kill."
-        unverified: "Her guard is in the room when she dies. ludo.guide lists the rating as earned with this throw and the wiki calls the kill unnoticed, but the game data fails the rating whenever a body is found that the game does not file as an accident, and nothing in the data says how it files this gas death. You learn it only at the mission end. Fallback if the rating does not pop: play the run again and here, when she is behind the desk and the guard in the corner, knock her out, stun the guard with a thrown item and put him in the container of the restroom, shoot her in the head with the pistol and hide her in the container as well (ludo.guide part 125 does exactly this with a rifle)."
-        sources: [sapienza-ludo-122, sapienza-ludo-125, sapienza-wiki-virus-prototype, sapienza-hitmaps, sapienza-peacock]
-      - id: golf-ball
-        at: item/explosive-golf-ball
-        do: Through the kitchen to the safe house golf ball
+        text: "Go back to the north door. From the doorway shoot the chain that holds the [[object/solar-system]], step out, close the door and hide in the [[object/hiding-spot|container]] again."
+        note: "The challenge only asks that the model kills him (game data). Shooting from the door is this guide's idea, so that you are gone when his guards run in; the sources only shoot from inside the lab."
+        unverified: "His guards will find the body. Killed awake by the model he counts as an accident: the suit-only route of ludo.guide part 122 does that and gets the rating. No source shows it for a sleeping man. If the rating is missing at the end, play the run again without the tape: when he is at his computer, shoot the [[object/observatory-controls|electrical box]] on the dome, go back to the lab, and shoot the chain when he walks to the middle to look."
+        sources: [sapienza-ludo-122, sapienza-steam-challenges, sapienza-hitmaps, sapienza-peacock]
+      - id: north-door-save
+        do: "Save to slot 1 (NORTH DOOR)"
+        save: north-door
+      - id: round
+        at: "object/climb-through#1"
+        marks: ["object/climb-through#1", "object/hiding-spot#10"]
+        do: Round the building to the window
+        text: "Wait in the container until his guards have run to the body, then go round the north side of the [[area/observatory]] to the window you came in by. Watch for two guards: one outside the [[area/kitchen]], beside the [[area/private-dinner-patio]], and one at the east door, right next to the window. Pass only when both look away; if the one at the east door stays, stun him with a brick and hide him in the [[object/hiding-spot|container]] by the villa wall."
+        unverified: "No source goes this way in the suit; ludo.guide part 121 does it in a guard outfit. If you cannot get past, load slot 1 and go to the first FALLBACK step at the end of the list."
+        sources: [sapienza-ludo-121, sapienza-ludo-123, sapienza-ludo-128, sapienza-hitmaps]
+      - id: down
+        at: "object/locked-door#2"
+        marks: ["object/hiding-spot#11", "object/stairwell#1", "object/locked-door#2"]
+        do: Past the lab door and down the stairs
+        quicksave: "In the bathroom, before you leave it."
+        text: "A third guard may stand by the lab door, next to the stairs. Wait in [[area/francescas-bedroom]] until he turns to the door, subdue him and hide him in the [[object/hiding-spot|closet]] of the bathroom. Take the [[object/stairwell|stairs]] down this time and open the [[object/locked-door|door]] at the bottom with the [[item/biolab-keycard]]."
+        unverified: "Also only known in a guard outfit. If more than one guard stands there and they do not leave, load slot 1 and take the FALLBACK steps."
+        sources: [sapienza-ludo-121, sapienza-ludo-117, sapienza-steam-saso-thread, sapienza-hitmaps]
+      - id: cave-guard
+        at: "object/pipe#0"
+        marks: ["object/hiding-spot#3", "object/pipe#0"]
+        do: The guard above the cave and the drainpipe
         quicksave: true
-        text: "Back down the pipe and out. At the [[area/kitchen|kitchen]] door wait until the two [[area/kitchen|kitchen]] assistants stand in the far corners, sneak in behind the chef into the pantry and climb out of its window to the [[start/ica-safe-house|safe house]]. Take the [[item/explosive-golf-ball]] from its [[area/kitchen|kitchen]], go out on the patio and slide down the pipe."
-        sources: [sapienza-ludo-122, sapienza-hitmaps]
-      - id: tunnel
-        do: Blow open the blocked tunnel
-        quicksave: true
-        text: "Through the terrace shops and down to the [[area/beach|beach]] restrooms. At the blocked tunnel, throw the golf ball at the wall when the guard there is away from it. Walk off and wait for things to calm down, then go through the hole into the biolab and take the wrench at the corner."
-        note: "Nobody may die in the blast: a non-target death fails the rating."
-        sources: [sapienza-ludo-122, sapienza-ludo-125]
+        text: "Down the long stairs and right at the bottom, west, to the rock room that looks out over the [[area/cave]]. Look for a second guard with Instinct first. Subdue the one there from behind when no other sees it, hide him in the [[object/hiding-spot|container]] and climb down the [[object/pipe]] on the edge."
+        note: "Most sources meet one guard here, ludo.guide part 123 more than one. If there are two, take the one that walks first. The pipe ends behind the small guard building with the recorder."
+        sources: [sapienza-steam-saso-thread, sapienza-ludo-117, sapienza-ludo-123, sapienza-ludo-125, sapienza-wiki-wot, sapienza-hitmaps]
       - id: recorder
         at: "object/destroy-evidence#1"
+        marks: ["object/stairwell#2", "object/destroy-evidence#1", "object/hiding-spot#4"]
         do: Shoot the biolab recorder
         quicksave: true
-        text: "Wait near the north door of the break and security room until the guard on the guard area above looks over the lab and then walks north. Go up the stairs, shoot the recorder through the window and hide in the container under the stairs until it is quiet."
-        sources: [sapienza-ludo-122, sapienza-ludo-125, sapienza-ludo-109]
-      - id: stalactite
-        do: Shoot down the stalactite
+        text: "Beside the pipe an outside [[object/stairwell|staircase]] runs up the west wall of the guard building. A guard can stand on its roof: go up only when he looks away. Shoot the recorder ([[object/destroy-evidence]]) through the window. The guards inside hear it: hide at once in the [[object/hiding-spot|container]] under the stairs until it is quiet."
+        note: "This clears every camera that saw you in the villa (game data)."
+        sources: [sapienza-ludo-122, sapienza-ludo-123, sapienza-ludo-125, sapienza-ludo-109, sapienza-ludo-112, sapienza-hitmaps, sapienza-peacock]
+      - id: yard-cameras
+        at: "object/camera#8"
+        marks: ["object/camera#8", "object/camera#7", "object/camera#6"]
+        do: The camera on the corner
         quicksave: true
-        text: "Hide behind the south group of pallets. Stun the guard who stops at the west side of the [[exit/seaplane|seaplane]] with a thrown item and put him in the nearby container. Go north to the ledge, east to the raised area behind the blue barrels, climb over and hide behind the four metal boxes. Shoot down the stalactite above the [[area/virus-chamber]]; the virus is destroyed."
-        sources: [sapienza-ludo-122, sapienza-ludo-112]
+        text: "Shoot the [[object/camera]] on the south-east corner of the guard building, from behind the corner, before you step into its view. Then keep to the west side of the cave. Two more hang on the west side of the [[area/laboratory]]: shoot those only if you must cross their view."
+        note: "ludo.guide skips this, because for it all cameras are dark once the recorder is gone. This is a precaution: by the game data a sighting after that would count again."
+        sources: [sapienza-ludo-109, sapienza-hitmaps, sapienza-peacock]
+      - id: seaplane-guard
+        at: "object/hiding-spot#5"
+        do: The guard at the seaplane
+        quicksave: true
+        text: "South-west of the guard building stand two large groups of pallets, one behind the other: hide behind the southern one. A guard stops at the west side of the [[exit/seaplane]] with his back to you: throw a [[item/brick]] at him and put him in the [[object/hiding-spot|container]] nearby."
+        sources: [sapienza-ludo-122, sapienza-ludo-125, sapienza-hitmaps]
+      - id: ledge
+        at: "object/scale#1"
+        marks: ["object/ledge#0", "object/acid-container#1", "object/scale#1"]
+        do: Along the ledge to the raised spot
+        quicksave: true
+        text: "From the [[exit/seaplane]] go north to the rock and shimmy along the [[object/ledge]] to the east side of the water. Pass the [[object/acid-container]] and climb the low wall behind the shelves with blue barrels. Stay crouched on top."
+        sources: [sapienza-steam-saso-guide, sapienza-ludo-112, sapienza-ludo-122, sapienza-hitmaps]
+      - id: stalactite
+        at: "object/scale#1"
+        aim: "object/stalactite#4"
+        do: Shoot the stalactite over the virus
+        quicksave: "On the raised spot, before the shot."
+        text: "Use Instinct to find the tip of the [[object/stalactite]] above the [[area/virus-chamber]] and shoot it. The virus is destroyed. Stay crouched, move back a little and wait until the guards stop searching."
+        note: "If rock hides the tip, climb down on the far side and look from behind the pallet with four metal boxes (ludo.guide part 112)."
+        unverified: "Scientists work close to the virus (HITMAPS). Three written routes take this shot and none reports a death. If a message shows a non-target killed, load the quick save and shoot when they have moved."
+        sources: [sapienza-steam-saso-guide, sapienza-ludo-112, sapienza-ludo-122, sapienza-hitmaps]
+      - id: francesca
+        at: "object/scale#1"
+        aim: "object/stalactite#3"
+        do: Drop the second stalactite on De Santis
+        quicksave: "When she stands at the screen in front of the Virus Chamber."
+        text: "After a few minutes [[target/francesca-de-santis|De Santis]] comes down and looks at the screen by the [[area/virus-security-terminal]]. Then she walks to the south door of the [[area/laboratory]]. Shoot the [[object/stalactite]] above that door just after she starts up its steps, and only if she alone is under it; otherwise load the quick save."
+        note: "If her guard or a scientist dies with her, the rating is gone. It has to be this order: she comes only because the virus is destroyed."
+        unverified: "One suit-only guide gives this timing; HITMAPS confirms this stalactite can kill her, and ludo.guide kills her at the lab door too. If you miss, load the quick save. If she does not come, wait longer and find her with Instinct; if she stays upstairs, load the quick save from before the first stalactite."
+        sources: [sapienza-steam-saso-guide, sapienza-ludo-118, sapienza-steam-challenges, sapienza-hitmaps, sapienza-peacock]
       - id: exit
         at: exit/seaplane
+        marks: ["exit/seaplane", "object/hiding-spot#6"]
         do: Hide, then leave by the seaplane
         earns: [silent-assassin-suit-only, suit-only]
-        text: "Climb back over the raised area and hide in the container on the left until it is completely quiet. Then along the ledge to the [[exit/seaplane]]."
-        sources: [sapienza-ludo-122, sapienza-peacock]
+        text: "Hide in the [[object/hiding-spot|container]] by the raised spot until it is completely quiet. Then back along the [[object/ledge]] to the [[exit/seaplane]]."
+        sources: [sapienza-steam-saso-guide, sapienza-ludo-122, sapienza-peacock]
+      - id: fallback-kitchen
+        load: north-door
+        at: "object/climb-through#2"
+        marks: ["object/climb-through#2"]
+        do: "FALLBACK: through the kitchen"
+        text: "Only if the way to the stairs is blocked. Leave the container and go right, east, along the north side to the [[area/kitchen]] building; a guard stands outside it. When the two [[disguise/kitchen-assistant|kitchen assistants]] are in the far corners, sneak in behind the chef to the small food store at the east end and climb out of its [[object/climb-through|window]]."
+        unverified: "Written for the suit, but on Master. If someone sees you, load slot 1."
+        sources: [sapienza-steam-saso-thread, sapienza-ludo-122, sapienza-ludo-125, sapienza-ludo-128, sapienza-hitmaps]
+      - id: fallback-golf-ball
+        at: item/explosive-golf-ball
+        marks: ["item/explosive-golf-ball", "object/pipe#2"]
+        do: "FALLBACK: golf ball from the safe house"
+        quicksave: true
+        text: "Follow the ledge and the roof to the [[start/ica-safe-house|safe house]]. Take the [[item/explosive-golf-ball]] there, go out on the patio and slide down the [[object/pipe]]."
+        sources: [sapienza-ludo-122, sapienza-ludo-125, sapienza-hitmaps]
+      - id: fallback-tunnel
+        at: "object/breach#0"
+        marks: ["object/vending-machine#1", "object/breach#0"]
+        do: "FALLBACK: blow open the tunnel at the beach"
+        quicksave: true
+        text: "Go down past the [[area/sanguine-shop]] to the toilets at the south end of the [[area/beach]], by the soda machines. Behind them a tunnel ends at a [[object/breach|weak wall]]: throw the golf ball at it when the guard there has walked away. Move off until it is calm, then go through the hole into the [[area/cave]]."
+        note: "Nobody may die in the blast: a non-target death fails the rating."
+        sources: [sapienza-ludo-122, sapienza-ludo-125, sapienza-hitmaps]
+      - id: fallback-join
+        at: "object/stairwell#2"
+        do: "FALLBACK: back to the main route"
+        quicksave: true
+        text: "You come out north of the guard building. Wait there until the guard on the rocks above has looked over the cave and walked off north, then go round to the outside stairs on its west wall. Go on with the step \"Shoot the biolab recorder\" and play the run to the end from there."
+        sources: [sapienza-ludo-122, sapienza-ludo-125, sapienza-hitmaps]
 
   - id: run-2
     title: "Run 2: Sniper Assassin, the lab and the bell tower"

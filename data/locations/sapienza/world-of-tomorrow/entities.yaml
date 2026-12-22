@@ -14,21 +14,21 @@
     summary: "Caruso's therapist. Sits at the tables of the ice cream shop and goes down to the restrooms there once he is sick. His outfit gets you into the therapy session." }
 - { id: npc/butler, type: npc, name: The butler, pin: poi/meet-with-the-butler-as-delivery-man-or-doctor-oscar-lafayette,
     summary: "Meets the delivery man and the therapist at the mansion and leads them inside." }
-- { id: npc/green-plumber, type: npc, name: The green plumber, pin: poi/green-plumber, summary: "Works in the boiler room under the courtyard, reached through the fountain. Carries the sewer and shop keys." }
+- { id: npc/green-plumber, type: npc, name: The green plumber, pin: poi/green-plumber, summary: "Works in the cellar room under the courtyard, east of the corridor to the wine cellar; also reached through the fountain. Carries the sewer and shop keys." }
 - { id: npc/red-plumber, type: npc, name: The red plumber, summary: "Roams the sewers under the town and walks over to the catacombs (HITMAPS: roams the sewers), so he has no pin." }
 
 - { id: disguise/red-plumber, type: disguise, name: Red Plumber, wiki: Red Plumber, summary: "Taken from the red plumber, who roams the sewers. One of the four outfits still missing for Chameleon, and one of the two outfits Pipe Down accepts." }
-- { id: disguise/green-plumber, type: disguise, name: Green Plumber, wiki: Green Plumber, pin: poi/green-plumber, summary: "Taken from the green plumber in the boiler room. One of the four outfits still missing for Chameleon, and the outfit for Pipe Down." }
+- { id: disguise/green-plumber, type: disguise, name: Green Plumber, wiki: Green Plumber, pin: poi/green-plumber, summary: "Taken from the green plumber in the cellar room under the courtyard. One of the four outfits still missing for Chameleon, and the outfit for Pipe Down." }
 - { id: disguise/dr-oscar-lafayette, type: disguise, name: Dr. Oscar Lafayette, wiki: Dr. Oscar Lafayette (outfit), summary: "The therapist's outfit. The butler leads it to the therapy session in Caruso's bedroom. You are frisked on the way." }
 - { id: disguise/bodyguard, type: disguise, name: Bodyguard, wiki: Bodyguard (outfit), summary: "The outfit of the bodyguards in the town hall. Not needed by any open challenge." }
 - { id: disguise/roberto-vargas, type: disguise, name: Roberto Vargas, wiki: Roberto Vargas (outfit), aliases: [golf coach], summary: "The golf coach's outfit. Allowed to use the golf ball bucket." }
-- { id: disguise/biolab-security, type: disguise, name: Biolab Security, wiki: Biolab Security, summary: "The guards of the cave and the biolab. The guard area above the lab is where the guides take this outfit." }
+- { id: disguise/biolab-security, type: disguise, name: Biolab Security, wiki: Biolab Security, summary: "The guards of the cave and the biolab. The guides take this outfit in the rock room that looks out over the cave, at the top of the drainpipe." }
 - { id: disguise/church-staff, summary: "Upstairs in the building ludo.guide calls Apartment 5, beside the beach square, the outfit can be put on and off (HITMAPS pins it there); the church key lies in that kitchen (ludo.guide part 114). One of the four outfits still missing for Chameleon." }
-- { id: disguise/gardener, summary: "Gardeners work the villa garden; one roams the apartment building in town with the apartment key. A spare outfit lies in that apartment and another in the boiler room (HITMAPS). One of the four outfits still missing for Chameleon, and allowed to use the golf ball bucket." }
+- { id: disguise/gardener, summary: "Gardeners work the villa garden; one roams the apartment building in town with the apartment key. A spare outfit lies in that apartment and another in the cellar room of the green plumber (HITMAPS). One of the four outfits still missing for Chameleon, and allowed to use the golf ball bucket." }
 - { id: disguise/plague-doctor, summary: "On display in the lab under the observatory, with the amputation knife beside it. Hiding in the display is suspicious." }
 - { id: disguise/mansion-security, summary: "A spare set lies in the hidden room under the safe house patio (ludo.guide parts 114 and 128)." }
 
-- { id: object/destroy-evidence, summary: "Four recorders on Professional: church basement, the town hall office, the break and security room of the biolab, the security room on the mansion's top floor. Destroying any one switches off every camera on the map (ludo.guide part 109)." }
+- { id: object/destroy-evidence, summary: "Four recorders on Professional: church basement, the town hall office, the guard building in the biolab cave, the security room on the mansion's top floor. Destroying any one switches off every camera on the map (ludo.guide part 109)." }
 - { id: object/observatory-controls, summary: "The electrical box on the outside of the observatory dome. Shot with any gun, the dome opens and Caruso comes up to look through the telescope (HITMAPS; Hitman wiki, An Eye for an Eye)." }
 - { id: object/inflatable-crocodile, summary: "Six rubber crocodiles: two on the beach, one in a bathtub of the building ludo.guide calls Apartment 4, one at the bottom of the well (reached from the sewers), one on the stairs of Apartment 7, one under the wooden pier beside the main pier. Each one counts once it is shot, across playthroughs (game data)." }
 - { id: object/inflatable-beach-balloon, summary: "Four beach balls: two on the beach, one below the safe house roof, one in the water beside the door under the church (Hitman Forum, 2025)." }
@@ -48,6 +48,25 @@
 - { id: unlock/sapienza-fc-sanguine-boot, type: unlock, name: The Sapienza FC-Sanguine Boot, wiki: Sapienza FC Sanguine Boot, summary: "Reward of Bend It Like 47. A melee item." }
 - { id: unlock/plague-doctor-suit, type: unlock, name: Plague Doctor (suit), wiki: Plague Doctor (suit), summary: "Reward of Surgical Procedure. A suit for every mission." }
 - { id: unlock/church-morgue-start, type: unlock, name: Church Morgue (starting location), summary: "Reward of The Living Dead. Starts you in the morgue beside the church." }
+
+# HITMAPS nodes the importer keeps as plain pins only (groups Ways Up/Down, Stairwell, Passage, Locked Door, Hiding Spot). Names and
+# positions are HITMAPS'; only the nodes Run 1 uses are listed.
+- { id: object/climb-through, type: object, name: Climb Through, kind: Passage, summary: "An open window you can climb through: in the tower beside the villa gate, in the east wall of the observatory, and in the food store of the kitchen.",
+    locations: [{ floor: 4, x: 99.81, y: -114.19 }, { floor: 4, x: 76.88, y: -95.97 }, { floor: 4, x: 90.31, y: -90.22 }] }
+- { id: object/scale, type: object, name: Scale / Drop Down, kind: Passage, summary: "A ledge or low wall you can climb.",
+    locations: [{ floor: 3, x: 100.69, y: -114.38 }, { floor: 0, x: 81.65, y: -112.77 }] }
+- { id: object/ledge, type: object, name: Ledge, kind: Passage, summary: "A narrow ledge to shimmy along, beside the seaplane.",
+    locations: [{ floor: 0, x: 76.68, y: -109.94 }, { floor: 0, x: 77.65, y: -111.47 }] }
+- { id: object/pipe, type: object, name: Pipe, kind: Ways Up/Down, summary: "A drainpipe to climb: between the rock room over the biolab cave and the cave floor, and from the safe house patio down to the shops.",
+    locations: [{ floor: 2, x: 67.75, y: -104.91 }, { floor: 0, x: 67.81, y: -105.09 }, { floor: 4, x: 93.47, y: -86.63 }] }
+- { id: object/stairwell, type: object, name: Stairwell, kind: Stairwell, summary: "Stairs.",
+    locations: [{ floor: 3, x: 79.31, y: -98.06 }, { floor: 4, x: 74.72, y: -92.56 }, { floor: 0, x: 70.47, y: -105.75 }] }
+- { id: object/locked-door, type: object, name: Locked Door, kind: Locked Door, summary: "The tunnel gate (Sewer Key or lockpick), the north door of the observatory lab (Mansion Master Key or lockpick) and the door from the observatory stairs to the biolab (Biolab Keycard).",
+    locations: [{ floor: 2, x: 92.71, y: -114.87 }, { floor: 4, x: 69.47, y: -92.88 }, { floor: 3, x: 73.56, y: -93.53 }] }
+- { id: object/hiding-spot, type: object, name: Hiding Spot, kind: Hiding Spot, summary: "A container that takes a body or hides you.",
+    locations: [{ floor: 3, x: 89.12, y: -104.64 }, { floor: 4, x: 80.84, y: -98.31 }, { floor: 4, x: 73.22, y: -97.72 }, { floor: 2, x: 63.94, y: -102.38 }, { floor: 0, x: 70.5, y: -103.78 }, { floor: 0, x: 70.16, y: -112.94 }, { floor: 0, x: 79.34, y: -114.13 }, { floor: 5, x: 72.37, y: -93.88 }, { floor: 6, x: 67.91, y: -92.41 }, { floor: 4, x: 72.31, y: -92.41 }, { floor: 4, x: 78.69, y: -99.41 }, { floor: 4, x: 76.69, y: -96.63 }] }
+- { id: object/breach, type: object, name: Breach, kind: Passage, summary: "The weak wall between the tunnel at the beach toilets and the biolab cave. Any explosive opens it (HITMAPS).",
+    locations: [{ floor: 0, x: 73.12, y: -97.06 }] }
 
 # Names that HITMAPS stores with line breaks, written on one line.
 - { id: area/beach-sewer-entrance, name: "Beach Sewer Entrance" }
