@@ -46,10 +46,13 @@ intro: >-
   [[target/robert-knox|Robert]] sets off himself. Run 5 is the west side and the Emergency Bay: the pigeon, [[npc/florida-man|Florida Man]], the fish
   trophy, three crashes, the doctor. Run 6 is [[target/robert-knox|Robert]] five ways inside the Bayside Center, with the [[area/aquarium|aquarium]]
   and PALLAS. Run 7 plays the race result both ways: [[npc/moses-lee|Moses]] wins and you take his place, then
-  [[target/sierra-knox|Sierra]] wins and the [[area/podium|podium]] kills her. Run 8 is the [[npc/blackmailer-mascot|blackmailer]] at the [[area/hotel|hotel]]. Run 9 is the final sweep
+  [[target/sierra-knox|Sierra]] wins and the [[area/podium|podium]] kills her. Run 8 is the [[npc/blackmailer-mascot|blackmailer]] at the [[area/hotel]]. Run 9 is the final sweep
   of outfits. Play order on this location: these nine runs, then A Silver Tongue, then the escalations. Left out: nothing of
   this mission.
 rules:
+  - "North is the top of the map in this guide. The game's compass points the other way (wiki; ludo.guide part 416), and so do the names [[area/stands-north]] (at the bottom) and [[area/stands-south]] (at the top): turn the compass off."
+  - "Floors are the map's level numbers: the [[area/aquarium]] is on level 1 of the Bayside Center, the [[area/android-showroom]] on level 2, [[area/roberts-office]] on level 3. A place in small letters is a description, not a map label."
+  - "The map shows [[area/security-area]] three times: level -1 beside the [[area/parking-garage]], level 0 by the [[area/event-entrance]], level 1 in the Pit Building. Each step says which one it means."
   - "Play on Professional: the [[item/kronstadt-octane-booster]] in the [[poi/loading-bay]], the [[disguise/food-vendor]] and [[disguise/kronstadt-engineer]] outfits lying on the map exist only on Casual and Professional (HITMAPS)."
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. [[challenge/the-classics|The classics]] need the mission end, and an exit opens only once both targets are dead; runs that do not need an exit end from the pause menu."
   - "Below mastery 2 you can bring no pistol and no gear (game data). Run 1 needs none."
@@ -85,20 +88,22 @@ runs:
         - "Nothing to bring and nothing needed (ludo.guide part 393). The crowbar lies in a van, the keycard behind the reception desk, the dongle on [[target/robert-knox|Robert]]'s desk."
     legs:
       - id: tunnel
-        at: area/bayside-tunnel
+        at: "item/crowbar#3"
         do: Through the Bayside Tunnel, the crowbar
         towards: [discover-miami]
         text: "Skip the opening cutscene. Run left down the [[area/bayside-tunnel]] and out to the entrance of the [[area/parking-garage]]. Take the [[item/crowbar]] from the van there."
         sources: [miami-ludo-393]
       - id: guard
+        at: "object/sink#2"
         do: The bodyguard drawn in by the sink
         towards: [chameleon]
-        text: "Crowbar the gate into [[poi/bayside-alley]], go up to the [[poi/north-overpass]] and into the [[poi/se-maintenance-room]]. When [[target/robert-knox|Robert]] and [[npc/roberts-guard|his guard]] pass, turn on the [[object/sink]] and step out; when the guard has turned it off, knock him out with the crowbar, dump him in the closet and wear his [[disguise/kronstadt-security]] outfit."
+        text: "Crowbar the gate into the [[poi/bayside-alley]], go up its stairs to the [[poi/north-overpass]] and into the [[poi/se-maintenance-room]] at its west end. When [[target/robert-knox|Robert]] and [[npc/roberts-guard|his guard]] pass, turn on the [[object/sink]] and step out; when the guard has turned it off, knock him out with the crowbar, dump him in the closet and wear his [[disguise/kronstadt-security]] outfit."
         sources: [miami-ludo-393, miami-ludo-390]
       - id: keycard
+        at: "item/kronstadt-bayside-center-keycard#1"
         do: The keycard behind the reception desk
         earns: [day-at-the-aquarium]
-        text: "Into the Bayside Center and take the [[item/kronstadt-bayside-center-keycard]] from behind the reception desk."
+        text: "Into the Bayside Center and take the [[item/kronstadt-bayside-center-keycard]] from behind the reception desk on level 2, at the head of the main stairs."
         note: "HITMAPS has several keycards, some carried by engineers and guards; the written route takes the one behind the desk."
         sources: [miami-ludo-393, miami-hitmaps, miami-peacock]
       - id: dongle
@@ -106,7 +111,7 @@ runs:
         do: Up to Robert's office, the dongle
         towards: [discover-miami]
         warn: [enforcer]
-        text: "The east stairs to the upper floor have an enforcer: go through the [[area/android-showroom]], onto its balcony and south into the [[poi/west-maintenance-room]], and up its stairs; or climb the pipe outside the open window just north of the [[poi/se-maintenance-room]]. In [[area/roberts-office]] take the [[item/electronic-access-dongle]] from the desk."
+        text: "The east stairs to level 3 have an enforcer: go through the [[area/android-showroom]], onto its balcony and south into the [[poi/west-maintenance-room]], and up its stairs; or climb the pipe outside the open window just north of the [[poi/se-maintenance-room]]. In [[area/roberts-office]] take the [[item/electronic-access-dongle]] from the desk."
         note: "Professional puts an enforcer for this outfit in the [[area/assistant-office]] and one on the garden patrol (ludo.guide part 391); keep away from both."
         sources: [miami-ludo-393, miami-ludo-391, miami-hitmaps]
       - id: dish
@@ -126,8 +131,8 @@ runs:
         sources: [miami-ludo-393, miami-wiki-tree-falls, miami-wiki-message, miami-peacock]
       - id: exit
         at: exit/main-entrance
-        do: Out by the Event Entrance
-        text: "Climb down the pipe to the floor below and leave through the [[poi/se-maintenance-room]] (the keycard opens it), avoiding the enforcer at the foot of the main stairs. Down the stairs, through [[poi/bayside-alley]] and the tunnel, out by the [[exit/main-entrance]]."
+        do: Out by the Main Entrance
+        text: "Climb down the pipe to level 2 and leave through the [[poi/se-maintenance-room]] (the keycard opens it), avoiding the enforcer at the foot of the main stairs. Down the stairs, through the [[poi/bayside-alley]] and the [[area/bayside-tunnel]], out by the [[exit/main-entrance]]."
         note: "Mastery 4 after this run (19,000 XP): the [[start/dolphin-fountain]], your loadout slots, the [[pickup/kronstadt-reception]] pickup and the [[start/marina]] are open."
         sources: [miami-ludo-393]
 
@@ -153,7 +158,7 @@ runs:
       - "Game data: [[challenge/silent-assassin-suit-only]] (and with it [[challenge/silent-assassin]] and [[challenge/suit-only]]) fails on any non-target kill, a witness, a recording left at the end, a murdered body seen or an outfit change. Only a body that dies in an accident may be found at the moment of death."
       - "No written route does this run as a whole. Its pieces are sourced: the way in, the cameras, the knock-outs and the car shot (ludo.guide part 405, in the suit), the pipe (part 393), the dry air and the drops (part 400). Where no source walks your suit, the step says so."
       - "Alternative, not the main line: Run 3's route played in your suit, unseen, pays every classic at once (ludo.guide part 405). It saves a run but is the most fragile combination and gives up the eye drops, so this guide plays two runs."
-      - "Camera check: the route passes the cameras of the [[area/parking-garage]] driveway and [[poi/bayside-alley]] (shot before they see you), one by the satellite dish on the top floor (HITMAPS) and the [[area/bayside-tunnel]] one (passed under). The top-floor recorder lies beside [[target/robert-knox|Robert]]'s restroom: it is destroyed after the kill."
+      - "Camera check: the route passes the cameras of the [[area/parking-garage]] driveway and the [[poi/bayside-alley]] (shot before they see you), one by the satellite dish on the top floor (HITMAPS) and the [[area/bayside-tunnel]] one (passed under). The top-floor recorder lies beside [[target/robert-knox|Robert]]'s restroom: it is destroyed after the kill."
       - "Put the briefcase down before every knock-out and drag: with it in your hand you cannot drag a body."
       - "If the rating fails, finish the run anyway: no later run of this guide is rated, so play this run once more after Run 9."
     loadout:
@@ -171,10 +176,11 @@ runs:
         text: "From the [[start/dolphin-fountain]] run with the briefcase towards the [[poi/north-overpass]]. Before you come into its view, shoot the camera above the south entrance of the [[area/parking-garage]] with your [[gear/silenced-pistol]]. Take the [[item/crowbar]] from the van."
         sources: [miami-ludo-405, miami-ludo-391]
       - id: alley
-        do: Into Bayside Alley, the second camera
-        text: "Open the gate into [[poi/bayside-alley]] with the crowbar and shoot the camera at the far end of the alley."
+        do: Into the alley, the second camera
+        text: "Open the gate into the [[poi/bayside-alley]] with the crowbar and shoot the camera at its far end."
         sources: [miami-ludo-405, miami-ludo-392]
       - id: guard
+        at: "object/sink#2"
         do: Robert's bodyguard knocked out
         warn: [unseen]
         text: "Up the stairs to the [[poi/north-overpass]], put the briefcase down by the door and go into the [[poi/se-maintenance-room]]. Turn on the [[object/sink]] when [[target/robert-knox|Robert]] and [[npc/roberts-guard|his bodyguard]] pass and step out. When the guard has turned it off, knock him out with the crowbar and dump him in the closet. Keep your suit on."
@@ -193,16 +199,17 @@ runs:
         unverified: "The aiming is written for Master and is all the source gives. If [[npc/moses-lee|Moses]] or any spectator dies, or a missed shot draws a look, load the quick save."
         sources: [miami-ludo-405, miami-wiki-moving-target, miami-peacock]
       - id: keycard
+        at: "item/kronstadt-bayside-center-keycard#1"
         do: Case away, the keycard
         warn: [unseen]
-        text: "Pack the rifle into the briefcase and leave the case out of sight at the west end. Back in the [[poi/se-maintenance-room]], open its north door into the Bayside Center and take the [[item/kronstadt-bayside-center-keycard]] from behind the reception desk when nobody looks."
-        note: "You need it to come back through the maintenance room at the end (ludo.guide part 393). The written route for all classics opens that north door from inside the room in the suit (ludo.guide part 405)."
+        text: "Pack the rifle into the briefcase and leave the case out of sight at the west end. Back in the [[poi/se-maintenance-room]], open its north door into the Bayside Center and take the [[item/kronstadt-bayside-center-keycard]] from behind the reception desk (level 2, head of the main stairs) when nobody looks."
+        note: "You need it to come back through that room at the end (ludo.guide part 393). The written route for all classics opens that north door from inside the room in the suit (ludo.guide part 405)."
         unverified: "The written route takes this keycard in the bodyguard's outfit (ludo.guide part 393); no source says whether your suit may stand behind the desk. If someone always watches it, knock out a lone [[disguise/kronstadt-engineer|engineer]] or guard who carries one (HITMAPS) where nobody sees, take it and hide him in a closet."
         sources: [miami-ludo-393, miami-ludo-405, miami-hitmaps]
       - id: pipe
         do: Up the pipe to the top floor
         warn: [unseen]
-        text: "When nobody is near, climb out of the open window just north of the [[poi/se-maintenance-room]] and up the pipe to the top floor, by the satellite dish."
+        text: "When nobody is near, climb out of the open window just north of the [[poi/se-maintenance-room]] and up the pipe to the top floor (level 3), by the satellite dish."
         unverified: "Ludo.guide part 393 climbs this pipe in the bodyguard's outfit; no source says what the top floor makes of your suit. Let nobody up there see you; if someone does, load the quick save from the overpass."
         sources: [miami-ludo-393, miami-hitmaps]
       - id: dry
@@ -218,7 +225,7 @@ runs:
         quicksave: "In the restroom, before you touch the drops."
         do: Lethal poison in his eye drops
         warn: [unseen]
-        text: "Go to the restroom next to the security room, a few metres south of his office, where his [[object/eye-drops]] stand. When nobody is in it, put your [[gear/lethal-poison]] into the drops and leave the restroom."
+        text: "Go to the restroom beside the guards' room, a few metres south of his office, where his [[object/eye-drops]] stand. When nobody is in it, put your [[gear/lethal-poison]] into the drops and leave the restroom."
         note: "HITMAPS: poisoning the drops is suspicious unless you wear a [[disguise/food-vendor|food vendor]], [[disguise/kitchen-staff|kitchen]] or [[disguise/waiter|waiter]] outfit, so nobody may see it."
         sources: [miami-ludo-400, miami-hitmaps]
       - id: robert
@@ -228,19 +235,19 @@ runs:
         warn: [unseen]
         text: "Wait out of sight near the restroom. When [[target/robert-knox|Robert]] has used his drops and dropped dead, drag him to the hiding spot by the [[object/vending-machine]] west of his office and dump him in."
         note: "Game data: [[challenge/ocular-administration]] is his death by the poisoned drops, [[challenge/tasteless-traceless]] any target killed by lethal poison. The silent ratings forgive only an accident body found at the moment of death, so hide him. The hiding spot is a HITMAPS pin."
-        unverified: "Ludo.guide part 400 leaves the building after the poison; no source says whether he still goes to his drops after [[target/sierra-knox|Sierra]]'s death, or what kind of hiding spot that pin is. If he does not come within a few minutes, load the quick save from the overpass and do the air and the drops first, then the car shot while the race runs. If the spot takes no body, use the one at the west end of the floor by the stairs (HITMAPS)."
+        unverified: "Ludo.guide part 400 leaves the building after the poison; no source says whether he still goes to his drops after [[target/sierra-knox|Sierra]]'s death, or what kind of hiding spot that pin is. If he does not come within a few minutes, load the quick save from the overpass and do the air and the drops first, then the car shot while the race runs. If the spot takes no body, use the one at the west end of the floor, in the small room by the stairs (HITMAPS)."
         sources: [miami-ludo-400, miami-wiki-ocular, miami-hitmaps, miami-peacock]
       - id: evidence
         at: "object/destroy-evidence#3"
         do: Destroy the top-floor recorder
         warn: [unseen]
-        text: "In the security room beside the restroom destroy the [[object/destroy-evidence|recorder]] when nobody is in the room or looks in."
+        text: "In the guards' room beside the restroom destroy the [[object/destroy-evidence|recorder]] when nobody is in the room or looks in."
         note: "HITMAPS: suspicious in any outfit. It is the recorder on the floor you climbed onto past the camera by the satellite dish; [[challenge/silent-assassin]] checks for recordings at the mission end."
         unverified: "Which cameras this recorder holds is not stated. If the room never empties and no camera showed you on the HUD inside the building, leave it: there is nothing to erase. If a camera did see you, wait out of sight until the room is empty."
         sources: [miami-hitmaps, miami-peacock]
       - id: exit
         at: exit/main-entrance
-        do: Out by the Event Entrance
+        do: Out by the Main Entrance
         earns: [silent-assassin-suit-only, silent-assassin, suit-only]
         towards: [the-classics, saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
         text: "Down the pipe and in at the window; open the north door of the [[poi/se-maintenance-room]] with the keycard, out onto the [[poi/north-overpass]] and down to the [[area/bayside-tunnel]]. Keep to its left wall to pass under its camera and leave by the [[exit/main-entrance]]."
@@ -270,7 +277,7 @@ runs:
       - "Alternative, not the main line: this is the written route for all classics at once. Played in your suit, unseen, with every body hidden, it would also pay Run 2's ratings; the guide keeps the two runs (golden rule 1) so that Run 2's kills count twice."
       - "If the rating fails, finish the run anyway: no later run of this guide is rated, so play this run once more after Run 9."
       - "The written route is for Master (ludo.guide part 405); Professional has fewer cameras and enforcers (ludo.guide part 391)."
-      - "Camera check: the route passes the cameras of the [[area/parking-garage]] driveway, [[poi/bayside-alley]] and the [[area/bayside-tunnel]]. The first two are shot before they see you, the tunnel one is passed under; nothing is recorded, so no recorder needs destroying."
+      - "Camera check: the route passes the cameras of the [[area/parking-garage]] driveway, the [[poi/bayside-alley]] and the [[area/bayside-tunnel]]. The first two are shot before they see you, the tunnel one is passed under; nothing is recorded, so no recorder needs destroying."
       - "Put the briefcase down before every knock-out and drag: with it in your hand you cannot drag a body."
     loadout:
       start: start/dolphin-fountain
@@ -287,10 +294,11 @@ runs:
         text: "From the [[start/dolphin-fountain]] run with the briefcase towards the [[poi/north-overpass]]. Before you come into its view, shoot the camera above the south entrance of the [[area/parking-garage]] with your [[gear/silenced-pistol]]. Take the [[item/crowbar]] from the van."
         sources: [miami-ludo-405, miami-ludo-391]
       - id: alley
-        do: Into Bayside Alley, the second camera
-        text: "Open the gate into [[poi/bayside-alley]] with the crowbar and shoot the camera at the far end of the alley."
+        do: Into the alley, the second camera
+        text: "Open the gate into the [[poi/bayside-alley]] with the crowbar and shoot the camera at its far end."
         sources: [miami-ludo-405, miami-ludo-392]
       - id: guard
+        at: "object/sink#2"
         do: Robert's bodyguard knocked out
         warn: [unseen]
         text: "Up the stairs to the [[poi/north-overpass]], put the briefcase down by the door and go into the [[poi/se-maintenance-room]]. Turn on the [[object/sink]] when [[target/robert-knox|Robert]] and [[npc/roberts-guard|his bodyguard]] pass and step out. When the guard has turned it off, knock him out with the crowbar, dump him in the closet and take his pistol, not his outfit."
@@ -324,7 +332,7 @@ runs:
         sources: [miami-ludo-405, miami-peacock]
       - id: exit
         at: exit/main-entrance
-        do: Out by the Event Entrance
+        do: Out by the Main Entrance
         earns: [sniper-assassin, the-classics]
         towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17]
         text: "Down into the [[area/bayside-tunnel]]; keep to the left wall to pass under its camera, and out by the [[exit/main-entrance]]. [[challenge/sniper-assassin]] and [[challenge/the-classics]] pop at the end screen."
@@ -359,15 +367,16 @@ runs:
       gear: [gear/lockpick, item/coin]
       smuggle: null
       notes:
-        - "The lockpick opens the east gate of the maintenance area by the [[start/dolphin-fountain]], where the shredder stands (ludo.guide part 394). The coin pays the phone call; the payphone by the South VIP Entrance also has three of its own (ludo.guide part 402)."
+        - "The lockpick opens the east gate of the [[poi/maintenance-area]] by the [[start/dolphin-fountain]] (ludo.guide part 394). The coin pays the phone call; the payphone by [[area/food-stands]] also has three of its own (ludo.guide part 402)."
     saves:
       - { id: fl3-pit, name: PIT, captures: "At the [[object/prepare-for-pit-stop-as-a-kronstadt-mechanic|Kronstadt pit station]] in the [[disguise/kronstadt-mechanic]] outfit, before the pit stop, with the [[item/car-bomb]], the [[item/note-from-security-locker]] and a [[item/pneumatic-wrench]] in your pockets; the race running, both targets alive and calm." }
       - { id: fl3-robert, name: KNOCKOUT, captures: "On the [[poi/north-overpass]], [[target/sierra-knox|Sierra]] dead, [[target/robert-knox|Robert]] knocked out at your feet." }
     legs:
       - id: guard
+        at: "object/sink#2"
         do: Crowbar, alley, the bodyguard's outfit
         towards: [chameleon]
-        text: "Take the [[item/crowbar]] from the van at the [[area/parking-garage]] entrance, open the gate into [[poi/bayside-alley]] and go up into the [[poi/se-maintenance-room]]. Draw [[npc/roberts-guard|the bodyguard]] in with the [[object/sink]], knock him out, dump him in the closet and put on his [[disguise/kronstadt-security]] outfit."
+        text: "Take the [[item/crowbar]] from the van at the [[area/parking-garage]] entrance, open the gate into the [[poi/bayside-alley]] and go up into the [[poi/se-maintenance-room]]. Draw [[npc/roberts-guard|the bodyguard]] in with the [[object/sink]], knock him out, dump him in the closet and put on his [[disguise/kronstadt-security]] outfit."
         sources: [miami-ludo-402, miami-ludo-393]
       - id: marshal
         do: The marshal on the overpass
@@ -379,7 +388,7 @@ runs:
         at: object/evidence-locker
         do: The evidence locker, bomb and note
         earns: [whats-in-this-thing]
-        text: "Down the east stairs to the [[area/security-area]] by the [[area/event-entrance]]. In the [[poi/monitor-room]] take the [[item/evidence-locker-combination]] from a long desk, then open the [[object/evidence-locker]] in the [[poi/evidence-room]] when nobody looks. Take the [[item/car-bomb]] first, then the [[item/note-from-security-locker]]."
+        text: "Down the east stairs to the [[area/security-area]] by the [[area/event-entrance]]. In its [[poi/monitor-room]] take the [[item/evidence-locker-combination]] from a long desk, then open the [[object/evidence-locker]] in the [[poi/evidence-room]] when nobody looks. Take the [[item/car-bomb]] first, then the [[item/note-from-security-locker]]."
         note: "Without the note the payphones do nothing (wiki). HITMAPS marks the locker suspicious in any outfit."
         sources: [miami-ludo-402, miami-wiki-explosive-liaisons, miami-hitmaps, miami-peacock]
       - id: key
@@ -387,7 +396,7 @@ runs:
         do: The event area key
         earns: [backdoor-engineering]
         text: "Pick up the [[item/event-area-key]] lying in the same building."
-        unverified: "HITMAPS pins a key here; the written routes take theirs elsewhere (the East Storage Room of the [[area/parking-garage]], ludo.guide parts 395 and 407). If it is not here, an [[disguise/event-security]] guard and a female [[disguise/food-vendor|food vendor]] carry one (HITMAPS)."
+        unverified: "HITMAPS pins a key here; the written routes take theirs elsewhere (a storeroom by the [[area/stands-tunnel]], level -1; ludo.guide parts 395 and 407). If it is not here, an [[disguise/event-security]] guard and a female [[disguise/food-vendor|food vendor]] carry one (HITMAPS)."
         sources: [miami-hitmaps, miami-peacock]
       - id: pass
         at: "item/podium-club-pass#1"
@@ -428,7 +437,7 @@ runs:
       - id: call
         at: "object/telephone#2"
         do: Call Robert from a payphone
-        text: "Go to a [[object/telephone|payphone]], the one by the South VIP Entrance is nearest, put in a coin and call [[target/robert-knox|Robert]]. He wants to meet you on the [[poi/north-overpass]]."
+        text: "Go to a [[object/telephone|payphone]], the one by [[area/food-stands]] is nearest, put in a coin and call [[target/robert-knox|Robert]]. He wants to meet you on the [[poi/north-overpass]]."
         note: "Any of the three payphones works (wiki)."
         sources: [miami-ludo-402, miami-wiki-explosive-liaisons, miami-hitmaps]
       - id: meeting
@@ -448,11 +457,12 @@ runs:
         save: fl3-robert
         do: "Save (KNOCKOUT)"
       - id: shaft
+        at: poi/lift-shaft
         do: Robert down the lift shaft
         earns: [shafted]
-        text: "Drag [[target/robert-knox|Robert]] back inside the Bayside Center to the broken [[poi/lift-shaft]] in the Expo building and dump him down it. Then end the mission from the pause menu."
-        note: "Game data: the level's own '[[challenge/shafted|Shafted]]' event; the wiki names the shaft in the Bayside Center Expo building."
-        unverified: "The wiki places the shaft in the Expo building of the Bayside Center and the written route only says 'back inside' (ludo.guide part 402); no source gives the way from the overpass door. If you cannot find it, load [[save/fl3-robert|KNOCKOUT]] and play the shredder first, then load it again for this."
+        text: "Drag [[target/robert-knox|Robert]] back inside into the [[poi/se-maintenance-room]] and dump him down the open [[poi/lift-shaft]] at its north end. Then end the mission from the pause menu."
+        note: "Game data: the level's own '[[challenge/shafted|Shafted]]' event; the wiki names the shaft in the Bayside Center Expo building and puts its top to the right after the bridge, one room from the window with the pipe."
+        unverified: "That the shaft's top opens into this room is read from the floor plan, the HITMAPS pipe pin and the wiki; the written route only says 'back inside' (ludo.guide part 402). If you cannot find it, load [[save/fl3-robert|KNOCKOUT]] and play the shredder first, then load it again for this."
         sources: [miami-ludo-402, miami-wiki-shafted, miami-peacock]
       - id: shredder
         load: fl3-robert
@@ -460,13 +470,13 @@ runs:
         do: "Load KNOCKOUT: Robert into the shredder"
         earns: [shredding-the-evidence]
         warn: [noise]
-        text: "Drag [[target/robert-knox|Robert]] down the stairs into [[poi/bayside-alley]] and south along the wall and the perimeter to the [[poi/maintenance-area]] by the [[start/dolphin-fountain]]. Pick its east gate with your [[gear/lockpick]], dump him into the [[object/garden-shredder]] and switch it on."
+        text: "Drag [[target/robert-knox|Robert]] down the stairs into the [[poi/bayside-alley]] and south along the wall to the [[poi/maintenance-area]] by the [[start/dolphin-fountain]]. Pick its east gate with your [[gear/lockpick]], dump him into the [[object/garden-shredder]] and switch it on."
         note: "Game data: a target killed within two seconds of the shredder starting."
         unverified: "The written routes drag him from inside the Bayside Center along the same alley and wall (ludo.guide parts 395, 407); none starts on the overpass. If someone sees you drag, kill them and keep going."
         sources: [miami-ludo-407, miami-ludo-394, miami-wiki-shredding, miami-peacock]
       - id: exit
         at: exit/main-entrance
-        do: Out by the Event Entrance
+        do: Out by the Main Entrance
         text: "Through the [[area/bayside-tunnel]] and out by the [[exit/main-entrance]]."
         note: "Mastery 12 after this run (66,000 XP)."
         sources: [miami-hitmaps]
@@ -500,7 +510,7 @@ runs:
       gear: [gear/lethal-poison, gear/lockpick]
       smuggle: "A suppressed [[gear/sniper-rifle]] at the [[pickup/boat-rental-hut]] agency pickup"
       notes:
-        - "Lethal poison that goes into food (pills or a vial) for [[npc/florida-man]]'s stand (ludo.guide part 404). The lockpick opens the [[poi/boat-rental-building]], the door of the [[poi/south-overpass]] and the medicine cabinet (ludo.guide parts 395, 399, 400). The rifle shoots the pigeon and the race cars."
+        - "Lethal poison that goes into food (pills or a vial) for [[npc/florida-man]]'s stand (ludo.guide part 404). The lockpick opens the [[pickup/boat-rental-hut]], the door of the [[poi/south-overpass]] and the medicine cabinet (ludo.guide parts 395, 399, 400). The rifle shoots the pigeon and the race cars."
     saves:
       - { id: fl4-pier, name: PIER, captures: "By the [[area/pier]] in the [[disguise/food-vendor]] outfit with a [[item/bag-of-sugar]], your lethal poison and the [[item/speedboat-key]]; [[npc/florida-man]] fishing on the pier, [[target/robert-knox|Robert]] alive in the Bayside Center, the race running, the rifle at the west end of the [[poi/north-overpass]]." }
       - { id: fl4-bay, name: BAY, captures: "At the [[area/emergency-bay]] in the [[disguise/medic]] outfit, [[target/robert-knox|Robert]] dead, the race aborted, the [[item/modern-lethal-syringe]] in your pocket, the doctor and the [[npc/crashed-driver|crashed driver]] inside, the IV not yet poisoned." }
@@ -509,28 +519,29 @@ runs:
         at: item/speedboat-key
         do: Speedboat key and the rifle
         towards: [discover-miami]
-        text: "From the [[start/marina]] go to the [[poi/boat-rental-building]]. Pick its north-east door, take the [[item/speedboat-key]] and the [[item/emetic-rat-poison]] inside. Take the briefcase from the [[pickup/boat-rental-hut]]. Kill the guard, the man and the jogger who come near the building if they get in the way."
+        text: "From the [[start/marina]] go to the [[pickup/boat-rental-hut]] and pick its north-east door. Inside take the [[item/speedboat-key]], the [[item/emetic-rat-poison]] and your briefcase. Kill the guard, the man and the jogger who come near it if they get in the way."
         sources: [miami-ludo-399, miami-ludo-395, miami-ludo-407, miami-hitmaps]
       - id: pigeon
-        do: The pigeon from the South Overpass
+        at: "object/locked-door#3"
+        do: The pigeon from the overpass
         earns: [deja-due]
         text: "To the [[poi/south-overpass]]: pick its door open, climb the stairs, kill the two [[disguise/race-marshal|race marshals]] up there and drag them onto the stairs, out of view. Go to the west end. Look south at the Bayside Center: near the top, zoom into the large triangular windows of [[area/roberts-office]] and shoot the lone pigeon."
         note: "Game data: the level's own pigeon event. The written route knocks the marshals out instead (ludo.guide part 399); nothing here needs them."
         sources: [miami-ludo-399, miami-wiki-deja-due, miami-peacock]
       - id: rifle-drop
-        do: The rifle to the North Overpass
+        do: The rifle to the other overpass
         text: "Pack the rifle into its case, carry it over to the [[poi/north-overpass]] and leave it at the west end, where you can see the curve of the track."
         sources: [miami-ludo-399]
       - id: photo-op
         do: The photo-op stand
         earns: [tintamarresque]
-        text: "Over to [[area/marina-park-south]]: by the Park Food Stands stands a plywood board with cartoon art and a hole on top. Blend in at it."
+        text: "Over to [[area/marina-park-south]]: in front of the [[pickup/parkside-food-stands]] is a plywood board with cartoon art and a hole on top. Blend in at it."
         sources: [miami-ludo-395, miami-ludo-406, miami-peacock]
       - id: vendor
         at: "object/generator#0"
         do: A food vendor drawn to the generator
         towards: [chameleon]
-        text: "Take the [[item/bag-of-sugar]] from behind the Park Food Stands. Switch off the generator at their south end and hide behind a car; when a [[disguise/food-vendor|food vendor]] comes and turns it back on, knock them out, dump them in a container and put on the [[disguise/food-vendor]] outfit."
+        text: "Take the [[item/bag-of-sugar]] from behind the [[pickup/parkside-food-stands]]. Switch off the generator at their south end and hide behind a car; when a [[disguise/food-vendor|food vendor]] comes and turns it back on, knock them out, dump them in a container and put on the [[disguise/food-vendor]] outfit."
         sources: [miami-ludo-399, miami-hitmaps]
       - id: pier-save
         save: fl4-pier
@@ -582,7 +593,7 @@ runs:
         at: disguise/medic
         do: The medic's outfit and the lethal syringe
         towards: [chameleon]
-        text: "To the [[area/emergency-bay]]. In its storage room put on the [[disguise/medic]] outfit lying there and pick open the cabinet for the [[item/modern-lethal-syringe]]."
+        text: "To the [[area/emergency-bay]]. In the storeroom south of its reception put on the [[disguise/medic]] outfit lying there and pick open the cabinet for the [[item/modern-lethal-syringe]]."
         note: "The [[item/medical-cabinet-key]] on the front desk opens it too (wiki Intravenous)."
         sources: [miami-ludo-400, miami-wiki-intravenous, miami-hitmaps]
       - id: bay-save
@@ -594,9 +605,9 @@ runs:
         do: The IV drip by your own hand
         earns: [mission-story-intravenous, doctor-47]
         towards: [chameleon]
-        text: "Switch off a generator behind the Bay; knock the doctor out when he comes to switch it on and dump him in the container. Knock the [[npc/crashed-driver|crashed driver]] out in his restroom and wear his outfit once. Poison the [[object/iv-drip]], call [[target/sierra-knox|Sierra]] on the [[object/call-sierra-knox-to-emergency|intercom]], lead her to the chair and attach the drip."
+        text: "Switch off a generator outside the [[area/emergency-bay]]; knock the doctor out when he comes to switch it on and dump him in the container. Knock the [[npc/crashed-driver|crashed driver]] out in his restroom and wear his outfit once. Poison the [[object/iv-drip]], call [[target/sierra-knox|Sierra]] on the [[object/call-sierra-knox-to-emergency|intercom]], lead her to the chair and attach the drip."
         note: "Game data: the story pays when the intercom call is made; [[challenge/doctor-47|Doctor 47]] when she dies of the drip you attached as a [[disguise/medic|medic]]. The written route (ludo.guide part 404) gets both; with the doctor still inside, the intercom prompt does not appear (ludo.guide part 408). The driver's outfit counts for [[challenge/chameleon]] even after the load (game data keeps that count in your profile)."
-        unverified: "The written route does not name the generator; HITMAPS pins one near the Bay that only a [[disguise/medic|medic]] may use. If she does not come, wait: the call only works once the race is over."
+        unverified: "The written route does not name the generator; HITMAPS pins one near the [[area/emergency-bay]] that only a [[disguise/medic|medic]] may use. If she does not come, wait: the call only works once the race is over."
         sources: [miami-ludo-404, miami-ludo-408, miami-wiki-intravenous, miami-hitmaps, miami-peacock]
       - id: doctor47-exit
         at: exit/ambulance
@@ -651,14 +662,16 @@ runs:
       - { id: fl5-eyes, name: EYES, captures: "In the restroom with [[target/robert-knox|Robert]]'s [[object/eye-drops]], the office air set to dry, nothing put in the drops yet." }
     legs:
       - id: guard
+        at: "object/sink#2"
         do: Crowbar, the bodyguard's outfit, rat poison
-        text: "Take the [[item/crowbar]] from the van at the [[area/parking-garage]] entrance and go through [[poi/bayside-alley]] into the [[poi/se-maintenance-room]]. Draw [[npc/roberts-guard|the bodyguard]] in with the [[object/sink]], knock him out, hide him in the closet and wear his [[disguise/kronstadt-security]] outfit. Take the [[item/emetic-rat-poison]] in the room."
+        text: "Take the [[item/crowbar]] from the van at the [[area/parking-garage]] entrance and go through the [[poi/bayside-alley]] into the [[poi/se-maintenance-room]]. Draw [[npc/roberts-guard|the bodyguard]] in with the [[object/sink]], knock him out, hide him in the closet and wear his [[disguise/kronstadt-security]] outfit. Take the [[item/emetic-rat-poison]] in the room."
         sources: [miami-ludo-394, miami-ludo-406]
       - id: tank
+        marks: ["object/hiding-spot#1"]
         do: Tank 11 knocks out the aquarium guards
         earns: [tanked, sleeping-with-the-fishes]
         towards: [chameleon]
-        text: "Down the west stairs into the [[area/aquarium]]. Stand by tank 9; when the two patrolling guards stop in front of tank 11, shoot it. Put on one guard's [[disguise/event-security]] outfit and change back, dump him into a floor tank and the other into the closet of the [[poi/west-maintenance-room]]."
+        text: "Down the west stairs into the [[area/aquarium]]. Stand by tank 9; when the two patrolling guards stop in front of tank 11, shoot it. Put on one guard's [[disguise/event-security]] outfit and change back, dump him into a floor tank and the other into the closet of the small room west of it."
         note: "Game data: [[challenge/tanked|Tanked]] counts anyone knocked out by a burst tank, [[challenge/sleeping-with-the-fishes|Sleeping with the Fishes]] any body dumped into a floor tank. The tank numbers are those of the written route."
         sources: [miami-ludo-406, miami-ludo-394, miami-wiki-tanked, miami-wiki-sleeping-fishes, miami-peacock]
       - id: fish
@@ -682,7 +695,7 @@ runs:
         do: Sit in the expo car, take the tools
         earns: [you-got-a-fast-car]
         marks: ["item/screwdriver#0", "item/kronstadt-octane-booster#0"]
-        text: "Back inside, sit in the [[object/expo-car]] for a moment. Take a [[item/screwdriver]] from the storage room beside the hall and the [[item/kronstadt-octane-booster]] from the [[poi/loading-bay]] behind it."
+        text: "Back inside, sit in the [[object/expo-car]] for a moment. Take a [[item/screwdriver]] from the room between the [[area/expo-room]] and the [[area/aquarium]], and the [[item/kronstadt-octane-booster]] from the [[poi/loading-bay]] to the north."
         note: "Game data: the level's '[[challenge/you-got-a-fast-car|You Got a Fast Car]]' event. The written route sits in it before the sabotage (ludo.guide part 406)."
         sources: [miami-ludo-406, miami-ludo-403, miami-wiki-turbo, miami-hitmaps, miami-peacock]
       - id: arm
@@ -698,7 +711,7 @@ runs:
         do: Ted Mendez drawn to the generator
         earns: [the-military-man]
         towards: [chameleon]
-        text: "Out to the [[poi/maintenance-area]] by the [[start/dolphin-fountain]]. Pick its east gate with your [[gear/lockpick]]. When [[npc/ted-mendez]] is close, turn on the generator by the other gate and take cover right of that gate; when he turns it off, knock him out, drag him a little east and put on his [[disguise/ted-mendez]] outfit."
+        text: "Out to the [[poi/maintenance-area]] by the [[start/dolphin-fountain]]. Pick its east gate with your [[gear/lockpick]]. When [[npc/ted-mendez]] is close, turn on the generator by its other gate and take cover right of that gate; when he turns it off, knock him out, drag him a little east and put on his [[disguise/ted-mendez]] outfit."
         sources: [miami-ludo-406, miami-ludo-394, miami-ludo-404, miami-peacock]
       - id: ted-save
         save: fl5-ted
@@ -708,7 +721,7 @@ runs:
         marks: ["item/photo-of-robert-knox#0"]
         do: PALLAS kills Robert with his photo
         earns: [mission-story-the-new-army, paranoid-android]
-        text: "In by the front door. Take the [[item/photo-of-robert-knox]] from the small stand partway up the main stairs and talk to the reception; you are led to the [[area/android-showroom]]. When [[target/robert-knox|Robert]] asks you to scan a picture at the [[object/android-targeting-system|PALLAS console]], scan his photo: the robot shoots him. End the mission from the pause menu."
+        text: "In by the front door. Take the [[item/photo-of-robert-knox]] from the small stand partway up the main stairs and talk to the reception on level 2; you are led to the [[area/android-showroom]]. When [[target/robert-knox|Robert]] asks you to scan a picture at the [[object/android-targeting-system|PALLAS console]], scan his photo: the robot shoots him. End the mission from the pause menu."
         note: "Game data: the story pays at the demonstration, [[challenge/paranoid-android|Paranoid Android]] for [[target/robert-knox|Robert]] killed by the android's gun."
         sources: [miami-ludo-404, miami-wiki-new-army, miami-peacock]
       - id: dry
@@ -716,7 +729,7 @@ runs:
         at: object/air-conditioner
         do: "Load TED: the office air set to dry"
         warn: [enforcer]
-        text: "Back into the [[disguise/kronstadt-security]] outfit beside you. Climb to the top floor as in Run 1 and set the [[object/air-conditioner]] on the wall west of [[target/robert-knox|Robert]]'s desk to dry mode, avoiding the enforcer. Go to the restroom next to the security room, a few metres south of his office, where his [[object/eye-drops]] stand."
+        text: "Back into the [[disguise/kronstadt-security]] outfit beside you. Climb to the top floor as in Run 1 and set the [[object/air-conditioner]] on the wall west of [[target/robert-knox|Robert]]'s desk to dry mode, avoiding the enforcer. Go to the restroom beside the guards' room, a few metres south of his office, where his [[object/eye-drops]] stand."
         note: "His eyes need humid air; dry air sends him to his drops (ludo.guide part 400)."
         sources: [miami-ludo-400, miami-hitmaps]
       - id: eyes-save
@@ -749,26 +762,27 @@ runs:
         unverified: "One written route (ludo.guide part 401) gives the stairs, not the time he comes. If he does not come, follow his round down from the top floor."
         sources: [miami-ludo-401, miami-hitmaps, miami-peacock]
       - id: expo
+        marks: ["disguise/kronstadt-engineer"]
         load: fl5-ted
         at: "object/expo-car#1"
         do: "Load TED: the expo car kills Robert"
         earns: [mission-story-turbo-charged, external-combustion-engine]
         towards: [chameleon]
-        text: "Put on the [[disguise/kronstadt-engineer]] outfit lying in the restroom by the reception. At the [[object/expo-car]] sabotage the engine with the screwdriver and pour in the octane booster; step away. An engineer calls [[target/robert-knox|Robert]], who comes to fix it and asks you to sit in and start it: the engine explodes and kills him. Then end the mission from the pause menu."
+        text: "Put on the [[disguise/kronstadt-engineer]] outfit lying in the small room south of the restrooms, west of the [[area/aquarium]]. At the [[object/expo-car]] sabotage the engine with the screwdriver and pour in the octane booster; step away. An engineer calls [[target/robert-knox|Robert]], who comes to fix it and asks you to sit in and start it: the engine explodes and kills him. Then end the mission from the pause menu."
         note: "Game data: the story pays at the sabotage, the kill is the car's own set piece. The engineer outfit is what lets you work on the car unnoticed (HITMAPS)."
         sources: [miami-ludo-403, miami-ludo-406, miami-wiki-turbo, miami-wiki-external-combustion, miami-hitmaps, miami-peacock]
       - id: photo
         load: fl5-ted
         at: item/photo-of-a-flamingo
         do: "Load TED: the flamingo photo"
-        text: "Keep [[npc/ted-mendez]]'s outfit on. Go to the merchandise booths by the [[area/event-entrance]] and take the [[item/photo-of-a-flamingo]] from the table of the Thwack booth in their south-west corner."
+        text: "Keep [[npc/ted-mendez]]'s outfit on. Go to the merchandise booths north of the [[area/event-entrance]] and take the [[item/photo-of-a-flamingo]] from the table of the Thwack booth in their south-west corner."
         note: "Ted's outfit is one of the two that may use the PALLAS console unnoticed (HITMAPS); the photo makes the robot shoot a [[disguise/mascot|mascot]] (ludo.guide part 398; wiki)."
         sources: [miami-ludo-398, miami-hitmaps, miami-wiki-pallas]
       - id: mascot
         quicksave: true
         do: A mascot drawn by coins, knocked out
         warn: [unseen]
-        text: "Into the stands ([[area/stands-north]]) and pick up the coins lying there. Lay them in a chain from the door to the booths to the foot of the stairs up to the [[poi/north-overpass]]. When the wandering [[disguise/mascot|mascot]] follows them and stops at the stairs out of view, knock him out. Pick the coins up."
+        text: "Into the stands ([[area/stands-north]]) and pick up the coins lying there. Lay them in a chain from the door to the merchandise booths to the foot of the stairs up to the [[poi/north-overpass]]. When the wandering [[disguise/mascot|mascot]] follows them and stops at the stairs out of view, knock him out. Pick the coins up."
         unverified: "One written route (ludo.guide part 394), which does not say how many coins lie in the stands or whether this outfit may be there. If you find no coins, toss the [[item/screwdriver]] at the foot of the stairs instead; if someone sees the knock-out, load the quick save."
         sources: [miami-ludo-394]
       - id: drag
@@ -815,7 +829,7 @@ runs:
       gear: [gear/lethal-poison, item/coin]
       smuggle: null
       notes:
-        - "Lethal poison (pills or a vial) for the trophy. Coins draw [[npc/moses-lee|Moses]] into the corridor by the [[area/podium-tunnel]] (ludo.guide parts 401, 408); more lie in the Main Stands and at the payphones."
+        - "Lethal poison (pills or a vial) for the trophy. Coins draw [[npc/moses-lee|Moses]] into the corridor by the [[area/podium-tunnel]] (ludo.guide parts 401, 408); more lie in [[area/stands-north]], [[area/stands-south]] and at the payphones."
     saves:
       - { id: fl6-race, name: RACE, captures: "In the [[area/kitchen]] as [[disguise/kitchen-staff]], the race running with most of its time left, both targets alive; the [[disguise/waiter|waiter]] and the cook hidden in the storeroom container, the [[disguise/waiter]] outfit on the storeroom floor, the [[disguise/kowoon-mechanic]] outfit in the [[area/kitchen|kitchen]]; a [[item/bag-of-sugar]], an [[item/kronstadt-octane-booster]], your coins and lethal poison in your pockets." }
       - { id: fl6-chili, name: CHILI, captures: "In the [[area/vip-lounge]] as [[npc/moses-lee|Moses]] after the ceremony, [[target/sierra-knox|Sierra]] about to challenge you, the [[object/chili-sauce]] not spiked." }
@@ -845,6 +859,7 @@ runs:
         save: fl6-race
         do: "Save (RACE)"
       - id: corridor
+        at: "object/hiding-spot#4"
         do: Coins in the corridor by the Podium Tunnel
         text: "Down into the [[area/podium-tunnel]] to the door of the [[poi/podium-corridor]]. If someone works in the corridor, knock them out and dump them in its container. Lay three or four coins from the door towards the container and let the race end: [[npc/moses-lee]] wins."
         sources: [miami-ludo-401, miami-ludo-408, miami-ludo-393]
@@ -879,7 +894,7 @@ runs:
         do: "Load CHILI: spike the sauce, Sierra drinks"
         earns: [hot-shot, milky-way]
         text: "In the [[poi/kitchen-storeroom]] swap into the [[disguise/waiter]] outfit lying there and pour the octane booster into the [[object/chili-sauce]] on the game table. Then back into [[disguise/moses-lee]]'s outfit, left on the storeroom floor. Play, turning the plate so the chili shot never stops at you, until [[target/sierra-knox|Sierra]] drinks it and catches fire. End from the pause menu."
-        note: "HITMAPS: spiking the sauce is suspicious unless you wear a [[disguise/waiter|waiter]], [[area/kitchen|kitchen]] or [[disguise/food-vendor|food vendor]] outfit. The plate turns slowly enough to follow (ludo.guide part 401). Game data: [[challenge/milky-way|Milky Way]] is her drinking the shot, [[challenge/hot-shot|Hot Shot]] her death by fire at it. The written route leaves the table for an outfit in the same way and finds the game still waiting (ludo.guide part 402, with the [[disguise/kitchen-staff]] outfit)."
+        note: "HITMAPS: spiking the sauce is suspicious unless you wear a [[disguise/waiter|waiter]], [[disguise/kitchen-staff|kitchen]] or [[disguise/food-vendor|food vendor]] outfit. The plate turns slowly enough to follow (ludo.guide part 401). Game data: [[challenge/milky-way|Milky Way]] is her drinking the shot, [[challenge/hot-shot|Hot Shot]] her death by fire at it. The written route leaves the table for an outfit in the same way and finds the game still waiting (ludo.guide part 402, with the [[disguise/kitchen-staff]] outfit)."
         sources: [miami-ludo-401, miami-ludo-402, miami-hitmaps, miami-peacock]
       - id: sugar
         load: fl6-race
@@ -910,13 +925,13 @@ runs:
         do: "Load RACE: poison the trophy"
         warn: [unseen]
         text: "Still in the [[disguise/kitchen-staff]] outfit, go to the [[area/podium-building]] and put your lethal poison into the [[object/trophy]] when nobody looks."
-        note: "HITMAPS: suspicious unless you wear a [[disguise/waiter|waiter]], [[area/kitchen|kitchen]] or [[disguise/food-vendor|food vendor]] outfit, which is why this comes before the marshal's outfit."
+        note: "HITMAPS: suspicious unless you wear a [[disguise/waiter|waiter]], [[disguise/kitchen-staff|kitchen]] or [[disguise/food-vendor|food vendor]] outfit, which is why this comes before the marshal's outfit."
         sources: [miami-ludo-400, miami-hitmaps]
       - id: odd
         at: "object/blend-in-as-a-race-marshal#0"
         do: Disqualify Moses
         earns: [the-odd-one-out]
-        text: "To the [[area/race-marshal-area|Race Marshal Area]] at the marina: put on the [[disguise/race-marshal]] outfit lying on a table there and go to the platform by the [[poi/south-overpass]]. Take the flag; when both [[target/sierra-knox|Sierra]] and [[npc/moses-lee|Moses]] come into view, disqualify [[npc/moses-lee|Moses]]. The race ends and [[target/sierra-knox|Sierra]] wins."
+        text: "To the [[area/race-marshal-area]]: put on the [[disguise/race-marshal]] outfit lying on a table there and go to the platform beside the [[poi/south-overpass]]. Take the flag; when both [[target/sierra-knox|Sierra]] and [[npc/moses-lee|Moses]] come into view, disqualify [[npc/moses-lee|Moses]]. The race ends and [[target/sierra-knox|Sierra]] wins."
         unverified: "Only ludo.guide part 400 puts a marshal outfit on a table there; HITMAPS pins none in that area. If it is not there, knock out one of the marshals at the platform or on an overpass when nobody looks, hide him and take his outfit."
         sources: [miami-ludo-400, miami-wiki-triumph, miami-hitmaps, miami-peacock]
       - id: drink
@@ -954,22 +969,24 @@ runs:
       gear: [gear/lockpick, item/coin]
       smuggle: null
       notes:
-        - "The written route starts here as an engineer (ludo.guide part 403). The crowbar for the [[exit/sewer|sewer]] lies on the main desk of the garage's security area. The lockpick is a spare for a locked door on the way to the shaft (wiki [[challenge/last-words|Last Words]])."
+        - "The written route starts here as an engineer (ludo.guide part 403). The crowbar for the [[exit/sewer|sewer]] lies on the main desk of the [[area/security-area]] beside the [[area/parking-garage]]. The lockpick is a spare for a locked door on the way to the shaft (wiki [[challenge/last-words|Last Words]])."
     saves:
       - { id: fl7-key, name: KEY, captures: "In the [[area/parking-garage]] in the [[disguise/event-security]] outfit, [[target/robert-knox|Robert]] dead, the [[item/electronic-car-key]] and a [[item/crowbar]] in your pockets, [[npc/blackmailer-mascot|the blackmailer]] alive and still looking for his key, the race running." }
       - { id: fl7-shaft, name: SHAFT, captures: "Behind the [[area/hotel]] in the [[disguise/medic]] outfit by the dirty car, the gate guard dealt with, the race over, [[npc/blackmailer-mascot|the blackmailer]] on his way to meet [[target/sierra-knox|Sierra]]." }
     legs:
       - id: expo
         at: "object/expo-car#1"
+        marks: ["item/screwdriver#9", "item/kronstadt-bayside-center-keycard#1", "item/kronstadt-octane-booster#0"]
         do: The expo car kills Robert
-        text: "From the Conference Room take the [[item/screwdriver]] in Room 1A, the [[item/kronstadt-bayside-center-keycard]] from the reception and the [[item/kronstadt-octane-booster]] from the [[poi/loading-bay]]. Sabotage the [[object/expo-car]], pour in the booster, step away, and sit in the car when [[target/robert-knox|Robert]] asks you to: he dies at the engine."
+        text: "From the [[area/conference-room]] take the [[item/screwdriver]] in the small room east of it, the [[item/kronstadt-bayside-center-keycard]] from the reception on level 2 and the [[item/kronstadt-octane-booster]] from the [[poi/loading-bay]]. Sabotage the [[object/expo-car]], pour in the booster, step away, and sit in the car when [[target/robert-knox|Robert]] asks you to: he dies at the engine."
         note: "The expo car paid its challenges in Run 6; here it only removes [[target/robert-knox|Robert]] so that the exits open later."
         sources: [miami-ludo-403]
       - id: garage
         at: item/electronic-car-key
+        marks: ["disguise/event-security", "item/crowbar#2"]
         do: Security outfit, crowbar, the car key
         towards: [chameleon]
-        text: "Down the north stairs into the [[area/parking-garage]] security area: put on the [[disguise/event-security]] outfit in its storage room and take the [[item/crowbar]] from the main desk. Pick up the [[item/electronic-car-key]] lying by the injured man the [[disguise/medic|medic]] is looking after."
+        text: "Down the stairs by the [[poi/loading-bay]] into the [[area/security-area]] on level -1: put on the [[disguise/event-security]] outfit in its north room and take the [[item/crowbar]] from the main desk. Pick up the [[item/electronic-car-key]] north of the [[area/parking-garage]], by the injured man and his [[disguise/medic|medic]]."
         sources: [miami-ludo-403, miami-ludo-395, miami-wiki-pretty-in-pink, miami-hitmaps]
       - id: key-save
         save: fl7-key
@@ -978,7 +995,7 @@ runs:
         at: item/incriminating-evidence
         do: The documents from the van
         earns: [blackmail]
-        text: "Use the key at the grey van in the south-west corner of the garage to switch off its alarm, open it and take the [[item/incriminating-evidence]]."
+        text: "Use the key at the grey van on the west side of the [[area/parking-garage]] to switch off its alarm, open it and take the [[item/incriminating-evidence]]."
         sources: [miami-ludo-403, miami-ludo-395, miami-wiki-pretty-in-pink, miami-peacock]
       - id: mascot
         at: poi/blackmailer
@@ -987,7 +1004,7 @@ runs:
         text: "Knock out [[npc/blackmailer-mascot|the blackmailer]], drag him to the container in the north-west corner of the garage, dump him and put on his [[disguise/mascot]] outfit."
         sources: [miami-ludo-403, miami-wiki-pretty-in-pink, miami-peacock]
       - id: hotel
-        at: area/hotel-garden
+        at: "object/sit-down-as-a-mascot#0"
         do: The documents shown at the hotel
         earns: [mission-story-pretty-in-pink]
         towards: [discover-miami]
@@ -995,6 +1012,7 @@ runs:
         note: "The wiki pays the mission story when you show the documents to the guard."
         sources: [miami-ludo-403, miami-wiki-pretty-in-pink, miami-peacock]
       - id: menace
+        at: poi/open-shaft
         do: Sierra pushed into the shaft
         earns: [pink-menace]
         text: "When [[target/sierra-knox|Sierra]] arrives, follow her to the back of the building and give her the documents. She goes to the [[poi/open-shaft]] to burn them: push her in."
@@ -1004,14 +1022,14 @@ runs:
         at: exit/sewer
         do: Out through the sewer
         earns: [the-sewer-beyond]
-        text: "Open the [[exit/sewer]] near the [[area/hotel|hotel]] with the crowbar and leave."
+        text: "Open the [[exit/sewer]] near the [[area/hotel]] with the crowbar and leave."
         sources: [miami-ludo-403, miami-hitmaps, miami-peacock]
       - id: give
         load: fl7-key
         at: poi/blackmailer
         do: "Load KEY: the key to the blackmailer"
         towards: [chameleon]
-        text: "Give the [[item/electronic-car-key]] to [[npc/blackmailer-mascot|the blackmailer]]: he fetches his documents and goes to meet [[target/sierra-knox|Sierra]] after the race. Go east to the [[area/emergency-bay]] and put on the [[disguise/medic]] outfit in its storage room."
+        text: "Give the [[item/electronic-car-key]] to [[npc/blackmailer-mascot|the blackmailer]]: he fetches his documents and goes to meet [[target/sierra-knox|Sierra]] after the race. Go east to the [[area/emergency-bay]] and put on the [[disguise/medic]] outfit in the storeroom south of its reception."
         sources: [miami-ludo-403, miami-wiki-last-words, miami-hitmaps]
       - id: alley
         do: Behind the hotel, the first guard
@@ -1025,6 +1043,7 @@ runs:
         do: "Save (SHAFT)"
         text: "By the front of the dirty car in the middle of the alley, before the meeting starts."
       - id: last-words
+        at: poi/open-shaft
         do: Hang in the shaft, Sierra stamps
         earns: [last-words]
         text: "When [[target/sierra-knox|Sierra]] and [[npc/blackmailer-mascot|the blackmailer]] start to talk, climb down and hang from the ledge of the [[poi/open-shaft]]. She pushes him in, sees you and stamps on your fingers: you fall and die."
@@ -1060,7 +1079,7 @@ runs:
     goal: "From the [[start/food-stand]]: the last eleven outfits for [[challenge/chameleon]] around the paddocks and the Pit Building, [[npc/hector-delgado|Hector]]'s cocaine brick, the [[npc/sheikh|Sheikh]], the [[disguise/street-musician|street musician]] and his drums, and the last unexplored areas. Nothing here needs a target dead."
     rules:
       - "No rating. Kill whoever is in the way; hide whoever lies where the next drinker walks."
-      - "Five emetic doses are needed: your own and the [[item/emetic-rat-poison]] lying behind the [[area/thwack-paddock]], under the South Stands, in the [[poi/kitchen-storeroom]] and by the [[area/truck-area]]."
+      - "Five emetic doses are needed: your own and the [[item/emetic-rat-poison]] lying behind the [[area/thwack-paddock]], under [[area/stands-north]], in the [[poi/kitchen-storeroom]] and by the [[area/truck-area]]."
       - "[[challenge/chameleon]] counts outfits over all your playthroughs. If you followed Runs 1 to 8, eleven are missing: [[disguise/event-crew]], [[disguise/blue-seed-driver]], [[disguise/thwack-driver]], [[disguise/thwack-mechanic]], [[disguise/sheikh]], [[disguise/journalist]], [[disguise/sotteraneo-mechanic]], [[disguise/aeon-mechanic]], [[disguise/aeon-driver]], [[disguise/kowoon-driver]] and [[disguise/street-musician]]."
     loadout:
       start: start/food-stand
@@ -1075,27 +1094,27 @@ runs:
         do: Behind the Thwack Paddock, the Blue Seed driver
         towards: [chameleon]
         marks: ["item/emetic-rat-poison#6"]
-        text: "Behind the [[area/thwack-paddock]] take the [[item/emetic-rat-poison]]. When the [[disguise/waiter]] who comes out and the guard who walks there are each alone, knock them out and hide them in the storeroom and the container. Toss a [[item/coin]] at the boxes to draw the [[disguise/blue-seed-driver|Blue Seed driver]] from his booth; knock him out and wear his outfit once."
+        text: "Behind the [[area/thwack-paddock]] take the [[item/emetic-rat-poison]]. When the [[disguise/waiter]] who comes out and the guard who walks there are each alone, knock them out and hide them in the storeroom there and the container. Toss a [[item/coin]] at the boxes to draw the [[disguise/blue-seed-driver|Blue Seed driver]] from his booth; knock him out and wear his outfit once."
         sources: [miami-ludo-397, miami-ludo-408]
       - id: thwack-driver
         marks: ["object/bottle-of-beer#1", "object/bottle-of-beer#4"]
         do: The Thwack driver made sick
         towards: [chameleon]
         text: "On the ground floor of the [[area/thwack-paddock]] pour emetic poison into the [[object/bottle-of-beer]] at its south-east corner. Wait in the [[poi/thwack-restroom]]; when the [[disguise/thwack-driver|Thwack driver]] comes to throw up, knock him out and wear his outfit once."
-        unverified: "HITMAPS pins two bottles on that floor and notes on one that he drinks there once the woman interviewing him is out of the way. If he never comes, look for that interview on the south central stairs of the Pit Building (ludo.guide part 396)."
+        unverified: "HITMAPS pins two bottles on that floor and notes on one that he drinks there once the woman interviewing him is out of the way. If he never comes, look for that interview on the Pit Building stairs between the [[area/aeon-garage]] and the [[area/thwack-garage]] (ludo.guide part 396)."
         sources: [miami-ludo-407, miami-ludo-408, miami-ludo-396, miami-hitmaps]
       - id: brick
         quicksave: true
         do: Hector made sick, the brick
         earns: [one-kilo-brick]
-        text: "Up to the 1st floor: on the balcony pour emetic poison into [[npc/hector-delgado|Hector]]'s glass while he is away, then wait in the [[poi/thwack-restroom]] by the wastebasket. The moment he starts to throw up, close the door, shoot him in the ankle and then in the head. The [[item/cocaine-brick]] rolls out whole: pick it up."
+        text: "Up to level 1: on the balcony pour emetic poison into [[npc/hector-delgado|Hector]]'s glass while he is away, then wait in the [[poi/thwack-restroom]] by the wastebasket. The moment he starts to throw up, close the door, shoot him in the ankle and then in the head. The [[item/cocaine-brick]] rolls out whole: pick it up."
         note: "Do not knock him out while he is down: that breaks the brick (ludo.guide part 397). Game data: picking the brick up."
         unverified: "If the brick breaks, load the quick save."
         sources: [miami-ludo-397, miami-wiki-one-kilo-brick, miami-peacock]
       - id: mechanic
         do: A Thwack mechanic from the bar
         towards: [chameleon]
-        text: "On the 1st floor pour emetic poison into a glass on the bar and wait at the top of the outside stairs. A [[disguise/thwack-mechanic|Thwack mechanic]] drinks it and heads down to the restroom; near the bottom of the stairs knock him out with a thrown item, drag him to the storeroom and wear his outfit once."
+        text: "On level 1 pour emetic poison into a glass on the bar and wait at the top of the outside stairs. A [[disguise/thwack-mechanic|Thwack mechanic]] drinks it and heads down to the restroom; near the bottom of the stairs knock him out with a thrown item, drag him to the storeroom and wear his outfit once."
         sources: [miami-ludo-397, miami-ludo-408]
       - id: sheikh
         at: "object/ice-machine#1"
@@ -1107,7 +1126,7 @@ runs:
       - id: pit-floor
         do: The journalist in the Pit Building
         towards: [chameleon, discover-miami]
-        text: "Into the Pit Building and up to the North Restrooms on the 1st floor. Wait for the [[disguise/journalist]] to go into a stall, knock him out and wear his outfit once. Walk through every room of that floor you have not seen."
+        text: "Into the Pit Building and up to the restrooms west of the [[area/media-suite]] on level 1. Wait for the [[disguise/journalist]] to go into a stall, knock him out and wear his outfit once. Walk through every room of that floor you have not seen."
         sources: [miami-ludo-397]
       - id: garages
         do: Aeon and Sotteraneo mechanics
@@ -1118,7 +1137,7 @@ runs:
         do: The Aeon and Kowoon drivers made sick
         towards: [chameleon]
         marks: ["item/emetic-rat-poison#2"]
-        text: "Take the [[item/emetic-rat-poison]] in the [[poi/kitchen-storeroom]]. In the [[area/vip-lounge]] drop a coin behind the [[disguise/aeon-driver|Aeon driver]] and bump into him; while he picks it up, poison his glass. Poison the food tray in the [[poi/executive-suite]]. Each driver comes sick to the empty stall of the [[poi/south-restrooms]]: knock him out, wear his outfit once."
+        text: "Take the [[item/emetic-rat-poison]] in the [[poi/kitchen-storeroom]]. In the [[area/vip-lounge]] drop a coin behind the [[disguise/aeon-driver|Aeon driver]] and bump into him; while he picks it up, poison his glass. Poison the food in the [[poi/executive-suite]]. Each driver comes sick to the empty stall of the [[poi/south-restrooms]]: knock him out, wear his outfit once."
         note: "Two women use the other stall; the written route draws them out one by one with the sink and knocks them out (ludo.guide part 396)."
         sources: [miami-ludo-396, miami-ludo-407]
       - id: event-crew
@@ -1127,15 +1146,14 @@ runs:
         text: "West into the [[area/podium-tunnel]] and into the [[poi/podium-corridor]]: knock out the [[disguise/event-crew]] man working there, dump him in the container and wear his outfit once."
         sources: [miami-ludo-401, miami-ludo-407, miami-hitmaps]
       - id: musician
-        at: area/bayside-tunnel
+        at: "item/coin#1"
         do: The street musician and his drums
         earns: [mr-tambourine-man, chameleon]
-        text: "Take the [[item/crowbar]] from the van at the [[area/parking-garage]] entrance and open the gate into [[poi/bayside-alley]] with it. When nobody walks through the [[area/bayside-tunnel]], knock out the [[disguise/street-musician|street musician]], drag him into the alley and put on his outfit. Go back to his drums and play them."
+        text: "Take the [[item/crowbar]] from the van at the [[area/parking-garage]] entrance and open the gate into the [[poi/bayside-alley]] with it. When nobody walks through the [[area/bayside-tunnel]], knock out the [[disguise/street-musician|street musician]], drag him into the alley and put on his outfit. Go back to his drums and play them."
         note: "The written route first lures the passers-by one at a time behind the sign above the tunnel with a thrown crowbar and knocks them out (ludo.guide part 406). Game data: the level's own event for playing as the musician."
         unverified: "The tunnel is busy; no source gives a quiet moment. If someone sees the knock-out, nothing is lost but time: there is no rating."
         sources: [miami-ludo-406, miami-ludo-394, miami-wiki-tambourine, miami-peacock]
       - id: areas
-        at: area/hotel-garden
         do: The last unexplored areas
         earns: [discover-miami]
         text: "Open the map and walk into every area still marked unexplored, ending at the [[area/hotel]] and the [[area/hotel-garden]]. Then end the mission from the pause menu."
