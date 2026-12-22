@@ -44,9 +44,8 @@ intro: >-
   [[challenge/sniper-assassin]] with your suppressed rifle from the balcony of your own suite and a window of
   [[area/ken-morgans-suite]]; [[challenge/the-classics]] pops there. Then play Runs 1 and 2 of The Source (its own page), the
   ratings of that mission. Run 3 starts in [[start/47s-suite]]: room service, the [[disguise/exterminator]], [[target/ken-morgan|Ken]]
-  led up to his suite, the gas in the [[area/reception|reception]] and the fight between the two targets. Run 4 is the Emperor
-  Suite and the studio, played unspotted from the start: the letter, [[npc/dexy-barat|Dexy]], the microphone, the fountain, the
-  laptop and a rubber duck. Then The Source Run 3, then Run 5 here, the final sweep from the linen room: the last outfits,
+  led up to his suite, the gas in the [[area/reception|reception]] and the fight between the two targets. Run 4 is [[poi/cross-suite]] and its studio, played unspotted from the start: the letter, [[npc/dexy-barat|Dexy]], the microphone, the fountain, the
+  laptop and a rubber duck. Then The Source Run 3, then Run 5 here, the final sweep from the [[poi/linen-room]]: the last outfits,
   coconuts, the [[exit/tuk-tuk|tuk-tuk]], [[npc/golfer|the golfer]], the explosive phone, the drummer and the birthday cake. Levels
   in that order: 4 and 6 after Runs 1 and 2, 9 and 10 after The Source's two, 16 after Run 3, 20 during Run 4. Run 6 is step 3
   of the [[challenge/codename-47|Codename 47]] chain and waits until you have done step 2 in Santa Fortuna. Left out:
@@ -54,11 +53,11 @@ intro: >-
   escalations come after Run 5.
 rules:
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings, [[challenge/the-classics]] and [[challenge/rubber-duck-sunday]] need the mission end, and an exit opens only when both targets are dead."
-  - "Cameras on Professional: thirteen, all recorded in the [[area/security-room]] on the 1st floor of the north wing (ludo.guide part 219). Run 1 shoots the three on its way, Run 2 destroys the recorder, Runs 3 to 6 are not rated."
+  - "Cameras on Professional: thirteen, all recorded in the [[area/security-room]] on the [[area/north-wing-first-floor]] (ludo.guide part 219). Run 1 shoots the three on its way, Run 2 destroys the recorder, Runs 3 to 6 are not rated."
   - "Most doors in the hotel are keycard doors: your lockpick does not open them. The [[item/master-keycard]] does; picking it up is suspicious unless you wear [[disguise/hotel-staff]] or [[disguise/hotel-security]] (HITMAPS, ludo.guide part 220)."
   - "You own no wrench or screwdriver: every step names the one on the map. Coins go in a gear slot only where the run has a spare one (three to a slot, Hitman wiki); otherwise the step says where its coin or other lure comes from."
   - "[[challenge/chameleon]] (10 outfits) and [[challenge/discover-bangkok]] (38 areas, shared with The Source) keep their count across playthroughs. An outfit you start in counts only once you put it on again."
-  - "Floors: cellar, ground floor, 1st floor, 2nd floor, then the penthouses: the Emperor Suite above the north wing and [[area/ken-morgans-suite]] above the south wing, each with a top floor."
+  - "Floors, with the level on the map: cellar 0, ground floor 1, 1st floor 2, 2nd floor 3, then the two penthouses on 4 with their top floors on 5: [[poi/cross-suite]] above the north wing ([[area/recording-studio]], [[area/cross-office]], [[area/cross-kitchen]], [[area/cross-bathroom]], [[area/cross-roof-garden]]) and [[area/ken-morgans-suite]] above the south wing."
 blocks: true
 runs:
   - id: run-1
@@ -78,7 +77,7 @@ runs:
         - { who: "Everyone but the two targets" }
         - { who: "[[target/ken-morgan|Ken]], until his plate", until: ken }
         - { who: "[[target/jordan-cross|Jordan]], until the [[area/sound-booth|sound booth]]", until: jordan }
-    goal: "The published suit-only route: from the pier, poison the plate [[target/ken-morgan|Ken]] tastes first at the [[area/restaurant]] counter, cross the [[area/reception-roof]] and climb the north pipe into the Emperor Suite. There [[target/jordan-cross|Jordan]] is lured out of the [[area/sound-booth]], knocked out, shot and hidden. Out through the cellar to the [[exit/tunnel]]."
+    goal: "The published suit-only route: from the pier, poison the plate [[target/ken-morgan|Ken]] tastes first at the [[area/restaurant]] counter, cross the [[area/reception-roof]] and climb the north pipe into [[poi/cross-suite]]. There [[target/jordan-cross|Jordan]] is lured out of the [[area/sound-booth]], knocked out, shot and hidden. Out through the cellar to the [[exit/tunnel]]."
     rules:
       - "Play it first. Never change clothes. Kill only the two targets. Nobody may see you do anything illegal, and no recording of you may be left at the end."
       - "Camera evidence check: the recorder is in the [[area/security-room]], a guarded room far off the route, and the [[disguise/hotel-security]] enforcer there sees you in a suit. The route instead shoots the three cameras it passes, each before it sees you, as the written route does."
@@ -94,7 +93,7 @@ runs:
         - "The written route also brings the [[unlock/krugermeier-2-2]] (Bangkok mastery 20), whose shots draw less attention. You do not own it yet: your own silenced pistol shoots the three cameras."
     legs:
       - id: start
-        at: area/restaurant
+        at: object/dish#2
         do: From the pier to the restaurant counter
         towards: [discover-bangkok]
         text: "Run up the stairs from the pier and turn right. Go south, then left into the [[area/restaurant]], to the serving counter with the five plates."
@@ -135,25 +134,26 @@ runs:
         quicksave: true
         do: Pool ball, the north wing camera
         warn: [trespassing, unseen]
-        text: "Take the [[item/pool-ball]] from the table and step on so that [[poi/room-202]] cannot see you. Shoot the camera in the corner to your right with your [[gear/silenced-pistol]]: a crew member goes upstairs to look at it."
+        text: "Take the [[item/pool-ball]] from the table and step on so that nobody in the [[poi/room-202]] can see you. Shoot the camera in the corner to your right with your [[gear/silenced-pistol]]: a crew member goes upstairs to look at it."
         note: "The suit is trespassing in the north wing (ludo.guide part 214)."
         sources: [bangkok-ludo-227]
       - id: room-202
+        at: poi/room-202
         quicksave: true
-        do: The sleeper in room 202 onto the balcony
+        do: The sleeper in the crew's room onto the balcony
         warn: [trespassing, unseen]
-        text: "At the door of [[poi/room-202]] wait until the two men by the TV turn their backs. Sneak into the bedroom, knock out the man inside and drag him onto the balcony."
+        text: "At the door of the [[poi/room-202]] wait until the two men by the TV turn their backs. Sneak into its bedroom, knock out the man inside and drag him onto the balcony."
         sources: [bangkok-ludo-227, bangkok-ludo-231]
       - id: pipe
-        do: Up the north pipe into the Emperor Suite
+        do: Up the north pipe into Cross' suite
         warn: [trespassing, unseen]
-        text: "From the balcony of [[poi/room-202]] climb the north pipe up to the Emperor Suite and stop on its balcony. Find the two guards who walk in and out of the [[area/cross-bathroom|bathroom]]; when they have gone out and come back and the left one looks ahead, sneak in."
+        text: "From the balcony of the [[poi/room-202]] climb the north pipe up to [[poi/cross-suite]] and stop on its balcony. Find the two guards who walk in and out of [[area/cross-bathroom]]; when they have gone out and come back and the left one looks ahead, sneak in."
         sources: [bangkok-ludo-227, bangkok-ludo-228, bangkok-forum-intended]
       - id: wrench
         at: "item/wrench#3"
-        do: Wrench from behind the sound booth
+        do: Wrench from behind the Sound Booth
         warn: [trespassing, unseen]
-        text: "Through the other door to the back of the [[area/sound-booth]] and take the [[item/wrench]] from the crates there. Sneak back into the [[area/cross-bathroom|bathroom]]."
+        text: "Through the other door to the back of the [[area/sound-booth]] and take the [[item/wrench]] from the crates there. Sneak back into [[area/cross-bathroom]]."
         sources: [bangkok-ludo-228, bangkok-hitmaps]
       - id: guard
         at: area/cross-bathroom
@@ -176,17 +176,17 @@ runs:
         quicksave: true
         do: Back down the pipe and over the roof
         warn: [trespassing, unseen]
-        text: "Back down the pipe into the bedroom of [[poi/room-202]]; watch [[npc/neil-burgess|Neil]], his friend and the crew who patrols outside. Sneak back to the [[area/reception-roof]]. Go to its north-west skylight corner; when the [[disguise/groundskeeper]] smokes, move to the north-east corner, and when he looks round and smokes again, sneak south and out through the roof door."
+        text: "Back down the pipe into the bedroom of the [[poi/room-202]]; watch [[npc/neil-burgess|Neil]], his friend and the crew who patrols outside. Sneak back to the [[area/reception-roof]]. Go to its north-west skylight corner; when the [[disguise/groundskeeper]] smokes, move to the north-east corner, and when he looks round and smokes again, sneak south and out through the roof door."
         note: "The written route: the sitting crew may notice you on the way, but they do not spot you."
         sources: [bangkok-ludo-228]
       - id: staff-door
-        do: Down to the patio and in at the staff door
+        do: Down and in at the Northern Cellar Entry
         earns: [basement-jack]
         towards: [discover-bangkok]
         warn: [trespassing, unseen]
-        text: "Back through the lounges and the [[area/restaurant]] and outside, down the stairs to the lower part of the [[area/patio]] and north to the staff door. Wait by it facing the guard who stands inside; when he turns his head left, open it, go in and close it. Lay the guard's pistol on the floor in the south-west corner."
+        text: "Back through the lounges and the [[area/restaurant]] and outside, down the stairs to the level of the [[area/pier]] and north to the staff door of the [[area/northern-cellar-entry]]. Wait by it facing the guard who stands inside; when he turns his head left, open it, go in and close it. Lay the guard's pistol on the floor in the south-west corner."
         note: "[[challenge/basement-jack]] pops when you first enter the cellar unspotted (game data: being spotted before fails it)."
-        unverified: "Whether the game counts the cellar from this door or from the hallway beyond is not written down; it pops at one of the two."
+        unverified: "The written route only says staff door on the lower level; that it is the [[area/northern-cellar-entry]] follows from the camera and the [[exit/tunnel]] of the next two steps (HITMAPS). Whether the game counts the cellar from this door or from the hallway beyond is not written down; it pops at one of the two."
         sources: [bangkok-ludo-228, bangkok-peacock]
       - id: cellar-guards
         aim: "object/camera#4"
@@ -222,7 +222,7 @@ runs:
         - { who: "Everyone but the two targets: knock out, never kill" }
         - { who: "[[target/ken-morgan|Ken]], until your balcony", until: ken }
         - { who: "[[target/jordan-cross|Jordan]], until the window", until: jordan }
-    goal: "The published sniper route: from the security hut, the [[item/master-keycard]] and the recorder; [[target/ken-morgan|Ken]] shot from the balcony of [[start/47s-suite]], [[target/jordan-cross|Jordan]] from a window of [[area/ken-morgans-suite]] that looks onto the Emperor Suite. [[challenge/sniper-assassin]] and [[challenge/the-classics]] pop at the [[exit/speedboat]]."
+    goal: "The published sniper route: from the [[start/undercover-by-the-security-hut]] start, the [[item/master-keycard]] and the recorder; [[target/ken-morgan|Ken]] shot from the balcony of [[start/47s-suite]], [[target/jordan-cross|Jordan]] from a window of [[area/ken-morgans-suite]] that looks onto [[poi/cross-suite]]. [[challenge/sniper-assassin]] and [[challenge/the-classics]] pop at the [[exit/speedboat]]."
     rules:
       - "Both target kills with the rifle. The rating fails if anyone spots you, if anyone but a target dies, or if a recording of you is left at the end. A found body costs nothing (game data)."
       - "Camera evidence check: the recorder is on the route (the [[area/security-room]] on the 1st floor), so it is destroyed early, as the written route does; that clears every recording."
@@ -233,14 +233,14 @@ runs:
       gear: [gear/lockpick, item/coin]
       smuggle: "Suppressed [[gear/sniper-rifle]] (the [[unlock/sieger-300-ghost]] from The Cheveyo Calibration) at the [[pickup/47s-suite]] agency pickup"
       notes:
-        - "Play it right after Run 1. Mastery after Run 1 is 4: the security hut start (level 2) is open, and the [[pickup/47s-suite]] pickup is open from level 1. The rifle in the smuggled slot leaves both gear slots free: the coins lure the first housekeeper in Ken's suite, as on the written route; the lockpick is a spare."
+        - "Play it right after Run 1. Mastery after Run 1 is 4: the [[start/undercover-by-the-security-hut]] start (level 2) is open, and the [[pickup/47s-suite]] pickup is open from level 1. The rifle in the smuggled slot leaves both gear slots free: the coins lure the first housekeeper in Ken's suite, as on the written route; the lockpick is a spare."
         - "The written route brings the Sieger 300 Ghost and the [[unlock/krugermeier-2-2]]. Your own silenced pistol makes a guard come to look at the recorder a few seconds later (ludo.guide part 219): leave at once."
     legs:
       - id: start
         at: start/undercover-by-the-security-hut
-        do: Down to the laundry room
+        do: Down to the Laundry Room
         towards: [discover-bangkok]
-        text: "From the security hut run down into the cellar to the [[area/laundry-room]]."
+        text: "From your start by the [[area/guard-room]] run down into the cellar to the [[area/laundry-room]]."
         sources: [bangkok-ludo-228]
       - id: keycard
         at: "item/master-keycard#0"
@@ -252,7 +252,7 @@ runs:
         quicksave: true
         do: Shoot the recorder in the Security Room
         warn: [enforcer, unseen]
-        text: "Up to the [[area/security-room]] on the 1st floor of the north wing. Put a few [[item/soda-can|soda cans]] from its tables in your pocket, lay some on the east desk and toss one into the north-west corner to send the guard who sees through your outfit there. From behind the backpacks, when both guards face their monitors, shoot the recorder and leave at once by the east door."
+        text: "Up to the [[area/security-room]] on the [[area/north-wing-first-floor]]. Put a few [[item/soda-can|soda cans]] from its tables in your pocket, lay some on the east desk and toss one into the north-west corner to send the guard who sees through your outfit there. From behind the backpacks, when both guards face their monitors, shoot the recorder and leave at once by the east door."
         note: "The written route says a silenced pistol other than the Krugermeier makes a guard arrive a few seconds after the shot, time enough to get out."
         sources: [bangkok-ludo-219, bangkok-ludo-228]
       - id: suite
@@ -267,15 +267,15 @@ runs:
         text: "Watch the [[area/terraces]] below. When [[target/ken-morgan|Ken]] stops at their south-west corner, shoot him. If anyone saw it, load the quick save."
         sources: [bangkok-ludo-228, bangkok-peacock]
       - id: to-morgan
-        at: area/ken-morgans-suite
+        at: area/morgans-bathroom
         do: Rifle away, up to Ken's suite
-        text: "Put the rifle back into the briefcase and run up to [[area/ken-morgans-suite]] before anyone else gets there. Go to its [[area/morgans-bathroom|bathroom]] and drop the briefcase behind the bathtub."
+        text: "Put the rifle back into the briefcase and run up to [[area/ken-morgans-suite]] before anyone else gets there. Go to its [[area/morgans-bathroom]] and drop the briefcase behind the bathtub."
         sources: [bangkok-ludo-228]
       - id: staff
         quicksave: true
         do: The first housekeeper into the closet
         warn: [unseen]
-        text: "Three [[disguise/hotel-staff|housekeepers]] work in the north stairs room. Open the bathroom door, stand by it and toss a [[item/coin]] near the bathtub: the first comes in. Knock her out and hide her in the closet."
+        text: "Three [[disguise/hotel-staff|housekeepers]] work in the room with the stairs next to it. Open the bathroom door, stand by it and toss a [[item/coin]] near the bathtub: the first comes in. Knock her out and hide her in the closet."
         note: "Sleep is fine for this rating; only deaths of others and being spotted fail it."
         sources: [bangkok-ludo-228, bangkok-ludo-229, bangkok-peacock]
       - id: stalker
@@ -293,8 +293,8 @@ runs:
         text: "Back down, when the housekeeper who walks past the piano has gone by, knock out the man cleaning the window and drag him up to the top floor. When she comes by again, knock her out near the piano and drag her up too."
         sources: [bangkok-ludo-229]
       - id: window
-        do: Rifle at the window over the Emperor Suite
-        text: "Take the briefcase to the open window that looks onto the Emperor Suite and take the rifle out."
+        do: Rifle at the window over Cross' suite
+        text: "Take the briefcase to the open window that looks onto [[poi/cross-suite]] and take the rifle out."
         sources: [bangkok-ludo-229]
       - id: jordan
         quicksave: true
@@ -309,7 +309,7 @@ runs:
         do: Rifle down, out at the pier
         earns: [sniper-assassin, the-classics]
         towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17]
-        text: "Drop the rifle and run down to the pier and the [[exit/speedboat]]. [[challenge/sniper-assassin]] and, with Run 1's three ratings, [[challenge/the-classics]] pop at the mission end."
+        text: "Drop the rifle and run down to the [[area/pier]] and the [[exit/speedboat]]. [[challenge/sniper-assassin]] and, with Run 1's three ratings, [[challenge/the-classics]] pop at the mission end."
         note: "On Professional the boat needs no key (HITMAPS)."
         sources: [bangkok-ludo-229, bangkok-hitmaps, bangkok-peacock]
 
@@ -347,7 +347,7 @@ runs:
     saves:
       - { id: suite, name: SUITE, captures: "In the [[disguise/hotel-staff]] outfit in [[area/ken-morgans-suite]], the suite cleaned except the bathroom counter, the manager's note read, the [[item/master-keycard]], two soda cans and the insecticide in your pocket, the [[disguise/exterminator]] outfit lying in the [[area/stock-room]]; both targets alive on their rounds, [[target/ken-morgan|Ken]] not yet led up." }
       - { id: toilet, name: TOILET, captures: "[[target/ken-morgan|Ken]] walking his suite behind you, [[npc/otis-kaplan|Otis]] asleep and hidden, the bathroom counter still dirty." }
-      - { id: mookjai, name: MOOKJAI, captures: "In the [[disguise/exterminator]] outfit on the ground floor, just after [[npc/mookjai|Mrs. Mookjai]] has agreed to clear the Emperor Suite; [[target/jordan-cross|Jordan]] on his way down, [[target/ken-morgan|Ken]] outside, the insecticide in your pocket." }
+      - { id: mookjai, name: MOOKJAI, captures: "In the [[disguise/exterminator]] outfit on the ground floor, just after [[npc/mookjai|Mrs. Mookjai]] has agreed to clear [[poi/cross-suite]]; [[target/jordan-cross|Jordan]] on his way down, [[target/ken-morgan|Ken]] outside, the insecticide in your pocket." }
     legs:
       - id: start
         at: object/telephone
@@ -369,7 +369,7 @@ runs:
         quicksave: true
         do: Hammer, wait for the exterminator
         towards: [discover-bangkok]
-        text: "Down to the [[area/stock-room]] on the ground floor of the north wing and take the [[item/hammer]] from the wood stack in its north-east corner. Stand at the east end of the middle shelving and wait: [[npc/exterminator]] and the [[disguise/hotel-staff|staff member]] who follows him talk in the fumigation area, then come in."
+        text: "Down to the [[area/stock-room]] on the [[area/north-wing-ground-floor]] and take the [[item/hammer]] from the wood stack in its north-east corner. Stand at the east end of the middle shelving and wait: [[npc/exterminator]] and the [[disguise/hotel-staff|staff member]] who follows him talk outside its door on the [[area/north-wing-ground-floor]], where the gas is, then come in."
         unverified: "When they come in is not written down; HITMAPS has his schedule as intel on the desk of the [[area/directors-office]]. If somebody else comes in, let them leave first."
         sources: [bangkok-ludo-216, bangkok-ludo-208, bangkok-hitmaps]
       - id: exterminator
@@ -382,7 +382,7 @@ runs:
         sources: [bangkok-ludo-216]
       - id: insecticide
         at: item/insecticide
-        do: Insecticide from the delivery area
+        do: Insecticide from the Delivery Area
         towards: [discover-bangkok]
         text: "Out to the [[area/delivery-area]] and pick up the [[item/insecticide]] by the Bug Swat van. In this outfit it is not suspicious (HITMAPS). Back to the [[area/stock-room]] and put the [[disguise/hotel-staff]] outfit on again; leave the [[disguise/exterminator]] one there."
         note: "The second [[disguise/exterminator]] by the van sees through your outfit on Professional (ludo.guide part 216): keep your distance."
@@ -401,7 +401,7 @@ runs:
         at: area/ken-morgans-suite
         do: Clean Ken's suite, all but the bathroom
         towards: [discover-bangkok]
-        text: "Up to [[area/ken-morgans-suite]] and open its door with the keycard. Clean the mess on the floor by a couch with the mop in the main room and the spill on the desk in the [[area/morgans-office|office]], and pick up the two [[item/soda-can|soda cans]] between the office and the bathroom. Leave the counter in the [[area/morgans-bathroom|bathroom]] dirty."
+        text: "Up to [[area/ken-morgans-suite]] and open its door with the keycard. Clean the mess on the floor by a couch with the mop in the main room and the spill on the desk in [[area/morgans-office]], and pick up the two [[item/soda-can|soda cans]] between the office and the bathroom. Leave the counter in [[area/morgans-bathroom]] dirty."
         note: "The wiki says to wait for him to point the messes out; the written route cleans most of them first and leaves one for him."
         sources: [bangkok-ludo-223, bangkok-ludo-231, bangkok-wiki-on-the-house]
       - { id: suite-save, at: area/ken-morgans-suite, do: "Save (SUITE)", save: suite, text: "In the cleaned suite, before you fetch [[target/ken-morgan|Ken]]." }
@@ -413,7 +413,7 @@ runs:
         quicksave: true
         do: Otis lured off and asleep
         warn: [unseen]
-        text: "After [[target/ken-morgan|Ken]] has looked at the [[area/morgans-office|office]], stand in its east doorway and, as he and [[npc/otis-kaplan|Otis]] leave and before the door closes, toss a soda can into the south-west corner. [[npc/otis-kaplan|Otis]] comes to look: loop behind him, knock him out when he reaches the can and hide him."
+        text: "After [[target/ken-morgan|Ken]] has looked at [[area/morgans-office]], stand in its east doorway and, as he and [[npc/otis-kaplan|Otis]] leave and before the door closes, toss a soda can into the south-west corner. [[npc/otis-kaplan|Otis]] comes to look: loop behind him, knock him out when he reaches the can and hide him."
         sources: [bangkok-ludo-223, bangkok-ludo-217]
       - { id: toilet-save, do: "Save (TOILET)", save: toilet, text: "With [[npc/otis-kaplan|Otis]] hidden, as [[target/ken-morgan|Ken]] heads for the bathroom." }
       - id: drown
@@ -422,7 +422,7 @@ runs:
         earns: [dont-forget-to-flush, hold-my-hair, someone-could-hurt-themselves]
         towards: [versatile-assassin]
         warn: [unseen]
-        text: "Ken goes into the [[area/morgans-bathroom|bathroom]]. Clean the counter in front of him: he goes to inspect the toilet. Drown him while he bends over it. Watch the popups, then load [[save/toilet]]."
+        text: "Ken goes into [[area/morgans-bathroom]]. Clean the counter in front of him: he goes to inspect the toilet. Drown him while he bends over it. Watch the popups, then load [[save/toilet]]."
         note: "Game data: a drowning is an accident, so [[challenge/someone-could-hurt-themselves]] pops with it; [[challenge/hold-my-hair]] is any target drowned. The wiki's On the House page and ludo.guide part 223 both have him step up to the toilet during this inspection."
         sources: [bangkok-ludo-223, bangkok-wiki-on-the-house, bangkok-peacock]
       - id: inspect
@@ -433,6 +433,7 @@ runs:
         note: "ludo.guide part 231: the story completes once he has finished in the bathroom and walks the suite."
         sources: [bangkok-ludo-223, bangkok-ludo-231, bangkok-peacock]
       - id: balcony
+        at: object/lean#2
         quicksave: true
         do: "Branch: push Ken off his balcony"
         earns: [i-believe-i-can-fly]
@@ -443,15 +444,15 @@ runs:
       - id: mookjai
         load: suite
         do: Exterminator again, talk to Mrs. Mookjai
-        text: "Load [[save/suite]]. Down to the [[area/stock-room]], put on the [[disguise/exterminator]] outfit, find [[npc/mookjai|Mrs. Mookjai]] on the ground floor and talk to her: she clears the Emperor Suite and brings [[target/jordan-cross|Jordan]] down to the [[area/reception]]."
+        text: "Load [[save/suite]]. Down to the [[area/stock-room]], put on the [[disguise/exterminator]] outfit, find [[npc/mookjai|Mrs. Mookjai]] on the ground floor and talk to her: she clears [[poi/cross-suite]] and brings [[target/jordan-cross|Jordan]] down to the [[area/reception]]."
         sources: [bangkok-ludo-222, bangkok-ludo-227, bangkok-wiki-smooth]
       - { id: mookjai-save, do: "Save (MOOKJAI)", save: mookjai, text: "Right after the talk." }
       - id: keyboard
-        do: "Branch: the keyboard behind the sound booth"
+        do: "Branch: the keyboard behind the Sound Booth"
         earns: [la-cucaracha]
         warn: [timed]
-        text: "Run up to the Emperor Suite while it is empty, go behind the [[area/sound-booth]] and play the [[poi/keyboard]]. Only the [[disguise/exterminator]] can use it. Then run back down to the [[area/stock-room]] by the back ways."
-        note: "In this outfit you may pop into the Emperor Suite briefly after the talk (ludo.guide part 216)."
+        text: "Run up to [[poi/cross-suite]] while it is empty, go behind the [[area/sound-booth]] and play the [[poi/keyboard]]. Only the [[disguise/exterminator]] can use it. Then run back down to the [[area/stock-room]] by the back ways."
+        note: "In this outfit you may pop into [[poi/cross-suite]] briefly after the talk (ludo.guide part 216)."
         sources: [bangkok-ludo-222, bangkok-ludo-216, bangkok-peacock]
       - id: gas
         at: object/ventilation-system
@@ -477,10 +478,10 @@ runs:
       - id: stalker
         at: poi/stalker
         quicksave: true
-        do: Up the restaurant stairs, the Stalker's outfit
+        do: Up the Restaurant stairs, the Stalker's outfit
         towards: [chameleon]
         warn: [unseen]
-        text: "Go up to the suite by the [[area/restaurant]] stairs, out of [[npc/mookjai|Mrs. Mookjai]]'s way, and on to its top floor. Knock out [[npc/stalker]] unseen, hide him and put on his [[disguise/stalker]] outfit. Go down to the [[area/morgans-office|office]]."
+        text: "Go up to the suite by the [[area/restaurant]] stairs, out of [[npc/mookjai|Mrs. Mookjai]]'s way, and on to its top floor. Knock out [[npc/stalker]] unseen, hide him and put on his [[disguise/stalker]] outfit. Go down to [[area/morgans-office]]."
         note: "The cleaning staff move upstairs once the targets come in: avoid them. In this outfit everyone sees through you (ludo.guide part 214)."
         sources: [bangkok-wiki-smooth, bangkok-ludo-227, bangkok-ludo-214]
       - id: push
@@ -506,14 +507,14 @@ runs:
         sources: [bangkok-peacock]
 
   - id: run-4
-    title: "Run 4: The studio and the Emperor Suite, unspotted"
+    title: "Run 4: The studio and Cross' suite, unspotted"
     scope: m20
     ruleset: none
     requires: [{ start: start/undercover-by-the-security-hut }, { gear: emetic-poison, with: [consumable] }, { gear: remote-explosive }]
     status:
       kills: { is: allowed, say: "Kill only the targets; knock everyone else out" }
       seen: { is: forbidden, say: "Never get spotted, from the start: it costs [[challenge/hide-and-dont-seek]] and [[challenge/rubber-duck-sunday]]" }
-      bodies: { is: forbidden, say: "No body may be found, dead or asleep: put each one where its step says (a container, a closet, the balcony of room 202, behind the bathtub) and close doors behind you" }
+      bodies: { is: forbidden, say: "No body may be found, dead or asleep: put each one where its step says (a container, a closet, the balcony of the [[poi/room-202]], behind the bathtub) and close doors behind you" }
       cameras: { is: allowed }
       clothes: { is: allowed }
       weapon: { is: allowed }
@@ -521,9 +522,9 @@ runs:
       alive:
         - { who: "Everyone but the two targets: knock out, never kill" }
         - { who: "[[npc/dexy-barat|Dexy]], for good: asleep and hidden, never killed" }
-        - { who: "[[target/ken-morgan|Ken]], until the linen room", until: hatchet }
+        - { who: "[[target/ken-morgan|Ken]], until the [[poi/linen-room]]", until: hatchet }
         - { who: "[[target/jordan-cross|Jordan]] on the main line until the duck; the branches that kill him are loaded away", until: duck }
-    goal: "From the security hut: [[npc/neil-burgess|Neil]]'s letter to the [[area/reception|reception]] and [[target/ken-morgan|Ken]] axed in the linen room; [[area/jackies-suite|room 207]] and the old microphone; the crew outfit up to the Emperor Suite, [[npc/dexy-barat|Dexy]] put to sleep and hidden, her safe, the guitar, a bodyguard's outfit and the microphone swapped. From [[save/mix]]: the electric microphone and the headshot in the booth (both loaded away), then a ruined take. From [[save/garden]]: the fountain (loaded away), then the laptop. From [[save/chair]]: the chair (loaded away), then [[target/jordan-cross|Jordan]] killed with a remote explosive in his bathroom and hidden, and out by the cellar."
+    goal: "From the [[start/undercover-by-the-security-hut]] start: [[npc/neil-burgess|Neil]]'s letter to the [[area/reception|reception]] and [[target/ken-morgan|Ken]] axed in the [[poi/linen-room]]; [[area/jackies-suite]] and the old microphone; the crew outfit up to [[poi/cross-suite]], [[npc/dexy-barat|Dexy]] put to sleep and hidden, her safe, the guitar, a bodyguard's outfit and the microphone swapped. From [[save/mix]]: the electric microphone and the headshot in the booth (both loaded away), then a ruined take. From [[save/garden]]: the fountain (loaded away), then the laptop. From [[save/chair]]: the chair (loaded away), then [[target/jordan-cross|Jordan]] killed with a remote explosive in the [[poi/master-bathroom]] and hidden, and out by the cellar."
     rules:
       - "Play it after Run 3. Not rated, but played as if it were: [[challenge/rubber-duck-sunday]] fails on being spotted at any time and on any body found, and pops only at the exit (game data). [[challenge/hide-and-dont-seek]] fails on being spotted before [[npc/dexy-barat|Dexy]] is hidden. Quick save before every marked step and load it if anyone spots you."
       - "The branches from [[save/mix]], [[save/garden]] and [[save/chair]] kill [[target/jordan-cross|Jordan]] and are loaded away; the main line kills him last, with the explosive. A load brings back the state of the challenges at the save (game data), so a branch's kill does not spoil the run."
@@ -539,20 +540,21 @@ runs:
         - "The fire axe, the keycard, the microphone and the outfits come from the map. Your own start outfit does not count for [[challenge/chameleon]] until you put it on again at the end."
     saves:
       - { id: mix, name: MIX, captures: "At the mixing desk in the [[disguise/recording-crew]] outfit, the old microphone swapped in, the voltage untouched; the [[disguise/jordan-cross-bodyguard]] outfit at the container under the south stairs; [[npc/dexy-barat|Dexy]] asleep and hidden, the USB flash drive in your pocket, [[target/ken-morgan|Ken]] dead in a container; [[target/jordan-cross|Jordan]] alive on his round, nobody has spotted you." }
-      - { id: garden, name: GARDEN, captures: "In the [[disguise/jordan-cross-bodyguard]] outfit at the west door of the roof garden after the ruined take, the USB flash drive in your pocket; [[target/jordan-cross|Jordan]] on his way up; nobody has spotted you." }
+      - { id: garden, name: GARDEN, captures: "In the [[disguise/jordan-cross-bodyguard]] outfit at the west door of the [[area/cross-roof-garden]] after the ruined take, the USB flash drive in your pocket; [[target/jordan-cross|Jordan]] on his way up; nobody has spotted you." }
       - { id: chair, name: CHAIR, captures: "In [[target/jordan-cross|Jordan]]'s bedroom on the top floor, the recording just played on his laptop and [[target/jordan-cross|Jordan]] on his way in; nobody has spotted you." }
     legs:
       - id: start
         at: "item/master-keycard#0"
-        do: Master keycard in the laundry room
+        do: Master keycard in the Laundry Room
         towards: [discover-bangkok]
-        text: "From the security hut go down into the cellar to the [[area/laundry-room]] and take the [[item/master-keycard]]: in your outfit it is not suspicious."
+        text: "From your start by the [[area/guard-room]] go down into the cellar to the [[area/laundry-room]] and take the [[item/master-keycard]]: in your outfit it is not suspicious."
         sources: [bangkok-ludo-229, bangkok-hitmaps]
       - id: room-202
+        at: poi/room-202
         quicksave: true
-        do: Room 202, the crew sleeper onto the balcony
+        do: The crew's room, the sleeper onto the balcony
         warn: [unseen]
-        text: "Up to [[poi/room-202]] on the 2nd floor of the north wing and wait in the main room until the crew talk about the letter. Then go into the bedroom, knock out the man there and drag him onto the balcony."
+        text: "Up to the [[poi/room-202]] on the [[area/north-wing-second-floor]] and wait in the main room until the crew talk about the letter. Then go into the bedroom, knock out the man there and drag him onto the balcony."
         note: "The talk starts the story The Smoking Gun; afterwards [[npc/neil-burgess|Neil]] goes into the bathroom from time to time (ludo.guide parts 225 and 231)."
         sources: [bangkok-ludo-229, bangkok-ludo-231, bangkok-wiki-smoking-gun]
       - id: neil
@@ -573,14 +575,14 @@ runs:
       - id: axe
         at: "item/fire-axe#0"
         quicksave: true
-        do: Fire axe, wait in the linen room
+        do: Fire axe, wait in the Linen Room
         warn: [enforcer, illegal-item, unseen]
         text: "Through the [[area/stock-room]] down into the [[area/staff-room]], through the [[area/laundry-room]] into the [[poi/linen-room]]. Keep away from the guard by the [[area/stock-room|stock room]] door and the guards in the cellar: they see through your outfit. Take the [[item/fire-axe]] off the wall and stand at the south end of the shelving on its west side."
         note: "On Professional the guard by the [[area/stock-room|stock room]] door and three guards in the cellar are enforcers of [[disguise/hotel-security]] (ludo.guide part 218). Take the axe only when nobody looks: it is a weapon in your hands."
         sources: [bangkok-ludo-225, bangkok-ludo-218, bangkok-hitmaps]
       - id: hatchet
         quicksave: true
-        do: Ken in the linen room, the axe
+        do: Ken in the Linen Room, the axe
         earns: [mission-story-the-smoking-gun, burying-the-hatchet]
         warn: [trespassing, illegal-item, unseen]
         text: "[[target/ken-morgan|Ken]] reads the letter and comes down; the room becomes off limits. When the staff have left and [[npc/otis-kaplan|Otis]] waits outside, sneak up the west side of the shelving behind Ken, kill him with the axe and dump him in the container. Drop the axe."
@@ -589,19 +591,19 @@ runs:
       - id: room-207
         at: area/jackies-suite
         quicksave: true
-        do: Room 207, the microphone
+        do: Jackie's Suite, the microphone
         earns: [walk-on-the-wild-side]
         towards: [discover-bangkok]
         warn: [unseen]
-        text: "Up to [[area/jackies-suite|room 207]] on the 2nd floor of the south wing and open it with the keycard while [[npc/jackie-carrington|Jackie]] is out. Take the [[item/branson-md-2-microphone]] from the floor by the bed. [[npc/julian|Julian]] sleeps on the bedroom floor; bumping him does not wake him."
+        text: "Up to [[area/jackies-suite]] on the [[area/south-wing-second-floor]] and open it with the keycard while [[npc/jackie-carrington|Jackie]] is out. Take the [[item/branson-md-2-microphone]] from the floor by the bed. [[npc/julian|Julian]] sleeps on the bedroom floor; bumping him does not wake him."
         note: "ludo.guide part 207: a bump does not wake him. Part 231 wakes him instead with the [[object/clock-radio]], waits behind the divider by the balcony and takes the microphone while he is in the bathroom; use that if he stirs."
         sources: [bangkok-ludo-221, bangkok-ludo-207, bangkok-ludo-231, bangkok-hitmaps, bangkok-peacock]
       - id: crew
-        do: The crew outfit from room 202
+        do: The crew outfit from the crew's room
         earns: [recording-in-progress]
         towards: [chameleon]
         warn: [unseen]
-        text: "Back to the balcony of [[poi/room-202]] and put on the sleeping crew member's [[disguise/recording-crew]] outfit; leave yours there. Climb the north pipe up to the Emperor Suite."
+        text: "Back to the balcony of the [[poi/room-202]] and put on the sleeping crew member's [[disguise/recording-crew]] outfit; leave yours there. Climb the north pipe up to [[poi/cross-suite]]."
         note: "Taking the outfit here puts your [[disguise/hotel-security]] one where you come back down at the end."
         sources: [bangkok-ludo-229, bangkok-ludo-221, bangkok-peacock]
       - id: dexy-wine
@@ -610,7 +612,7 @@ runs:
         do: Emetic into Dexy's wine
         warn: [unseen]
         text: "On the top floor, put your [[gear/emetic-poison]] into [[npc/dexy-barat|Dexy]]'s [[object/glass-of-white-wine]] when nobody looks. Wait for her to drink."
-        note: "Poisoning a drink is suspicious unless you are [[disguise/kitchen-staff]] or a [[disguise/waiter]] (HITMAPS). The written route's fallback: play the guitar in the south guest bedroom while she is near and hide in its cabinet; she comes to look and goes into the bathroom (ludo.guide part 207)."
+        note: "Poisoning a drink is suspicious unless you are [[disguise/kitchen-staff]] or a [[disguise/waiter]] (HITMAPS). The written route's fallback: play the guitar (next steps) while she is near and hide in the cabinet of that room; she comes to look and goes into the bathroom (ludo.guide part 207)."
         sources: [bangkok-ludo-231, bangkok-ludo-207, bangkok-hitmaps]
       - id: dexy
         quicksave: true
@@ -625,7 +627,7 @@ runs:
         quicksave: true
         do: The USB flash drive from her safe
         warn: [trespassing, unseen]
-        text: "In the north guest bedroom open the [[object/safe]] with the combination and take the [[item/usb-flash-drive]]. Opening it is suspicious in any outfit, and the bedrooms are off limits in yours: only when nobody is near."
+        text: "In the bedroom at the north-east corner of the top floor open the [[object/safe]] with the combination and take the [[item/usb-flash-drive]]. Opening it is suspicious in any outfit, and the bedrooms are off limits in yours: only when nobody is near."
         sources: [bangkok-ludo-231, bangkok-hitmaps, bangkok-ludo-216]
       - id: guitar
         at: object/play-guitar
@@ -633,13 +635,13 @@ runs:
         do: Play the guitar
         earns: [power-chord]
         warn: [trespassing, unseen]
-        text: "In the south guest bedroom play the guitar when nobody is near."
+        text: "In the bedroom at the south-east corner of the top floor play the guitar when nobody is near."
         sources: [bangkok-ludo-222, bangkok-ludo-231, bangkok-hitmaps, bangkok-peacock]
       - id: bodyguard
         quicksave: true
         do: A bodyguard into the container, talk to Wes
         warn: [unseen]
-        text: "Down the south stairs. Knock out the bodyguard who walks a short round in the [[poi/south-stairs-room]] and dump him in the container under the stairs. Talk to [[npc/wes-liston]] at the mixing desk: he wants the microphone swapped."
+        text: "Down the suite's south stairs. Knock out the bodyguard who walks a short round in the [[poi/south-stairs-room]] and dump him in the container under the stairs. Talk to [[npc/wes-liston]] at the mixing desk of the [[area/recording-studio]]: he wants the microphone swapped."
         sources: [bangkok-ludo-231, bangkok-ludo-218]
       - id: swap
         at: object/microphone
@@ -677,19 +679,19 @@ runs:
       - id: to-garden
         at: area/cross-roof-garden
         quicksave: true
-        do: Bodyguard's outfit, to the roof garden
+        do: Bodyguard's outfit, to Cross' Roof Garden
         warn: [unseen]
         text: "At the container under the south stairs put on the [[disguise/jordan-cross-bodyguard]] outfit again. Go up to the top floor and to the west door of the [[area/cross-roof-garden]]."
-        note: "The written route plays the fountain and the laptop in this outfit (ludo.guide part 225); it is allowed everywhere in the Emperor Suite (part 218)."
+        note: "The written route plays the fountain and the laptop in this outfit (ludo.guide part 225); it is allowed everywhere in [[poi/cross-suite]] (part 218)."
         sources: [bangkok-ludo-225, bangkok-ludo-218]
-      - { id: garden-save, at: area/cross-roof-garden, do: "Save (GARDEN)", save: garden, text: "At the west door of the garden, before [[target/jordan-cross|Jordan]] comes up." }
+      - { id: garden-save, at: area/cross-roof-garden, do: "Save (GARDEN)", save: garden, text: "At the west door of the [[area/cross-roof-garden]], before [[target/jordan-cross|Jordan]] comes up." }
       - id: fountain
         at: object/fountain
         quicksave: true
         do: "Branch: the fountain"
         earns: [im-ex-static]
         warn: [unseen]
-        text: "From the west door shoot through the glass at the outlet near the foot of the [[object/fountain]]: it starts to smoke and spark. Go to the valve in the north-west corner of the garden. When [[target/jordan-cross|Jordan]] comes in and stops near the crew, turn the valve on while nobody looks. Watch the popup, then load [[save/garden]]."
+        text: "From the west door shoot through the glass at the outlet near the foot of the [[object/fountain]]: it starts to smoke and spark. Go to the valve in the north-west corner of the [[area/cross-roof-garden]]. When [[target/jordan-cross|Jordan]] comes in and stops near the crew, turn the valve on while nobody looks. Watch the popup, then load [[save/garden]]."
         note: "Skip this branch if [[challenge/im-ex-static]] popped with the microphone. HITMAPS: the fountain pays it once the wire is exposed and he walks near it."
         sources: [bangkok-ludo-225, bangkok-hitmaps, bangkok-wiki-exstatic, bangkok-peacock]
       - id: laptop
@@ -698,7 +700,7 @@ runs:
         quicksave: true
         do: Play the recording on Jordan's laptop
         warn: [unseen]
-        text: "Load [[save/garden]]. Go through the small garden into [[target/jordan-cross|Jordan]]'s bedroom. When he has come upstairs, play the recording from the [[item/usb-flash-drive]] on his [[object/jordan-cross-laptop|laptop]]; he comes to the bedroom."
+        text: "Load [[save/garden]]. Go through the small outdoor strip on the west side of the top floor into [[target/jordan-cross|Jordan]]'s bedroom, where the laptop stands. When he has come upstairs, play the recording from the [[item/usb-flash-drive]] on his [[object/jordan-cross-laptop|laptop]]; he comes to the bedroom."
         note: "Using the laptop is suspicious in any outfit (HITMAPS): only when nobody looks."
         sources: [bangkok-ludo-225, bangkok-wiki-intervention, bangkok-hitmaps]
       - { id: chair-save, at: object/chair, do: "Save (CHAIR)", save: chair, text: "As he walks in." }
@@ -706,7 +708,7 @@ runs:
         at: object/chair
         do: "Branch: wait in the chair"
         earns: [fade-to-black, mission-story-intervention]
-        text: "Sit in the [[object/chair]] by the divider and wait. When [[target/jordan-cross|Jordan]] comes by and stops, shoot him when the prompt appears. Watch the popups, then load [[save/chair]]."
+        text: "Sit in the [[object/chair]] by the divider in the bedroom and wait. When [[target/jordan-cross|Jordan]] comes by and stops, shoot him when the prompt appears. Watch the popups, then load [[save/chair]]."
         note: "The story Intervention: the wiki has it pop when the recording plays, HITMAPS and ludo.guide part 232 when you wait in the chair; by the end of this branch it has popped either way. The written route warns of a glitch: he may turn round before reaching the laptop. Then stand closer to the laptop instead and sit down when he comes."
         sources: [bangkok-ludo-225, bangkok-ludo-207, bangkok-ludo-232, bangkok-wiki-intervention, bangkok-hitmaps, bangkok-peacock]
       - id: subdue
@@ -721,14 +723,14 @@ runs:
         towards: [rubber-duck-sunday]
         warn: [noise, unseen]
         text: "Lay your [[gear/remote-explosive]] on the floor next to him on his west side, step a safe distance away and set it off. His two bodyguards come running to the bathroom: before they can see him, hide the body in the nearest closet."
-        note: "The written route: the blast throws him against the wall, only his two bodyguards hear it, and they do not cut through the small garden, which gives you the time. Placed by the closet instead, the four guards by the door run in."
+        note: "The written route: the blast throws him against the wall, only his two bodyguards hear it, and they do not cut through the outdoor strip between bedroom and bathroom, which gives you the time. Placed by the closet instead, the four guards by the door run in."
         unverified: "Whether you reach the body before the bodyguards in every playthrough is not written down. If one of them finds it or sees you, [[challenge/rubber-duck-sunday]] is lost for this playthrough: load the quick save and set the explosive off as soon as you are clear of the blast."
         sources: [bangkok-ludo-225, bangkok-peacock]
       - id: down
         do: Down the north pipe, your own outfit
         towards: [chameleon]
         warn: [trespassing, unseen]
-        text: "Away from the bathroom and down the north pipe to the balcony of [[poi/room-202]]. Put your [[disguise/hotel-security]] outfit on again."
+        text: "Away from the bathroom and down the north pipe to the balcony of the [[poi/room-202]]. Put your [[disguise/hotel-security]] outfit on again."
         note: "Put on again, your start outfit now counts for [[challenge/chameleon]]."
         sources: [bangkok-ludo-225, bangkok-ludo-229]
       - id: exit
@@ -740,7 +742,7 @@ runs:
         sources: [bangkok-ludo-225, bangkok-ludo-229, bangkok-peacock]
 
   - id: run-5
-    title: "Run 5: Final sweep from the linen room"
+    title: "Run 5: Final sweep from the Linen Room"
     scope: all
     ruleset: none
     requires: [{ mastery: 18 }, { start: start/undercover-in-the-linen-room }, { gear: explosive-phone }, { gear: lethal-poison, with: [consumable] }]
@@ -756,11 +758,11 @@ runs:
         - { who: "[[npc/dexy-barat|Dexy]], awake: she fetches [[target/jordan-cross|Jordan]] down to his cake" }
         - { who: "[[target/ken-morgan|Ken]] on the main line; the [[exit/tuk-tuk|tuk-tuk]] branch is loaded away" }
         - { who: "[[target/jordan-cross|Jordan]] until the cake; the branches before it are loaded away", until: cake }
-    goal: "From the linen room: the keycard, a wrench and coins, the last outfits for [[challenge/chameleon]], the [[exit/tuk-tuk|tuk-tuk]] repaired; from [[save/tuktuk]] the [[exit/tuk-tuk|tuk-tuk]] set on fire under [[target/ken-morgan|Ken]] (loaded away). Then the coconuts, [[npc/golfer|the golfer]] from [[area/jackies-suite|room 207]], the last areas, the explosive phone handed to [[target/jordan-cross|Jordan]] and [[npc/abel-de-silva]]'s outfit. From [[save/drummer]]: the drums and the glass roof, and the phone set off (both loaded away). Then the topper on the birthday cake and, from [[save/cake]], [[target/jordan-cross|Jordan]] smothered in it (loaded away) and finally poisoned with it."
+    goal: "From the [[poi/linen-room]]: the keycard, a wrench and coins, the last outfits for [[challenge/chameleon]], the [[exit/tuk-tuk|tuk-tuk]] repaired; from [[save/tuktuk]] the [[exit/tuk-tuk|tuk-tuk]] set on fire under [[target/ken-morgan|Ken]] (loaded away). Then the coconuts, [[npc/golfer|the golfer]] from [[area/jackies-suite]], the last areas, the explosive phone handed to [[target/jordan-cross|Jordan]] and [[npc/abel-de-silva]]'s outfit. From [[save/drummer]]: the drums and the glass roof, and the phone set off (both loaded away). Then the topper on the birthday cake and, from [[save/cake]], [[target/jordan-cross|Jordan]] smothered in it (loaded away) and finally poisoned with it."
     rules:
       - "Nothing here is rated and no challenge needs an exit: the run ends from the pause menu."
       - "[[npc/dexy-barat|Dexy]] stays untouched: when the topper is on the cake, a crew member calls her and she leads [[target/jordan-cross|Jordan]] down to the party (Hitman Forum)."
-      - "Large items: the rifle stays in its briefcase except in [[area/jackies-suite|room 207]]."
+      - "Large items: the rifle stays in its briefcase except in [[area/jackies-suite]]."
     loadout:
       start: start/undercover-in-the-linen-room
       suit: "Start disguise: [[disguise/hotel-staff]]"
@@ -768,19 +770,19 @@ runs:
       gear: [gear/explosive-phone, gear/lethal-poison]
       smuggle: "A [[gear/sniper-rifle]] at the [[pickup/47s-suite]] agency pickup"
       notes:
-        - "Play this run after The Source Run 3. Mastery is 20 by then (reached in Run 4): the [[unlock/ica-explosive-phone]] for [[challenge/hello-whos-there]] needs level 18, the linen room start level 16."
+        - "Play this run after The Source Run 3. Mastery is 20 by then (reached in Run 4): the [[unlock/ica-explosive-phone]] for [[challenge/hello-whos-there]] needs level 18, the [[start/undercover-in-the-linen-room]] start level 16."
         - "The [[gear/lethal-poison]] goes into the cake: a vial or pills. Any sniper rifle does for [[npc/golfer|the golfer]]; nothing here is rated. Both gear slots are needed, so the coins come from the [[area/laundry-room]] (ludo.guide parts 223 and 231)."
         - "The keycard, a wrench, coins and the outfits come from the map."
     saves:
       - { id: tuktuk, name: TUKTUK, captures: "In the [[disguise/hotel-security]] outfit by the repaired [[exit/tuk-tuk|tuk-tuk]]; keycard, wrench and coins in your pocket, five outfits worn, both targets alive and calm." }
       - { id: drummer, name: DRUMMER, captures: "In [[npc/abel-de-silva]]'s outfit in the [[area/beauty-camberwell-lounge]], the drummer asleep and hidden, your [[disguise/hotel-security]] outfit lying there; [[target/jordan-cross|Jordan]] carrying your explosive phone, both targets alive, [[npc/dexy-barat|Dexy]] awake, the cake topper still in the [[area/kitchen]]." }
-      - { id: cake, name: CAKE, captures: "In the [[disguise/kitchen-staff]] outfit behind the divider in the [[area/birthday-reception|Molly Blue Lounge]], the topper on the cake and [[target/jordan-cross|Jordan]] arriving on this floor." }
+      - { id: cake, name: CAKE, captures: "In the [[disguise/kitchen-staff]] outfit behind the divider in the [[area/birthday-reception]], the topper on the cake and [[target/jordan-cross|Jordan]] arriving on this floor." }
     legs:
       - id: start
         at: "item/master-keycard#0"
-        do: Keycard, wrench and coins in the laundry room
+        do: Keycard, wrench and coins in the Laundry Room
         towards: [discover-bangkok]
-        text: "From the linen room go round its south end into the [[area/laundry-room]]. Take the [[item/master-keycard]], the [[item/wrench]] next to it and the [[item/coin|coins]] there."
+        text: "From the [[poi/linen-room]] go round its south end into the [[area/laundry-room]]. Take the [[item/master-keycard]], the [[item/wrench]] next to it and the [[item/coin|coins]] there."
         note: "In your [[disguise/hotel-staff]] start outfit the keycard is not suspicious to pick up (HITMAPS)."
         sources: [bangkok-ludo-231, bangkok-ludo-223, bangkok-ludo-226, bangkok-hitmaps]
       - id: linen
@@ -803,7 +805,7 @@ runs:
       - id: guard
         at: area/staff-room
         quicksave: true
-        do: The staff room guard's outfit
+        do: The Staff Room guard's outfit
         towards: [chameleon]
         warn: [unseen]
         text: "Lay a coin on the floor by the blue cart near the door to the [[area/laundry-room]]. When the guard goes for it, knock him out, dump him in the closet at the far end of the divider and put on his [[disguise/hotel-security]] outfit."
@@ -823,8 +825,8 @@ runs:
         quicksave: true
         do: "Branch: a leak in the gasoline drum"
         warn: [unseen]
-        text: "Up to the [[area/reception-roof]], above the loading area. Wait until the [[disguise/groundskeeper]] has started the [[exit/tuk-tuk|tuk-tuk]], shut it down and talked to [[target/ken-morgan|Ken]]. From the side away from the two guards who walk the roof, shoot the bottom of the [[object/gasoline-drum]] with your pistol."
-        note: "HITMAPS has the drum punctured with a screwdriver instead (one lies on the stack of wood in the fumigation area): suspicious in any outfit, so only when nobody looks."
+        text: "Up to the [[area/reception-roof]], above the [[area/delivery-area]]. Wait until the [[disguise/groundskeeper]] has started the [[exit/tuk-tuk|tuk-tuk]], shut it down and talked to [[target/ken-morgan|Ken]]. From the side away from the two guards who walk the roof, shoot the bottom of the [[object/gasoline-drum]] with your pistol."
+        note: "HITMAPS has the drum punctured with a screwdriver instead (one lies on the stack of wood outside the west door of the [[area/stock-room]]): suspicious in any outfit, so only when nobody looks."
         sources: [bangkok-ludo-226, bangkok-hitmaps]
       - id: tuk-tuk
         do: "Branch: Ken starts the tuk-tuk"
@@ -841,14 +843,14 @@ runs:
         earns: [put-the-lime-in-the-coconut]
         text: "Load [[save/tuktuk]]. In the [[area/stock-room]], shoot down the coconuts from a tree south-east of the [[area/reception|reception]] desk through the window nearest the door, and pick up the three that fall. Then do the same through the third window from the door. Never drop or throw one."
         note: "Game data: it pops when you hold five at once; the wiki says six. The written route: shoot one tree, pick its coconuts up, then the next, or the first ones vanish; broken coconuts cannot be picked up, and a staff member may come to look first."
-        unverified: "How many the second tree gives is not written down. If you hold fewer than five, take the [[item/coconut]] in the [[area/kitchen]] and the one at the back of the Apollo Lounge on the 1st floor (ludo.guide part 221)."
+        unverified: "How many the second tree gives is not written down. If you hold fewer than five, take the [[item/coconut]] in the [[area/kitchen]] and the one on the back counter of the [[area/cocktail-bar]] on the 1st floor (HITMAPS, ludo.guide part 221)."
         sources: [bangkok-ludo-231, bangkok-ludo-221, bangkok-hitmaps, bangkok-peacock]
       - id: julian
         at: area/jackies-suite
         quicksave: true
-        do: Rifle from your suite, Julian in room 207
+        do: Rifle from your suite, Julian in Jackie's Suite
         warn: [illegal-item, unseen]
-        text: "Fetch the briefcase from the [[pickup/47s-suite]] pickup (the keycard opens your suite). Go into [[area/jackies-suite|room 207]] while [[npc/jackie-carrington|Jackie]] is out and shoot the sleeping [[npc/julian|Julian]] in the head with your pistol."
+        text: "Fetch the briefcase from the [[pickup/47s-suite]] pickup (the keycard opens your suite). Go into [[area/jackies-suite]] while [[npc/jackie-carrington|Jackie]] is out and shoot the sleeping [[npc/julian|Julian]] in the head with your pistol."
         note: "The written route kills him first (ludo.guide parts 221 and 222); one forum player says [[npc/golfer|the golfer]] only comes once he is dead."
         sources: [bangkok-ludo-221, bangkok-ludo-222, bangkok-forum-golfer]
       - id: golfer
@@ -863,20 +865,20 @@ runs:
       - id: areas
         do: Walk the areas you have not found yet
         earns: [discover-bangkok]
-        text: "Drop the rifle. Open the map: every area still hidden is one you have not entered in Club 27 or The Source. Walk into each of them in your [[disguise/hotel-security]] outfit, which may go everywhere but the Emperor Suite."
-        note: "Game data: 38 areas, counted across all playthroughs of Club 27 and The Source. The Emperor Suite and [[area/ken-morgans-suite]] were walked in Runs 1 to 4."
+        text: "Drop the rifle. Open the map: every area still hidden is one you have not entered in Club 27 or The Source. Walk into each of them in your [[disguise/hotel-security]] outfit, which may go everywhere but [[poi/cross-suite]]."
+        note: "Game data: 38 areas, counted across all playthroughs of Club 27 and The Source. [[poi/cross-suite]] and [[area/ken-morgans-suite]] were walked in Runs 1 to 4."
         sources: [bangkok-ludo-222, bangkok-ludo-218, bangkok-peacock]
       - id: crew
         quicksave: true
-        do: The crew outfit from room 202, up the pipe
+        do: The crew outfit from the crew's room, up the pipe
         warn: [unseen]
-        text: "Up to [[poi/room-202]] on the 2nd floor of the north wing. When the two men by the TV turn their backs, knock out the man in the bedroom and put on his [[disguise/recording-crew]] outfit. Climb the north pipe from the balcony up to the Emperor Suite and go to its top floor."
+        text: "Up to the [[poi/room-202]] on the [[area/north-wing-second-floor]]. When the two men by the TV turn their backs, knock out the man in the bedroom and put on his [[disguise/recording-crew]] outfit. Climb the north pipe from the balcony up to [[poi/cross-suite]] and go to its top floor."
         sources: [bangkok-ludo-226, bangkok-ludo-227]
       - id: phone-plant
         quicksave: true
         do: The phone on the floor for Jordan
         warn: [unseen]
-        text: "Wait by the garden door for [[target/jordan-cross|Jordan]]. Lay your [[gear/explosive-phone]] on the floor and step back. When he has picked it up, go back down the pipe and put your [[disguise/hotel-security]] outfit on again."
+        text: "Wait by the door of the [[area/cross-roof-garden]] for [[target/jordan-cross|Jordan]]. Lay your [[gear/explosive-phone]] on the floor and step back. When he has picked it up, go back down the pipe and put your [[disguise/hotel-security]] outfit on again."
         note: "The written route hands him the phone here and sets it off later, after Abel's outfit (ludo.guide part 226)."
         sources: [bangkok-ludo-226]
       - id: abel
@@ -892,7 +894,7 @@ runs:
       - id: drums
         at: object/drums
         do: "Branch: play the drums"
-        text: "Up through the north wing to the Emperor Suite. Get close to [[target/jordan-cross|Jordan]]: he leads you to the [[area/recording-studio]]. Play the [[object/drums]]."
+        text: "Up through the north wing to [[poi/cross-suite]]. Get close to [[target/jordan-cross|Jordan]]: he leads you to the [[area/recording-studio]]. Play the [[object/drums]]."
         sources: [bangkok-ludo-226, bangkok-ludo-232, bangkok-hitmaps]
       - id: so-fly
         at: area/reception-roof
@@ -921,7 +923,7 @@ runs:
         at: "object/cake#1"
         do: The topper on the cake
         earns: [mission-story-its-my-party]
-        text: "Up to the [[area/birthday-reception|Molly Blue Lounge]] on the 2nd floor and put the topper on the cake. Hide behind the divider in the north-east corner of the room and wait for [[target/jordan-cross|Jordan]]."
+        text: "Up to the [[area/birthday-reception]] and put the topper on the cake. Hide behind the divider in the north-east corner of the room and wait for [[target/jordan-cross|Jordan]]."
         note: "ludo.guide parts 224 and 231: placing the topper completes the story. With the topper on, a crew member calls [[npc/dexy-barat|Dexy]] and she brings him down (Hitman Forum)."
         sources: [bangkok-ludo-224, bangkok-ludo-231, bangkok-hitmaps, bangkok-wiki-party, bangkok-forum-cake-bug, bangkok-peacock]
       - { id: cake-save, at: "object/cake#0", do: "Save (CAKE)", save: cake, text: "When [[target/jordan-cross|Jordan]] reaches this floor (Instinct)." }
@@ -983,7 +985,7 @@ runs:
       - id: keycard
         at: "item/master-keycard#0"
         quicksave: true
-        do: Master keycard from the laundry room
+        do: Master keycard from the Laundry Room
         warn: [enforcer]
         text: "Down into the cellar and take the [[item/master-keycard]] in the [[area/laundry-room]]: [[area/ken-morgans-suite]] has a keycard door."
         note: "Not suspicious to pick up in this outfit (HITMAPS). Several people in the cellar see through [[disguise/hotel-staff]] (ludo.guide part 217): keep your distance from them."
@@ -991,7 +993,7 @@ runs:
       - id: clean
         at: area/ken-morgans-suite
         do: Clean Ken's suite, but not the bathroom counter
-        text: "Up to [[area/ken-morgans-suite]] and open its door with the keycard. Clean the mess on the floor by a couch with the mop and the spill on the desk in the [[area/morgans-office|office]], and pick up the two [[item/soda-can|soda cans]]. Leave the counter in the [[area/morgans-bathroom|bathroom]] as it is."
+        text: "Up to [[area/ken-morgans-suite]] and open its door with the keycard. Clean the mess on the floor by a couch with the mop and the spill on the desk in [[area/morgans-office]], and pick up the two [[item/soda-can|soda cans]]. Leave the counter in [[area/morgans-bathroom]] as it is."
         sources: [bangkok-ludo-223, bangkok-wiki-on-the-house]
       - id: lead-ken
         do: Lead Ken up to his suite
@@ -1000,7 +1002,7 @@ runs:
       - id: otis
         quicksave: true
         do: Otis lured off and killed
-        text: "After [[target/ken-morgan|Ken]] has looked at the [[area/morgans-office|office]], stand in its east doorway and, as he and [[npc/otis-kaplan|Otis]] leave and before the door closes, toss a soda can into the south-west corner. [[npc/otis-kaplan|Otis]] comes to look: snap his neck from behind and hide him."
+        text: "After [[target/ken-morgan|Ken]] has looked at [[area/morgans-office]], stand in its east doorway and, as he and [[npc/otis-kaplan|Otis]] leave and before the door closes, toss a soda can into the south-west corner. [[npc/otis-kaplan|Otis]] comes to look: snap his neck from behind and hide him."
         sources: [bangkok-ludo-223]
       - id: drown
         quicksave: true
@@ -1008,7 +1010,7 @@ runs:
         do: Drown Ken at the toilet
         earns: [traditions-of-the-trade]
         towards: [codename-47]
-        text: "Ken goes into the [[area/morgans-bathroom|bathroom]]. Clean the counter in front of him: he goes to inspect the toilet. Drown him there while he bends over it."
+        text: "Ken goes into [[area/morgans-bathroom]]. Clean the counter in front of him: he goes to inspect the toilet. Drown him there while he bends over it."
         note: "The scene is the one of Run 3 (ludo.guide part 223; the wiki's On the House page)."
         unverified: "If he does not step up to the toilet, load the quick save and try again. The further fallback, your [[gear/emetic-poison]] in something he drinks so that he goes to a toilet to be sick, is not confirmed for Ken by any source."
         sources: [bangkok-ludo-223, bangkok-wiki-on-the-house, bangkok-c47-peacock, bangkok-wiki-traditions, bangkok-c47-forum]
