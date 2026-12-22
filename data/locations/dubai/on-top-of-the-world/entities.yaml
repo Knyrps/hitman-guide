@@ -1,53 +1,81 @@
 # Dubai, "On Top of the World". Areas, objects, map items, starts, pickups, shortcuts and exits come from HITMAPS (Professional
-# variant). This file adds the two targets, the people the route moves, the outfits it changes into, the rewards, his own gear,
-# one-line names for HITMAPS nodes whose names carry line breaks, and renames where a node's name is an ordinary word of the text
-# (penthouse, kitchen, parachute, helicopter).
-# Map pins only where HITMAPS has a node for the thing itself. Both targets, Cornelia Stuyvesant and Lucy Phillips walk rounds or
-# move with the story and get no pin.
-# Sources: Hitman wiki (On Top of the World, its challenge pages, Banana, Car Battery, ICA Remote Taser, RFID Triggered Taser),
-# HITMAPS notes, PowerPyx (Silent Assassin Suit Only route, all-challenges guide), gamepressure (Dubai pages of its Hitman 3 guide),
-# the Hitman Forum, and the game data as kept by the Peacock project.
+# variant). This file adds the two targets, the people the route moves, the outfits, the mastery and challenge rewards, the named
+# items a challenge or step needs, one-line names for HITMAPS nodes whose names carry line breaks, and renames where a node's name
+# is an ordinary word of the text (penthouse, kitchen, parachute, helicopter).
+# Map pins only where HITMAPS has a node for the thing itself. Both targets, the Sheikh, Zana Kazem, the reporter, Cornelia
+# Stuyvesant and Lucy Phillips walk rounds or move with the story and get no pin.
+# Sources: Hitman wiki (On Top of the World and its challenge pages, Ashen Suit, Skydiving Suit, Banana, Car Battery, ICA Remote
+# Taser), HITMAPS notes, PowerPyx (Silent Assassin Suit Only route, all-challenges guide, shortcuts), gamepressure (Dubai pages),
+# GoSuNoob (shortcuts, Flying Monkey Business), Gameranx (suit-only route), the Hitman Forum, and the game data as kept by the
+# Peacock project.
 - { id: target/carl-ingram, type: target, name: Carl Ingram, wiki: Carl Ingram, aliases: [Ingram],
-    summary: "Providence Partner, the first target. He moves between the penthouse floors with his bodyguards: his study and his dictaphone, the golf on the outdoor area when he is upset, dinner in the dining area when the Famous Chef calls him, and the meeting in the Lounge when the server room has re-arranged it (gamepressure; HITMAPS). On the evacuation alarm he puts on a skydiving suit and jumps from the outdoor area (PowerPyx; gamepressure)." }
+    summary: "Providence Partner, the first target. He moves between the penthouse floors with his bodyguards: his study and his dictaphone, golf on the outdoor area when he is upset, dinner in the dining area when the Famous Chef calls him, and the meeting in the Lounge when the server room has re-arranged it (gamepressure; HITMAPS). On the evacuation alarm he goes to the helipad, then puts on a skydiving suit and jumps from the outdoor area (PowerPyx; gamepressure)." }
 - { id: target/marcus-stuyvesant, type: target, name: Marcus Stuyvesant, wiki: Marcus Stuyvesant, aliases: [Stuyvesant, Marcus],
-    summary: "Providence Partner, the second target. He starts around the bars of the lower floors with one bodyguard (gamepressure), looks for a special whisky at the Balcony Bar (wiki intel Angel's Share; HITMAPS), meets his daughter at the Private Bar once her companion is gone (PowerPyx), and joins the meeting in the Lounge when the server room has re-arranged it. On the evacuation alarm he jumps with Ingram." }
+    summary: "Providence Partner, the second target. He starts in the bar area of the party floor with one bodyguard, then goes up to a security room and walks the staff hallways (gamepressure; Gameranx); he looks for a special whisky at the Balcony Bar (wiki intel Angel's Share), meets his daughter at the Private Bar once her companion is gone (PowerPyx), visits the art installation, and joins the meeting in the Lounge when the server room has re-arranged it." }
 - { id: npc/cornelia-stuyvesant, type: npc, name: Cornelia Stuyvesant, wiki: Cornelia Stuyvesant, aliases: [Cornelia],
-    summary: "Marcus Stuyvesant's daughter. She talks with the artist Lucy Phillips at the Private Bar by the Black Gold Bar; once Lucy is gone, her father joins her when he passes (PowerPyx; HITMAPS intel Private Meeting)." }
+    summary: "Marcus Stuyvesant's daughter. She talks with the artist Lucy Phillips at the Private Bar; once Lucy is gone, her father joins her when he passes (PowerPyx)." }
 - { id: npc/lucy-phillips, type: npc, name: Lucy Phillips, aliases: [Lucy],
-    summary: "The artist of the exhibition, with Cornelia Stuyvesant at the Private Bar. Her cocktail glass there takes poison; HITMAPS: she must not be taken out for the Private Meeting intel. Emetic poison sends her away without harming her (PowerPyx)." }
+    summary: "The artist of the exhibition, with Cornelia Stuyvesant at the Private Bar. Her cocktail glass there takes poison; emetic poison sends her away without harming her (PowerPyx)." }
 - { id: npc/roberto-franculitta, type: npc, name: Roberto Franculitta, aliases: [Franculitta],
     summary: "The Famous Chef of the penthouse kitchen (HITMAPS: his water bottle). He prepares Ingram's dinner and sets a timer for it (wiki intel Dinner Time)." }
+- { id: npc/sheikh-omar-al-ghazali, type: npc, name: Sheikh Omar Al-Ghazali, wiki: Sheikh Omar Al-Ghazali, aliases: [Sheikh],
+    summary: "The host. At the start he gives a speech in the middle of the Atrium; afterwards he roams the building and eventually naps in the Guest Bedroom (PowerPyx). He carries an Ornate Scimitar and the ATM keycard (HITMAPS)." }
+- { id: npc/zana-kazem, type: npc, name: Zana Kazem, wiki: Zana Kazem, aliases: [Zana, Kazem, The Vulture],
+    summary: "Crystal Dawn's assassin, invited to meet Carl Ingram. At the start he argues with the guards at the frisk point, then walks into the Garden on the party floor to smoke (gamepressure). He carries a Lethal Poison Pill Jar, a Hackl 9S Covert and a folding knife (HITMAPS); knocked out, the pills fall to the ground (gamepressure)." }
+- { id: npc/hans-lucht, type: npc, name: Hans Lucht, aliases: [Lucht],
+    summary: "The journalist on the party floor whom Ingram wants silenced in the mission story Bird of Prey (gamepressure)." }
 
+# Outfits. The eleven that count for Chameleon are in the game data (Master of Disguise, EligibleDisguises); names from PowerPyx and
+# the wiki mission page.
 - { id: disguise/event-staff, type: disguise, name: Event Staff, wiki: Event Staff,
-    summary: "The waiters of the inauguration. Allowed at the bars and in the storage behind the Black Gold Bar (wiki, The Sebastian Principle); the only outfit that may serve the whisky at the Balcony Bar and poison the guests' glasses unseen (HITMAPS). The attendant in the ground-floor restrooms wears it and carries a staff keycard (TheGamer; HITMAPS)." }
+    summary: "The waiters of the inauguration. The attendant in the public restrooms on the Atrium floor wears it and carries a staff keycard (GoSuNoob; TheGamer; HITMAPS). The only outfit that may serve the whisky at the Balcony Bar (HITMAPS)." }
 - { id: disguise/penthouse-guard, type: disguise, name: Penthouse Guard, wiki: Penthouse Guard,
-    summary: "The guards of the top floors. With it, or as Ingram's bodyguard, swiping the evacuation keycard is not suspicious (HITMAPS). One stands on the phone at the door of the third-floor security room (gamepressure)." }
+    summary: "The guards of the top floors; gives access to level 3 and the penthouse, and carries a gun (wiki; gamepressure). With it, swiping the evacuation keycard is not suspicious (HITMAPS)." }
 - { id: disguise/famous-chef, type: disguise, name: Famous Chef, wiki: Famous Chef,
-    summary: "Roberto Franculitta's outfit. Allowed to prepare Ingram's meal and to poison the plate (HITMAPS: suspicious unless Event Staff, Famous Chef, Kitchen Staff or Penthouse Staff)." }
-- { id: disguise/skydiving-suit, summary: "47's arrival outfit, on a rack in the Lobby (PowerPyx). The targets put on their own skydiving suits on the evacuation alarm." }
+    summary: "Roberto Franculitta's outfit (Hot One)." }
+- { id: disguise/kitchen-staff, type: disguise, name: Kitchen Staff, wiki: Kitchen Staff, summary: "Cooks of the Staff Kitchen on level 0 (PowerPyx)." }
+- { id: disguise/art-crew, type: disguise, name: Art Crew, wiki: Art Crew, summary: "Technicians of the art installation; the outfit of the Art Installation start (wiki). A start outfit counts for Chameleon only when put on again (wiki, Chameleon)." }
+- { id: disguise/the-assassin, type: disguise, name: The Assassin, wiki: The Assassin, summary: "Zana Kazem's outfit (Wet Worker). Lets you join the meeting with Carl Ingram (gamepressure)." }
+- { id: disguise/penthouse-staff, type: disguise, name: Penthouse Staff, wiki: Penthouse Staff, summary: "Servants of the penthouse floors; one works in the storage room behind the penthouse kitchen (wiki, The Asmodeus Waltz) and carries the penthouse key (PowerPyx; HITMAPS). Allowed to poison the plate of Ingram's dinner (HITMAPS)." }
+- { id: disguise/ingrams-bodyguard, type: disguise, name: "Ingram's Bodyguard", wiki: "Ingram's Bodyguard", summary: "The two bodyguards who walk with Carl Ingram (PowerPyx)." }
+- { id: disguise/helicopter-pilot, type: disguise, name: Helicopter Pilot, wiki: Helicopter Pilot, summary: "The pilot standing by the helicopter on the Helipad (gamepressure; PowerPyx). Rotor Man." }
+- { id: disguise/skydiving-suit, summary: "47's arrival outfit. On the Burj Al-Ghazali Exterior start he wears it and changes into the suit of the loadout on his own when he passes the curtain into the public Atrium; the Skydiving Suit is left on the clothing rack there (wiki, Ashen Suit; Suiting Attire)." }
 
-# His own gear.
-- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle. The written route brings a sniper rifle in the Penthouse Ventilation Area agency pickup (PowerPyx)." }
-- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick, summary: "Your lockpick. Opens the guest bedroom door on the penthouse balcony (PowerPyx)." }
-- { id: item/ica-remote-taser, type: item, name: ICA Remote Taser, wiki: ICA Remote Taser, summary: "Your remote taser. Placed or thrown into water and triggered, it electrocutes whoever lies or stands in the water (wiki). Illegal to carry, place or throw (wiki)." }
-- { id: item/janbiya, type: item, name: Janbiya, wiki: Janbiya, summary: "Your curved dagger (Marrakesh mastery 10). Lethal in melee and when thrown, illegal, concealable (wiki). The only weapon that counts for Dagger! Dagger!." }
-- { id: item/lethal-pills, type: item, name: Lethal Pills, wiki: Lethal Pills, summary: "Your lethal poison. Ingram's meal needs lethal poison; the rat poison of the map is emetic (PowerPyx; gamepressure)." }
-- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol." }
-- { id: item/your-camera, type: item, name: Your Camera, wiki: Camera (HITMAN III), summary: "The camera every HITMAN 3 mission gives you in its own slot. Takes the photo of Precious Moments and opens the electronic window shutters (wiki)." }
-- { id: item/banana, summary: "Three on the map: in the Meeting Room on the staff floor, in the second-floor security room and in the third-floor security room (wiki, Banana; HITMAPS). Placed on the floor (not thrown) it leaves a peel that knocks out the first person who walks over it (wiki)." }
+# Named items a challenge or a step needs.
+- { id: item/janbiya, type: item, name: Janbiya, wiki: Janbiya, summary: "A curved dagger, the Marrakesh mastery 10 unlock. Lethal in melee and when thrown, illegal, concealable (wiki). The only weapon that counts for Dagger! Dagger!, which wants it brought in the loadout." }
+- { id: item/your-camera, type: item, name: Your Camera, wiki: Camera (HITMAN III), summary: "The camera every HITMAN 3 mission gives you in its own slot. Takes the photos of Precious Moments, Nightcrawler and Bird of Prey, and opens the electronic window shutters (wiki; PowerPyx)." }
+- { id: item/banana, summary: "Three on the map: in the Meeting Room on level 0 and in the two security rooms (wiki, Banana; HITMAPS). Placed on the floor (not thrown) it leaves a peel that knocks out the first person who walks over it (wiki)." }
 - { id: item/car-battery, summary: "One in the Ventilation Area behind the penthouse (HITMAPS). Thrown into water it electrocutes whoever stands in it, as an accident; not concealable, illegal to throw (wiki)." }
-- { id: item/evacuation-keycard, summary: "In the safes of the two security rooms (HITMAPS); code 6927 (gamepressure, codes page; PowerPyx). Swiped at both keycard readers of the penthouse within a short time, it starts the VIP evacuation (wiki intel Evacuation Keypad)." }
+- { id: item/evacuation-keycard, summary: "In the safes of the two security rooms (HITMAPS); code 6927 (gamepressure; PowerPyx). Swiped at both keycard readers of the penthouse within a short time, it starts the VIP evacuation (wiki intel Evacuation Keypad)." }
 - { id: item/whiskey-bottle, summary: "Three on the map (HITMAPS). The one in the storage behind the Black Gold Bar can be served from the tray of the Balcony Bar (HITMAPS); another is in a deposit box of the Deposit Room (PowerPyx)." }
 - { id: item/server-room-keycard, summary: "Carried by a male Maintenance Staff in the corridor behind the server room (HITMAPS; gamepressure; PowerPyx). Swiped at the reader in the server room, it lets you pull the server rack that unlocks the computer." }
-- { id: object/secure-room, name: Secure Room Panel, summary: "The control panel behind the counter of the Lounge. With Ingram and Stuyvesant alone in the room it locks the Lounge down; used again, it opens it (HITMAPS; PowerPyx)." }
+- { id: item/goldbar, summary: "In a deposit box of the Deposit Room: a lockpick or a blast opens it (HITMAPS). The only item that counts for Cashing Out (wiki: the Small Goldbar does not)." }
+- { id: item/explosive-golf-ball, summary: "One lies behind the red toolbox in the small technical room next to the server room on level 3; the key to that room lies on a table in the utility room next to the server room (gamepressure). Also the mastery 10 unlock." }
+- { id: object/secure-room, name: Secure Room Panel, summary: "The control panel behind the counter of the Lounge. With Ingram and Stuyvesant alone in the room it locks the Lounge down; nobody outside hears anything; used again, it opens it (HITMAPS; PowerPyx)." }
 - { id: object/keycard-reader, name: Evacuation Keycard Reader, summary: "The two evacuation readers: one on the penthouse floor near the parachutes, one on the floor above (HITMAPS; GoSuNoob). Both must be swiped within a short time (wiki intel Evacuation Keypad). Suspicious unless you wear the Penthouse Guard outfit or that of Ingram's bodyguard (HITMAPS)." }
 - { id: object/safe, summary: "Three keypad safes: the two security rooms hold the evacuation keycard (code 6927), the guest bedroom the Partners' intel (code 7465) (HITMAPS; gamepressure)." }
-- { id: object/terminal, summary: "Information terminals; the one in the server room is the computer that re-arranges meetings, opens the elevator doors and disables the cameras once a server rack has been pulled (gamepressure; PowerPyx)." }
+- { id: object/terminal, summary: "Information terminals; the middle one of three in a row on level 0 reveals the floor plan and starts How The Mighty Fall (gamepressure; HITMAPS). The one in the server room is the computer that re-arranges meetings, opens the elevator doors and disables the cameras once a server rack has been pulled (gamepressure; PowerPyx)." }
 
-# Rewards.
+# Mastery rewards (game data, _DUBAI_MASTERY.json; names from the wiki).
+- { id: unlock/burj-al-ghazali-snowglobe, type: unlock, name: Burj Al-Ghazali Snowglobe, wiki: Burj Al-Ghazali Snowglobe, summary: "Mastery 2. Melee item." }
+- { id: unlock/emetic-poison-vial, type: unlock, name: Emetic Poison Vial (Dubai mastery), wiki: Emetic Poison Vial, summary: "Mastery 5." }
+- { id: unlock/ica-briefcase-mk-iii, type: unlock, name: ICA Briefcase Mk III, wiki: ICA Briefcase Mk III, summary: "Mastery 7. A briefcase." }
+- { id: unlock/explosive-golf-ball, type: unlock, name: Explosive Golf Ball (mastery), wiki: Explosive Golf Ball, summary: "Mastery 10." }
+- { id: unlock/ornate-scimitar, type: unlock, name: Ornate Scimitar (mastery), wiki: Ornate Scimitar, summary: "Mastery 13." }
+- { id: unlock/druzhina-34-dti, type: unlock, name: Druzhina 34 DTI, wiki: Druzhina 34 DTI, summary: "Mastery 15. Sniper rifle with piercing." }
+- { id: unlock/ashen-suit-with-gloves, type: unlock, name: Ashen Suit with Gloves, wiki: Ashen Suit with Gloves, summary: "Mastery 20. Suit." }
+- { id: unlock/ica-proximity-explosive-mk-iii, type: unlock, name: ICA Proximity Explosive Mk III, wiki: ICA Proximity Explosive Mk III, summary: "Mastery 20." }
+# Challenge rewards.
 - { id: unlock/rfid-triggered-taser, type: unlock, name: RFID Triggered Taser, wiki: RFID Triggered Taser, summary: "Reward of Sky-High Voltage: a taser set off by its RFID Tagged Coin, for every map." }
 - { id: unlock/trendy-tourist-suit, type: unlock, name: Trendy Tourist Suit, wiki: Trendy Tourist Suit, summary: "Reward of Dagger! Dagger!: a starting suit." }
 - { id: unlock/rifle-case, type: unlock, name: Rifle Case, wiki: Rifle Case (Hitman 3), summary: "Reward for Back to Basics." }
+- { id: unlock/lethal-pills, type: unlock, name: Lethal Pills, wiki: Lethal Pills, summary: "Reward for Silent Assassin, Suit Only ×5 (counts across all maps)." }
+- { id: unlock/remote-explosive-classic-rubber-duck, type: unlock, name: Remote Explosive Classic Rubber Duck, wiki: Remote Explosive Classic Rubber Duck, summary: "Reward for Sniper Assassin ×5." }
+- { id: unlock/ica19-classicballer, type: unlock, name: ICA19 Classicballer, wiki: ICA19 Classicballer, summary: "Reward for Silent Assassin, Suit Only ×12." }
+- { id: unlock/classic-all-black-suit, type: unlock, name: Classic All-Black Suit, wiki: Classic All-Black Suit, summary: "Reward for Silent Assassin, Suit Only ×17." }
+- { id: unlock/black-leather-briefcase, type: unlock, name: Black Leather Briefcase, wiki: Black Leather Briefcase, summary: "Reward for Sniper Assassin ×12." }
+- { id: unlock/bartoli-woodsman-covert, type: unlock, name: ICA Bartoli Woodsman Hunting Rifle Covert, wiki: ICA Bartoli Woodsman Hunting Rifle Covert, summary: "Reward for Sniper Assassin ×17." }
+- { id: unlock/fiber-wire-red-tie, type: unlock, name: Fiber Wire Red Tie, wiki: Fiber Wire Red Tie, summary: "Reward for A Tie to Die For." }
 
 # HITMAPS names with line breaks, written on one line; renames where the name is an ordinary word of the text.
 - { id: area/conference-room, name: Conference Room }
@@ -59,13 +87,20 @@
 - { id: start/penthouse, name: Penthouse (start), summary: "Mastery 19." }
 - { id: start/meeting-room, name: Meeting Room (start), summary: "Mastery 4." }
 - { id: start/atrium-lobby, summary: "Mastery 2. In the Lobby at the foot of the Atrium, in your suit (wiki; PowerPyx)." }
-- { id: pickup/kitchen, name: Kitchen (pickup), summary: "Agency pickup on the staff floor. Mastery 3." }
+- { id: start/burj-al-ghazali-exterior, summary: "Mastery 1, the only start before mastery 2. 47 lands on the outside of the tower in the Skydiving Suit, climbs in through a window shutter and changes into the suit of the loadout at the curtain into the Atrium (wiki; gamepressure). Game data: one gear item only, no briefcase and no concealed weapon." }
+- { id: start/art-installation, summary: "Mastery 7. In the Art Crew outfit at the artificial sun of the art installation (wiki; PowerPyx)." }
+- { id: pickup/kitchen, name: Kitchen (pickup), summary: "Hidden stash on level 0. Mastery 3." }
 - { id: pickup/maintenance-room, name: Maintenance Room (pickup), summary: "Agency pickup. Mastery 9." }
 - { id: pickup/penthouse-ventilation-area, summary: "Agency pickup under the first small staircase of the Ventilation Area behind the penthouse (PowerPyx). Mastery 17." }
-- { id: exit/parachute, name: Parachute (exit), summary: "Two: by the jump point of the evacuation on the outdoor area of the penthouse, and on the balcony behind the art installation (HITMAPS)." }
-- { id: exit/helicopter, name: Helicopter (exit), summary: "On the Helipad; needs the helicopter key (HITMAPS)." }
-- { id: exit/staff-elevator, summary: "The staff elevator by the server room floor; its doors must first be opened at the server room computer (HITMAPS; gamepressure)." }
-- { id: exit/penthouse-elevator, summary: "By the passage to the Penthouse Reception; its doors must first be opened at the server room computer (HITMAPS; gamepressure)." }
-- { id: shortcut/ventilation-area-ladder, name: Ventilation Area Ladder (top), summary: "The ladder between the Ventilation Area and the platform below by the Helipad; lowered with a crowbar from the Ventilation Area side (HITMAPS). Your profile has the shortcut challenge done, so it should stand open." }
-- { id: shortcut/shortcut-ventilation-area-ladder, name: Ventilation Area Ladder (bottom), summary: "The foot of the same ladder; it can only be unlocked from above (HITMAPS)." }
+- { id: exit/parachute, name: Parachute (exit), summary: "Two: by the jump point of the evacuation on the outdoor area of the penthouse, and on the balcony behind the art installation (HITMAPS). Here Goes Nothing." }
+- { id: exit/helicopter, name: Helicopter (exit), summary: "On the Helipad; needs the helicopter key (HITMAPS). Up and Away." }
+- { id: exit/staff-elevator, summary: "The staff elevator in the Staff Hallways of level 2; its doors must first be opened at the server room computer (HITMAPS; wiki, Servant Exit). Servant Exit." }
+- { id: exit/penthouse-elevator, summary: "On level 3 right next to the passage to the Penthouse Reception; its doors must first be opened at the server room computer (gamepressure; HITMAPS). Grand Connection." }
+- { id: exit/atrium-elevator, summary: "In the Lobby on level -1 (gamepressure). Ground Floor, Please." }
+- { id: shortcut/ventilation-area-ladder, name: Ventilation Area Ladder (top), summary: "The ladder between the Ventilation Area and the platform below by the Helipad. Lowered with a crowbar from the Ventilation Area side only; you reach that side from the penthouse balcony over the water-covered floor and the maintenance door in the waterfall wall (GoSuNoob; HITMAPS). Once open it stays open in every later playthrough (gamepressure)." }
+- { id: shortcut/shortcut-ventilation-area-ladder, name: Ventilation Area Ladder (bottom), summary: "The foot of the same ladder, by the Helipad; it can only be unlocked from above (HITMAPS)." }
+- { id: shortcut/helipad-ladder, summary: "The lock is at the top, on level 3 near the Helipad, and needs a crowbar (HITMAPS; GoSuNoob opens it from this side). The ladder leads down to level 1 (HITMAPS: 'Helipad Ladder (1 - 3)'), near the electronic window shutters of the art installation's backstage (gamepressure)." }
+- { id: object/parachute, summary: "The targets' two parachutes hang on a rack on level 4 next to the evacuation keycard reader, far from the jump point on the outdoor area. Cut with a kitchen knife they fail (HITMAPS; PowerPyx; wiki). Suspicious in any outfit (HITMAPS)." }
+- { id: shortcut/penthouse-terrace-ladder, summary: "A trap door near the golf platform on the outdoor area of the penthouse; opened with a crowbar (GoSuNoob; HITMAPS)." }
+- { id: shortcut/atrium-lobby-door, summary: "A glass door into the Lobby at the foot of a staff stairwell; it opens only from the stairwell side, which you reach from the public restrooms of level 0 with the restroom attendant's keycard (GoSuNoob; PowerPyx; HITMAPS)." }
 - { id: poi/carls-and-marcuss-evacuation-jump, name: Evacuation Jump Point, summary: "On the outdoor area with the green driving range, at the corner of the balcony: where both targets jump on the evacuation (HITMAPS; TheGamer)." }

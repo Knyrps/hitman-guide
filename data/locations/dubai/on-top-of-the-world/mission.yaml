@@ -3,7 +3,31 @@ mission: On Top of the World
 kind: story
 wiki: On_Top_of_the_World
 hitmaps: { game: hitman3, location: dubai, mission: on-top-of-the-world, variant: Professional }
-# Dubai has 20 mastery levels at 6,000 XP each (game data: _DUBAI_MASTERY.json has no own XpPerLevel, so the default 6,000
-# applies; 114,000 XP at level 20). The synced profile of 2026-12-18 has 20 of 20 (114,000 XP), so every start, pickup and unlock
-# is open and the mastery list is not tracked here.
-mastery: []
+# Mastery from the game data as kept by the Peacock project (contractdata/DUBAI/_DUBAI_MASTERY.json), checked against the Hitman
+# wiki page "On Top of the World", section Mastery: every level matches. No own XpPerLevel or MaxLevel in that file, so the
+# defaults apply (components/utils.ts: 6,000 XP per level, top level 20 at 114,000 XP). Only challenges pay mastery XP; the
+# escalation feats of this location pay into the same mastery. No loadout limit on the location (LocationsData.json has no
+# LimitedLoadout for LOCATION_GOLDEN_GECKO), but the level-1 start Burj Al-Ghazali Exterior allows one gear item, no briefcase and
+# no concealed weapon (static/allunlockables.json, STARTING_LOCATION_GOLDEN_GECKO_OUTSIDE_DEFAULT, LoadoutSettings).
+mastery:
+  - { level: 1, ref: start/burj-al-ghazali-exterior }
+  - { level: 2, ref: unlock/burj-al-ghazali-snowglobe }
+  - { level: 2, ref: start/atrium-lobby }
+  - { level: 3, ref: pickup/kitchen }
+  - { level: 4, ref: start/meeting-room }
+  - { level: 5, ref: unlock/emetic-poison-vial }
+  - { level: 6, ref: pickup/penthouse-supply-room }
+  - { level: 7, ref: start/art-installation }
+  - { level: 7, ref: unlock/ica-briefcase-mk-iii }
+  - { level: 8, ref: pickup/atrium-toilet }
+  - { level: 9, ref: pickup/maintenance-room }
+  - { level: 10, ref: unlock/explosive-golf-ball }
+  - { level: 11, ref: start/guard-room }
+  - { level: 12, ref: pickup/laundry-room }
+  - { level: 13, ref: unlock/ornate-scimitar }
+  - { level: 14, ref: pickup/art-backstage-gallery }
+  - { level: 15, ref: unlock/druzhina-34-dti }
+  - { level: 17, ref: pickup/penthouse-ventilation-area }
+  - { level: 19, ref: start/penthouse }
+  - { level: 20, ref: unlock/ashen-suit-with-gloves }
+  - { level: 20, ref: unlock/ica-proximity-explosive-mk-iii }
