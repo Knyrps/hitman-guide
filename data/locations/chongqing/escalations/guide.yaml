@@ -29,7 +29,8 @@ rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "Every level ends at an exit. Starts are fixed by each contract; Jinzhen, Gluttony and Pride also restrict the loadout."
   - "A completed escalation can be reset to level 1 from the menu (wiki). [[challenge/the-pride-profusion|The Pride Profusion]] needs that twice."
-  - "Codes: 0118 opens the [[area/laundromat|laundromat]]'s stair door and the facility's container entrance, 2552 the [[area/therapy-room]] door from the balcony (main mission; gamepressure, HITMAPS). The wiki's walkthroughs also use 2552 for the Block's door between levels 4 and 5."
+  - "Codes: 0118 opens the [[area/laundromat|laundromat]]'s stair door and the facility's container entrance, 2552 the [[area/therapy-room]] door from the balcony (main mission; gamepressure, HITMAPS). The wiki's walkthroughs also use 2552 for the Block's door between levels 4 and 5, in the southern stairwell (HITMAPS)."
+  - "Places: north is up on the map, levels are the map's own numbers (-3 to 5). 'The Block' is the game's name for Hush's whole building; the map labels only its floors: [[area/recruitment-station]] (2), [[area/derelict-apartments]] (3), [[area/benchmark-lab]] (4), [[area/hushs-private-lab]] and [[area/therapy-room]] (5). 'The apartment building' is the one with [[area/zhaoss-apartment]] and the [[area/ica-apartment]]. Places in small letters are descriptions, not map labels."
 blocks: true
 runs:
   - id: run-1
@@ -62,22 +63,25 @@ runs:
         - "Everything comes from the map: the rusty crowbar next to you at the start, the [[item/scrap-sword]] on level 3 (wiki)."
     legs:
       - id: l1-luo
-        at: area/derelict-apartments
+        at: "object/ladder#0"
+        marks: ["object/open-window#0", "object/locked-door#1", "object/hiding-spot#0"]
         do: "Level 1: up the scaffolding, Luo from behind"
-        text: "Rules of level 1: eliminate [[target/shihong-luo]]; homeless outfit kept; every body hidden. Climb the ladder on the scaffolding behind you and in through the window to level 1. Up to level 3 by the gate with the rusty crowbar, or by the balcony and pipe past the [[area/recruitment-station]]. When the patrolling guard turns away, kill Luo from behind and hide him in the laundry basket."
-        note: "The wiki's three ways up: the guarded stairs (they turn you back), the gate with the rusty crowbar from the start, or out of the window by the [[area/recruitment-station]], down the balcony's corner, a pipe and up."
+        text: "Rules of level 1: eliminate [[target/shihong-luo]]; homeless outfit kept; every body hidden. Climb the ladder on the scaffolding behind you and in through the window to level 2. Up to level 3 by the gate to the northern stairs with the rusty crowbar, or by the balcony and pipe past the [[area/recruitment-station]]. When the patrolling guard turns away, kill Luo from behind and hide him in the laundry basket."
+        note: "HITMAPS: that ladder goes from level 1 to 2 (the wiki's 'first floor'). The wiki's three ways up: the guarded stairs (they turn you back), the gate with the rusty crowbar from the start, or out of the window by the [[area/recruitment-station]], down the balcony's corner, a pipe and up."
         sources: [chongqing-esc-wiki-jinzhen, chongqing-esc-peacock-jinzhen]
       - id: l1-exit
         do: "Level 1: out"
         text: "Down the stairs by the security area, past the two guards on level 2, and to any exit."
         sources: [chongqing-esc-wiki-jinzhen]
       - id: l2-luo
-        at: area/derelict-apartments
+        at: "object/ladder#0"
+        marks: ["object/locked-door#1", "object/locked-door#2", "object/hiding-spot#0"]
         do: "Level 2: the crowbar first, Luo as before"
         text: "Rules of level 2: [[target/shihong-luo]] and [[target/hui-hou]], any method; the Block's doors are locked. Take the rusty crowbar beside you at the start and use it on the gate to the northern stairs or on the door by the level-3 balcony. Kill Luo and hide him as on level 1."
         sources: [chongqing-esc-wiki-jinzhen, chongqing-esc-peacock-jinzhen]
       - id: l2-hou
-        at: area/therapy-room
+        at: "object/locked-door#0"
+        marks: ["object/ladder#1", "object/open-window#1", "object/hiding-spot#1"]
         do: "Level 2: Hou in the Therapy Room"
         text: "Up to level 5: by the balcony behind [[area/hushs-private-lab|Hush's Private Lab]] or the ladder from the level-4 balcony, then the side door with 2552; or round the building through the open window by the top of the north-east stairs. The guard in the room faces away: kill [[target/hui-hou]] from behind and hide him in the locker behind him. Out by any exit."
         sources: [chongqing-esc-wiki-jinzhen]
@@ -92,11 +96,12 @@ runs:
       - id: l3-roofs
         do: "Level 3: over the rooftops to the Block"
         warn: [illegal-item, trespassing]
-        text: "Up the stairs to the [[area/southeastern-rooftop]], a rusty crowbar there, and north-west over the bridge to the [[area/northeastern-rooftop]]. Avoid the drones and the street guards: no fight, kill nobody. Across to the Block's level-4 balcony and up the scaffolding to level 5."
+        text: "Up the stairs to the [[area/southeastern-rooftop]], a rusty crowbar there, and north over the bridge to the [[area/northeastern-rooftop]]. Avoid the drones and the street guards: no fight, kill nobody. Across to the Block's level-4 balcony and up the scaffolding to level 5."
         note: "The wiki: without the shortcut, climb the ladder to the left before the cooks see you; a drone only sends the nearest guard to look."
         sources: [chongqing-esc-wiki-jinzhen]
       - id: l3-kills
-        at: area/therapy-room
+        at: "object/locked-door#0"
+        marks: ["object/hiding-spot#1", "object/hiding-spot#0"]
         do: "Level 3: Hou, then Luo, by the sword; out"
         earns: [the-jinzhen-incident]
         text: "In at the [[area/therapy-room]] door with 2552; kill [[target/hui-hou]] with the sword from behind and hide him in the locker. Down to level 3, kill [[target/shihong-luo]] the same way and hide him in the laundry basket. Drop the sword out of sight and leave by any exit."
@@ -155,7 +160,6 @@ runs:
         text: "Rules of level 2: as level 1 plus [[target/lee-hong]] and [[target/mogwai-tzun]], [[unlock/the-black-dragon|The Black Dragon]] kept on. Cross to the apartment building, up a pipe behind boxes. Pass the Block guard before the bridge unseen; take the crowbar near the bridge. Knock out the [[target/chief-of-police]], hide him in the crate, take [[item/the-golden-dragon]] and the Hackl 9S he drops."
         sources: [chongqing-esc-wiki-leehong, chongqing-esc-peacock-leehong]
       - id: l2-tzun
-        at: area/the-lotus-passage
         do: "Level 2: Tzun's soup poisoned, Tzun shot from the bridge"
         text: "When [[target/mogwai-tzun]] looks through his binoculars, put your emetic poison into his soup and get away. Once he is sick, shoot him with a pistol from the middle of the bridge between the two rooftops; never knock him out after the poison and never fire an unsilenced pistol on the passage itself."
         unverified: "Your own emetic instead of the map's rat poison is untested here; the objective only says poison, then a pistol. Never use a lethal poison on him."
@@ -197,7 +201,6 @@ runs:
         - "The tools come with the wish list: Fishing Line and Grape Knife on level 1, Fishing Line and Cleaver on level 2, Grape Knife and Machete on level 3 (wiki)."
     legs:
       - id: l1-list
-        at: area/restaurant
         do: "Level 1: the wish list from Piggy's trough"
         earns: [the-gluttony-gobble-start]
         text: "Rules of level 1: two fish and two grapevines, a third grapevine optional; no outfit change. Go into the [[area/restaurant]] in front of you and pick up the wish list from [[npc/the-pig]]'s trough: the objectives and the tools appear."
@@ -207,7 +210,7 @@ runs:
         do: "Level 1: two fish, three grapevines and the cowboy bust"
         earns: [horsing-around]
         marks: [item/cowboy-bust]
-        text: "Kill two [[target/white-pigs]] with the Fishing Line (one next to [[npc/the-pig]], one on the east balcony of [[area/yuzhong-square]]) and three [[target/blue-pigs]] with the Grape Knife (on the stairs to the [[area/northeastern-rooftop]], by the satellite, on level 3 of the Block). Take the [[item/cowboy-bust]] from the Block's stairwell. Throw it all into the trough, the third grapevine last."
+        text: "Kill two [[target/white-pigs]] with the Fishing Line (one next to [[npc/the-pig]], one on the east balcony of [[area/yuzhong-square]]) and three [[target/blue-pigs]] with the Grape Knife (on the stairs to the [[area/northeastern-rooftop]], by the satellite, on level 3 of the Block). Take the [[item/cowboy-bust]] from beside the Block's southern stairs on level 1. Throw it all into the trough, the third grapevine last."
         note: "Game data: the optional grapevine objective starts only once the two required ones are done."
         unverified: "That the bust lies in the same stairwell in this escalation is not stated; the wiki only says one thrown into the trough pays the feat."
         sources: [chongqing-esc-wiki-gluttony, chongqing-esc-peacock-gluttony, chongqing-hitmaps]
@@ -239,7 +242,7 @@ runs:
       - id: l3-exit
         do: "Level 3: out"
         earns: [exquisite-dessert, the-gluttony-gobble]
-        text: "Leave by any exit. The wiki's quick way back up from level -3 is the escape hatch in the ventilation north of level -3 and the ladder behind it."
+        text: "Leave by any exit. The wiki's quick way back up from level -3 is the [[object/escape-hatch]] in the tunnel at the north end of that level and the ladder behind it."
         sources: [chongqing-esc-wiki-gluttony, chongqing-esc-peacock-gluttony]
 
   - id: run-4
@@ -276,11 +279,11 @@ runs:
         unverified: "2552 for that door is from the wiki only; the balcony and pipe route needs no code."
         sources: [chongqing-esc-wiki-pride, chongqing-esc-peacock-pride, chongqing-hitmaps]
       - id: l3
-        at: area/core-control-room
+        at: "object/photocopier#0"
         do: "Level 3: the fiber wire on Peters, Huguley and Reed"
         earns: [the-pride-profusion, hubris]
-        text: "Into the facility by the courtyard door and a vent to [[npc/the-peacock]] in the storage room by [[area/tier-1-security]]: the wire and a Tier 1 dongle. [[target/harry-peters]] lured from [[area/ica-employee-vetting]], [[target/leslie-huguley]] alone in [[area/tier-2-security]], [[target/sharon-reed]] in the [[area/core-control-room]]. Out by the escape hatch and the [[exit/scooter]]."
-        note: "The wiki's full route: crowbar by the bins, courtyard door, Server Room A-01 and its vent; rat poison from the west toilet of level -2 for [[target/leslie-huguley|Huguley]]'s coffee or the Armory lure; the vent from the [[area/analysis-area]] to level -3, opened with a Tier 3 dongle from the Armory."
+        text: "Into the facility by the courtyard door and a vent to [[npc/the-peacock]] in the storage room at the north end of [[area/tier-1-security]]: the wire and a Tier 1 dongle. [[target/harry-peters]] lured from [[area/ica-employee-vetting]], [[target/leslie-huguley]] alone in [[area/tier-2-security]], [[target/sharon-reed]] in the [[area/core-control-room]]. Out by the [[object/escape-hatch]] and the [[exit/scooter]]."
+        note: "The wiki's full route: crowbar by the bins, courtyard door, the room at the south end of [[area/tier-1-security]] (its 'Server Room A-01', not on the map) and its vent; rat poison from the toilets south of the [[area/break-room]] for [[target/leslie-huguley|Huguley]]'s coffee, or a lure into the weapons room east of [[area/tier-2-security]]; a vent near the [[area/analysis-area]] and its ladder to level -3, the grate there opened with a Tier 3 dongle from the weapons room."
         sources: [chongqing-esc-wiki-pride, chongqing-esc-peacock-pride, chongqing-esc-wiki-escalations]
 
   - id: run-5
@@ -310,10 +313,10 @@ runs:
         note: "The wiki: the last three stand by a propane flask east of [[area/yuzhong-square]]."
         sources: [chongqing-esc-wiki-pride, chongqing-esc-peacock-pride]
       - id: l3
-        at: area/tier-1-security
+        at: "object/photocopier#0"
         do: "Level 3: the Swashbuckler on the four guards of Tier 1 Security"
         earns: [humility]
-        text: "Into the facility as in the proud pass to [[npc/the-peacock]]; take [[item/the-proud-swashbuckler]]. Switch on the [[object/photocopier]] in the storage room so two guards come one at a time; kill them and drop them down the lift shaft. Then the other two, unseen by the passing cook. Keep the sword. Out by the lift shaft to the shortcut door and a [[exit/manhole]] with the courtyard crowbar."
+        text: "Into the facility as in the proud pass to [[npc/the-peacock]]; take [[item/the-proud-swashbuckler]]. Switch on the [[object/photocopier]] beside it so two guards come one at a time; kill them and drop them down the lift shaft. Then the other two, unseen by the passing cook. Keep the sword. Out by the lift shaft, the [[shortcut/facility-elevator-shaft]] door and the level-0 [[exit/manhole]] with the courtyard crowbar."
         sources: [chongqing-esc-wiki-pride, chongqing-esc-peacock-pride, chongqing-hitmaps]
 
   - id: run-6
@@ -342,7 +345,7 @@ runs:
         unverified: "Which level-2 targets the modest choice gives after a proud level 1 is not stated; the wiki lists the routes per level, not per history. If they differ, take the modest weapon's targets as shown."
         sources: [chongqing-esc-wiki-pride, chongqing-esc-peacock-pride]
       - id: l3
-        at: area/tier-1-security
+        at: "object/photocopier#0"
         do: "Level 3: modest, as in Escalation 5"
         earns: [ambivalence]
         text: "Take [[item/the-proud-swashbuckler]] and play level 3 exactly as in Escalation 5. The feat pops when the level ends."

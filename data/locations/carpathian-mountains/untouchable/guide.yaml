@@ -46,7 +46,8 @@ rules:
   - "Rusty items break after one use (Gameranx); the [[item/claw-hammer]] does not."
   - "Mastery opens the [[start/laboratory]] at 2 and the [[start/outdoors]] at 3. Its rewards ([[unlock/hwk21-pale-homemade-silencer]] at 2, [[unlock/proximity-semtex-demo-block-mk-iii]] at 4, [[unlock/ica-tactical-shotgun-covert]] at 5) are for other maps."
   - "No shortcut is open at first. Run 2 opens the [[shortcut/passenger-car-door]] and the [[shortcut/container-door]] from inside; they stay open in every later playthrough (gamepressure)."
-  - "HITMAPS draws the train in four rows, shown as floors 0 to 3 from the back of the train to the front."
+  - "HITMAPS draws the train in four rows, shown as floors 0 to 3 from the back of the train to the front; in each row the left end is the back and the right end the front. 'Left' and 'right' in the steps are yours when you face the front."
+  - "Only six places have a name on the map: [[area/lab-storage]], [[area/bar]], [[area/ammo-container]], [[area/cargo-car]], [[area/offices]] and [[area/constants-office]]. [[start/laboratory|Laboratory]] and [[start/outdoors|Outdoors]] are names of starts. Every other car is described by what stands in it. In order: the lab; [[area/lab-storage]]; an open wagon; the car with the roof hatch; a second open wagon; the passenger cars; the open wagon with the logs; the car with the workbench and the storage room; more passenger cars; [[area/bar]]; the sleeping guard's compartment; the car with the ammo tables; [[area/ammo-container]]; open wagon 1; [[area/cargo-car]]; open wagon 2; the commando leader's car; open wagon 3; [[area/offices]]; the platform with the lever; [[area/constants-office]]."
 blocks: true
 runs:
   - id: run-1
@@ -99,6 +100,7 @@ runs:
         sources: [carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-gp-edwards, carpathian-hitmaps]
       - id: coldstore
         at: "item/rusty-crowbar#0"
+        marks: ["object/locked-door#0"]
         quicksave: true
         warn: [unseen]
         do: Past the two staff; the cold store code
@@ -107,6 +109,7 @@ runs:
         note: "PCGamesN: 'sneak past the two in the next room'; Gameranx: 'sneak by the next two'. Game data: the keypad pays [[challenge/button-masher]]."
         sources: [carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-gp-edwards, carpathian-hitmaps]
       - id: door
+        at: "object/locked-door#1"
         quicksave: true
         do: The emergency door; along the outside and over the roof
         text: "Pry open the large metal emergency door with the [[item/rusty-crowbar]]. Hold on to the outside wall and move along to the next car; where the ice begins, climb onto the roof, run to its end and drop down onto the open wagon."
@@ -168,7 +171,7 @@ runs:
         note: "PCGamesN: 'there's a guard but somehow he won't notice you'. HITMAPS has this nail on the roof."
         sources: [carpathian-pcgn-saso, carpathian-hitmaps]
       - id: bar
-        at: area/bar
+        at: "object/locked-door#2"
         quicksave: true
         warn: [unseen]
         do: The nail on the bar door; behind the two guards
@@ -189,7 +192,7 @@ runs:
         note: "PowerPyx step 3: 'make a manual save beforehand. The guards in the hallway can spot you if you're being too slow'; PCGamesN: 'it will look impossible but the two guards won't notice you if you're fast'."
         sources: [carpathian-powerpyx-saso, carpathian-pcgn-saso, carpathian-forum-1668]
       - id: roofs
-        do: Over the armoury car and the container
+        do: Over the car with the ammo tables and the container
         text: "Move left along the outside, drop down at the end of the roof and climb the ladder to the next roof. Hang down on its left side, move left, climb back up and walk to the end of the roof; drop down past the container onto the first open wagon."
         note: "PowerPyx step 4; Gameranx: 'climb over the container and you'll drop down to find a guard near a Fuse Box'. Below lie the car with two elite guards and the ammo tables and the [[area/ammo-container]]."
         sources: [carpathian-powerpyx-saso, carpathian-gameranx-saso, carpathian-hitmaps]
@@ -333,6 +336,7 @@ runs:
         sources: [carpathian-gp-edwards, carpathian-hitmaps]
       - id: lab
         at: "item/rusty-crowbar#0"
+        marks: ["object/locked-door#0", "object/locked-door#1"]
         do: Past the staff; cold store, crowbar, metal door
         text: "Walk past the two staff to the next room, open the cold store with code 1979 and take the [[item/rusty-crowbar]]. Pry open the large metal door with it, move along the outside wall to the next car and climb onto the roof where the ice begins."
         note: "[[challenge/button-masher]] popped in Run 1."
@@ -381,10 +385,10 @@ runs:
         sources: [carpathian-gp-bullet-train, carpathian-wiki-gun-muffler, carpathian-hitmaps]
       - id: snow-angel
         quicksave: true
-        do: The dining car guard off the train
+        do: A guard off the train, ahead of the storage room
         earns: [snow-angel]
-        text: "In the dining car, when its guard does not look, climb out of the window on the left and wait below it. When he comes to the window, grab him and throw him off the train."
-        note: "gamepressure does exactly this for [[challenge/snow-angel]]. Game data: a guard killed by a push; it is also a kill for [[challenge/the-setup]]."
+        text: "Go into the car ahead of the storage room. When its guard does not look, climb out of the window on the left and wait below it. When he comes to the window, grab him and throw him off the train."
+        note: "gamepressure, which calls it the dining car, does exactly this for [[challenge/snow-angel]]. Game data: a guard killed by a push; it is also a kill for [[challenge/the-setup]]."
         sources: [carpathian-gp-edwards, carpathian-peacock]
       - id: signal
         do: Onto the roof; shoot a train signal
@@ -397,7 +401,7 @@ runs:
         marks: ["item/ica-smg-white-raptor-covert#2"]
         do: Into the storage room; shotgun and SMG
         earns: [got-my-boomstick, spray-and-slay]
-        text: "On the roof go to the right side, drop lower and climb in through the small window of the storage room. Take the [[item/ica-tactical-shotgun-covert]] and the [[item/ica-smg-white-raptor-covert]] from the crates on the left."
+        text: "On the roof go to the right side, drop lower and climb in through the small window of the storage room behind the [[shortcut/passenger-car-door]]. Take the [[item/ica-tactical-shotgun-covert]] and the [[item/ica-smg-white-raptor-covert]] from the crates on the left."
         note: "gamepressure (shortcuts and Bullet Train): the way in and both guns. PowerPyx: [[challenge/got-my-boomstick]] and [[challenge/spray-and-slay]] come from these two."
         sources: [carpathian-gp-info, carpathian-gp-bullet-train, carpathian-powerpyx-all, carpathian-hitmaps]
       - id: shortcut-door
@@ -409,7 +413,7 @@ runs:
       - id: bullet-train
         quicksave: true
         do: Three guards, three guns
-        text: "In the next compartment stand three guards. Kill one with the silenced pistol, one with the shotgun and one with the SMG. Then kill the rest of the dining car's guards."
+        text: "In the next compartment stand three guards. Kill one with the silenced pistol, one with the shotgun and one with the SMG. Then kill the rest of that car's guards."
         note: "gamepressure (Bullet Train): 'There are three guards in the next compartment. Eliminate each of them using a different weapon.' This pays the Steam achievement Bullet Train; it is not a challenge."
         sources: [carpathian-gp-bullet-train]
       - id: passenger-cars
@@ -455,7 +459,7 @@ runs:
       - id: cargo
         quicksave: true
         at: "item/rusty-crowbar#4"
-        marks: [area/cargo-car, "item/yellow-valve#1", "item/fuse-cell#2", "item/fragmentation-grenade#1"]
+        marks: [item/cargo-car-key, "item/yellow-valve#1", "item/fuse-cell#2", "item/fragmentation-grenade#1"]
         warn: [noise]
         do: Into the Cargo Car; valve, fuse cell, grenade
         text: "Break the lock of the [[area/cargo-car]] with the [[item/rusty-crowbar]] lying by its door. Kill the guards inside, among them the elite guard with the [[item/cargo-car-key]]. Take the [[item/yellow-valve]] from the crate, the [[item/fuse-cell]] and a [[item/fragmentation-grenade]]."
@@ -515,7 +519,8 @@ runs:
         sources: [carpathian-gameranx-saso, carpathian-wiki-outfits, carpathian-peacock, carpathian-hitmaps-disguises]
       - id: offices
         quicksave: true
-        at: area/offices
+        at: "object/water-cooler#0"
+        marks: ["object/water-cooler#1"]
         do: "The offices: every guard"
         text: "Go through the office cars to the platform and kill every guard there with the silenced pistol; the workers may die too."
         note: "Gameranx and PowerPyx: one guard in the next car (the water cooler draws him), three workers in the last. The workers are not guards: they need not die, killing them costs nothing."

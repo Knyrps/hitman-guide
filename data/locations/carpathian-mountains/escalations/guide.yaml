@@ -13,6 +13,7 @@ intro: >-
   contract too is not known, so level 2 is written to work without them.
 rules:
   - "No saving inside an escalation. A broken rule fails the level and you start that level again."
+  - "Places: the order of the cars and the six names the map has ([[area/lab-storage]], [[area/bar]], [[area/ammo-container]], [[area/cargo-car]], [[area/offices]], [[area/constants-office]]) are in the rules of Untouchable. Every other car is described by what stands in it; those words are not map labels."
   - "The start, the outfit and the loadout are fixed by the contract (restricted loadout on every level)."
   - "Each level ends where the walkthrough says; the feats pop when level 1 and level 3 end."
 blocks: true
@@ -36,15 +37,15 @@ runs:
       - "Level 2: no change of outfit. Picking up the katana starts a 20-second timer ('The Blade Hungers!'); every katana kill resets it, and it stops when [[target/george-asimov]] dies by the katana. Non-target kills carry no penalty here. Then [[target/philip-gibson]] dies by any means; losing the rifle fails the level."
       - "Level 3: no change of outfit, no knock-out of anyone, no kill but the target, do not get spotted; [[target/thea-shelley]] dies by the katana."
     loadout:
-      start: "Fixed by the contract: level 1 on the roof of the [[area/lab-storage]] car, level 2 on the roof of the guard car after it, level 3 at the back of the office cars (wiki)."
+      start: "Fixed by the contract: level 1 on the roof of the [[area/lab-storage]] car, level 2 on the roof of the car with several security guards just past where level 1 ends, level 3 at the back of the office cars (wiki)."
       suit: "Start disguise: fixed by the contract (the Subject 47 outfit of the mission on level 1, [[disguise/the-white-shadow]] on levels 2 and 3)"
       pistol: "none: restricted loadout"
       gear: []
       smuggle: null
     legs:
       - id: l1-outfit
-        at: area/lab-storage
-        marks: ["item/rusty-old-nail#0", "item/rusty-crowbar#2"]
+        at: "item/rusty-old-nail#0"
+        marks: ["item/rusty-crowbar#2"]
         do: "Level 1: the outfit, a nail and a crowbar"
         earns: [the-proloff-parable-start]
         text: "Rules of level 1: [[target/aldous-wells]] by the katana, in the [[disguise/the-white-shadow]] outfit. Drop down from the roof and go through the door behind you. Put on [[disguise/the-white-shadow]], take the [[item/rusty-old-nail]] from the rack, vault over a crate and take the [[item/rusty-crowbar]] behind it."
@@ -56,9 +57,9 @@ runs:
         note: "Game data: losing the crowbar before this fails the katana objective."
         sources: [carpathian-wiki-proloff, carpathian-peacock-proloff]
       - id: l1-wells
-        do: "Level 1: back to the lab; Wells by the katana"
+        do: "Level 1: past the truck; Wells by the katana"
         text: "Sneak past or knock out the security guard in the way, go over and past the military truck and unlock the door with the [[item/rusty-old-nail]]. Kill [[target/aldous-wells]] with the [[item/white-katana]]."
-        unverified: "The wiki does not say where the truck and the door are; the lab lies behind the [[area/lab-storage]] car. A knock-out is allowed on this level."
+        unverified: "The wiki does not say in which car the truck and the door are, but level 2 starts 'just past where you finished the last level', on the roof of a car full of guards: so go towards the front of the train, not back to the lab, and follow the target marker. A knock-out is allowed on this level."
         sources: [carpathian-wiki-proloff, carpathian-peacock-proloff]
       - id: l1-exit
         do: "Level 1: exfiltrate"
@@ -95,7 +96,6 @@ runs:
         text: "With [[target/philip-gibson|Gibson]] dead the chain breaks: go up to the door of the office cars and leave there."
         sources: [carpathian-wiki-proloff]
       - id: l3-sneak
-        at: area/offices
         warn: [unseen]
         do: "Level 3: through the offices unseen"
         text: "Rules of level 3: only [[target/thea-shelley]], by the katana; no knock-outs, no other kill, not spotted. Get behind the nearby guard into an empty compartment, close the door and let him pass. In the next room follow the patrolling guard and hide in the empty locker on your right until he has passed."
@@ -106,11 +106,11 @@ runs:
         text: "In the next room one worker circles two desks anticlockwise and another walks across by the far door. Go round with the first, crouched behind cover, and when both face away run to the next car."
         sources: [carpathian-wiki-proloff]
       - id: l3-shelley
-        at: area/constants-office
         warn: [unseen]
         do: "Level 3: Shelley by the katana"
         text: "[[target/thea-shelley]] works in this car. When she goes round the table and turns her back to work on a tablet, kill her with the [[item/white-katana]]."
-        sources: [carpathian-wiki-proloff]
+        unverified: "The wiki puts her in the Constant's cart. On the map of Untouchable the lever stands on the platform before the [[area/constants-office]], whose door opens only once the lever is pulled; whether it stands open in this contract is not stated. Follow the target marker."
+        sources: [carpathian-wiki-proloff, carpathian-hitmaps]
       - id: l3-lever
         at: object/train-cars
         earns: [the-proloff-parable]

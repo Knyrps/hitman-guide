@@ -8,7 +8,7 @@
 - { id: area/ica-entrance-checkpoint, name: ICA Entrance Checkpoint }
 - { id: area/resting-capsules, name: Resting Capsules }
 - { id: area/the-lotus-passage, name: The Lotus Passage }
-- { id: area/zhaoss-apartment, name: "Zhao's Apartment" }
+- { id: area/zhaoss-apartment, name: "Zhaos's Apartment", aliases: ["Zhao's Apartment"] }
 - { id: start/balcony, name: Balcony (start) }
 - { id: start/the-block, name: The Block (start) }
 - { id: pickup/corridor, name: Corridor (pickup) }
@@ -17,6 +17,37 @@
 - { id: pickup/the-laundry, name: The Laundry (stash) }
 - { id: pickup/side-alley, name: Side Alley (pickup) }
 - { id: pickup/facility-rooftop, name: Facility Rooftop (stash) }
+
+# Doors, windows, ladders and hiding places copied from HITMAPS nodes the importer skips (kind names, not map labels).
+- id: object/locked-door
+  type: object
+  name: Locked door
+  summary: "Locked doors and gates the walkthroughs use (HITMAPS). Not named on the map."
+  locations:
+    - { floor: 5, x: 418.97, y: 756.34, notes: ["Balcony door of the Therapy Room", "Code: 2552"] }
+    - { floor: 2, x: 442.33, y: 769.34, notes: ["Gate to the northern stairs of the Block"] }
+    - { floor: 3, x: 420.94, y: 749.82, notes: ["Door to the balcony on level 3 of the Block"] }
+- id: object/open-window
+  type: object
+  name: Open Window
+  summary: "Windows the walkthroughs climb through (HITMAPS)."
+  locations:
+    - { floor: 2, x: 443, y: 743.41, notes: ["Top of the scaffolding ladder on the east side of the Block"] }
+    - { floor: 5, x: 438.95, y: 771.33, notes: ["By the top of the north-east stairs of the Block"] }
+- id: object/ladder
+  type: object
+  name: Ladder
+  summary: "Ladders the walkthroughs climb (HITMAPS)."
+  locations:
+    - { floor: 1, x: 446.22, y: 742.38, notes: ["Ladder (1 - 2): scaffolding by the homeless group"] }
+    - { floor: 4, x: 413.48, y: 740.23, notes: ["Ladder (4 - 5): from the Block's level-4 balcony to the balcony of the Therapy Room"] }
+- id: object/hiding-spot
+  type: object
+  name: Hiding Spot
+  summary: "Hiding places for a body (HITMAPS)."
+  locations:
+    - { floor: 3, x: 431.81, y: 740.19, notes: ["Level 3 of the Block, towards the southern stairs"] }
+    - { floor: 5, x: 420.41, y: 758.59, notes: ["Therapy Room, by the balcony door"] }
 
 # The Lee Hong Derivation.
 - { id: target/chief-of-police, type: target, name: Chief of Police, wiki: Chief of Police, aliases: [Gordon Jameson, Jameson],
@@ -44,7 +75,7 @@
     summary: "Facility guards in yellow pig masks on levels -2 and -3; killed with the Machete they drop bananas. One by the south entrance to the data core, two in Tier 2 Security, one by the Analysis Area, one in Royce's Office, one by the Break Room, three on level -3 (wiki)." }
 
 # The Pride Profusion. Each level offers a modest and a proud weapon at the Peacock; the choice decides the targets (wiki).
-- { id: npc/the-peacock, type: npc, name: The Peacock, wiki: Peacock, summary: "Stands at a table with the two weapons of the level: level 1 in the middle of Yuzhong Square by the Restaurant, level 2 on the roof of the laundromat building, level 3 in the storage room by Tier 1 Security in the facility (wiki)." }
+- { id: npc/the-peacock, type: npc, name: The Peacock, wiki: Peacock, summary: "Stands at a table with the two weapons of the level: level 1 in the middle of Yuzhong Square by the Restaurant, level 2 on the roof of the laundromat building, level 3 in the small storage room at the north end of Tier 1 Security, level -1 (wiki; the photocopier there is on HITMAPS)." }
 - { id: target/yingtai-tang, type: target, name: Yingtai Tang, aliases: [Tang], summary: "Level 1, modest route: stands with Geming Qiao on the southern walkway over the river (wiki)." }
 - { id: target/geming-qiao, type: target, name: Geming Qiao, aliases: [Qiao], summary: "Level 1, modest route, next to Yingtai Tang (wiki)." }
 - { id: target/lavern-cancel, type: target, name: Lavern Cancel, aliases: [Cancel], summary: "Level 1 proud route and level 2 modest route: guards Hush's satellite on the Northeastern Rooftop and walks away from the other guard there (wiki)." }
@@ -54,9 +85,9 @@
 - { id: target/sherman-marcoux, type: target, name: Sherman Marcoux, aliases: [Marcoux], summary: "Level 2, proud route: three spots on the west side of the Derelict Apartments, level 3 of the Block (wiki)." }
 - { id: target/meilin-du, type: target, name: Meilin Du, summary: "Level 2, proud route: level 4 of the Block, questioning a test subject or working on a laptop (wiki)." }
 - { id: target/hung-smithers, type: target, name: Hung Smithers, aliases: [Smithers], summary: "Level 2, proud route: by the top of the southern stairwell on level 5 of the Block (wiki)." }
-- { id: target/tier-1-guards, type: target, name: the four facility guards, aliases: [Moline, Freeborn, Perren], summary: "Level 3, modest route: Salvador Moline, Da Yin, Abe Freeborn and Tomas Perren, in the Tier 1 Security office (wiki)." }
+- { id: target/tier-1-guards, type: target, name: the four facility guards, aliases: [Moline, Freeborn, Perren], summary: "Level 3, modest route: Salvador Moline, Da Yin, Abe Freeborn and Tomas Perren, in Tier 1 Security (wiki)." }
 - { id: target/harry-peters, type: target, name: Harry Peters, aliases: [Peters], summary: "Level 3, proud route: guards ICA Employee Vetting, level -1 (wiki)." }
-- { id: target/leslie-huguley, type: target, name: Leslie Huguley, aliases: [Huguley], summary: "Level 3, proud route: in the middle of the Tier 2 Security office, level -2, with a coffee (wiki)." }
+- { id: target/leslie-huguley, type: target, name: Leslie Huguley, aliases: [Huguley], summary: "Level 3, proud route: in the middle of Tier 2 Security, level -2, with a coffee (wiki)." }
 - { id: target/sharon-reed, type: target, name: Sharon Reed, wiki: Sharon Reed, summary: "Level 3, proud route: in the Core Control Room, level -3 (wiki)." }
 
 - { id: unlock/the-golden-dragon, type: unlock, name: The Golden Dragon (reward), wiki: The Golden Dragon, summary: "Reward for completing The Lee Hong Derivation, with the Chinese Briefcase." }
