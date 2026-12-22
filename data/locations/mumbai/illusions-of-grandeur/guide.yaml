@@ -14,8 +14,11 @@ intro: >-
 rules:
   - "Kill and feat challenges pop on the spot and stay earned after a load (game data: scored per session; the written walkthrough collects five kills from one save). The classic ratings need the mission end."
   - "The universal kill challenges (headshot, accident, poison, fiber wire) here are this mission's own, separate from the main mission's (game data: sub-location LOCATION_MUMBAI_KINGCOBRA). There is no drowning challenge here."
+  - "Directions here are those of the map with its labels upright (HITMAPS). The in-game compass is turned on this map: its north points to the map's south-west, and ludo.guide part 534 advises switching it off for this mission."
+  - "Floors of the [[area/chawl]] are given as the map's levels: ground floor 0, then 1, 2 ([[area/kashmirians-apartment]] and the [[poi/east-apartment]]) and 3 ([[area/sniper-spot]])."
+  - "The map label [[area/kashmirians-apartment]] stands for [[target/basil-carnaby|Basil]]'s own apartment in this mission; the Kashmirian is not here."
   - "Cameras: HITMAPS lists three, all in the [[area/train-yard]], with one recorder there. No run goes near it."
-  - "In your starting suit you are allowed inside the [[area/chawl]]. Guard checkpoints still count as trespassing, and once you refuse [[target/basil-carnaby|Basil]] his money the balcony becomes a trespassing zone. One forum player found the [[area/sniper-spot]] and [[area/kashmirians-apartment|Basil's apartment]] hostile in the suit at all times: be there only when nobody else is."
+  - "In your starting suit you are allowed inside the [[area/chawl]]. Guard checkpoints still count as trespassing, and once you refuse [[target/basil-carnaby|Basil]] his money the balcony becomes a trespassing zone. One forum player found the [[area/sniper-spot]] and the [[area/kashmirians-apartment]] hostile in the suit at all times: be there only when nobody else is."
   - "This mission's classics count toward the cross-map tiers (game data). Back to Basics and A Tie to Die For do not list this mission."
 runs:
   # ---------------------------------------------------------------------------------------------------------------------------
@@ -66,6 +69,7 @@ runs:
         text: "[[target/basil-carnaby|Basil]] comes out, performs for the crowd and asks for a volunteer. Step forward. He leads you into the [[area/chawl]] and up the stairs, with [[npc/basils-bodyguard|his bodyguard]] behind."
         sources: [wiki-basil, ludo-mumbai-537, hitmaps-iog]
       - id: ask
+        at: poi/sniper-spot-stairs
         do: Follow him up until he asks for your money
         earns: [wrong-person-to-ask]
         text: "He stops at the [[poi/sniper-spot-stairs|stairs below the Sniper Spot]] and tells you to empty your pockets. The pop comes at that moment: the game's condition is his request, not your answer."
@@ -202,7 +206,7 @@ runs:
         - { who: "[[npc/basils-bodyguard|His bodyguard]], awake until [[target/basil-carnaby|Basil]] is sick" }
         - { who: "[[target/basil-carnaby|Basil]], until slot 1 is saved (each branch kills him and is loaded away)", until: wire }
     saves:
-      - { id: bottle, name: BOTTLE, captures: "In the [[disguise/local-security]] outfit on the second upper floor of the [[area/chawl]], both guards there hidden, rat poison and a coin on you, the battery in the hallway, [[target/basil-carnaby|Basil]]'s bottle untouched and he not yet sick." }
+      - { id: bottle, name: BOTTLE, captures: "In the [[disguise/local-security]] outfit on level 2 of the [[area/chawl]], both guards there hidden, rat poison and a coin on you, the battery in the hallway, [[target/basil-carnaby|Basil]]'s bottle untouched and he not yet sick." }
     goal: "Everything still open, with no rating to protect: the fiber wire, electricity and poison. All three hang on one save made in sight of his [[object/bottle-of-beer|bottle of beer]]."
     rules:
       - "[[target/basil-carnaby|Basil]] sees through the [[disguise/local-security]] outfit. Keep your distance and stay behind him."
@@ -216,7 +220,7 @@ runs:
       smuggle: "A [[gear/lockpick]] in the [[pickup/pottery-market]] stash"
       notes:
         - "Your own wire and lethal poison (pills or a vial, for the bottle) replace the walkthrough's trip to the [[area/train-yard]] for a measuring tape and a jar of pills."
-        - "HITMAPS shows three locked doors on the second upper floor of the [[area/chawl]], two at [[area/kashmirians-apartment|Basil's apartment]]: the lockpick is for those. Fallback: the [[item/apartment-key]] that [[npc/basils-bodyguard|his bodyguard]] and [[target/basil-carnaby|Basil]] carry."
+        - "HITMAPS shows three locked doors on level 2 of the [[area/chawl]], two at the [[area/kashmirians-apartment]]: the lockpick is for those. Fallback: the [[item/apartment-key]] that [[npc/basils-bodyguard|his bodyguard]] and [[target/basil-carnaby|Basil]] carry."
         - "The emetic and a coin lie in the bakery on the ground floor of the [[area/chawl]], on your way."
     legs:
       - id: stash
@@ -228,7 +232,7 @@ runs:
         at: "item/car-battery#5"
         do: Fetch a car battery
         warn: [hands-full]
-        text: "HITMAPS shows the nearest by the [[area/barber-shop]], south of the [[area/chawl]]. The walkthrough takes the one in the east restrooms of the [[area/textile-district]]."
+        text: "HITMAPS shows the nearest at the bridge north of the [[area/barber-shop]], south-east of the [[area/chawl]] (marked). The walkthrough takes the one on the ground by the public toilets in the east of the [[area/textile-district]]."
         sources: [hitmaps-iog, ludo-mumbai-536]
       - id: bakery
         at: "item/emetic-rat-poison#7"
@@ -239,18 +243,18 @@ runs:
         at: object/water-pump
         do: Lure a guard with the water pump
         quicksave: true
-        text: "Switch on the [[object/water-pump]] when nobody looks and step aside. Snap the neck of the [[npc/chawl-guards|guard]] who comes to switch it off, dump him in the container next to it and wear his [[disguise/local-security]] outfit."
+        text: "Switch on the [[object/water-pump]] on the west side of the [[area/chawl]] when nobody looks and step aside. Snap the neck of the [[npc/chawl-guards|guard]] who comes to switch it off, dump him in the container next to it and wear his [[disguise/local-security]] outfit."
         unverified: "Who answers the pump is told by one written source (ludo.guide part 536). If someone else comes, load the quick save and wait for the guard to stand nearer."
         sources: [ludo-mumbai-536, hitmaps-iog]
       - id: hallway
         do: Up, the guard at the railing
-        text: "Up to the second upper floor. When [[target/basil-carnaby|Basil]] and [[npc/basils-bodyguard|his bodyguard]] walk toward the [[poi/east-apartment]], follow at a distance. In the short hallway past the stairs a [[npc/chawl-guards|guard]] leans on the railing: snap his neck, hide him in the closet beside him and leave the battery there."
-        unverified: "One written source, which places that guard in its own room names."
+        text: "Up to level 2 of the [[area/chawl]]. When [[target/basil-carnaby|Basil]] and [[npc/basils-bodyguard|his bodyguard]] walk toward the [[poi/east-apartment]], follow at a distance. In the short hallway past the stairs a [[npc/chawl-guards|guard]] leans on the railing: snap his neck, hide him in the closet beside him and leave the battery there."
+        unverified: "One written source, which gives that place only as the small hallway past the stairs with a railing."
         sources: [ludo-mumbai-536, ludo-mumbai-535]
       - id: apartment
         at: area/kashmirians-apartment
         do: Clear Basil's apartment
-        text: "Enter [[area/kashmirians-apartment|his apartment]] by the balcony door (pick it if locked). Snap the neck of the [[npc/chawl-guards|guard]] inside from behind and put him in the closet."
+        text: "Enter the [[area/kashmirians-apartment]], his own here, by the balcony door (pick it if locked). Snap the neck of the [[npc/chawl-guards|guard]] inside from behind and put him in the closet."
         note: "One forum player found this apartment hostile even after sneaking in; stay out of the inside guard's sight until he is down."
         sources: [ludo-mumbai-536, hitmaps-iog, mumbai-iog-forum-chawl]
       - id: bottle-save
@@ -264,7 +268,7 @@ runs:
         earns: [piano-man]
         towards: [versatile-assassin]
         text: "Rat poison into his bottle; wait by the closet in the [[poi/east-apartment]]. He drinks, turns sick and goes to its bathroom; [[npc/basils-bodyguard|his bodyguard]] waits outside. Lay the coin by the closet, snap the bodyguard's neck when he comes for it and hide him. Garrotte [[target/basil-carnaby|Basil]] bent over the sink. Then load."
-        unverified: "Which bottle: HITMAPS names [[target/basil-carnaby|Basil]] as the drinker of the one in [[area/kashmirians-apartment|his own apartment]], where you saved; the walkthrough also sees him drink in the other apartment. Watch with Instinct. If he does not turn sick within one round, load slot 1 and poison the other bottle."
+        unverified: "Which bottle: HITMAPS names [[target/basil-carnaby|Basil]] as the drinker of the one in his own, the [[area/kashmirians-apartment]], where you saved; the walkthrough also sees him drink in the other apartment. Watch with Instinct. If he does not turn sick within one round, load slot 1 and poison the other bottle."
         sources: [ludo-mumbai-536, hitmaps-iog, wiki-piano-man, mumbai-iog-peacock-challenges]
       - id: shock
         load: bottle
@@ -290,5 +294,5 @@ runs:
         earns: [tasteless-traceless, better-than-earl-grey, versatile-assassin]
         text: "Load slot 1, put your [[gear/lethal-poison]] in his bottle, leave the apartment and wait. He drinks and dies. Then quit from the menu, or walk out by [[exit/main-street]]."
         note: "Game data: both poison challenges only ask that he dies of poison. [[challenge/versatile-assassin]] pops if the headshot, the accident and the wire came before."
-        unverified: "If he never drinks, the other sourced way is tea: as a [[disguise/food-vendor]] ([[start/slums]] start) serve him poisoned tea at the [[object/serve-tea-as-a-food-vendor|tea stand by the chawl]]; he walks there on every round."
+        unverified: "If he never drinks, the other sourced way is tea: as a [[disguise/food-vendor]] ([[start/slums]] start) serve him poisoned tea at the [[object/serve-tea-as-a-food-vendor|tea stand]] at the south corner of the [[area/chawl]]; he walks there on every round."
         sources: [ludo-mumbai-536, mumbai-iog-peacock-challenges, wiki-earl-grey, hitmaps-iog, mumbai-iog-forum-chawl]
