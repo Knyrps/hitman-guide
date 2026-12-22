@@ -1,14 +1,14 @@
 # Hokkaido escalations. Areas, objects, map items, starts, pickups and exits come from HITMAPS (the data of Situs Inversus, same
-# map). This file adds the escalation targets, the outfits the levels need and places without a HITMAPS node (no pin). Your own gear
+# map). This file adds the escalation targets, the outfits the levels need and descriptions of places the map does not name. Your own gear
 # is named by what it does (data/game/gear.yaml).
 # Target names from the Hitman wiki pages of the escalations, matched to the target ids in the contract files (Peacock folders
 # ASAGAO, KOSUMOSU and TUMBLEWEED; names from Peacock's static/EscalationCodenames.json). People who walk a round get no map pin.
 - { id: target/akira-nakamura, type: target, name: Akira Nakamura, wiki: Akira Nakamura, aliases: [Nakamura, Akira],
-    summary: "Every level of The Meiko Incarnation. The Hospital Director: starts by the foyer, talks to Yuki by the corridor to the cable car, walks to the garden bridge and the Sakura bar and back. Can be drawn into the restrooms by the foyer with thrown scissors (wiki; ludo.guide part 295). From level 2 he only becomes a target when you take the contents of the safe." }
+    summary: "Every level of The Meiko Incarnation. The Hospital Director: starts by the foyer, talks to Yuki by the corridor to the cable car, walks to the bridge in the garden and the bar of Sakura Sushi and back. Can be drawn into the restrooms by the foyer with thrown scissors (wiki; ludo.guide part 295). From level 2 he only becomes a target when you take the contents of the safe." }
 - { id: target/shoudai-kurosawa, type: target, name: Shoudai Kurosawa, wiki: The Meiko Incarnation,
     summary: "Levels 3 to 5 of The Meiko Incarnation. A morgue doctor, the Curator's research aid, working on a body with another doctor in the morgue. A switched-off fusebox in the stairwell to Stem Cell Controls draws the other doctor away (wiki; ludo.guide part 295)." }
 - { id: target/amos-dexter, type: target, name: Amos Dexter, wiki: Amos Dexter, aliases: [Dexter],
-    summary: "Every level of The Dexter Discordance. In the suite opposite yours; goes out on his balcony, to the cable car, back for a phone call, to the Sakura bar and through the kitchen back to his door. Sees through the Cowboy Suit. Follow him in through his door before it closes (wiki)." }
+    summary: "Every level of The Dexter Discordance. In the suite opposite yours; goes out on his balcony, to the cable car, back for a phone call, to the bar of Sakura Sushi and through the kitchen back to his door. Sees through the Cowboy Suit. Follow him in through his door before it closes (wiki)." }
 - { id: npc/trespassers, type: npc, name: Trespassers,
     summary: "Levels 2 and 3 of The Dexter Discordance: anyone who steps into your suite becomes a target and stays one, even after running out; all must die before you may leave (wiki; game data)." }
 
@@ -17,15 +17,15 @@
 - { id: disguise/hospital-director, type: disguise, name: Hospital Director, wiki: Hospital Director (outfit),
     summary: "Akira Nakamura's outfit. Every part of the facility except Amos Dexter's room and the ground floor of the hospital (ludo.guide part 336)." }
 - { id: disguise/ninja, type: disguise, name: Ninja, wiki: Ninja (outfit), summary: "Only from the mountain path start. One of the two outfits level 5 of The Meiko Incarnation accepts." }
-- { id: disguise/motorcyclist-outfit, summary: "On a dead body in the Mortuary Coolers (HITMAPS). The whole map is hostile in it. One of the two outfits level 5 of The Meiko Incarnation accepts (game data)." }
+- { id: disguise/motorcyclist-outfit, summary: "On a dead body in the refrigerator room of the morgue (HITMAPS). The whole map is hostile in it. One of the two outfits level 5 of The Meiko Incarnation accepts (game data)." }
 
-- { id: start/bar, type: start, name: Bar (Dexter Discordance start), summary: "The only start of The Dexter Discordance, at the bar of the restaurant, in the Cowboy Suit (game data: one entrance in the contract; ludo.guide part 296). HITMAPS has no node for it." }
-- { id: poi/foyer-restrooms, type: poi, name: Foyer restrooms, summary: "North of the foyer: two stalls with a closet each and a lone patient. Nakamura can be drawn in with thrown scissors (ludo.guide part 295)." }
-- { id: poi/staff-safe, type: poi, name: Safe in the staff quarters, summary: "In the Medical Staff Sleeping Quarters. Opened with the key of the sleeping guard in the guard room under the helipad, a lockpick, a crowbar or an explosion (wiki). Its bag of diamonds starts the 60-second countdown." }
-- { id: poi/mortuary-coolers, type: poi, name: Mortuary Coolers, summary: "The cold room of the morgue with the motorcyclist's body, next to the room where Kurosawa works (wiki)." }
-- { id: poi/incinerator-room, type: poi, name: Incinerator Room, summary: "Between the morgue and the Mortuary Coolers (ludo.guide part 288)." }
-- { id: poi/stem-cell-stairwell, type: poi, name: Stem Cell Controls stairwell, summary: "The stairwell from the morgue up to Stem Cell Controls, with a fusebox (ludo.guide parts 282, 295)." }
-- { id: poi/47s-bathroom, type: poi, name: Your bathroom, summary: "The bathroom of your suite. With its door and the suite's front door closed, nobody outside hears even the Striker (wiki)." }
+- { id: start/bar, type: start, name: Bar (Dexter Discordance start), summary: "The only start of The Dexter Discordance, at the bar of Sakura Sushi, in the Cowboy Suit (game data: one entrance in the contract; ludo.guide part 296). HITMAPS has no node for it." }
+- { id: poi/foyer-restrooms, type: poi, name: restrooms by the foyer, locations: [{ floor: 1, x: 71.31, y: -79.84 }], summary: "Not named on the map: the block on the west side of the Foyer, two stalls with a closet each and a lone patient. The pin is a HITMAPS hiding spot (closet) inside. Nakamura can be drawn in with thrown scissors (ludo.guide parts 295, 331)." }
+- { id: poi/staff-safe, type: poi, name: safe in the sleeping quarters, summary: "In the Medical Staff Sleeping Quarters. Opened with the key of the sleeping guard in the guard room under the helipad, a lockpick, a crowbar or an explosion (wiki). Its bag of diamonds starts the 60-second countdown." }
+- { id: poi/mortuary-coolers, type: poi, name: refrigerator room of the morgue, pin: object/refrigerator-no-2, summary: "Not named on the map: the long room where the map prints Morgue, with the refrigerators and the motorcyclist's body, next to the room where Kurosawa works (HITMAPS; wiki)." }
+- { id: poi/incinerator-room, type: poi, name: room with the incinerators, pin: object/incinerator, summary: "Not named on the map: between the morgue's two large rooms on the west side (HITMAPS incinerators; ludo.guide part 288)." }
+- { id: poi/stem-cell-stairwell, type: poi, name: stairs up to Stem Cell Controls, locations: [{ floor: 1, x: 79.5, y: -60.31 }, { floor: 2, x: 78.88, y: -61.06 }], summary: "Not named on the map: the stairs from the south-east side of the morgue up to Stem Cell Controls, with a fusebox (HITMAPS stairwell; ludo.guide parts 282, 295)." }
+- { id: poi/47s-bathroom, type: poi, name: your bathroom, locations: [{ floor: 0, x: 66.22, y: -85.44 }], summary: "The bathroom of your suite. With its door and the suite's front door closed, nobody outside hears even the Striker (wiki)." }
 
 - { id: item/shuriken, type: item, name: Shuriken, wiki: Shuriken, summary: "Three throwing stars, concealable. Allowed kills on levels 3 to 5 (game data); none lie on the map (wiki)." }
 - { id: item/disposable-scrambler, summary: "Opens one RFID door the outfit you wear does not open (ludo.guide part 281). One lies in a cabinet in the foyer's security room (HITMAPS); you also own it (Colorado mastery 10)." }

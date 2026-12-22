@@ -20,7 +20,7 @@ intro: >-
   Three escalation contracts on the map of Situs Inversus, 12,000 XP and one unlock, played after Situs Inversus at Hokkaido
   mastery 20. [[challenge/the-dexter-discordance]] first, because it unlocks the [[unlock/striker]]: three levels in the
   [[disguise/cowboy-suit]], [[target/amos-dexter]] and the [[npc/trespassers|trespassers]] in your suite. Then
-  [[challenge/the-meiko-incarnation]] (five levels, [[target/akira-nakamura]] and the safe in the staff quarters, later
+  [[challenge/the-meiko-incarnation]] (five levels, [[target/akira-nakamura]] and the [[poi/staff-safe]], later
   [[target/shoudai-kurosawa]] and [[disguise/ninja|ninja]] rules; its level 5 also pays the Situs Inversus challenge Cottonmouth). Last [[challenge/the-yuuma-tenacity]] (five levels from the
   [[start/undercover-in-the-operating-theater|operating theater]]: [[target/nails]], later [[target/nicholas-laurent]] in the
   [[disguise/helicopter-pilot]] outfit, both shot on level 5). Each completed escalation is one step on the
@@ -29,6 +29,8 @@ rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
   - "Every level ends at an exit. You choose start and gear again on every level; at mastery 20 every start, pickup and loadout slot of this map is open ([[challenge/the-dexter-discordance]] has only its own start at the bar)."
+  - "The map prints [[area/security-room]] twice on level 1: one on the east side of the [[area/foyer]], one at the south-east end of the [[area/morgue]]. Each step says which one it means."
+  - "Levels are the map's floors: 0 the staff floor and the suites, 1 the [[area/foyer|foyer]], the [[area/garden|garden]] and the [[area/morgue|morgue]], 2 and 3 the lower and the top floor of [[area/gama-hospital|GAMA Hospital]] (its label stands on both). North is the top of the map; the compass in the game points its north to the north-east (ludo.guide part 268)."
 blocks: true
 runs:
   - id: run-1
@@ -140,10 +142,11 @@ runs:
     legs:
       - id: l1
         at: exit/cable-car
-        do: "Level 1: Nakamura in the foyer restrooms"
+        do: "Level 1: Nakamura in the restrooms by the foyer"
         text: "Rules of level 1: eliminate [[target/akira-nakamura]], any way. Take the [[item/scissors]] from your bathroom and go to the [[poi/foyer-restrooms]]. Close the door, kill the man inside and put him in a closet. Throw the scissors at the wall by the bonsai to draw [[target/akira-nakamura|Nakamura]] in, kill him in the empty stall and hide him. Out by the [[exit/cable-car]]."
         sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko]
       - id: l2-ko
+        at: poi/foyer-restrooms
         do: "Level 2: Nakamura knocked out, charge on him"
         text: "Rules of level 2: as level 1, plus the safe; he must die within 60 seconds of you taking its contents. As on level 1, but knock [[target/akira-nakamura|Nakamura]] out and leave him on the floor of the empty stall, not in the closet. Take his outfit and put your [[gear/breaching-charge]] on him."
         note: "The man in the restrooms may die here; only [[target/akira-nakamura]] has to stay alive until the diamonds."
@@ -154,12 +157,14 @@ runs:
         text: "Take the lockpick from the [[pickup/staff-wardrobe]] stash, go into the [[area/medical-staff-sleeping-quarters]] (its door opens for the Director's outfit), pick the [[poi/staff-safe]] and take the bag of diamonds. Set off the charge at once: [[target/akira-nakamura]] dies. Out by the [[exit/helicopter]]."
         sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko, hokkaido-esc-peacock, hokkaido-hitmaps]
       - id: l3-ko
+        at: poi/foyer-restrooms
         do: "Level 3: the restrooms, knock-outs only"
         text: "Rules of level 3: as level 2, plus [[target/shoudai-kurosawa]], and every kill only by katana, shuriken or accident. In the [[poi/foyer-restrooms]] knock out the man inside and put him in a closet; knock out [[target/akira-nakamura|Nakamura]] and leave him on the stall floor; take his outfit."
         sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko, hokkaido-esc-peacock]
       - id: l3-kurosawa
+        at: "poi/stem-cell-stairwell#0"
         do: "Level 3: Kurosawa by shuriken"
-        text: "Go to the [[area/morgue|morgue]] and switch off the fusebox in the [[poi/stem-cell-stairwell]]: Kurosawa's colleague comes to look; knock him out. Kill [[target/shoudai-kurosawa|Kurosawa]] with a [[item/shuriken]]."
+        text: "Go to the [[area/morgue|morgue]] and switch off the fusebox on the [[poi/stem-cell-stairwell]]: Kurosawa's colleague comes to look; knock him out. Kill [[target/shoudai-kurosawa|Kurosawa]] with a [[item/shuriken]]."
         sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko]
       - id: l3-safe
         do: "Level 3: the safe, Nakamura by shuriken within 60 seconds"
@@ -169,9 +174,10 @@ runs:
         sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko, hokkaido-esc-peacock]
       - id: l4
         do: "Level 4: level 3 with two more guards"
-        text: "Rules of level 4: as level 3, plus two guards. Play level 3, plus: knock out the guard who now patrols the [[area/morgue|morgue]] when he stops in the [[poi/incinerator-room|Incinerator Room]], before the fusebox, and hide him; knock out the guard in front of the door of the [[area/medical-staff-sleeping-quarters]] before you open the safe. Knock out, never kill."
+        text: "Rules of level 4: as level 3, plus two guards. Play level 3, plus: knock out the guard who now patrols the [[area/morgue|morgue]] when he stops in the [[poi/incinerator-room]], before the fusebox, and hide him; knock out the guard in front of the door of the [[area/medical-staff-sleeping-quarters]] before you open the safe. Knock out, never kill."
         sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko]
       - id: l5-ko
+        at: poi/foyer-restrooms
         do: "Level 5: Nakamura out, his outfit, the safe key"
         text: "Rules of level 5: as level 4; both targets die in the motorcyclist's or [[disguise/ninja|ninja]] outfit. As before: the restroom man and [[target/akira-nakamura|Nakamura]] knocked out, he on the stall floor, his outfit on you. Knock out the sleeping guard in the [[area/guard-room]] under the [[area/helipad|helipad]] and take the safe key."
         sources: [hokkaido-esc-wiki-meiko, hokkaido-esc-ludo-295, hokkaido-esc-peacock]
@@ -188,8 +194,9 @@ runs:
         unverified: "The wiki gives no distance. The same holds for anyone else the blast kills: leave the restrooms empty and the closet man out of its reach. If the level fails on the blast, restart it and put the charge further off."
         sources: [hokkaido-esc-wiki-meiko, hokkaido-esc-ludo-295, hokkaido-hitmaps]
       - id: l5-colleague
+        at: "poi/stem-cell-stairwell#0"
         do: "Level 5: Kurosawa's colleague drawn off"
-        text: "Back to the [[area/morgue|morgue]] in the Director's outfit. Switch off the fusebox in the [[poi/stem-cell-stairwell]] when nobody looks; knock out Kurosawa's colleague when he comes to look, and hide him."
+        text: "Back to the [[area/morgue|morgue]] in the Director's outfit. Switch off the fusebox on the [[poi/stem-cell-stairwell]] when nobody looks; knock out Kurosawa's colleague when he comes to look, and hide him."
         sources: [hokkaido-esc-ludo-295, hokkaido-esc-wiki-meiko]
       - id: l5-kurosawa
         at: pickup/morgue-storage
@@ -204,7 +211,7 @@ runs:
         warn: [hostile-area, timed]
         text: "Still in the motorcyclist's outfit, south into the [[area/medical-staff-sleeping-quarters]]; open its door with the scrambler. Open the [[poi/staff-safe]] with the key, take the diamonds and set off the charge at once: [[target/akira-nakamura]] dies in the flask's blast, an accident, while you wear the motorcyclist's outfit."
         note: "HITMAPS: that door opens only for hospital and security outfits, not this one. The wiki also names an open window you reach by the pipe in the corner of the [[area/garden]]."
-        unverified: "That the scrambler opens this door is read from the written guides, which use it on other RFID doors of this map (ludo.guide parts 281, 289). If it does not: restart the level, take the diamonds in the Director's outfit first, then within 60 seconds run to the coolers, change, kill Kurosawa and set off the charge."
+        unverified: "That the scrambler opens this door is read from the written guides, which use it on other RFID doors of this map (ludo.guide parts 281, 289). If it does not: restart the level, take the diamonds in the Director's outfit first, then within 60 seconds run to the [[poi/mortuary-coolers]], change, kill Kurosawa and set off the charge."
         sources: [hokkaido-esc-wiki-meiko, hokkaido-esc-peacock, hokkaido-hitmaps, hokkaido-ludo-281, hokkaido-ludo-289]
       - id: l5-exit
         at: exit/helicopter

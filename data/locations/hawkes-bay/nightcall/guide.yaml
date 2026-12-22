@@ -25,7 +25,7 @@
 #   (Run 2), 5 the Office start (Runs 3 to 5).
 # - The house is empty at the start: Alma, Orson and every guard arrive in a cutscene when the Password Dongle is used on the
 #   computer in Alma's office (wiki; HITMAPS). Everything inside the house is collected before that.
-# - Alma's evening (wiki, Gamepressure, ludo.guide part 356): phone call in the living area, tea, a change of clothes in the
+# - Alma's evening (wiki, Gamepressure, ludo.guide part 356): phone call in the big open room, tea, a change of clothes in the
 #   walk-in closet, teeth in the upstairs bathroom while Orson showers, the TV news in the bedroom, a smoke on the balcony,
 #   Orson's whisky, bed. On an alarm she is escorted to the panic room.
 # - Kill challenges of the one target are branches off fixed saves: Run 4 off TEA (before anything is poisoned), VOMIT and
@@ -35,11 +35,11 @@
 #   Case) is earned by Run 2's published route, which already meets its conditions.
 # - Left out: nothing of this mission. Not in this unit: the Elusive Targets The Politician and The Host (time-limited), the Host
 #   Assignment (paid Host Pack), and an escalation that exists only on the Peacock server.
-# - Validation 2026-12-21 (HITMAPS pins and notes read against the floor plan): the door Storage Room -> kitchen opens only when
-#   Alma is home; the stair inside the panic room ends at a hidden door "opened by nearby button" into the garage, and the
-#   garage has open doorways to the Storage Room and to the living area; the west stairs run from the Storage Room past the
-#   upper floor's west walkway to the roof; the Storage Room's outside door needs House Keys (picked) and has a camera right
-#   outside it. Runs 1 and 2 enter the Storage Room by that outside door, Runs 4 and 5 by the panic room stair and the garage,
+# - Validation 2026-12-21 (HITMAPS pins and notes read against the floor plan): the door at the foot of the west stairs, inside the
+#   room with the food shelves, opens only when Alma is home (corrected 2026-12-22: node f0 140.56,-142.22); the stair inside the panic room ends at a hidden door "opened by nearby button" into the garage, and the
+#   garage has open doorways to that room and to the big open room; the west stairs run from that room past the
+#   upper floor's west walkway to the roof; that room's outside door needs House Keys (picked) and has a camera right
+#   outside it. Runs 1 and 2 enter by that outside door, Runs 4 and 5 by the panic room stair and the garage,
 #   Run 3 leaves by the same stair, the garage and the outside door (camera shot first). Hiding spots: walk-in closet,
 #   bathroom closet, bedroom closet and garage closet are HITMAPS hiding spots placed by reading the floor plan.
 intro: >-
@@ -60,7 +60,8 @@ rules:
   - "In the [[disguise/tactical-wetsuit]] the whole map is hostile and every guard is an enforcer (ludo.guide part 356): once the guards are there, keep out of sight."
   - "Cameras on Professional: three outside the house, recorded in the [[area/panic-room]] (ludo.guide part 356). The rated runs destroy the recorder before the computer."
   - "You own no wrench, crowbar or screwdriver; no run needs one."
-  - "Before [[target/alma-reynard|Alma]] is home the door between the [[poi/storage-room]] and the [[poi/kitchen]] is locked (HITMAPS). Reach the [[poi/storage-room]] through the [[area/garage]] or by its outside door (a house-key door: pick it with a lockpick), as each run says."
+  - "The [[poi/storage-room]] is not named on the map: it lies on the ground floor south-west of the [[area/garage]]. Reach it through the [[area/garage]] or by its outside door (a house-key door: pick it with a lockpick), as each run says. The door inside it at the foot of the west stairs stays locked until [[target/alma-reynard|Alma]] is home (HITMAPS)."
+  - "The map names only six places: [[area/almas-bedroom]], [[area/almas-office]], the [[area/panic-room]], the [[area/garage]], the [[area/roof]] and the [[area/boat-house]]. Every other room is described in plain words. North is the top of the map; the compass in the game points its north to the east (ludo.guide part 354)."
 blocks: true
 runs:
   - id: run-1
@@ -113,12 +114,12 @@ runs:
         sources: [hawkes-bay-ludo-357, hawkes-bay-ludo-355, hawkes-bay-wiki-under-the-mat, hawkes-bay-hitmaps]
       - id: ground
         at: item/expired-can-of-spaghetti-sauce
-        do: A can from the Storage Room, the garage, the blinds
+        do: A can from the food shelves, the garage, the blinds
         towards: [discover-hawkes-bay]
-        marks: [area/garage, "object/window-blinds#2", "object/window-blinds#3", "object/window-blinds#4"]
+        marks: ["poi/storage-room", area/garage, "object/window-blinds#2", "object/window-blinds#3", "object/window-blinds#4"]
         text: "Round the west side of the house to the outside door of the [[poi/storage-room]]; pick it with your [[gear/lockpick]] and take one [[item/expired-can-of-spaghetti-sauce]] from the shelves. Walk on through the [[area/garage]] into the house and close the ground-floor [[object/window-blinds]] with their wall panels."
-        note: "The written route takes the can before the computer but does not say by which door (ludo.guide part 357); HITMAPS keeps the door from the [[poi/kitchen]] locked until Alma is home. A camera hangs outside this door: it records you, but its recorder is destroyed in the [[area/panic-room]] before the computer, which removes the footage."
-        unverified: "HITMAPS draws open doorways from the [[poi/storage-room]] into the [[area/garage]] and from the [[area/garage]] into the living area, but no source walks them before Alma is home. If the way is shut, go back out and in by the pool entrance door with the [[item/pool-entrance-key]]."
+        note: "The written route takes the can before the computer but does not say by which door (ludo.guide part 357), so this guide uses the outside door. A camera hangs outside it: it records you, but its recorder is destroyed in the [[area/panic-room]] before the computer, which removes the footage."
+        unverified: "HITMAPS draws open doorways from the [[poi/storage-room]] into the [[area/garage]] and from the [[area/garage]] into the big open room, but no source walks them before Alma is home. If the way is shut, go back out and in by the pool entrance door with the [[item/pool-entrance-key]]."
         sources: [hawkes-bay-ludo-357, hawkes-bay-ludo-354, hawkes-bay-hitmaps]
       - id: upstairs
         at: "item/squeaky-toy#1"
@@ -129,11 +130,11 @@ runs:
         text: "Upstairs: close the blinds there too, pick up the [[item/squeaky-toy]] on the floor south of the bed in [[area/almas-bedroom]] and walk through [[area/almas-office]]."
         sources: [hawkes-bay-ludo-357, hawkes-bay-ludo-355, hawkes-bay-wiki-dont-tread, hawkes-bay-hitmaps]
       - id: roof
-        at: area/roof
+        at: "object/stairwell#0"
         do: Up to the roof and back
         towards: [discover-hawkes-bay]
         text: "Take the stairs at the west end of the upper floor up to the [[area/roof]], step out once and come back down."
-        unverified: "The written route only says it explores every floor (ludo.guide part 357). HITMAPS shows these stairs on the upper floor's west walkway, running from the [[poi/storage-room]] up to the [[area/roof]], and house-key doors between the walkway and the rooms. If a door is locked, pick it with your [[gear/lockpick]], or climb the same stairs from the [[poi/storage-room]]."
+        unverified: "The written route only says it explores every floor (ludo.guide part 357). HITMAPS shows these stairs on the upper floor's west walkway, running up to the [[area/roof]], and house-key doors between the walkway and the rooms. If a door is locked, pick it with your [[gear/lockpick]]."
         sources: [hawkes-bay-ludo-357, hawkes-bay-wiki-discover, hawkes-bay-hitmaps]
       - id: panic
         at: object/destroy-evidence
@@ -169,7 +170,8 @@ runs:
         note: "The written route says only 'hide both bodies' (ludo.guide part 357); the closet in the upstairs bathroom holds a body (ludo.guide part 360)."
         sources: [hawkes-bay-ludo-357, hawkes-bay-ludo-360, hawkes-bay-peacock]
       - id: terrace
-        do: The terrace guard knocked out
+        at: poi/terrace
+        do: The balcony guard knocked out
         quicksave: true
         warn: [unseen]
         text: "From [[area/almas-bedroom]] out onto the [[poi/terrace]]: knock out the guard there from behind, drag him back in and hide him in the [[poi/bedroom-closet]]. Then go down to the pool entrance."
@@ -191,11 +193,11 @@ runs:
         note: "Game data: anyone knocked out by the aquarium counts. The written route lists it without naming the challenge (ludo.guide part 357)."
         sources: [hawkes-bay-ludo-357, hawkes-bay-wiki-waterbender, hawkes-bay-peacock]
       - id: garage
-        at: area/garage
+        at: poi/garage-closet
         do: The garage guard into the closet
         quicksave: true
         warn: [unseen]
-        text: "Into the [[area/garage]]: knock out the guard standing outside its open door from behind and dump him in the [[poi/garage-closet]] inside."
+        text: "Into the [[area/garage]]: knock out the guard standing outside its open door from behind and dump him in the [[poi/garage-closet]]."
         sources: [hawkes-bay-ludo-357]
       - id: canisters
         aim: object/fuel-canisters
@@ -230,7 +232,7 @@ runs:
       alive:
         - { who: "Everyone but [[target/alma-reynard|Alma]]: knock out, never kill" }
         - { who: "[[target/alma-reynard|Alma]], until the shot through the skylight", until: shot }
-    goal: "The published route from the [[start/beach]]: the rifle from the [[pickup/beach-shack]], a can, the [[area/panic-room]] (pistols, dongle, recorder) before anyone is home; then the terrace guard and [[npc/orson-mills]] knocked out, the two roof guards put to sleep, and [[target/alma-reynard|Alma]] shot in her bed through the [[poi/bedroom-skylight]]. Out by the boat in your suit."
+    goal: "The published route from the [[start/beach]]: the rifle from the [[pickup/beach-shack]], a can, the [[area/panic-room]] (pistols, dongle, recorder) before anyone is home; then the balcony guard and [[npc/orson-mills]] knocked out, the two roof guards put to sleep, and [[target/alma-reynard|Alma]] shot in her bed through the [[poi/bedroom-skylight]]. Out by the boat in your suit."
     rules:
       - "[[challenge/sniper-assassin]]: kill only [[target/alma-reynard|Alma]] and only with a sniper rifle; nobody may see you; no recording at the end. Knock-outs are allowed (game data)."
       - "[[challenge/back-to-basics]] adds the suit-only rules: start in your suit and never change, and no murdered body may be found (game data). The written route is exactly that: a [[challenge/silent-assassin-suit-only]] route with the rifle (ludo.guide part 360)."
@@ -251,11 +253,12 @@ runs:
         text: "From the [[start/beach]] run to the [[pickup/beach-shack]]. Take the rifle out of its briefcase and leave the briefcase there. Nobody is on the map yet."
         sources: [hawkes-bay-ludo-360]
       - id: house
+        marks: ["poi/storage-room"]
         at: item/expired-can-of-spaghetti-sauce
-        do: Into the house, a can from the Storage Room
+        do: Into the house, a can from the food shelves
         text: "Round the west side of the house to the outside door of the [[poi/storage-room]], pick it with your [[gear/lockpick]] and take one [[item/expired-can-of-spaghetti-sauce]] from the shelves. Go on through the [[area/garage]] into the house."
-        note: "The written route says 'enter the house through the front door and go into the Storage Room' (ludo.guide part 360); HITMAPS keeps the door from the [[poi/kitchen]] locked until Alma is home, so this guide uses the Storage Room's own outside door. The camera outside it is wiped with its recorder in the next step."
-        unverified: "No source names the door. HITMAPS draws open doorways from the [[poi/storage-room]] through the [[area/garage]] into the living area; if one is shut, go back out and look for another way in, picking a house-key door with your [[gear/lockpick]]."
+        note: "The written route enters the house by the front door and goes to this room from inside (ludo.guide part 360); this guide uses the room's own outside door. The camera outside it is wiped with its recorder in the next step."
+        unverified: "No source names the door. HITMAPS draws open doorways from the [[poi/storage-room]] through the [[area/garage]] into the big open room; if one is shut, go back out and look for another way in, picking a house-key door with your [[gear/lockpick]]."
         sources: [hawkes-bay-ludo-360, hawkes-bay-ludo-354, hawkes-bay-hitmaps]
       - id: panic
         at: object/destroy-evidence
@@ -270,7 +273,8 @@ runs:
         text: "Use the [[item/password-dongle]] on the [[object/search-computer|computer]]. After the cutscene go straight to the [[poi/walk-in-closet]] and hide in it."
         sources: [hawkes-bay-ludo-360, hawkes-bay-wiki-alma, hawkes-bay-hitmaps]
       - id: terrace
-        do: Terrace guard knocked out, into the closet
+        at: poi/terrace
+        do: Balcony guard knocked out, into the closet
         quicksave: true
         warn: [unseen]
         text: "Wait until [[target/alma-reynard|Alma]] and [[npc/orson-mills]] have gone into the bathroom. Leave the closet, go through [[area/almas-bedroom]] onto the [[poi/terrace]], knock out the guard there from behind and dump him in the [[poi/walk-in-closet]]."
@@ -281,7 +285,7 @@ runs:
         text: "When [[target/alma-reynard|Alma]] leaves the bathroom, run up behind [[npc/orson-mills]], knock him out with the can and hide him in the [[poi/bathroom-closet]]. Knock out, never kill: he is no target."
         sources: [hawkes-bay-ludo-360]
       - id: roof-bait
-        at: area/roof
+        at: object/panic-room-ventilation
         do: Up to the roof, the pistol as bait
         quicksave: true
         warn: [unseen]
@@ -289,7 +293,7 @@ runs:
         note: "The guard who finds the pistol carries it down to the weapon box in the [[area/garage]] (ludo.guide part 360)."
         sources: [hawkes-bay-ludo-360]
       - id: roof-darts
-        at: area/roof
+        at: object/panic-room-ventilation
         do: Both roof guards put to sleep
         warn: [unseen]
         text: "While the first guard walks off with the pistol, dart the other from behind with the [[item/hx-7-tactical-bartoli-12g-bartoli-75s-kalmer-1-tranquilizer-hackl-9s-covert|Kalmer 1 tranquilizer]], take his weapon and drag him to the air conditioning unit north-east of the [[poi/bedroom-skylight]]. Back at the ventilation unit, dart the first one from behind when he returns."
@@ -305,11 +309,11 @@ runs:
         unverified: "How long after the [[object/search-computer|computer]] she goes to bed is not given (tea, closet, teeth, TV, a smoke on the balcony, then bed: wiki). The game data of [[challenge/mr-sandman]] only checks that you shoot her from the skylight's spot, not that she sleeps; wait for bed all the same, as the wiki says. If the shot misses or someone sees you, load the quick save."
         sources: [hawkes-bay-ludo-360, hawkes-bay-wiki-alma, hawkes-bay-wiki-mr-sandman, hawkes-bay-peacock]
       - id: garage
-        at: area/garage
+        at: poi/garage-closet
         do: Down to the garage, its guard into the closet
         warn: [unseen, illegal-item]
         text: "Sneak down the stairs at the west end of the [[area/roof]], all the way to the ground floor, into the [[poi/storage-room]] and on into the [[area/garage]]. Knock out the guard standing there and dump him in the [[poi/garage-closet]]."
-        note: "HITMAPS: the west stairs run from the [[area/roof]] past the upper floor down into the [[poi/storage-room]]; the written route sneaks 'down to the Storage Room' and then into the [[area/garage]] (ludo.guide part 360)."
+        note: "HITMAPS: the west stairs run from the [[area/roof]] past the upper floor down into the [[poi/storage-room]]; the written route sneaks down the same way and then into the [[area/garage]] (ludo.guide part 360)."
         sources: [hawkes-bay-ludo-360, hawkes-bay-hitmaps]
       - id: canisters
         aim: object/fuel-canisters
@@ -342,7 +346,7 @@ runs:
       kills: { is: forbidden, say: "Only [[target/alma-reynard|Alma]], and only with the [[gear/fiber-wire]]" }
       seen: { is: forbidden }
       bodies: { is: forbidden, say: "Put [[target/alma-reynard|Alma]] in the [[poi/bathroom-closet]] the moment she is dead" }
-      cameras: { is: forbidden, say: "Destroy the [[object/destroy-evidence|camera recorder]] in the [[area/panic-room]] in the first step, and shoot the camera at the [[poi/storage-room]]'s outside door before you step out" }
+      cameras: { is: forbidden, say: "Destroy the [[object/destroy-evidence|camera recorder]] in the [[area/panic-room]] in the first step, and shoot the camera at the outside door of the [[poi/storage-room]] before you step out" }
       clothes: { is: forbidden }
       weapon: "the [[gear/fiber-wire]] for [[target/alma-reynard|Alma]]; coins and your pistol only for objects, never at a person"
       exit: "[[exit/boat]]"
@@ -354,7 +358,7 @@ runs:
       - "Game data: start in your suit and never change; every target killed by a fiber wire; no other kill; no knock-out of anyone at all (any 'pacify' event fails it); nobody may spot you; no murdered body may be seen; no camera recording left at the end. It is checked in one playthrough and pays at the end screen."
       - "It counts once in the whole game, on any of 21 main missions. Nightcall is the easy one: a single target and an empty house at the start; players who did the challenge call it the 'cheese' mission (Hitman Forum t/26316)."
       - "Distractions that knock nobody out are allowed: coins, a dropped item, a shot at an object. Throw nothing at a person, and use no tranquilizer, sedative, can or blunt item on anyone."
-      - "Camera check: the recorder of the three outside cameras is in the [[area/panic-room]] and is destroyed in the first step, before anyone is home (ludo.guide part 356). The way out passes one of the cameras, right outside the [[poi/storage-room]]'s outside door (HITMAPS): it is shot before you step out, because the challenge fails on any recording after the recorder is gone (game data)."
+      - "Camera check: the recorder of the three outside cameras is in the [[area/panic-room]] and is destroyed in the first step, before anyone is home (ludo.guide part 356). The way out passes one of the cameras, right outside the outside door of the [[poi/storage-room]] (HITMAPS): it is shot before you step out, because the challenge fails on any recording after the recorder is gone (game data)."
     loadout:
       start: start/office
       suit: "Mission default: [[disguise/tactical-wetsuit]] (any suit counts)"
@@ -363,7 +367,7 @@ runs:
       smuggle: null
       notes:
         - "The wire is the challenge's weapon. The lockpick for the way out lies in the [[area/panic-room]] on Professional (HITMAPS; Gameranx), on the route, so the second slot holds coins to turn a guard's head."
-        - "The silenced pistol shoots the camera at the [[poi/storage-room]]'s outside door and the truck's [[object/fuel-canisters]] on the way out (Gameranx). No tranquilizer: a dart is a knock-out and fails the challenge."
+        - "The silenced pistol shoots the camera at the outside door of the [[poi/storage-room]] and the truck's [[object/fuel-canisters]] on the way out (Gameranx). No tranquilizer: a dart is a knock-out and fails the challenge."
     legs:
       - id: panic
         at: object/destroy-evidence
@@ -389,6 +393,7 @@ runs:
         note: "Gamepressure: the two guards check each upstairs room only once after the arrival. ludo.guide part 358: a guard's round passes the walk-in closet and stops in the bathroom; wait until he has gone."
         sources: [hawkes-bay-ludo-356, hawkes-bay-ludo-357, hawkes-bay-ludo-358, hawkes-bay-gamepressure-alma]
       - id: wire
+        at: poi/bathroom-closet
         do: Strangle Alma at the sink, into the closet
         quicksave: true
         earns: [piano-man, a-clean-kill]
@@ -399,19 +404,21 @@ runs:
         unverified: "No source says in so many words that [[npc/orson-mills]] in the shower cannot see the kill or the drag; the steamed-up glass and [[challenge/a-clean-kill]] suggest he cannot. If he reacts or the rating shows you spotted, load the quick save. [[challenge/piano-man]] and [[challenge/a-clean-kill]] stay earned either way."
         sources: [hawkes-bay-forum-tie, hawkes-bay-shacknews-feats, hawkes-bay-ludo-360, hawkes-bay-gamepressure-alma, hawkes-bay-wiki-clean-kill, peacock-classics-tie]
       - id: down
+        at: "object/stairwell#3"
         do: Down the panic room stair, through the garage
         quicksave: "With Alma in the closet."
         warn: [unseen, trespassing]
         text: "Leave the bathroom before [[npc/orson-mills]] is out of the shower. Through [[area/almas-office]] into the [[area/panic-room]] and down the stair inside it; at its foot press the button that opens the hidden door into the [[area/garage]]. Keep to the west wall of the [[area/garage]] and go through into the [[poi/storage-room]]."
-        note: "Gameranx (2018) goes down through the [[area/panic-room]] and 'the cupboard / maintenance hallway' after Alma is home. HITMAPS shows the stair from the [[area/panic-room]] to the ground floor, a hidden door at its foot 'opened by nearby button' into the [[area/garage]], and an open doorway from the [[area/garage]] into the [[poi/storage-room]]."
+        note: "Gameranx (2018) goes down through the [[area/panic-room]] after Alma is home. HITMAPS shows the stair from the [[area/panic-room]] to the ground floor, a hidden door at its foot 'opened by nearby button' into the [[area/garage]], and an open doorway from the [[area/garage]] into the [[poi/storage-room]]."
         unverified: "No source walks this after the arrival with the wire. A guard stands by the [[area/garage]]'s open door at the far side (ludo.guide part 357): if he faces you, throw a [[item/coin]] away from you and pass while he looks, never touching him. If anyone sees you, load the quick save."
         sources: [hawkes-bay-gameranx-saso, hawkes-bay-hitmaps, hawkes-bay-ludo-357, hawkes-bay-ludo-360]
       - id: grass
+        at: poi/storage-room
         aim: "object/camera#0"
-        do: The Storage Room's outside door, its camera, the tall grass
-        quicksave: "Inside the Storage Room, before you open its outside door."
+        do: The outside door by the food shelves, its camera, the tall grass
+        quicksave: "Before you open the outside door."
         warn: [unseen]
-        text: "Pick the [[poi/storage-room]]'s outside door with the [[item/lockpick]]. From the doorway shoot the [[object/camera]] on the wall just outside it with your [[gear/silenced-pistol]], then slip out into the tall grass and work your way to the patch north of the boat. A guard in your way: throw a [[item/coin]] to turn him, never at him."
+        text: "Pick the outside door of the [[poi/storage-room]] with the [[item/lockpick]]. From the doorway shoot the [[object/camera]] on the wall just outside it with your [[gear/silenced-pistol]], then slip out into the tall grass and work your way to the patch north of the boat. A guard in your way: throw a [[item/coin]] to turn him, never at him."
         note: "Gameranx left by this door with the lockpick ('then stick to the tall grass') and kept [[challenge/silent-assassin-suit-only]], which has the same recording rule. HITMAPS: the door needs House Keys, and a camera hangs right beside it. A shot at an object is allowed (game data)."
         unverified: "Whether a camera still records after its recorder is destroyed is confirmed only on Whittleton Creek, and whether this one sees the doorway is not known. If the game shows that you were caught on camera, load the quick save and shoot it from further back inside the room before you show yourself in the doorway."
         sources: [hawkes-bay-gameranx-saso, hawkes-bay-hitmaps, peacock-classics-tie]
@@ -439,7 +446,7 @@ runs:
     status:
       kills: { is: allowed }
       seen: { is: allowed, say: "Avoid it until each branch's kill: an alarm sends [[target/alma-reynard|Alma]] to the [[area/panic-room]]" }
-      bodies: "In the whisky branch hide the terrace guard in the [[poi/walk-in-closet]] and the roof guards by the ducts; nothing else needs hiding."
+      bodies: "In the whisky branch hide the balcony guard in the [[poi/walk-in-closet]] and the roof guards by the ducts; nothing else needs hiding."
       cameras: { is: allowed }
       clothes: { is: allowed }
       weapon: { is: allowed }
@@ -448,10 +455,10 @@ runs:
         - { who: "[[target/alma-reynard|Alma]], until each branch's kill", until: tea-lethal }
         - { who: "[[npc/orson-mills]], until his whisky (last branch)", until: statesman }
     saves:
-      - { id: s4-tea, name: TEA, captures: "In the [[poi/kitchen]] before anyone is home: the [[item/password-dongle]], the [[item/lockpick]], the [[item/lethal-poison-pill-jar]], both [[item/emetic-rat-poison|Emetic Rat Poisons]] and the [[item/scissors]] in your pockets, your own lethal poison and proximity explosive unused, the blinds closed, nothing poisoned yet." }
+      - { id: s4-tea, name: TEA, captures: "At the [[poi/kitchen]] before anyone is home: the [[item/password-dongle]], the [[item/lockpick]], the [[item/lethal-poison-pill-jar]], both [[item/emetic-rat-poison|Emetic Rat Poisons]] and the [[item/scissors]] in your pockets, your own lethal poison and proximity explosive unused, the blinds closed, nothing poisoned yet." }
       - { id: s4-vomit, name: VOMIT, captures: "In the [[poi/study]], emetic poison in the [[object/honey]] and the [[object/sugar]], [[target/alma-reynard|Alma]] about to drink her tea; the scissors in your pocket." }
       - { id: s4-panic, name: PANIC, captures: "On the [[area/roof]] in a guard's outfit, the roof guards dead and hidden, [[npc/orson-mills]] dead of his whisky, [[target/alma-reynard|Alma]] in the [[area/panic-room]]; your own lethal poison unused." }
-    goal: "From the [[start/office]]: everything for the tea collected before anyone is home, one save in the [[poi/kitchen]]. Lethal tea for [[challenge/sugar-honey-honey]]. Emetic tea and a save before she drinks: drowned at the toilet for [[challenge/hold-my-hair]] and [[challenge/versatile-assassin]], then the [[item/scissors]]. Emetic tea with a mine at the toilet for [[challenge/contained-explosion]]. Last, [[npc/orson-mills]]'s whisky: [[target/alma-reynard|Alma]] flees to the [[area/panic-room]] and dies from the roof, by a shot and by the vent."
+    goal: "From the [[start/office]]: everything for the tea collected before anyone is home, one save at the [[poi/kitchen]]. Lethal tea for [[challenge/sugar-honey-honey]]. Emetic tea and a save before she drinks: drowned at the toilet for [[challenge/hold-my-hair]] and [[challenge/versatile-assassin]], then the [[item/scissors]]. Emetic tea with a mine at the toilet for [[challenge/contained-explosion]]. Last, [[npc/orson-mills]]'s whisky: [[target/alma-reynard|Alma]] flees to the [[area/panic-room]] and dies from the roof, by a shot and by the vent."
     rules:
       - "No rating. Each branch ends when its challenge has popped: load the next save as the step says. No branch needs an exit."
       - "[[challenge/sugar-honey-honey]]: [[target/alma-reynard|Alma]] must die from the tea itself (game data: the tea set piece). She takes honey or sugar at random, so both get the same poison (ludo.guide part 359)."
@@ -474,16 +481,16 @@ runs:
         sources: [hawkes-bay-ludo-359, hawkes-bay-ludo-355, hawkes-bay-hitmaps]
       - id: storage
         at: "item/emetic-rat-poison#0"
-        do: Down the panic room stair, rat poison from the Storage Room
+        do: Down the panic room stair, rat poison from the food shelves
         text: "Take the stair inside the [[area/panic-room]] down; at its foot press the button that opens the hidden door into the [[area/garage]]. Go west into the [[poi/storage-room]] and take the [[item/emetic-rat-poison]] from its shelves."
-        note: "HITMAPS: the door between the [[poi/storage-room]] and the [[poi/kitchen]] stays locked until Alma is home, so this guide comes in from the [[area/garage]] side. The written route only says 'find two Emetic Rat Poisons' (ludo.guide part 359)."
-        unverified: "HITMAPS shows the stair, the hidden door 'opened by nearby button' and open doorways from the [[area/garage]] to the [[poi/storage-room]] and to the living area, but no source walks this before Alma is home. If a way is shut, use the main stairs and the living area, or pick the [[poi/storage-room]]'s outside door with the [[item/lockpick]] from outside."
+        note: "This guide comes in from the [[area/garage]] side. The written route only says 'find two Emetic Rat Poisons' (ludo.guide part 359)."
+        unverified: "HITMAPS shows the stair, the hidden door 'opened by nearby button' and open doorways from the [[area/garage]] to the [[poi/storage-room]] and to the big open room, but no source walks this before Alma is home. If a way is shut, use the main stairs and the big open room, or pick the outside door of the [[poi/storage-room]] with the [[item/lockpick]] from outside."
         sources: [hawkes-bay-ludo-354, hawkes-bay-ludo-359, hawkes-bay-hitmaps]
       - id: lower
         at: item/scissors
-        do: Scissors and rat poison from the Lower Bathroom
+        do: Scissors and rat poison from the ground-floor bathroom
         marks: ["item/emetic-rat-poison#1"]
-        text: "Back through the [[area/garage]] into the living area and on to the [[poi/lower-bathroom]]: the [[item/scissors]] from the shelf in its south-west corner and the [[item/emetic-rat-poison]] from the shelf above the washing machines."
+        text: "Back through the [[area/garage]] into the big open room and on to the [[poi/lower-bathroom]]: the [[item/scissors]] from the shelf in its south-west corner and the [[item/emetic-rat-poison]] from the shelf above the washing machines."
         sources: [hawkes-bay-ludo-355, hawkes-bay-ludo-354, hawkes-bay-hitmaps]
       - id: blinds
         do: Close the blinds
@@ -494,14 +501,14 @@ runs:
       - id: pills
         at: item/lethal-poison-pill-jar
         do: The pill jar from the bathroom cabinet
-        text: "Into the upstairs bathroom: pick the cabinet on its west side with the [[item/lockpick]] and take the [[item/lethal-poison-pill-jar]]. Then down the main stairs to the honey and sugar in the [[poi/kitchen]]."
+        text: "Into the upstairs bathroom: pick the cabinet on its west side with the [[item/lockpick]] and take the [[item/lethal-poison-pill-jar]]. Then down the main stairs to the honey and sugar on the [[poi/kitchen]]."
         note: "HITMAPS: the cabinet needs a lockpick, a crowbar or a blast."
         sources: [hawkes-bay-ludo-359, hawkes-bay-hitmaps]
       - id: tea-save
         at: object/honey
         do: "Save to slot 1 (TEA)"
         save: s4-tea
-        text: "In the [[poi/kitchen]], nothing poisoned yet."
+        text: "At the [[poi/kitchen]], nothing poisoned yet."
       - id: lethal
         at: object/honey
         do: Lethal poison in the honey and the sugar
@@ -528,17 +535,19 @@ runs:
         text: "Load slot 1. Pour one [[item/emetic-rat-poison]] into the [[object/honey]] and the other into the [[object/sugar]]. Keep the lethal poisons."
         sources: [hawkes-bay-ludo-359, hawkes-bay-hitmaps]
       - id: computer-b
+        marks: ["poi/study"]
         at: object/search-computer
-        do: Use the computer, then down to the Study
+        do: Use the computer, then down next to the bathroom
         warn: [unseen]
-        text: "Use the [[item/password-dongle]] on the [[object/search-computer|computer]], then go down to the [[poi/study]] next to the [[poi/lower-bathroom]] and wait there while [[target/alma-reynard|Alma]] phones and the tea is made."
-        unverified: "The written route listens from the laundry room and saves in the [[poi/study]] (ludo.guide part 359); the way down after the [[object/search-computer|computer]], with the guards arriving, is not described. Go down before the guards spread out, or wait in the [[poi/walk-in-closet]] until the hallway is clear."
+        text: "Use the [[item/password-dongle]] on the [[object/search-computer|computer]], then go down to the [[poi/study]] and wait there while [[target/alma-reynard|Alma]] phones and the tea is made."
+        unverified: "The written route listens from near the washing machines and saves in the [[poi/study]] (ludo.guide part 359); the way down after the [[object/search-computer|computer]], with the guards arriving, is not described. Go down before the guards spread out, or wait in the [[poi/walk-in-closet]] until the hallway is clear."
         sources: [hawkes-bay-ludo-359]
       - id: vomit-save
         do: "Save to slot 2 (VOMIT)"
         save: s4-vomit
         text: "In the [[poi/study]], just before [[target/alma-reynard|Alma]] drinks her tea."
       - id: drown
+        at: poi/lower-bathroom
         do: Drown Alma at the toilet
         earns: [hold-my-hair, someone-could-hurt-themselves, versatile-assassin]
         text: "She gets sick and goes into the [[poi/lower-bathroom]] to throw up. Go in behind her and drown her in the toilet."
@@ -546,6 +555,7 @@ runs:
         unverified: "If [[challenge/someone-could-hurt-themselves]] does not pop here, it pops in Run 5's railing branch, and [[challenge/versatile-assassin]] with it."
         sources: [hawkes-bay-ludo-359, hawkes-bay-peacock, hawkes-bay-shacknews-feats]
       - id: scissors
+        at: poi/lower-bathroom
         load: s4-vomit
         do: "Load slot 2 (VOMIT): the scissors instead"
         earns: [the-scissor-man]
@@ -576,14 +586,13 @@ runs:
         sources: [hawkes-bay-ludo-358, hawkes-bay-ludo-359, hawkes-bay-shacknews-feats, hawkes-bay-hitmaps]
       - id: computer-d
         at: object/search-computer
-        do: Use the computer, the terrace guard, up to the roof
+        do: Use the computer, the balcony guard, up to the roof
         quicksave: "Before you leave the closet."
         warn: [unseen]
         text: "Use the [[item/password-dongle]] on the [[object/search-computer|computer]] and hide in the [[poi/walk-in-closet]] until [[target/alma-reynard|Alma]] and [[npc/orson-mills]] are in the bathroom. Through [[area/almas-bedroom]] onto the [[poi/terrace]]: knock out the guard there from behind and dump him in the [[poi/walk-in-closet]]. Then past [[area/almas-office]] and up the stairs to the [[area/roof]]."
         note: "Run 2's way to the roof (ludo.guide part 360). In your suit every guard is an enforcer: if he saw you or his body were found, the alarm would send Alma to the [[area/panic-room]] before [[npc/orson-mills]] drinks."
         sources: [hawkes-bay-ludo-360, hawkes-bay-ludo-358, hawkes-bay-ludo-356]
       - id: roof-guards
-        at: area/roof
         do: Both roof guards shot, an outfit
         earns: [chameleon]
         quicksave: true
@@ -596,7 +605,6 @@ runs:
         text: "Wait by the [[poi/bedroom-skylight]]. After the bathroom, the TV and the smoke on the balcony [[npc/orson-mills]] comes back in for his whisky and dies of it."
         sources: [hawkes-bay-ludo-358, hawkes-bay-shacknews-feats, hawkes-bay-gamepressure-alma, hawkes-bay-wiki-statesman]
       - id: flee
-        at: area/panic-room
         do: Alma flees to the panic room
         text: "[[target/alma-reynard|Alma]] finds him. If she does not run for the [[area/panic-room]] by herself, shoot her in the leg through the skylight with your [[gear/silenced-pistol]]: she flees there."
         note: "ludo.guide part 359 shoots her in the leg when she finds his body; the wiki: an explosive or a shot near her sends her to the [[area/panic-room]]."
@@ -664,11 +672,11 @@ runs:
         sources: [hawkes-bay-ludo-358, hawkes-bay-ludo-355, hawkes-bay-hitmaps]
       - id: downstairs
         at: item/kitchen-knife
-        do: Can and car key from the Storage Room, the knife
+        do: Can and car key from the food shelves, the knife
         marks: [item/expired-can-of-spaghetti-sauce, item/car-key]
-        text: "Down the stair inside the [[area/panic-room]]; at its foot the button opens the hidden door into the [[area/garage]]. West into the [[poi/storage-room]]: one [[item/expired-can-of-spaghetti-sauce]] from the shelves, then pick the cabinet by the outside door with your [[gear/lockpick]] and take the [[item/car-key]]. Back through the [[area/garage]] to the [[item/kitchen-knife]] on the wall by the sink in the [[poi/kitchen]]."
-        note: "HITMAPS: the door between the [[poi/storage-room]] and the [[poi/kitchen]] stays locked until Alma is home, and the [[item/car-key]] lies in the cabinet with the Hackl 9S and a folding knife, which needs a lockpick."
-        unverified: "No source walks the hidden door and the [[area/garage]] before Alma is home (HITMAPS shows open doorways); if a way is shut, use the main stairs and the living area, or pick the [[poi/storage-room]]'s outside door from outside. Patch 3.300 says a guard carries the key: if the cabinet holds none, look on each guard you kill in the last branch; without a key, leave by the boat: only [[challenge/dry-getaway]] stays open."
+        text: "Down the stair inside the [[area/panic-room]]; at its foot the button opens the hidden door into the [[area/garage]]. West into the [[poi/storage-room]]: one [[item/expired-can-of-spaghetti-sauce]] from the shelves, then pick the cabinet by the outside door with your [[gear/lockpick]] and take the [[item/car-key]]. Back through the [[area/garage]] to the [[item/kitchen-knife]] on the wall by the sink at the [[poi/kitchen]]."
+        note: "HITMAPS: the [[item/car-key]] lies in the cabinet with the Hackl 9S and a folding knife, which needs a lockpick."
+        unverified: "No source walks the hidden door and the [[area/garage]] before Alma is home (HITMAPS shows open doorways); if a way is shut, use the main stairs and the big open room, or pick the outside door of the [[poi/storage-room]] from outside. Patch 3.300 says a guard carries the key: if the cabinet holds none, look on each guard you kill in the last branch; without a key, leave by the boat: only [[challenge/dry-getaway]] stays open."
         sources: [hawkes-bay-ludo-358, hawkes-bay-ludo-354, hawkes-bay-ludo-355, hawkes-bay-hitmaps, hawkes-bay-patch-3300]
       - id: blinds
         do: Close the blinds
@@ -709,6 +717,7 @@ runs:
         note: "The written route does exactly this after knocking out [[npc/orson-mills]] (ludo.guide part 360); the prompt appears only while she sleeps (HITMAPS)."
         sources: [hawkes-bay-ludo-360, hawkes-bay-wiki-sleep-tight, hawkes-bay-hitmaps]
       - id: railing
+        at: poi/terrace
         load: s5-orson
         do: "Load slot 2 (ORSON): Alma over the railing"
         earns: [vertigo]
@@ -716,7 +725,7 @@ runs:
         warn: [unseen]
         text: "Load slot 2. Knock [[target/alma-reynard|Alma]] out from behind with the can, drag her out onto the [[poi/terrace]] and dump her over the railing. If the guard on the [[poi/terrace]] faces you, kill him first with the [[item/katana]]."
         note: "The written route does this with a wrench after knocking out [[npc/orson-mills]] (ludo.guide part 361); the wiki counts a dumped unconscious target. Game data: a target killed by a push or dump, not into the water."
-        unverified: "Which railing is high enough is not named: the route says 'the walkway outside'. If she survives the fall, load slot 2 and try the railing on the far side of the [[poi/terrace]], or push her while she smokes on the balcony (wiki)."
+        unverified: "Which railing is high enough is not named: the route says 'the walkway outside'. If she survives the fall, load slot 2 and try the railing at the far end of the [[poi/terrace]], or push her while she smokes there (wiki)."
         sources: [hawkes-bay-ludo-361, hawkes-bay-wiki-vertigo]
       - id: bathes
         load: s5-shower
@@ -733,7 +742,8 @@ runs:
         unverified: "She brushes her teeth right next to the shower; whether she sees [[npc/orson-mills]] die and runs is not said (Shacknews kills him first, ludo.guide part 358 kills her first). If she panics, load the quick save and kill her first, then him: [[challenge/orson-bathes]] only needs him in the shower."
         sources: [hawkes-bay-ludo-358, hawkes-bay-shacknews-feats]
       - id: terrace
-        do: The terrace guard with the katana
+        at: poi/terrace
+        do: The balcony guard with the katana
         towards: [deadly-ninja]
         text: "Out onto the [[poi/terrace]] and kill the guard there from behind with the [[item/katana]]."
         sources: [hawkes-bay-ludo-358]
@@ -748,7 +758,7 @@ runs:
         earns: [deadly-ninja]
         quicksave: true
         text: "Go round the house and the beach and kill lone guards from behind with the [[item/katana]]; throw a [[item/shuriken]] only at one you cannot reach. A guard stands alone south of the house. The challenge pops at the tenth kill."
-        note: "Counted so far: the bedroom guard, [[target/alma-reynard|Alma]] and the terrace guard. Game data: any kill with a katana or a shuriken, nine items in all."
+        note: "Counted so far: the bedroom guard, [[target/alma-reynard|Alma]] and the balcony guard. Game data: any kill with a katana or a shuriken, nine items in all."
         unverified: "Whether a thrown [[item/shuriken]] can be picked up again is not said; the [[item/katana]] alone is enough."
         sources: [hawkes-bay-ludo-358, hawkes-bay-wiki-deadly-ninja, hawkes-bay-peacock]
       - id: shotgun
@@ -763,7 +773,7 @@ runs:
         quicksave: "After each shotgun kill nobody saw."
         warn: [noise]
         text: "Kill five guards with the shotgun, each alone and out of sight of the others, inside the house first. The shot is loud: after each one get out of sight until the others stop searching."
-        note: "The written route shoots the terrace and patio guards, then waits in the walk-in closet and bathroom area and takes the rest one by one (ludo.guide part 361). Game data: a spot resets the count; a load restores it as saved."
+        note: "The written route shoots the balcony guard and the guard by the railing outside on the west side, then waits in the walk-in closet and bathroom area and takes the rest one by one (ludo.guide part 361). Game data: a spot resets the count; a load restores it as saved."
         sources: [hawkes-bay-ludo-361, hawkes-bay-wiki-shotgun, hawkes-bay-peacock]
       - id: exit
         at: exit/car

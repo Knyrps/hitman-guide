@@ -1,34 +1,41 @@
 # Hokkaido, "Patient Zero". Areas, objects, items, the start, pickups and exits come from HITMAPS (Standard variant).
-# This file adds the two targets, the people the route needs, the outfits HITMAPS has no node for, places the written guide names
-# that HITMAPS has no node for (no pin), and the unlocks. Your own gear is named by what it does (data/game/gear.yaml). People who walk a round have no pin (owner rule 2026-12-18).
+# This file adds the two targets, the people the route needs, the outfits HITMAPS has no node for, descriptions of
+# places the map does not name (lower case; pins are HITMAPS nodes in the place), and the unlocks. Your own gear is named by what it does (data/game/gear.yaml). People who walk a round have no pin (owner rule 2026-12-18).
 # Sources: Hitman wiki (Patient Zero and its challenge pages), HITMAPS notes, ludo.guide parts 330 to 344, the game's challenge
 # definitions and the contract file as kept by the Peacock project.
 - { id: target/owen-cage, type: target, name: Owen Cage, wiki: Owen Cage, aliases: [Owen],
-    summary: "Target, the infected virologist. Kept in Intensive Care on the ground floor of the hospital and taken to Surgery when Klaus calls for him. Anyone without a bio suit who gets near him is infected; three unprotected people near his path spread it further: a nurse by the East Stairs, a patrolling bodyguard and a doctor who comes down from the top floor about six minutes in (ludo.guide parts 338, 342, 343)." }
+    summary: "Target, the infected virologist. Kept in a small room with a bed on level 2 of the hospital and taken to the Operating Theater when Klaus calls for him. Anyone without a bio suit who gets near him is infected; three unprotected people near his path spread it further: a nurse by the east stairs, a patrolling bodyguard and a doctor who comes down from the top floor about six minutes in (ludo.guide parts 338, 342, 343)." }
 - { id: target/klaus-liebleid, type: target, name: Klaus Liebleid, wiki: Klaus Liebleid, aliases: [Klaus, Liebleid],
-    summary: "Target, the Ether scientist in a black bio suit. Works between Surgery and Surgery Control; carries the safe key. Can be lured into Robot Controls with a thrown object or the phone when he is near its door (ludo.guide parts 337, 343, 344)." }
-- { id: npc/nurse, type: npc, name: The nurse by the East Stairs,
-    summary: "Comes down the East Stairs to her post by the Surgery door at the start. Unprotected: if Owen passes her, she is infected (ludo.guide parts 342, 343)." }
+    summary: "Target, the Ether scientist in a black bio suit. Works between the Operating Theater and the room west of it; carries the safe key. Can be lured into Robot Surgery Control with a thrown object or the phone when he is near its door (ludo.guide parts 337, 343, 344)." }
+- { id: npc/nurse, type: npc, name: nurse by the east stairs,
+    summary: "Comes down the east stairs to her post by the door of the Operating Theater at the start. Unprotected: if Owen passes her, she is infected (ludo.guide parts 342, 343)." }
 - { id: npc/infected, type: npc, name: The infected,
     summary: "Everyone Owen or an infected person gets near without a bio suit catches the virus and becomes a target; all of them must die before you can leave (wiki; ludo.guide part 338)." }
 
-- { id: disguise/bio-suit, summary: "The white suits of the Bio Lab staff. Protect you from the virus. Every part of the hospital except the Director's Office, plus the staff floor, the clearing, the helipad and the morgue; not the public areas (ludo.guide part 337). Wearing one fails No Rubber." }
+- { id: disguise/bio-suit, summary: "The white suits of the bio lab staff. Protect you from the virus. Every part of the hospital except the Director's Office, plus the staff floor, the clearing, the helipad and the morgue; not the public areas (ludo.guide part 337). Wearing one fails No Rubber." }
 - { id: disguise/head-researcher, type: disguise, name: Head Researcher, wiki: Head Researcher (outfit), summary: "Klaus Liebleid's black bio suit: same access as the white one, no enforcers (ludo.guide part 337). Needle Work needs it." }
 - { id: disguise/bodyguard, type: disguise, name: Bodyguard, wiki: Bodyguard (outfit), summary: "Everywhere outside the hospital except Amos Dexter's room; inside it everywhere but the operating rooms, Stem Cell Supply, the KAI mainframe and the Director's Office (ludo.guide part 337)." }
-- { id: disguise/motorcyclist, summary: "On a body in the Mortuary Coolers (HITMAPS). Put on and off for Chameleon (ludo.guide part 339)." }
+- { id: disguise/motorcyclist, summary: "On a body in the morgue (HITMAPS). Put on and off for Chameleon (ludo.guide part 339)." }
 
-- { id: poi/hospital-restroom, type: poi, name: Hospital restroom, summary: "The restroom on the ground floor of the hospital, reached from outside through its window; the written routes knock people out at its sinks and hide them in the east stall (ludo.guide parts 342, 343)." }
-- { id: poi/intensive-care, type: poi, name: Intensive Care, summary: "Owen Cage's room. Do not go in while he is there without a bio suit (ludo.guide part 342)." }
-- { id: poi/intensive-care-supervision, type: poi, name: Intensive Care Supervision, summary: "The room next to Intensive Care, with a closet (ludo.guide parts 342, 343)." }
-- { id: poi/waiting-area, type: poi, name: Waiting Area, summary: "Behind a locked door from Intensive Care. The ice machine here draws one person at a time from anywhere on the map (ludo.guide parts 341, 342)." }
-- { id: poi/robot-controls, type: poi, name: Robot Controls, summary: "Inside Surgery Control, with a small control room whose button starts the incineration (ludo.guide parts 343, 344)." }
-- { id: poi/east-stairs, type: poi, name: East Stairs, summary: "Stairs from the morgue floor up through the hospital, with an outside door to the clearing (ludo.guide parts 343, 344)." }
-- { id: poi/west-stairs, type: poi, name: West Stairs, summary: "Stairs on the west side of the hospital down to the morgue (ludo.guide part 343)." }
-- { id: poi/ledge-and-pipe, type: poi, name: Ledge and pipe, summary: "From the large rock where two doctors smoke, along a ledge and down a pipe to the window of the hospital restroom (ludo.guide part 342)." }
+- { id: poi/hospital-restroom, type: poi, name: restroom of the hospital, locations: [{ floor: 2, x: 73.34, y: -51.84 }],
+    summary: "Not named on the map: the restroom on the west side of level 2 of GAMA Hospital, reached from outside through its window. The pin is one of its HITMAPS sinks; the written routes knock people out there and hide them in the east stall (ludo.guide parts 342, 343)." }
+- { id: poi/intensive-care, type: poi, name: "room with Owen's bed", locations: [{ floor: 2, x: 78.41, y: -50.56 }],
+    summary: "Not named on the map: the small room on level 2 of GAMA Hospital, south-east of the north room. The pin is the HITMAPS scalpel on the table by the bed. Do not go in while Owen is there without a bio suit (ludo.guide parts 332, 342)." }
+- { id: poi/intensive-care-supervision, type: poi, name: north room of the hospital, locations: [{ floor: 2, x: 76.41, y: -48.66 }],
+    summary: "Not named on the map: the northernmost room on level 2 of GAMA Hospital, next to the room with Owen's bed. The pin is its closet (HITMAPS hiding spot; ludo.guide parts 332, 342, 343)." }
+- { id: poi/waiting-area, type: poi, name: room with the ice machine, pin: object/ice-machine,
+    summary: "Not named on the map: on level 2 of GAMA Hospital between the room with Owen's bed (behind a locked door) and the east stairs. The ice machine here draws one person at a time from anywhere on the map (HITMAPS; ludo.guide parts 341, 342)." }
+- { id: area/robot-surgery-control, summary: "North of the Operating Theater, with a small control room in the middle whose button starts the incineration (HITMAPS; ludo.guide parts 343, 344)." }
+- { id: poi/east-stairs, type: poi, name: east stairs of the hospital, locations: [{ floor: 1, x: 80.38, y: -54.44 }, { floor: 2, x: 80.03, y: -54.13 }, { floor: 3, x: 79.72, y: -53.75 }],
+    summary: "Not named on the map: the stairwell on the east side of the hospital, from the morgue on level 1 up to levels 2 and 3, with an outside door to the snowy clearing (HITMAPS stairwell; ludo.guide parts 331, 343, 344)." }
+- { id: poi/west-stairs, type: poi, name: west stairs of the hospital, locations: [{ floor: 1, x: 69.34, y: -55.69 }, { floor: 2, x: 69.59, y: -55.06 }, { floor: 3, x: 70, y: -54.91 }],
+    summary: "Not named on the map: the stairwell on the west side of the hospital, down to the morgue (HITMAPS stairwell; ludo.guide parts 331, 343)." }
+- { id: poi/ledge-and-pipe, type: poi, name: ledge and pipe, locations: [{ floor: 3, x: 71.72, y: -52.06 }, { floor: 3, x: 69.69, y: -54.03 }, { floor: 2, x: 69.63, y: -54.03 }],
+    summary: "The ledge outside the level 3 door of the hospital and the pipe at its end, down to the window of the restroom on level 2 (HITMAPS 'Ledge' and 'Pipe (2 - 3)'; ludo.guide part 342). Pins: 0 the ledge, 1 the pipe's top, 2 its foot." }
 
-- { id: object/ice-machine, summary: "In the Waiting Area. Switched on, it draws someone to turn it off, one at a time, from anywhere on the map (ludo.guide parts 341, 342)." }
+- { id: object/ice-machine, summary: "On level 2 of the hospital, near the east stairs. Switched on, it draws someone to turn it off, one at a time, from anywhere on the map (ludo.guide parts 341, 342)." }
 - { id: object/vaccine, summary: "In Stem Cell Supply in the morgue. Use it within five minutes of being infected, or the mission fails (ludo.guide part 338)." }
-- { id: object/button, summary: "The incineration button in the small control room of Robot Controls. One use; it kills whoever is in Surgery (HITMAPS)." }
+- { id: object/button, summary: "The incineration button in the small control room of Robot Surgery Control. One use; it kills whoever is in the Operating Theater (HITMAPS)." }
 
 - { id: item/disposable-scrambler, summary: "Opens one RFID door, such as the Director's Office (ludo.guide part 336). One lies on the map; you also own it (Colorado mastery 10)." }
 
@@ -45,3 +52,6 @@
 - { id: unlock/remote-explosive-classic-rubber-duck, type: unlock, name: Remote Explosive Classic Rubber Duck, wiki: Remote Explosive Classic Rubber Duck, summary: "Reward for Sniper Assassin ×5." }
 - { id: unlock/black-leather-briefcase, type: unlock, name: Black Leather Briefcase, wiki: Black Leather Briefcase, summary: "Reward for Sniper Assassin ×12." }
 - { id: unlock/bartoli-woodsman-covert, type: unlock, name: ICA Bartoli Woodsman Hunting Rifle Covert, wiki: ICA Bartoli Woodsman Hunting Rifle Covert, summary: "Reward for Sniper Assassin ×17." }
+# HITMAPS node the importer skips.
+- { id: object/climb-through, type: object, name: Climb Through, locations: [{ floor: 2, x: 71.31, y: -52.47 }], summary: "The open window of the restroom on level 2 of the hospital (HITMAPS)." }
+- { id: object/weapon-crate, type: object, name: Weapon Crate, locations: [{ floor: 0, x: 70.44, y: -59.56 }], summary: "The weapons box at the foot of the stairs from the morgue down to the staff floor (HITMAPS); guards bring found weapons here." }

@@ -1,11 +1,11 @@
 # Hawke's Bay, "Nightcall". Areas, objects, map items, starts, pickups and exits come from HITMAPS (Professional variant).
-# This file adds the target, the people the route needs, the two outfits, the rooms the written guides name that HITMAPS has no
-# node for (no pin), the unlocks, and cleaner names for some HITMAPS nodes. Gear you bring is named by what it does (game/gear.yaml).
+# This file adds the target, the people the route needs, the two outfits, descriptions of rooms the
+# map does not name (lower case), the unlocks, and cleaner names for some HITMAPS nodes. Gear you bring is named by what it does (game/gear.yaml).
 # Map pins only where HITMAPS has a node for the thing itself: Alma, Orson and the guards walk rounds and get no pin.
 # Sources: Hitman wiki (Nightcall, Alma Reynard, challenge pages), HITMAPS notes, ludo.guide parts 354 to 361 (one author,
 # machine-condensed), the game's challenge and contract definitions as kept by the Peacock project.
 - { id: target/alma-reynard, type: target, name: Alma Reynard, wiki: Alma Reynard, aliases: [Reynard],
-    summary: "The only target. Not on the map when the mission starts: she, Orson Mills and all the guards arrive in a cutscene the moment you use the Password Dongle on the computer in her office (wiki; HITMAPS 'Triggers the next objective'; game data: the kill objective opens with the intel event). Then: a phone call in the living area, tea (honey or sugar, chosen at random), the walk-in closet, teeth in the bathroom, the TV news, a smoke on the balcony, bed; about 15 minutes later she wakes for a call and a smoke on the east balcony (wiki). On an alarm she is escorted to the panic room (wiki)." }
+    summary: "The only target. Not on the map when the mission starts: she, Orson Mills and all the guards arrive in a cutscene the moment you use the Password Dongle on the computer in her office (wiki; HITMAPS 'Triggers the next objective'; game data: the kill objective opens with the intel event). Then: a phone call in the big open room on the ground floor, tea (honey or sugar, chosen at random), the walk-in closet, teeth in the bathroom, the TV news, a smoke on the balcony, bed; about 15 minutes later she wakes for a call and a smoke on the east balcony (wiki). On an alarm she is escorted to the panic room (wiki)." }
 - { id: npc/orson-mills, type: npc, name: Orson Mills, wiki: Orson Mills, aliases: [Orson],
     summary: "Alma's partner; not a target. Arrives with her, makes her tea, showers in the bathroom while she brushes her teeth, drinks whiskey in the bedroom and goes to bed with her (wiki; ludo.guide parts 356, 359)." }
 
@@ -27,49 +27,49 @@
 - { id: pickup/beach-shack, summary: "Agency pickup for a large item in a briefcase, inside an old boat house on the beach. Mastery 4 (wiki)." }
 - { id: pickup/garbage-container, summary: "Hidden stash for a small item behind the house. Mastery 2 (wiki)." }
 
-# Rooms the written guide names that HITMAPS has no node for (no pin).
-- { id: poi/walk-in-closet, type: poi, name: Walk-In Closet, locations: [{ floor: 1, x: 155.47, y: -138.75 }],
-    summary: "Upstairs between the stairs and the bathroom; a hiding place the written routes use to wait for Alma and Orson (ludo.guide parts 357, 360). The pin is the HITMAPS hiding spot in the room south of the upstairs bathroom, read from the floor plan." }
-- { id: poi/lower-bathroom, type: poi, name: Lower Bathroom, summary: "Ground floor, north-west side. The scissors lie on a shelf at its south-west corner, an Emetic Rat Poison on the shelf above the washing machines; Alma comes here to be sick after emetic tea (ludo.guide parts 354, 355, 359)." }
-- { id: poi/study, type: poi, name: Study, summary: "Ground floor, next to the Lower Bathroom, with a closet (ludo.guide parts 354, 359)." }
-- { id: poi/storage-room, type: poi, name: Storage Room, summary: "Ground floor, south-west of the garage, along the west wall of the house: the Expired Cans of Spaghetti Sauce and an Emetic Rat Poison on its shelves, a locked cabinet by the outside door (ludo.guide part 354). HITMAPS: the cabinet holds the Car Key, a Hackl 9S and a folding knife and needs a lockpick; the outside door needs House Keys and has a camera right outside it; the door to the kitchen opens only once Alma is home; the west stairs from the roof end here, and an open doorway leads into the garage. No HITMAPS node for the room itself, so no pin." }
-- { id: poi/kitchen, type: poi, name: Kitchen, summary: "The south-west corner of the living area: the honey and the sugar for Alma's tea, the kitchen knife and the cleaver (ludo.guide parts 355, 359; HITMAPS)." }
-- { id: poi/terrace, type: poi, name: Terrace, summary: "Upstairs, off Alma's bedroom; one guard stands there (ludo.guide parts 357, 360)." }
-- { id: poi/bedroom-skylight, type: poi, name: Bedroom skylight, summary: "On the roof, above Alma's bed. Shot through it while she sleeps (wiki Mr. Sandman; ludo.guide part 360)." }
-- { id: poi/truck, type: poi, name: Militia truck, summary: "The pickup truck on the beach by the grave being dug, with kerosene canisters in the back; shot, they explode and draw the guards (ludo.guide parts 357, 360). HITMAPS pins the canisters." }
+# Rooms the map does not name: plain lower-case descriptions. Pins are HITMAPS nodes in the room, read against the floor plan.
+- { id: poi/walk-in-closet, type: poi, name: walk-in closet, locations: [{ floor: 1, x: 155.47, y: -138.75 }],
+    summary: "Not named on the map: the small room upstairs between the stairs and the bathroom; a hiding place the written routes use to wait for Alma and Orson (ludo.guide parts 357, 360). The pin is the HITMAPS hiding spot in the room south of the upstairs bathroom, read from the floor plan." }
+- { id: poi/lower-bathroom, type: poi, name: ground-floor bathroom, pin: item/scissors, summary: "Not named on the map: the narrow room with the sink and the washing machines just east of the main stairs on the ground floor. The scissors lie on a shelf at its south-west corner, an Emetic Rat Poison on the shelf above the washing machines; Alma comes here to be sick after emetic tea (HITMAPS; ludo.guide parts 354, 355, 359)." }
+- { id: poi/study, type: poi, name: room east of the ground-floor bathroom, locations: [{ floor: 0, x: 156.13, y: -138.38 }], summary: "Not named on the map: ground floor, north-east corner of the house, with a small round table and a closet (the pin, a HITMAPS hiding spot; ludo.guide parts 354, 355, 359)." }
+- { id: poi/storage-room, type: poi, name: room with the food shelves, locations: [{ floor: 0, x: 139, y: -135.84 }], summary: "Not named on the map: ground floor, south-west of the Garage, along the west wall of the house: the Expired Cans of Spaghetti Sauce and an Emetic Rat Poison on its shelves, a locked cabinet by the outside door (ludo.guide part 354). The pin is that outside door (HITMAPS). HITMAPS: the cabinet holds the Car Key, a Hackl 9S and a folding knife and needs a lockpick; the outside door needs House Keys and has a camera right outside it; the west stairs from the roof end here behind a door that unlocks only once Alma is home; an open doorway leads into the garage." }
+- { id: poi/kitchen, type: poi, name: kitchen counter, pin: object/honey, summary: "Not named on the map: the south-west corner of the big open room on the ground floor: the honey and the sugar for Alma's tea, the kitchen knife and the cleaver (ludo.guide parts 355, 359; HITMAPS)." }
+- { id: poi/terrace, type: poi, name: east balcony, locations: [{ floor: 1, x: 166.87, y: -138.03 }], summary: "Not named on the map: upstairs, through the door in the east wall of Alma's Bedroom (the pin, a HITMAPS door); one guard stands there, and Alma and Orson smoke here (ludo.guide parts 357, 360; wiki)." }
+- { id: poi/bedroom-skylight, type: poi, name: "skylight above Alma's bed", summary: "Not named on the map: the small skylight on the east side of the roof. Alma is shot through it while she sleeps (wiki Mr. Sandman; ludo.guide part 360)." }
+- { id: poi/truck, type: poi, name: truck on the beach, pin: object/fuel-canisters, summary: "Not named on the map: the militia's pickup truck by the grave being dug, with kerosene canisters in the back; shot, they explode and draw the guards (ludo.guide parts 357, 360). The pin is the HITMAPS canisters." }
 
 # Map items and objects: summaries from HITMAPS and ludo.guide.
 - { id: item/password-dongle, summary: "On the table in the panic room. Needed for the computer in Alma's office, which brings Alma home (HITMAPS; ludo.guide part 355)." }
 - { id: object/search-computer, name: Computer, aliases: [Search Computer], summary: "In Alma's office. Needs the Password Dongle. Using it plays a cutscene, and Alma, Orson Mills and the guards arrive (HITMAPS 'Triggers the next objective'; wiki Alma Reynard)." }
 - { id: item/lockpick, summary: "On the table in the panic room on Professional (ludo.guide part 355)." }
 - { id: item/lethal-poison-pill-jar, summary: "In the locked cabinet on the west side of the upstairs bathroom; a lockpick opens it (HITMAPS; ludo.guide parts 355, 359)." }
-- { id: item/emetic-rat-poison, summary: "Two: on the shelves of the Storage Room, and on the shelf above the washing machines in the Lower Bathroom (ludo.guide part 354)." }
-- { id: item/scissors, summary: "On a shelf at the south-west corner of the Lower Bathroom; the only pair on the map (ludo.guide part 355; wiki)." }
-- { id: item/expired-can-of-spaghetti-sauce, summary: "Three on the west shelves of the Storage Room. Thrown at a head it knocks out; thrown on the floor it draws attention (ludo.guide parts 354, 357, 360)." }
-- { id: item/car-key, summary: "Inside the cabinet by the outside door of the Storage Room (HITMAPS), with the Hackl 9S and the folding knife; the cabinet needs a lockpick, a crowbar or a blast. Patch 3.300 says a guard carries the key. Needed for the Car exit." }
+- { id: item/emetic-rat-poison, summary: "Two: on the food shelves south-west of the garage, and on the shelf above the washing machines in the ground-floor bathroom (ludo.guide part 354)." }
+- { id: item/scissors, summary: "On a shelf at the south-west corner of the ground-floor bathroom; the only pair on the map (ludo.guide part 355; wiki)." }
+- { id: item/expired-can-of-spaghetti-sauce, summary: "Three on the food shelves of the room south-west of the garage. Thrown at a head it knocks out; thrown on the floor it draws attention (ludo.guide parts 354, 357, 360)." }
+- { id: item/car-key, summary: "Inside the cabinet by the outside door of the room with the food shelves (HITMAPS), with the Hackl 9S and the folding knife; the cabinet needs a lockpick, a crowbar or a blast. Patch 3.300 says a guard carries the key. Needed for the Car exit." }
 - { id: item/katana, summary: "On the south wall of the panic room (ludo.guide part 355). Counts for Deadly Ninja." }
 - { id: item/shuriken, summary: "Three on the south wall of the panic room (ludo.guide part 355). Count for Deadly Ninja." }
 - { id: item/hx-7-tactical-bartoli-12g-bartoli-75s-kalmer-1-tranquilizer-hackl-9s-covert, name: Panic room guns, summary: "On the south wall of the panic room: HX-7 and Tactical Bartoli 12G (Casual and Professional only), Bartoli 75S, Kalmer 1 tranquilizer, Hackl 9S Covert (HITMAPS; ludo.guide part 355)." }
-- { id: object/honey, summary: "In the kitchen. Takes poison; Alma eats it with her tea if she picks the honey (HITMAPS; ludo.guide part 359)." }
-- { id: object/sugar, summary: "In the kitchen, next to the honey. Takes poison; Alma uses it if she picks the sugar (HITMAPS; ludo.guide part 359)." }
+- { id: object/honey, summary: "On the kitchen counter. Takes poison; Alma eats it with her tea if she picks the honey (HITMAPS; ludo.guide part 359)." }
+- { id: object/sugar, summary: "On the kitchen counter, next to the honey. Takes poison; Alma uses it if she picks the sugar (HITMAPS; ludo.guide part 359)." }
 - { id: object/fish-tank, summary: "The aquarium on the ground floor by the pool entrance. Shoot it while someone stands right in front: the water knocks them out (wiki Waterbender; ludo.guide part 357)." }
 - { id: object/destroy-evidence, name: Camera recorder, summary: "In the panic room; it records the three cameras outside the house on Professional (ludo.guide part 356)." }
 - { id: object/camera, summary: "Professional: three outside the house, at the south-east corner and two at the north-east corner (ludo.guide part 356). The recorder is in the panic room." }
 - { id: object/window-blinds, summary: "Wall panels close the blinds; the written routes close them all before Alma comes home so the guards cannot see in (ludo.guide parts 357, 359)." }
 - { id: object/fuel-canisters, summary: "In the back of the militia truck on the beach; they appear once you are in the house. Shot, they explode and draw the guards (HITMAPS; ludo.guide part 357)." }
-- { id: object/hidden-mechanism, name: Panic room painting, aliases: [Hidden Mechanism], summary: "The large painting by the exercise equipment in Alma's office; it opens the panic room (HITMAPS; ludo.guide part 357)." }
+- { id: object/hidden-mechanism, summary: "The large painting by the exercise equipment in Alma's office; it opens the panic room (HITMAPS; ludo.guide part 357)." }
 
 # Items and places of the routes (HITMAPS pins; summaries from HITMAPS and the written guides).
 - { id: item/driftwood-log, summary: "Two on the beach: one on the ground by the south side of the Beach Shack, one in the grass south-west of the Boat House that only appears once Alma is home. Picking one up pays Wood You Believe It? (HITMAPS; ludo.guide parts 354, 357)." }
 - { id: item/pool-entrance-key, summary: "Inside a small white vase at the north-west corner of the pool; shoot or break the vase to get it. Pays Under the Mat and opens the pool entrance door (HITMAPS; ludo.guide parts 355, 357)." }
 - { id: item/squeaky-toy, summary: "Two: on the floor south of the bed in Alma's Bedroom, and in the north-west corner of the upstairs bathroom. Picking one up pays Don't Tread on Me! (HITMAPS; ludo.guide part 355)." }
-- { id: item/kitchen-knife, summary: "On the wall by the sink in the south-west corner of the living area (ludo.guide part 355). The knife Orson Bathes asks for." }
+- { id: item/kitchen-knife, summary: "On the wall by the sink at the kitchen counter, the south-west corner of the big open room on the ground floor (ludo.guide part 355). The knife Orson Bathes asks for." }
 - { id: item/fragmentation-grenade, summary: "On the table in the panic room (HITMAPS)." }
 - { id: object/glass-of-whiskey, summary: "In the south-east corner of Alma's Bedroom; Orson drinks from it after the smoke on the balcony (HITMAPS; Gamepressure). Lethal poison in it pays Death of a Statesman." }
 - { id: object/panic-room-ventilation, summary: "On the roof, on the north side. Poison in it kills everyone inside the panic room (HITMAPS; ludo.guide part 359)." }
 - { id: object/bathroom-ventilation, summary: "On the roof above the upstairs bathroom. Poison in it kills everyone inside the bathroom (HITMAPS)." }
 - { id: object/pillow, summary: "Alma's pillow: the smother prompt appears only while she sleeps (HITMAPS)." }
-- { id: poi/roof-hatch, type: poi, name: Panic room hatch, pin: object/panic-room-ventilation, summary: "On the roof next to the panic room ventilation: a drop-down into the panic room once its vent cover is removed (HITMAPS 'Panic Room Hatch'; the pin shown is the ventilation beside it)." }
+- { id: poi/roof-hatch, type: poi, name: Panic Room Hatch, locations: [{ floor: 2, x: 145.31, y: -130.47 }], summary: "On the roof next to the panic room ventilation: a drop-down into the panic room once its vent cover is removed (HITMAPS)." }
 
 # Unlocks.
 - { id: unlock/fiber-wire-red-tie, type: unlock, name: Fiber Wire Red Tie, wiki: Fiber Wire Red Tie, summary: "Reward for A Tie to Die For." }
@@ -86,11 +86,13 @@
 - { id: unlock/remote-explosive-classic-rubber-duck, type: unlock, name: Remote Explosive Classic Rubber Duck, wiki: Remote Explosive Classic Rubber Duck, summary: "Reward for Sniper Assassin ×5." }
 - { id: unlock/black-leather-briefcase, type: unlock, name: Black Leather Briefcase, wiki: Black Leather Briefcase, summary: "Reward for Sniper Assassin ×12 (game data: PROP_CONTAINER_SUITCASE_ICA_CLASSIC). If you followed the earlier guides, Nightcall's Run 2 is your twelfth Sniper Assassin: your first briefcase." }
 - { id: unlock/bartoli-woodsman-covert, type: unlock, name: ICA Bartoli Woodsman Hunting Rifle Covert, wiki: ICA Bartoli Woodsman Hunting Rifle Covert, summary: "Reward for Sniper Assassin ×17." }
-- { id: item/coin, summary: "One on a table on the outdoor patio and one on the beach on Professional (HITMAPS). A new profile owns coins as gear too, three per slot." }
-- { id: poi/bathroom-closet, type: poi, name: Bathroom Closet, locations: [{ floor: 1, x: 155.47, y: -137 }],
+- { id: item/coin, summary: "One on a small table outside on the upper floor, above the pool side, and one on the beach on Professional (HITMAPS). A new profile owns coins as gear too, three per slot." }
+- { id: poi/bathroom-closet, type: poi, name: closet in the upstairs bathroom, locations: [{ floor: 1, x: 155.47, y: -137 }],
     summary: "A closet in the upstairs bathroom: a hiding place by the shower (Shacknews) and a place for a body (ludo.guide part 360 hides Orson in it). The pin is the HITMAPS hiding spot inside the upstairs bathroom, read from the floor plan." }
-- { id: poi/bedroom-closet, type: poi, name: Bedroom closet, locations: [{ floor: 1, x: 163.19, y: -132.59 }],
+- { id: poi/bedroom-closet, type: poi, name: closet in the bedroom, locations: [{ floor: 1, x: 163.19, y: -132.59 }],
     summary: "A hiding spot in Alma's Bedroom by its north wall (HITMAPS hiding spot, read from the floor plan); a place for a body when the walk-in and bathroom closets are taken." }
-- { id: poi/garage-closet, type: poi, name: Garage closet, locations: [{ floor: 0, x: 145.31, y: -133.31 }],
+- { id: poi/garage-closet, type: poi, name: closet in the garage, locations: [{ floor: 0, x: 145.31, y: -133.31 }],
     summary: "The closet on the south side of the garage, by the tool stand with the wrench (ludo.guide part 354; HITMAPS hiding spot). The written routes dump the garage guard in it (ludo.guide parts 357, 360)." }
-
+# HITMAPS nodes the importer skips (its own names and positions).
+- { id: object/stairwell, type: object, name: Stairwell, locations: [{ floor: 1, x: 139.72, y: -142.28 }, { floor: 2, x: 139.59, y: -139.94 }, { floor: 0, x: 139.84, y: -140.44 }, { floor: 1, x: 143.31, y: -130.13 }],
+    summary: "Stairs the steps point at (HITMAPS): 0 the west stairs on the upper floor going up, 1 their top on the roof, 2 their foot in the room with the food shelves, 3 the stair inside the Panic Room down to the garage." }

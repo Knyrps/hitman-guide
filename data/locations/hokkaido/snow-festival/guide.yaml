@@ -30,6 +30,8 @@ intro: >-
 rules:
   - "Kill challenges pop on the spot and stay earned after a load. [[challenge/blood-in-the-snow]] needs the mission end; [[challenge/snow-master]] follows once the five other parts (the four kills and [[challenge/in-your-face]]) are done."
   - "Saving works in this mission (game data), although the written guide says otherwise."
+  - "The map prints [[area/security-room]] twice on level 1: one on the east side of the [[area/foyer]], one at the south-east end of the [[area/morgue]]. Each step says which one it means."
+  - "Levels are the map's floors: 0 the staff floor and the suites, 1 the [[area/foyer|foyer]], the [[area/garden|garden]] and the [[area/morgue|morgue]], 2 and 3 the lower and the top floor of [[area/gama-hospital|GAMA Hospital]] (its label stands on both). North is the top of the map; the compass in the game points its north to the north-east (ludo.guide part 268)."
 blocks: true
 runs:
   - id: run-1
@@ -65,19 +67,22 @@ runs:
         note: "Fetched now so that branch 3 does not have to leave the restrooms (the written route fetches it beforehand too, ludo.guide part 299). Lying there it costs the other branches nothing."
         sources: [hokkaido-sf-ludo-299, hokkaido-sf-hitmaps]
       - id: restroom
-        do: Empty the foyer restrooms
+        at: poi/foyer-restrooms
+        do: Empty the restrooms by the foyer
         text: "In the [[poi/foyer-restrooms]] shoot the man inside with your [[gear/silenced-pistol]] and put him in the closet of the north stall. Put a coin in the south stall to draw out the person on the toilet, shoot them when they bend for it and put them in a closet."
         sources: [hokkaido-sf-ludo-298]
       - id: restroom-save
         do: "Save to slot 1 (RESTROOM)"
         save: sf-restroom
       - id: drown
+        at: poi/foyer-restrooms
         do: "Branch 1: syringe, then drown him in the toilet"
         earns: [cold-surprise]
         towards: [snow-master]
         text: "Wait in the restrooms. When [[target/dmitri-fedorov|Dmitri]] comes in (his guard stays outside), stab him with your emetic syringe ([[gear/emetic-poison]]). He throws up in the south stall: drown him there and put him in the closet."
         sources: [hokkaido-sf-ludo-298, hokkaido-sf-wiki-drown]
       - id: stab
+        at: poi/foyer-restrooms
         load: sf-restroom
         do: "Branch 2: load slot 1, the small icicle"
         earns: [n-icicle-assassin]
@@ -85,6 +90,7 @@ runs:
         text: "When he comes in, kill him with the small [[item/icicle]] and put him in a closet before his guard looks in."
         sources: [hokkaido-sf-ludo-299, hokkaido-sf-wiki-icicle, hokkaido-sf-peacock]
       - id: shock
+        at: poi/foyer-restrooms
         load: sf-restroom
         do: "Branch 3: load slot 1, the car battery"
         earns: [festival-shock]
@@ -114,12 +120,12 @@ runs:
         sources: [hokkaido-sf-hitmaps, hokkaido-sf-wiki-warm, hokkaido-sf-peacock]
 
       - id: last-kill
+        at: poi/foyer-restrooms
         load: sf-restroom
         do: "Branch 6: load slot 1, drown him once more"
         text: "Repeat branch 1: syringe, drowning, closet. From now on nothing needs to stay quiet."
         sources: [hokkaido-sf-ludo-298]
       - id: gardeners
-        at: area/garden
         marks: ["object/make-snowball#0", "object/make-snowball#1", "object/make-snowball#2", "object/make-snowball#3", "object/make-snowball#4", "object/make-snowball#5"]
         do: Three gardeners hit with snowballs
         earns: [in-your-face]
@@ -130,7 +136,7 @@ runs:
         do: Yuki, Dexter and Portman hit with snowballs
         earns: [ice-to-meet-you]
         text: "Carry a snowball at a time and knock down [[npc/yuki-yamazaki|Yuki]], [[npc/amos-dexter|Dexter]] and [[npc/jason-portman|Portman]] with it. If Yuki's bodyguards come for you, shoot them and move on."
-        unverified: "Where the three walk in this mission is not documented. In Situs Inversus Yuki walks the [[area/garden|garden]], the [[area/sakura-sushi|restaurant]] and the spa, [[npc/amos-dexter]] his room, the [[exit/cable-car|cable car]] and the Sakura bar, [[npc/jason-portman]] phones south of the [[area/foyer|foyer]] restrooms (wiki, ludo.guide part 293). Look there with Instinct first."
+        unverified: "Where the three walk in this mission is not documented. In Situs Inversus Yuki walks the [[area/garden|garden]], [[area/sakura-sushi]] and the [[area/onsen-hot-spring]], [[npc/amos-dexter]] his room, the [[exit/cable-car|cable car]] and the bar of [[area/sakura-sushi]], [[npc/jason-portman]] phones south of the [[poi/foyer-restrooms]] (wiki, ludo.guide part 293). Look there with Instinct first."
         sources: [hokkaido-sf-wiki-meet, hokkaido-sf-peacock]
       - id: exit
         at: exit/cable-car

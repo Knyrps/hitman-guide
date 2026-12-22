@@ -27,6 +27,7 @@ rules:
   - "A passed level is gone: the game offers the next one only. Once all three are done the escalation can only be reset to level 1 (wiki)."
   - "You play a monster, not 47: there is no outfit to put on, and every guard treats you as an intruder everywhere (wiki). The planning screen works as usual."
   - "[[target/orson-mills]] may only ever be knocked out with the [[item/spooky-bat]] (the first time on each level), and he must not die (game data)."
+  - "The map names only [[area/almas-bedroom]], [[area/almas-office]], the [[area/panic-room]], the [[area/garage]], the [[area/roof]], the [[area/boat-house]] and the [[poi/the-circle-of-weeping-angels]]; everything else is described in plain words. North is the top of the map; the compass in the game points its north to the east (ludo.guide part 354)."
 blocks: true
 runs:
   - id: run-1
@@ -94,9 +95,9 @@ runs:
         text: "Stalk [[target/orson-mills]] as on level 1 and knock him out with the [[item/spooky-bat]]. He reappears on the roof of the beach house, in his underwear, at the edge."
         sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362]
       - id: l2-roof
-        at: area/roof
+        at: object/panic-room-ventilation
         do: "Level 2: up to the roof, the two guards"
-        text: "Into the house (knock out the guard on the ground floor) and up the stairs. On the [[area/roof]] wait until the two guards have talked and parted; drop a weapon near the vents for one to find, and knock out the other with the [[gear/baton]] from behind. Then the first when he comes back."
+        text: "Into the house (knock out the guard on the ground floor) and up the stairs. On the [[area/roof]] wait until the two guards have talked and parted; drop a weapon near the [[object/panic-room-ventilation|vents]] for one to find, and knock out the other with the [[gear/baton]] from behind. Then the first when he comes back."
         note: "The written plan: the guard who finds the weapon carries it downstairs (ludo.guide part 362)."
         sources: [hawkes-bay-esc-ludo-362, hawkes-bay-esc-wiki-mills]
       - id: l2-push
@@ -119,17 +120,17 @@ runs:
         note: "Game data counts a guard down when knocked out or killed, and takes him off the count again if a knocked-out guard is found and woken. So kill them: this level has no rating and kills are permanent. With ten left they show on the minimap (wiki; ludo.guide part 362)."
         sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362, hawkes-bay-esc-peacock]
       - id: l3-house
-        at: area/panic-room
+        at: item/hx-7-tactical-bartoli-12g-bartoli-75s-kalmer-1-tranquilizer-hackl-9s-covert
         do: "Level 3: the house cleared, a tranquilizer"
         text: "Clear the house and the [[area/roof]] of guards, then the rest of the beach. Take the [[item/hx-7-tactical-bartoli-12g-bartoli-75s-kalmer-1-tranquilizer-hackl-9s-covert|Kalmer 1 tranquilizer]] from the [[area/panic-room]] wall for later."
         sources: [hawkes-bay-esc-ludo-362, hawkes-bay-esc-wiki-mills]
       - id: l3-roof
-        at: area/roof
+        at: poi/the-circle-of-weeping-angels
         do: "Level 3: Orson off the roof, into the circle"
         text: "With the guards down, push [[target/orson-mills]] off the [[area/roof]], drag him to the [[poi/the-circle-of-weeping-angels]] and drop him there."
         sources: [hawkes-bay-esc-wiki-mills, hawkes-bay-esc-ludo-362]
       - id: l3-exit
-        at: exit/closet
+        at: "exit/closet#1"
         do: "Level 3: Orson into the closet with you"
         earns: [the-mills-reverie]
         text: "He reappears, dressed, in the pit by the [[area/boat-house]] next to a [[exit/closet]], groggy but awake. Dart him from behind with the tranquilizer, drag him to the [[exit/closet]], put him in and walk in yourself. [[challenge/the-mills-reverie]] pops and unlocks the [[unlock/bat-shuriken]]."
