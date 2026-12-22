@@ -1,32 +1,29 @@
-# Route for the six open Santa Fortuna escalations. Nobody has played them for this guide. Built on 2026-12-18.
+# Route for the seven Santa Fortuna escalations. Nobody has played them for this guide. Built on 2026-12-18; rewritten on 2026-12-21
+# for the from-zero walkthroughs (gear by what it does, levels, steps of at most about three sentences, The MacMillan
+# Surreptition added: the earlier version left it out because its owner had done it).
 # Rules: every level's targets, objectives and complications were read from the contract files as kept by the Peacock project
-# (TRUMAN = Holly, MERLE = Titanumarum, MONTAGUE = Snapdragon, CALVINO = Zinnia, TURMS = Arrayan, DELGADO = Rafflesia; names from
+# (TRUMAN = Holly, MERLE = Titanumarum, MONTAGUE = Snapdragon, CALVINO = Zinnia, TURMS = Arrayan, DELGADO = Rafflesia, MACMILLAN = Calluna; names from
 # Peacock's static/EscalationCodenames.json; complications from static/GameChangerProperties.json). Where Peacock stores an
 # objective without text (The Montague Audacity's two kills, The Calvino Cacophony level 1), the wiki tables give the target and
-# method. Wording and routes: Hitman wiki escalation pages and ludo.guide parts 465 to 470 (one author, machine-condensed).
+# method. Wording and routes: Hitman wiki escalation pages and ludo.guide parts 464 to 470 (one author, machine-condensed).
 # What the data adds: Truman level 1 to 3 fail if Collado or Paredes dies another way; Merle fails on losing the Shaman outfit;
 # Delgado level 3 fails if Bañuelos' body is hidden before you take El Matador, and 80 seconds after you take it unless he is dead.
 # Escalations cannot be saved, so there is no save, load or quick save. Kill and move on applies wherever a level does not forbid
 # it; only The Delgado Larceny level 3 is played for Silent Assassin, so there the steps knock out and hide.
-intro: >-
-  Six escalation contracts on the map of Three-Headed Serpent, three levels each, all on level 1 in your profile: 28,000 XP with the
-  Silent Assassin feat of [[challenge/the-delgado-larceny-silent-assassin|The Delgado Larceny]]. Order, easiest first:
-  [[challenge/the-truman-contravention]] (accidents at the [[area/construction-site|construction site]]), [[challenge/the-merle-revelation]] (everything in the
-  [[disguise/shaman]]'s outfit), [[challenge/the-montague-audacity]] (the [[area/submarine-dock|submarine cave]] and a laptop),
-  [[challenge/the-calvino-cacophony]] (explosions at the statue unveiling), [[challenge/the-turms-infatuation]] (the letterbomb for
-  [[target/hector-delgado]]) and [[challenge/the-delgado-larceny]] (no gear, El Matador). The six also count on the cross-map
-  escalation tiers of HITMAN 2 (your profile: 4 done; tier 3 at 6 and tier 4 at 9 give items). Skipped: The MacMillan
-  Surreptition (done) and two more codenames in the data that the official game does not offer.
+intro: "Seven escalation contracts on the map of Three-Headed Serpent, three levels each: 32,000 XP with the Silent Assassin feat of [[challenge/the-delgado-larceny-silent-assassin|The Delgado Larceny]]. Play them after the main mission's Runs 1 to 9 and Embrace of the Serpent, at location mastery 20; their feats add to the location mastery too. Order, easiest first: [[challenge/the-truman-contravention]] (accidents at the [[area/construction-site|construction site]]), [[challenge/the-merle-revelation]] (everything in the [[disguise/shaman]]'s outfit), [[challenge/the-montague-audacity]] (the [[area/submarine-dock|submarine cave]] and a laptop), [[challenge/the-calvino-cacophony]] (explosions at the statue unveiling), [[challenge/the-turms-infatuation]] (the letterbomb for [[target/hector-delgado]]), [[challenge/the-delgado-larceny]] (no gear, El Matador) and [[challenge/the-macmillan-surreptition]] (hidden in the foliage of the [[area/coca-plantation|coca fields]]). Each finished escalation counts on the cross-map Escalation Track 2 of HITMAN 2: after the earlier guides (Hawke's Bay one, Miami seven) these are your ninth to fifteenth, and the tiers at 9, 12 and 15 pay a magnesium powder explosive, an emetic gas grenade and an ice axe (game data). Left out: nothing."
 rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
-  - "Every level ends at an exit. You choose start and gear again on every level; your mastery here is 20, so every start, pickup and stash is open, except in [[challenge/the-delgado-larceny]], which always starts in [[poi/torture-room|the torture room]] with no gear (game data: restricted loadout)."
-  - "You own no wrench and no screwdriver; the levels that need one take it from the map."
+  - "Every level ends at an exit. You choose start and gear again on every level; at location mastery 20 every start, pickup and stash is open, except in [[challenge/the-delgado-larceny]], which always starts in [[poi/torture-room|the torture room]] with no gear (game data: restricted loadout), and [[challenge/the-macmillan-surreptition]], which always starts at its own entrance in the [[area/coca-plantation|coca fields]] (game data: its contracts allow one entrance only)."
+  - "You own no wrench, crowbar or screwdriver; the levels that need one take it from the map."
+blocks: true
 runs:
   - id: run-1
     title: "Escalation 1: The Truman Contravention"
     scope: unlocks
+    ruleset: none
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the method each target demands: falling object, electricity, explosion, cement mixer", exit: any, alive: "Level 2: never pacify [[target/argeo-rodriguez|the foreman]]. Level 3: he must live until the mixer." }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     goal: "At the [[area/construction-site]] as a [[disguise/construction-worker]]: [[target/alan-llarnas-collado|Collado]] under the crane's crate, [[target/remo-zayas-paredes|Paredes]] in a live puddle, from level 2 [[target/gus-santiago-arellano|Arellano]] by the gas canister, on level 3 [[target/argeo-rodriguez|the foreman]] in the cement mixer."
     rules:
       - "Every level: [[target/alan-llarnas-collado]] by a falling object, [[target/remo-zayas-paredes]] by electricity; any other death of either fails the level (game data)."
@@ -35,21 +32,25 @@ runs:
     loadout:
       start: start/construction-site
       suit: "Start disguise: [[disguise/construction-worker]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/coin, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [item/coin, gear/lockpick]
       smuggle: null
       notes:
         - "The written plan's loadout from level 2 on (ludo.guide part 470); level 1 only needs the coins. The lockpick opens the storage container for the propane flask, the screwdriver lies by [[target/alan-llarnas-collado|Collado]] (wiki)."
     legs:
       - id: l1
-        at: "object/heavy-object#1"
+        at: object/heavy-object#1
+        marks: [object/heavy-object#0, object/wire-plug#4, object/faucet#4]
         do: "Level 1: Collado under the crate, Paredes in the puddle"
-        marks: ["object/heavy-object#0", "object/wire-plug#4", "object/faucet#4"]
-        text: "From the [[start/construction-site]] put a coin where [[target/alan-llarnas-collado|Collado]] will see it, under the crate hanging from the crane by the [[area/burial-site]] (the skull in the ground marks the spot). When he bends for it, press the crane's button; as a worker that is unsuspicious. Take the [[item/screwdriver]] near him, expose the wire of the plug by [[target/remo-zayas-paredes|Paredes]] and turn on the tap of the water tank: the puddle reaches him where he leans. Leave by any exit."
+        text: "From the [[start/construction-site]] put a coin where [[target/alan-llarnas-collado|Collado]] will see it, under the crate hanging from the crane by the [[area/burial-site]] (the skull in the ground marks the spot). When he bends for it, press the crane's button; as a worker that is unsuspicious."
+        sources: [sfx-wiki-truman, sfx-ludo-470, sf-hitmaps]
+      - id: l1-b
+        do: "Level 1: Paredes in the live puddle, out"
+        text: "Take the [[item/screwdriver]] near him, expose the wire of the plug by [[target/remo-zayas-paredes|Paredes]] and turn on the tap of the water tank: the puddle reaches him where he leans. Leave by any exit."
         note: "Alternative for the crate: shoot the cord from cover. A miss with the crate means the level is lost: wait until he stands under it."
         sources: [sfx-wiki-truman, sfx-ludo-470, sf-hitmaps]
       - id: l2
-        at: "object/gas-canister#8"
+        at: object/gas-canister#8
         do: "Level 2: as level 1, then Arellano by the gas canister"
         text: "[[target/alan-llarnas-collado|Collado]] and [[target/remo-zayas-paredes|Paredes]] as on level 1. Kill [[target/gus-santiago-arellano|Arellano]] last: shoot the gas canister next to him twice from cover (from the site [[area/office|office]], when nobody there looks). Wait until [[target/argeo-rodriguez|the foreman]] is away from it; do not touch him."
         note: "Plan B from the written route: the [[item/propane-flask]] from the locked storage container (lockpick), set down by him and shot."
@@ -59,41 +60,55 @@ runs:
         do: "Level 3: the foreman in the cement mixer"
         earns: [the-truman-contravention]
         text: "The three as on level 2. Then wait by the [[object/cement-mixer]]: [[target/argeo-rodriguez|the foreman]] has his smoke beside it and then walks past it. He is an enforcer for your outfit, so go to the controls only when he has finished smoking and starts to walk, and press the button a moment early: the cement comes with a short delay."
-        note: "The written route lays the [[item/screwdriver]] by the pipe at the end of the mixer to stop him there (ludo.guide part 470)."
+        note: "The written route lays the [[item/screwdriver]] by the pipe at the end of the mixer to stop him there (ludo.guide part 470). Cross-map: with the earlier guides this is your ninth finished HITMAN 2 escalation, which pays Escalation Track 2 tier 4 (game data: a magnesium powder explosive)."
         sources: [sfx-wiki-truman, sfx-ludo-470, sf-peacock]
 
   - id: run-2
     title: "Escalation 2: The Merle Revelation"
     scope: unlocks
+    ruleset: none
+    requires: [{ gear: lethal-poison, with: [syringe] }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: "Level 2: the camera at the front of Martínez' compound; slip past it as it turns away.", clothes: "[[disguise/shaman]] for every target kill; losing the outfit fails the level", weapon: "Level 3: [[target/antigono-henriquez-rosas|Antígono]] by consumed poison", exit: any, alive: none }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     goal: "From the [[start/shamans-hut]]: [[npc/taita|the Shaman]] knocked out for his outfit, [[target/gregory-m-yeager|Yeager]] killed beside him; from level 2 [[target/ezer-avila-villaneuva|Ezer]] by the syringe in [[area/martinez-compound|Martínez' compound]]; on level 3 [[target/antigono-henriquez-rosas|Antígono]] poisoned in his stew, both with three villagers following."
     rules:
       - "Every target must die while you wear the [[disguise/shaman]] outfit (game data)."
       - "Level 3 adds [[target/antigono-henriquez-rosas]] by consumed poison, and [[npc/followers|Followers]]: [[target/ezer-avila-villaneuva|Ezer]] and [[target/antigono-henriquez-rosas|Antígono]] must die while at least three villagers follow you; if all [[npc/followers|followers]] die, the level fails (game data)."
     loadout:
       start: start/shamans-hut
-      suit: Any suit
-      pistol: item/krugermeier-2-2
-      gear: [item/modern-lethal-syringe, item/lockpick-mk-iii]
-      smuggle: "Level 3: [[item/lethal-poison-vial]] at the [[pickup/village-construction-building]] (the written plan)"
+      suit: "Any suit"
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/lockpick]
+      smuggle: "Level 3: your [[gear/lethal-poison|lethal poison]] (pills or a vial) at the [[pickup/village-construction-building]] (the written plan)"
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "Level 1 needs nothing. Levels 2 and 3 are the written plan's loadout (ludo.guide parts 468, 469)."
     legs:
       - id: l1
         at: exit/village-bus-stop
         do: "Level 1: the Shaman down, Yeager killed"
-        text: "Get up at once and knock [[npc/taita|the Shaman]] out from behind (you are unarmed in the suit until you have his outfit; written plan). [[target/gregory-m-yeager|Yeager]] stays where he is: grab him from behind too (no punch, it alerts the stoned tourists). Put on [[npc/taita|the Shaman]]'s outfit, then snap [[target/gregory-m-yeager|Yeager]]'s neck. Out through the gap in the wall inside the tunnel to the road and to the [[exit/village-bus-stop]]."
+        text: "Get up at once and knock [[npc/taita|the Shaman]] out from behind (you are unarmed in the suit until you have his outfit; written plan). [[target/gregory-m-yeager|Yeager]] stays where he is: grab him from behind too (no punch, it alerts the stoned tourists)."
+        sources: [sfx-ludo-468, sfx-wiki-merle]
+      - id: l1-b
+        do: "Level 1: the outfit, Yeager's neck, out"
+        text: "Put on [[npc/taita|the Shaman]]'s outfit, then snap [[target/gregory-m-yeager|Yeager]]'s neck. Out through the gap in the wall inside the tunnel to the road and to the [[exit/village-bus-stop]]."
         sources: [sfx-ludo-468, sfx-wiki-merle]
       - id: l2
         at: area/martinez-compound
         do: "Level 2: Ezer by the syringe in the compound"
-        text: "As level 1. Then run to the main entrance of [[area/martinez-compound|Martínez' compound]] and on to the front door before the camera turns your way. In the bathroom turn on the sink to bring in the guard who watches [[target/ezer-avila-villaneuva|Ezer]]; when he goes in, close the door behind him, step away and throw a coin several steps left of the door. [[target/ezer-avila-villaneuva|Ezer]] comes to it: stab him from behind with the [[item/modern-lethal-syringe]]. Out through the gate down to the [[area/waterside]], up the first stairs and to the [[exit/village-bus-stop]]."
+        text: "As level 1. Then run to the main entrance of [[area/martinez-compound|Martínez' compound]] and on to the front door before the camera turns your way. In the bathroom turn on the sink to bring in the guard who watches [[target/ezer-avila-villaneuva|Ezer]]; when he goes in, close the door behind him, step away and throw a coin several steps left of the door."
+        sources: [sfx-ludo-468, sfx-wiki-merle]
+      - id: l2-b
+        do: "Level 2: Ezer stabbed at the coin, out"
+        text: "[[target/ezer-avila-villaneuva|Ezer]] comes to it: stab him from behind with the [[gear/lethal-poison|lethal syringe]]. Out through the gate down to the [[area/waterside]], up the first stairs and to the [[exit/village-bus-stop]]."
         sources: [sfx-ludo-468, sfx-wiki-merle]
       - id: l3
         do: "Level 3: followers, Ezer, Antígono's stew"
+        text: "As level 1. In the village walk close to people (the man at the gas station first) to gather [[npc/followers|followers]], take the [[gear/lethal-poison|lethal poison]] from the [[pickup/village-construction-building]], and wait at the compound's gate until at least three follow you and the camera has turned away."
+        sources: [sfx-ludo-468, sfx-ludo-469, sfx-wiki-merle, sf-peacock]
+      - id: l3-b
+        do: "Level 3: Ezer, then Antígono's pot"
         earns: [the-merle-revelation]
-        text: "As level 1. In the village walk close to people (the man at the gas station first) to gather [[npc/followers|followers]], take the [[item/lethal-poison-vial]] from the [[pickup/village-construction-building]], and wait at the compound's gate until at least three follow you and the camera has turned away. Kill [[target/ezer-avila-villaneuva|Ezer]] as on level 2. Back via the [[area/waterside]] to [[poi/antigonos-house]]: go in and close the door, put a coin in the north-west corner to send his wife there, and poison the pot. [[target/antigono-henriquez-rosas|Antígono]] tastes it and dies. Out by the [[exit/village-bus-stop]]."
+        text: "Kill [[target/ezer-avila-villaneuva|Ezer]] as on level 2. Back via the [[area/waterside]] to [[poi/antigonos-house]]: go in and close the door, put a coin in the north-west corner to send his wife there, and poison the pot. [[target/antigono-henriquez-rosas|Antígono]] tastes it and dies. Out by the [[exit/village-bus-stop]]."
         note: "[[npc/followers|Followers]] do not enter the compound and stare from the entrance (wiki), so check you still have three when you kill."
         unverified: "Whether the [[npc/followers|followers]] still count while they wait outside the compound is not stated; the written plan kills [[target/ezer-avila-villaneuva|Ezer]] inside it (part 469). If the level fails there, gather more and lure him to the gate. Game data also has an event for [[target/antigono-henriquez-rosas|Antígono]] dying without enough [[npc/followers|followers]], so keep three with you until the poison has worked."
         sources: [sfx-ludo-468, sfx-ludo-469, sfx-wiki-merle, sf-peacock]
@@ -101,7 +116,10 @@ runs:
   - id: run-3
     title: "Escalation 3: The Montague Audacity"
     scope: unlocks
+    ruleset: none
+    requires: [{ gear: sedative-poison, with: [syringe] }]
     status: { kills: ok, seen: ok, bodies: "Hide the bodies the steps name; an alarm brings the cave guards.", cameras: "Level 3: a recording must be deleted within two minutes, or the level fails.", clothes: ok, weapon: any, exit: any, alive: none }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     goal: "From the [[start/submarine-cave]]: [[target/heber-griego-sepulveda|Heber]] shot in his tunnel and put in the container, [[target/uberto-navarrete-casares|Uberto]] blown up by a propane flask at the workbench; from level 2 the laptop hacked; on level 3 the extra camera shot first."
     rules:
       - "Every level: [[target/heber-griego-sepulveda]] and [[target/uberto-navarrete-casares]], any method (wiki)."
@@ -110,22 +128,37 @@ runs:
     loadout:
       start: start/submarine-cave
       suit: "Start disguise: [[disguise/submarine-crew]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii, item/modern-sedative-syringe]
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/sedative-poison]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The written plan's loadout (ludo.guide part 469). The syringe is for level 2's last crewman."
     legs:
       - id: l1
         at: exit/village-bus-stop
+        marks: [object/destroy-evidence#1]
         do: "Level 1: Heber shot, Uberto and the flask"
-        marks: ["object/destroy-evidence#1"]
-        text: "Go north-east into the tunnel where [[target/heber-griego-sepulveda|Heber]] stands. Follow the patrolling guard away from him, hide by the metal pillar, and when the guard goes down the second stairs shoot [[target/heber-griego-sepulveda|Heber]] in the head; put him in the container, take his weapon. Climb down the pipe behind the container to [[target/uberto-navarrete-casares|Uberto]]. Throw a coin in front of the container near him to bring the guard; knock him out at the coin and put him in. Take the [[item/propane-flask]] from the shelves at the rock wall, set it by the torpedo on the workbench near [[target/uberto-navarrete-casares|Uberto]], crouch at the end of the shelves and shoot it twice. Run south over the counter and west into the [[area/crew-quarters]], shoot the recorder, out of the west door, up the cave entrance by the pharmacy and to the [[exit/village-bus-stop]]."
+        text: "Go north-east into the tunnel where [[target/heber-griego-sepulveda|Heber]] stands. Follow the patrolling guard away from him, hide by the metal pillar, and when the guard goes down the second stairs shoot [[target/heber-griego-sepulveda|Heber]] in the head; put him in the container, take his weapon."
+        sources: [sfx-ludo-469, sfx-wiki-montague, sf-hitmaps]
+      - id: l1-b
+        do: "Level 1: down to Uberto, his guard out"
+        text: "Climb down the pipe behind the container to [[target/uberto-navarrete-casares|Uberto]]. Throw a coin in front of the container near him to bring the guard; knock him out at the coin and put him in."
+        sources: [sfx-ludo-469, sfx-wiki-montague, sf-hitmaps]
+      - id: l1-c
+        do: "Level 1: the flask by the torpedo, out"
+        text: "Take the [[item/propane-flask]] from the shelves at the rock wall, set it by the torpedo on the workbench near [[target/uberto-navarrete-casares|Uberto]], crouch at the end of the shelves and shoot it twice. Run south over the counter and west into the [[area/crew-quarters]], shoot the recorder, out of the west door, up the cave entrance by the pharmacy and to the [[exit/village-bus-stop]]."
         sources: [sfx-ludo-469, sfx-wiki-montague, sf-hitmaps]
       - id: l2
         do: "Level 2: clear the laptop, hack it"
-        text: "[[target/heber-griego-sepulveda|Heber]] as on level 1, and take his [[disguise/elite-guard]] outfit. Down to [[target/uberto-navarrete-casares|Uberto]]: coin for the guard, knock out, container; coin for the enforcing guard, hide behind the shelves, knock him out, container, take his shotgun; coin for [[target/uberto-navarrete-casares|Uberto]], snap his neck at the container. Put a gun on the planks by the crates near the stairs up to the laptop: the patrolling guard carries it to the weapons box in the [[area/crew-quarters]]. In the quarters knock out the enforcing guard by the sink and hide him, shoot the recorder, take the [[item/fire-extinguisher]] and knock out the guard who brings the gun. Back out, drop a gun in front of the guard standing by the laptop and knock him out when he brings it in. Put a coin by the crewman north of the laptop and sedate him with the syringe. Hack the laptop. Out as on level 1."
+        text: "[[target/heber-griego-sepulveda|Heber]] as on level 1, and take his [[disguise/elite-guard]] outfit. Down to [[target/uberto-navarrete-casares|Uberto]]: coin for the guard, knock out, container; coin for the enforcing guard, hide behind the shelves, knock him out, container, take his shotgun; coin for [[target/uberto-navarrete-casares|Uberto]], snap his neck at the container."
+        sources: [sfx-ludo-469, sfx-wiki-montague]
+      - id: l2-b
+        do: "Level 2: the quarters cleared, the recorder"
+        text: "Put a gun on the planks by the crates near the stairs up to the laptop: the patrolling guard carries it to the weapons box in the [[area/crew-quarters]]. In the quarters knock out the enforcing guard by the sink and hide him, shoot the recorder, take the [[item/fire-extinguisher]] and knock out the guard who brings the gun."
+        sources: [sfx-ludo-469, sfx-wiki-montague]
+      - id: l2-c
+        do: "Level 2: the laptop's guards, the hack"
+        text: "Back out, drop a gun in front of the guard standing by the laptop and knock him out when he brings it in. Put a coin by the crewman north of the laptop and sedate him with the syringe. Hack the laptop. Out as on level 1."
         sources: [sfx-ludo-469, sfx-wiki-montague]
       - id: l3
         do: "Level 3: the extra camera first, then level 2"
@@ -137,7 +170,9 @@ runs:
   - id: run-4
     title: "Escalation 4: The Calvino Cacophony"
     scope: unlocks
+    ruleset: none
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "From level 2 every target by an explosion except [[target/liberto-velasquez-linares|Liberto]] on level 2", exit: "[[exit/village-bus-stop]]", alive: none }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     goal: "At the [[area/town-plaza]] during the statue unveiling: [[target/ananias-ayala-centeno|Ananías]] at his stove; from level 2 his stove blown up and [[target/liberto-velasquez-linares|Liberto]] by the gas canister on the walkway; on level 3 a propane flask on the stage for [[target/the-band|the three band members]], shot from the rifle."
     rules:
       - "Level 1: [[target/ananias-ayala-centeno]], any method (wiki)."
@@ -146,12 +181,12 @@ runs:
       - "This escalation adds a [[item/wrench]] in the barber shop next to [[poi/ananias-house]] and extra propane flasks around it (wiki)."
     loadout:
       start: start/village-bus-stop
-      suit: Any suit
-      pistol: item/krugermeier-2-2
-      gear: [item/coin, item/lockpick-mk-iii]
-      smuggle: "Level 3: [[item/sieger-300-ghost]] at the [[pickup/village-construction-building]]"
+      suit: "Any suit"
+      pistol: gear/silenced-pistol
+      gear: [item/coin, gear/lockpick]
+      smuggle: "Level 3: a suppressed [[gear/sniper-rifle]] at the [[pickup/village-construction-building]]"
       notes:
-        - "Level 3 is the written plan's loadout (ludo.guide part 468). Level 1 can be done with the [[item/modern-lethal-syringe]] from the [[start/village-hostel]] (part 467), if you prefer."
+        - "Level 3 is the written plan's loadout (ludo.guide part 468). Level 1 can be done with the [[gear/lethal-poison|lethal syringe]] from the [[start/village-hostel]] (part 467), if you prefer."
     legs:
       - id: l1
         do: "Level 1: Ananías at his stove"
@@ -160,20 +195,42 @@ runs:
         sources: [sfx-ludo-467, sfx-wiki-calvino]
       - id: l2
         do: "Level 2: the stove blown up, Liberto by the canister"
-        text: "Take the [[item/wrench]] from the barber shop. Bring the soldier out of the house with a coin. Knock [[target/ananias-ayala-centeno|Ananías]] out by the stove, turn the stove off, loosen it with the wrench and shoot it from outside: he dies in the blast. Then shoot the gas canister on the walkway above when [[target/liberto-velasquez-linares|Liberto]] passes it. Out by the [[exit/village-bus-stop]]."
+        text: "Take the [[item/wrench]] from the barber shop. Bring the soldier out of the house with a coin. Knock [[target/ananias-ayala-centeno|Ananías]] out by the stove, turn the stove off, loosen it with the wrench and shoot it from outside: he dies in the blast."
+        sources: [sfx-ludo-467, sfx-wiki-calvino]
+      - id: l2-b
+        do: "Level 2: Liberto by the canister, out"
+        text: "Then shoot the gas canister on the walkway above when [[target/liberto-velasquez-linares|Liberto]] passes it. Out by the [[exit/village-bus-stop]]."
         note: "The written plan lures the soldier with a remote audio device and the wrench (part 467); the wiki: wrench, stove off, gas leak, in that order."
         sources: [sfx-ludo-467, sfx-wiki-calvino]
       - id: l3
         do: "Level 3: Liberto, the stove, and a flask on the stage"
+        text: "Take the wrench, then the rifle case from the [[pickup/village-construction-building]]. Behind the [[area/drummers-apartment]] throw the case to the left of the container to bring the woman there, knock her out, take her key."
+        sources: [sfx-ludo-468, sfx-wiki-calvino]
+      - id: l3-b
+        do: "Level 3: Liberto shot from the stairs"
+        text: "With the rifle near the top of the stairs there, aim south at the top of the gas canister on [[target/liberto-velasquez-linares|Liberto]]'s walkway: shoot it once when he passes to bring him closer, then again to kill him."
+        sources: [sfx-ludo-468, sfx-wiki-calvino]
+      - id: l3-c
+        do: "Level 3: the drummer's outfit, the stove sabotaged"
+        text: "In the panic go into the apartment for the [[disguise/band-member-drummer]] outfit and on to the front door of [[poi/ananias-house]]. When he calms down, throw a coin into the corner by the window, sabotage the stove while he walks to it, run up to the small shop above, climb out of the window and take the propane flask lying there."
+        sources: [sfx-ludo-468, sfx-wiki-calvino]
+      - id: l3-d
+        do: "Level 3: the flask on the stage"
+        text: "Down the stairs to the [[area/town-plaza]] and onto the stage: put the flask to the left of the guitar rack in front of the red stool. Back to the rifle: [[target/ananias-ayala-centeno|Ananías]] blows himself up at the stove."
+        sources: [sfx-ludo-468, sfx-wiki-calvino]
+      - id: l3-e
+        do: "Level 3: the band and the flask, out"
         earns: [the-calvino-cacophony]
-        text: "Take the wrench, then the rifle case from the [[pickup/village-construction-building]]. Behind the [[area/drummers-apartment]] throw the case to the left of the container to bring the woman there, knock her out, take her key. With the rifle near the top of the stairs there, aim south at the top of the gas canister on [[target/liberto-velasquez-linares|Liberto]]'s walkway: shoot it once when he passes to bring him closer, then again to kill him. In the panic go into the apartment for the [[disguise/band-member-drummer]] outfit and on to the front door of [[poi/ananias-house]]. When he calms down, throw a coin into the corner by the window, sabotage the stove while he walks to it, run up to the small shop above, climb out of the window and take the propane flask lying there. Down the stairs to the [[area/town-plaza]] and onto the stage: put the flask to the left of the guitar rack in front of the red stool. Back to the rifle: [[target/ananias-ayala-centeno|Ananías]] blows himself up at the stove. When the band is together again, shoot the flask twice. Drop the rifle, out by the [[exit/village-bus-stop]]."
-        note: "Do not set the flask on the stool itself: the first shot can knock it off (part 468)."
+        text: "When the band is together again, shoot the flask twice. Drop the rifle, out by the [[exit/village-bus-stop]]."
+        note: "Do not set the flask on the stool itself: the first shot can knock it off (part 468). Cross-map: your twelfth HITMAN 2 escalation if you play them in this order: Escalation Track 2 tier 5 (game data: an emetic gas grenade)."
         sources: [sfx-ludo-468, sfx-wiki-calvino]
 
   - id: run-5
     title: "Escalation 5: The Turms Infatuation"
     scope: unlocks
+    ruleset: none
     status: { kills: ok, seen: "Level 3: being spotted doing anything suspicious or illegal fails the level", bodies: "Hide every body; [[target/hector-delgado|Héctor]]'s body is found easily", cameras: "Shoot the recorder in the [[area/vanishers-office]]", clothes: ok, weapon: "the [[item/letterbomb-parcel]] for [[target/hector-delgado|Héctor]]; never lose it", exit: "Level 3: only [[exit/speedboat]] or [[exit/ricos-supercar]]", alive: none }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     goal: "From the [[start/mansion-basement]]: the parcel from the safe in the [[area/vanishers-office]], [[target/hector-delgado|Héctor]] knocked out in his bathroom with the parcel at his side, the [[exit/speedboat|speedboat]] key from [[npc/rico-delgado|Rico]]'s bedroom, and the parcel set off on the way to the [[exit/speedboat]]."
     rules:
       - "Every level: retrieve the [[item/letterbomb-parcel]] and kill [[target/hector-delgado]] with it; the level fails if the parcel is lost or out of reach (game data)."
@@ -182,35 +239,61 @@ runs:
     loadout:
       start: start/mansion-basement
       suit: "Start disguise: [[disguise/mansion-staff]]"
-      pistol: item/krugermeier-2-2
-      gear: [item/lockpick-mk-iii, item/coin]
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
       smuggle: null
       notes:
         - "The written plan's loadout (ludo.guide part 465)."
     legs:
       - id: l1
         at: exit/speedboat
+        marks: [item/letterbomb-parcel, object/destroy-evidence#2, item/speedboat-key]
         do: "Level 1: parcel, Héctor in his bathroom, the speedboat"
-        marks: [item/letterbomb-parcel, "object/destroy-evidence#2", item/speedboat-key]
-        text: "Out of the west door, drop your pistol, take a [[item/fire-extinguisher]] and throw it to bring the enforcing guard; wait in the [[poi/money-room]] by the door with another extinguisher, knock him out when he comes in, put him in the container and take his [[disguise/mansion-guard]] outfit and rifle. Wait at the door of the [[area/vanishers-office]] until [[npc/the-vanisher|the Vanisher]] goes into the corner; go in, close the door, hide in the closet, and when the guard walks off, knock [[npc/the-vanisher|the Vanisher]] out (written plan; your pistol lies at the west door). Take the combination, open the safe, take the [[item/letterbomb-parcel]]; [[npc/the-vanisher|the Vanisher]] into the closet; shoot the recorder. Up to [[area/hectors-room]], pick its door, throw a coin into the bathroom corner: [[target/hector-delgado|Héctor]] goes in; knock him out and put the parcel by him (set it down, never throw it). Through the [[area/lobby]] and the patio up to [[area/ricos-bedroom]] for the [[exit/speedboat|speedboat]] key, run to the boat and set off the parcel just before you get there."
+        text: "Out of the west door, drop your pistol, take a [[item/fire-extinguisher]] and throw it to bring the enforcing guard; wait in the [[poi/money-room]] by the door with another extinguisher, knock him out when he comes in, put him in the container and take his [[disguise/mansion-guard]] outfit and rifle."
+        sources: [sfx-ludo-465, sfx-wiki-turms, sf-hitmaps]
+      - id: l1-b
+        do: "Level 1: the Vanisher knocked out"
+        text: "Wait at the door of the [[area/vanishers-office]] until [[npc/the-vanisher|the Vanisher]] goes into the corner; go in, close the door, hide in the closet, and when the guard walks off, knock [[npc/the-vanisher|the Vanisher]] out (written plan; your pistol lies at the west door)."
+        sources: [sfx-ludo-465, sfx-wiki-turms, sf-hitmaps]
+      - id: l1-c
+        do: "Level 1: the parcel from the safe"
+        text: "Take the combination, open the safe, take the [[item/letterbomb-parcel]]; [[npc/the-vanisher|the Vanisher]] into the closet; shoot the recorder."
+        sources: [sfx-ludo-465, sfx-wiki-turms, sf-hitmaps]
+      - id: l1-d
+        do: "Level 1: Héctor in his bathroom"
+        text: "Up to [[area/hectors-room]], pick its door, throw a coin into the bathroom corner: [[target/hector-delgado|Héctor]] goes in; knock him out and put the parcel by him (set it down, never throw it)."
+        sources: [sfx-ludo-465, sfx-wiki-turms, sf-hitmaps]
+      - id: l1-e
+        do: "Level 1: the speedboat key, the parcel set off"
+        text: "Through the [[area/lobby]] and the patio up to [[area/ricos-bedroom]] for the [[exit/speedboat|speedboat]] key, run to the boat and set off the parcel just before you get there."
         sources: [sfx-ludo-465, sfx-wiki-turms, sf-hitmaps]
       - id: l2
         at: exit/speedboat
         do: "Level 2: the same with more guards"
-        text: "As level 1. The guard outside the [[area/vanishers-office]] now enforces every outfit: after the first guard, lure and knock out the second the same way and hide him in the container. [[npc/the-vanisher|The Vanisher]] sits at his desk and a guard comes over: go in and turn left. In [[area/hectors-room]] an enforcing guard stands still; put the parcel by [[target/hector-delgado|Héctor]] as far from the bathroom door as you can, so the blast does not throw the door open."
+        text: "As level 1. The guard outside the [[area/vanishers-office]] now enforces every outfit: after the first guard, lure and knock out the second the same way and hide him in the container."
+        sources: [sfx-ludo-465, sfx-wiki-turms]
+      - id: l2-b
+        do: "Level 2: the Vanisher and Héctor's guard"
+        text: "[[npc/the-vanisher|The Vanisher]] sits at his desk and a guard comes over: go in and turn left. In [[area/hectors-room]] an enforcing guard stands still; put the parcel by [[target/hector-delgado|Héctor]] as far from the bathroom door as you can, so the blast does not throw the door open."
         sources: [sfx-ludo-465, sfx-wiki-turms]
       - id: l3
         at: exit/speedboat
         do: "Level 3: unseen, the sink, out by the speedboat"
+        text: "The parcel as before, unseen. Through the living room onto the patio and up to [[area/ricos-bedroom]] for the [[exit/speedboat|speedboat]] key (distract the two cleaners first). Back down through the [[area/lobby]] and up to [[area/hectors-room]]; crouch and run into the bathroom past the enforcer."
+        sources: [sfx-ludo-466, sfx-wiki-turms, sf-peacock]
+      - id: l3-b
+        do: "Level 3: the sink, the parcel, out"
         earns: [the-turms-infatuation]
-        text: "The parcel as before, unseen. Through the living room onto the patio and up to [[area/ricos-bedroom]] for the [[exit/speedboat|speedboat]] key (distract the two cleaners first). Back down through the [[area/lobby]] and up to [[area/hectors-room]]; crouch and run into the bathroom past the enforcer. Wait until [[target/hector-delgado|Héctor]] is close to the door behind the desk, then turn on the sink: he comes in. Knock him out, drag him into the north corner, set the parcel on him. Out of the window, down to the ground, run to the [[exit/speedboat]] and set the parcel off as you leave."
+        text: "Wait until [[target/hector-delgado|Héctor]] is close to the door behind the desk, then turn on the sink: he comes in. Knock him out, drag him into the north corner, set the parcel on him. Out of the window, down to the ground, run to the [[exit/speedboat]] and set the parcel off as you leave."
         note: "Turn on the sink only when he is in place; otherwise a guard comes, and there is no closet in that bathroom (part 466)."
         sources: [sfx-ludo-466, sfx-wiki-turms, sf-peacock]
 
   - id: run-6
     title: "Escalation 6: The Delgado Larceny"
     scope: unlocks
+    ruleset: none
     status: { kills: "Levels 1 and 2: allowed. Level 3: only the targets (Silent Assassin).", seen: "Level 3: nobody may see you", bodies: "Never hide [[target/dalmazio-coronado-banuelos|Dalmazio]] before you hold El Matador (level 3, game data); hide everything else.", cameras: "Shoot the recorder in the [[area/vanishers-office]] early", clothes: ok, weapon: "[[item/el-matador]] for [[target/dalmazio-coronado-banuelos|Dalmazio]], electricity for [[target/javier-pedroza|Javier]], an explosion for [[target/enrique-rosas-garay|Enrique]]", exit: "[[exit/helicopter]]", alive: "[[target/dalmazio-coronado-banuelos|Dalmazio]] until you hold El Matador" }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
     goal: "From [[poi/torture-room|the torture room]] with no gear: [[target/javier-pedroza|Javier]] knocked out for his outfit and key, the recorder shot, the safe combination, El Matador from [[npc/rico-delgado|Rico]]'s [[area/ricos-office|office]], [[target/dalmazio-coronado-banuelos|Dalmazio]] shot with it by the tunnel to the [[area/coca-plantation|coca fields]]; from level 2 [[target/javier-pedroza|Javier]] electrocuted; on level 3 [[target/enrique-rosas-garay|Enrique]] blown up in the [[area/ricos-office|office]] bathroom, for [[challenge/the-delgado-larceny-silent-assassin]] too."
     rules:
       - "Every level: retrieve the combination and [[item/el-matador]], kill [[target/dalmazio-coronado-banuelos]] with it; restricted loadout (game data)."
@@ -220,7 +303,7 @@ runs:
     loadout:
       start: poi/torture-room
       suit: "No choice: the level gives you no gear"
-      pistol: "none"
+      pistol: none
       gear: []
       smuggle: null
       notes:
@@ -228,24 +311,128 @@ runs:
     legs:
       - id: l1
         at: exit/helicopter
+        marks: [object/sound-system#1, object/destroy-evidence#2, object/tv#1, object/safe#1]
         do: "Level 1: Javier, the combination, El Matador, Dalmazio"
-        marks: ["object/sound-system#1", "object/destroy-evidence#2", "object/tv#1", "object/safe#1"]
-        text: "At once turn off the sound system behind you: [[target/javier-pedroza|Javier]] comes back. Knock him out, take his [[disguise/mansion-guard]] outfit, his gun, the love letter and the key. In the [[area/vanishers-office]] knock out [[npc/the-vanisher|the Vanisher]], put him in the closet and shoot the recorder. Outside, up the stairs to [[target/dalmazio-coronado-banuelos|Dalmazio]] by the dock: drop the pistol behind him. Run to the big screen of the [[area/cinema|cinema]] and turn it off: the enforcing guard leaves the table with the combination. [[target/dalmazio-coronado-banuelos|Dalmazio]] carries the pistol towards the [[area/production-shed]]: wait at the container by the tunnel to the fields and knock him out there. Take the combination from the [[area/cinema|cinema]] table, go up to [[area/ricos-bedroom]] and into [[area/ricos-office]], stun the guard with a [[item/pool-ball]] when he looks away and open the [[object/safe]]: [[item/el-matador]]. Back to [[target/dalmazio-coronado-banuelos|Dalmazio]], shoot him with it, put him in the container, out by the [[exit/helicopter]]."
+        text: "At once turn off the sound system behind you: [[target/javier-pedroza|Javier]] comes back. Knock him out, take his [[disguise/mansion-guard]] outfit, his gun, the love letter and the key. In the [[area/vanishers-office]] knock out [[npc/the-vanisher|the Vanisher]], put him in the closet and shoot the recorder."
+        sources: [sfx-ludo-466, sfx-wiki-delgado, sf-hitmaps]
+      - id: l1-b
+        do: "Level 1: the pistol and the cinema screen"
+        text: "Outside, up the stairs to [[target/dalmazio-coronado-banuelos|Dalmazio]] by the dock: drop the pistol behind him. Run to the big screen of the [[area/cinema|cinema]] and turn it off: the enforcing guard leaves the table with the combination."
+        sources: [sfx-ludo-466, sfx-wiki-delgado, sf-hitmaps]
+      - id: l1-c
+        do: "Level 1: Dalmazio knocked out at the tunnel"
+        text: "[[target/dalmazio-coronado-banuelos|Dalmazio]] carries the pistol towards the [[area/production-shed]]: wait at the container by the tunnel to the fields and knock him out there."
+        sources: [sfx-ludo-466, sfx-wiki-delgado, sf-hitmaps]
+      - id: l1-d
+        do: "Level 1: the combination, El Matador"
+        text: "Take the combination from the [[area/cinema|cinema]] table, go up to [[area/ricos-bedroom]] and into [[area/ricos-office]], stun the guard with a [[item/pool-ball]] when he looks away and open the [[object/safe]]: [[item/el-matador]]."
+        sources: [sfx-ludo-466, sfx-wiki-delgado, sf-hitmaps]
+      - id: l1-e
+        do: "Level 1: Dalmazio shot, the helicopter"
+        text: "Back to [[target/dalmazio-coronado-banuelos|Dalmazio]], shoot him with it, put him in the container, out by the [[exit/helicopter]]."
         note: "If the enforcing guard does not leave the table for the screen, restart the level (part 466)."
         sources: [sfx-ludo-466, sfx-wiki-delgado, sf-hitmaps]
       - id: l2
         at: exit/helicopter
         do: "Level 2: the locked room, Javier in a live puddle"
-        text: "Turn off the sound system: [[target/javier-pedroza|Javier]] comes in with the key. Knock him out, take outfit and key, turn on the tap at the end of the room so that a puddle forms under the chair, and leave him there. In the [[area/vanishers-office]] knock out [[npc/the-vanisher|the Vanisher]], put him in the closet and shoot the recorder, as on level 1. Take the [[item/car-battery]] from the [[area/wine-cellar]] by the container, come back, drag [[target/javier-pedroza|Javier]] onto the puddle and throw the battery into it. Then level 1 from the [[area/cinema|cinema]] on."
+        text: "Turn off the sound system: [[target/javier-pedroza|Javier]] comes in with the key. Knock him out, take outfit and key, turn on the tap at the end of the room so that a puddle forms under the chair, and leave him there. In the [[area/vanishers-office]] knock out [[npc/the-vanisher|the Vanisher]], put him in the closet and shoot the recorder, as on level 1."
+        sources: [sfx-wiki-delgado, sfx-ludo-466]
+      - id: l2-b
+        do: "Level 2: the battery in the puddle"
+        text: "Take the [[item/car-battery]] from the [[area/wine-cellar]] by the container, come back, drag [[target/javier-pedroza|Javier]] onto the puddle and throw the battery into it. Then level 1 from the [[area/cinema|cinema]] on."
         note: "The written plan instead throws the battery where [[target/javier-pedroza|Javier]] walks west (part 466); the wiki gives the puddle under the chair."
         unverified: "That the knocked-out [[target/javier-pedroza|Javier]] is electrocuted by a battery thrown into the puddle is the wiki's line; no player confirms it. If it fails, the level is lost; the written plan's way is the fallback."
         sources: [sfx-wiki-delgado, sfx-ludo-466]
       - id: l3
         at: exit/helicopter
-        do: "Level 3: Enrique in the office bathroom, El Matador within 80 seconds"
         marks: [item/letterbomb-parcel]
+        do: "Level 3: Enrique in the office bathroom, El Matador within 80 seconds"
+        text: "[[target/javier-pedroza|Javier]] as on level 2. In the [[area/vanishers-office]] knock out [[npc/the-vanisher|the Vanisher]], put him in the closet and shoot the recorder, as on level 1. Take the safe combination (HITMAPS: on the desk on Casual and Professional, carried by [[npc/the-vanisher|the Vanisher]] on Master) and the [[item/letterbomb-parcel]] from its safe."
+        sources: [sfx-ludo-467, sfx-wiki-delgado, sf-peacock]
+      - id: l3-b
+        do: "Level 3: Dalmazio knocked out, left lying"
+        text: "Knock [[target/dalmazio-coronado-banuelos|Dalmazio]] out at the tunnel container as on level 1, take the combination for [[npc/rico-delgado|Rico]]'s safe if he carries it (part 467: 'knock out [[target/dalmazio-coronado-banuelos|Dalmazio]], obtain his safe combination'; otherwise the note on the [[area/cinema|cinema]] table as on level 1), and leave him lying, not hidden."
+        sources: [sfx-ludo-467, sfx-wiki-delgado, sf-peacock]
+      - id: l3-c
+        do: "Level 3: Enrique in the office bathroom"
+        text: "In [[area/ricos-office]] turn on the sink of its bathroom: [[target/enrique-rosas-garay|Enrique]] comes in; knock him out and set the parcel by him."
+        sources: [sfx-ludo-467, sfx-wiki-delgado, sf-peacock]
+      - id: l3-d
+        do: "Level 3: El Matador within 80 seconds, out"
         earns: [the-delgado-larceny, the-delgado-larceny-silent-assassin]
-        text: "[[target/javier-pedroza|Javier]] as on level 2. In the [[area/vanishers-office]] knock out [[npc/the-vanisher|the Vanisher]], put him in the closet and shoot the recorder, as on level 1. Take the safe combination (HITMAPS: on the desk on Casual and Professional, carried by [[npc/the-vanisher|the Vanisher]] on Master) and the [[item/letterbomb-parcel]] from its safe. Knock [[target/dalmazio-coronado-banuelos|Dalmazio]] out at the tunnel container as on level 1, take the combination for [[npc/rico-delgado|Rico]]'s safe if he carries it (part 467: 'knock out [[target/dalmazio-coronado-banuelos|Dalmazio]], obtain his safe combination'; otherwise the note on the [[area/cinema|cinema]] table as on level 1), and leave him lying, not hidden. In [[area/ricos-office]] turn on the sink of its bathroom: [[target/enrique-rosas-garay|Enrique]] comes in; knock him out and set the parcel by him. Take [[item/el-matador]] from the [[area/ricos-office|office]] safe and run: shoot [[target/dalmazio-coronado-banuelos|Dalmazio]] with it within 80 seconds and put him in the container. Set off the parcel as you reach the [[exit/helicopter]]."
+        text: "Take [[item/el-matador]] from the [[area/ricos-office|office]] safe and run: shoot [[target/dalmazio-coronado-banuelos|Dalmazio]] with it within 80 seconds and put him in the container. Set off the parcel as you reach the [[exit/helicopter]]."
         note: "If [[npc/rico-delgado|Rico]] comes into the [[area/ricos-office|office]] while you lure, knock him out too and leave him in his chair (part 467). Knocked-out people do not cost Silent Assassin; [[target/enrique-rosas-garay|Enrique]]'s body is found only after you are gone."
         unverified: "Whether 80 seconds reach from the [[area/ricos-office|office]] to the tunnel container is not stated; the written plan does it this way (part 467). Whether the blast in the bathroom reaches a knocked-out [[npc/rico-delgado|Rico]] in the [[area/ricos-office|office]] is also unknown; a non-target killed by it would cost Silent Assassin. If the 80 seconds are too tight, knock [[target/dalmazio-coronado-banuelos|Dalmazio]] out nearer the [[area/mansion|mansion]]: the [[area/cinema|cinema]]'s transistor radio draws him (wiki)."
         sources: [sfx-ludo-467, sfx-wiki-delgado, sf-peacock]
+
+  - id: run-7
+    title: "Escalation 7: The MacMillan Surreptition"
+    scope: unlocks
+    ruleset: none
+    requires: [{ gear: sedative-poison, with: [syringe] }]
+    status: { kills: ok, seen: ok, bodies: "Drag each target out of his partner's sight; a found body fails nothing.", cameras: ok, clothes: ok, weapon: "a machete for [[target/floreal-cordova-melgar|Floreal]], a pistol for [[target/licio-dominguez-camarillo|Licio]], a melee kill for [[target/ciril-adame-cabrera|Ciril]]", exit: "[[exit/helicopter]] on levels 1 and 2, [[exit/pickup-truck]] on level 3", alive: none }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
+    goal: "Crouched in the foliage of the [[area/coca-plantation|coca fields]] the whole time: [[target/floreal-cordova-melgar|Floreal]] killed with a thrown machete, from level 2 [[target/licio-dominguez-camarillo|Licio]] shot by the botany lab, on level 3 [[target/ciril-adame-cabrera|Ciril]] killed by hand on the [[area/jungle|jungle]] path and away in the soldiers' truck."
+    rules:
+      - "Every level: never more than 15 seconds out of the foliage (game data: the Hiding in Foliage complication); most foliage hides you only while you crouch (wiki). [[target/floreal-cordova-melgar]] must die by a machete; any other death of him fails the level (game data)."
+      - "Level 2 adds [[target/licio-dominguez-camarillo]] by a pistol; level 3 adds [[target/ciril-adame-cabrera]] by a melee kill and takes the [[exit/helicopter]] away (game data). Any other death of either fails the level."
+      - "Every level starts at the level's own entrance in the [[area/coca-plantation|coca fields]] in a field worker's outfit, whatever starts you have unlocked (game data: the contracts name one entrance, used only by this escalation; wiki)."
+    loadout:
+      start: start/coca-fields
+      suit: "Start disguise: the field worker's outfit (the level fixes it)"
+      pistol: gear/silenced-pistol
+      gear: [item/coin, gear/sedative-poison]
+      smuggle: null
+      notes:
+        - "The written plan's loadout (ludo.guide parts 464, 465): a silenced pistol for [[target/licio-dominguez-camarillo|Licio]], coins, and a sedative syringe for the truck guard on level 3."
+        - "The start shown is the nearest mastery start, the [[start/coca-fields]] (level 13); the level itself puts you at its own entrance there, which is not that start (game data)."
+    legs:
+      - id: l1
+        at: item/machete
+        do: "Level 1: the machete from the tree"
+        text: "Rules of level 1: kill [[target/floreal-cordova-melgar|Floreal]] with a machete, never 15 seconds out of the foliage. Crouch in the foliage at once and stay crouched. Go north into the field and west to the large tree: take the [[item/machete]] stuck in it. Come back to the foliage north of the north-east corner of the open-air shelter where you started."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps, sfx-ludo-465]
+      - id: l1-b
+        do: "Level 1: Floreal stopped, the machete thrown"
+        text: "Drop the machete. When [[target/floreal-cordova-melgar|Floreal]] and his partner come close, run in a tight crouched circle in the foliage: he stops and his partner walks on. Pick up the machete, get behind him and throw it to kill him. Drag him north to the rock wall."
+        note: "The wiki's way: wait until he walks into the foliage that covers his whole body, or lure him into it with a thrown item, and kill him there. He is an enforcer for the field worker's outfit."
+        unverified: "One written route (ludo.guide part 464). If you lure his partner instead, knock the partner out first and hide him."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps]
+      - id: l1-c
+        at: exit/helicopter
+        do: "Level 1: out by the helicopter"
+        text: "Through the fields south-east, foliage to foliage, to the [[exit/helicopter]]: the last foliage is a few metres from it."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps]
+      - id: l2
+        do: "Level 2: Floreal as on level 1"
+        text: "Rules of level 2: as level 1, and [[target/licio-dominguez-camarillo|Licio]] by a pistol. Kill [[target/floreal-cordova-melgar|Floreal]] exactly as on level 1."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps]
+      - id: l2-b
+        at: area/botany-lab
+        do: "Level 2: Licio shot by the botany lab"
+        text: "[[target/licio-dominguez-camarillo|Licio]] walks back and forth on the west path by the entrance to the [[area/smuggling-cave]] and the [[area/botany-lab]]. From the tall foliage at its south end, by the lab, throw a coin into the plants; when he comes in, shoot him with your [[gear/silenced-pistol]]. Dump him into the river if someone may find him."
+        note: "The wiki: he never walks into foliage by himself, but there is foliage on both sides of his whole path. A drug lab worker smokes outside the lab and a camera hangs above him; stay in the plants."
+        unverified: "The written route's level 2 plan is cut off after the lab worker at the fusebox (ludo.guide part 464); this is the wiki's plan. If his partner comes with him, wait for a moment when he is alone."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps]
+      - id: l2-c
+        at: exit/helicopter
+        do: "Level 2: out by the helicopter"
+        text: "Back through the fields, foliage to foliage, to the [[exit/helicopter]]."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps]
+      - id: l3
+        do: "Level 3: Floreal and Licio as before"
+        text: "Rules of level 3: as level 2, and [[target/ciril-adame-cabrera|Ciril]] killed in melee; no [[exit/helicopter]]. [[target/floreal-cordova-melgar|Floreal]] and [[target/licio-dominguez-camarillo|Licio]] exactly as on level 2."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps, sfx-ludo-465]
+      - id: l3-b
+        do: "Level 3: Ciril killed by hand"
+        text: "Foliage to foliage to the Coca Field Path above the [[area/plane-crash]], where [[target/ciril-adame-cabrera|Ciril]] patrols with another soldier. Throw a coin or rustle the leaves to draw them; knock out the partner if he stays close, then snap [[target/ciril-adame-cabrera|Ciril]]'s neck."
+        unverified: "Written plan (ludo.guide part 465) and wiki. Whether a knocked-out partner who is found raises an alarm here is not stated; drag him into the plants."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sf-hitmaps, sfx-ludo-465]
+      - id: l3-c
+        at: exit/pickup-truck
+        do: "Level 3: the truck key, out"
+        earns: [the-macmillan-surreptition]
+        warn: [timed]
+        text: "The foliage timer runs until you leave: down the cliff in the foliage, through the gate and past the [[area/shaman-hut]] to the road, foliage to foliage. Come to the truck from the north and get into the foliage there. The soldier in the billed cap has the [[item/car-key]]: draw one with a coin, sedate him from behind with your syringe (the other too if needed), take the key, drive off."
+        note: "Game data: the 15-second limit out of foliage holds from the start of the level to the exit. ludo.guide part 465: 'approach from the north, and get into foliage' before the lure. Cross-map: your fifteenth HITMAN 2 escalation in this order: Escalation Track 2 tier 6 (game data: an ice axe)."
+        sources: [sfx-ludo-464, sfx-wiki-macmillan, sfx-peacock-macmillan, sfx-peacock-macmillan-entrance, sf-hitmaps, sfx-ludo-465, sf-peacock-esc-tiers]
