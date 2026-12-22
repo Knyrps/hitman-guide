@@ -40,30 +40,45 @@
 - { id: disguise/spencer-green, type: disguise, name: 'Spencer "The Hammer" Green', wiki: 'Spencer "The Hammer" Green (outfit)', summary: "The outfit of Cassidy's man." }
 - { id: disguise/server, summary: "Worn by Helen West's four servers and by you at the BBQ Party start. May serve and poison food and drinks openly." }
 
-- { id: poi/wilsons-bathroom, type: poi, name: Wilsons' bathroom, summary: "Where a sick guest of the party goes to throw up. No source names the floor, so it has no marker: it is in the Wilson house. HITMAPS shows wash basins on both floors of the house; on the ground floor a closet and a climb-through window lie beside them, which fits the closet and window the guides mention. Follow him." }
-- { id: poi/house-for-sale, type: poi, name: House for sale, pin: area/schmidt-property, summary: "The Schmidt house. Eleven rooms count for the tour: four on the ground floor, five upstairs with the hallway, the attic and the basement." }
-- { id: poi/janus-backyard, type: poi, name: Janus' back yard, pin: poi/surveillance-down, summary: "Where the two targets meet once every camera has been destroyed." }
-- { id: poi/tree-house, type: poi, name: Tree house, pin: pickup/treehouse, summary: "In the garden of the house for sale. The three scope challenges must be shot from here." }
+- { id: poi/wilsons-bathroom, type: poi, name: ground-floor bathroom, locations: [{ floor: 0, x: 106, y: -106 }], summary: "At the south-west corner of the Wilson Property, not named on the map. Where a sick guest of the party goes to throw up. No source names the floor; it is inferred: the guides mention a closet and a window, and HITMAPS has both only in this bathroom. The pin is its closet." }
+- { id: area/schmidt-property, summary: "The house for sale. Eleven rooms count for the tour: four on the ground floor, five upstairs with the hallway, the attic and the basement." }
+- { id: poi/janus-backyard, type: poi, name: back yard behind the Janus house, pin: poi/surveillance-down, summary: "On the Janus Property, not named on the map. Where the two targets meet once every camera has been destroyed." }
+- { id: poi/tree-house, type: poi, name: tree house, pin: pickup/treehouse, summary: "In the garden of the Schmidt Property. No area label; the agency pickup up there is called Treehouse. The three scope challenges must be shot from here." }
 
 - { id: object/grill, name: Grill, summary: "The Wilsons' grill is out of gas. With a Propane Flask attached the party gets going and Cassidy comes over." }
-- { id: object/serve-food-as-server, name: Serving spot, summary: "At the party. As a Server you hand out plates here, poisoned or not, to guests and to Cassidy." }
+- { id: object/serve-food-as-server, summary: "At the party. As a Server you hand out plates here, poisoned or not, to guests and to Cassidy." }
 - { id: object/hammer-sickle-sculpture, summary: "In Janus' basement. When he stands in front of it you get the prompt to impale him." }
 - { id: object/gramophone, summary: "Upstairs in Janus' house. Turning it on brings him up to listen and tell his story; afterwards he goes down to his old Soviet things." }
 - { id: object/garbage-truck, summary: "Dump a body in the back and press the button on the creek side to compress it." }
 - { id: object/manhole, summary: "Seven of them. Opening one needs a crowbar and is suspicious unless you are dressed as a Construction Worker." }
-- { id: object/mole-hole, summary: "Six in Janus' garden and one next door. Any small item blocks one; suspicious unless dressed as a Gardener." }
+- { id: object/mole-hole, summary: "Ten on the map (HITMAPS), six of them in Janus' garden. Any small item blocks one; suspicious unless dressed as a Gardener." }
 - { id: object/mailbox, summary: "Takes one item. A raised flag draws its owner, and the jogger." }
 - { id: object/camera, summary: "Twelve on Professional, outside and inside the houses of Janus and Cassidy. They must be shot, not switched off, for the meeting to happen." }
-- { id: object/food-plate, summary: "Empty plates that take a food item: one in Janus' kitchen, two at the muffin stand, one at the party, one in the house for sale." }
+- { id: object/food-plate, summary: "Empty plates that take a food item: one in Janus' kitchen, two at the muffin stand, one at the party, one in the living room of the Schmidt Property." }
 - { id: object/cup-of-tea, summary: "The samovar in Janus' kitchen. He drinks from it; it can be poisoned." }
 - { id: object/empty-pack-of-cigarettes, summary: "Next to Janus' oxygen tank. Replace it with a full pack and he smokes." }
 - { id: object/microfilm-projector, summary: "In the Wilsons' attic. Shows the hidden microfilm." }
-- { id: object/video-player, summary: "In the Lewinsky attic. Plays Cassidy's surveillance tape." }
+- { id: object/video-player, summary: "In the Surveillance Loft, the attic of the Lewinsky Property. Plays Cassidy's surveillance tape." }
+
+# Doors and windows from HITMAPS nodes the importer skips (names and positions as there).
+- { id: object/locked-door, type: object, name: Locked Door, summary: "A door or gate that needs a key or a lockpick (HITMAPS). The pins are those the runs use.", locations: [
+    { floor: 0, x: 148.25, y: -100.31, notes: ["North gate of the Batty Property. Requires Batty's House Key"] },
+    { floor: 0, x: 67.62, y: -121.04, notes: ["Griswold Property, from the garage to the basement stairs. Requires Hanson's House Key"] },
+    { floor: 1, x: 108.44, y: -127.88, notes: ["Schmidt Property, upstairs bedroom. Requires Frank Schmidt's Bedroom Key"] }] }
+- { id: object/climb-through, type: object, name: Climb Through, summary: "A window you can climb through (HITMAPS). The pins are those the runs use.", locations: [
+    { floor: 0, x: 105.25, y: -107.23, notes: ["Wilson Property, ground-floor bathroom"] },
+    { floor: 0, x: 105.19, y: -131.75, notes: ["Schmidt Property, ground-floor bathroom"] },
+    { floor: 0, x: 153.88, y: -92.77, notes: ["Cassidy Property, south side, by the fumigation machine"] },
+    { floor: 0, x: 153.82, y: -77.83, notes: ["Cassidy Property, living room"] },
+    { floor: 1, x: 57.03, y: -90.28, notes: ["Janus Property, upstairs bathroom, above the front porch"] },
+    { floor: 1, x: 75.75, y: -95.65, notes: ["Janus' Bedroom, above the back porch"] },
+    { floor: 0, x: 76.94, y: -158.48, notes: ["Creek Shed"] },
+    { floor: 0, x: 153.28, y: -52.03, notes: ["Shed in the Public Park"] }] }
 
 - { id: item/rake, summary: "The only one on the map. Laid on the ground it knocks out the first person who steps on it, and breaks." }
 - { id: item/newspaper, summary: "One lies on the grass, the mailman carries four. Knocks a person out when you hit with it; a thrown one no longer does." }
 - { id: item/package, summary: "For James Batty. The mailman hands the errand to you if you ask before he is knocked out. Delivered, Batty sets it on the table by his shed; knocking him out with it pays Priceless (wiki)." }
-- { id: item/meaty-bone, summary: "Upstairs in the Wilsons' house, by the dog bowl in the room where a server hides (Hitman Forum). The weapon for What's Your Beef?" }
+- { id: item/meaty-bone, summary: "Upstairs on the Wilson Property, by the dog bowl in the room at the south-west corner, where a server hides (HITMAPS, Hitman Forum). The weapon for What's Your Beef?" }
 - { id: item/blueberry-muffin, summary: "On Professional HITMAPS shows two at the muffin stand (the wiki says seven), three in Helen West's kitchen, one in her bedroom, one in the box at the pink van, one on Janus' back porch railing and one at the Construction Site. Mastery 6 adds them to your loadout." }
 - { id: item/propane-flask, summary: "Explodes when shot. One on the grill gets the Wilsons' party going. It fills your hands." }
 
@@ -95,7 +110,7 @@
 - { id: pickup/bench, summary: "Agency pickup for a briefcase with a large item, by a bench near the muffin stand. Mastery 5 in the current game (game data; HITMAPS: 4)." }
 - { id: pickup/park, summary: "Hidden stash in an ashtray in the park. Mastery 16 in the current game (game data; HITMAPS: 4)." }
 - { id: pickup/cassidys-attic, summary: "Agency pickup for a briefcase in Cassidy's attic. Mastery 17 in the current game (game data; HITMAPS: 15)." }
-- { id: pickup/hansons-basement, summary: "Agency pickup for a briefcase in the Griswold basement; using it unlocks the basement doors. Mastery 19 in the current game (game data; HITMAPS: 11)." }
+- { id: pickup/hansons-basement, summary: "Agency pickup for a briefcase in the basement of the Griswold Property, the Hansons' house; using it unlocks the basement doors. Mastery 19 in the current game (game data; HITMAPS: 11)." }
 
 - { id: unlock/tac-4-ar-auto-mk-ii, type: unlock, name: TAC-4 AR Auto Mk II, wiki: TAC-4 AR Auto Mk II, summary: "Whittleton Creek mastery 2. An assault rifle." }
 - { id: unlock/ica-proximity-concussion-device, type: unlock, name: ICA Proximity Concussion Device, wiki: ICA Proximity Concussion Device, summary: "Whittleton Creek mastery 5." }

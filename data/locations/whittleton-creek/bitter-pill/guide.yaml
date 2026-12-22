@@ -11,12 +11,13 @@
 # count `towards` them only.
 intro: >-
   A Special Assignment on this map, played after Another Life: one target, the [[challenge/the-quack|quack]] doctor
-  [[target/galen-vholes|Galen Vholes]], in the house that was for sale in Another Life. 21 challenges, 53,000 XP; none of them
+  [[target/galen-vholes|Galen Vholes]], on the [[area/schmidt-property]], the house that was for sale in Another Life. 21 challenges, 53,000 XP; none of them
   unlocks an item, and they count for this location's mastery, which Another Life has already filled. Three runs: the
   suit-only rating with the water cooler, the sniper rating from the garden, and a final sweep as the [[disguise/mailman]] with
   the kills on branches. Saving works in a Special Assignment, so every kill has a save in front of it. Play order on this
   location: Another Life Runs 1 to 5, then these three runs, then the five escalations.
 rules:
+  - "Map: north is the top. Level -1 is the basement, level 0 the ground floor, level 1 the upper floor, level 2 the attic. [[target/galen-vholes|Vholes]]' house is the [[area/schmidt-property]]; apart from the [[area/vault]] its rooms have no label, so a place in small letters, such as the [[poi/consultation-office]], is a description and not a map label."
   - "Kill and feat challenges pop on the spot and stay earned after a load. The five classic ratings need the mission end."
   - "The universal kill challenges (headshot, drowning, accident, poison, fiber wire) are entries of their own in this mission, 1,000 XP each, and [[challenge/versatile-assassin]] asks for exactly these five. The game data lists them for this contract only, apart from the ones of Another Life."
   - "Electrocution, fire and drowning are all accident kills in the game data, so each of them also pays [[challenge/someone-could-hurt-themselves]] if it is still open."
@@ -47,7 +48,7 @@ runs:
         - "The briefcase is the Steam route's tool: thrown, it knocks out the [[npc/vholes-gardeners|two gardeners]] and the [[npc/clinic-aide|aide]] in the living room from a distance."
         - "The lockpick opens the back door. Fallback: the [[item/vholes-house-key]], carried by both [[npc/clinic-aide|aides]]."
         - "The syringe is for the poison branch only. The [[pickup/bench]] is public and lies on your way from the start."
-        - "Both reports name the [[gear/key-hacker]] for the [[area/vault]] door. It lost its slot to the syringe because the [[item/vault-keycard]] lies on a table in the front room you walk through. If you would rather hack the reader, swap it in for the syringe and take the poison kill another day."
+        - "Both reports name the [[gear/key-hacker]] for the [[area/vault]] door. It lost its slot to the syringe because the [[item/vault-keycard]] lies on the table by the stairs on the ground floor, on your way up. If you would rather hack the reader, swap it in for the syringe and take the poison kill another day."
     saves:
       - { id: office, name: OFFICE, captures: "Second [[npc/clinic-aide|aide]] knocked out, [[target/galen-vholes|Vholes]] alone and awake in or beside his office, you unseen with syringe and pistol." }
     legs:
@@ -59,7 +60,7 @@ runs:
           sources: [steam-bitter-pill, wiki-treehouse-stalker] }
       - { id: door, at: "item/vholes-house-key#1", do: Pick the back door, text: "With the [[gear/lockpick]]. A spare [[item/vholes-house-key]] lies on a small table just inside.", sources: [steam-bitter-pill, hitmaps-bitter-pill] }
       - { id: aide, at: npc/clinic-aide, do: Knock out the aide in the living room, text: "The [[npc/clinic-aide|aide]] who mops the ground floor. Throw the briefcase from behind, then pick it up again.", sources: [steam-bitter-pill, wiki-bitter-pill-walkthrough] }
-      - { id: keycard, at: item/vault-keycard, do: Pocket the Vault Keycard, text: "On a table in the front room on the ground floor, where the [[npc/clinic-aide|aide]] you just knocked out was cleaning. It is for the basement after the kill.", sources: [hitmaps-bitter-pill, wiki-cellar-door, wiki-bitter-pill-walkthrough] }
+      - { id: keycard, at: item/vault-keycard, do: Pocket the Vault Keycard, text: "On the table by the stairs on the ground floor, where the [[npc/clinic-aide|aide]] you just knocked out was cleaning. It is for the basement after the kill.", sources: [hitmaps-bitter-pill, wiki-cellar-door, wiki-bitter-pill-walkthrough] }
       - { id: vacuum, quicksave: "At the top of the stairs, where the Steam author saves too.", at: "object/vacuum-cleaner#3", do: Switch on the vacuum cleaner and take the second aide,
           text: "It stands left of the stairs. The [[npc/clinic-aide|aide]] from the office comes out to switch it off: knock him out. [[target/galen-vholes|Vholes]] then leaves the office by one of its two doors or goes to the window.",
           sources: [steam-bitter-pill, hitmaps-bitter-pill] }
@@ -79,10 +80,10 @@ runs:
           note: "[[challenge/the-quack]] popped on the poison branch; if you skipped that branch it pops here. If [[challenge/someone-could-hurt-themselves]] should stay shut, the drowning and the fire in Run 3 are accident kills too.",
           sources: [wiki-shocking, ludo-wc-580, hitmaps-bitter-pill, whittleton-creek-bitter-pill-peacock-challenges] }
       - { id: cellar, at: object/fusebox, do: Switch off the security system, quicksave: true, earns: [cellar-door],
-          text: "Down to the basement, open the [[area/vault]] door with the [[item/vault-keycard]] and switch off the [[object/fusebox]]. Both are suspicious in any outfit, but only the two [[npc/clinic-aide|aides]] ever come to look, and both are asleep.",
+          text: "Down to the basement, open the door of the [[area/vault]] with the [[item/vault-keycard]] and switch off the [[object/fusebox]]. Both are suspicious in any outfit, but only the two [[npc/clinic-aide|aides]] ever come to look, and both are asleep.",
           note: "If the [[npc/deputies|deputies]] are in the house by now, load the quick save and leave it: the fusebox fits into Run 3, where nothing is rated.",
           sources: [wiki-cellar-door, hitmaps-bitter-pill, wiki-bitter-pill-walkthrough] }
-      - { id: exit, at: exit/bus-stop, do: Leave by the bus stop, earns: [silent-assassin-suit-only, silent-assassin, suit-only], towards: [the-classics, saso-x17, silent-assassin-x17],
+      - { id: exit, at: exit/bus-stop, do: Leave by the Bus Stop, earns: [silent-assassin-suit-only, silent-assassin, suit-only], towards: [the-classics, saso-x17, silent-assassin-x17],
           text: "Out by the back door, over the fence where you came in, and up the street. Leave the briefcase behind if it slows you down.",
           sources: [steam-bitter-pill] }
 
@@ -109,7 +110,7 @@ runs:
     saves:
       - { id: tree, name: TREE, kind: checkpoint, captures: "In the [[poi/tree-house]], rifle still in its briefcase, [[challenge/treehouse-stalker]] popped, nobody touched." }
     legs:
-      - { id: start, at: start/suburb-sign, do: Start at the Suburb Sign as a gardener, text: "At the west end of the street.", sources: [hitmaps-bitter-pill] }
+      - { id: start, at: start/suburb-sign, do: Start at the Suburb Sign as a gardener, text: "At the corner of [[area/mapletree-ln]] and [[area/highland-park-ave]].", sources: [hitmaps-bitter-pill] }
       - { id: rifle, at: pickup/bench, do: Fetch the rifle briefcase, text: "Beside the [[area/muffin-stand]]. Carry it closed.", sources: [hitmaps-bitter-pill] }
       - { id: yard, do: Walk into Vholes' back yard, text: "The outfit is permitted there and has no enforcers at his house. Leave the [[npc/vholes-gardeners|two gardeners]] alone.", sources: [wiki-bitter-pill-walkthrough, ludo-wc-579] }
       - { id: stalker, at: poi/tree-house, do: Watch him from the tree house, earns: [treehouse-stalker],
@@ -120,7 +121,7 @@ runs:
           note: "What the rating asks for, from the game data: the target dies by a sniper rifle, nobody else dies, and nobody who is still alive at the end has seen you. A found body costs nothing and a headshot is not required for the rating, only for [[challenge/straight-shot]].",
           unverified: "Nobody has published this shot: the wiki, the Steam guide, three ludo.guide parts and the Hitman Forum were searched and all kill him indoors. Known: he comes to that window and can be seen from the tree house (that is the challenge). Unknown: whether a bullet reaches him through the window, and whether the [[npc/vholes-gardeners|two gardeners]] below notice the rifle in your hands. If the shot fails or you are seen, load [[save/tree]] and take the indoor route (Steam guide, wiki, ludo.guide part 581): case closed to the back door, pick it, throw the case at the aide in the living room, vacuum cleaner left of the stairs for the second aide, then the rifle on [[target/galen-vholes|Vholes]] as he leaves his office.",
           sources: [wiki-treehouse-stalker, wiki-sniper, whittleton-creek-bitter-pill-peacock-challenges] }
-      - { id: exit, at: exit/bus-stop, do: Leave by the bus stop, earns: [sniper-assassin, the-classics], towards: [sniper-assassin-x17],
+      - { id: exit, at: exit/bus-stop, do: Leave by the Bus Stop, earns: [sniper-assassin, the-classics], towards: [sniper-assassin-x17],
           text: "Leave the rifle, climb down and walk out the way you came. [[challenge/the-classics]] pops because Run 1 brought the other three.",
           note: "This rating counts for the cross-map sniper tiers: the game's list for the tiers names [[challenge/sniper-assassin]] of this mission.",
           sources: [steam-bitter-pill, whittleton-creek-bitter-pill-peacock-classics, whittleton-creek-bitter-pill-peacock-challenges] }
@@ -152,7 +153,7 @@ runs:
       - { id: chair, name: CHAIR, captures: "In the [[poi/consultation-office]] as the [[disguise/mailman]], [[target/galen-vholes|Vholes]] waiting for you to sit, wire, syringe and pistol on you, back-yard deputy already out of the way." }
     legs:
       - { id: start, at: start/suburb-sign, do: Start at the Suburb Sign as a gardener, text: "Go straight to the stash.", sources: [hitmaps-bitter-pill] }
-      - { id: stash, at: pickup/r-cross-driveway, do: Take the explosive from the stash, text: "Then east along the street to his house. Do not cross the [[area/janus-property]].", sources: [hitmaps-bitter-pill] }
+      - { id: stash, at: pickup/r-cross-driveway, do: Take the explosive from the stash, text: "Then round the block by the streets to his house on [[area/stonybrook-rd]]. Do not cross the [[area/janus-property]].", sources: [hitmaps-bitter-pill] }
       - { id: mailbox-save, at: "object/mailbox#13", do: "Save to slot 1 (MAILBOX)", save: mailbox, text: "In front of his house, before anything goes in." }
       - { id: bomb, at: "object/mailbox#13", do: "Branch: the mailbox bomb", earns: [letterboxed, big-bang-theory],
           text: "Put the [[gear/remote-explosive]] into the [[object/mailbox]] and wait across the street. When the [[npc/sheriff-masterson|sheriff]] rings, [[target/galen-vholes|Vholes]] answers the door and then walks out to the mailbox: the first popup comes as he reaches it. Detonate. Watch the second popup, then load.",
@@ -167,7 +168,7 @@ runs:
           text: "Once [[target/galen-vholes|Vholes]] has let the police in, one of the [[npc/deputies|deputies]] wanders the back yard alone. When he examines the garden fence, snap his neck, drag him into the bushes and put on his [[disguise/police-deputy]] uniform: it pops at once. Change straight back, out of sight of the [[npc/vholes-gardeners|two gardeners]].",
           warn: [trespassing],
           unverified: "The game data for this challenge names exactly one outfit id (b210be64-ea03-4983-aa0f-8d18882a23c7) and no outfit name; nothing local says whether that is the deputy's or the sheriff's uniform. The wiki line that both count was not re-read (the wiki answered with a Cloudflare challenge). If no popup comes when you put the deputy's uniform on, take the [[disguise/sheriff-masterson]] uniform from the sheriff instead and treat that as the fallback.",
-          note: "The house must stay calm until you sit, so the body goes into the bushes. The other [[npc/deputies|deputies]] and the [[npc/sheriff-masterson|sheriff]] see through the uniform. The wiki names only the [[disguise/gardener]] outfit as permitted in this yard. A second written way (ludo.guide part 579) pulls a deputy into the shed in the public park with a thrown shovel.",
+          note: "The house must stay calm until you sit, so the body goes into the bushes. The other [[npc/deputies|deputies]] and the [[npc/sheriff-masterson|sheriff]] see through the uniform. The wiki names only the [[disguise/gardener]] outfit as permitted in this yard. A second written way (ludo.guide part 579) pulls a deputy into the [[pickup/park-shed|shed]] of the [[area/public-park]] with a thrown shovel.",
           sources: [wiki-i-am-the-law, ludo-wc-579, wiki-bitter-pill-walkthrough, whittleton-creek-bitter-pill-peacock-challenges] }
       - { id: bell, at: "object/doorbell#2", do: Ring his doorbell as the mailman,
           text: "[[target/galen-vholes|Vholes]] opens and leads you up to the [[poi/consultation-office]]. The wiki's variant is to talk to the [[npc/clinic-aide|aide]] at the front once he has finished with the [[npc/sheriff-masterson|sheriff]]. Follow, but do not sit yet.",
@@ -180,11 +181,11 @@ runs:
           text: "Sit, wait until he stands up and turns away, get up and garrote him with the [[gear/fiber-wire]]. Then load.",
           note: "The published route uses the [[item/stethoscope]] from the desk for this. The wiki says any garrote counts.",
           sources: [ludo-wc-579, wiki-piano-man] }
-      - { id: drown, load: chair, at: poi/upstairs-bathroom, do: "Branch: sick, then drowned", earns: [hold-my-hair, versatile-assassin],
+      - { id: drown, load: chair, do: "Branch: sick, then drowned", earns: [hold-my-hair, versatile-assassin],
           requires: [{ gear: emetic-poison, with: [syringe] }],
           text: "Sit, and when he stands up use your emetic syringe ([[gear/emetic-poison]]) on him from behind. Follow him to the bathroom and drown him in the toilet. Then load.",
           note: "[[challenge/versatile-assassin]] pops here if the accident, the poison and the headshot of Runs 1 and 2 all came. If one is missing it pops with that one. A drowning is an accident kill in the game data, so this branch also pays [[challenge/someone-could-hurt-themselves]] if Run 1 did not.",
-          unverified: "One written source (ludo.guide part 580): stand up when he does, use the emetic syringe, follow him to the bathroom, drown him at the toilet. Which of the bathrooms he walks to is not named there or anywhere else; follow him.",
+          unverified: "One written source (ludo.guide part 580): stand up when he does, use the emetic syringe, follow him to the bathroom, drown him at the toilet. Which of the two bathrooms (one on each floor) he walks to is not named there or anywhere else; follow him.",
           sources: [ludo-wc-580, whittleton-creek-bitter-pill-peacock-challenges] }
       - { id: fire, load: chair, at: object/gasoline-drum, do: "Last: set him on fire", earns: [flammable-snake-oil],
           text: "Sit, and when he stands up subdue him. Drag him down and out of the back door to the red [[object/gasoline-drum]] behind the house; the back-yard deputy is already in the bushes. Lay him beside it, shoot the drum, step back and shoot the puddle. That ends the run: quit to the menu.",

@@ -4,7 +4,7 @@
 
 # The Covert Dispersal
 - { id: target/lance-hanson, type: target, name: Lance Brown Hanson, aliases: [Hanson],
-    summary: "The Covert Dispersal, levels 1 to 3. One of Cassidy's undercover bodyguards at the Wilsons' party. Leans on the fence toward the Schmidt property, smoking. No marker: HITMAPS has no node for his spot at the fence." }
+    summary: "The Covert Dispersal, levels 1 to 3. One of Cassidy's undercover bodyguards at the Wilsons' party. Leans on the fence toward the Schmidt Property, smoking. No marker: HITMAPS has no node for his spot at the fence." }
 - { id: target/daron-blumberg, type: target, name: Daron Blumberg, aliases: [Blumberg], pin: object/grill,
     summary: "The Covert Dispersal, levels 2 and 3. Sits on a sofa by the grill with his phone. The pin is the grill (HITMAPS); his sofa is beside it." }
 - { id: target/barton-rentz, type: target, name: Barton Rentz, aliases: [Rentz],
@@ -62,25 +62,44 @@
 - { id: area/muffin-stand, name: Muffin Stand }
 - { id: area/road-work, name: Road Work }
 - { id: area/construction-site, name: Construction Site }
-- { id: area/gun-room, name: Gun Room, summary: "Upper floor of the Cassidy house. The safe with the golden idol is here; one bodyguard comes in now and then." }
-- { id: area/security-room, name: Security Room, summary: "The kitchen of the Cassidy house, used as security room. The camera recorder stands here." }
+- { id: area/gun-room, name: Gun Room, summary: "Upper floor of the Cassidy Property. The safe with the golden idol is here; one bodyguard comes in now and then." }
+- { id: area/security-room, name: Security Room, summary: "The kitchen of the Cassidy Property, used as security room. The camera recorder stands here." }
 - { id: area/garden-shed, name: Garden Shed }
-- { id: area/wine-cellar, name: Wine Cellar, summary: "Under the Wilsons' house, reached by outside stairs. Nobody goes there." }
+- { id: area/wine-cellar, name: Wine Cellar, summary: "Under the house of the Wilson Property, reached by outside stairs. Nobody goes there." }
 - { id: area/whittleton-creek, name: Whittleton Creek, summary: "The creek along the south and east of the neighbourhood. A body can only be dumped where the bank has no foliage." }
 
-- { id: object/incinerator, summary: "In Helen West's basement. Dump an unconscious body in and switch it on." }
-- { id: object/fumigation-machine, summary: "Two of them. The one on the south side of the Cassidy house takes lethal poison and then gasses the whole house for three minutes, or until someone switches it off. The one at the Batty house poisons nobody." }
+- { id: area/murder-basement, name: Murder Basement, summary: "The basement of the West Property, with the incinerator." }
+- { id: area/stonybrook-rd, name: Stonybrook Rd. }
+
+# Doors, windows and pipes from HITMAPS nodes the importer skips (names and positions as there).
+- { id: object/locked-door, type: object, name: Locked Door, summary: "A door or gate that needs a key or a lockpick (HITMAPS). The pins are those the runs use.", locations: [
+    { floor: 0, x: 102.06, y: -113.44, notes: ["Gate between the back yards of the Wilson and the Schmidt Property. Frank Schmidt's House Key"] },
+    { floor: 0, x: 148.25, y: -100.31, notes: ["North gate of the Batty Property. Requires Batty's House Key"] },
+    { floor: 1, x: 70.53, y: -66.5, notes: ["West Property, Helen West's bedroom. Requires West's House Key"] },
+    { floor: 0, x: 81.34, y: -64.78, notes: ["West Property, shed in the back yard"] }] }
+- { id: object/climb-through, type: object, name: Climb Through, summary: "A window you can climb through (HITMAPS). The pins are those the runs use.", locations: [
+    { floor: 0, x: 83.31, y: -102.23, notes: ["Janus Property, shed in the back yard"] },
+    { floor: 1, x: 150, y: -94.16, notes: ["Cassidy Property, guest room upstairs"] },
+    { floor: 0, x: 171.5, y: -114.78, notes: ["Garden Shed"] },
+    { floor: 0, x: 153.88, y: -92.77, notes: ["Cassidy Property, south side, by the fumigation machine"] },
+    { floor: 0, x: 85.24, y: -64.8, notes: ["West Property, shed in the back yard"] }] }
+- { id: object/pipe, type: object, name: Pipe, summary: "A pipe you can climb (HITMAPS). The pins are those the runs use.", locations: [
+    { floor: 0, x: 147.69, y: -94.62, notes: ["Cassidy Property, by the garage"] },
+    { floor: 0, x: 123.47, y: -105.22, notes: ["Wilson Property, by the front door"] }] }
+
+- { id: object/incinerator, summary: "In the Murder Basement of the West Property. Dump an unconscious body in and switch it on." }
+- { id: object/fumigation-machine, summary: "Two of them. The one on the south side of the Cassidy Property's house takes lethal poison and then gasses the whole house for three minutes, or until someone switches it off. The one on the Batty Property poisons nobody." }
 - { id: object/generator, summary: "Switched on, it pulls the nearest guard over to switch it off." }
 - { id: object/mailbox, summary: "Takes one item." }
 - { id: item/rake, summary: "The only one on the map, behind the pickup truck in the R. Cross driveway. It cannot be thrown, swung or hidden: lay it in someone's path. It breaks on the first person who steps on it." }
 - { id: item/newspaper, summary: "Dale Anderson carries four. It knocks out only as a melee hit; a thrown one just knocks the person down." }
 - { id: item/package, summary: "For James Batty, carried by Dale Anderson. Knocks out as a melee hit or thrown at the head." }
-- { id: item/letter-opener, summary: "In Helen West's bedroom on the upper floor, behind a locked door. Illegal to carry for civilians." }
+- { id: item/letter-opener, summary: "In Helen West's bedroom on the upper floor, behind a locked door (wiki, ludo.guide part 577). Illegal to carry for civilians. No marker: HITMAPS' pin, in the attic, is for Another Life.", locations: [] }
 - { id: item/imperial-filigree-egg, type: item, name: Imperial Filigree Egg, wiki: Imperial Filigree Egg,
-    summary: "In a bedroom on the upper floor of the Wilson house. No marker: HITMAPS has no node for it. Concealable. Throwing or dropping it breaks it and fails the level." }
+    summary: "In the big bedroom on the upper floor of the Wilson Property (wiki: the Wilsons' bedroom). No marker: HITMAPS has no node for it; the north-west corner is inferred from the Schmidt house, which has the same plan. Concealable. Throwing or dropping it breaks it and fails the level." }
 - { id: item/golden-idol, type: item, name: Golden Idol, wiki: The McCallister Ransack,
-    summary: "In a safe in the Gun Room of the Cassidy house. The safe needs a lockpick, a crowbar or explosives." }
+    summary: "In a safe in the Gun Room of the Cassidy Property. The safe needs a lockpick, a crowbar or explosives." }
 - { id: item/lethal-poisonous-frog, summary: "In the Protected Reservoir. The map's own lethal poison for the fumigator." }
 
-- { id: item/lethal-pills, summary: "A jar of lethal pills lies on the workbench in Helen West's basement (HITMAPS); your loadout pills do the same." }
+- { id: item/lethal-pills, summary: "A jar of lethal pills lies on the workbench in the Murder Basement of the West Property (HITMAPS); your loadout pills do the same." }
 - { id: disguise/police-deputy, type: disguise, name: Police Deputy, wiki: Police Deputy (outfit), summary: "One of the deputies on patrol." }

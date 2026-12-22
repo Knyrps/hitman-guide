@@ -44,12 +44,15 @@ intro: >-
   [[target/janus|Janus]] poisoned with a frog on a muffin (level 8). Run 2 is [[challenge/sniper-assassin]]: all twelve cameras
   shot, the two targets meet, one bullet from the [[poi/tree-house]]; two branches at the meeting pay [[challenge/big-boom]] and
   [[challenge/public-enemy]] (level 13). Run 3 is the Wilsons' party as a [[disguise/server]]: [[target/nolan-cassidy|Cassidy]]
-  over the toilet, the [[npc/richard-wilson|BBQ King]], the four servers, Helen's house and six muffins for the ducks (level 17).
+  over the toilet, the [[npc/richard-wilson|BBQ King]], the four servers, the [[area/west-property]] and six muffins for the ducks (level 17).
   Run 4 is [[target/janus|Janus]]' perfect day as a [[disguise/gardener]], all nine clues and his deaths on branches (level 20).
-  Run 5 is the final sweep: the deputies, the [[poi/house-for-sale|house for sale]], the [[npc/nurse|nurse]], two car batteries,
+  Run 5 is the final sweep: the deputies, the tour of the [[area/schmidt-property]], the [[npc/nurse|nurse]], two car batteries,
   the last outfits and every exit. Play order on this location: Another Life Runs 1 to 5, then A Bitter Pill (its unit), then
   the five escalations (their unit).
 rules:
+  - "Map: north is the top. Level -1 is the basements and the tunnel, level 0 the ground floors, level 1 the upper floors, level 2 the attics. Rooms mostly have no label: a place in small letters is a description, not a map label."
+  - "The map names each house by a family. West side of the block, north to south: [[area/west-property]] ([[npc/helen-west|Helen]]'s house), [[area/janus-property]], [[area/griswold-property]] (keys and pickups call it Hanson's, and so does the map on PlayStation). East of them: [[area/lewinsky-property]], [[area/wilson-property]], [[area/schmidt-property]] (the one that is up for sale). Across [[area/stonybrook-rd]]: [[area/cassidy-property]], [[area/batty-property]]."
+  - "One name, two places: [[start/whittleton-creek]] is the starting location by the [[exit/bus-stop]] in the north, [[area/whittleton-creek]] on the map is the creek along the south and east."
   - "Play on Professional: twelve cameras, the doors and the items of this guide are those of Professional (HITMAPS)."
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and the exit challenges need the mission end, and no exit opens before both targets are dead and three clues of different kinds are found (game data)."
   - "Counters such as [[challenge/elderly-assistance]], [[challenge/master-detective]], [[challenge/sleepy-cake]], [[challenge/whats-your-beef]] and [[challenge/doing-the-rounds]] belong to one playthrough: a load takes the count back to the save. The guide never splits one across a load. [[challenge/chameleon]], [[challenge/friendly-neighborhood-hitman]], [[challenge/versatile-assassin]] and [[challenge/discover-whittleton-creek]] are kept on your profile across runs (game data)."
@@ -93,10 +96,10 @@ runs:
     legs:
       - id: start
         at: start/whittleton-creek
-        marks: ["item/blueberry-muffin#6"]
+        marks: ["item/blueberry-muffin#6", "object/locked-door#0"]
         do: A muffin from the stand, then south
         towards: [discover-whittleton-creek]
-        text: "Take a [[item/blueberry-muffin]] from the [[area/muffin-stand]] on your way. Then walk south along [[area/stonybrook-rd]] to the north gate of the [[area/batty-property]], wrapped in plastic."
+        text: "Take a [[item/blueberry-muffin]] from the [[area/muffin-stand]] on your way. Then walk south along [[area/stonybrook-rd]] to the north gate of the [[area/batty-property]], the house wrapped in plastic."
         note: "Gameranx picks the muffin up at the stand 'on the way'. [[challenge/discover-whittleton-creek]] counts 29 areas across all your runs (game data, profile counter). This guide marks the steps that enter new ones and pays it in Run 5."
         sources: [whittleton-creek-gameranx-saso, whittleton-creek-ludo-567, whittleton-creek-peacock, hitmaps-wc]
       - id: exterminator
@@ -119,14 +122,14 @@ runs:
         do: Cigar box and the frog in the reservoir
         earns: [battle-frogs]
         towards: [discover-whittleton-creek]
-        text: "East into the [[area/protected-reservoir]], keeping to the bushes. Dig up the [[item/cigar-box]] between the second and third bird house with the shovel (clue: the meeting). Then crouch, creep up on the [[item/lethal-poisonous-frog]] near the water and pick it up. Keep the shovel."
+        text: "North into the [[area/protected-reservoir]], keeping to the bushes. Dig up the [[item/cigar-box]] between the second and third bird house with the shovel (clue: the meeting). Then crouch, creep up on the [[item/lethal-poisonous-frog]] near the water and pick it up. Keep the shovel."
         note: "Game data: [[challenge/battle-frogs]] pops when you pick the frog up. It runs if you come at it fast (wiki); if it vanishes it comes back once you have left the spot."
         sources: [whittleton-creek-gameranx-saso, whittleton-creek-ludo-568, whittleton-creek-ludo-570, whittleton-creek-wiki-frog, whittleton-creek-peacock, hitmaps-wc]
       - id: yard
         do: Clear Cassidy's back yard
         quicksave: "Before the first guard."
         warn: [trespassing]
-        text: "Over the fence into the back yard of the [[area/cassidy-property]]. Pull its guards one at a time away from the others with the thrown shovel, knock each out from behind and drag him into a bush or back into the [[area/garden-shed]]."
+        text: "Over the fence into the back yard of the [[area/cassidy-property]]. Pull its guards one at a time away from the others with the thrown shovel, knock each out from behind and drag him into a bush or back into the [[area/garden-shed]] next door."
         note: "Two cameras watch this yard: above the back door and above the [[object/fumigation-machine|fumigation machine]] (ludo.guide part 552). They may record you; a later step destroys their recorder."
         unverified: "ludo.guide part 568 counts three guards here on Master and lures them with a thrown briefcase and a dropped gun; Gameranx names one patrol on Professional. Take every one you see. If a guard turns with the others in sight, load the quick save and wait for another moment."
         sources: [whittleton-creek-ludo-568, whittleton-creek-ludo-552, whittleton-creek-gameranx-saso]
@@ -134,7 +137,7 @@ runs:
         at: "object/generator#3"
         do: Spencer Green and the letter
         earns: [pickpocket, providence, mission-story-breadcrumb-trail]
-        text: "Into the garage and close its door. Switch on the generator and wait round the corner. When [[npc/spencer-green|Spencer Green]] comes to switch it off, knock him out, put him in the container and pick up the letter he drops ([[intel/a-handwritten-letter]], clue: the Ark Society)."
+        text: "Into the garage of the house and close its door. Switch on the generator and wait round the corner. When [[npc/spencer-green|Spencer Green]] comes to switch it off, knock him out, put him in the container and pick up the letter he drops ([[intel/a-handwritten-letter]], clue: the Ark Society)."
         note: "Game data: [[challenge/pickpocket]] is the letter taken before it is delivered; [[challenge/providence]] pops when the three clue kinds are complete: the lawsuit papers, the cigar box and now the letter. [[challenge/mission-story-breadcrumb-trail]] is a level event of the story about the clues (game data)."
         unverified: "Breadcrumb Trail: no source says what completes it; this is the earliest moment (clues of all three kinds). If the story has to be started at the [[npc/mailman|mailman]] (ludo.guide part 569), it pops in Run 4 at the projector, which counts towards it. [[challenge/pickpocket]]: he puts the letter on the kitchen counter now and then (HITMAPS); if he no longer carries it, take it from there (the clue counts) and Run 2's garage step counts towards [[challenge/pickpocket]]."
         sources: [wiki-wc-pickpocket, whittleton-creek-ludo-556, whittleton-creek-ludo-568, whittleton-creek-ludo-569, whittleton-creek-peacock-contract, whittleton-creek-peacock, hitmaps-wc]
@@ -157,8 +160,9 @@ runs:
         sources: [whittleton-creek-ludo-571, whittleton-creek-ludo-564, hitmaps-wc]
       - id: machine
         at: "object/fumigation-machine#1"
+        marks: ["object/climb-through#2"]
         do: Sedative into Cassidy's fumigation machine
-        text: "Out of a window to the [[object/fumigation-machine|fumigation machine]] on the south side of the house. Put your sedative into it and hide in the bush beside it."
+        text: "Out of the south window to the [[object/fumigation-machine|fumigation machine]] on the south side of the house. Put your sedative into it and hide in the bush beside it."
         sources: [whittleton-creek-ludo-568, whittleton-creek-ludo-567, whittleton-creek-gameranx-saso, hitmaps-wc]
       - id: gas
         at: "object/fumigation-machine#0"
@@ -180,11 +184,12 @@ runs:
         sources: [whittleton-creek-ludo-571, whittleton-creek-wiki-battery, whittleton-creek-wiki-pass-gas, whittleton-creek-peacock]
       - id: tunnel
         at: object/book
+        marks: ["object/locked-door#1"]
         do: Into the Griswold basement and the tunnel
         earns: [tunnel-ducks-rule]
         towards: [discover-whittleton-creek]
         warn: [trespassing]
-        text: "West along [[area/crestwood-dr]] to the [[area/griswold-property]]. In through the garage, close it, pick the basement door with your [[gear/lockpick]] and pull the [[object/book]] in the [[area/rehearsal-space]]: the secret door opens."
+        text: "West along [[area/crestwood-dr]] to the [[area/griswold-property]]. In through the garage, close it, pick the door to the basement stairs with your [[gear/lockpick]] and pull the [[object/book]] in the [[area/rehearsal-space]]: the secret door opens."
         note: "The two garbage men in this back yard are undercover guards (ludo.guide part 553); keep out of their sight. Game data: [[challenge/tunnel-ducks-rule]] pops when the secret door opens."
         unverified: "The written routes only say 'enter through the garage door and close it'. If the door from the garage into the house is locked too (it needs Hanson's House Key, HITMAPS), pick it as well."
         sources: [whittleton-creek-ludo-557, whittleton-creek-ludo-567, whittleton-creek-wiki-tunnel, whittleton-creek-hitmaps-nodes]
@@ -272,7 +277,7 @@ runs:
         do: Leave the case in the tree house
         towards: [discover-whittleton-creek]
         warn: [trespassing]
-        text: "Into the garden of the [[poi/house-for-sale]]. Climb the [[poi/tree-house]] unseen and set the case down up there."
+        text: "Into the garden of the [[area/schmidt-property]]. Climb the [[poi/tree-house]] unseen and set the case down up there."
         unverified: "No source leaves a case here; the written route has the [[pickup/treehouse]] pickup deliver it (mastery 13). Nobody is known to climb up. If the case is gone when you come back, restart the run and leave it in the bush at the foot of the ladder instead."
         sources: [whittleton-creek-ludo-566, whittleton-creek-hitmaps-nodes]
       - id: tunnel
@@ -284,19 +289,19 @@ runs:
         note: "[[challenge/chameleon]] counts 20 outfits of this mission across your runs (game data). A guard may carry a gun openly. HITMAPS: the car bomb is set off remotely."
         sources: [whittleton-creek-ludo-566, whittleton-creek-ludo-541, whittleton-creek-wiki-chameleon, hitmaps-wc, whittleton-creek-hitmaps-nodes]
       - id: janus-out
-        marks: ["object/camera#0", "object/camera#1"]
+        marks: ["object/camera#0", "object/camera#1", "object/camera#2"]
         at: "object/camera#0"
         do: Two of Janus' outdoor cameras
         towards: [you-had-me-at-bodyguard]
-        text: "Out of the basement by its other door into [[target/janus|Janus]]' back yard and through the gate. Leave the camera by that gate for last. Behind the guard on the front porch, shoot the front camera when the patrolling guard is away. Over the fence by the [[area/west-property]] gate and shoot the camera at that corner."
+        text: "Out of the basement by its other door into [[target/janus|Janus]]' back yard and out by a gate to the front. Leave the camera on the south wall of the garage for last. Behind the guard on the front porch, shoot the front camera when the patrolling guard is away. Over the fence by the [[area/west-property]] gate and shoot the camera at that corner."
         sources: [whittleton-creek-ludo-566, whittleton-creek-ludo-552, hitmaps-wc]
       - id: janus-up
-        marks: ["object/camera#3", "object/camera#11"]
+        marks: ["object/camera#3", "object/camera#11", "object/climb-through#4", "object/climb-through#5"]
         at: "object/camera#3"
         do: "Upstairs at Janus': two more cameras"
         towards: [you-had-me-at-bodyguard]
         warn: [enforcer]
-        text: "Pipe to the porch roof, in by the bathroom window. In the study knock out the guard who walks in; closet. From its west door, when the hallway guard walks south, shoot the camera at the top of the stairs. Through the bedroom window onto the back porch roof and shoot the camera to the left. Out the way you came."
+        text: "Pipe to the porch roof, in by the bathroom window. In the north-east room knock out the guard who walks in; closet. From its west door, when the hallway guard walks south, shoot the hallway camera. By the [[area/janus-bedroom]] window onto the back porch roof and shoot the camera to the left. Out the way you came."
         sources: [whittleton-creek-ludo-566, hitmaps-wc]
       - id: cassidy-front
         at: "object/camera#10"
@@ -312,14 +317,14 @@ runs:
         note: "If the letter already lies on the counter of the [[area/security-room]], take it from there. Taken from him, it pays [[challenge/pickpocket]] if Run 1 missed it."
         sources: [whittleton-creek-ludo-566, whittleton-creek-ludo-556, wiki-wc-pickpocket, hitmaps-wc]
       - id: cassidy-out
-        marks: ["object/camera#4", "object/camera#5"]
+        marks: ["object/camera#4", "object/camera#5", "object/climb-through#2"]
         at: "object/camera#4"
         do: The two back-yard cameras
         towards: [you-had-me-at-bodyguard]
-        text: "Through the house and out of a window. When the patrolling guard is away, shoot the camera above the [[object/fumigation-machine|fumigation machine]]; knock him out when he comes back. Then shoot the camera over the back door."
+        text: "Through the house and out of the south window. When the patrolling guard is away, shoot the camera above the [[object/fumigation-machine|fumigation machine]]; knock him out when he comes back. Then shoot the camera over the back door."
         sources: [whittleton-creek-ludo-566, whittleton-creek-ludo-552]
       - id: cassidy-in
-        marks: ["object/camera#9", "object/camera#6", "object/camera#8", "object/camera#7"]
+        marks: ["object/camera#9", "object/camera#6", "object/camera#8", "object/camera#7", "object/climb-through#3"]
         at: "object/camera#9"
         do: Four cameras inside Cassidy's house
         towards: [you-had-me-at-bodyguard]
@@ -338,7 +343,7 @@ runs:
       - id: back
         at: "object/camera#2"
         do: Back as Janus' bodyguard to the Griswold yard
-        text: "Back into [[target/nolan-cassidy|Cassidy]]'s garage, put the [[disguise/janus-bodyguard]] outfit on again and walk to the back yard of the [[area/griswold-property]], to a spot from which you see the camera by [[target/janus|Janus]]' gate."
+        text: "Back into [[target/nolan-cassidy|Cassidy]]'s garage, put the [[disguise/janus-bodyguard]] outfit on again and walk to the back yard of the [[area/griswold-property]], to a spot from which you see the camera on the south wall of [[target/janus|Janus]]' garage."
         sources: [whittleton-creek-ludo-566]
       - id: lastcam-save
         at: "object/camera#2"
@@ -349,7 +354,7 @@ runs:
         at: "object/camera#2"
         do: The twelfth camera, then up the tree house
         earns: [you-had-me-at-bodyguard]
-        text: "Shoot the camera, jump the fence into the garden of the [[poi/house-for-sale]], run to the [[poi/tree-house]], climb up and take the rifle out of its case."
+        text: "Shoot the camera, jump the fence into the garden of the [[area/schmidt-property]], run to the [[poi/tree-house]], climb up and take the rifle out of its case."
         note: "Game data: [[challenge/you-had-me-at-bodyguard]] counts twelve cameras destroyed in this playthrough."
         sources: [whittleton-creek-ludo-566, whittleton-creek-ludo-567, whittleton-creek-peacock]
       - id: meeting-save
@@ -422,7 +427,7 @@ runs:
         - { who: "[[target/nolan-cassidy|Cassidy]], until the toilet", until: throw }
     saves:
       - { id: toilet, name: TOILET, captures: "In the [[poi/wilsons-bathroom]] as a [[disguise/server]] with the briefcase and the wire, [[target/nolan-cassidy|Cassidy]] poisoned and bent over the bowl, his talk with [[npc/richard-wilson|Richard]] done." }
-    goal: "Three item unlocks in one outfit. Gas for the grill, three guests served, an emetic plate for [[target/nolan-cassidy|Cassidy]], and three branches at the toilet (the briefcase, the wire, the drowning). Then the [[npc/richard-wilson|BBQ King]]'s outfit and his bone for three guests, the four servers, Helen's house and six muffins for the ducks."
+    goal: "Three item unlocks in one outfit. Gas for the grill, three guests served, an emetic plate for [[target/nolan-cassidy|Cassidy]], and three branches at the toilet (the briefcase, the wire, the drowning). Then the [[npc/richard-wilson|BBQ King]]'s outfit and his bone for three guests, the four servers, the [[area/west-property]] and six muffins for the ducks."
     rules:
       - "[[challenge/sleepy-cake]] fails if [[npc/helen-west]] is killed (game data); the wiki adds knocked out. Never touch her."
       - "[[challenge/whats-your-beef]] and [[challenge/sleepy-cake]] count in this playthrough only: once you start one, finish it without loading."
@@ -439,7 +444,7 @@ runs:
         - "The emetic is the [[item/emetic-rat-poison]] on a shelf in the Wilsons' garage (HITMAPS)."
     legs:
       - id: start
-        at: area/wilson-property
+        at: "object/doorbell#4"
         do: To the Wilsons' party
         towards: [discover-whittleton-creek]
         text: "From the [[start/whittleton-creek|bus stop]] walk to the [[area/wilson-property]]. The party is open to everyone in the suit."
@@ -448,14 +453,14 @@ runs:
         at: item/meaty-bone
         do: The upstairs server, his outfit and the bone
         towards: [sleepy-cake, chameleon]
-        text: "Upstairs, the [[disguise/server|server]] who hides in the small study: knock him out, put him in the closet of the bedroom next door and put on his [[disguise/server]] outfit. Take the [[item/meaty-bone]] from beside the dog bowl in the south-west room."
-        note: "Wiki (Charbroiled): he is the only person upstairs. Hitman Forum: the bone lies by the dog bowl in the room where the [[disguise/server|server]] hides."
+        text: "Upstairs, the [[disguise/server|server]] who hides in the room at the south-west corner: knock him out, put him in the closet of the bedroom across the hallway and put on his [[disguise/server]] outfit. Take the [[item/meaty-bone]] from beside the dog bowl in his room."
+        note: "Wiki (Charbroiled): he is the only person upstairs. HITMAPS has the bone in the south-west room. Hitman Forum: the bone lies by the dog bowl in the room where the [[disguise/server|server]] hides."
         sources: [whittleton-creek-ludo-547, whittleton-creek-wiki-charbroiled, forum-wc-beef, hitmaps-wc]
       - id: case
-        at: area/wilson-property
+        at: "poi/wilsons-bathroom"
         do: The briefcase into the bathroom
-        text: "Downstairs, set the briefcase down in the Wilsons' ground-floor bathroom, the one with a closet and a window (see [[poi/wilsons-bathroom]]), out of the way behind the door."
-        unverified: "No source names the floor of the bathroom he uses. A briefcase left lying around may be carried off (wiki, Briefcase). If he goes to another bathroom, or the case is gone, fetch it before you follow him; without it the throw branch waits for a replay from the [[save/toilet|TOILET]] save."
+        text: "Downstairs, set the briefcase down in the [[poi/wilsons-bathroom]] at the south-west corner of the house, the one with a closet and a window, out of the way behind the door."
+        unverified: "No source names the floor of the bathroom he uses; it is inferred from the closet and the window the guides mention, which only this one has (HITMAPS). A briefcase left lying around may be carried off (wiki, Briefcase). If he goes to another bathroom, or the case is gone, fetch it before you follow him; without it the throw branch waits for a replay from the [[save/toilet|TOILET]] save."
         sources: [wiki-wc-buffet, hitmaps-wc]
       - id: poison
         at: "item/emetic-rat-poison#3"
@@ -464,7 +469,8 @@ runs:
         sources: [whittleton-creek-ludo-542, whittleton-creek-wiki-charbroiled, hitmaps-wc]
       - id: flask
         at: "item/propane-flask#2"
-        do: A Propane Flask from the Schmidt kitchen
+        marks: ["object/climb-through#1"]
+        do: A Propane Flask from the house next door
         quicksave: true
         warn: [trespassing, hands-full]
         text: "From the Wilsons' yard over the fence into the back yard of the [[area/schmidt-property]], in by the open bathroom window, and take the [[item/propane-flask]] from the small box at the east end of the kitchen. Back the same way."
@@ -492,17 +498,18 @@ runs:
         unverified: "Whether the talk comes before or after he is served differs between the wiki and ludo.guide. If he is served first and runs off sick, [[npc/richard-wilson|Richard]] may stay at the grill; step 'richard' has the fallback."
         sources: [whittleton-creek-ludo-547, whittleton-creek-ludo-565, whittleton-creek-wiki-richard, gp-wc-cassidy]
       - id: follow
-        at: area/wilson-property
+        at: "poi/wilsons-bathroom"
+        marks: ["object/climb-through#0"]
         do: Into the bathroom with him
         text: "He goes into the Wilsons' house to throw up. Run ahead of him or climb in through the bathroom window once he is inside. Stay out of the window's line. Pick up the briefcase."
         sources: [wiki-wc-buffet, gp-wc-cassidy, whittleton-creek-steam-guide, whittleton-creek-ludo-565]
       - id: toilet-save
-        at: area/wilson-property
+        at: "poi/wilsons-bathroom"
         do: "Save to slot 1 (TOILET)"
         save: toilet
         text: "Door shut, him over the bowl."
       - id: throw
-        at: area/wilson-property
+        at: "poi/wilsons-bathroom"
         do: "Branch: the briefcase"
         earns: [welcome-to-business-class]
         text: "Step back, aim at his head and throw the briefcase, nothing else in your hands. Watch the popup, then load slot 1."
@@ -510,7 +517,7 @@ runs:
         sources: [whittleton-creek-wiki-welcome, whittleton-creek-peacock, whittleton-creek-ludo-565]
       - id: wire
         load: toilet
-        at: area/wilson-property
+        at: "poi/wilsons-bathroom"
         do: "Branch: the fiber wire"
         earns: [piano-man]
         towards: [versatile-assassin]
@@ -518,7 +525,7 @@ runs:
         sources: [whittleton-creek-ludo-565, gp-wc-cassidy]
       - id: drown
         load: toilet
-        at: area/wilson-property
+        at: "poi/wilsons-bathroom"
         do: Drown him and hide him
         earns: [a-buffet-to-you-sir, hold-my-hair, versatile-assassin]
         text: "Load slot 1. Use the toilet prompt, then put him in the closet. This is the line that goes on."
@@ -535,7 +542,6 @@ runs:
         unverified: "The laptop walk is from the wiki and ludo.guide part 547; the generator lure is part 547's. If he still stands at the grill, the outfit has to wait for a replay of this run from slot 1 with the talk let finish first."
         sources: [whittleton-creek-ludo-547, whittleton-creek-ludo-571, whittleton-creek-wiki-richard, hitmaps-wc]
       - id: beef
-        at: area/wilson-property
         do: Three guests with the bone
         earns: [whats-your-beef]
         quicksave: "Before the first hit."
@@ -556,7 +562,7 @@ runs:
         sources: [wiki-wc-sleepy, whittleton-creek-ludo-548, whittleton-creek-ludo-570, hitmaps-wc]
       - id: ring
         at: "object/doorbell#2"
-        do: Into Helen's house while she answers the door
+        do: Into the West Property while Helen answers the door
         earns: [ring-whittleton-creek]
         towards: [discover-whittleton-creek]
         text: "To the [[area/west-property]]. Open its garage door with the opener, ring the front doorbell and, as [[npc/helen-west]] comes to the door, walk in through the garage."
@@ -577,8 +583,8 @@ runs:
         do: The kitchen server into the oven
         earns: [they-must-pie]
         towards: [sleepy-cake, discover-whittleton-creek]
-        text: "From the garage door throw something into the kitchen; knock out the [[disguise/server|server]] who comes to look and drag him down to the basement. Dump him into the [[object/incinerator]]. Take the three muffins from the kitchen."
-        note: "Wiki: leaving the body in the oven is enough, it need not burn. The basement is the [[area/murder-basement]]."
+        text: "From the garage door throw something into the kitchen; knock out the [[disguise/server|server]] who comes to look and drag him down to the [[area/murder-basement]]. Dump him into the [[object/incinerator]]. Take the three muffins from the kitchen."
+        note: "Wiki: leaving the body in the oven is enough, it need not burn."
         sources: [whittleton-creek-wiki-pie, whittleton-creek-ludo-570, whittleton-creek-ludo-561, hitmaps-wc]
       - id: robe
         at: disguise/arkian-robe
@@ -597,10 +603,10 @@ runs:
         note: "The two gardeners in this back yard are undercover guards (ludo.guide part 553): keep it out of their sight."
         sources: [whittleton-creek-ludo-570, wiki-wc-sleepy, hitmaps-wc]
       - id: quack
-        at: area/whittleton-creek
+        at: "pickup/creek-shed"
         do: Six muffins for the ducks
         earns: [quack-quack]
-        text: "South along [[area/highland-park-ave]] to the creek. Throw six muffins into the water, one after the other. That ends the run: quit to the menu."
+        text: "South along [[area/highland-park-ave]] to the creek by the [[pickup/creek-shed|Creek Shed]]. Throw six muffins into the water, one after the other. That ends the run: quit to the menu."
         note: "Game data: six muffins thrown into the creek. Wiki: any part of the creek counts. Reward: [[unlock/the-egg-hunt-suit]]; six rubber ducks then swim in the creek."
         sources: [whittleton-creek-wiki-quack, whittleton-creek-peacock]
 
@@ -628,7 +634,7 @@ runs:
       - { id: kitchen, name: KITCHEN, captures: "In [[target/janus|Janus]]' kitchen as his bodyguard, [[item/lethal-pills|lethal pills]], two muffins and a newspaper on you, tea, plate and gramophone untouched, the kitchen guard in the garage." }
       - { id: gramo, name: GRAMO, captures: "Clean tea poured and a clean muffin on the plate, you in the upstairs guest room by the [[object/gramophone]], [[target/janus|Janus]] and [[npc/gunther-mueller|Gunther]] downstairs." }
       - { id: basement, name: BASEMENT, captures: "[[target/janus|Janus]] alone at a desk in his basement, [[npc/gunther-mueller|Gunther]] knocked out in the tunnel, you there as his bodyguard with a newspaper and the crowbar." }
-      - { id: drag, name: DRAG, captures: "[[target/janus|Janus]] knocked out at the [[object/manhole]] by the creek, the manhole open, you as a [[disguise/server]]." }
+      - { id: drag, name: DRAG, captures: "[[target/janus|Janus]] knocked out at the [[object/manhole]] on [[area/crestwood-dr]], the manhole open, you as a [[disguise/server]]." }
     goal: "The old man's best day on the main line: all seven parts of [[challenge/elderly-assistance]] and all nine clues of [[challenge/master-detective]] in one playthrough, with the [[npc/mailman|mailman]]'s errand, the newspapers and the mole holes on the way. Every death of [[target/janus|Janus]] is a branch: the mole hole, the tea, the rake, the sculpture, a newspaper and then the manhole or the [[object/garbage-truck|garbage truck]]."
     rules:
       - "On the main line [[target/janus|Janus]] lives through all seven parts: gramophone, health check, cigarettes, muffin, tea, mole holes, a visit to [[npc/helen-west]]. Every kill is a branch you load away."
@@ -648,7 +654,7 @@ runs:
       - id: start
         at: start/suburb-sign
         do: Start at the Suburb Sign as a gardener
-        text: "The [[npc/mailman|mailman]] starts his round east of the [[area/road-work]], a short walk north-west."
+        text: "The [[npc/mailman|mailman]] starts his round at the west end of [[area/mapletree-ln]], by the [[area/road-work]], a short walk north."
         sources: [hitmaps-wc, whittleton-creek-ludo-548]
       - id: dale
         at: intel/follow-the-leads
@@ -743,10 +749,10 @@ runs:
       - id: west
         at: disguise/arkian-robe
         marks: ["item/lethal-pills#0", "disguise/server#0"]
-        do: Helen's house - robe, pills, server outfit
+        do: West Property - robe, pills, server outfit
         towards: [master-detective]
         warn: [trespassing]
-        text: "Into the [[area/west-property]]. Pick the bedroom door upstairs and put on the [[disguise/arkian-robe]] (clue 2). In the basement take the [[item/lethal-pills]] from the workbench. Then put on the loose [[disguise/server]] outfit downstairs and take two muffins from the kitchen."
+        text: "Into the [[area/west-property]]. Pick the bedroom door upstairs and put on the [[disguise/arkian-robe]] (clue 2). In the [[area/murder-basement]] take the [[item/lethal-pills]] from the workbench. Then put on the loose [[disguise/server]] outfit downstairs and take two muffins from the kitchen."
         note: "A [[disguise/gardener]] may use the ground floor and the garden here, not the basement or the upper floor (ludo.guide part 550)."
         sources: [wiki-wc-detective, whittleton-creek-ludo-539, whittleton-creek-ludo-540, whittleton-creek-ludo-550, hitmaps-wc]
       - id: tunnel
@@ -766,7 +772,7 @@ runs:
       - id: film
         at: item/hidden-microfilm
         do: The hidden microfilm upstairs
-        text: "Upstairs in the study: knock out the guard who walks in and put him in the study closet, then take the [[item/hidden-microfilm]] from the shelf. [[npc/gunther-mueller|Gunther]], [[target/janus|Janus]] and the guard in the upstairs hallway see through your outfit."
+        text: "Upstairs, in the room at the north-east corner: knock out the guard who walks in and put him in its closet, then take the [[item/hidden-microfilm]] from the shelf. [[npc/gunther-mueller|Gunther]], [[target/janus|Janus]] and the guard in the upstairs hallway see through your outfit."
         sources: [whittleton-creek-ludo-558, whittleton-creek-ludo-563, whittleton-creek-ludo-551, hitmaps-wc]
       - id: kguard
         at: "object/vacuum-cleaner#0"
@@ -840,9 +846,9 @@ runs:
         text: "[[target/janus|Janus]] alone at the desk, a newspaper in your pocket."
       - id: knock
         at: "object/manhole#2"
-        do: "Branch: a newspaper, then to the creek"
+        do: "Branch: a newspaper, then to the manhole"
         earns: [breaking-news]
-        text: "Knock him out from behind with a newspaper in your hand. Drag him through the tunnel, put on the [[disguise/server]] outfit at the pile, drag him through the [[area/griswold-property]] and its yard to the [[object/manhole]] by the creek and open it with the crowbar."
+        text: "Knock him out from behind with a newspaper in your hand. Drag him through the tunnel, put on the [[disguise/server]] outfit at the pile, drag him through the [[area/griswold-property]] and its yard to the [[object/manhole]] on [[area/crestwood-dr]] and open it with the crowbar."
         note: "Game data: [[challenge/breaking-news]] is a target knocked out by the newspaper; only a melee hit does it (a thrown one no longer knocks anyone out). Opening a manhole is suspicious unless you are a [[disguise/construction-worker]] (HITMAPS); this branch is loaded away, so being seen costs nothing."
         sources: [wiki-newspaper, whittleton-creek-wiki-breaking, whittleton-creek-peacock, hitmaps-wc, wiki-wc-sweet, whittleton-creek-ludo-559]
       - id: drag-save
@@ -870,7 +876,7 @@ runs:
         at: object/empty-pack-of-cigarettes
         do: Swap the cigarettes
         towards: [elderly-assistance]
-        text: "Load slot 2, the main line. Put [[npc/gunther-mueller|Gunther]]'s pack, or the one from the bushes, in place of the empty pack by the oxygen tank in his bedroom. Part 3 when he smokes."
+        text: "Load slot 2, the main line. Put [[npc/gunther-mueller|Gunther]]'s pack, or the one from the bushes, in place of the empty pack by the oxygen tank in [[area/janus-bedroom]]. Part 3 when he smokes."
         sources: [wiki-wc-elderly, whittleton-creek-ludo-558]
       - id: projector
         at: object/microfilm-projector
@@ -887,8 +893,7 @@ runs:
         text: "Put the [[item/package]] into [[npc/james-batty|Batty]]'s mailbox and ring his doorbell; he comes out for it and carries it to the table by his shed."
         sources: [wiki-wc-batty, wiki-wc-dale, whittleton-creek-ludo-556, whittleton-creek-ludo-569, whittleton-creek-ludo-570]
       - id: priceless
-        at: area/garden-shed
-        marks: [intel/lawsuit-documents]
+        at: "intel/lawsuit-documents"
         do: Knock Batty out with his package, his outfit
         earns: [priceless, become-james-batty]
         towards: [master-detective, chameleon]
@@ -918,14 +923,13 @@ runs:
         sources: [wiki-wc-detective, whittleton-creek-ludo-543]
       - id: video
         at: object/video-player
-        do: The tape in the Lewinsky attic
+        do: The tape in the Surveillance Loft
         earns: [master-detective]
         towards: [discover-whittleton-creek]
         warn: [trespassing]
-        text: "Across the street into the back yard of the [[area/lewinsky-property]], up the scaffolding, in through the window and up to the attic. Play the tape in the [[object/video-player]] (clue 9)."
+        text: "Across the street into the back yard of the [[area/lewinsky-property]], up the scaffolding, in through the window and up to the [[area/surveillance-loft]] in the attic. Play the tape in the [[object/video-player]] (clue 9)."
         sources: [wiki-wc-detective, whittleton-creek-ludo-559, whittleton-creek-ludo-571, gp-wc-story]
       - id: wait
-        at: area/janus-property
         do: Wait for the last parts
         earns: [elderly-assistance]
         text: "Watch the counter. If the [[npc/nurse|nurse]]'s health check (part 2) has not come yet, wait for it; his visit to [[npc/helen-west]] (part 7) follows the check at a later point of his round. It pops when he has finished talking to her. Then quit to the menu."
@@ -951,8 +955,8 @@ runs:
         - { who: "[[target/janus|Janus]], until the second battery (or the pillow, the tank on branches)", until: finger }
     saves:
       - { id: stand, name: STAND, captures: "At the [[area/muffin-stand]] as its [[disguise/server]], every muffin you could find on you, the [[npc/real-estate-agent|broker]] at the stand, flyer, deputy and [[npc/politicians-assistant|assistant]] done." }
-      - { id: tour, name: TOUR, captures: "In the [[poi/house-for-sale]] as the broker: muffin on the living-room plate, bedroom open, attic ladder down, [[area/vault|vault]] open, [[target/nolan-cassidy|Cassidy]] not yet fetched, the insecticide and a frog on you, his house ready (battery in the bathroom, yard and living room clear)." }
-      - { id: health, name: HEALTH, captures: "In [[target/janus|Janus]]' upstairs bathroom as the [[disguise/nurse]], [[npc/gunther-mueller|Gunther]] knocked out, [[target/janus|Janus]] about to lie down for his check, the Haskel car battery with you, the wrench on its shelf." }
+      - { id: tour, name: TOUR, captures: "In the [[area/schmidt-property]] as the broker: muffin on the living-room plate, bedroom open, attic ladder down, [[area/vault|vault]] open, [[target/nolan-cassidy|Cassidy]] not yet fetched, the insecticide and a frog on you, his house ready (battery in the bathroom, yard and living room clear)." }
+      - { id: health, name: HEALTH, captures: "In [[target/janus|Janus]]' upstairs bathroom as the [[disguise/nurse]], [[npc/gunther-mueller|Gunther]] knocked out, [[target/janus|Janus]] about to lie down for his check, the second car battery with you, the wrench on its shelf." }
       - { id: smoke, name: SMOKE, captures: "Check done, the full pack on the round table, the oxygen tank leaking, [[target/janus|Janus]] on his way to his armchair, you in the bedroom doorway." }
       - { id: exits, name: EXITS, captures: "Both targets dead, three clues found, the [[item/a-roadwork-gate-key]], van key, paddle and crowbar on you, the [[disguise/garbage-man]] outfit lying in the tunnel." }
     goal: "Everything still open, from the [[start/whittleton-creek|bus stop]] in the suit with gear and poisons the map supplies. Needed first: the flyer, three deputies, the broker's outfit, the house made ready, [[target/nolan-cassidy|Cassidy]] gassed asleep and electrocuted, [[target/janus|Janus]]' health check as his [[disguise/nurse]] and the second battery. On branches: the muffins, the tour and the [[area/vault|vault]], the fallbacks, the pillow and the tank. Every exit last."
@@ -970,8 +974,8 @@ runs:
       gear: [gear/lockpick, gear/emetic-poison]
       smuggle: null
       notes:
-        - "The emetic is for the broker's muffin (ludo.guide part 548). The sedative for [[target/nolan-cassidy|Cassidy]]'s machine is the [[item/insecticide]] from the green container at the [[area/construction-site]] (Gameranx), the lethal poison for the gas branch the [[item/lethal-poisonous-frog]]. The lockpick opens that container, the upstairs bedroom of the [[poi/house-for-sale|house for sale]] and its garage."
-        - "Both car batteries lie on the map: one in [[target/nolan-cassidy|Cassidy]]'s garage, one at the back of the white truck at the Haskel house (HITMAPS; ludo.guide part 539)."
+        - "The emetic is for the broker's muffin (ludo.guide part 548). The sedative for [[target/nolan-cassidy|Cassidy]]'s machine is the [[item/insecticide]] from the green container at the [[area/construction-site]] (Gameranx), the lethal poison for the gas branch the [[item/lethal-poisonous-frog]]. The lockpick opens that container, the upstairs bedroom of the [[area/schmidt-property]] and its garage."
+        - "Both car batteries lie on the map: one in [[target/nolan-cassidy|Cassidy]]'s garage, one at the back of the white truck at the south end of [[area/highland-park-ave]] (HITMAPS; ludo.guide part 539)."
     legs:
       - id: start
         at: start/whittleton-creek
@@ -988,13 +992,15 @@ runs:
         at: "item/political-flyer#0"
         do: The politician's assistant over the fence
         towards: [chameleon]
-        text: "In the yard by [[npc/charles-blake|Blake]]'s stand, find the fence post covered in vines; the next one to the right is almost bare. When [[npc/charles-blake|Blake]] is away and nobody is near his [[npc/politicians-assistant|assistant]], throw something at the foot of that post. When he comes in, close the gate, knock him out, drag him nearer the house and wear his outfit once."
+        warn: [trespassing]
+        text: "In the back yard of the [[area/cassidy-property]], on the park side, find the fence post covered in vines; the next to the right is almost bare. When [[npc/charles-blake|Blake]] is away and nobody near his [[npc/politicians-assistant|assistant]], throw something at its foot. When he comes in, close the gate, knock him out, drag him nearer the house and wear his outfit once."
         sources: [whittleton-creek-ludo-547, whittleton-creek-ludo-571]
       - id: parkshed
         at: "item/shovel#0"
-        do: The deputy in the Public Shed
+        marks: ["object/climb-through#7"]
+        do: The deputy in the park shed
         towards: [public-enemy-no-1, chameleon]
-        text: "Back into the suit. To the Public Shed in the [[area/public-park]]: in through the open back window, open the door, and throw the [[item/shovel]] towards the window. When the deputy walks in, close the door, knock him out, put him in the closet and put on his [[disguise/police-deputy]] uniform once."
+        text: "Back into the suit. To the [[pickup/park-shed|shed]] in the [[area/public-park]]: in through the open back window, open the door, and throw the [[item/shovel]] towards the window. When the deputy walks in, close the door, knock him out, put him in the closet and put on his [[disguise/police-deputy]] uniform once."
         note: "Deputy 1 of 3."
         sources: [whittleton-creek-ludo-557, whittleton-creek-ludo-570, whittleton-creek-wiki-pe-no1]
       - id: stand
@@ -1002,7 +1008,7 @@ runs:
         marks: ["item/blueberry-muffin#6", "item/blueberry-muffin#7"]
         do: The stand's server, every muffin
         text: "Back into the suit. At the [[area/muffin-stand]] take every muffin, hide in the bush and switch on the radio. Knock out the [[disguise/server|server]] who comes, drag him into the bush and put on his [[disguise/server]] outfit."
-        unverified: "The stand holds seven muffins (wiki) or two (HITMAPS, Professional). If you have fewer than eight, fetch the three in Helen's kitchen and the one in the box at the pink van by the [[area/west-property]] (HITMAPS) before the save."
+        unverified: "The stand holds seven muffins (wiki) or two (HITMAPS, Professional). If you have fewer than eight, fetch the three in the kitchen of the [[area/west-property]] and the one in the box at the pink van by its north gate (HITMAPS) before the save."
         sources: [whittleton-creek-ludo-548, wiki-wc-stuffed, hitmaps-wc]
       - id: stand-save
         at: "object/food-plate#2"
@@ -1024,7 +1030,7 @@ runs:
         do: The broker's emetic muffin, his outfit, the well
         earns: [become-the-real-estate-broker, troll-toll]
         towards: [chameleon]
-        text: "Load slot 1. When the [[npc/real-estate-agent|broker]] walks away, put a muffin on a tray and your emetic on it. Once he has eaten it he goes behind the Public Shed to throw up: knock him out there, take his [[disguise/real-estate-broker]] outfit and the [[item/frank-schmidts-house-key]], and dump him down the [[poi/well]] a few steps away."
+        text: "Load slot 1. When the [[npc/real-estate-agent|broker]] walks away, put a muffin on a tray and your emetic on it. Once he has eaten it he goes behind the [[pickup/park-shed|shed]] of the [[area/public-park]] to throw up: knock him out there, take his [[disguise/real-estate-broker]] outfit and the [[item/frank-schmidts-house-key]], and dump him down the [[poi/well]] a few steps away."
         note: "Game data: [[challenge/troll-toll]] is any body down this well; he is not a deputy, so the count for [[challenge/public-enemy-no-1]] is safe."
         unverified: "ludo.guide part 548 hides him in the shed closet; the well is HITMAPS' spot for the challenge, next to the shed. If someone watches the well, hide him in the shed and drop the next body you take down the well instead."
         sources: [whittleton-creek-ludo-548, whittleton-creek-wiki-troll, gp-wc-story, hitmaps-wc]
@@ -1051,6 +1057,7 @@ runs:
         sources: [whittleton-creek-ludo-568, whittleton-creek-gameranx-saso, wiki-wc-detective, hitmaps-wc]
       - id: exterminator
         at: "object/fumigation-machine#3"
+        marks: ["object/locked-door#0"]
         do: The exterminator's outfit
         earns: [become-the-exterminator]
         towards: [chameleon]
@@ -1076,10 +1083,10 @@ runs:
         sources: [whittleton-creek-ludo-542, whittleton-creek-ludo-544, whittleton-creek-wiki-trucking, hitmaps-wc]
       - id: prep
         at: "object/food-plate#4"
-        marks: ["object/ladder#2", item/vault-keycard, object/security-door, item/paddle]
+        marks: ["object/ladder#2", item/vault-keycard, object/security-door, item/paddle, "object/locked-door#2"]
         do: Make the house ready
         towards: [chameleon, discover-whittleton-creek]
-        text: "As the broker, into the [[poi/house-for-sale]] by the front door. Muffin on the living-room plate; upstairs pick the bedroom and pull down the attic ladder in the guest room; in the basement take the [[item/vault-keycard]] and open the [[object/security-door]]. Pick the garage, take the [[item/paddle]]. Knock out the [[npc/plumber|plumber]], wear his outfit once, then the broker's."
+        text: "As the broker, into the [[area/schmidt-property]] by the front door. Muffin on the living-room plate; upstairs pick the bedroom and pull down the attic ladder in the guest room; in the basement take the [[item/vault-keycard]] and open the [[object/security-door]]. Pick the garage, take the [[item/paddle]]. Knock out the [[npc/plumber|plumber]], wear his outfit once, then the broker's."
         note: "Opening the [[area/vault|vault]] door is suspicious unless you are the broker (HITMAPS). The paddle hangs on the garage's north wall (ludo.guide part 563)."
         sources: [whittleton-creek-ludo-563, whittleton-creek-ludo-570, whittleton-creek-ludo-548, hitmaps-wc]
       - id: tour-save
@@ -1088,10 +1095,10 @@ runs:
         save: tour
         text: "Before you fetch him."
       - id: tour
-        at: poi/house-for-sale
+        at: "object/doorbell#3"
         do: "Branch: show Cassidy all eleven rooms"
         earns: [extensive-presentation, just-a-bite, mission-story-house-for-sale]
-        text: "Meet [[target/nolan-cassidy|Cassidy]] on [[area/stonybrook-rd]] and lead him in. Start a new talk in each room: upstairs hallway, attic (climb up), guest room, upstairs bathroom, study, bedroom; living room, ground-floor bathroom, kitchen, garage; the basement last. His bodyguard eats the muffin in the living room."
+        text: "Meet [[target/nolan-cassidy|Cassidy]] on [[area/stonybrook-rd]] and lead him in. Start a new talk in each room: upstairs hallway, attic (climb up), guest room, upstairs bathroom, small south-west room, bedroom; living room, ground-floor bathroom, kitchen, garage; the basement last. His bodyguard eats the muffin in the living room."
         note: "Wiki: eleven rooms count; you must climb into the attic yourself; the back yard does not count. The basement ends the tour (ludo.guide part 563)."
         sources: [whittleton-creek-ludo-563, whittleton-creek-ludo-570, wiki-wc-presentation, hitmaps-wc]
       - id: sold
@@ -1129,8 +1136,9 @@ runs:
       - id: cassidy
         load: tour
         at: "object/fumigation-machine#1"
+        marks: ["object/climb-through#2"]
         do: Insecticide in his machine, sink on
-        text: "Load slot 2, the main line. Back into the suit. In [[target/nolan-cassidy|Cassidy]]'s house turn the bathroom sink on so that it overflows. Out of a window to the [[object/fumigation-machine|fumigation machine]], put the [[item/insecticide]] into it and hide in the bush beside it."
+        text: "Load slot 2, the main line. Back into the suit. In [[target/nolan-cassidy|Cassidy]]'s house turn the bathroom sink on so that it overflows. Out of the south window to the [[object/fumigation-machine|fumigation machine]], put the [[item/insecticide]] into it and hide in the bush beside it."
         sources: [whittleton-creek-ludo-571, whittleton-creek-ludo-568, whittleton-creek-gameranx-saso, hitmaps-wc]
       - id: battery1
         at: "object/sink#6"
@@ -1160,10 +1168,12 @@ runs:
       - id: haskel
         at: "item/car-battery#0"
         do: The second battery
-        text: "Back into the suit. Take the [[item/car-battery]] from the back of the white truck at the Haskel house."
+        text: "Back into the suit. Take the [[item/car-battery]] from the back of the white truck at the southernmost house on the west side of [[area/highland-park-ave]]."
+        note: "Its mailbox says Haskel; the map does not name the house."
         sources: [whittleton-creek-ludo-539, whittleton-creek-ludo-571, hitmaps-wc]
       - id: nurse
         at: object/bell
+        marks: ["object/climb-through#6"]
         do: The third deputy and the nurse at the Creek Shed
         earns: [public-enemy-no-1, become-the-nurse, chameleon]
         text: "In through the window of the [[pickup/creek-shed|Creek Shed]], open the door and throw something towards the container; knock out the deputy who comes and put him in it. Bring in the civilian outside the same way. Ring the bell on the bicycle behind the shed, knock out the [[npc/nurse|nurse]] before he reaches it, put on his [[disguise/nurse]] outfit, hide him in the shed."
@@ -1188,7 +1198,8 @@ runs:
         towards: [discover-whittleton-creek]
         text: "Upstairs, set the battery down in the bathroom and lead [[target/janus|Janus]] there for his health check."
         note: "ludo.guide part 572 credits the mission story when you lead him to the bathroom."
-        sources: [whittleton-creek-ludo-572, whittleton-creek-ludo-564, hitmaps-wc]
+        unverified: "The tank step takes a [[item/wrench]] from the low shelf at the east side of this bathroom. Only ludo.guide part 540 has it; HITMAPS shows none upstairs. Look before you save: if the shelf is empty, fetch the one in the shed in his back yard (HITMAPS) first."
+        sources: [whittleton-creek-ludo-572, whittleton-creek-ludo-564, whittleton-creek-ludo-540, hitmaps-wc]
       - id: health-save
         at: object/janus
         do: "Save to slot 3 (HEALTH)"
@@ -1205,7 +1216,7 @@ runs:
         at: "object/breathing-apparatus#1"
         do: Finish the check, cigarettes and the tank
         earns: [mission-story-no-smoking-area]
-        text: "Load slot 3. Let him finish the check. Take the [[item/wrench]] from the low shelf in this bathroom, run to the bedroom, put the cigarettes on the round table and loosen the valve of his oxygen tank while nobody looks."
+        text: "Load slot 3. Let him finish the check. Take the [[item/wrench]] from the low shelf in this bathroom, run to [[area/janus-bedroom]], put the cigarettes on the round table and loosen the valve of his oxygen tank while nobody looks."
         note: "ludo.guide part 572 credits the mission story when the tank is sabotaged. Loosening it is suspicious in any outfit (HITMAPS)."
         sources: [whittleton-creek-ludo-572, whittleton-creek-wiki-no-smoking, whittleton-creek-ludo-540, hitmaps-wc]
       - id: smoke-save
@@ -1237,9 +1248,10 @@ runs:
         sources: [whittleton-creek-ludo-572, whittleton-creek-ludo-565, whittleton-creek-wiki-blackout, whittleton-creek-peacock]
       - id: areas
         at: area/wine-cellar
+        marks: ["area/statue"]
         do: The last undiscovered areas
         earns: [discover-whittleton-creek]
-        text: "Open the map and walk through every area it still shows as undiscovered; the steps marked in Runs 1 to 5 covered most of them. The [[area/wine-cellar]], the [[area/statue]] and the [[area/surveillance-loft]] are the ones most easily missed."
+        text: "Open the map and walk through every area it still shows as undiscovered; the steps marked in Runs 1 to 5 covered most of them. The [[area/wine-cellar]] under the [[area/wilson-property]] and the [[area/statue]] between the [[area/griswold-property]] and the creek are on no step's way."
         note: "Game data: 29 areas, counted across all your playthroughs."
         sources: [whittleton-creek-wiki-discover, whittleton-creek-peacock]
       - id: exits-save
