@@ -1,0 +1,1 @@
+import"./shell.DY4MAGCA.js";(async()=>{await window.HG.shell({section:`none`}),document.body.dataset.ready=`1`})();

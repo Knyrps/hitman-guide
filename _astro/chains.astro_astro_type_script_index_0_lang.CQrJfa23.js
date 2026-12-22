@@ -1,0 +1,19 @@
+import"./shell.DY4MAGCA.js";(async function(){let e=window.HG,t=e.esc,n=e.fmt;e.ctx={section:`chains`,unit:null},await e.shell({section:`chains`});let r=await e.json(e.url(`chains.json`)),i=document.getElementById(`chains`),a=t=>{if(t.played)return e.store.done(t.unit,t.baseline).size>0;if(!t.need.length)return!1;let n=e.store.done(t.unit,t.baseline);return t.need.every(e=>n.has(e))},o=(e,r,i,a,o)=>`<li class="${i}">
+    <span class="num">${o?r+1:``}</span>
+    <div class="ch-body"><div class="kicker">${t(e.place)} · ${t(e.mission)}</div>
+      ${e.runHref?`<a class="t" href="${t(e.runHref)}">${t(e.runTitle)}</a>`:`<span class="t">${t(e.challengeName)}</span>`}
+      <div class="d">${e.runHref?e.challengeName?`Pays <a href="${t(e.stepHref)}">${t(e.challengeName)}</a> at step ${e.step} of ${e.steps}${e.xp?` · +${n(e.xp)} XP`:``}`:`${e.steps} steps${e.played?` · counts once anything of this mission is ticked`:e.need.length?``:` · nothing to tick in this run, so it cannot be marked done here`}`:`Done before this guide; no run needed`}</div></div>
+    <span class="tag ${i===`done`?`ok`:i===`next`?`warn`:``}">${a}</span></li>`;function s(){let e=new Set([...i.querySelectorAll(`details[open]`)].map(e=>e.dataset.id));i.innerHTML=`<nav class="ch-nav">${r.map(e=>`<a href="#${t(e.id)}">${t(e.name)}</a>`).join(``)}</nav>`+r.map(n=>{let r=n.stops.map(a),i=r.filter(Boolean).length,s=r.indexOf(!1),c=s<0?null:n.stops[s];if(n.kind===`tally`){let a=n.tiers.find(e=>e.at>i),s=n.stops.filter((e,t)=>!r[t]);return`<section class="chain" id="${t(n.id)}">
+          <div class="ch-head"><div><h2>${t(n.name)}</h2><p class="dim">${t(n.text)}</p></div>
+            <div class="ch-count"><b>${i}</b><span>of ${n.stops.length} known here</span></div></div>
+          <div class="ch-tiers">${n.tiers.map(e=>`<span class="tier ${i>=e.at?`got`:``}"><b>${e.at}</b>${e.reward?` ${t(e.reward)}`:``}${i>=e.at?` · reached`:``}</span>`).join(``)}</div>
+          <p class="ch-say">${a?`${a.at-i} more to the next reward${a.reward?` (${t(a.reward)})`:``}. Any of the open ones counts; these come first in story order:`:`Every reward of this tally is reached.`}</p>
+          ${a?`<ol class="ch-stops">${s.slice(0,3).map((e,t)=>o(e,t,t?`open`:`next`,t?`Open`:`Next`,!1)).join(``)}</ol>`:``}
+          <details data-id="${t(n.id)}"${e.has(n.id)?` open`:``}><summary>All ${n.stops.length} that count (${i} done)</summary><ol class="ch-stops">${n.stops.map((e,t)=>o(e,t,r[t]?`done`:`open`,r[t]?`Done`:`Open`,!1)).join(``)}</ol></details>
+          <div class="ch-foot">${c&&a?`<a class="btn primary" href="${t(c.runHref)}">Next: ${t(c.place)}, Run ${c.runNo}</a>`:``}</div>
+        </section>`}return`<section class="chain" id="${t(n.id)}">
+        <div class="ch-head"><div><h2>${t(n.name)}</h2><p class="dim">${t(n.text)}</p></div>
+          <div class="ch-count"><b>${i}</b><span>/ ${n.stops.length} stops</span></div></div>
+        <ol class="ch-stops">${n.stops.map((e,t)=>o(e,t,r[t]?`done`:t===s?`next`:`open`,r[t]?`Done`:t===s?`Next`:`Later`,!0)).join(``)}</ol>
+        <div class="ch-foot">${c?`<a class="btn primary" href="${t(c.runHref)}">${i?`Continue`:`Start`}: ${t(c.place)}, Run ${c.runNo}</a><span class="dim small">Stop ${s+1} of ${n.stops.length}. Its debrief sends you on to the stop after it.</span>`:`<span class="tag ok">Chain complete</span>${n.reward?`<span class="dim small">Reward: ${t(n.reward)}</span>`:``}`}</div>
+      </section>`}).join(``),i.removeAttribute(`aria-busy`)}s(),window.addEventListener(`hg:ticks`,s),window.addEventListener(`storage`,s),location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView(),document.body.dataset.ready=`1`})();
