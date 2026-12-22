@@ -20,10 +20,12 @@ intro: >-
   played again unless you reset the whole contract to level 1. So the order is easiest first, and nothing optional is
   attached to any level. Mastery 20 opens every start and stash; each loadout names the one its written route uses.
 rules:
+  - "Map: north is the top; levels are the map's numbers. The map names rooms, not towers. The main tower holds everything from the [[area/gallery]] (level 3) up to the [[area/penthouse]] (8): the [[area/architects-lounge]] is on 5, the [[area/councillors-lounge]] on 6, the [[area/conclave]] on 7. The north tower ([[npc/constant|the Constant]]'s) holds the [[area/morgue]] (3), the [[area/library]] (5) and the [[area/tower-citadel]] (7). A glass bridge joins them on level 5. The [[start/keep]] start is on top of the north tower. The [[area/warehouse]] has its ground floor on 3 and the [[area/restoration-room]] and [[area/ark-control-room]] above it on 4."
+  - "The map's [[area/balcony]] is on level 4 above the [[area/gallery]] and is used by no contract here; the outside walks of the [[area/penthouse]] and of the [[area/conclave]] have no label. The stage is the one in the [[area/lower-courtyard]], not the [[area/effigy-stage]]. A place in small letters is a description, not a map label."
   - "No saving. A mistake that breaks a rule fails the level on the spot and you start that level again from the planning screen. The plan therefore has no save and no load anywhere."
   - "A passed level is gone: the game offers the next level only. The one way back is to reset the contract to level 1 in the menu, which throws away the levels already done. Read a level through before you start it."
   - "Targets must be dealt with exactly as the contract says, and complications fail the level at once. Everything not forbidden is allowed: no escalation here has a rating, so cameras and found bodies cost nothing unless a level says so."
-  - "Dying fails a level like any broken rule. The guards in the blue capes shoot quickly, so a fight in the keep or the north tower is a restart."
+  - "Dying fails a level like any broken rule. The guards in the blue capes shoot quickly, so a fight in the main tower or the north tower is a restart."
   - "End every level at an exit and wait there until the objective notifications have finished. Each feat is awarded when the third level ends (game data)."
   - "You choose start and gear again at the planning screen of every level, except in the two contracts that fix the start."
   - "Levels 1 and 2 are the rehearsal for level 3: every level repeats the earlier objectives. The legs therefore use the level 3 method from level 1 on wherever the rules allow it."
@@ -36,11 +38,11 @@ runs:
     ruleset: none
     levels: [{ level: 1, from: l1-case }, { level: 2, from: l2-hagen }, { level: 3, from: l3-throw }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/ark-winch-exit]] only, with the [[item/military-briefcase|briefcase]]", alive: "nobody has to live; let [[npc/constant|the Constant]] walk past untouched" }
-    goal: "A delivery. The only [[item/military-briefcase|briefcase]] on the island has to travel from the top of the keep to the winch in the [[area/warehouse]], with one and then two of the Original Five killed on the way. Two forum players call it easy and fun; the last level forbids carrying the case on stairs, so the case is thrown."
+    goal: "A delivery. The only [[item/military-briefcase|briefcase]] on the island has to travel from the top of the main tower to the winch in the [[area/warehouse]], with one and then two of the Original Five killed on the way. Two forum players call it easy and fun; the last level forbids carrying the case on stairs, so the case is thrown."
     rules:
       - "Escalations cannot be saved, and a passed level cannot be replayed without resetting the contract to level 1."
       - "Level 1: eliminate [[target/roman-zelenko]], any method, any disguise; retrieve the briefcase and take it to the [[exit/ark-winch-exit|ark winch exit]]; only the [[exit/ark-winch-exit|ark winch exit]] is available; agency pickups are not available. Level 2: also [[target/godfrey-hagen]]. Level 3: the same, and do not carry the briefcase on the stairs."
-      - "The start is fixed: you stand on the [[area/penthouse|Penthouse balcony]] dressed as an [[disguise/elite-guard]]. Your gear and concealed weapon still come along; only the pickups are gone."
+      - "The start is fixed: you stand on the outside walk of the [[area/penthouse]] dressed as an [[disguise/elite-guard]]. Your gear and concealed weapon still come along; only the pickups are gone."
       - "The [[item/military-briefcase|briefcase]] is the only one on the map. Thrown into the sea or blown up, the level is lost. Never put an explosive in or near it."
       - "A case left lying is carried by a guard to a weapon crate. Keep it off the [[area/armory-roof]] and the corridor beside it: a case carried across that roof used to fail the mission. The patch notes of version 3.250 list this as fixed; stay away from the roof all the same."
       - "Many of the guards up here see through your outfit and shoot fast. Walk behind them, not past their faces."
@@ -59,33 +61,33 @@ runs:
       - { id: l1-case, at: item/military-briefcase, do: "Level 1: take the briefcase and the master key",
           text: "Rules of level 1: kill [[target/roman-zelenko]]; take the briefcase to the [[exit/ark-winch-exit|ark winch exit]], the only exit; no agency pickups. Wait until the guard beside you walks off. Inside, crouch at the [[item/military-briefcase|briefcase]]; its guard sees through you: throw a coin by the knight statue on his left and take the case and the [[item/castle-master-key]] while he looks.",
           sources: [wiki-quimby-quandary, ludo-sgail-626] }
-      - { id: l1-throw, at: area/penthouse, do: "Level 1: throw the case off the balcony",
-          text: "Back out onto the [[area/penthouse|balcony]], to the side that looks down on the [[area/old-oak-tree]] and its well. Throw the case so that it lands there, not on the [[area/armory-roof]] and not in the sea. A guard down there will find it and carry it to the weapon crate in the [[area/ark-control-room]]; that is fine and is where you collect it.",
+      - { id: l1-throw, do: "Level 1: throw the case off the Penthouse walk",
+          text: "Back out onto the outside walk of the [[area/penthouse]], to the side that looks down on the [[area/old-oak-tree]] and its well. Throw the case so that it lands there, not on the [[area/armory-roof]] and not in the sea. A guard down there will find it and carry it to the weapon crate in the [[area/ark-control-room]]; that is fine and is where you collect it.",
           note: "Level 1 has no stair rule, so you may simply carry the case instead. The throw is here because level 3 needs it and a bad throw costs least now. The other written route throws from lower down: from the north end of the walk outside the [[area/conclave]], toward the outside door of the [[area/restoration-room]]. That spot is below a staircase, so it is no use on level 3.",
           unverified: "Where exactly the case lands and who picks it up is described by the wiki only in words. If it is not where you expect, open the map: it is marked as a suitcase.",
           sources: [wiki-quimby-quandary, ludo-sgail-626, forum-quimby-patch] }
       - { id: l1-zelenko, do: "Level 1: poison Zelenko's wine",
           text: "Go down toward the [[area/councillors-lounge]]. Let [[npc/constant|the Constant]] pass on the stairs at the start; he does not return. [[target/roman-zelenko|Zelenko]] walks between a painting, an old axe on display and his [[object/glass-of-white-wine|white wine]]. Poison the glass while he and the guards look elsewhere: no outfit may do that unseen up here.",
           note: "Fallback with what you carry: knock out the [[disguise/elite-guard]] at the door to the corridor and hide him, lay a coin in the doorway, and when [[target/roman-zelenko|Zelenko]] comes for it close the door behind him and shoot him. The written route lures with a thrown [[item/fish]] instead, because people there sometimes ignore coins.",
-          unverified: "Which of the two men has which glass. The written route puts [[target/roman-zelenko|Zelenko]] in the [[area/councillors-lounge]] and [[target/godfrey-hagen|Hagen]] outside the [[area/conclave]], but HITMAPS labels the glass on floor 7 beside the [[area/conclave]] as belonging to [[target/roman-zelenko|Zelenko]] and the one on floor 6 as belonging to [[target/godfrey-hagen|Hagen]]. So no marker is set: look at both glasses before you pour, and poison the one that belongs to the man standing at it; the objective is whichever of the Original Five the briefing names for the level. Fallback: the door and coin note above, which does not depend on a glass.",
+          unverified: "Which of the two men has which glass. The written route puts [[target/roman-zelenko|Zelenko]] in the [[area/councillors-lounge]] and [[target/godfrey-hagen|Hagen]] outside the [[area/conclave]], but HITMAPS labels the glass on level 7 beside the [[area/conclave]] as belonging to [[target/roman-zelenko|Zelenko]] and the one on level 6 as belonging to [[target/godfrey-hagen|Hagen]]. So no marker is set: look at both glasses before you pour, and poison the one that belongs to the man standing at it; the objective is whichever of the Original Five the briefing names for the level. Fallback: the door and coin note above, which does not depend on a glass.",
           sources: [wiki-quimby-quandary, ludo-sgail-626] }
-      - { id: l1-fetch, at: area/ark-control-room, do: "Level 1: collect the case",
-          text: "Down through the keep to the level of the [[area/architects-lounge]], along the walkway toward the [[area/armory-roof]] and down the stairs to the [[area/old-oak-tree]]. If the case still lies there, pick it up. If not, open the outside door of the [[area/restoration-room]] with the [[item/castle-master-key]] and take it from the weapon crate in the [[area/ark-control-room]] next door.",
+      - { id: l1-fetch, at: object/weapon-crate, do: "Level 1: collect the case",
+          text: "Down through the main tower to level 5 with the [[area/architects-lounge]], along the walkway toward the [[area/armory-roof]] and down the stairs to the [[area/old-oak-tree]]. If the case still lies there, pick it up. If not, open the outside door of the [[area/restoration-room]] with the [[item/castle-master-key]] and take it from the weapon crate in the [[area/ark-control-room]] next door.",
           sources: [wiki-quimby-quandary, ludo-sgail-626] }
       - { id: l1-exit, at: exit/ark-winch-exit, do: "Level 1: leave by the ark winch", text: "Downstairs in the [[area/warehouse]], case in hand.", sources: [wiki-quimby-quandary, ludo-sgail-626] }
-      - { id: l2-hagen, at: area/conclave, do: "Level 2: case, key, throw, then Hagen",
+      - { id: l2-hagen, do: "Level 2: case, key, throw, then Hagen",
           text: "Rules of level 2: also [[target/godfrey-hagen]]; the rest as level 1. Begin as on level 1 up to the throw. [[target/godfrey-hagen|Hagen]] smokes on the walk outside the [[area/conclave]], where nobody else comes. Close the door behind you; when he walks south, take him between the windows and snap his neck. On the ground he is too low to be seen from inside.",
           note: "Dumping him over the ledge at the north end hides him for good. His wine can be poisoned too, but the vial is for [[target/roman-zelenko|Zelenko]].",
           sources: [wiki-quimby-quandary, ludo-sgail-626] }
       - { id: l2-zelenko, do: "Level 2: Zelenko, as before", text: "The wine, or the door and the coin.", sources: [wiki-quimby-quandary] }
       - { id: l2-exit, at: exit/ark-winch-exit, do: "Level 2: collect the case and leave by the winch", text: "As on level 1.", sources: [wiki-quimby-quandary] }
-      - { id: l3-throw, at: area/penthouse, do: "Level 3: case and key, then the throw that now matters",
-          text: "Rules of level 3: both targets as on level 2; briefcase to the [[exit/ark-winch-exit|ark winch exit]]; no other exit; no agency pickups; and do not carry the briefcase on the stairs. Take case and key as before and throw the case from the [[area/penthouse|balcony]] toward the [[area/old-oak-tree]] and its well. From here on it travels without you.",
+      - { id: l3-throw, do: "Level 3: case and key, then the throw that now matters",
+          text: "Rules of level 3: both targets as on level 2; briefcase to the [[exit/ark-winch-exit|ark winch exit]]; no other exit; no agency pickups; and do not carry the briefcase on the stairs. Take case and key as before and throw the case from the outside walk of the [[area/penthouse]] toward the [[area/old-oak-tree]] and its well. From here on it travels without you.",
           note: "If the throw is not possible, the wiki's other way is to throw the case ahead of you over every flight of stairs and pick it up before anyone else does.",
           unverified: "Whether short runs of steps count as stairs is not stated. Treat every step as stairs while the case is in your hand.",
           sources: [wiki-quimby-quandary, ludo-sgail-627, forum-sgail-esc-ranking] }
-      - { id: l3-kills, at: area/conclave, do: "Level 3: Hagen, then Zelenko", text: "Exactly as on level 2. Your hands are free, so this part is the same as before.", sources: [wiki-quimby-quandary] }
-      - { id: l3-fetch, at: area/ark-control-room, do: "Level 3: take the case from the control room",
+      - { id: l3-kills, do: "Level 3: Hagen, then Zelenko", text: "Exactly as on level 2. Your hands are free, so this part is the same as before.", sources: [wiki-quimby-quandary] }
+      - { id: l3-fetch, at: object/weapon-crate, do: "Level 3: take the case from the Ark Control Room",
           text: "Outside door of the [[area/restoration-room]] with the [[item/castle-master-key]], then the weapon crate in the [[area/ark-control-room]]. You are on the upper floor of the [[area/warehouse]] and the winch is below: throw the case down over the railing or down the stairwell, walk down without it and pick it up again at the bottom.",
           unverified: "If the case was not carried up here but still lies at the [[area/old-oak-tree]], the same rule applies on the way in: throw it ahead of you.",
           sources: [wiki-quimby-quandary, ludo-sgail-627] }
@@ -116,13 +118,13 @@ runs:
         - "Coins pull the guard away from [[target/constantin]]. The written route uses a remote audio distraction for that; a coin leaves the second slot for the lockpick."
         - "The wiki says level 1 is shorter from the [[start/keep]], the [[start/gallery]] as an [[disguise/ark-member]] or the [[start/architects-lounge]] as an [[disguise/architect]], all open by now; no written route plays it from there, so the legs keep this start. Levels 2 and 3 stay here."
     legs:
-      - { id: l1-cellar, at: area/cellar, do: "Level 1: through the Cellar",
+      - { id: l1-cellar, at: "object/locked-door#0", do: "Level 1: through the Cellar",
           text: "Rules of level 1: eliminate [[target/constantin]] with a pistol, any disguise, no complication. Crouch and go to the door to the [[area/cellar]]. Drop to its lower level to stay clear of the people who see through your outfit, then pick the door that leads up to the [[area/memorial-room]].",
           sources: [ludo-sgail-626, wiki-scarlett-deceit] }
-      - { id: l1-tower, at: area/stone-circle, do: "Level 1: to the foot of the north tower",
+      - { id: l1-tower, at: object/pipe, do: "Level 1: to the foot of the north tower",
           text: "From the [[area/memorial-room]] go out toward the [[area/stone-circle]] and turn left to the tower. The circle itself is off limits in any civilian outfit, so keep to its edge. On the east side of the tower a pipe runs from the ground to the fifth level.",
           sources: [ludo-sgail-626, wiki-scarlett-deceit, wiki-babayeva-dissonance] }
-      - { id: l1-library, at: target/constantin, do: "Level 1: climb in and shoot Constantin",
+      - { id: l1-library, at: target/constantin, marks: ["object/window#0"], do: "Level 1: climb in and shoot Constantin",
           text: "Climb the pipe, shimmy along the ledge to the open window and drop in behind the sofa. Throw a coin toward the fireplace so that the [[disguise/elite-guard]] walks off, then shoot [[target/constantin]] in the head and leave.",
           note: "The wiki's way: knock out the guard first, unseen, and then it does not matter what [[target/constantin]] notices as long as you shoot him before he runs. It also lets you take the guard's outfit for the way out; do not get used to that, levels 2 and 3 forbid it.",
           sources: [wiki-scarlett-deceit, ludo-sgail-626, ludo-sgail-625] }
@@ -175,7 +177,7 @@ runs:
       - { id: l1-henry, at: object/ice-machine, do: "Level 1: ice machine on, hit Henry",
           text: "Switch on the [[object/ice-machine]] by the barred window and take cover beside the door. [[target/finley-henry|Henry]] comes in to switch it off. Hit him with the fish from behind and put him into the ice box behind the machine.",
           sources: [wiki-aelwin-augment, ludo-sgail-623] }
-      - { id: l1-cell, at: area/locked-cell, do: "Level 1: let yourself be let out",
+      - { id: l1-cell, at: "object/locked-door#1", do: "Level 1: let yourself be let out",
           text: "Climb back into the cell and shoot the floor. The woman in the [[disguise/architect]] outfit outside opens the cell door to look: snap her neck (on this level she counts for nothing), go left, shoot the guard with the tablet and leave through the door in front of him. You are in the public part of the island.",
           note: "The other written route leaves the other way: through the storage room behind the [[area/kitchen]] to the [[exit/east-wall]] exit. It is nearer, but two [[disguise/event-staff|event staff]] are in that room and three guards stand on the wall.",
           sources: [wiki-aelwin-augment, ludo-sgail-623] }
@@ -183,10 +185,10 @@ runs:
       - { id: l2-chefs, at: object/ice-machine, do: "Level 2: Henry and two more chefs at the ice machine",
           text: "Rules of level 2: as level 1, and pacify 5 civilians with the fish; [[target/finley-henry|Henry]] is one of them. Fish and [[target/finley-henry|Henry]] as before. With him in the ice box, switch the machine on again: another chef comes. Fish, ice box. And once more. That is three.",
           sources: [wiki-aelwin-augment, ludo-sgail-623] }
-      - { id: l2-architect, at: area/locked-cell, do: "Level 2: the woman at the cell door",
+      - { id: l2-architect, at: "object/locked-door#1", do: "Level 2: the woman at the cell door",
           text: "Back into the cell, shoot the floor, and this time knock her out with the fish. Four. Do not leave yet.",
           sources: [wiki-aelwin-augment] }
-      - { id: l2-mop, at: area/kitchen, do: "Level 2: the chef with the mop",
+      - { id: l2-mop, do: "Level 2: the chef with the mop",
           text: "Return to the [[area/kitchen]] through the window. One chef mops alone in a corner. Come from behind; if she turns round first, back off and wait. Five.",
           note: "The other written route takes four chefs at the ice machine and lures a woman of the staff with a [[item/commemorative-token]] from the storage room.",
           sources: [wiki-aelwin-augment, ludo-sgail-623] }
@@ -195,13 +197,13 @@ runs:
           text: "Rules of level 3: as before, with 10 civilians instead of 5, and do not drop the fish. Repeat level 2 exactly: [[target/finley-henry|Henry]] and two chefs at the machine, the woman at the cell (lured by a shot, never by a thrown fish), the chef with the mop. Every knockout is a swing.",
           unverified: "Nobody says whether putting the fish away, or changing to the pistol, counts as dropping it. The wiki only rules out throwing. It can be concealed, so putting it away should be safe; if the level fails on that, keep it in your hand next time and lure with the ice machine only.",
           sources: [wiki-aelwin-augment, ludo-sgail-623] }
-      - { id: l3-store, do: "Level 3: two [[disguise/event-staff|event staff]] in the storage room",
+      - { id: l3-store, at: "item/commemorative-token#14", do: "Level 3: two [[disguise/event-staff|event staff]] in the storage room",
           text: "The storage room between the [[area/kitchen]] and the [[area/east-wall]] holds two [[disguise/event-staff|event staff]]. Take a [[item/commemorative-token]] from the shelf behind them and throw it into the corner by the box that holds bodies. One of them walks over. Wait until the other is far enough away not to hear it, then hit the first, and then the second. Seven.",
           sources: [wiki-aelwin-augment, ludo-sgail-623] }
       - { id: l3-bathroom, at: "object/sink#5", do: "Level 3: three more in the public bathroom",
           text: "Down the stairs near the entrance of the [[area/kitchen]] and left through a gate into the public part; an [[disguise/event-staff|event staff]] member mops by that door. The bathroom on the left of the corridor has a box for bodies. Turn on the [[object/sink]]: people come in one at a time. Hit each with the fish and box them. Ten.",
           note: "The written route names them: a man from the [[area/patrons-lounge]], then a woman who comes to look at the sink, then a third drawn by the fuse box near the [[area/closet]].",
-          unverified: "Which sink the pin is. HITMAPS has two sinks on floor 1: this one beside the [[exit/east-wall|East Wall exit]] and another far south beside the toilet control panel. The written route only says the public bathroom on the left of the corridor, so if no bathroom is at the pin, try the other sink.",
+          unverified: "That the marked sink is the one meant is read off the floor plan: it stands in the room north of the corridor behind the gate, with a hiding spot beside it. HITMAPS has one more sink on level 1, far south by the toilet control panel; if this room does not fit, try that one.",
           sources: [wiki-aelwin-augment, ludo-sgail-623] }
       - { id: l3-exit, at: exit/pier, do: "Level 3: walk out to the speedboat", earns: [the-aelwin-augment], text: "You are already in the public part. Out of the [[area/main-gate]]. The feat pops at the end; cross-map, this is your twenty-ninth HITMAN 2 escalation on Track 2.", sources: [wiki-aelwin-augment] }
 
@@ -217,7 +219,7 @@ runs:
       - "Level 1: eliminate [[target/jorge-johnson]], any method, any disguise. Level 2: also [[target/billy-taylor]]; more guards in the Ark building enforce the [[disguise/custodian|custodian]] disguise. Level 3: the same, and if any non-target civilian is either pacified or eliminated you fail."
       - "Custodians are civilians. Raiders and the guard in the blue cape are not, and may be knocked out on every level."
       - "The level 2 complication only concerns the [[disguise/custodian]] outfit: from then on every guard in the building sees through it. In any other clothes it changes nothing."
-      - "On level 3 never switch off the [[object/server]]: it brings the [[disguise/custodian|custodian]] of the control room to you, and he may not be touched."
+      - "On level 3 never switch off the [[object/server]]: it brings the [[disguise/custodian|custodian]] of the [[area/ark-control-room]] to you, and he may not be touched."
     loadout:
       start: start/warehouse
       suit: "Start disguise: [[disguise/custodian]]"
@@ -229,18 +231,18 @@ runs:
         - "The wiki's other start: the [[start/architects-lounge]] as an [[disguise/architect]] (mastery 18), whom nobody in the [[area/warehouse]] sees through; levels 2 and 3 show it as a variant. No source writes the walk from there."
         - "The lockpick opens the outside door of the [[area/restoration-room]] and the key door of the [[area/ark-control-room]]. Fallback: a [[item/warehouse-key]], carried by a [[disguise/raider|raider]] on the ground floor and a [[disguise/custodian|custodian]] upstairs. Coins are the whole method inside; more lie about in the building."
     legs:
-      - { id: l1-approach, at: area/restoration-room, do: "Level 1: from the start up to the Restoration Room",
+      - { id: l1-approach, at: "item/wrench#2", do: "Level 1: from the start up to the Restoration Room",
           text: "Rules of level 1: eliminate [[target/jorge-johnson]], any method, any disguise, no complication. From the [[start/warehouse]] keep clear of the patrolling enforcer and go up into the [[area/restoration-room]]. Upstairs pick up a coin and the [[item/wrench]] lying there.",
           note: "ludo.guide part 623: 'start at the [[area/warehouse|Warehouse]]. Avoid the patrolling Enforcer by going to the [[area/restoration-room|Restoration Room]]. Upstairs, grab a Coin and a Wrench.'",
           sources: [ludo-sgail-623, wiki-marinello-motivation] }
-      - { id: l1-raiders, at: area/ark-control-room, do: "Level 1: by the ledge into the control room",
+      - { id: l1-raiders, at: "object/window#2", marks: ["object/window#1", "object/window#2"], do: "Level 1: by the ledge into the Ark Control Room",
           text: "In the [[area/restoration-room]] keep away from the patrolling [[disguise/raider|raider]] and the two custodians at the iron maiden. Climb out of the open window and follow the ledge round to the open window of the [[area/ark-control-room]].",
           sources: [wiki-marinello-motivation, ludo-sgail-624] }
-      - { id: l1-crate, at: area/ark-control-room, do: "Level 1: the three raiders into the corner",
+      - { id: l1-crate, do: "Level 1: the three raiders into the corner",
           text: "[[target/jorge-johnson|Johnson]] stands in the middle, a [[disguise/custodian|custodian]] before him looks away, three raiders stand beside and behind him. Throw a coin into one corner; snap the neck of the [[disguise/raider|raider]] who comes and put him in the crate. Repeat with the same corner. Two bodies fit the crate, out of [[target/jorge-johnson|Johnson]]'s sight.",
           note: "Level 1 and 2 would let you switch off the [[object/server]] to pull the [[disguise/custodian|custodian]] over and knock him out too. Level 3 does not, so leave him standing from the start.",
           sources: [wiki-marinello-motivation, ludo-sgail-624] }
-      - { id: l1-johnson, at: area/ark-control-room, do: "Level 1: lure Johnson to the locker and kill him",
+      - { id: l1-johnson, do: "Level 1: lure Johnson to the locker and kill him",
           text: "With the raiders gone, throw a coin to the far side of the room, near the locker. When [[target/jorge-johnson|Johnson]] walks over, snap his neck or shoot him in the head. Keep it quiet enough that the [[disguise/custodian|custodian]] does not turn round, and do not use the door beside the body: it opens onto the [[area/restoration-room]].",
           sources: [wiki-marinello-motivation] }
       - { id: l1-exit, at: exit/ark-winch-exit, do: "Level 1: leave by the ark winch", text: "Downstairs. A [[disguise/raider|raider]] leans on a crate on the ground floor and another patrols; wait for the gap.", sources: [wiki-marinello-motivation, ludo-sgail-624] }
@@ -251,7 +253,7 @@ runs:
             text: "Rules of level 2: also [[target/billy-taylor]]; more guards see through the [[disguise/custodian|custodian]] outfit. Pick the [[start/architects-lounge]] at the planning screen: nobody in the [[area/warehouse]] sees through the [[disguise/architect]] outfit, so the new enforcers do not matter. Walk to the [[area/restoration-room]]; then the coin at the back of the cloth-covered table, as in the main way.",
             note: "The wiki calls this start preferable for the whole escalation: 'there are no enforcers of the [[disguise/architect|Architect]] disguise within the entire [[area/warehouse|Warehouse]]'. It does not describe the walk from the lounge to the [[area/warehouse]]." }],
           sources: [wiki-marinello-motivation, ludo-sgail-624] }
-      - { id: l2-johnson, at: area/ark-control-room, do: "Level 2: Johnson, as before", text: "Window, ledge, three raiders into the corner, coin to the locker.", sources: [wiki-marinello-motivation, ludo-sgail-624] }
+      - { id: l2-johnson, at: "object/window#2", do: "Level 2: Johnson, as before", text: "Window, ledge, three raiders into the corner, coin to the locker.", sources: [wiki-marinello-motivation, ludo-sgail-624] }
       - { id: l2-exit, at: exit/ark-winch-exit, do: "Level 2: leave by the ark winch", text: "As before.", sources: [wiki-marinello-motivation] }
       - { id: l3-taylor, at: target/billy-taylor, do: "Level 3: Taylor, and nobody else in a grey coat", status: { kills: "Never knock out or kill a [[disguise/custodian|custodian]] other than [[target/billy-taylor|Taylor]]. Raiders and guards may be killed." },
           text: "Rules of level 3: both targets as on level 2, and no non-target civilian may be pacified or eliminated. The coin at the back of the table again. If the wrong [[disguise/custodian|custodian]] comes, let her look and leave. It helps to lure the patrolling [[disguise/raider|raider]] first, snap his neck and put him in the locker; he is a guard, so that is allowed.",
@@ -259,7 +261,7 @@ runs:
             text: "Rules of level 3: both targets as on level 2, and no non-target civilian may be pacified or eliminated. Start at the [[start/architects-lounge]] as an [[disguise/architect]], whom no guard in the [[area/warehouse]] sees through, and walk to the [[area/restoration-room]]. Then the coin at the back of the table, as in the main way; touch no [[disguise/custodian|custodian]] but [[target/billy-taylor|Taylor]].",
             note: "Wiki, [[challenge/the-marinello-motivation]]: the [[disguise/architect]] start has no enforcers in the whole [[area/warehouse]]. The walk from the lounge is in no source." }],
           sources: [wiki-marinello-motivation, ludo-sgail-624] }
-      - { id: l3-johnson, at: area/ark-control-room, do: "Level 3: Johnson, with the [[disguise/custodian|custodian]] left standing",
+      - { id: l3-johnson, at: "object/window#2", do: "Level 3: Johnson, with the [[disguise/custodian|custodian]] left standing",
           text: "All three raiders into the same corner, two of them into the crate. Then the coin to the locker side and [[target/jorge-johnson|Johnson]] with it. The [[disguise/custodian|custodian]] in the room keeps his back to all of it; he must not hear the fall.",
           sources: [wiki-marinello-motivation] }
       - { id: l3-exit, at: exit/ark-winch-exit, do: "Level 3: leave by the ark winch", earns: [the-marinello-motivation], text: "Downstairs, past the two raiders, touching no [[disguise/custodian|custodian]] on the way. The feat pops at the end; cross-map, this is your thirtieth HITMAN 2 escalation on Track 2.", sources: [wiki-marinello-motivation] }
@@ -290,7 +292,7 @@ runs:
         - "No later start is better for this one."
     legs:
       - { id: l1-coin, at: start/reception-area, do: "Level 1: lay the bait for the second guard",
-          text: "Rules of level 1: [[target/lucas-hutchinson]] by a portcullis. Two guards stand at the staff staircase by the stage; he is the one under the gate. Lay a coin behind the stage light, out of sight of the [[disguise/ark-member|Ark member]] nearby, and walk on behind the two guards until they lose interest in you. The guard nearer the coin goes to it.",
+          text: "Rules of level 1: [[target/lucas-hutchinson]] by a portcullis. Two guards stand at the staff staircase by the stage of the [[area/lower-courtyard]]; he is the one under the gate. Lay a coin behind the stage light, out of sight of the [[disguise/ark-member|Ark member]] nearby, and walk on behind the two guards until they lose interest in you. The guard nearer the coin goes to it.",
           note: "Instead of a coin the wiki also offers a [[item/commemorative-token]] from behind the bar. The other written route drops the pistol by the crates at the foot of the stairs.",
           sources: [wiki-rafael-misadventure, ludo-sgail-627] }
       - { id: l1-chain, at: "object/portcullis#0", do: "Level 1: pull the chain behind Hutchinson",
@@ -348,7 +350,7 @@ runs:
       - { id: l1-closet, at: disguise/entertainer, do: "Level 1: the Entertainer outfit",
           text: "Rules of level 1: eliminate [[target/danny-rice]] and [[target/burt-gilbert]] by explosion, any disguise, no complication. Walk to the [[area/closet]] off the [[area/patrons-lounge]], pick the door and put on the [[disguise/entertainer]] outfit. Take the [[item/castle-walls-key]] that lies there too.",
           sources: [wiki-babayeva-dissonance, ludo-sgail-624] }
-      - { id: l1-flask, at: "item/propane-flask#6", do: "Level 1: fetch the flask from above the Main Gate",
+      - { id: l1-flask, at: "item/propane-flask#6", marks: [object/drainpipe], do: "Level 1: fetch the flask from above the Main Gate",
           text: "Out through the [[area/main-gate]], down its stairs and sharp left: a drainpipe goes up round the corner on the east side of the gate. A [[item/propane-flask]] stands at the top. Throw it down toward the stage as far as you can, slide down and pick it up again.",
           sources: [wiki-babayeva-dissonance, ludo-sgail-624] }
       - { id: l1-place, at: target/danny-rice, do: "Level 1: put the flask between the two",
@@ -375,18 +377,18 @@ runs:
       - { id: l3-prepare, at: target/danny-rice, do: "Level 3: flask on the stage, then back into your own outfit",
           text: "Rules of level 3: all four targets, the two on the stage by explosion and [[target/christy-welch]] and [[target/benny-guzman]] by pistol; headshots only; and from the first kill never more than 60 seconds to the next, until all four are dead. Nobody dies until everything is ready. Place the flask as before, then change back into the [[disguise/event-staff]] outfit.",
           sources: [wiki-babayeva-dissonance, ludo-sgail-625] }
-      - { id: l3-tower, at: area/morgue, do: "Level 3: through the Morgue unseen",
-          text: "Go up the staff staircase and on to the door that leads up to the [[area/stone-circle]]. Run to the entrance of the [[area/morgue]], crouch, and go straight through the boiler room and up the stairs before the raiders there notice.",
+      - { id: l3-tower, at: "object/locked-door#2", do: "Level 3: through the Morgue unseen",
+          text: "Go up the staff staircase and on to the door that leads up to the [[area/stone-circle]]. Run to the entrance of the [[area/morgue]], crouch, and go straight through the room with the [[object/boiler]] and up the stairs before the raiders there notice.",
           unverified: "One written route, long and timing-dependent. Any failure before the first kill costs only the walk; start the level again rather than improvise.",
           sources: [ludo-sgail-625] }
       - { id: l3-guards, do: "Level 3: two guards down, an Elite Guard outfit",
           text: "At the top a guard in a blue cape stops outside the door, then walks back toward the [[area/library]] entrance. When he returns, step out, subdue him, drag him inside and take his [[disguise/elite-guard]] outfit. The second guard is by now at the edge above the circle: subdue him from behind and take his weapon.",
           sources: [ludo-sgail-625] }
-      - { id: l3-lounge, at: area/councillors-lounge, do: "Level 3: the guards of the Councillor's Lounge",
+      - { id: l3-lounge, at: "object/camera#14", do: "Level 3: the guards of the Councillor's Lounge",
           text: "Up to the [[area/councillors-lounge]]; at the top of the stairs shoot the [[object/camera]] overhead. Lay the guard's weapon there, open the door and throw a coin to its right: a council member sees the weapon and fetches the guard who sees through outfits. Close the door and subdue him on the stairs. Take weapon and coin back.",
           note: "The wiki enters by another way: round the building, up the pipe next to the glass bridge to the top and in through the open window, after shooting the camera that points at it. It also advises knocking out [[target/christy-welch|Welch]] beforehand and hiding her in the grass, so that her guards are no longer a matter of timing. [[npc/constant|The Constant]] walks through this lounge once, at the very start.",
           sources: [ludo-sgail-625, wiki-babayeva-dissonance] }
-      - { id: l3-council, at: area/councillors-lounge, do: "Level 3: empty the lounge, nobody shot",
+      - { id: l3-council, do: "Level 3: empty the lounge, nobody shot",
           text: "Through the room to the other door: a coin in the corner brings the second guard; subdue him behind the closed door. Inside, a coin at the north end of the wall of paintings brings the woman of the council; subdue her, then the last council member. Fire at nobody. [[target/benny-guzman|Guzman]] plays on; he sees and hears nothing.",
           unverified: "One written route for this exact sequence. If the people in the lounge come in a different order, the rule stays the same: one at a time, behind a closed door, by hand.",
           sources: [ludo-sgail-625, wiki-babayeva-dissonance] }

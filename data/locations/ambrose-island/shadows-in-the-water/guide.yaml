@@ -63,6 +63,9 @@ rules:
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and the exit challenges need the mission end, and no exit opens before both targets are dead and the satellite objective is done (game data)."
   - "No loadout limit on this location (game data): pistol, two gear slots and the smuggled item from the first run."
   - "Cameras on Professional: six, three in the [[area/pirate-camp]], two in the [[area/militia-cave]], one in the [[area/colonial-ruins]]; the evidence points are beside the satellite in the cave and below [[area/akkas-hut]] (HITMAPS). The rated Runs 1 and 2 say how they deal with them; Runs 3 to 5 have no rating."
+  - "Map: north is the top. Level 0 is the shore, the docks, [[area/farahs-place]] and the [[area/militia-cave]]; level 1 the huts of the [[area/village]], the [[poi/restaurant]] and the yard of the [[area/pirate-camp]]; level 2 [[area/akkas-hut]] and the [[area/militia-camp]]; levels 3 and 4 the [[area/shrine]], the [[area/rope-bridge]] and the [[area/colonial-ruins]]."
+  - "Places in small letters are descriptions, not map labels: the [[poi/restaurant]], the [[poi/old-fort]], the [[poi/locked-cell]]. [[area/pirate-camp]], [[area/militia-camp]] and [[area/stilt-village]] are names of starting locations (HITMAPS); as areas the map does not label them."
+  - "Two meeting places: the [[poi/meeting-area]] is the room above [[area/farahs-place]], used after the signal light. After the photo, and with the [[disguise/hippie]], [[target/akka|Akka]] meets people in the [[poi/old-fort]]."
   - "Large items fill your hands (shovel, briefcase, a body you drag): pick each up right before it is used, and put a briefcase down before you shoot."
   - "Starting in a disguise does not count that outfit for [[challenge/chameleon]] until you put it on again (wiki). No run here starts in one."
 blocks: true
@@ -144,17 +147,18 @@ runs:
         earns: [a-bone-to-pick]
         quicksave: true
         warn: [unseen]
-        text: "From the docks jump the fence or walk east along the water past the outhouse below the [[area/pirate-camp]], then north along the shore east of the camp to the beach where the [[item/bone-lockpick]] lies. Pick it up."
+        text: "From the docks jump the fence or walk east along the water past the outhouse below the [[area/pirate-camp]], then north along the shore east of the camp and past the [[exit/submarine]] to the beach where the [[item/bone-lockpick]] lies. Pick it up."
         note: "HITMAPS: picking it up completes [[challenge/a-bone-to-pick]]; a second one lies in the [[area/colonial-ruins]]. Gameranx's guide to [[challenge/two-birds]] takes it 'from the nearby beach' to open the back entrance of the camp."
-        unverified: "Gameranx reaches the outhouse along the water; no source walks on from there round the east side of the camp. If the shore is blocked, keep north-east along the coast toward the [[exit/submarine]], which lies on the same side (HITMAPS), and come back south to the beach. Stay out of sight of the camp walls above you."
+        unverified: "Gameranx reaches the outhouse along the water; no source walks on from there round the east side of the camp. If the shore is blocked, the floor plan shows a second way: from the north side of [[area/farahs-place]] east along the shore, below the [[poi/old-fort]], to the [[exit/submarine]]; the beach lies just north of it (HITMAPS). Stay out of sight of the camp walls above you."
         sources: [gameranx-saso, gameranx-two-birds, ambrose-hitmaps-nodes, ambrose-wiki-bone]
       - id: diary2
         at: intel/diary-entry-2
+        marks: [object/scale]
         do: The second diary, east of the camp
         towards: [penned-pal]
         warn: [unseen]
-        text: "Back south toward the back gate, pick up [[intel/diary-entry-2]], a paper airplane lying east of the camp."
-        unverified: "HITMAPS places it east of the camp on the upper level; no source walks there. If you cannot reach it unseen, leave it: [[challenge/penned-pal]] then waits for a later run, where all four have to be picked up again in one playthrough (the kitchen of the [[poi/restaurant]], this spot and the camp)."
+        text: "Back south along the shore and up to map level 1, toward the back gate: pick up [[intel/diary-entry-2]], a paper airplane lying east of the camp."
+        unverified: "HITMAPS places it east of the camp on level 1 and marks two spots south of the [[exit/submarine]] where you can climb up from the shore (marked); no source walks there. If you cannot reach it unseen, leave it: [[challenge/penned-pal]] then waits for a later run, where all four have to be picked up again in one playthrough (the kitchen of the [[poi/restaurant]], this spot and the camp)."
         sources: [ambrose-hitmaps-nodes, ambrose-wiki-penned-pal]
       - id: backcam
         at: "object/camera#5"
@@ -166,6 +170,7 @@ runs:
         unverified: "Whether anyone inside hears or sees the camera break is not documented. If someone comes, wait in cover until he walks off; if you were seen, load the quick save."
         sources: [gameranx-saso, ambrose-hitmaps-nodes]
       - id: gate
+        at: "object/locked-door#0"
         do: Pick the back gate
         warn: [trespassing, unseen]
         towards: [discover-ambrose-island]
@@ -182,6 +187,7 @@ runs:
         sources: [gameranx-saso]
       - id: office
         at: item/cage-key
+        marks: [object/pipe]
         do: The Cage Key from Akka's office
         quicksave: true
         warn: [trespassing, unseen]
@@ -206,7 +212,7 @@ runs:
         note: "Breaking the boards is suspicious in any outfit (HITMAPS)."
         sources: [gameranx-saso, ambrose-hitmaps-nodes]
       - id: smith
-        at: area/hostage-hut
+        at: "object/locked-door#1"
         marks: [intel/diary-entry-4]
         do: Free Agent Smith, the fourth diary
         earns: [locksmith, penned-pal]
@@ -232,21 +238,22 @@ runs:
         sources: [gameranx-saso, gameranx-kills, ambrose-wiki-jump-start, steam-guide, ambrose-hitmaps-nodes, ambrose-peacock-challenges]
       - id: outhouse
         at: shortcut/pirate-outhouse
+        marks: [object/window]
         do: Out by the outhouse ladder, opened from the top
         earns: [shortcut-pirate-outhouse]
         quicksave: true
         warn: [trespassing, unseen]
-        text: "Out of the hut by the window, back through the tall grass, vault in through the window of the back shack and slip past the metal workers to the top of the outhouse ladder. Break its lock with your [[gear/crowbar]] when nobody looks, and climb down."
+        text: "Out of the hut by the window, back through the tall grass, vault in through the window of the shed south of it and slip past the metal workers to the top of the outhouse ladder. Break its lock with your [[gear/crowbar]] when nobody looks, and climb down."
         note: "This is Gameranx's way in walked backwards. HITMAPS puts the [[shortcut/pirate-outhouse]] inside the camp and the game opens it by lowering the ladder; once open it stays open in later playthroughs (Run 3 uses it)."
         unverified: "No source opens this ladder from the top in a suit or says whether breaking the lock is loud or suspicious. If a worker turns to you, load the quick save and leave by the back gate as Gameranx does (its camera is already shot), then west along the shore; the shortcut then waits for Run 3, whose outfit step says how."
         sources: [gameranx-saso, ambrose-wiki-shortcut-outhouse, ambrose-hitmaps-nodes, ambrose-peacock-challenges]
       - id: cave
-        at: area/militia-cave
+        at: "object/camera#1"
         do: The cave guards
         quicksave: true
         warn: [trespassing, unseen]
         towards: [discover-ambrose-island]
-        text: "West along the water past the docks to the cave entrance north-west of the [[area/village]]. Vault the crate to get past the camera, knock out the guard resting against the military crate and hide him in the crate beside him, then knock out and hide the patrolling guard."
+        text: "West along the water past the docks and round the [[area/village]] to the cave entrance on its north-west side. Vault the crate to get past the camera, knock out the guard resting against the military crate and hide him in the crate beside him, then knock out and hide the patrolling guard."
         sources: [gameranx-saso, ambrose-hitmaps-nodes]
       - id: generator
         at: "object/generator#0"
@@ -489,7 +496,7 @@ runs:
         sources: [ambrose-hitmaps-nodes, ambrose-wiki-forged, gameranx-saso, gameranx-two-birds]
       - id: b1
         at: "object/brazier#3"
-        do: Brazier 1, at the Old Fort
+        do: Brazier 1, in the ruins north of the camp
         towards: [forged-in-fire]
         warn: [trespassing]
         quicksave: true
@@ -520,7 +527,7 @@ runs:
         do: Lucky cat 2 and a frog
         towards: [maneki-hitman]
         warn: [trespassing]
-        text: "Shoot [[poi/lucky-cat-figurine-2]] on top of a structure north of the bridge. On the path toward the militia's gate pick up a [[item/lethal-poisonous-frog]]."
+        text: "Shoot [[poi/lucky-cat-figurine-2]] on top of a structure north-west of the bridge. On the path toward the militia's gate pick up a [[item/lethal-poisonous-frog]]."
         note: "Gameranx: several frogs sit near the entrance to the militia's fort beyond the [[area/rope-bridge]]."
         sources: [ambrose-hitmaps-nodes, gameranx-saso]
       - id: b3
@@ -563,10 +570,10 @@ runs:
         sources: [wiki-bloom, ambrose-hitmaps-nodes]
       - id: dig
         at: object/treasure-chest
-        marks: ["item/shovel#2"]
+        marks: ["item/shovel#2", "object/locked-door#2", "object/locked-door#3"]
         do: Dig up the saber
         warn: [illegal-item, hands-full]
-        text: "Fetch the [[item/shovel]] from the edge of the [[area/village]] (two doors that want the [[item/village-master-key]] stand beside it: if it lies behind one, pick it with your [[gear/lockpick]]). Dig up the [[object/treasure-chest]] at the grave, put [[item/jarls-pirate-saber]] straight into your briefcase and carry the case on."
+        text: "Fetch the [[item/shovel]] from the westernmost hut of the [[area/village]]; its doors want the [[item/village-master-key]], so pick one with your [[gear/lockpick]]. Dig up the [[object/treasure-chest]] at the grave, put [[item/jarls-pirate-saber]] straight into your briefcase and carry the case on."
         note: "HITMAPS: the chest needs all four braziers lit and a shovel; it holds the saber and a [[item/doubloon]]. A second saber is buried in the [[area/colonial-ruins]] (HITMAPS, shovel). The shovel by the [[pickup/food-storage]] hut is the other one near; it too stands by locked doors."
         sources: [ambrose-wiki-jarls-saber, gameranx-kills, ambrose-hitmaps-nodes]
       - id: cat4
@@ -602,7 +609,7 @@ runs:
         note: "HITMAPS puts a drum and a lamp that can be shot down at the same spot; the Steam guide punctures a drum on [[target/akka|Akka]]'s route in the camp and lights the fuel as she passes."
         sources: [steam-guide, wiki-fuel, ambrose-hitmaps-nodes]
       - id: sick
-        at: area/pirate-camp
+        at: "object/gasoline-drum#1"
         do: "Branch: the durian at Akka's feet"
         earns: [rotten-fruit]
         text: "When [[target/akka|Akka]] comes by, throw the [[item/durian]] so it bursts at her feet. She gets sick from the fumes."
@@ -694,7 +701,6 @@ runs:
         note: "HITMAPS: he carries a [[item/rusty-key]]; picking it up is suspicious in any outfit. A soldier by the [[poi/locked-cell]] carries another."
         sources: [ambrose-hitmaps-nodes]
       - id: soldier
-        at: area/colonial-ruins
         do: A soldier's outfit in the ruins
         towards: [chameleon]
         warn: [hostile-area]
@@ -702,7 +708,7 @@ runs:
         note: "The outfit was already counted for [[challenge/chameleon]] in Run 2."
         sources: [ambrose-hitmaps-nodes, wiki-militia]
       - id: orson
-        at: area/colonial-ruins
+        at: item/control-unit-access-card-a
         do: Orson Mills and his keycard
         towards: [access-denied]
         text: "Find [[npc/orson-mills]] in the ruins, knock him out when he is alone and take his [[item/control-unit-access-card-a]]."
@@ -724,10 +730,10 @@ runs:
       - { id: meeting-save, save: meeting, do: "Save (MEETING)", text: "Before the branches, in the cave." }
       - id: valve
         at: "object/gas-canister#5"
-        do: "Branch: loosen the canister at the Old Fort"
+        do: "Branch: loosen the canister in the ruins"
         quicksave: true
         warn: [unseen]
-        text: "To the [[poi/old-fort]] north of the [[area/radar-tower]]. When its guards look away, loosen the valve of the [[object/gas-canister]] there with the [[item/wrench]]."
+        text: "To the [[poi/old-fort]]. When its guards look away, loosen the valve of the [[object/gas-canister]] there with the [[item/wrench]]."
         note: "HITMAPS: loosening the valve is suspicious in any outfit, and this canister completes [[challenge/another-for-good-measure]] after the meeting. Gameranx knocks out the guards there first."
         sources: [gameranx-kills, steam-guide, ambrose-hitmaps-nodes]
       - id: errands
@@ -736,7 +742,7 @@ runs:
         do: "Branch: Farah's coconut and cigars"
         quicksave: true
         warn: [hands-full]
-        text: "Talk to [[npc/farah]] at [[area/farahs-place]]. Bring her a [[item/coconut]] and hand it over, never throw it. Then take the [[item/shovel]] at the edge of the [[area/village]] (pick its door if it lies behind one), dig up the [[item/cigar-box]] a few steps away and give it to her."
+        text: "Talk to [[npc/farah]] at [[area/farahs-place]]. Bring her a [[item/coconut]] and hand it over, never throw it. Then take the [[item/shovel]] from the westernmost hut of the [[area/village]] (pick its door), dig up the [[item/cigar-box]] a few steps away and give it to her."
         note: "The wiki: her errands are the coconut, the buried cigar box and the truth about [[npc/lance-hsu]]; the Steam guide gives her the photo 'after finishing her fetch quests'. A thrown coconut knocks her out ([[challenge/get-it-yourself]], Run 5) and ends this branch."
         unverified: "Two sources disagree: the wiki's page on [[challenge/a-kill-to-treasure]] says the photo alone is enough. Doing the errands first works by both. No source says whether she gives errands to a [[disguise/militia-soldier]]; if she will not talk to you, knock out a man in a [[disguise/pirate]] outfit who stands alone nearby and wear his."
         sources: [wiki-irrefutable, wiki-kill-to-treasure, steam-guide, ambrose-hitmaps-nodes]
@@ -749,14 +755,14 @@ runs:
         sources: [wiki-irrefutable, wiki-kill-to-treasure, steam-guide, ambrose-hitmaps-nodes]
       - id: tower
         at: poi/old-fort
-        do: "Branch: the meeting at the Old Fort"
+        do: "Branch: the meeting in the ruins"
         earns: [a-kill-to-treasure, another-for-good-measure]
         status: { alive: none, exit: "none: end the mission from the pause menu" }
         text: "Watch from a distance: [[target/akka|Akka]] kicks [[target/noel-crest|Crest]] off the ledge, then lights a cigarette by the leaking canister. End the mission from the pause menu."
         sources: [wiki-kill-to-treasure, gameranx-kills, steam-guide, ambrose-peacock-challenges]
       - id: engineer
         load: meeting
-        at: area/workshop
+        at: object/boat-engine
         do: "Branch: an Engineer at the Workshop"
         towards: [chameleon]
         text: "Down to the [[area/workshop]] on the south shore. Knock out a man in the [[disguise/engineer]] outfit when he is alone, hide him and put it on."
@@ -785,20 +791,21 @@ runs:
         text: "To the [[area/pirate-camp]]. Take the [[item/hook]] from the wall by the gate of its inner walls, near the [[area/hostage-hut]], when the guard there looks away."
         sources: [gameranx-kills, wiki-hook, ambrose-hitmaps-nodes]
       - id: hippie
-        at: area/shrine
+        marks: [intel/employment-opportunity]
         do: "Branch: the Hippie's outfit"
         earns: [the-smuggler]
         towards: [chameleon]
         text: "Back to the [[area/shrine]]. Knock out [[npc/torres-piombo]] asleep in his tent and put on his [[disguise/hippie]] outfit."
-        note: "Game data: [[challenge/the-smuggler]] pops when you put the outfit on."
+        note: "Game data: [[challenge/the-smuggler]] pops when you put the outfit on. HITMAPS has no pin for the tent; marked is the letter addressed to him at the same camp."
         sources: [gameranx-kills, ambrose-wiki-smuggler, ambrose-peacock-challenges]
       - id: meet
+        at: poi/old-fort
         do: "Branch: Akka by the hook"
         earns: [hippie-ki-yay, ill-always-know]
         quicksave: true
         status: { alive: none }
-        text: "Walk to the [[area/pirate-camp]] over the stone bridge to its south. [[target/akka|Akka]] meets you and takes you to the meeting area; kill her there with the [[item/hook]] when nobody else looks."
-        note: "The intel for the [[disguise/hippie]] says to approach only over the bridge (wiki); Gameranx: approach from the stone bridge to the south and she takes you to the meeting area."
+        text: "Walk south from the [[area/shrine]] over the stone bridge toward the [[area/pirate-camp]]. [[target/akka|Akka]] meets you and takes you to the [[poi/old-fort]]; kill her there with the [[item/hook]] when nobody else looks."
+        note: "The intel for the [[disguise/hippie]] says to approach only over the bridge (wiki). Gameranx: come from the stone bridge to the south; on the map it runs from the [[area/shrine]] side south to the ruins. Wiki: she meets [[target/noel-crest|Crest]], or you as the [[disguise/hippie]], in those ruins, not in the [[poi/meeting-area]]."
         sources: [gameranx-kills, ambrose-wiki-hippie, wiki-hook, ambrose-peacock-challenges]
       - id: card
         at: item/submarine-key
@@ -845,7 +852,7 @@ runs:
       gear: [gear/fiber-wire, gear/crowbar]
       smuggle: "[[gear/lockpick]] in the [[pickup/farahs-place]] stash"
       notes:
-        - "The wire is for [[challenge/piano-man]], the crowbar loosens the bridge planks (HITMAPS: they need a crowbar). The lockpick in the trash can next to the start is only for the fallback of the first branch: the screwdriver for the drum lies by locked huts."
+        - "The wire is for [[challenge/piano-man]], the crowbar loosens the bridge planks (HITMAPS: they need a crowbar). The lockpick in the trash can next to the start opens the hut with the [[disguise/cook]] outfit, and serves the fallback of the first branch: the screwdriver for the drum lies in a locked hut."
     legs:
       - id: start
         at: start/central-social-hub
@@ -870,7 +877,7 @@ runs:
         status: { alive: none, exit: "none: end the mission from the pause menu" }
         text: "Go to the secluded spot just south of [[area/farahs-place]], where [[target/noel-crest|Crest]] wants to meet you, and hear his offer. While he still stands there with nobody watching, strangle him from behind with your [[gear/fiber-wire]]. End the mission from the pause menu."
         note: "Gameranx: he meets you in that spot and lights a cigarette. Game data: [[challenge/i-thought-about-it]] is any death of [[target/noel-crest|Crest]] after his offer and before he leaves the spot, so one wire kill pays it and [[challenge/piano-man]] together."
-        unverified: "That reading of the game data is not confirmed by a player. If [[challenge/i-thought-about-it]] does not pop: load [[save/slap]], take the [[item/screwdriver]] lying in the hut beside that spot (HITMAPS; its doors want the [[item/village-master-key]], so pick one if it is locked), puncture the [[object/gasoline-drum]] at that spot unseen and talk to him; his cigarette sets him on fire (Gameranx, HITMAPS). If [[challenge/piano-man]] did not pop, strangle [[target/akka|Akka]] instead of shooting her on the last branch."
+        unverified: "That reading of the game data is not confirmed by a player. If [[challenge/i-thought-about-it]] does not pop: load [[save/slap]], take the [[item/screwdriver]] lying in the hut beside that spot, one level up (HITMAPS; its doors want the [[item/village-master-key]], so pick one if it is locked), puncture the [[object/gasoline-drum]] at that spot unseen and talk to him; his cigarette sets him on fire (Gameranx, HITMAPS). If [[challenge/piano-man]] did not pop, strangle [[target/akka|Akka]] instead of shooting her on the last branch."
         sources: [gameranx-kills, ambrose-wiki-i-thought, ambrose-wiki-talk-hand, ambrose-hitmaps-nodes, ambrose-peacock-challenges]
       - id: planks
         load: slap
@@ -904,9 +911,10 @@ runs:
         sources: [wiki-get-it-yourself, ambrose-hitmaps-nodes]
       - id: cook
         at: disguise/cook
+        marks: ["object/locked-door#4", "object/locked-door#5"]
         do: The cook's outfit
         towards: [chameleon]
-        text: "Put on the [[disguise/cook]] outfit HITMAPS shows lying north of the bar."
+        text: "To the hut at the north end of the [[area/village]], by the [[exit/cove-boat]]. Its doors want the [[item/village-master-key]]: pick one with your [[gear/lockpick]] and put on the [[disguise/cook]] outfit HITMAPS shows inside."
         unverified: "If no outfit lies there, knock out a cook in a kitchen of the [[area/village]] and take hers."
         sources: [ambrose-hitmaps-nodes, ambrose-peacock-challenges]
       - id: pirate
@@ -940,5 +948,5 @@ runs:
         do: Grey's helicopter
         earns: [waiting-in-the-wings]
         text: "To the beach north of the [[area/western-beach]] and activate your GPS tracker within ten metres of the [[exit/helicopter]] pick-up point. Grey flies you out."
-        note: "HITMAPS: activate the GPS tracker within 10 metres to exit; the wiki: there are two pick-up points, this beach and the northern bridge."
+        note: "HITMAPS: activate the GPS tracker within 10 metres to exit; the wiki: there are two pick-up points, this beach and the [[area/rope-bridge]]."
         sources: [ambrose-hitmaps-nodes, wiki-mission, ambrose-wiki-waiting]
