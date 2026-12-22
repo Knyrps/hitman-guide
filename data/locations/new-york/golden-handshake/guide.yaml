@@ -1,199 +1,810 @@
-# Route for "Golden Handshake" (New York). Nobody has played it for this guide. Built on 2026-12-18 from the synced profile (3 of
-# 55 challenges open: The Great Thief, Sniper Assassin, The Classics; mastery 20 of 20), the game's challenge and contract
-# definitions as kept by the Peacock project, the Hitman wiki, HITMAPS node notes and one written guide (ludo.guide parts 640 to
-# 651, one author, machine-condensed).
+# Route for "Golden Handshake" (New York), rewritten on 2026-12-22 as a from-zero walkthrough for a new player: the inventory of
+# profiles/new-player.yaml plus everything the earlier from-zero guides unlock (all of HITMAN 1, Hawke's Bay, Miami, Santa
+# Fortuna, Mumbai, Whittleton Creek, Ambrose Island and Isle of Sgail at top mastery), New York mastery 1, nothing done here.
+# Nobody has played it for this guide. Drafted, attacked and validated on 2026-12-22 (validator notes in the session scratchpad).
+# Sources: the game's challenge, mastery and contract data as kept by the Peacock project (contractdata/NEWYORK), HITMAPS node
+# notes (Professional), the Hitman wiki (mission, target and challenge pages), Gameranx (2019: a complete Silent Assassin, Suit
+# Only route), ludo.guide parts 636 to 651 (one author, machine-condensed; 642 to 644 and 649 to 650 are one long route through
+# almost every challenge, 647 a suit-only route that ends before the kill).
 # Planning notes that must not be lost:
-# - One run, because both open kills start in the same place: the golden shotgun only appears once every goldbar in the vault
-#   has been picked up in the Bank Robber outfit (wiki), and the vault is also where the data core lies, which the mission needs
-#   before any exit (game data: a primary objective; HITMAPS: "mandatory objective"). The Garage start puts you in the robber's
-#   outfit next to the vault. Both kills are of the one target, so they are branches from one save behind the mirror (a fixed save at the vault before it).
-# - The vault part is the published route of the escalation The Dalton Dissection (wiki; ludo.guide part 651), which starts at
-#   the same place in the same outfit, joined with the vault steps of ludo.guide parts 646 and 647: chloroform into the
-#   ventilation, the air conditioning knocks out Vault Security, master key, vault keycard, vault button, lasers.
-# - The Great Thief has no rating. Validator (2026-12-19): branch A now starts from the MIRROR save and fires the golden
-#   shotgun through the same mirror (the mirror challenge's own condition counts any firearm kill from that spot, game data),
-#   instead of fighting its way through the guarded top floor; it pops on the kill and slot 2 is then reloaded. Branch B is
-#   Sniper Assassin and ends the mission, so it comes last.
-# - Sniper Assassin (game data): only Athena may die, and only by a sniper rifle; nobody may spot you or witness a crime; no
-#   recording at the end (the last camera event of the run must be a recorder destroyed or erased, not a sighting).
-#   Knock-outs, found bodies and disguises are all allowed. The Classics needs exactly the four classics of this mission, and
-#   the profile has the other three (game data and profile).
-# - Cameras (validator): the Hitman wiki's Security Camera page says destroying a camera recorder disables all cameras for
-#   the rest of the mission (on Sapienza a patch made every station switch off all cameras). So the basement recorder is the
-#   only one this run destroys; the Security Hub recorder is only the fallback (ludo.guide part 641: shoot it from the second
-#   floor restrooms), which is why the pistol slot holds the silenced Silverballer instead of the planner's tranquilizer.
-# - The data core must be in your hands at the exit: dropping it undoes the objective (game data: McGuffinLostEvent), so it is
-#   picked up last and carried in the rifle's briefcase (ludo.guide parts 642, 646, 647 put it in a briefcase).
-# - Mastery levels (game data, _NEWYORK_MASTERY.json): Garage start 17, Vault's Loading Bay pickup 18; all open at 20.
-# - The shot is the one of Mirror, Mirror, on the Wall (done already): from the Conference Room through the two-way mirror into the Private Chambers (wiki; ludo.guide part 643 does it with a
-#   pistol from a save made when she enters the chambers). The rifle comes in its briefcase from the garage pickup and is carried
-#   closed through the bank, as in the written Sniper Assassin route (ludo.guide part 647).
-# - Not found in any source that could be read: a complete written Sniper Assassin route on this map (ludo.guide part 647 lists
-#   one but ends before the shot; TrueAchievements refused access, 403, and was not worked around). Hitman Forum topic 4974
-#   (posts 5 and 7) calls Sniper Assassin here easy and carries the data core out separately, but names no shooting spot.
+# - What the player owns on arrival: the starting package; lockpicks; lethal, emetic and sedative pills, vials and syringes;
+#   silenced pistols; the Kalmer dart pistol; remote and proximity explosives; key hackers; the ICA Titanium Crowbar;
+#   briefcases (Black Leather Briefcase first); suppressed rifles (Sieger 300 Ghost, Bartoli Woodsman Covert); fiber wire. No
+#   wrench or screwdriver. The classics tiers are past 17 (towards only); Back to Basics and A Tie to Die For were earned in
+#   Hawke's Bay.
+# - The contract (game data): the exits open only once Athena is dead AND the data objective is done: the data core in your
+#   possession (dropping it opens the objective again), or all three backup data disks (Athena, Mateo Pérez, Fabian Mann).
+# - Mastery: 4,500 XP per level, top level 20 at 85,500 XP; only challenges pay it, at the moment they pop (Peacock grants the
+#   XP on completion). Run 1 30,000 (level 7), Run 2 27,000 (57,000, level 13), Run 3 26,000 (83,000, level 19), Run 4 13,000
+#   (96,000, level 20 at its storage step): every challenge of the mission.
+# - Exits: Run 1 the Director's Exit (Executive Exfiltration), Run 2 the Armored Car (Heavy Exfiltration), Run 3 the
+#   Maintenance Exit (Superintendent Exfiltration); Run 4 ends from the pause menu (no exit challenge is left for it).
+# - Athena's kills: Run 1 lethal vodka (A Drink to Die For, Tasteless Traceless, The CEO); Run 2 the rifle through the mirror
+#   (Mirror, Straight Shot); Run 3 from one save by the vodka tray: the award, the wire (Piano Man), the Fired Banker's talk
+#   (fired; pushed through the clock: Time's Up, Someone Could Hurt Themselves), emetic vodka and a drowning (Hold My Hair,
+#   Versatile Assassin); Run 4 the golden shotgun at the meeting she was made to hold (Expediter 47, The Great Thief).
+# - Golden rule 3: The Great Thief (the only item unlock) needs the Bank Robber outfit in the vault. The only robber outfits are
+#   the Garage start (mastery 17) and the duffel bag in the ground floor restroom; no source walks that one to the vault; Run 2
+#   (Sniper Assassin) cannot kill with the shotgun and Run 3 is below level 17. So it is Run 4.
 intro: >-
-  Location mastery is complete (20 of 20), so this plan is only about what is still open in Golden Handshake:
-  3 challenges, 10,000 XP, in one run. From the [[start/garage]] in the [[disguise/bank-robber]] outfit you knock out the guards of
-  [[area/vault-security]] with chloroform in the air conditioning, open the [[area/vault|vault]] and pick up all seven goldbars, which
-  makes the [[item/golden-sawed-off-bartoli-12g]] appear. In a guard's outfit you carry your rifle up to the [[area/conference-room]]
-  and save when [[target/athena-savalas]] goes behind its two-way mirror. Two branches from there: the golden shotgun through
-  the mirror for [[challenge/the-great-thief]] (reward: the shotgun for every map); then reload and fire your rifle through the
-  same mirror for [[challenge/sniper-assassin]], which also pays [[challenge/the-classics]]. Not planned here: the cross-map
-  classics A Tie to Die For (every target with the fiber wire) and Back to Basics (every target with a sniper rifle), because
-  both have the conditions of [[challenge/silent-assassin-suit-only]] (game data) and this run starts in the robber's outfit; Back to Basics belongs on
-  whichever map has the easiest sniper route in the suit. This run's [[challenge/sniper-assassin]] does count for the cross-map
-  sniper tiers (game data: it is in their lists). The escalation The Dalton Dissection is its own unit. Skipped: a feat and an
-  escalation that your profile lists but which exist only on the Peacock server. No Steam achievement that is still locked for
-  you belongs to this map.
+  One target, [[target/athena-savalas]], the bank's director on the top floor, and one data objective: the data core from the
+  [[area/vault|vault]] in the basement, or the three backup data disks. Four runs, 96,000 XP, every challenge of the mission;
+  mastery tops out at level 20 (85,500 XP). Run 1 is [[challenge/silent-assassin-suit-only]] from the [[start/main-entrance]]:
+  the vault, the vodka and the office by a published suit-only route, [[target/athena-savalas|Athena]] poisoned with her own
+  vodka, out by the [[exit/directors-exit]] (level 7). Run 2 is [[challenge/sniper-assassin]]: the vault again, the pigeon, the
+  job interview and the rifle through the [[area/conference-room]] mirror; out in the [[exit/armored-car]] (level 13). Run 3 is
+  the office: the [[disguise/fired-banker]], the [[disguise/it-worker]], three disks and five more of her deaths from two saves,
+  out by the [[exit/maintenance-exit]] (level 19). Run 4 is the final sweep from the [[start/garage]]: the golden shotgun, the
+  reporter and a meeting. Play order on this location: Runs 1 to 4, then The Dalton Dissection (escalations unit). Left out:
+  nothing of this mission.
 rules:
-  - "Assassination and feat challenges pop on the spot and stay earned after a load. [[challenge/sniper-assassin]] and with it [[challenge/the-classics]] need the mission end."
-  - "Mastery 20 is the top level here: every start, pickup and stash is open."
-  - "The mission cannot end without the [[item/data-core]] (or the three backup data disks) in your possession: every exit waits for it, and dropping it undoes the objective (game data)."
-  - "You own no [[item/wrench|wrench]] and no [[item/screwdriver|screwdriver]]; this run needs neither."
+  - "Play on Professional: several items the routes use lie only on Casual and Professional (HITMAPS)."
+  - "The exits open only once [[target/athena-savalas|Athena]] is dead and you carry the [[item/data-core]] or all three backup data disks (game data). Dropping the data core opens the objective again."
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and the exit challenges need the mission end."
+  - "Cameras: 23 (ludo.guide part 640); three recorders, in [[area/vault-security]], the [[area/security-hub]] and the [[area/private-chambers]]. In the game data the last recorder event counts: a recorder destroyed after the last time a camera saw you clears the rating condition. Whether one destroyed recorder switches every camera off is not confirmed for this map."
+  - "Frisks: at the stairs from the ground floor up to the [[area/waiting-lounge]] and down to the [[area/deposit-boxes]] (ludo.guide part 636; Gameranx), and for IT on the main stairs to the top floor (ludo.guide part 639). A weapon found in a frisk fails it; nothing is taken from you. The runs avoid them: the railing drop to the basement stairs (ludo.guide part 647), the east stairs between the ground floor, the [[area/storage]] area and the first floor (parts 642, 643), the north stairs to the top floor (parts 643, 646, 650)."
+  - "You own no wrench and no screwdriver; the steps that need one take it from the map."
+blocks: true
 runs:
   - id: run-1
-    title: "Run 1: The vault, the golden shotgun and the mirror"
+    title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: "Knocked-out guards may lie where they fall: found bodies do not count against [[challenge/sniper-assassin]] (game data), and the gassed guards stay in [[area/vault-security]] with its doors shut.", cameras: "Destroy the recorder in [[area/vault-security]] before you go into the [[area/vault|vault]]; after that no camera may see you do anything.", clothes: "[[disguise/bank-robber]] until all seven goldbars are picked up, then [[disguise/high-security-guard]]", weapon: "the [[item/sieger-300-ghost]] for [[target/athena-savalas|Athena]]; knock-outs only for everyone else", exit: "[[exit/armored-car]]", alive: "everyone: knock out, never kill" }
-    goal: "From the [[start/garage]]: the guards of [[area/vault-security]] gassed, its recorder destroyed, the [[area/vault|vault]] opened, all seven goldbars picked up in the robber's outfit, the golden shotgun taken, a guard's outfit, the [[item/money-transport-key]], the rifle's briefcase; save. Up to the [[area/conference-room]], save again behind the mirror. Branch A: the golden shotgun through the mirror for [[challenge/the-great-thief]]. Branch B: the rifle through the mirror, the [[item/data-core]], out by the [[exit/armored-car]] for [[challenge/sniper-assassin]] and [[challenge/the-classics]]."
+    ruleset: "Silent Assassin, Suit Only"
+    requires: [{ gear: crowbar }, { gear: lethal-poison, with: [consumable] }, { gear: silenced-pistol }]
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: "Hide everyone you knock out and [[target/athena-savalas|Athena]], each where the step says."
+      cameras: { is: forbidden, say: "Shoot the cameras the steps name and destroy all three recorders as the steps say; keep out of the other cameras' view" }
+      clothes: { is: forbidden }
+      weapon: "lethal poison in her vodka for [[target/athena-savalas|Athena]]; knock-outs only for everyone else"
+      exit: "[[exit/directors-exit]]"
+      alive:
+        - { who: "Everyone but [[target/athena-savalas|Athena]]: knock out, never kill" }
+        - { who: "[[target/athena-savalas|Athena]], until she drinks the poisoned vodka", until: vodka }
+    goal: "The published suit-only route of ludo.guide part 647 with one join: down to the basement without a frisk, the [[area/it-room]], the vodka and a briefcase from the room behind the [[area/lost-and-found]], chloroform for [[area/vault-security]], the data core into the case, then up through the first and second floors to the top floor, her three guards asleep, the [[area/private-chambers]] and their keycard. Lethal poison in her vodka; out by the [[exit/directors-exit]]."
     rules:
-      - "Up to the second save and in branch B: kill nobody but [[target/athena-savalas|Athena]] and let nobody see you do anything illegal. In the [[disguise/bank-robber]] outfit almost every bank employee is suspicious of you; the high security guards and the janitors are not (wiki)."
-      - "Branch A has no rating: after the [[save/s1-mirror|MIRROR]] save everything may go loud, and you load afterwards."
-      - "Branch B, [[challenge/sniper-assassin]]: kill only [[target/athena-savalas|Athena]], only with the rifle; nobody may spot you or see a crime; no recording at the end. Knock-outs and found bodies are allowed (game data)."
-      - "Cameras: 23 on the map (ludo.guide part 640) and three recorders: in [[area/vault-security]], in the [[area/security-hub]] and in the [[area/private-chambers]] (HITMAPS; ludo.guide part 641). The basement one is destroyed in the first steps; by the wiki that switches every camera off for the rest of the mission. Game data: a camera sighting after the last destroyed recorder fails [[challenge/sniper-assassin]], so if any camera still turns or shows a light afterwards, keep out of its view."
+      - "Play it first. Never change clothes, kill only [[target/athena-savalas|Athena]], nobody may see you, no murdered body may be found, no recording may be left at the end (game data)."
+      - "ludo.guide part 647 is written for Master and ends before the kill; ludo.guide parts 644 and 650 give the vodka. Joined here without a source: the vodka room in the suit (part 649 does it as IT) and the kill with her guards gone. Each join has a quick save before it."
+      - "Fallback if the vodka room cannot be done unseen: skip it, take the [[item/leather-briefcase]] from the shelf in the [[area/storage]] area instead (Gameranx) and at the end kill her from behind in her office with the [[item/earphones]] lying by the Chambers (the map's fiber wire, ludo.guide part 644); hide her body. That pays [[challenge/piano-man]] instead of [[challenge/a-drink-to-die-for]] and [[challenge/tasteless-traceless]]: then take lethal poison instead of the wire in Run 3 and poison the glass in its wire branch. Gameranx's suit-only route (wire during her one phone call) is the other way out."
+      - "Camera check: the route shoots the cameras ludo.guide part 647 shoots, destroys the recorder in [[area/vault-security]] after the gas, the one in the [[area/security-hub]] on the second floor and the one in the [[area/private-chambers]]: those are all the recorders of the map (HITMAPS)."
     loadout:
-      start: start/garage
-      suit: "Start disguise: [[disguise/bank-robber]]"
-      pistol: item/ica19-silverballer
-      gear: [item/lockpick-mk-iii, item/coin]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/vaults-loading-bay]] agency pickup"
+      start: start/main-entrance
+      suit: "Mission default: The New Yorker (any suit counts)"
+      pistol: gear/silenced-pistol
+      gear: [gear/crowbar, gear/lethal-poison]
+      smuggle: null
       notes:
-        - "An undercover start cannot take a briefcase in a gear slot, so the rifle comes in the agency pickup's briefcase, a few steps from the start. The written [[challenge/sniper-assassin]] route places the same rifle at the same pickup (ludo.guide part 647)."
-        - "The lockpick opens the chloroform cabinet (HITMAPS: janitor key, lockpick or crowbar). The coins draw single guards. The silenced pistol is only for the fallback of the camera rule: shooting the [[area/security-hub]] recorder from the second floor restrooms (ludo.guide part 641); never at a person."
-    saves:
-      - { id: s1-mirror, name: MIRROR, kind: save, captures: "In the [[area/conference-room]] by the mirror with the closed briefcase and the golden shotgun, [[target/athena-savalas|Athena]] just gone into the [[area/private-chambers]] behind it, nobody in the room, nobody has seen you." }
+        - "The pistol shoots cameras and the second floor recorder; the route has no frisk. The crowbar breaks the fusebox cover on the second floor; the poison is for her vodka (pills or a vial). A coin, a claw hammer and the briefcase come from the map."
     legs:
-      - id: case
-        at: pickup/vaults-loading-bay
-        do: Note the rifle's briefcase, leave it for now
-        text: "You start in the garage. The rifle's briefcase waits at the [[pickup/vaults-loading-bay]] pickup. Leave it there until you have changed outfit: you need your hands free for the vault. The two high security guards in the garage do not mind the robber's outfit (wiki: high security guards are not suspicious of it); keep out of the camera at the south side of the [[area/loading-bay]] (ludo.guide part 640) until the recorder is gone."
-        sources: [ny-hitmaps, ny-ludo-640, ny-ludo-647, ny-wiki-bank-robber]
+      - id: drop
+        do: Over the railing to the basement stairs
+        towards: [discover-milton-fitzpatrick]
+        warn: [unseen]
+        text: "From the [[start/main-entrance]] run to the east side by the stairs down to the basement. When the patrolling guard has passed, climb over the railing, shimmy right to the halfway platform and drop down: this way passes no frisk. Sneak down to the west side archway."
+        sources: [ny-ludo-647]
+      - id: it
+        at: "item/kalmer-1-tranquilizer"
+        do: The IT workers darted, key and keycard
+        earns: [maintenance-man, access-granted]
+        towards: [discover-milton-fitzpatrick]
+        warn: [trespassing, unseen]
+        text: "When the camera by the archway pans right, slip into the [[area/it-room]]. Take the [[item/kalmer-1-tranquilizer]], stand up and shoot both [[npc/it-workers]]. Take the [[item/janitor-key]] and the [[item/security-keycard]] (the one in the green checked shirt carries the card)."
+        note: "Game data: [[challenge/maintenance-man]] pops on picking up the key, [[challenge/access-granted]] on picking up a security keycard (the card the IT man carries is the same item as the guards'). HITMAPS puts the key on the desk left of the server room door; part 647 takes it from one of the two men."
+        sources: [ny-ludo-647, ny-hitmaps, ny-peacock]
+      - id: camera
+        do: Shoot the camera, to the deposit boxes
+        towards: [discover-milton-fitzpatrick]
+        warn: [unseen]
+        text: "Step out a little and shoot the camera there with your [[gear/silenced-pistol]]. Go on to the [[area/deposit-boxes]] and wait by the glass door until the guard behind it has gone into [[area/vault-security]]."
+        sources: [ny-ludo-647]
+      - id: vodka-room
+        at: "object/fusebox#0"
+        do: Up to the Lost and Found, the vodka and a case
+        quicksave: "Before the fusebox."
+        towards: [discover-milton-fitzpatrick]
+        marks: [item/vodka-bottle, "item/leather-briefcase#1"]
+        warn: [trespassing, unseen]
+        text: "Through the glass door with the keycard and up to the [[area/lost-and-found]]; shoot the camera above the basement door. Switch off the [[object/fusebox]] and leave by the other door: a guard comes out of the room behind. Knock him out when he switches it on, hide him in the closet nearby; subdue the second guard inside, hide him, take the [[item/vodka-bottle]] and the [[item/leather-briefcase]]."
+        note: "ludo.guide part 647 goes up to the [[area/lost-and-found]] and shoots that camera, without saying which way; the stairs behind the glass door by the garage lead up into the room behind it (wiki, The Dalton Dissection). The fusebox, the two guards, the bottle and the case are ludo.guide part 649, there in an IT outfit."
+        unverified: "No source does this room in the suit: the fusebox is suspicious in the suit if seen. If a guard sees you, load the quick save and try again when the room's guards look away; if it cannot be done unseen, take the run's fallback (rules)."
+        sources: [ny-ludo-647, ny-ludo-649, ny-wiki-dalton, ny-hitmaps]
       - id: chloroform
         at: "item/chloroform-flask#1"
-        do: Chloroform from the cabinet by Vault Security
-        text: "Sneak to the cabinet next to the doors of [[area/vault-security]], pick it with the [[item/lockpick-mk-iii]] and take the [[item/chloroform-flask]]."
-        sources: [ny-hitmaps, ny-ludo-651, ny-ludo-646]
-      - id: vent
+        do: Back down, the chloroform flask
+        warn: [trespassing, unseen]
+        text: "Back down to the basement through the keycard door. Shoot the camera at the corner, then open the wall locker by the doors of [[area/vault-security]] with the [[item/janitor-key]] and take the [[item/chloroform-flask]]."
+        note: "HITMAPS: the locker needs the [[item/janitor-key]], or a lockpick or crowbar."
+        sources: [ny-ludo-647, ny-gameranx-saso, ny-hitmaps]
+      - id: ventilation
         at: object/ventilation-system
-        do: Chloroform into the ventilation
-        text: "Back into the [[area/loading-bay]], behind the delivery truck: pour the [[item/chloroform-flask]] into the [[object/ventilation-system]]. Chloroform sedates, it does not kill (HITMAPS)."
-        note: "[[challenge/breath-of-bad-air]] is this step; it is done already."
-        sources: [ny-ludo-651, ny-wiki-dalton, ny-hitmaps]
+        do: Claw hammer, chloroform into the ventilation
+        earns: [breath-of-bad-air]
+        towards: [discover-milton-fitzpatrick]
+        marks: ["item/claw-hammer#1"]
+        warn: [trespassing, unseen]
+        text: "In the [[area/loading-bay]] take the [[item/claw-hammer]] and pour the flask into the [[object/ventilation-system]]."
+        note: "HITMAPS and game data: [[challenge/breath-of-bad-air]] pops here. ludo.guide part 647 also fetches its own case and rifle here; you have the map case."
+        sources: [ny-ludo-647, ny-hitmaps, ny-peacock]
       - id: gas
-        at: object/air-conditioner
-        do: Switch on the air conditioning, the guards fall asleep
-        text: "Use the [[object/air-conditioner]] by the doors of [[area/vault-security]]: the guards in its rooms are knocked out. Switch it off again before you go in."
-        note: "Sources differ on how many it takes: all four (ludo.guide part 647), or the three in the rooms but not the one by the glass wall (wiki; ludo.guide part 642 says three). The step after the recorder covers the fourth."
-        sources: [ny-ludo-651, ny-ludo-646, ny-ludo-647, ny-ludo-642, ny-wiki-dalton]
-      - id: recorder
         at: "object/destroy-evidence#2"
-        do: Destroy the recorder
-        text: "Into the west room of [[area/vault-security]]: destroy the [[object/destroy-evidence|recorder]] at the surveillance box. Anything the cameras saw of you so far is gone."
-        note: "Hitman wiki, Security Camera: destroying a recorder disables all cameras for the rest of the mission."
-        unverified: "That all 23 cameras go dark with this one recorder is the wiki's general rule, not a statement about this map. Glance at the next camera you pass: if it still moves, keep out of camera view for the rest of the run, and in branch B shoot the [[area/security-hub]] recorder after the kill (see there)."
-        sources: [ny-ludo-647, ny-ludo-651, ny-wiki-dalton, ny-wiki-camera]
-      - id: glass-guard
-        do: The guard by the glass wall, if he is still up
-        text: "If the guard by the glass sliding doors towards the [[area/deposit-boxes]] is still standing, throw a [[item/coin]] towards the [[area/vault|vault]] side of the room so he walks over, and knock him out from behind there: the others cannot see that corner (wiki)."
-        sources: [ny-wiki-dalton, ny-ludo-651]
+        do: Air on, guards asleep, recorder destroyed
+        towards: [discover-milton-fitzpatrick]
+        marks: [object/air-conditioner]
+        warn: [unseen]
+        text: "Switch on the [[object/air-conditioner]] (the controls by the door of [[area/vault-security]]): the guards inside are knocked out. Switch it off, go in and destroy the [[object/destroy-evidence|recorder]]."
+        note: "Camera check: this clears everything the basement cameras saw so far (game data: the last recorder event counts)."
+        sources: [ny-ludo-647, ny-gameranx-saso, ny-hitmaps]
       - id: keycard
         at: "item/vault-keycard#1"
         do: Master key, deposit box, vault keycard
-        marks: [item/deposit-master-key]
-        text: "Take the [[item/deposit-master-key]] from the guard at the monitors and open the deposit box in the corner of the room with it: inside is the [[item/vault-keycard]]."
-        sources: [ny-ludo-646, ny-ludo-647, ny-hitmaps, ny-wiki-dalton]
-      - id: button
+        earns: [open-sesame]
+        marks: [item/deposit-master-key, "object/vault-security-system#0"]
+        text: "Take the [[item/deposit-master-key]] from a sleeping guard and open the deposit box in the corner: the [[item/vault-keycard]]. Swipe it at the [[object/vault-security-system]] in the corner to unlock the vault button."
+        note: "Game data: [[challenge/open-sesame]] pops when this box opens (one set piece)."
+        sources: [ny-ludo-647, ny-gameranx-saso, ny-hitmaps, ny-peacock]
+      - id: core
+        at: item/data-core
+        do: Vault open, lasers off, the data core in the case
+        earns: [oceans-47, hard-core]
+        towards: [discover-milton-fitzpatrick]
+        marks: [object/big-red-button, "object/vault-security-system#1"]
+        warn: [illegal-item]
+        text: "Press the [[object/big-red-button|vault button]] and walk in. Swipe the [[item/vault-keycard]] at the reader inside to switch off the lasers, take the [[item/data-core]] and put it into the briefcase at once."
+        note: "Game data: [[challenge/oceans-47]] pops when the door opens, [[challenge/hard-core]] when the core is picked up. In the closed case it is legal to carry (Gameranx; HITMAPS)."
+        sources: [ny-ludo-647, ny-gameranx-saso, ny-hitmaps, ny-peacock]
+      - id: storage
+        at: "item/coin#6"
+        do: Into the Storage area, a coin
+        towards: [discover-milton-fitzpatrick]
+        warn: [unseen]
+        text: "Sneak out of the vault side into the [[area/storage]] area and pick up the [[item/coin]] from the [[disguise/janitor|janitor]]'s cart there."
+        note: "ludo.guide part 647 walks this way; the coin lies on the cart (HITMAPS; ludo.guide part 642)."
+        sources: [ny-ludo-647, ny-ludo-642, ny-hitmaps]
+      - id: radio
+        at: object/transistor-radio
+        do: Up to the mezzanine, the janitor asleep
+        warn: [trespassing, unseen]
+        text: "Up the stairs to the [[start/first-floor-mezzanine|First Floor Mezzanine]], keeping to the right. Switch off the [[object/transistor-radio]] and hide in the closet; when the [[disguise/janitor|janitor]] comes, knock him out and put him in the closet."
+        sources: [ny-ludo-647]
+      - id: storeroom
+        at: poi/fired-banker
+        do: The storeroom guard and the Fired Banker
+        warn: [trespassing, unseen]
+        text: "North to the small storeroom. When the [[poi/fired-banker|Fired Banker]] and the guard are both at the far end, go in behind the door and toss the briefcase into the corner by the wastebasket: knock out the guard who comes. Lure the banker the same way with the [[item/claw-hammer]]. Both into the closet; take case and hammer back."
+        note: "ludo.guide part 647: if the door opens inward, knock him out when he reaches the case; if it opens outward, grab him."
+        sources: [ny-ludo-647]
+      - id: fusebox
+        at: "object/fusebox#2"
+        do: The second floor fusebox, the hallway guard
+        warn: [unseen]
+        text: "Up the stairs to the second floor and into the closet at the top. Close the door, break the fusebox cover with your [[gear/crowbar]] and switch it off; hide in the closet. When the guard has come and switches it on again, knock him out, hide him in the closet and take his pistol."
+        note: "ludo.guide part 647: this draws 'the standing guard' of this floor, near the [[area/security-hub]]."
+        sources: [ny-ludo-647, ny-hitmaps]
+      - id: cocaine
+        at: object/cocaine
+        do: The banker in the restroom stall
+        warn: [unseen]
+        text: "Wait by the doors and watch with Instinct. When the banker goes into the restrooms to snort cocaine, follow, take cover left of his stall door and grab him as he comes out. Put him in the container."
+        sources: [ny-ludo-647]
+      - id: sink
+        aim: "object/destroy-evidence#1"
+        do: The restroom guard, the Hub recorder
+        quicksave: "Before the recorder shot."
+        warn: [unseen]
+        text: "Put the case down. Turn on the sink nearest the doors; when the guard outside has come in and the doors have closed, knock him out with the [[item/claw-hammer]] and put him in the container. From the restrooms shoot the recorder in the [[area/security-hub]] when the guard inside looks away. Take the case."
+        note: "The guard and the sink are ludo.guide part 647; the recorder shot from the restrooms is ludo.guide part 641."
+        unverified: "Part 647 does not shoot this recorder. If the guard inside notices, load the quick save; if you get no clean shot, leave it: the [[area/private-chambers]] recorder later is the run's last wipe."
+        sources: [ny-ludo-647, ny-ludo-641, ny-hitmaps]
+      - id: hub
+        at: "object/destroy-evidence#1"
+        do: Through the Security Hub to the north stairs
+        towards: [discover-milton-fitzpatrick]
+        warn: [trespassing, unseen]
+        text: "Sneak into the [[area/security-hub]] and out by its west door to the north stairs. Go up to the halfway platform and put the case down there."
+        note: "ludo.guide part 647. Part 643 says that sneaking into the Hub also puts the [[area/staircase]] and the [[area/stock-market]] on the map."
+        sources: [ny-ludo-647, ny-ludo-643]
+      - id: reception
+        do: The receptionist into the closet
+        warn: [trespassing, unseen]
+        text: "On to the reception. Take cover at the wooden divider, then at the marble planter when [[npc/tim-butch]] takes a phone call. Jump over the planter into the room behind him, take cover left of its door and toss the [[item/claw-hammer]] at your feet: grab him when he comes and put him in the closet. Take the hammer back."
+        sources: [ny-ludo-647]
+      - id: pillar
+        at: "item/commemorative-token#0"
+        do: The guard at the pillar
+        towards: [discover-milton-fitzpatrick]
+        warn: [trespassing, unseen]
+        text: "Sneak into the [[area/directors-office]] to where the tokens are shown and take cover at the end of the table. When [[target/athena-savalas|Athena]] is in the [[area/private-chambers]] and a guard comes to the pillar near you, toss the coin at your feet; grab him, take his weapon and hide him in the closet behind the reception. Pick the coin up."
+        sources: [ny-ludo-647, ny-ludo-650]
+      - id: desk-guard
+        do: The second standing guard
+        warn: [trespassing, unseen]
+        text: "Sneak to the chair closest to the other standing guard. Wait until she has come out of the [[area/private-chambers]] and gone again, then knock him out from behind, take his weapon and put him in the container closest to the Chambers."
+        sources: [ny-ludo-647, ny-ludo-650]
+      - id: door-guard
+        do: The guard at the Chambers door
+        quicksave: "In the alcove."
+        warn: [trespassing, unseen]
+        text: "Hide in the alcove across from the door of the [[area/private-chambers]]. When she has left them and is far enough away, throw the [[item/claw-hammer]] at the guard at their door to knock him out and put him in the container."
+        note: "Part 647 throws a coin here and part 644 says 'throw stun'; a coin only distracts, the hammer knocks out (HITMAPS: a non-lethal melee item)."
+        sources: [ny-ludo-647, ny-ludo-644, ny-hitmaps]
+      - id: chambers
+        at: item/ceo-exit-keycard
+        do: Into the Private Chambers, keycard and recorder
+        earns: [behind-closed-doors]
+        towards: [discover-milton-fitzpatrick]
+        marks: ["object/destroy-evidence#0"]
+        warn: [trespassing, unseen]
+        text: "Go into the [[area/private-chambers]]: take the [[item/ceo-exit-keycard]] and destroy the [[object/destroy-evidence|recorder]]. Leave again and hide in the alcove."
+        note: "Game data: [[challenge/behind-closed-doors]] is entering this inner sanctum; ludo.guide parts 644 and 650 take the keycard here. This is the last recorder: what the top floor cameras saw is cleared."
+        sources: [ny-ludo-644, ny-ludo-650, ny-ludo-641, ny-peacock]
+      - id: vodka
+        at: object/glass-of-vodka
+        do: The poisoned vodka
+        earns: [a-drink-to-die-for, tasteless-traceless, the-ceo]
+        towards: [versatile-assassin]
+        quicksave: "When she is back in the Chambers."
+        warn: [unseen]
+        marks: [object/serving-tray]
+        text: "When she has gone back into the [[area/private-chambers]], put the [[item/vodka-bottle]] on the [[object/serving-tray]] by their door and your [[gear/lethal-poison]] into the [[object/glass-of-vodka]]. Hide in the alcove. When she has drunk and fallen, hide her body in a container or closet with room."
+        note: "ludo.guide parts 644 and 650: the bottle on the tray gives her a glass, the poison goes into the glass. Game data: [[challenge/a-drink-to-die-for]] is her death by that glass with any lethal poison; a poison kill also pays [[challenge/tasteless-traceless]]."
+        unverified: "No source does this with her guards already asleep, or says where she falls. If she does not drink, or someone sees her fall, load the quick save. Containers hold two bodies at most in this game as far as known: if the one by the Chambers is full, use the closet behind the reception or another container."
+        sources: [ny-ludo-644, ny-ludo-650, ny-hitmaps, ny-peacock]
+      - id: exit
+        at: exit/directors-exit
+        do: Out by the Director's Exit
+        earns: [executive-exfiltration, silent-assassin-suit-only, silent-assassin, suit-only]
+        towards: [the-classics, saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
+        text: "Down to the halfway platform of the north stairs and take the case. Down to the second floor and leave by the [[exit/directors-exit]] with the [[item/ceo-exit-keycard]]."
+        note: "ludo.guide parts 644 and 650 leave this way; game data and the wiki: this exit pays [[challenge/executive-exfiltration]] (the HITMAPS note names the other exit). The ratings pop at the mission end. Mastery 7 (30,000 XP): the [[start/first-floor-mezzanine]] for Run 3 is open."
+        sources: [ny-ludo-644, ny-ludo-650, ny-peacock, ny-peacock-tiers]
+
+  - id: run-2
+    title: "Run 2: Sniper Assassin"
+    scope: m20
+    ruleset: "Sniper Assassin"
+    requires: [{ gear: briefcase }, { gear: sniper-rifle, with: [suppressed] }, { gear: crowbar }, { gear: silenced-pistol }]
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: { is: allowed, say: "Found bodies do not cost the rating; hide each person you knock out where the step says all the same" }
+      cameras: { is: forbidden, say: "Destroy the recorder in [[area/vault-security]] as the step says; after it keep out of every camera's view" }
+      clothes: { is: allowed }
+      weapon: "the rifle for [[target/athena-savalas|Athena]] (and the pigeon); knock-outs only for everyone else"
+      exit: "[[exit/armored-car]]"
+      alive:
+        - { who: "Everyone but [[target/athena-savalas|Athena]]: knock out, never kill" }
+        - { who: "[[target/athena-savalas|Athena]], until the shot through the mirror", until: shot }
+    saves:
+      - { id: mirror, name: MIRROR, captures: "In the [[disguise/job-applicant]] outfit in the [[area/conference-room]] by the mirror, the rifle's case at your feet, the [[item/cronkite-report]] in your pocket, [[target/athena-savalas|Athena]] just gone into the [[area/private-chambers]]; the core's case and the [[disguise/high-security-guard]] outfit waiting downstairs." }
+    goal: "An account opened at the counter, a teller's outfit, the basement with three extras (the server room vent, The Heist in a guard's outfit, the vault button forced), the data core into a case, the Cronkite files and the van key. The cases swapped in a restroom stall; the pigeon from the mezzanine; the [[disguise/job-applicant]] and the interview. One save in the [[area/conference-room]]: the files on the table, or the rifle through the mirror. Back into the guard's outfit and out in the van."
+    rules:
+      - "[[challenge/sniper-assassin]]: kill only [[target/athena-savalas|Athena]] and only with a sniper rifle; nobody may spot you or see a crime; no recording at the end. Knock-outs, found bodies and other outfits are allowed (game data)."
+      - "The shot: game data pays [[challenge/mirror-mirror-on-the-wall]] for any firearm kill of her from in front of the mirror, so a rifle counts; nobody describes it with a rifle (ludo.guide part 643 uses a pistol)."
+      - "Camera check: the basement as in Run 1, wiped in [[area/vault-security]]. After it keep out of camera view (the map shows the cameras). Fallback on the way down after the shot: shoot the [[area/security-hub]] recorder from the second floor restrooms (see the step)."
+      - "No frisk on the way: the east stairs between the ground floor, the [[area/storage]] area and the first floor, and the north stairs to the top floor."
+      - "Order: Runs 1, 2, 3, 4 always. This run needs no mastery level."
+    loadout:
+      start: start/main-entrance
+      suit: "Mission default: The New Yorker"
+      pistol: gear/silenced-pistol
+      gear: [gear/briefcase, gear/crowbar]
+      inCase: "A suppressed [[gear/sniper-rifle]] (the Sieger 300 Ghost or the ICA Bartoli Woodsman Hunting Rifle Covert)"
+      smuggle: null
+      notes:
+        - "The rifle comes packed in your own briefcase, so no rating can lock it away. The crowbar breaks the cover of the vault button; the pistol is for the recorder fallback. A coin, the Kalmer, a screwdriver and the core's case come from the map."
+    legs:
+      - id: stall
+        do: The rifle's case into a restroom stall
+        text: "From the [[start/main-entrance]] go into the ground floor restrooms, put your briefcase down in an empty stall and close the door."
+        note: "ludo.guide part 642 does exactly this; the two robbers plan in another stall of these restrooms."
+        variants:
+          - requires: [{ mastery: 6 }]
+            do: The rifle at the agency pickup
+            text: "Bring the rifle as the smuggled item to the [[pickup/first-floor-janitor-room]] instead and a second tool in the freed slot. In the swap step just leave the core's case in a ground floor stall; fetch the rifle's case from the [[pickup/first-floor-janitor-room|pickup]] on the way to the mezzanine."
+            note: "Mastery 6, open after Run 1. Not checked: whether a guard's outfit may enter that room unseen."
+        sources: [ny-ludo-642]
+      - id: account
+        at: object/request-meeting
+        do: Open an account
+        earns: [seven-figures]
+        marks: ["item/coin#5", "object/frosted-glass#0"]
+        text: "Pick up the [[item/coin]] in the [[area/teller-hall]] (marked). At the counter where the map marks the meeting, ask a teller about opening an account; he leads you to a privacy booth. While he talks, put the coin on the floor near the [[object/frosted-glass]] controls."
+        note: "HITMAPS: [[challenge/seven-figures]] pops once the meeting is over. ludo.guide part 642."
+        sources: [ny-ludo-642, ny-hitmaps, ny-peacock]
+      - id: teller
+        do: The teller's outfit and his key
+        towards: [chameleon]
+        warn: [unseen]
+        text: "When the meeting is over he sees the coin: knock him out, hide him in the closet and put on his [[disguise/bank-teller]] outfit. Take his [[item/janitor-key]] and the coin."
+        note: "ludo.guide part 642; HITMAPS: a male teller carries the [[item/janitor-key]]. [[challenge/chameleon]] counts nine outfits over all playthroughs (game data)."
+        sources: [ny-ludo-642, ny-hitmaps, ny-peacock]
+      - id: teller-ship
+        do: Through the Teller Ship
+        towards: [discover-milton-fitzpatrick]
+        text: "As a teller walk through the [[area/teller-ship]] behind the counters."
+        note: "The [[area/teller-ship]] is one of the 18 areas; tellers may go there (ludo.guide parts 637, 642)."
+        sources: [ny-ludo-642, ny-ludo-637]
+      - id: storage
+        at: "item/leather-briefcase#0"
+        do: Down the east stairs, a case from the shelf
+        warn: [unseen]
+        text: "Along the east side of the ground floor down the stairs to the [[area/storage]] area. Take the [[item/leather-briefcase]] from the shelf behind the [[disguise/janitor|janitor]] and the guard when neither looks."
+        note: "ludo.guide part 642 takes these stairs as a teller; Gameranx names the case on the shelf. A teller may be in the [[area/storage]] area (ludo.guide part 637)."
+        sources: [ny-ludo-642, ny-gameranx-saso, ny-ludo-637]
+      - id: it
+        at: item/kalmer-1-tranquilizer
+        do: The IT workers darted, a keycard
+        warn: [trespassing, unseen]
+        text: "Into the [[area/it-room]]. Take the [[item/kalmer-1-tranquilizer]] from the south-west corner and shoot both [[npc/it-workers]]. Take the [[item/security-keycard]] from the one in the green checked shirt; leave their outfits."
+        note: "ludo.guide part 642. Their outfit is Run 3's [[challenge/the-it-individual]]."
+        sources: [ny-ludo-642, ny-hitmaps]
+      - id: vent
+        at: "object/vent#2"
+        do: Screwdriver, something down the vent
+        earns: [where-did-it-go]
+        marks: ["item/screwdriver#4", "item/soda-can#2"]
+        warn: [unseen]
+        text: "Take a [[item/soda-can]] from the [[area/it-room]]. In the server room behind it take the [[item/screwdriver]], loosen the mounting of the [[object/vent]] there and dump the can into it."
+        note: "HITMAPS: this vent pays [[challenge/where-did-it-go]]; the screwdriver lies in the server room (ludo.guide part 642)."
+        sources: [ny-hitmaps, ny-ludo-642, ny-peacock]
+      - id: guard
+        at: object/security-lock
+        do: Lock off, a guard's outfit
+        towards: [chameleon]
+        quicksave: true
+        warn: [unseen]
+        text: "Switch the [[object/security-lock]] off and hide in the basket. Knock out the [[disguise/high-security-guard]] who comes, hide him in the basket and put on his outfit. Switch the lock on again, or more guards keep coming."
+        sources: [ny-gameranx-saso, ny-ludo-642, ny-hitmaps]
+      - id: heist
+        at: intel/milton-fitzpatrick-vault
+        do: In through the glass doors
+        earns: [mission-story-the-heist]
+        text: "In the guard's outfit, with the case, walk to the glass doors of the vault side by the [[area/deposit-boxes]] and through them with the [[item/security-keycard]]."
+        note: "ludo.guide part 642: entering through the glass doors in this outfit completes The Heist. The outfit may be on the vault side, not in the [[area/vault|vault]] itself (ludo.guide part 640)."
+        sources: [ny-ludo-642, ny-ludo-640]
+      - id: gas
+        at: "object/destroy-evidence#2"
+        do: Chloroform, air on, recorder destroyed
+        marks: ["item/chloroform-flask#1", object/ventilation-system, object/air-conditioner]
+        warn: [unseen]
+        text: "Open the wall locker by the doors of [[area/vault-security]] with the [[item/janitor-key]]: the [[item/chloroform-flask]]. Pour it into the [[object/ventilation-system]] in the [[area/loading-bay]], switch the [[object/air-conditioner]] on and off again, go in and destroy the recorder."
+        note: "As in Run 1; [[challenge/breath-of-bad-air]] is already earned. Camera check: the basement is wiped here."
+        sources: [ny-gameranx-saso, ny-ludo-642, ny-hitmaps]
+      - id: brute
+        at: object/security-cover
+        do: Master key, keycard, the cover forced
+        earns: [brute-force]
+        marks: [item/deposit-master-key, "item/vault-keycard#1", object/security-lock]
+        warn: [noise]
+        text: "Take the [[item/deposit-master-key]] and the [[item/vault-keycard]] from its deposit box, but leave the podium alone. Switch the [[object/security-lock]] in the server room off again, then break the [[object/security-cover]] of the vault button with your [[gear/crowbar]] and press the button."
+        note: "HITMAPS: the cover breaks with a crowbar only while the lock is off; game data: [[challenge/brute-force]] pops when it breaks. ludo.guide part 649 does the same; the guards of [[area/vault-security]] are asleep, so nobody comes for the lock."
+        sources: [ny-ludo-649, ny-hitmaps, ny-peacock]
+      - id: core
+        at: item/data-core
+        do: Lasers off, the core in the case
+        marks: ["object/vault-security-system#1"]
+        warn: [illegal-item]
+        text: "In the [[area/vault|vault]] switch the lasers off with the [[item/vault-keycard]], put the [[item/data-core]] into the briefcase and close it."
+        sources: [ny-ludo-642, ny-ludo-649, ny-hitmaps]
+      - id: cronkite
+        at: item/cronkite-report
+        do: The van key, the Cronkite files
+        earns: [sensitive-files]
+        marks: [item/money-transport-key]
+        text: "Through the keycard gate to the public basement. In the room with the guard asleep on a chair take the [[item/money-transport-key]] next to him without waking him. In the room behind it open the deposit box in the back corner, left of the door, with the master key: the [[item/cronkite-report]]."
+        note: "ludo.guide part 642 and Gameranx. Game data: [[challenge/sensitive-files]] is picking the files up."
+        sources: [ny-ludo-642, ny-gameranx-saso, ny-hitmaps, ny-peacock]
+      - id: swap
+        do: The cases swapped in the stall
+        text: "Back through the [[area/storage]] area and up the east stairs to the ground floor restrooms. Put the core's case down in the stall where your rifle's case stands, take the rifle's case and close the door."
+        note: "ludo.guide parts 642 and 649 swap the two cases in these stalls the same way."
+        sources: [ny-ludo-642, ny-ludo-649]
+      - id: mezzanine
+        at: object/transistor-radio
+        do: The mezzanine janitor and the railing guard
+        warn: [unseen]
+        text: "Up the east stairs to the [[start/first-floor-mezzanine|First Floor Mezzanine]]. Switch off the [[object/transistor-radio]] and hide in the closet; knock out the [[disguise/janitor|janitor]] when he switches it on and put him in the closet. Then knock out the guard at the railing and put him in the closet too."
+        sources: [ny-ludo-649, ny-ludo-643]
+      - id: pigeon
+        do: The pigeon over the Teller Hall
+        earns: [due-you-even-care]
+        quicksave: true
+        warn: [illegal-item, unseen]
+        text: "At the cart with the three large plants take the rifle out. Find the lone pigeon circling one of the chandeliers of the [[area/teller-hall]] and shoot it; the rifle's slow motion helps. Rifle back into the case."
+        note: "ludo.guide parts 643 and 649. Game data: any death of that pigeon counts, and it is not a person's death in the [[challenge/sniper-assassin]] conditions; part 650 lists [[challenge/silent-assassin]] in the same playthrough."
+        unverified: "That nobody below sees the rifle is not stated. If anyone reacts, load the quick save and wait until the hall below is quieter."
+        sources: [ny-ludo-643, ny-ludo-649, ny-ludo-650, ny-wiki-pigeon, ny-peacock]
+      - id: applicant
+        at: object/peep-hole
+        do: The peephole, the Job Applicant's outfit
+        earns: [peeping-tom, the-applicant]
+        towards: [chameleon, discover-milton-fitzpatrick]
+        marks: [item/lead-pipe, poi/job-applicant]
+        warn: [unseen]
+        text: "West along the first floor to the restrooms by the [[area/waiting-lounge]]. Put the case down in the empty stall, pull the [[item/lead-pipe]] out of the wall and look through the [[object/peep-hole]]. When the man in the other stall throws up, knock him out there and put on his [[disguise/job-applicant]] outfit."
+        note: "HITMAPS: the peephole needs the pipe out and pays [[challenge/peeping-tom]]. ludo.guide part 643. The guard's outfit stays here for the way out."
+        sources: [ny-ludo-643, ny-hitmaps, ny-peacock]
+      - id: interview
+        at: object/sit-down
+        do: The interview, all cards right
+        earns: [mission-story-the-job-interview, youre-hired]
+        towards: [discover-milton-fitzpatrick]
+        marks: [poi/job-applicants-interview]
+        text: "Leave the case in the stall. Talk to the woman at the south end of the [[area/vip-clients]] area, then sit down for the interview. Match each card to the word asked, using the posters behind the interviewers (cards 2, 1, 3), and accept the job."
+        note: "ludo.guide part 643: talking to her completes the mission story; all cards right pays [[challenge/youre-hired]] and gives the outfit the access of an [[disguise/investment-banker]] on the second and third floors, where only the two [[npc/it-workers]] see through it (ludo.guide part 639). HITMAPS intel [[intel/hired-investment-banker]]: cards 2, 1, 3."
+        sources: [ny-ludo-643, ny-ludo-639, ny-hitmaps, ny-peacock]
+      - id: up
+        at: object/place-cronkite-report
+        do: Up the north stairs to the Conference Room
+        earns: [discover-milton-fitzpatrick]
+        text: "Fetch the case from the stall. By the stairs at the north end of the first floor up to the second floor, then by the north stairs to the top floor and into the [[area/conference-room]]. Stand by the large mirror and watch [[target/athena-savalas|Athena]] with Instinct."
+        note: "ludo.guide part 643 takes this way to the mirror. [[challenge/discover-milton-fitzpatrick]] counts 18 areas over all playthroughs (game data); Run 1 and this run walk all of them if Run 1's pass through the [[area/security-hub]] put the [[area/staircase]] and the [[area/stock-market]] on the map."
+        unverified: "No source carries a case up here, and ludo.guide parts 643 and 647 reach the north stairs through the [[area/security-hub]], where this outfit may not go: watch for a way round it, or pass the Hub when its guards look away. If Discover does not pop here, Run 3's Hub step finishes it."
+        sources: [ny-ludo-643, ny-ludo-647, ny-ludo-639, ny-peacock]
+      - id: whistle
+        save: mirror
+        at: object/place-cronkite-report
+        do: "Branch: the files on the table"
+        earns: [whistleblower]
+        text: "When she has gone into the [[area/private-chambers]], save. Place the [[item/cronkite-report]] on the table by the mirror and walk away. When the challenge has popped (an investigator reads it), load [[save/mirror]]."
+        note: "ludo.guide part 643 does this from the same save; HITMAPS: the table pays it; wiki: one of her hired investigators reads the files."
+        sources: [ny-ludo-643, ny-hitmaps, ny-wiki-athena]
+      - id: shot
+        load: mirror
+        do: "Load MIRROR: the rifle through the mirror"
+        earns: [mirror-mirror-on-the-wall, straight-shot]
+        towards: [versatile-assassin]
+        warn: [illegal-item, unseen]
+        text: "Load [[save/mirror]]. When nobody in the room looks your way, take the rifle out and shoot her in the head through the mirror. Rifle back into the case; leave the case there."
+        note: "Game data: [[challenge/mirror-mirror-on-the-wall]] counts a firearm kill from the marked spot in front of the mirror, [[challenge/straight-shot]] a headshot."
+        unverified: "Not shown with a rifle. Her hired investigators sit at a desk near the mirror (wiki; ludo.guide part 643) and would see the rifle: wait until they are away or look elsewhere. If they never leave, place the files on the table first: the wiki says that if she sees an investigator read them, she sends everyone out of the room. If the shot fails, load the save."
+        sources: [ny-ludo-643, ny-wiki-mirror, ny-wiki-athena, ny-peacock]
+      - id: outfit
+        do: Back into the guard's outfit
+        text: "Down the north stairs and the stairs at the north end to the first floor, to the restrooms by the [[area/waiting-lounge]]: put the [[disguise/high-security-guard]] outfit on again."
+        note: "The [[disguise/job-applicant]] may not go to the vault side; the guard's outfit may (ludo.guide parts 639, 640)."
+        unverified: "Camera fallback, if a camera may have seen you since the wipe: on the second floor, from the restrooms, shoot the [[area/security-hub]] recorder with your [[gear/silenced-pistol]] when the guard inside looks away (ludo.guide part 641). The last recorder event counts (game data). Quick save first."
+        sources: [ny-ludo-639, ny-ludo-640, ny-ludo-641, ny-peacock]
+      - id: down
+        at: exit/armored-car
+        do: The core's case, down to the van
+        earns: [sniper-assassin, the-classics, heavy-exfiltration]
+        towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17]
+        text: "Down the east stairs to the ground floor restrooms and take the core's case from the stall. Into the [[area/lost-and-found]], down through its keycard door to the vault side and into the [[exit/armored-car]] in the [[area/loading-bay]] with the [[item/money-transport-key]]."
+        note: "ludo.guide part 647 uses this keycard door between the [[area/lost-and-found]] and the vault side. [[challenge/sniper-assassin]], [[challenge/the-classics]] (your fourth classic here) and [[challenge/heavy-exfiltration]] pop at the end screen. Mastery 13 (57,000 XP)."
+        unverified: "How the bank reacts once her body is found is not described; in the guard's outfit you may be on this whole way. Keep out of camera view."
+        sources: [ny-ludo-647, ny-hitmaps, ny-peacock, ny-peacock-tiers]
+
+  - id: run-3
+    title: "Run 3: The office, the Fired Banker and the IT man"
+    scope: m20
+    ruleset: none
+    requires: [{ start: start/first-floor-mezzanine }, { gear: emetic-poison, with: [consumable] }, { gear: fiber-wire }]
+    status:
+      kills: { is: allowed, say: "Kill only [[target/athena-savalas|Athena]]: knock everyone else out and hide them, so that no body sets off the alarm before the saves" }
+      seen: { is: allowed }
+      bodies: "Hide each person you knock out where the step says, so the office stays calm for the saves."
+      cameras: { is: allowed }
+      clothes: { is: allowed }
+      weapon: "a different way to kill [[target/athena-savalas|Athena]] in each branch, as the step says"
+      exit: "[[exit/maintenance-exit]], after the last branch"
+      alive:
+        - { who: "[[target/athena-savalas|Athena]], on her routine until each branch's kill", until: award }
+    saves:
+      - { id: tray, name: TRAY, captures: "In the [[disguise/it-worker]] outfit in the [[area/directors-office]], her three guards asleep and hidden, the [[item/vodka-bottle]] on the [[object/serving-tray]] with the glass not yet poisoned, [[target/athena-savalas|Athena]] inside the [[area/private-chambers]]; in your pockets [[npc/mateo-perez|Mateo]]'s and [[npc/fabian-mann|Fabian]]'s disks, the emetic poison, the fiber wire and the [[item/janitor-key]]; the [[disguise/fired-banker]] outfit lying in the small storeroom on the first floor." }
+      - { id: meeting, name: MEETING, captures: "As the [[disguise/fired-banker]] in the chair in front of [[target/athena-savalas|Athena]]'s desk, the talk just begun." }
+    goal: "From the [[start/first-floor-mezzanine]]: the key of the [[disguise/janitor|janitor]] at the radio, the [[disguise/fired-banker]] made sick and his outfit, [[npc/frank]], the [[area/it-room]] and the Wi-Fi, the vodka, [[npc/mateo-perez|Mateo]]'s disk, a banker's outfit, the [[area/security-hub]], [[npc/fabian-mann|Fabian]]'s disk and the top floor as IT. Her three guards asleep, the bottle on the tray. One save: the award, the wire, the [[disguise/fired-banker]]'s talk (one more save: fired, or out through the clock), and last the emetic vodka and a drowning, her disk, out by the [[exit/maintenance-exit]]."
+    rules:
+      - "No rating. Branches end when their challenge has popped: load the save the next step names."
+      - "Most of this is one written route through every challenge (ludo.guide parts 643, 644, 646, 649, 650), which starts differently and carries other gear; the order here is close to its order."
+      - "Start: the [[start/first-floor-mezzanine]] needs level 3 (Run 1 gives at least 5, its kills alone 18,000 XP). The [[disguise/janitor]] outfit you start in does not count for [[challenge/chameleon]] until you put one on again; the [[disguise/fired-banker]] step does that."
+      - "[[challenge/versatile-assassin]] needs five kinds of target kill on this map: poison (Run 1), headshot (Run 2), fiber wire, accident and drowning (this run). It pops with the last."
+    loadout:
+      start: start/first-floor-mezzanine
+      suit: "Start disguise: [[disguise/janitor]]"
+      pistol: "None: no step needs one"
+      gear: [gear/emetic-poison, gear/fiber-wire]
+      smuggle: null
+      notes:
+        - "Pills or a vial, not a syringe: the poison goes into drinks. The [[item/kalmer-1-tranquilizer]] for the [[npc/it-workers]] lies in the [[area/it-room]]; the coin, the wrench and the soda can come from the map at the steps that name them."
+    legs:
+      - id: janitor
+        at: object/transistor-radio
+        do: The janitor at the radio, his key
+        warn: [unseen]
+        text: "Switch off the [[object/transistor-radio]] on the mezzanine and hide in the closet. When the [[disguise/janitor|janitor]] switches it on again, knock him out, put him in the closet and take his [[item/janitor-key]]."
+        note: "ludo.guide part 643. HITMAPS: this [[disguise/janitor|janitor]] carries the key; it opens the [[exit/maintenance-exit]] at the end."
+        sources: [ny-ludo-643, ny-hitmaps]
+      - id: storeroom
+        at: "item/wrench#0"
+        do: The storeroom guard, lured with a wrench
+        warn: [unseen]
+        text: "North to the small storeroom by the [[poi/fired-banker|Fired Banker]]. Take the [[item/wrench]] lying just outside it. Inside, with the door open, toss the wrench into the corner by the wastebasket; knock out the guard who comes, put him in the closet and take the wrench back."
+        note: "ludo.guide part 646 takes the wrench outside this storeroom; parts 643 and 647 lure the guard into that corner the same way."
+        sources: [ny-ludo-646, ny-ludo-643, ny-ludo-647, ny-hitmaps]
+      - id: water
+        at: "object/water-bottle#1"
+        do: Emetic poison in the banker's water
+        earns: [injury-to-insult]
+        warn: [unseen]
+        text: "When the [[poi/fired-banker|Fired Banker]] walks away from his [[object/water-bottle|water bottle]], put your [[gear/emetic-poison]] into it."
+        note: "Game data and HITMAPS: [[challenge/injury-to-insult]] pops when his drink is poisoned (any poison, wiki). ludo.guide part 643."
+        sources: [ny-ludo-643, ny-wiki-injury, ny-hitmaps, ny-peacock]
+      - id: sweater
+        at: poi/fired-banker
+        do: The Fired Banker's outfit, the janitor's again
+        earns: [the-sweater]
+        towards: [chameleon]
+        warn: [unseen]
+        text: "He goes into the storeroom to throw up: knock him out, put him in the closet and put on his outfit. Then put the [[disguise/janitor|janitor]]'s outfit on again from where it lies; leave the [[disguise/fired-banker]] outfit there."
+        note: "ludo.guide part 643: 'switch into and out of his disguise'. Both outfits count for [[challenge/chameleon]] now. You come back for his in the meeting branch."
+        sources: [ny-ludo-643, ny-hitmaps, ny-peacock]
+      - id: frank
+        do: Frank knocked out
+        earns: [im-getting-too-old-for-this]
+        warn: [unseen]
+        text: "Go to the hallway at the north end of the first floor, where the stairs go up to the second floor, and wait for [[npc/frank]], the guard without a cap. Knock him out from behind and hide him in a round nook there."
+        note: "Game data: any knock-out of him pays it. The wiki speaks of making him slip on water; the written route simply knocks him out (ludo.guide part 643)."
+        sources: [ny-ludo-643, ny-wiki-frank, ny-peacock]
+      - id: it
+        at: item/kalmer-1-tranquilizer
+        do: A coin, the IT workers, an IT outfit
+        earns: [the-it-individual]
+        towards: [chameleon]
+        marks: ["item/coin#6"]
+        warn: [trespassing, unseen]
+        text: "Down the east stairs to the [[area/storage]] area and take the [[item/coin]] from the [[disguise/janitor|janitor]]'s cart. Into the [[area/it-room]]: take the [[item/kalmer-1-tranquilizer]], shoot both [[npc/it-workers]] and put on an [[disguise/it-worker]] outfit."
+        note: "ludo.guide parts 642, 646 and 650: the Kalmer knocks both out."
+        sources: [ny-ludo-642, ny-ludo-646, ny-hitmaps, ny-peacock]
+      - id: wifi
+        at: object/answering-machine
+        do: Wi-Fi off, the messages
+        earns: [have-you-tried-turning-it-off-and-on-again]
+        marks: [object/local-network]
+        text: "In the server room behind the [[area/it-room]] turn off the [[object/local-network]], then hear the messages on the [[object/answering-machine]]."
+        note: "HITMAPS: the answering machine works once the Wi-Fi is off and pays [[challenge/have-you-tried-turning-it-off-and-on-again]] (game data: IT allowed upstairs)."
+        sources: [ny-ludo-642, ny-hitmaps, ny-peacock]
+      - id: vodka
+        at: "object/fusebox#0"
+        do: The vodka bottle by the Lost and Found
+        marks: [item/vodka-bottle]
+        warn: [unseen]
+        text: "Up to the [[area/lost-and-found]] on the ground floor. Switch off the [[object/fusebox]]: a guard comes from the room behind. Leave by the other door, knock him out when he switches it on and put him in the closet nearby. Go in, subdue the second guard, hide him too and take the [[item/vodka-bottle]]."
+        note: "ludo.guide part 649, in this same outfit."
+        sources: [ny-ludo-649, ny-hitmaps]
+      - id: mateo
+        do: Mateo knocked out, his disk
+        towards: [triple-core]
+        warn: [unseen]
+        text: "Up the east stairs to the first floor and to the doors of the north hallway: close them and put the coin on the floor nearby. When [[npc/mateo-perez]] comes down from the second floor and stops at it, knock him out, take his backup data disk and drag him into the small storeroom. Pick up the coin."
+        note: "ludo.guide part 643. He walks a round that brings him down these stairs again and again (ludo.guide part 636)."
+        sources: [ny-ludo-643, ny-ludo-636, ny-wiki-triple-core]
+      - id: banker
+        at: object/cocaine
+        do: A banker's outfit in the second floor restroom
+        towards: [chameleon]
+        warn: [unseen]
+        text: "Up to the second floor. Watch the restrooms from the closet at the top of the stairs: when an [[disguise/investment-banker]] goes into a stall to snort cocaine, follow, take cover left of his stall and grab him as he comes out. Put him in the container, put on his outfit, then your IT outfit again."
+        sources: [ny-ludo-643, ny-ludo-649, ny-ludo-638]
+      - id: hub
+        at: "object/destroy-evidence#1"
+        do: Through the Security Hub
+        towards: [discover-milton-fitzpatrick]
+        warn: [trespassing]
+        text: "Sneak through the [[area/security-hub]] once and out again."
+        note: "ludo.guide part 643: this puts the [[area/staircase]] and the [[area/stock-market]] on the map. If Run 2 did not finish [[challenge/discover-milton-fitzpatrick]], it pops here."
+        sources: [ny-ludo-643]
+      - id: fabian
+        do: Fabian on the stairs, his disk
+        towards: [triple-core]
+        warn: [unseen]
+        text: "On the north stairs to the top floor, put the coin by the large plant on the halfway landing. When [[npc/fabian-mann]] comes by and stops at it, knock him out, drag him a little way up the stairs out of sight and take his backup data disk. Pick up the coin."
+        unverified: "The written route does this after the market crash (ludo.guide part 643); here the market has not crashed. [[npc/fabian-mann|He]] walks between the [[area/conference-room]] and the [[area/stock-market]] anyway (ludo.guide part 636); if he does not use these stairs, wait for him by the [[area/conference-room]] and lure him with the coin there."
+        sources: [ny-ludo-643, ny-ludo-636]
+      - id: top
+        at: "item/soda-can#8"
+        do: The top floor as IT, a soda can
+        earns: [mission-story-on-and-off-again]
+        text: "Up the north stairs to the top floor: as IT with the Wi-Fi down this completes a mission story. Take the [[item/soda-can]] by the [[area/conference-room]], then go into the [[area/directors-office]] and let [[target/athena-savalas|Athena]] see you and talk to you."
+        note: "ludo.guide parts 643 and 650; no frisk on the north stairs is reported (part 639 puts the IT frisk on the main stairs). HITMAPS: the soda can is a non-lethal throwing item."
+        sources: [ny-ludo-643, ny-ludo-650, ny-ludo-639, ny-hitmaps]
+      - id: guards
+        at: "item/commemorative-token#0"
+        do: Her two standing guards asleep
+        quicksave: "After each knock-out nobody saw."
+        warn: [unseen]
+        text: "Take cover at the end of the table where the tokens are shown. When she is in the [[area/private-chambers]] and a guard comes to the pillar near you, toss the coin at your feet, grab him and hide him in the closet behind the reception. Knock out the other standing guard when she is out of sight; container nearest the Chambers."
+        note: "ludo.guide parts 643, 647 and 650, step by step the same."
+        sources: [ny-ludo-643, ny-ludo-647, ny-ludo-650]
+      - id: door-guard
+        do: The Chambers guard, stunned with the can
+        warn: [unseen]
+        text: "Hide in the alcove across from the door of the [[area/private-chambers]]. When she has left them and is far enough away, throw the [[item/soda-can]] at the guard at their door to knock him out and put him in the container."
+        note: "ludo.guide parts 644 and 650 ('throw stun'); a coin only distracts."
+        sources: [ny-ludo-644, ny-ludo-650, ny-hitmaps]
+      - id: bottle
+        at: object/serving-tray
+        do: The bottle on the serving tray
+        text: "When she has gone back into the [[area/private-chambers]], put the [[item/vodka-bottle]] on the [[object/serving-tray]] by their door. Do not poison the glass yet."
+        note: "HITMAPS: the tray takes the bottle and then holds her [[object/glass-of-vodka]]; ludo.guide parts 644 and 650 put the bottle there in every branch."
+        sources: [ny-ludo-644, ny-ludo-650, ny-hitmaps]
+      - id: award
+        save: tray
+        at: object/director-savalas-award
+        do: "Branch: the gramophone, the award"
+        earns: [pride-goeth-before-destruction]
+        marks: [object/gramophone]
+        text: "Save. Switch on the [[object/gramophone]] in the east of the office. She turns it off and goes to her award: kill her with it from behind. Then load [[save/tray]]."
+        note: "ludo.guide part 644, from the same kind of save. Game data: any kill through the award set piece pays it."
+        sources: [ny-ludo-644, ny-hitmaps, ny-peacock]
+      - id: wire
+        load: tray
+        do: "Load TRAY: the fiber wire"
+        earns: [piano-man]
+        towards: [versatile-assassin]
+        text: "Load [[save/tray]]. When she stands with her back to you and nobody else is near, kill her from behind with your [[gear/fiber-wire]]. Then load [[save/tray]] again."
+        note: "ludo.guide part 644 does this from the same save with the [[item/earphones]], the map's wire. Game data: [[challenge/piano-man]] is a target killed with fiber wire."
+        sources: [ny-ludo-644, ny-peacock]
+      - id: meeting
+        load: tray
+        at: poi/meet-with-tim-butch-as-it-worker-or-fired-banker
+        do: "Load TRAY: the Fired Banker's last talk"
+        earns: [mission-story-hostile-termination]
+        text: "Load [[save/tray]]. Down to the small storeroom on the first floor and put on the [[disguise/fired-banker]] outfit. Back up to the top floor reception: talk to [[npc/tim-butch]], walk into the office and sit down in the chair in front of her desk."
+        note: "ludo.guide parts 646 and 649: entering the office this way completes the mission story, after her guards were removed; wiki: he has been told to register at the top floor reception."
+        sources: [ny-ludo-649, ny-ludo-646, ny-wiki-hostile, ny-hitmaps]
+      - id: fired
+        save: meeting
+        do: "Branch: let her fire you"
+        earns: [where-is-my-stapler]
+        text: "Save in the chair. Let her talk and do nothing until the meeting is over and she has fired you. Then load [[save/meeting]]."
+        note: "Wiki: if you do nothing, she concludes the meeting; game data: [[challenge/where-is-my-stapler]] is the event of being fired; ludo.guide part 650 lists it."
+        unverified: "No source walks this branch step by step. If the game will not save while you sit, save just before you sit down; both branches then start by sitting down."
+        sources: [ny-wiki-athena, ny-wiki-stapler, ny-ludo-650, ny-peacock]
+      - id: clock
+        load: meeting
+        at: object/clock-panel
+        do: "Load MEETING: through the clock"
+        earns: [times-up, someone-could-hurt-themselves]
+        towards: [versatile-assassin]
+        text: "Load [[save/meeting]]. Halfway through the talk she turns her back to you at the clock window: push her through it. Then load [[save/tray]]."
+        note: "Game data: [[challenge/times-up]] needs a push followed within five seconds by her accident death; an accident kill pays [[challenge/someone-could-hurt-themselves]]. Wiki: halfway through she sends her guards out and turns to the window."
+        unverified: "Her guards are already asleep here; the sources do not say whether she still turns to the window. If she does not, load the save and wait the talk out once more."
+        sources: [ny-wiki-athena, ny-wiki-times-up, ny-ludo-645, ny-peacock]
+      - id: emetic
+        load: tray
+        at: object/glass-of-vodka
+        do: "Load TRAY: emetic vodka"
+        text: "Load [[save/tray]]. Put your [[gear/emetic-poison]] into the [[object/glass-of-vodka]] on the tray and wait near her desk until she has drunk it."
+        note: "ludo.guide parts 644 and 650 do exactly this."
+        sources: [ny-ludo-644, ny-ludo-650, ny-hitmaps]
+      - id: drown
+        do: Ahead to the restroom, drown her, her disk
+        earns: [hold-my-hair, versatile-assassin, triple-core]
+        warn: [unseen]
+        text: "When she gets sick and heads down, run ahead of her to the second floor restrooms and wait. When she bends over to be sick, drown her. Put her in the container outside and take her backup data disk."
+        note: "Game data: a drowning pays [[challenge/hold-my-hair]]; with it [[challenge/versatile-assassin]] is complete; her disk is the third, which pays [[challenge/triple-core]] and the data objective."
+        sources: [ny-ludo-650, ny-ludo-644, ny-peacock]
+      - id: exit
+        at: exit/maintenance-exit
+        do: Out by the Maintenance Exit
+        earns: [superintendent-exfiltration]
+        text: "Down to the first floor and east to the [[exit/maintenance-exit]] by the small storeroom; it opens with the [[item/janitor-key]]."
+        note: "ludo.guide part 644 leaves this way; game data and the wiki: this exit pays [[challenge/superintendent-exfiltration]]. Mastery 19 (83,000 XP): the [[start/garage]] for Run 4 is open."
+        sources: [ny-ludo-644, ny-hitmaps, ny-wiki-superintendent, ny-peacock]
+
+  - id: run-4
+    title: "Run 4: Final sweep, the golden shotgun"
+    scope: unlocks
+    ruleset: none
+    requires: [{ start: start/garage }, { gear: lockpick }]
+    status:
+      kills: { is: allowed, say: "Kill only [[target/athena-savalas|Athena]]; knock everyone else out" }
+      seen: { is: allowed }
+      bodies: { is: allowed }
+      cameras: { is: allowed }
+      clothes: "[[disguise/bank-robber]] until the golden shotgun lies in your hands; after that as the steps say"
+      weapon: "the [[item/golden-sawed-off-bartoli-12g]] for [[target/athena-savalas|Athena]]"
+      exit: "none: end the mission from the pause menu"
+      alive:
+        - { who: "[[npc/mateo-perez]] and [[npc/fabian-mann]], untouched: the meeting needs them" }
+        - { who: "[[target/athena-savalas|Athena]], until the golden shotgun", until: thief }
+    goal: "From the [[start/garage]] in the robber's outfit: the guards of [[area/vault-security]] gassed, the [[area/vault|vault]] opened, all seven goldbars, the golden shotgun. A guard's outfit and the robber's again; a goldbar and the data core thrown in the [[area/storage]] area; the last outfit. The Cronkite files to the reporter. As IT, her meeting moved forward; the golden shotgun at the meeting."
+    rules:
+      - "No rating. Nothing here needs anyone hidden but where a step says."
+      - "The vault part is the route of The Dalton Dissection, which starts at the same place in the same outfit (wiki; ludo.guide part 651), and of Gameranx's route."
+      - "No exit challenge is left: Runs 1 to 3 took all three. Every challenge of this run pops on the spot, so the run ends from the pause menu after the kill."
+      - "Start: the [[start/garage]] needs level 17 (72,000 XP); Runs 1 to 3 give 83,000. You are below it only if Run 1's ratings failed (it then pays 18,000 and [[challenge/the-classics]] stays shut: 67,000, level 15). Replay Run 1 first: it pays the 16,000 still open."
+      - "Fallback start, not checked by any source: the [[start/main-entrance]]; with your coin lure the two [[npc/bank-robbers]] out of their stall in the ground floor restroom one at a time, knock them out and put on their outfit from the stall (ludo.guide part 642). Then the east stairs (no frisk) to the [[area/storage]] area, the [[area/it-room]] keycard as in Run 2, the keycard gate to the vault side. Almost every employee sees through the robber (wiki): stay out of sight."
+    loadout:
+      start: start/garage
+      suit: "Start disguise: [[disguise/bank-robber]]"
+      pistol: "None: no step needs one"
+      gear: [gear/lockpick, item/coin]
+      smuggle: null
+      notes:
+        - "The lockpick opens the chloroform locker. The coin is for the robbers if you have to take the fallback start. The [[item/kalmer-1-tranquilizer]] lies in the [[area/it-room]]."
+    legs:
+      - id: gas
+        at: object/air-conditioner
+        do: Chloroform, air on, guards asleep
+        marks: ["item/chloroform-flask#1", object/ventilation-system]
+        text: "Pick the wall locker by the doors of [[area/vault-security]] with your [[gear/lockpick]] and take the [[item/chloroform-flask]]. Pour it into the [[object/ventilation-system]] in the [[area/loading-bay]], switch the [[object/air-conditioner]] on, and off again once the guards inside are down."
+        note: "The high security guards of the garage do not mind the robber's outfit (wiki, [[disguise/bank-robber]]). HITMAPS: the locker opens with the [[item/janitor-key]], a lockpick or a crowbar."
+        sources: [ny-ludo-651, ny-gameranx-saso, ny-wiki-bank-robber, ny-hitmaps]
+      - id: vault
         at: object/big-red-button
-        do: Unlock the cover, press the vault button
-        marks: ["object/vault-security-system#0"]
-        text: "Swipe the [[item/vault-keycard]] at the [[object/vault-security-system]] in the corner: the cover of the vault button opens. Press the [[object/big-red-button]]: the [[area/vault|vault]] door opens."
-        note: "[[challenge/oceans-47]] is this step; done already."
-        sources: [ny-ludo-646, ny-ludo-647, ny-hitmaps]
-      - id: lasers
-        at: "object/vault-security-system#1"
-        do: Inside, lasers off
-        text: "Into the [[area/vault|vault]] and swipe the [[item/vault-keycard]] at the reader inside: the lasers switch off. Leave the [[item/data-core]] where it is for now: it must still be in your hands at the exit, and dropping it undoes the objective."
-        sources: [ny-ludo-646, ny-ludo-647, ny-hitmaps, ny-peacock]
+        do: Master key, keycard, vault open, lasers off
+        marks: [item/deposit-master-key, "item/vault-keycard#1", "object/vault-security-system#0", "object/vault-security-system#1"]
+        text: "Take the [[item/deposit-master-key]] from a sleeping guard, open the deposit box for the [[item/vault-keycard]], swipe it at the podium, press the vault button, go in and switch the lasers off."
+        sources: [ny-ludo-651, ny-gameranx-saso, ny-hitmaps]
       - id: gold
         at: item/golden-sawed-off-bartoli-12g
-        do: All seven goldbars, then the golden shotgun
+        do: All seven goldbars, the golden shotgun
         marks: ["item/goldbar#0", "item/goldbar#1", "item/goldbar#2", "item/goldbar#3", "item/goldbar#4", "item/goldbar#5"]
-        text: "Still in the [[disguise/bank-robber]] outfit, pick up all seven [[item/goldbar|goldbars]] in the [[area/vault|vault]]: six spots, one of which holds two bars. When the last is taken the robber's mask turns gold and the [[item/golden-sawed-off-bartoli-12g]] appears on a pile of gold in the middle of the vault: take it. It is concealable."
-        note: "The outfit must be the robber's at every pickup (wiki); do not change before the shotgun is in your pocket. If nothing appears, use Instinct and look for the bar you missed."
+        warn: [illegal-item]
+        text: "Still a robber, pick up all seven [[item/goldbar|goldbars]] (six spots, one holds two). The [[item/golden-sawed-off-bartoli-12g]] appears on a pile of gold in the middle: take it. Keep one goldbar in your pocket and take the [[item/data-core]]."
+        note: "Wiki and HITMAPS: seven bars in this outfit. If nothing appears, use Instinct for the bar you missed."
         sources: [ny-wiki-great-thief, ny-wiki-golden-shotgun, ny-hitmaps-api]
-      - id: outfit
-        do: Into a High Security Guard's outfit
-        text: "Back in [[area/vault-security]], take the outfit of one of the knocked-out guards: [[disguise/high-security-guard]], and his security keycard (it opens the glass door between the basement and the [[area/lost-and-found]])."
-        note: "This outfit may go almost everywhere except the [[area/vault|vault]] and the [[area/private-chambers]] (ludo.guide part 640). The golden shotgun stays usable in any outfit (wiki)."
-        sources: [ny-ludo-640, ny-ludo-647, ny-wiki-great-thief]
-      - id: transport-key
-        at: item/money-transport-key
-        do: The money transport key from the sleeping guard's room
-        text: "Through the glass sliding doors to the [[area/deposit-boxes]] and through the gate to Room 0-399, where a guard sleeps on a chair on his own: take the [[item/money-transport-key]] next to him without waking him. Back to the vault area through the keycard door (security keycard). You need the key for the exit of branch B."
-        sources: [ny-wiki-dalton, ny-ludo-642, ny-hitmaps]
-      - id: briefcase
-        at: pickup/vaults-loading-bay
-        do: Fetch the rifle's briefcase
-        text: "Fetch the rifle's briefcase from the [[pickup/vaults-loading-bay]] and keep it closed: a closed briefcase is legal to carry."
-        sources: [ny-ludo-647, ny-hitmaps]
-      - id: up
-        quicksave: "If anything goes wrong on the way up, load this."
-        do: Up through the bank to the top floor, with the briefcase
-        marks: [area/lost-and-found]
-        text: "Carry the closed briefcase through the glass door into the [[area/lost-and-found]] (security keycard), up to the second floor and by the north stairs up to the top floor. Walk, never run, and do not stop in anyone's view."
-        unverified: "No source walks this way in the [[disguise/high-security-guard]] outfit: the written routes sneak it in the suit (ludo.guide parts 643, 647). People who see through the outfit on the way (ludo.guide part 640): one at the northwest corner of the ground floor, one in the Main Hallway of the second floor, the two in the [[area/security-hub]], and on the top floor a guard by the [[area/conference-room]], two at the reception, one in the [[area/directors-office]], [[target/athena-savalas|Athena]] and her bodyguard. Keep your distance from each of them; if one starts to look at you, turn away and walk off before he comes over. If you are spotted, load the quick save."
-        sources: [ny-ludo-647, ny-ludo-643, ny-ludo-640, ny-hitmaps]
-      - id: conference
-        at: area/conference-room
-        do: Into the Conference Room, by the mirror
-        text: "Into the [[area/conference-room]] and stand near the large mirror. Use Instinct to watch [[target/athena-savalas|Athena]]: between her office, her computer and her calls she goes into the [[area/private-chambers]] behind the mirror to watch the room through it (wiki)."
-        note: "Entering this room completes the mission story On and Off Again (ludo.guide part 643); it is done already."
-        unverified: "The guard by the [[area/conference-room]] sees through the [[disguise/high-security-guard]] outfit (ludo.guide part 640); the written route came in unseen in the suit. If he watches the door, throw a [[item/coin]] past him first, or wait until he turns. Her hired investigators also use a room by the mirror (wiki): if anyone is in the room, wait until it is empty, because nobody may see you take out a weapon."
-        sources: [ny-ludo-643, ny-ludo-640, ny-wiki-athena]
-      - id: mirror-save
-        do: "Save to slot 1 (MIRROR)"
-        save: s1-mirror
-        text: "As soon as [[target/athena-savalas|Athena]] is in the [[area/private-chambers]] behind the mirror and the room is empty."
+      - id: frank-outfit
+        do: A guard's outfit, the robber's again
+        earns: [the-other-frank]
+        towards: [chameleon]
+        text: "In [[area/vault-security]] put on a sleeping guard's [[disguise/high-security-guard]] outfit and take his [[item/security-keycard]]. Then put the robber's outfit on again from where it lies, and once more the guard's."
+        note: "A disguise you start in counts only once you put it on again (CLAUDE.md, from players); game data: [[challenge/the-other-frank]] is putting the robber's outfit on."
+        sources: [ny-peacock, ny-ludo-640]
+      - id: storage
+        at: "object/photocopier#0"
+        do: A goldbar and the data core thrown
+        earns: [show-me-the-money, youve-been-served]
+        marks: ["item/leather-briefcase#0"]
+        warn: [illegal-item]
+        text: "Through the keycard gate to the [[area/storage]] area. Put the core into the [[item/leather-briefcase]] from the shelf and set the case down. Switch on the [[object/photocopier]]; knock out the guard who comes with a thrown goldbar. Take the core out, knock out the [[disguise/janitor|janitor]] with it and put it back."
+        note: "ludo.guide part 649, step by step. Game data: a knock-out with a vault goldbar pays [[challenge/show-me-the-money]], with the data core [[challenge/youve-been-served]]. Mastery 20 (85,500 XP) is reached here."
+        sources: [ny-ludo-649, ny-hitmaps, ny-peacock]
+      - id: last-outfit
+        do: The Security Guard's outfit
+        earns: [chameleon]
+        text: "Hide both in the closet there. Put on the guard's [[disguise/security-guard]] outfit, then the [[disguise/high-security-guard]] outfit again."
+        note: "Game data: [[challenge/chameleon]] counts nine outfits over all playthroughs: Run 2 the [[disguise/bank-teller]], the [[disguise/high-security-guard]] and the [[disguise/job-applicant]]; Run 3 the [[disguise/janitor]], the [[disguise/fired-banker]], the [[disguise/it-worker]] and the [[disguise/investment-banker]]; this run the [[disguise/bank-robber]] and the [[disguise/security-guard]]."
+        unverified: "If [[challenge/chameleon]] does not pop here, one outfit of an earlier run did not count: check the challenge counter and put on the missing one; they all stand on the map."
+        sources: [ny-ludo-649, ny-peacock]
+      - id: report
+        at: item/cronkite-report
+        do: The Cronkite files
+        text: "Leave the case. Through the public basement into the room with the guard asleep on a chair and on into the room behind it: open the deposit box in its back corner, left of the door, with the [[item/deposit-master-key]]: the [[item/cronkite-report]]."
+        note: "Gameranx; HITMAPS. [[challenge/sensitive-files]] is already Run 2's."
+        sources: [ny-gameranx-saso, ny-hitmaps]
+      - id: ruby
+        at: object/give-cronkite-report
+        do: The files to Ruby Red
+        earns: [mission-story-the-expose, insider-trading]
+        text: "Back through the [[area/storage]] area and up the east stairs to the ground floor. [[poi/ruby-red|Ruby Red]], the red-haired reporter, stands in its north-east corner: give her the [[item/cronkite-report]]. The bank's shares crash a little later."
+        note: "Wiki and Gameranx: she leaks the files and the shares crash; game data: [[challenge/insider-trading]] pops on the crash, wherever you are, the story on its completion. ludo.guide part 650 says this completes the story. Afterwards [[target/athena-savalas|Athena]] goes down for one phone call and returns (ludo.guide parts 643, 650)."
+        sources: [ny-gameranx-saso, ny-wiki-expose, ny-ludo-650, ny-ludo-643, ny-hitmaps, ny-peacock]
+      - id: it
+        at: item/kalmer-1-tranquilizer
+        do: IT outfit, Wi-Fi off
+        marks: [object/local-network, object/answering-machine]
+        warn: [trespassing, unseen]
+        text: "Back down the east stairs into the [[area/it-room]]: take the [[item/kalmer-1-tranquilizer]], shoot both [[npc/it-workers]] and put on an [[disguise/it-worker]] outfit. In the server room turn off the [[object/local-network]] and hear the messages on the [[object/answering-machine]]."
+        note: "As in Run 3 (ludo.guide parts 642, 646): with the Wi-Fi down IT may go to the top floor."
+        sources: [ny-ludo-642, ny-ludo-646, ny-hitmaps]
+      - id: laptop
+        at: object/directors-laptop
+        do: Her meeting moved forward
+        earns: [expediter-47]
+        text: "Up the east stairs, by the stairs at the north end of the first floor to the second, by the north stairs to the top floor. When [[target/athena-savalas|Athena]] is back in her office after the crash, go in and let her talk to you. Then use her [[object/directors-laptop]] to move her meeting forward."
+        note: "HITMAPS: the laptop is legal for IT and brings her, [[npc/fabian-mann]] and [[npc/mateo-perez]] together in the [[area/conference-room]]; game data: [[challenge/expediter-47]] pops when that meeting starts (wiki: the meeting with both men). ludo.guide part 644 moves the meeting the same way."
+        unverified: "No source moves the meeting after the crash with both men awake; ludo.guide part 650 uses the laptop after the crash. If it does not pop when the three meet, carry on: the kill does not depend on it. Parts 643 and 647 reach the north stairs through the [[area/security-hub]]: if you must pass it, do so when its guards look away."
+        sources: [ny-hitmaps, ny-peacock, ny-wiki-athena, ny-ludo-644, ny-ludo-650]
       - id: thief
-        do: "Branch A: the golden shotgun through the mirror"
+        do: The golden shotgun at the meeting
         earns: [the-great-thief]
-        status: { kills: ok, seen: ok, bodies: ok, cameras: ok, alive: none, exit: "none: load slot 1 after the pop" }
-        text: "Take out the [[item/golden-sawed-off-bartoli-12g]] and shoot [[target/athena-savalas|Athena]] through the mirror, and keep firing until she is down. [[challenge/the-great-thief]] pops on the kill. Nothing of this branch is kept."
-        note: "Game data: [[challenge/the-great-thief]] only asks that she dies by that shotgun; the mirror challenge counts any firearm kill from in front of the mirror, so the game expects shots through it."
-        unverified: "No source fires the shotgun through the mirror; it spreads at range and is not silenced. If she gets away (once shooting starts her guards take her to a safe room, wiki), load slot 1 and try again, or load the quick save, walk up to her office and shoot her from close range; nothing of this branch is kept, so kill whoever is in your way."
-        sources: [ny-wiki-great-thief, ny-wiki-athena, ny-peacock, ny-ludo-643]
-      - id: load-b
-        load: s1-mirror
-        do: "Load slot 1 (MIRROR): branch B, Sniper Assassin"
-        status: { kills: "no", seen: "no", bodies: "Knocked-out people may lie where they fall: found bodies do not count against [[challenge/sniper-assassin]].", cameras: "No camera may see you; if they still work, shoot the [[area/security-hub]] recorder on the way down.", alive: "everyone but [[target/athena-savalas|Athena]]: knock out, never kill", exit: "[[exit/armored-car]]" }
-        text: "Load slot 1. From here on nobody may see you do anything illegal, and only [[target/athena-savalas|Athena]] dies, by the rifle."
-      - id: shot
-        do: Shoot Athena through the mirror with the rifle
-        text: "Open the briefcase on the floor, take the [[item/sieger-300-ghost]] and shoot [[target/athena-savalas|Athena]] in the head through the mirror. Put the rifle back into the case and close it."
-        note: "This is the kill of [[challenge/mirror-mirror-on-the-wall]] and [[challenge/straight-shot]], both done already; the written route makes it with a pistol (ludo.guide part 643). [[challenge/sniper-assassin]] only asks for a sniper rifle, not for distance (game data)."
-        unverified: "No source makes this shot with a rifle. The game data of the mirror challenge counts any firearm kill (kill class 'ballistic') from in front of the mirror, which suggests a rifle bullet passes like a pistol's; not confirmed in play. If she does not die from the first shot, or anyone sees you, load slot 1."
-        sources: [ny-ludo-643, ny-wiki-mirror, ny-peacock]
-      - id: down
-        do: Back down to the vault, the data core into the case
-        at: item/data-core
-        text: "Walk back down the same way, through the [[area/lost-and-found]] into the basement and into the [[area/vault|vault]] (off-limits in this outfit, but its guards are asleep). There take the rifle out of the case and lay it down, pick up the [[item/data-core]] and put it into the briefcase: in the closed case it is legal to carry, in your hands it is not."
-        note: "Her body lies behind the mirror. A found body does not count against [[challenge/sniper-assassin]] (game data); being seen with the rifle or the [[item/data-core]] in your hands would. The written routes put the data core into a briefcase (ludo.guide parts 642, 646, 647)."
-        unverified: "How the bank reacts once her body is found (a search, locked doors) is not described. If the cameras did not go dark with the basement recorder, shoot the [[area/security-hub]] recorder on the second floor with the silenced pistol from the restrooms there when the guard inside does not look your way (ludo.guide part 641), and avoid camera view from then on."
-        sources: [ny-ludo-647, ny-ludo-642, ny-ludo-641, ny-hitmaps-api, ny-peacock, ny-forum-classics]
-      - id: exit
-        at: exit/armored-car
-        do: Out in the armored car
-        earns: [sniper-assassin, the-classics]
-        text: "To the [[exit/armored-car]] in the [[area/loading-bay]] and drive off with the [[item/money-transport-key]]. [[challenge/sniper-assassin]] and [[challenge/the-classics]] pop at the end screen."
-        note: "The escalation route uses the same van as its exit (wiki, The Dalton Dissection). [[challenge/heavy-exfiltration]] is this exit; done already."
-        sources: [ny-wiki-dalton, ny-hitmaps, ny-peacock]
+        quicksave: "When the three are in the Conference Room."
+        warn: [noise]
+        text: "When the three sit in the [[area/conference-room]] and the challenge has popped, walk up to her and fire the [[item/golden-sawed-off-bartoli-12g]] at her from a step or two away. Then end the mission from the pause menu."
+        note: "Game data: [[challenge/the-great-thief]] is her death by this shotgun, nothing else; it unlocks the shotgun for every map. No exit is needed."
+        unverified: "No source fires it here. If she survives the shot (her guards take her to a safe room on an alarm, wiki), load the quick save and shoot from closer."
+        sources: [ny-wiki-great-thief, ny-wiki-athena, ny-peacock]

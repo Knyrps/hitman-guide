@@ -1,35 +1,75 @@
 # New York, "Golden Handshake". Areas, objects, map items, starts, pickups and exits come from HITMAPS (Professional variant).
-# This file adds the target, the outfit the route changes into, the reward, his own gear, cleaner names for HITMAPS nodes whose
-# names carry line breaks, and renames where a node's name is an ordinary word of the text (garage, window, deposit box).
-# Map pins only where HITMAPS has a node for the thing itself: Athena and the guards walk rounds and get no pin.
-# Sources: Hitman wiki (Golden Handshake, Athena Savalas, Bank Robber, The Great Thief, Golden Sawed Off Bartoli 12G), HITMAPS
-# notes, ludo.guide parts 640 to 651 (one author, machine-condensed), the game data as kept by the Peacock project.
+# This file adds the target and the people the guide names, the outfits, the unlocks, cleaner names for HITMAPS nodes whose
+# names carry line breaks, and corrections where a HITMAPS note is out of date (mastery levels of HITMAN 2; the two exit notes
+# that name each other's challenge).
+# Map pins only where HITMAPS has a node for the thing itself: Athena and everyone who walks a round get no pin.
+# Sources: game data as kept by the Peacock project (contractdata/NEWYORK), the Hitman wiki (Golden Handshake, Athena Savalas,
+# the challenge pages), HITMAPS notes, ludo.guide parts 636 to 650 (one author, machine-condensed), Gameranx (2019).
 - { id: target/athena-savalas, type: target, name: Athena Savalas, wiki: Athena Savalas, aliases: [Athena, Savalas],
-    summary: "The only target, the bank's director, on the top floor. She goes between the clock window of her office, her computer, phone calls, and her Private Chambers, where she sits behind the two-way mirror of the Conference Room; her office and the hall outside are heavily guarded (wiki). She ignores coins and other noises (wiki, a known bug). On an alarm she is taken to a security room or her observation room with guards (wiki, target lockdown). She carries one of the three backup data disks (HITMAPS)." }
+    summary: "The only target, the bank's director, on the top floor. She goes between the clock window of her office, her computer, phone calls, and her Private Chambers, where she watches the Conference Room through a two-way mirror; her office and the hall outside are guarded (wiki). She ignores coins and other noises (wiki, a known bug). When the stock market crashes she goes down to the second floor and then makes one phone call in a private room (wiki; Gameranx). She carries one of the three backup data disks and the CEO Key (HITMAPS)." }
 
-- { id: disguise/bank-robber, summary: "The robbers' outfit: in a duffel bag in the ground floor restroom, or worn from the start in the Garage (wiki). Almost every bank employee treats it as suspicious, although it does not make an area hostile; the high security guards, the janitors and some investment bankers do not (wiki). Picking up all the goldbars in the vault in it makes the Golden Sawed-Off Bartoli 12G appear (wiki)." }
+# People.
+- { id: npc/mateo-perez, type: npc, name: Mateo Pérez, wiki: Mateo Pérez, aliases: [Mateo, Mateo Perez, Pérez],
+    summary: "Head of security; carries a backup data disk and a security keycard. Walks a round: the deposit boxes, the Teller Ship, up to the second floor to talk to Fabian Mann, the Security Hub, and back down (ludo.guide part 636)." }
+- { id: npc/fabian-mann, type: npc, name: Fabian Mann, wiki: Fabian Mann, aliases: [Fabian],
+    summary: "Head of accounts; carries a backup data disk. Goes between the Conference Room on the top floor and the Stock Market on the second floor (ludo.guide part 636)." }
+- { id: npc/frank, type: npc, name: Frank Winkelman, wiki: Frank Winkelman, aliases: [Frank],
+    summary: "The security guard who retires today: the only guard without a cap. Walks between the ground floor and the first floor; he sees through most outfits (ludo.guide part 636). Any knock-out of him pays I'm Getting Too Old for This... (game data)." }
+- { id: npc/tim-butch, type: npc, name: Tim Butch, aliases: [Butch],
+    summary: "The receptionist at the top floor reception. A Fired Banker or an IT Worker registers with him to be let into the director's office (HITMAPS; ludo.guide part 646)." }
+- { id: npc/it-workers, type: npc, name: IT workers,
+    summary: "Two men playing a game in the IT Room in the basement; the one in the green checked shirt carries a security keycard (HITMAPS; ludo.guide part 642)." }
+- { id: npc/bank-robbers, type: npc, name: bank robbers,
+    summary: "A man and a woman planning a robbery in a stall of the ground floor restroom; their outfit lies in the stall (ludo.guide part 642; HITMAPS)." }
+
+# Outfits. Chameleon counts nine (game data): these eight and the Bank Robber.
+- { id: disguise/bank-robber, summary: "The robbers' outfit: in a duffel bag in their stall of the ground floor restroom, or worn from the Garage start (wiki; HITMAPS). Guards and Bank Tellers see through it; the high security guards, the janitors and some investment bankers do not (wiki; ludo.guide part 637). Picking up all seven goldbars of the vault in it makes the Golden Sawed-Off Bartoli 12G appear (wiki)." }
 - { id: disguise/high-security-guard, type: disguise, name: High Security Guard,
-    summary: "The guards in the black three-piece suits, among them the four in Vault Security. Allowed almost everywhere except the vault and the Private Chambers. Enforcers who see through it: a guard by the Conference Room, two at the top floor reception, one in the Director's Office, Athena and her bodyguard, two in the Security Hub, among others (ludo.guide part 640)." }
+    summary: "The guards in black three-piece suits. Allowed everywhere except the vault and the Private Chambers. Twenty enforcers, among them the Security Hub pair, a guard by the Conference Room, the reception, the director's office, Athena and her bodyguard (ludo.guide part 640). Taking it and walking in through the glass doors of the vault area completes The Heist (ludo.guide part 642)." }
+- { id: disguise/bank-teller, type: disguise, name: Bank Teller,
+    summary: "Teller areas and the Lost and Found on the ground floor, the Storage areas of the basement, the whole first floor; not the second and third floors. The male teller who takes you to a privacy booth to open an account can be knocked out there (ludo.guide part 637)." }
+- { id: disguise/janitor, type: disguise, name: Janitor,
+    summary: "The Storage area of the basement and the whole ground and first floors; not the IT Room, the vault side or the upper floors. The janitor on the First Floor Mezzanine comes to his radio when it is switched off (ludo.guide part 637)." }
+- { id: disguise/security-guard, type: disguise, name: Security Guard,
+    summary: "The guards with caps. The basement except the vault side, the ground and first floors, the second floor except the Security Hub (ludo.guide part 639). One comes to the photocopier in the basement Storage area when it is switched on (ludo.guide parts 639, 649)." }
+- { id: disguise/investment-banker, type: disguise, name: Investment Banker,
+    summary: "The Stock Market people. Most of the bank except the vault side, the IT Room, the Security Hub, the Break Room, the director's office and the Private Chambers. One banker snorts cocaine in a stall of the second floor restrooms and can be grabbed as he comes out (ludo.guide part 638)." }
+- { id: disguise/fired-banker, type: disguise, name: Fired Banker,
+    summary: "The banker in the sweater who has just been fired, by the Small Storeroom on the first floor. Same access as the Investment Banker (ludo.guide part 638). In it you can register for his final talk with Athena (wiki)." }
+- { id: disguise/job-applicant, type: disguise, name: Job Applicant,
+    summary: "The nervous applicant sick in the first floor restrooms. First floor only, until the interview: all cards right gives Investment Banker access to the second and third floors, and then only the two IT workers see through it (ludo.guide parts 638, 639)." }
+- { id: disguise/it-worker, type: disguise, name: IT Worker,
+    summary: "From the IT Room. The ground, first and second floors except the Security Hub; the top floor only once the Wi-Fi is down and Athena has called for IT. Enforcers: the two IT workers and Frank (ludo.guide part 639)." }
 
-- { id: item/golden-sawed-off-bartoli-12g, summary: "Appears in the middle of the vault, on a pile of gold in a golden light, once you have picked up all the goldbars in the vault while wearing the Bank Robber outfit; the lasers switch off as well (wiki). Concealable, illegal, not silenced (wiki). The only weapon that counts for The Great Thief." }
-- { id: item/goldbar, summary: "Seven lie in the vault, on six spots: HITMAPS has six pins, one of them for two bars, and its note on the golden shotgun says 'Pick up 7 Goldbars as Bank Robber'. Picking all of them up in the Bank Robber outfit makes the golden shotgun appear (wiki; HITMAPS)." }
-- { id: item/data-core, summary: "In the vault. Illegal to carry, legal inside a closed briefcase. Picking it up completes the objective 'Retrieve Data Core' (HITMAPS); dropping it undoes the objective again, and without it, or the three backup data disks, the mission cannot be ended (game data: a primary objective)." }
-- { id: item/money-transport-key, summary: "Next to the guard who sleeps on a chair in the room by the deposit boxes (wiki, The Dalton Dissection; ludo.guide part 642: Room 0-399). Opens the Armored Car exit." }
-- { id: item/vault-keycard, summary: "One in a deposit box in Vault Security, opened with the Deposit Master Key (HITMAPS; ludo.guide parts 646, 647). Swiped at the Vault Security System it unlocks the cover of the vault button; inside the vault, at the second reader, it switches off the lasers." }
-- { id: item/deposit-master-key, summary: "Carried by the high security guard at the monitors in Vault Security (wiki, The Dalton Dissection; HITMAPS)." }
-- { id: object/air-conditioner, name: Air Conditioning Controls, summary: "The controls by the doors of Vault Security. Switched on after chloroform went into the ventilation, they knock out the guards in the two rooms (ludo.guide parts 646, 647, 651). Switch them off again before you go in." }
-- { id: object/ventilation-system, summary: "In the Loading Bay behind the delivery truck (wiki, The Dalton Dissection). Poison put in here spreads into Vault Security once the air conditioning runs (HITMAPS)." }
-- { id: object/destroy-evidence, summary: "Three camera recorders: in the west room of Vault Security (basement), in the Security Hub (second floor) and in the Private Chambers (top floor) (HITMAPS; ludo.guide part 641). The Security Hub one can be shot from the second floor restrooms (ludo.guide part 641). Destroying a recorder disables all cameras for the rest of the mission (Hitman wiki, Security Camera; a general statement, not confirmed for this map)." }
+# Unlocks.
+- { id: unlock/golden-sawed-off-bartoli-12g, type: unlock, name: Golden Sawed-Off Bartoli 12G (unlock), wiki: Golden Sawed Off Bartoli 12G, summary: "Shotgun for every map, reward of The Great Thief." }
+- { id: unlock/small-goldbar, type: unlock, name: Small Goldbar, wiki: Small Goldbar, summary: "Mastery 2. A distraction." }
+- { id: unlock/ica-remote-flash-device, type: unlock, name: ICA Remote Flash Device, wiki: ICA Remote Flash Device, summary: "Mastery 5." }
+- { id: unlock/sawed-off-bartoli-12g, type: unlock, name: Sawed-Off Bartoli 12G, wiki: Sawed Off Bartoli 12G, summary: "Mastery 13. A concealable shotgun." }
+- { id: unlock/the-new-yorker-with-gloves, type: unlock, name: The New Yorker with Gloves, wiki: The New Yorker with Gloves, summary: "Mastery 20. Suit." }
+- { id: unlock/lethal-pills, type: unlock, name: Lethal Pills, wiki: Lethal Pills, summary: "Reward for Silent Assassin, Suit Only ×5 (counts across all maps)." }
+- { id: unlock/ica19-classicballer, type: unlock, name: ICA19 Classicballer, wiki: ICA19 Classicballer, summary: "Reward for Silent Assassin, Suit Only ×12." }
+- { id: unlock/classic-all-black-suit, type: unlock, name: Classic All-Black Suit, wiki: Classic All-Black Suit, summary: "Reward for Silent Assassin, Suit Only ×17." }
+- { id: unlock/remote-explosive-classic-rubber-duck, type: unlock, name: Remote Explosive Classic Rubber Duck, wiki: Remote Explosive Classic Rubber Duck, summary: "Reward for Sniper Assassin ×5." }
+- { id: unlock/black-leather-briefcase, type: unlock, name: Black Leather Briefcase, wiki: Black Leather Briefcase, summary: "Reward for Sniper Assassin ×12." }
+- { id: unlock/bartoli-woodsman-covert, type: unlock, name: ICA Bartoli Woodsman Hunting Rifle Covert, wiki: ICA Bartoli Woodsman Hunting Rifle Covert, summary: "Reward for Sniper Assassin ×17." }
+- { id: unlock/fiber-wire-red-tie, type: unlock, name: Fiber Wire Red Tie, wiki: Fiber Wire Red Tie, summary: "Reward for A Tie to Die For." }
+- { id: unlock/rifle-case, type: unlock, name: Rifle Case, wiki: Rifle Case (Hitman 3), summary: "Reward for Back to Basics." }
 
-# His own gear.
-- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle; the written Sniper Assassin route on this map brings it (ludo.guide parts 642, 647). Carried in its closed briefcase, never openly." }
-- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick, summary: "Your lockpick. Opens the cabinet with the chloroform by Vault Security (HITMAPS: janitor key, lockpick or crowbar)." }
-- { id: item/kalmer-1-tranquilizer, summary: "A dart gun: one dart knocks a person out, it kills nobody. One lies in the IT Room (ludo.guide part 647)." }
-- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol (Hitman wiki: suppressor). In this plan only the fallback for the Security Hub recorder." }
-- { id: item/coin, summary: "Thrown, draws one person to the noise. You own them; several lie on the map (HITMAPS)." }
-
-# Reward.
-- { id: unlock/golden-sawed-off-bartoli-12g, type: unlock, name: Golden Sawed-Off Bartoli 12G (unlock), wiki: Golden Sawed Off Bartoli 12G, summary: "Shotgun for your inventory, reward of The Great Thief." }
+# Map items and objects the guide leans on.
+- { id: item/golden-sawed-off-bartoli-12g, summary: "Appears in the middle of the vault, on a pile of gold, once all seven goldbars of the vault have been picked up in the Bank Robber outfit; the lasers switch off as well (wiki). Concealable, illegal, not silenced. The only weapon that counts for The Great Thief." }
+- { id: item/goldbar, summary: "Seven in the vault, on six spots (HITMAPS: one spot holds two). A knock-out with one pays Show Me the Money (game data)." }
+- { id: item/data-core, summary: "In the vault. Illegal to carry, legal inside a closed briefcase. Picking it up completes the data objective; dropping it opens the objective again (game data), so it must be on you at the exit unless you carry all three backup data disks instead." }
+- { id: item/leather-briefcase, summary: "Two on the map: on a shelf in the basement Storage area past the IT Room, and by the vodka bottle next to the Lost and Found (HITMAPS; Gameranx; ludo.guide part 649). Holds the data core so that it can be carried openly." }
+- { id: item/vodka-bottle, summary: "A gift for Frank, by the fusebox next to the Lost and Found, where two guards sit (HITMAPS; wiki; ludo.guide part 649). Put on the serving tray by the Private Chambers, it gives Athena a glass of vodka to drink (HITMAPS)." }
+- { id: item/money-transport-key, summary: "By the guard who sleeps on a chair in the room next to the deposit boxes (wiki, The Dalton Dissection; ludo.guide part 642). Opens the Armored Car exit." }
+- { id: item/vault-keycard, summary: "In a deposit box of Vault Security, opened with the Deposit Master Key (HITMAPS; Gameranx). At the Vault Security System it unlocks the cover of the vault button; inside the vault it switches the lasers off." }
+- { id: item/deposit-master-key, summary: "Carried by the high security guard at the main desk of Vault Security (Gameranx; HITMAPS). Opens every deposit box." }
+- { id: item/cronkite-report, summary: "In a deposit box in the room behind the one with the sleeping guard, back left corner (Gameranx; HITMAPS: Deposit Box 429 Key or the master key). Picking it up pays Sensitive Files (game data)." }
+- { id: object/air-conditioner, name: Air Conditioning Controls, summary: "The blue switch by the door of Vault Security. Switched on after chloroform went into the ventilation, it knocks out the guards inside (Gameranx; ludo.guide part 646). Switch it off again before you go in." }
+- { id: object/ventilation-system, summary: "In the Loading Bay behind the delivery truck (wiki, The Dalton Dissection). Poison put in here pays Breath of Bad Air and spreads into Vault Security once the air conditioning runs (HITMAPS)." }
+- { id: object/destroy-evidence, summary: "Three camera recorders: in Vault Security (basement), in the Security Hub (second floor) and in the Private Chambers (top floor) (HITMAPS; ludo.guide part 641). The wiki says destroying a recorder switches every camera off for the rest of the mission; that is a general statement, not confirmed for this map." }
+- { id: object/security-lock, summary: "In the Server Room next to the IT Room. Switched off, it brings a high security guard from Vault Security, and it lets a crowbar break the cover of the vault button (HITMAPS; Gameranx; ludo.guide part 649)." }
 
 # HITMAPS names with line breaks, written on one line; renames where the name is an ordinary word of the text.
 - { id: area/conference-room, name: Conference Room }
@@ -44,12 +84,23 @@
 - { id: area/teller-ship, name: Teller Ship }
 - { id: area/vip-clients, name: VIP Clients }
 - { id: area/waiting-lounge, name: Waiting Lounge }
-- { id: start/garage, name: Garage (start), summary: "Mastery 17 (game data). In the basement garage by the Loading Bay, as a Bank Robber (wiki). An undercover start: no briefcase in the gear slots." }
-- { id: start/main-entrance, name: Main Entrance (start), summary: "Mastery 1. Walk in through the bank's front door (wiki)." }
-- { id: exit/window, name: Window (exit), summary: "Easter egg exit by the main stairway to the top floor: only after the stock market crash, as Investment Banker or Fired Banker (wiki; HITMAPS)." }
-- { id: exit/armored-car, summary: "The money transport van in the Loading Bay; needs the Money Transport Key (HITMAPS). The nearest exit to the vault." }
-- { id: pickup/deposit-box, name: Deposit Box (pickup), summary: "Agency pickup for a small item in the deposit box room. Mastery 10 (game data)." }
-- { id: pickup/first-floor-janitor-room, summary: "Agency pickup for a large item in a briefcase, in the first floor janitor room. Mastery 6 (game data)." }
-- { id: pickup/vaults-loading-bay, summary: "Agency pickup for a large item in a briefcase, in the basement garage. Mastery 18 (game data; HITMAPS still says 14, the HITMAN 2 level)." }
-- { id: pickup/executive-floor, summary: "Agency pickup for a large item in a briefcase, in the assistant's back room on the top floor. Mastery 16 (game data)." }
 - { id: area/vault, name: Vault (area) }
+
+# Starts, pickups and exits: levels from the game data (HITMAPS notes give the HITMAN 2 levels).
+- { id: start/main-entrance, name: Main Entrance (start), summary: "Mastery 1. Walk in through the bank's front door in your suit (wiki)." }
+- { id: start/first-floor-mezzanine, summary: "Mastery 3. As a Janitor on the First Floor Mezzanine (wiki). An undercover start: no briefcase in the gear slots." }
+- { id: start/audit-hall, summary: "Mastery 7. As a Bank Teller in the audit hall on the first floor (wiki)." }
+- { id: start/deposit-box-room, summary: "Mastery 12. As a Security Guard by the deposit boxes (wiki)." }
+- { id: start/investment-floor, summary: "Mastery 14. On the investment floor, second floor (wiki)." }
+- { id: start/garage, name: Garage (start), summary: "Mastery 17. In the basement garage by the Loading Bay, as a Bank Robber (wiki). An undercover start: no briefcase in the gear slots." }
+- { id: pickup/waiting-area-bathroom, summary: "Hidden stash for a small item in the restroom by the Waiting Lounge. Mastery 4 (game data)." }
+- { id: pickup/first-floor-janitor-room, summary: "Agency pickup for a large item in a briefcase, in the first floor janitor room. Mastery 6 (game data)." }
+- { id: pickup/second-floor-bathroom, summary: "Hidden stash for a small item in the second floor restroom. Mastery 8 (game data)." }
+- { id: pickup/deposit-box, name: Deposit Box (pickup), summary: "Hidden stash for a small item in the deposit box room. Mastery 10 (game data)." }
+- { id: pickup/executive-floor, summary: "Agency pickup for a large item in a briefcase, in the assistant's back room on the top floor. Mastery 16 (game data)." }
+- { id: pickup/vaults-loading-bay, summary: "Agency pickup for a large item in a briefcase, in the basement garage. Mastery 18 (game data)." }
+- { id: exit/main-entrance, summary: "The front door. No challenge is tied to it." }
+- { id: exit/armored-car, summary: "The money transport van in the Loading Bay; needs the Money Transport Key (HITMAPS). Pays Heavy Exfiltration." }
+- { id: exit/directors-exit, summary: "Athena's private exit on the second floor by the Security Hub; needs the CEO Exit Keycard from the Private Chambers (HITMAPS; ludo.guide part 641). Pays Executive Exfiltration (game data and wiki; the HITMAPS note names the other exit's challenge)." }
+- { id: exit/maintenance-exit, summary: "The maintenance staff's fire exit on the first floor by the janitor room; needs the Janitor Key (HITMAPS). Pays Superintendent Exfiltration (game data and wiki; the HITMAPS note names the other exit's challenge)." }
+- { id: exit/window, name: Window (exit), summary: "Easter egg exit by the main stairway to the top floor: only after you sold the stocks yourself, as Investment Banker or Fired Banker (wiki; HITMAPS). No challenge." }

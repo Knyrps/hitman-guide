@@ -1,4 +1,5 @@
-# Route for the one New York escalation of the official game. Nobody has played it for this guide. Built on 2026-12-18.
+# Route for the one New York escalation of the official game, rewritten on 2026-12-22 for a new player (explicit conditions,
+# levels). Played after Golden Handshake; nobody has played it for this guide.
 # Rules: every level's targets, kill conditions, objectives and complications were read from the contract files as kept by the
 # Peacock project (NEWYORK/ESCALATION/DALTON, codename Dandelion = The Dalton Dissection; complications from
 # static/GameChangerProperties.json: No Disguise Changes and Restricted Loadout on every level, Targets Only from level 2). Wording
@@ -6,29 +7,46 @@
 # machine-condensed; its plan for all three levels).
 # What the data adds to the wiki: every kill must be made while you wear the Bank Robber outfit; Erna Seamans must die with an
 # electric damage event (any other death of hers fails the level); Freeman Luoma and Enoch Holly must die by the Burial Dagger
-# itself; Edgar Scudder and Aldo Tennison by an explosion.
-# Escalations cannot be saved, so this run has no save, load or quick save. The profile stands on level 1.
+# itself; Edgar Scudder and Aldo Tennison by an explosion. The feat pops at the end of level 3 (game data: ContractEnd of the
+# level 3 contract). Completing it counts on the cross-map HITMAN 2 escalation tiers (game data); a new player who followed the
+# earlier guides is past their last tier (28) by now, so nothing more drops.
+# Escalations cannot be saved, so this run has no save, load or quick save.
 # Kill and move on: level 1 forbids no other kills, but the only weapons the level hands you (crowbar, claw hammer, battery) knock
 # out; from level 2 Targets Only forbids every other death, so all other people are knocked out on every level.
 intro: >-
   One escalation contract on the map of Golden Handshake, three levels: [[challenge/the-dalton-dissection]], 4,000 XP and one
-  step on the cross-map HITMAN 2 escalation tiers. Every level starts in the [[start/garage]] in the [[disguise/bank-robber]]
-  outfit with nothing in your pockets, and the outfit may never change. Level 1: [[target/erna-seamans]] electrocuted with a car
+  step on the cross-map HITMAN 2 escalation tiers. Every level is played in the [[disguise/bank-robber]] outfit from the
+  [[start/garage]] with nothing in your pockets, and the outfit may never change. Level 1: [[target/erna-seamans]] electrocuted with a car
   battery in her puddle. Level 2: the [[item/burial-dagger]] from the [[area/vault|vault]], and with it the two guards
   [[target/enoch-holly]] and [[target/freeman-luoma]]. Level 3: the two high security guards of the garage,
   [[target/edgar-scudder]] and [[target/aldo-tennison]], blown up with a propane flask. Every level leaves by the
-  [[exit/armored-car]]. Skipped: The Tedious Thievery, which your profile lists with an open feat but which exists only on the
-  Peacock server.
+  [[exit/armored-car]]. Play it after the four runs of Golden Handshake. Skipped: an escalation that exists only on a modded
+  server.
 rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
-  - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
-  - "Every level: fixed start in the [[start/garage]], fixed outfit [[disguise/bank-robber]] (changing it fails the level at once), no gear at all (game data). Almost every bank employee is suspicious of this outfit, though not the high security guards and the janitors (wiki): stay out of sight."
+  - "A passed level is gone: the game offers the next one only. The one way back is to reset the contract to level 1. Read a level through before you start it."
+  - "Every level fixes the outfit, [[disguise/bank-robber]] (changing it fails the level at once), and allows no gear at all; levels 2 and 3 also fix the start in the [[start/garage]], the escalation's own garage entrance (game data). On level 1 pick the [[start/garage]] yourself: Golden Handshake mastery 17 opened it. Almost every bank employee is suspicious of this outfit, though not the high security guards and the janitors (wiki): stay out of sight."
   - "Every level ends at the [[exit/armored-car]], which needs the [[item/money-transport-key]]."
+blocks: true
 runs:
   - id: run-1
     title: "Escalation 1: The Dalton Dissection"
     scope: m20
-    status: { kills: "Level 1: allowed, but the tools at hand only knock out. Levels 2 and 3: only the targets (Targets Only).", seen: ok, bodies: "Leave the knocked-out guards of [[area/vault-security]] in their rooms; drag anyone else you knock out out of the walkways.", cameras: "Destroy the recorder in [[area/vault-security]] early on every level.", clothes: "[[disguise/bank-robber]], never changed", weapon: "the car battery for [[target/erna-seamans|Erna]]; the [[item/burial-dagger]] for the two guards of level 2; a propane flask for the two of level 3", exit: "[[exit/armored-car]]", alive: "every target until its step" }
+    ruleset: none
+    status:
+      kills: { is: allowed, say: "Level 1: allowed, but the tools at hand only knock out. Levels 2 and 3: only the targets (Targets Only)" }
+      seen: { is: allowed }
+      bodies: "Leave the knocked-out guards of [[area/vault-security]] in their rooms; drag anyone else you knock out out of the walkways."
+      cameras: { is: allowed, say: "Destroy the recorder in [[area/vault-security]] early on every level; nothing here is rated" }
+      clothes: "[[disguise/bank-robber]], never changed"
+      weapon: "the car battery for [[target/erna-seamans|Erna]]; the [[item/burial-dagger]] for the two guards of level 2; a propane flask for the two of level 3"
+      exit: "[[exit/armored-car]], on every level"
+      alive:
+        - { who: "Everyone but the targets: knock out, never kill" }
+    levels:
+      - { level: 1, from: l1-tools }
+      - { level: 2, from: l2-gas, status: { kills: { is: forbidden, say: "Only the targets may die (Targets Only): any other death fails the level" } } }
+      - { level: 3, from: l3-garage }
     goal: "Level 1: the guards of [[area/vault-security]] gassed, the recorder destroyed, [[target/erna-seamans|Erna]] electrocuted, out in the van. Level 2: the same, plus the [[area/vault|vault]] opened for the [[item/burial-dagger]], [[target/enoch-holly|Holly]] and [[target/freeman-luoma|Luoma]] killed with it. Level 3: first the two garage guards knocked out, then everything of level 2, then a propane flask at their feet."
     rules:
       - "Level 1: eliminate [[target/erna-seamans]] by electrocution in the [[disguise/bank-robber]] outfit (game data: any other death of hers fails the level)."
@@ -67,8 +85,8 @@ runs:
         sources: [ny-ludo-651, ny-wiki-dalton]
       - id: l1-erna
         do: "Level 1: into the Storage area, Erna into her puddle"
-        marks: [area/storage, object/photocopier]
-        text: "Go to the corridor outside the [[area/deposit-boxes]], turn right and force the locked gate with the [[item/crowbar]]: [[target/erna-seamans|Erna]] mops her puddle in the [[area/storage|Storage]] area, talking to a guard. Switch on the [[object/photocopier]] to draw the guard, and knock him out with the battery when he gets there. Pick the battery up and throw it into the puddle while [[target/erna-seamans|Erna]] stands in it: she is electrocuted."
+        marks: ["object/photocopier#0"]
+        text: "Outside the [[area/deposit-boxes]] turn right and force the locked gate with the [[item/crowbar]]: [[target/erna-seamans|Erna]] mops her puddle in the [[area/storage|Storage]] area beside a guard. Switch on the [[object/photocopier]], knock the guard out with the battery when he comes, then throw the battery into the puddle while she stands in it."
         note: "The wiki instead throws a coin from her cart to move the guard, and allows knocking her out with the battery and laying it in the puddle; either way the guard must not see her before she dies. The photocopier is the only one in the basement, next to the [[area/storage|Storage]] area (HITMAPS; the other two are upstairs)."
         sources: [ny-ludo-651, ny-wiki-dalton, ny-hitmaps]
       - id: l1-key
@@ -84,7 +102,6 @@ runs:
       - id: l2-gas
         at: object/air-conditioner
         do: "Level 2: as level 1 up to the vault button guard"
-        status: { kills: "Only the targets: any other death fails the level (Targets Only)." }
         text: "Start level 2. Do the first four steps of level 1 again: crowbar, hammer and battery; the surveillance guard and the recorder; chloroform and the air conditioning; the guard at the vault button knocked out with the hammer. Then switch the [[object/air-conditioner]] off before you go in, or the gas gets you too."
         unverified: "That the gas still hangs in the vault area after the guards fall is taken from the plan of ludo.guide part 651 alone; HITMAPS only says the air conditioner must be on for the poison to spread. If the room is clear when you arrive, leave the air conditioner as it is."
         sources: [ny-ludo-651, ny-wiki-dalton]
@@ -92,12 +109,12 @@ runs:
         at: "item/burial-dagger#0"
         do: "Level 2: master key, vault keycard, vault, dagger"
         marks: [item/deposit-master-key, "item/vault-keycard#1", "object/vault-security-system#0", object/big-red-button, "object/vault-security-system#1"]
-        text: "In [[area/vault-security]] take the [[item/deposit-master-key]] from the guard at the monitors and open the deposit box with it for the [[item/vault-keycard]]. Swipe it at the [[object/vault-security-system]] in the corner, press the [[object/big-red-button|vault button]], go in, swipe the reader inside to switch off the lasers and take the [[item/burial-dagger]] from its display. Then fetch the hammer and the battery again."
+        text: "In [[area/vault-security]] take the [[item/deposit-master-key]] from the guard at the monitors and open the deposit box for the [[item/vault-keycard]]. Swipe it at the [[object/vault-security-system]], press the [[object/big-red-button|vault button]], switch off the lasers inside and take the [[item/burial-dagger]]. Fetch the hammer and the battery again."
         sources: [ny-ludo-651, ny-wiki-dalton, ny-hitmaps]
       - id: l2-storage
         do: "Level 2: Holly by the dagger, Erna by the battery"
-        marks: [area/storage, object/photocopier]
-        text: "Force the gate into the [[area/storage|Storage]] area again. Switch on the [[object/photocopier]] to draw [[target/enoch-holly|Holly]] (the guard of level 1) and kill him with the [[item/burial-dagger]] while he walks over, out of [[target/erna-seamans|Erna]]'s sight: thrown or from behind. Take the dagger back. Then throw the battery into the puddle while [[target/erna-seamans|Erna]] stands in it."
+        marks: ["object/photocopier#0"]
+        text: "Force the gate into the [[area/storage|Storage]] area again. Switch on the [[object/photocopier]] to draw [[target/enoch-holly|Holly]] (the guard of level 1) and kill him with the [[item/burial-dagger]] out of [[target/erna-seamans|Erna]]'s sight, thrown or from behind. Take the dagger back, then throw the battery into her puddle while she stands in it."
         note: "The wiki throws the dagger at him while he still walks to the distraction, then pulls it out of him. Both [[target/enoch-holly|Holly]] and [[target/freeman-luoma|Luoma]] must die by the dagger itself (game data)."
         sources: [ny-ludo-651, ny-wiki-dalton, ny-peacock-esc]
       - id: l2-key
@@ -106,7 +123,6 @@ runs:
         text: "As on level 1: through the gate by the [[area/deposit-boxes]] to the sleeping guard and take the [[item/money-transport-key]]."
         sources: [ny-ludo-651, ny-wiki-dalton]
       - id: l2-luoma
-        at: area/lost-and-found
         do: "Level 2: Luoma lured into the back room, the dagger"
         text: "Back to the vault area, up the stairs behind the glass sliding door by the garage into the room behind the [[area/lost-and-found]]. Open the door to [[target/freeman-luoma|Luoma]]'s counter and throw the [[item/claw-hammer]] into the room to draw him in. Hide in the locker; when he is in and the door has closed behind him, step out and kill him with the [[item/burial-dagger]]."
         note: "Part 651 lures him to the weapons box there with the hammer; the wiki route hides in the locker. Same room."
@@ -118,14 +134,14 @@ runs:
         sources: [ny-ludo-651, ny-wiki-dalton]
       - id: l3-garage
         do: "Level 3: the two garage guards knocked out first"
-        text: "Start level 3. Take crowbar, hammer and battery as before and put the battery down by the [[object/air-conditioner]]. Then at once knock out [[target/edgar-scudder|Scudder]] and [[target/aldo-tennison|Tennison]], the two high security guards in the garage, with the [[item/claw-hammer]], one after the other without the second seeing the first. Drag them next to each other in a corner of the [[area/loading-bay]] out of the cameras' and walkers' view."
+        text: "Start level 3. Take crowbar, hammer and battery as before and put the battery down by the [[object/air-conditioner]]. Then knock out [[target/edgar-scudder|Scudder]] and [[target/aldo-tennison|Tennison]], the two high security guards of the garage, with the [[item/claw-hammer]], the second unaware of the first. Drag them side by side into a corner of the [[area/loading-bay]]."
         note: "They only have to die in an explosion later (game data); unconscious they cannot walk away. High security guards are not suspicious of the robber's outfit (wiki, [[disguise/bank-robber]] page), which lets you walk up to them."
         unverified: "Part 651 only says 'quickly knock out Aldo and Edgar with the Claw Hammer'; how to separate them is not described. Throw the hammer at one when the other turns away, or knock out the first behind the truck and the second when he comes to look."
         sources: [ny-ludo-651, ny-wiki-dalton, ny-wiki-bank-robber]
       - id: l3-repeat
         at: "item/burial-dagger#0"
         do: "Level 3: everything of level 2 up to Luoma"
-        text: "Do level 2 again from the surveillance guard to [[target/freeman-luoma|Luoma]]: recorder, chloroform and air conditioning, the guard at the vault button, master key, vault keycard, the [[item/burial-dagger]], [[target/enoch-holly|Holly]] and [[target/erna-seamans|Erna]] in the [[area/storage|Storage]] area, the [[item/money-transport-key]], [[target/freeman-luoma|Luoma]] behind the [[area/lost-and-found]]."
+        text: "Do level 2 again from the surveillance guard to [[target/freeman-luoma|Luoma]]: recorder, gas, the guard at the vault button, master key, vault keycard, the [[item/burial-dagger]], [[target/enoch-holly|Holly]] and [[target/erna-seamans|Erna]] in the [[area/storage|Storage]] area, the [[item/money-transport-key]], [[target/freeman-luoma|Luoma]] behind the [[area/lost-and-found]]."
         sources: [ny-ludo-651, ny-wiki-dalton]
       - id: l3-flask
         at: "item/propane-flask#0"
