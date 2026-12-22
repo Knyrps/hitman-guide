@@ -11,8 +11,8 @@
 # Escalations cannot be saved, so there is no save, load or quick save here.
 intro: >-
   The night escalation of Marrakesh, three levels in the [[disguise/raven-suit]] with the Sieger 300 Ghost: two targets on the
-  [[area/carpetshop-rooftop]], shot from the top of the lamp store's stairs, and on the last level the five bodyguards of the
-  lamp store as well. Play it right after Run 1 of A Gilded Cage: it asks for no mastery level and no item, it has one fixed
+  [[area/carpetshop-rooftop]], shot from the top of the stairs to the [[area/rooftop]], and on the last level the five bodyguards of that
+  building as well. Play it right after Run 1 of A Gilded Cage: it asks for no mastery level and no item, it has one fixed
   start and no pickups, and its feat [[challenge/the-cheveyo-calibration]] unlocks the [[unlock/sieger-300-ghost]], a
   suppressed sniper rifle. A Gilded Cage Run 3 and A House Built on Sand Runs 1 and 2 shoot with it. It pays no XP. In HITMAN 3
   it comes with every World of Assassination edition except the Free Starter Pack (wiki). It counts one step on the cross-map
@@ -20,7 +20,7 @@ intro: >-
 rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
-  - "Every level ends at the [[exit/west-bazaar-gates|West Gate]]. The contract allows one start and no agency pickups."
+  - "Every level ends at the [[exit/west-bazaar-gates]]. The contract allows one start and no agency pickups."
   - "A target who dies any other way than the level asks fails it (game data). Other people may be knocked out; nothing here is rated."
 blocks: true
 runs:
@@ -43,7 +43,7 @@ runs:
       - { level: 1, from: l1-guards }
       - { level: 2, from: l2-guards, status: { seen: { is: forbidden, say: "Nobody may see you do anything illegal or suspicious" }, alive: [{ who: "[[target/farooq-murtadhy-asfour|Asfour]] and [[target/ayat-maysaa-tahan|Tahan]] until the Ghost is in your hands; never lose the rifle", until: l2-shots }] } }
       - { level: 3, from: l3-guards, status: { seen: { is: forbidden, say: "Nobody may see you do anything illegal or suspicious" }, alive: [{ who: "Every target until its step, and only in the [[disguise/raven-suit]]; never lose the rifle" }] } }
-    goal: "From the well in the [[area/courtyard]] to a storage room for the [[item/sieger-300-ghost]], then up the lamp store to its roof, the [[area/rooftop|Lamp Store Rooftop]], which looks down on the [[area/carpetshop-rooftop]] where [[target/farooq-murtadhy-asfour|Asfour]] and [[target/ayat-maysaa-tahan|Tahan]] walk. On level 3 the five bodyguards of the lamp store are targets too."
+    goal: "From the well in the [[area/courtyard]] to a storage room for the [[item/sieger-300-ghost]], then up through the [[area/carpet-shops-area]] building to the [[area/rooftop]], which looks down on the [[area/carpetshop-rooftop]] where [[target/farooq-murtadhy-asfour|Asfour]] and [[target/ayat-maysaa-tahan|Tahan]] walk. On level 3 the five bodyguards of that building are targets too."
     rules:
       - "Level 1: retrieve the [[item/sieger-300-ghost]] and kill [[target/farooq-murtadhy-asfour]] and [[target/ayat-maysaa-tahan]] with it, in the [[disguise/raven-suit]]. No agency pickups, and changing your outfit fails the level."
       - "Level 2 adds Do Not Get Spotted: anyone who sees you do something illegal or suspicious fails the level."
@@ -57,24 +57,25 @@ runs:
       smuggle: null
       notes:
         - "The contract allows one start and no pickups (game data). The rifle lies on the map. The written route asks for a silenced pistol on level 3; the gear slots are spares."
-        - "A wrench and a screwdriver come from the map, on the way to the storeroom by the [[area/courtyard|Courtyard]]."
+        - "A wrench and a screwdriver come from the map, on the way to the small storeroom east of the [[area/courtyard]]."
     legs:
       - id: l1-guards
+        at: "item/wrench#3"
         do: "Level 1: two guards in the storeroom"
-        text: "Rules of level 1: the two targets on the [[area/carpetshop-rooftop]] with the Ghost, in this suit, no pickup, no change of outfit. From the well run to the storeroom by the [[area/courtyard|Courtyard]] and take the [[item/wrench]]. Throw it at the container to lure a patrolling guard, knock him out and put him in it; put his gun by the door and lure a second guard to it the same way."
+        text: "Rules of level 1: the two targets on the [[area/carpetshop-rooftop]] with the Ghost, in this suit, no pickup, no change of outfit. From the well run to the small storeroom east of the [[area/courtyard]] and take the [[item/wrench]]. Throw it at the container to lure a patrolling guard, knock him out and put him in it; put his gun by the door and lure a second guard to it the same way."
         sources: [marrakesh-ludo-204, marrakesh-esc-peacock-hellebore, marrakesh-wiki-cheveyo]
       - id: l1-rifle
+        marks: ["object/locked-door"]
         do: "Level 1: the Ghost and the shop key"
-        text: "Pick up the wrench again. Take the [[item/sieger-300-ghost]] from the storage room on the first street to the left of the well, then the [[item/shop-key]] lying on the floor nearby. Unlock the shop in the north-west corner of the lamp store building with it and take its stairs up to the [[area/rooftop|Lamp Store Rooftop]]."
-        note: "The wiki: do not carry the rifle across the market; the shop near the well is the way up. ludo.guide part 199 (for the bonus mission): the shop key opens the shop in the north-west corner of the lamp store building."
-        unverified: "No source pins the storage room or the key in this escalation: the wiki has the key on the floor near the rifle, ludo.guide part 204 takes it in the north-west store. If you cannot find it, look round the well with Instinct before you pick the rifle up; carry the rifle only where nobody looks."
+        text: "Pick up the wrench again. Take the [[item/sieger-300-ghost]] from the storage room on the first street to the left of the well, then the [[item/shop-key]] lying on the floor nearby. Unlock the marked shop at the north-west corner of the [[area/carpet-shops-area]] building with it and take its stairs up to the [[area/rooftop]]."
+        note: "The wiki: do not carry the rifle across the bazaar; the shop near the well is the way up. ludo.guide part 199 (for the bonus mission) and HITMAPS: the shop key opens this door."
+        unverified: "No source pins the storage room or the key in this escalation: the wiki has the key on the floor near the rifle, ludo.guide part 204 takes it from the shop. If you cannot find it, look round the well with Instinct before you pick the rifle up; carry the rifle only where nobody looks."
         sources: [marrakesh-ludo-204, marrakesh-wiki-cheveyo, marrakesh-ludo-199]
       - id: l1-roof
         do: "Level 1: the bodyguard on the stairs"
         text: "At the top of the stairs hide behind the cushions. When the bodyguard of the upper level walks down and stops, knock him out and put him in the container nearby."
         sources: [marrakesh-ludo-204]
       - id: l1-shots
-        aim: area/carpetshop-rooftop
         do: "Level 1: shoot both targets"
         warn: [unseen]
         text: "Back at the top of the stairs, look south across the [[area/market-square]] to the [[area/carpetshop-rooftop]]. When [[target/farooq-murtadhy-asfour|Asfour]] and [[target/ayat-maysaa-tahan|Tahan]] stand together, shoot one and then the other at once. Drop the rifle."
@@ -83,12 +84,13 @@ runs:
       - id: l1-exit
         at: exit/west-bazaar-gates
         do: "Level 1: leave"
-        text: "Down and out of the [[exit/west-bazaar-gates|West Gate]]."
+        text: "Down and out of the [[exit/west-bazaar-gates]]."
         sources: [marrakesh-ludo-204, marrakesh-wiki-cheveyo]
       - id: l2-guards
+        at: "item/wrench#3"
         do: "Level 2: the storeroom guards, unseen"
         warn: [unseen]
-        text: "Rules of level 2: as level 1, and anyone who sees you do something illegal or suspicious fails the level. Lure and knock out the two guards in the storeroom by the [[area/courtyard|Courtyard]] with the [[item/wrench]] as on level 1, each only when nobody else can see."
+        text: "Rules of level 2: as level 1, and anyone who sees you do something illegal or suspicious fails the level. Lure and knock out the two guards in the small storeroom east of the [[area/courtyard]] with the [[item/wrench]] as on level 1, each only when nobody else can see."
         sources: [marrakesh-ludo-204, marrakesh-wiki-cheveyo, marrakesh-esc-peacock-hellebore]
       - id: l2-rifle
         do: "Level 2: the Ghost and the shop key"
@@ -101,7 +103,6 @@ runs:
         text: "Behind the cushions at the top of the stairs, knock out the bodyguard who comes down from the upper level and put him in the container, as on level 1."
         sources: [marrakesh-ludo-204]
       - id: l2-shots
-        aim: area/carpetshop-rooftop
         do: "Level 2: shoot both targets"
         warn: [unseen]
         text: "From the top of the stairs shoot [[target/farooq-murtadhy-asfour|Asfour]] and [[target/ayat-maysaa-tahan|Tahan]] one after the other when they stand together. Drop the rifle."
@@ -109,12 +110,12 @@ runs:
       - id: l2-exit
         at: exit/west-bazaar-gates
         do: "Level 2: leave"
-        text: "Out of the [[exit/west-bazaar-gates|West Gate]]."
+        text: "Out of the [[exit/west-bazaar-gates]]."
         sources: [marrakesh-ludo-204]
       - id: l3-guards
         do: "Level 3: storeroom, rifle, screwdriver"
         warn: [unseen]
-        text: "Rules of level 3: as level 2, plus the five bodyguards of the lamp store, any method, in this suit. Take the [[item/screwdriver]] on the way to the storeroom, then the guards, the Ghost and the key as before. Go up into the lamp store and leave the rifle on the stairs."
+        text: "Rules of level 3: as level 2, plus the five bodyguards in the building under the [[area/rooftop]], any method, in this suit. Take the [[item/screwdriver]] on the way to the storeroom, then the guards, the Ghost and the key as before. Go up through the shop and leave the rifle on the stairs."
         sources: [marrakesh-ludo-204, marrakesh-esc-peacock-hellebore]
       - id: l3-mikhail
         do: "Level 3: Mikhail and Shadid"
@@ -123,7 +124,6 @@ runs:
         note: "The written route throws the screwdriver rather than shooting: it is quieter and more forgiving."
         sources: [marrakesh-ludo-204]
       - id: l3-shots
-        aim: area/carpetshop-rooftop
         do: "Level 3: the two on the Carpetshop Rooftop"
         warn: [unseen]
         text: "Knock out the [[disguise/waiter|waiter]] on the roof and hide him. Fetch the rifle and go to the upper level. Shoot [[target/ayat-maysaa-tahan|Tahan]] when she is by the large vase on the west side, then [[target/farooq-murtadhy-asfour|Asfour]] at the south railing. Drop the rifle."
@@ -144,5 +144,5 @@ runs:
         at: exit/west-bazaar-gates
         do: "Level 3: leave"
         earns: [the-cheveyo-calibration]
-        text: "Down the stairs, out of the door and to the [[exit/west-bazaar-gates|West Gate]]. The feat pops at the end of the level and unlocks the [[unlock/sieger-300-ghost]]."
+        text: "Down the stairs, out of the door and to the [[exit/west-bazaar-gates]]. The feat pops at the end of the level and unlocks the [[unlock/sieger-300-ghost]]."
         sources: [marrakesh-ludo-204]
