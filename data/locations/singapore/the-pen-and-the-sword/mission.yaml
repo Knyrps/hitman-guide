@@ -4,4 +4,10 @@ kind: extra
 wiki: The Pen and the Sword
 # No HITMAPS floor plan: HITMAPS offers this map only as tiles. imported/hitmaps.json is written by hand.
 hitmaps: null
-mastery: []
+# Sniper Assassin has no location mastery: the 20 levels belong to the mode's rifle (Druzhina 34 ICA) and are earned with the
+# mission score (game data: Peacock contractdata/SNIPER/_SALTY_MASTERY.json; components/utils.ts SNIPER_LEVEL_INFO: 50,000 points for
+# level 2 ... 70,000,000 for level 20). The levels are rifle upgrades inside this mission only (wiki mastery table): magazine,
+# reload, bolt, precision, steady scope, padded stock, plus the two ammunition packs listed below.
+mastery:
+  - { level: 7, ref: unlock/wall-piercing-ammo-pack }
+  - { level: 17, ref: unlock/shockwave-ammo-pack }

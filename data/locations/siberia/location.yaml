@@ -3,9 +3,10 @@ region: Perm-14, Siberia, Russia
 game: Sniper Assassin
 order: 25
 hasMastery: false
-# Sniper Assassin has no location mastery: the levels belong to the rifle (Druzhina 34 ICA Arctic), 20 levels earned with the
-# mission score (game data, Peacock SNIPER_LEVEL_INFO: 500,000 for level 4 ... 70,000,000 for level 20). His rifle here is level 3
-# with 360,225 points; xpPerLevel is chosen so that the app's "XP still needed" (xpToNextLevel + 16 x xpPerLevel) is exactly the
-# real 69,639,775. Nothing here needs a rifle level: level 1 already has every ammunition type (wiki mastery table).
-xpPerLevel: 4343750
+# Sniper Assassin has no location mastery. Its 20 levels belong to the mode's rifle here (Druzhina 34 ICA Arctic) and are earned with
+# the mission score (game data, Peacock components/utils.ts SNIPER_LEVEL_INFO: 50,000 for level 2 ... 70,000,000 for level 20).
+# The table is uneven; xpPerLevel is set so that the app's "XP still needed" for a new player (50,000 + 18 x xpPerLevel) comes
+# out at 69,999,998, two short of the real 70,000,000. hasMastery false hides it anyway. Levels add only rifle upgrades and two
+# ammunition packs (7 and 17) inside this mission (wiki mastery table); level 1 already has every ammunition type. At level 20 this rifle also drops the Druzhina 34 ICA Arctic for the main game (game data _CAGED_MASTERY.json).
+xpPerLevel: 3886111
 maxLevel: 20

@@ -1,206 +1,300 @@
-# The Pen and the Sword (Sniper Assassin, Hantu Port). Built 2026-12-19; nobody has played it for the guide.
-# Sources: game data kept by the Peacock project (contract THEPENANDTHESWORD.json: saving off, objectives, scoring constants;
-# _SALTY_CHALLENGES.json: every challenge condition; GlobalChallenges.json: the sniper Silent Assassin rating; components/
-# scoreHandler.ts: how the final score is put together), the Hitman wiki (mission page and the 28 challenge pages), and three Steam
-# guides: cineas (2046455774, English, the only written step-by-step for this map), spotles (2506106167, Polish, all three maps)
-# and the Hantu Port rats guide (1698134295). TrueAchievements, PSNProfiles, XboxAchievements and TrueSteamAchievements refused
-# automated access (403) and were not used.
-# Grouping (each challenge counts only inside one playthrough, and the main targets can die only once per playthrough):
-#   the main targets' fate decides the runs. Evacuation (Abandon Ship!, Boom Gate, Rock the Boat) / all three under the crane
-#   (Deadweight) / Lhom Kwai dead before the escort (In the Spider's Web) / Lhom Kwai and Re Thak under one life raft (Death Raft) /
-#   quiet hidden headshots (Skullcracker, Dead Men Tell No Tales, Clean Bill of Health). Five fates, five runs; everything that
-#   involves no main target is hung onto whichever of these has room. The score run is last so that the multiplier is highest.
+# The Pen and the Sword (Sniper Assassin, Hantu Port). Rewritten on 2026-12-22 as a from-zero walkthrough: a player who has
+# finished the whole story and The Last Yardbird, and has never played this mission (rifle level 1, multiplier 1.0). Nobody has
+# played it for this guide. Validated on 2026-12-22 (Clean Bill of Health moved to Run 1, where it pops; Run 1 reordered so that
+# nothing loud comes before the life raft; timer, ammunition and score wording corrected against the game data).
+# Sources: game data kept by the Peacock project (contract THEPENANDTHESWORD.json: saving off, objectives, timer, scoring
+# constants, entitlement H2_LEGACY_EXPANSION; _SALTY_CHALLENGES.json: every challenge condition; _SALTY_MASTERY.json;
+# static/SniperUnlockables.json: the multiplier of each challenge; GlobalChallenges.json: the sniper Silent Assassin rating;
+# components/scoreHandler.ts), the Hitman wiki (mission page, the mode page and the 28 challenge pages), and three Steam guides
+# whose text an earlier session saved: cineas (2046455774, English, with comments to 2025), spotles (2506106167, Polish, all three
+# maps) and the Hantu Port rats guide (1698134295). TrueAchievements refused automated access (403) and was not used.
+# Facts from the game data that shape the plan:
+# - "EnableSaving": false: every run is one block; challenges are scoped to one playthrough and pop on the spot. The rules on
+#   loadouts, starts, outfits, exits, briefcases, cameras and saves of common.md cannot apply; golden rule 1 cannot either (no
+#   classics in this mode, only its own Silent Assassin rating, which is the condition of the Hawkeye achievement).
+# - No loadout (the contract fixes FIREARMS_SC_SEAGULL_HM), no exit, no outfit; the classics tiers do not count this contract.
+# - The hostage objective fails when the main hostage dies (Main_Hostage_Down). The 15-minute timer fails the mission when it runs
+#   out, unless the main targets are dead or the hostages have stopped moving by then (both end the timer with success).
+# - Rifle levels come from the score (50,000 for level 2 ... 70,000,000 for level 20); no run needs one. Multiplier after each
+#   run: 1.54, 1.82, 2.14, 2.64, 3.00. Rough rifle points: Runs 1 to 4 about 150,000 to 400,000 each, Run 5 about 1,800,000 to
+#   2,100,000: about level 6 or 7 at the end.
+# Grouping (the main targets die once per playthrough): the life raft with all three dead before the hostages move, then
+# accidents and five multi-kills (Run 1: the only item unlock, Quintuple Trouble, so it comes first) / evacuation (Run 2) / all
+# three under the crane (Run 3) / Lhom Kwai dead before the escort (Run 4) / quiet hidden headshots with Silent Assassin and the
+# score (Run 5, the final sweep, last because the multiplier is highest).
 intro: >-
-  A Sniper Assassin mission: one fixed spot above a container port, the [[item/druzhina-34-ica]] and fifteen minutes to kill [[target/re-thak]], [[target/lhom-kwai]] and [[target/jin-noo]], with fifteen [[target/heavenly-guard]] as optional extra targets, while [[npc/ldongs]] must survive. You have never played it. Sniper Assassin has no location mastery: its levels belong to the rifle, earned with the mission score on the game's own uneven table (70,000,000 points for level 20; yours is level 1), challenges give no XP, and no achievement needs a rifle level, so this unit has no XP goal. Three Steam achievements are locked here: Hawkeye (Silent Assassin), Seven Figures (a score above 1,000,000) and Pure Poetry (all 28 challenges). Five runs cover all of it; each run decides what happens to the main targets, which is why the challenges cannot be squeezed into fewer. The game turns saving off in this mode, so there is no save, load or quick save anywhere: a failed attempt means restarting that run. The co-op part of the mode is gone since HITMAN 3; everything here is single player. This unit has no floor plan (HITMAPS draws these maps in a format the importer cannot read), so no step has a marker; the HITMAPS map linked on the map page shows ducks, rats, containers and hiding spots.
+  A Sniper Assassin mission: one fixed spot above a container port, the [[item/druzhina-34-ica]] and fifteen minutes to kill
+  [[target/re-thak]], [[target/lhom-kwai]] and [[target/jin-noo]], with fifteen [[target/heavenly-guard]] as extra targets, while
+  [[npc/ldongs]] must survive. It comes with the HITMAN 2 Expansion content (game data: entitlement H2_LEGACY_EXPANSION, the same
+  one as Golden Handshake, The Last Resort and A Silver Tongue; wiki: World of Assassination Deluxe Edition or Deluxe Pack, or the
+  HITMAN 3 Access Pass: HITMAN 2 Expansion). Whoever has played New York and Haven Island owns it; owning only the standard game
+  is not enough. 28 challenges in five runs, one for each way the main targets can die: Run 1 the life raft, the accidents and
+  five multi-kills ([[challenge/quintuple-trouble]] unlocks the [[item/druzhina-34-ica]] for the main game), Run 2 the
+  evacuation, Run 3 the crane, Run 4 the escort and the collectibles, Run 5 Silent Assassin with every target hidden and a score
+  above 1,000,000 (Steam achievements Hawkeye and Seven Figures; Pure Poetry pops with the last challenge). There is no location
+  mastery: the rifle's levels come from your score and no run needs one. Challenges give no XP; each raises this mission's score
+  multiplier for good, which is why the score run comes last. By the game's own scoring as the Peacock server implements it, a
+  challenge finished in a run already counts for that run's score. Saving is off in this mode: a failed attempt is a restart.
+  Single player only (HITMAN 3 dropped the co-op), so nothing needs a partner. No floor plan: no step has a marker.
 rules:
   - "No saving. A challenge counts only if it is finished inside one playthrough, but once earned it stays earned even if that run then fails."
-  - "Each challenge adds its value to this mission's score multiplier for good: 1.0 with none, 3.0 with all 28. That is why the score run comes last."
+  - "Each challenge adds its value to this mission's score multiplier for good: 1.0 with none, 3.0 with all 28 ([[challenge/quintuple-trouble]] adds nothing). That is why the score run comes last."
+  - "Ammunition (wiki): the standard round is Body-Piercing, unlimited; it goes through one person into the one behind. Wall-Piercing rounds (through walls and bodies) and Shockwave rounds (a blast that pushes) are few. Switch with X on the default keys (Polish guide)."
   - "Shots that land near people make them come and look; the nearest one usually goes. That is the main tool for moving targets in this mode."
   - "If [[target/jin-noo]] is alive when an evacuation starts he goes to kill the hostages, which fails the mission (wiki). In any run that starts an evacuation, he dies first."
-  - "Once the three main targets are dead the clock stops (Polish guide); the remaining [[target/heavenly-guard]] can then be dealt with at leisure. Game data: if a main target is still alive when the fifteen minutes run out, the mission fails."
+  - "Once the three main targets are dead the clock stops (Polish guide); the remaining [[target/heavenly-guard]] can then be dealt with at leisure. Game data: the mission fails at fifteen minutes unless the three main targets are dead or the hostages have stopped moving by then."
+blocks: true
 runs:
   - id: run-1
-    title: "Run 1: Evacuation"
-    scope: m20
-    status: { kills: "No [[target/heavenly-guard]] and no main target may die before the evacuation starts. After that, all eighteen targets.", seen: ok, bodies: ok, cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica]] the mode issues.", exit: "None: the mission ends once the targets are dealt with.", alive: "[[npc/ldongs]]; every soldier and main target until the evacuation starts" }
-    goal: "Start an evacuation before anyone dies, then kill [[target/jin-noo]] before he reaches the hostages, [[target/re-thak]] with the [[object/boom-gate]] and [[target/lhom-kwai]] before his helicopter, and all fifteen soldiers before any of them gets away."
+    title: "Run 1: The life raft first, then accidents and five multi-kills"
+    scope: unlocks
+    status:
+      kills: "[[target/lhom-kwai]] and [[target/re-thak]] only by the life raft. Any soldier any way. Never a hostage."
+      seen: "Nothing loud before the life raft: an alarm or evacuation calls off the meeting."
+      bodies: "No body may be found before the life raft."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/druzhina-34-ica]] the mode issues; its standard rounds go through two soldiers in a line."
+      exit: "None: the mission ends once the targets are dealt with."
+      alive:
+        - { who: "[[target/lhom-kwai]] and [[target/re-thak]]", until: raft }
+        - { who: "[[npc/ldongs]]" }
+    goal: "The gas cylinder with [[target/jin-noo]] and his two guards, the life raft on the two other main targets before the hostages are moved, then with the clock stopped the cannon, three electrocutions, the car lift and five multi-kills: seven challenges, among them [[challenge/quintuple-trouble]] and its rifle."
     rules:
-      - "Game data: [[challenge/abandon-ship]] fails if a main target dies before the evacuation; [[challenge/rock-the-boat]] fails if a soldier dies before combat starts or one escapes. A main target who escapes fails the mission."
-      - "No rating to keep. Use the body-piercing and shockwave rounds freely here (cineas)."
+      - "Game data: [[challenge/quintuple-trouble]] counts every time two or more targets die together (a shared explosion or accident, or one round through two); five in this run. [[challenge/clean-bill-of-health]] fails if the hostages are moved and succeeds if they stay: all three main targets dead before [[target/lhom-kwai]] moves them (cineas: 'kill the three targets right from the start')."
+      - "No rating to keep. Do not start an evacuation: [[target/jin-noo]] would go for the hostages, and the raft meeting would not happen."
     loadout:
       start: "Fixed sniper position (the mode has no other)"
-      suit: "The mode's own suit"
+      suit: "Start disguise: the mode's own suit"
       pistol: "None: the mode issues only the rifle"
       gear: []
       smuggle: null
       notes:
-        - "None of your inventory can be brought into Sniper Assassin. The mode issues the [[item/druzhina-34-ica]]: unlimited standard rounds, a few wall-piercing, body-piercing and shockwave rounds, and Marksman slow-time aim, all from rifle level 1 (wiki). Your level here is 1; higher levels add only magazine, reload and handling upgrades and two more ammo packs at levels 7 and 17."
-        - "Switch ammunition with X on the default keys (Polish guide)."
+        - "None of your inventory can be brought into Sniper Assassin. The mode issues the [[item/druzhina-34-ica]]: unlimited Body-Piercing rounds (the standard round), a few Wall-Piercing and Shockwave rounds, Marksman slow-time aim, all from rifle level 1 (wiki). Higher levels add only handling upgrades and two ammo packs (levels 7 and 17)."
     legs:
-      - { id: gate-timing, do: "Learn the boom gate's timing",
-          text: "Before anything else, shoot the [[object/boom-gate]] once with nobody near it and watch how long it takes to swing. You need that timing on [[target/re-thak]] later (cineas).", sources: [singapore-steam-cineas] }
-      - { id: trigger, do: "Start the evacuation without killing a target",
-          text: "Kill a dock worker in plain sight of soldiers (a civilian: minus 3,000 points, which does not matter here). cineas only says to trigger the alarm before killing any guard or main target; the Polish guide gives this way for the same two challenges on Himmelstein: 'kill anyone, as long as the kill is seen; the main targets start to flee' and 'it is enough that the kill is visible and the evacuation starts'. In the game data this run needs the evacuation event before any main target dies and the combat event before any soldier dies.",
-          unverified: "Shown for Himmelstein, not for this map; no source says a seen civilian kill starts both the evacuation and combat here. Shots near soldiers only make them search. If a soldier or a main target dies first, [[challenge/rock-the-boat]] or [[challenge/abandon-ship]] is gone for this attempt: restart.",
-          sources: [singapore-steam-cineas, singapore-peacock-challenges] }
-      - { id: blade, do: "Jin Noo first",
-          text: "The moment the evacuation starts, [[target/jin-noo]] heads for the hostages. Kill him on the way; a body-piercing round goes through anyone in front of him.", sources: [singapore-wiki, singapore-steam-cineas] }
-      - { id: gate, do: "Re Thak under the boom gate", earns: [dont-let-the-boom-gate-hit-you],
-          text: "[[target/re-thak]] runs to a car beyond the [[object/boom-gate]]. Shoot the gate as she passes under it, with the timing you learned.",
-          note: "If you miss, kill her before she reaches the car or the mission fails; [[challenge/dont-let-the-boom-gate-hit-you]] then moves to a later run (only this run makes her flee).",
+      - { id: cylinder, do: "Jin Noo and his two guards at the gas cylinder", earns: [burning-on-the-dock-of-the-bay],
+          towards: [quintuple-trouble],
+          text: "At the start [[target/jin-noo]] walks past a [[object/gas-cylinder]] with two soldiers. Shoot the ground next to it so they stop, then shoot the cylinder: three targets in one explosion, and the first multi-kill.",
+          unverified: "The Polish guide shows the cylinder only on a screenshot, and no source says whether this blast alarms the port. If an alarm or evacuation starts, the raft meeting is off: restart. If you cannot find the cylinder in time, kill [[target/jin-noo]] quietly with a shot and do the explosion later with cineas's [[object/explosives-container]] beside the hostages' starting containers (three soldiers by it, hostages out of the blast).",
+          sources: [singapore-steam-pl, singapore-steam-cineas, singapore-peacock-challenges] }
+      - { id: raft, do: "Lhom Kwai and Re Thak under the life raft", earns: [death-raft, clean-bill-of-health],
+          towards: [quintuple-trouble],
+          text: "Cap the frame rate at 120 before this shot (Graphics: V-Sync on, V-Sync interval 2). Before [[target/lhom-kwai]] takes the hostages onto the ship he meets [[target/re-thak]] in front of the stairs to the ship. Shoot the [[object/life-raft]] hanging above them: both die, another multi-kill, and the hostages are never moved.",
+          note: "Game data: the second main target must die by a life raft within 0.2 seconds of the first. The Polish guide: [[target/lhom-kwai]] meets [[target/jin-noo]] a little earlier, further away, where the raft does not reach them. The clock stops with the third main target.",
+          unverified: "The frame-rate fix is one guide's statement (Steam 3629475639, Dec 2025, known here only by its title and the link in a comment under cineas's guide; its text was not read); a Dec 2024 comment there says only one dies 'no matter what'. If only one dies, kill the other at once and play this run again for [[challenge/death-raft]]. When [[challenge/clean-bill-of-health]] pops is not in the game data; if not here, it pops at mission end.",
+          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-steam-raftfix, singapore-peacock-challenges] }
+      - { id: cannon, do: "A soldier by the cannon, hidden", earns: [kissing-the-gunners-daughter],
+          text: "Shoot the lock of the [[object/cannon]] container on the lowest part of the map. A soldier walks over to look; when he turns back to move off, shoot the cannon. Timed right, the blast throws him into the hole or the water and he counts as hidden. The cannon fires only once per run.",
+          note: "cineas has the body land in the hole, the Polish guide in the water. Game data: any target killed by the cannon and hidden within 5 seconds. cineas says it can be tried in the first seconds; with the clock stopped it can wait.",
+          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-peacock-challenges] }
+      - { id: power, do: "Three electrocutions", earns: [unlimited-power],
+          towards: [quintuple-trouble],
+          text: "Shoot the water barrel on the left near the water to make a puddle. When a soldier walks by the crossroads between the hostages' containers, [[target/re-thak]]'s office and the ship, shoot the connector there. On the left, use the barrel puddle and a connector lying in a pond as soldiers pass ([[object/puddle-sockets]]).",
+          note: "cineas's own minute, done right after the start; here the clock has stopped. A shot into the ground moves soldiers who are not yet suspicious; two in one puddle at once is another multi-kill. Connector shots count for [[challenge/electric-feel]] only within one playthrough; Run 4 shoots all six.",
           sources: [singapore-steam-cineas, singapore-steam-pl] }
-      - { id: chopper, do: "Lhom Kwai before the helicopter", earns: [abandon-ship],
-          text: "[[target/lhom-kwai]] runs back to his helicopter on the ship's helipad; if he is already on the ship he gets there fast (cineas). With all three main targets killed during the escape, [[challenge/abandon-ship]] pops.", sources: [singapore-steam-cineas, singapore-wiki] }
-      - { id: soldiers, do: "All fifteen soldiers before they escape", earns: [rock-the-boat],
-          text: "Take the soldiers who are running for an exit first, the ones standing in the open last. Body-piercing rounds kill through walls and people, shockwave rounds make easy kills (cineas). The fifteenth kill pays [[challenge/rock-the-boat]].",
-          note: "cineas found this easier than the same challenge on Himmelstein. Where the soldiers run to is shown on a screenshot in the Polish guide, not in words. If the main targets keep you too busy and a soldier gets away, [[challenge/rock-the-boat]] can be done again at the end of Run 2, where no soldier has died before the crane.",
+      - { id: lift, do: "A soldier under the car lift", earns: [landlubber],
+          text: "A soldier walks round the garage. Shoot the ground under the raised car on the [[object/car-lift]] to bring him there, then shoot the control panel on its side.",
+          note: "cineas does it with [[target/jin-noo]] on his way to his office; the Polish guide says a soldier works too.",
           sources: [singapore-steam-cineas, singapore-steam-pl] }
+      - { id: multis, do: "Make up the five multi-kills", earns: [quintuple-trouble],
+          text: "Count what you have (cylinder, raft, perhaps a double electrocution) and make up the rest with standard rounds through two soldiers standing one behind the other. The fifth pays [[challenge/quintuple-trouble]] and the [[item/druzhina-34-ica]] for the main game.",
+          unverified: "No source names places where soldiers line up. Lure two together with shots into the ground; if too few soldiers are left, finish and repeat the run for this challenge (the others stay earned).",
+          sources: [singapore-peacock-challenges, singapore-wiki, sniper-wiki-mode] }
 
   - id: run-2
-    title: "Run 2: The crane"
-    scope: m20
-    status: { kills: "No main target until all three stand under the crane. Soldiers only if one threatens the plan.", seen: ok, bodies: "No body may be found before the three main targets meet: a search would break up the meeting.", cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica]] the mode issues.", exit: "None: the mission ends once the targets are dealt with.", alive: "[[target/re-thak]], [[target/lhom-kwai]] and [[target/jin-noo]] until the container drops; [[npc/ldongs]]" }
-    goal: "Bring all three main targets together under the [[object/cargo-crane]] and drop its container on them. On the way: the horn, the satellite dish and the crane moving. Afterwards, with the clock stopped: all nine rats."
+    title: "Run 2: Evacuation"
+    scope: all
+    status:
+      kills: "No soldier and no main target may die before the evacuation starts. After that, all eighteen."
+      seen: ok
+      bodies: ok
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/druzhina-34-ica]] the mode issues; the few wall-piercing and shockwave rounds freely."
+      exit: "None: the mission ends once the targets are dealt with."
+      alive:
+        - { who: "every soldier and main target", until: trigger }
+        - { who: "[[npc/ldongs]]" }
+    goal: "Start an evacuation before anyone dies, then kill [[target/jin-noo]] before he reaches the hostages, [[target/re-thak]] with the [[object/boom-gate]], [[target/lhom-kwai]] before his helicopter, and all fifteen soldiers before any gets away."
     rules:
-      - "Game data: [[challenge/deadweight]] needs all three main targets killed by the crane within a tenth of a second, so one drop must take all three."
+      - "Game data: [[challenge/abandon-ship]] fails if a main target dies before the evacuation; [[challenge/rock-the-boat]] fails if a soldier dies before combat starts or one escapes. A main target who escapes fails the mission."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "Start disguise: the mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Wall-piercing rounds (through walls) and shockwave rounds make the runners easier (cineas)."]
+    legs:
+      - { id: gate-timing, do: "Learn the boom gate's timing",
+          text: "Shoot the [[object/boom-gate]] once with nobody near it and watch how long it takes to swing. You need that timing on [[target/re-thak]] later.",
+          sources: [singapore-steam-cineas] }
+      - { id: trigger, do: "Start the evacuation without killing a target",
+          text: "Kill a dock worker in plain sight of soldiers (a civilian: minus 3,000 points, which does not matter here) and let them raise the alarm.",
+          note: "cineas only says to trigger the alarm before killing any guard or main target; the Polish guide gives this way for the same challenges on Himmelstein ('kill anyone, as long as the kill is seen'). The game data needs the evacuation event before any main target dies and the combat event before any soldier dies.",
+          unverified: "Shown for Himmelstein, not for this map. If a soldier or a main target dies first, [[challenge/rock-the-boat]] or [[challenge/abandon-ship]] is gone for this attempt: restart.",
+          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-peacock-challenges] }
+      - { id: blade, do: "Jin Noo first",
+          text: "The moment the evacuation starts, [[target/jin-noo]] heads for the hostages. Kill him on the way; a standard round goes through anyone in front of him.",
+          sources: [singapore-wiki, singapore-steam-cineas, singapore-steam-pl] }
+      - { id: gate, do: "Re Thak under the boom gate", earns: [dont-let-the-boom-gate-hit-you],
+          text: "[[target/re-thak]] runs to a car beyond the [[object/boom-gate]]. Shoot the gate as she passes under it, with the timing you learned.",
+          unverified: "If you miss, kill her before she reaches the car or the mission fails; [[challenge/dont-let-the-boom-gate-hit-you]] then needs this run again (only an evacuation makes her pass the gate).",
+          sources: [singapore-steam-cineas, singapore-steam-pl] }
+      - { id: chopper, do: "Lhom Kwai before the helicopter", earns: [abandon-ship],
+          text: "[[target/lhom-kwai]] runs back to his helicopter on the ship's helipad. Kill him before he gets there: with all three killed during the escape, [[challenge/abandon-ship]] pops.",
+          sources: [singapore-steam-cineas, singapore-wiki] }
+      - { id: soldiers, do: "All fifteen soldiers before they escape", earns: [rock-the-boat],
+          text: "Take the soldiers running for an exit first, the ones standing in the open last. The fifteenth kill pays [[challenge/rock-the-boat]].",
+          note: "cineas found this easier than the same challenge on Himmelstein. Where the soldiers run to is shown on a screenshot in the Polish guide, not in words.",
+          sources: [singapore-steam-cineas, singapore-steam-pl] }
+
+  - id: run-3
+    title: "Run 3: The crane"
+    scope: all
+    status:
+      kills: "No main target until all three stand under the crane. Soldiers only if one threatens the plan."
+      seen: ok
+      bodies: "No body may be found before the three main targets meet: a search would break up the meeting."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/druzhina-34-ica]] the mode issues."
+      exit: "None: the mission ends once the targets are dealt with."
+      alive:
+        - { who: "[[target/re-thak]], [[target/lhom-kwai]] and [[target/jin-noo]]", until: drop }
+        - { who: "[[npc/ldongs]]" }
+    goal: "Bring all three main targets together under the [[object/cargo-crane]] and drop its container on them; on the way the satellite dish, the horn and the crane moving; afterwards, with the clock stopped, all nine rats."
+    rules:
+      - "Game data: [[challenge/deadweight]] needs all three main targets killed by the crane, each within a tenth of a second of the previous, so one drop must take all three."
       - "Most of this run is waiting. Do nothing that sends soldiers searching."
     loadout:
       start: "Fixed sniper position (the mode has no other)"
-      suit: "The mode's own suit"
+      suit: "Start disguise: the mode's own suit"
       pistol: "None: the mode issues only the rifle"
       gear: []
       smuggle: null
       notes: ["Standard rounds only."]
     legs:
       - { id: crane-11, do: "Move the crane to bay 11", earns: [from-here-to-eternity],
-          text: "Shoot open the electrical box on the side of the blue [[object/cargo-crane]], then shoot its buttons to move it to the right until the light on the ground shows bay 11 (the numbers 1 to 11 are painted on the road). Moving it pays [[challenge/from-here-to-eternity]].",
+          text: "Shoot open the electrical box on the side of the blue [[object/cargo-crane]], then shoot its buttons to move it right until the light on the ground shows bay 11 (the numbers 1 to 11 are painted on the road). Moving it pays [[challenge/from-here-to-eternity]].",
           sources: [singapore-steam-cineas, singapore-steam-pl] }
       - { id: wait-escort, do: "Wait for the hostages to be locked away",
-          text: "Do nothing until [[target/lhom-kwai]] has put the hostages into a container on the ship. [[target/re-thak]] is in her office, the portable building with the [[object/satellite-dish]] on its roof, by then (Polish guide).", sources: [singapore-steam-cineas, singapore-steam-pl] }
+          text: "Do nothing until [[target/lhom-kwai]] has put the hostages into a container on the ship. [[target/re-thak]] is in her office by then, the portable building with the [[object/satellite-dish]] on its roof.",
+          sources: [singapore-steam-cineas, singapore-steam-pl] }
       - { id: dish, do: "Shoot the satellite dish", earns: [and-the-deep-blue-sea],
-          text: "Once the hostages are locked in, shoot the [[object/satellite-dish]]: it cuts [[target/re-thak]]'s phone call and sends her out. That is [[challenge/and-the-deep-blue-sea]]. A rat sits behind the dish; leave it for later.",
+          text: "Shoot the [[object/satellite-dish]]: it cuts [[target/re-thak]]'s phone call in her office and sends her out, which is [[challenge/and-the-deep-blue-sea]]. A rat sits behind the dish; leave it for later.",
           sources: [singapore-steam-pl, singapore-wiki-challenges, singapore-steam-rats] }
       - { id: horn, do: "Sound the horn as Lhom Kwai comes down", earns: [between-the-devil],
-          text: "When [[target/lhom-kwai]] is on the outer stairs of the ship (below the life rafts) on his way down, shoot the [[object/ship-horn]] on the funnel, about three times a few seconds apart. The horn brings the main targets to their meeting point under the crane at bay 11; [[target/jin-noo]] is called out of his office by it, which pays [[challenge/between-the-devil]].",
-          unverified: "Both guides use the horn here only to gather the targets. Whether [[target/jin-noo]] is in his office at that moment, as [[challenge/between-the-devil]] requires, is not said. If it does not pop, it goes into Run 3: sound the horn while he is in his office above the garage.",
+          text: "When [[target/lhom-kwai]] is on the outer stairs of the ship on his way down, shoot the [[object/ship-horn]] on the funnel about three times, a few seconds apart. The horn brings the main targets to their meeting point under the crane at bay 11 and calls [[target/jin-noo]] out of his office: [[challenge/between-the-devil]].",
+          unverified: "Both guides use the horn here only to gather the targets. Whether [[target/jin-noo]] is in his office at that moment, as the challenge requires, is not said. If it does not pop, Run 4 sounds the horn while he is in his office above the garage.",
           sources: [singapore-steam-cineas, singapore-steam-pl, singapore-wiki-challenges] }
       - { id: drop, do: "Drop the container at bay 11", earns: [deadweight],
-          text: "When all three stand at bay 11, shoot the drop button. They do not stand far right of the crane's reach, so check the light on bay 11, not the view. With the wrong timing they get bored and leave (cineas): if they walk off, sound the horn again.",
-          note: "A player in the cineas comments asks whether the crane also hides the bodies, which would pay [[challenge/dead-men-tell-no-tales]] as well. Nobody confirmed it; Run 5 plans for it anyway.",
+          text: "When all three stand at bay 11, shoot the drop button. Check the light on bay 11, not the view. With the wrong timing they get bored and leave (cineas): if they walk off, sound the horn again.",
           sources: [singapore-steam-cineas, singapore-steam-pl] }
-      - { id: rats, do: "All nine rats", earns: [rat-onine-tails],
-          text: "The clock has stopped. Shoot the nine rats: one on a pile of orange containers in front of your post; one on a pipe on the ship left of the stair landing; one in the far right corner of the walkway under the ship's control room; one on a water drum under the awnings left of the main port, near the white pick-up; one that runs up the bow rope into the hull and comes out of a second hole (shoot it where it stops); one under the shelf behind the right-hand window of the main building's office (a worker sometimes stands in front of it); one on the fence behind the satellite dish, visible now; two under the stairs at the bottom right corner of the main port, lower level.",
+      - { id: rats-1, do: "Rats, first five",
+          text: "The clock has stopped. On a pile of orange containers in front of your post; on a pipe on the ship left of the stair landing; in the far right corner of the walkway under the ship's control room; on a water drum under the awnings left of the main port, near the white pick-up; one that runs up the bow rope into the hull (shoot it where it stops).",
+          towards: [rat-onine-tails],
           sources: [singapore-steam-rats, singapore-hitmaps] }
-      - { id: finish, do: "Finish the soldiers any way",
-          text: "No condition is left in this run. Kill the fifteen [[target/heavenly-guard]] any way you like. If [[challenge/rock-the-boat]] did not pop in Run 1, use them for it now: no soldier has died yet in this run, so kill a dock worker in plain sight of soldiers to start combat (Run 1's way), then shoot the ones running for an exit first.",
-          note: "Whether combat still starts this way after the main targets are dead is not in any source; if it does not, Run 1 is repeated for it.",
-          sources: [singapore-peacock-contract, singapore-peacock-challenges, singapore-steam-pl] }
-
-  - id: run-3
-    title: "Run 3: Re Thak's escort, the crane's 47 and the collectibles"
-    scope: m20
-    status: { kills: "[[target/lhom-kwai]] early; [[target/re-thak]] only after she has escorted the hostages. Anyone else any time.", seen: ok, bodies: ok, cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica]] the mode issues.", exit: "None: the mission ends once the targets are dealt with.", alive: "[[target/re-thak]] until the hostages are in the container; [[npc/ldongs]]" }
-    goal: "Kill [[target/lhom-kwai]] before he escorts the hostages so that [[target/re-thak]] does it, drop the crane on bay 4 and then bay 7, and shoot everything that does not involve people."
-    rules:
-      - "No rating to keep and nothing here needs the main targets except [[challenge/in-the-spiders-web]]. The collectibles can be shot in any order, before or after."
-    loadout:
-      start: "Fixed sniper position (the mode has no other)"
-      suit: "The mode's own suit"
-      pistol: "None: the mode issues only the rifle"
-      gear: []
-      smuggle: null
-      notes: ["Standard rounds. Keep the wall-piercing rounds for a container lock or a target you cannot see."]
-    legs:
-      - { id: kwai, do: "Kill Lhom Kwai before the escort",
-          text: "Kill [[target/lhom-kwai]] before he starts to escort the hostages to the ship (wiki, cineas). The Polish guide says it can wait until he comes down from the ship, on the stairs where he pauses briefly; the earlier moment is the safer reading.",
-          sources: [singapore-wiki-challenges, singapore-steam-cineas, singapore-steam-pl] }
-      - { id: codename, do: "Crane on bay 4, then bay 7", earns: [codename-crane],
-          text: "Shoot open the box on the [[object/cargo-crane]], move it until the light shows bay 4, drop the container, then move to bay 7 and drop again. Bay 4 then 7 spells 47 (wiki).",
-          unverified: "Neither guide says whether the container rises again by itself after a drop or must be lifted with a button. If the second drop is not offered, the challenge is lost for this run; repeat it in Run 4.",
-          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-wiki-challenges] }
-      - { id: escort, do: "Let Re Thak escort the hostages", earns: [in-the-spiders-web],
-          text: "With [[target/lhom-kwai]] dead, [[target/re-thak]] takes over and leads the hostages to the container on the ship. The feat pops when they arrive. Shoot nothing near them meanwhile.", sources: [singapore-steam-cineas, singapore-wiki-challenges] }
-      - { id: collect, do: "The collectibles",
-          earns: [seagulls-sing-your-hearts-away, quack-on-the-trigger, electric-feel, ghost-ship, no-more-happy-hour, self-contained-research, on-the-waterfront],
-          text: "Five flying seagulls over the port. The ten rubber ducks (cineas and the Polish guide only point to a picture; the HITMAPS map has all ten). Six of the extension-cord connectors on the ground ([[object/puddle-sockets]]). All seven lights on the side and top of the cargo ship. The [[object/beer-bottle]] next to the car lift in the garage. Five container locks: one of them is the container behind the garage, below the next blue crate, that holds [[npc/carlton-smith]]; freeing him pays [[challenge/on-the-waterfront]].",
-          note: "Shooting a live connector in a puddle electrocutes whoever stands in it; here that does no harm.",
-          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-hitmaps, singapore-wiki] }
-      - { id: finish, do: "Finish the targets any way",
-          text: "Kill [[target/re-thak]], [[target/jin-noo]] and the soldiers any way you like. If [[challenge/between-the-devil]] did not pop in Run 2, first wait until [[target/jin-noo]] is in his office above the garage and shoot the [[object/ship-horn]].",
-          sources: [singapore-wiki-challenges, singapore-steam-pl] }
+      - { id: rats-2, do: "Rats, last four", earns: [rat-onine-tails],
+          text: "Under the shelf behind the right-hand window of the main building's office; on the fence behind the satellite dish; two under the stairs at the bottom right corner of the main port, lower level. The ninth pays [[challenge/rat-onine-tails]]. Then kill the soldiers any way.",
+          sources: [singapore-steam-rats, singapore-hitmaps] }
 
   - id: run-4
-    title: "Run 4: Accidents, the life raft and multi-kills"
-    scope: m20
-    status: { kills: "Any, but [[target/lhom-kwai]] and [[target/re-thak]] only by the life raft.", seen: ok, bodies: ok, cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica]] the mode issues.", exit: "None: the mission ends once the targets are dealt with.", alive: "[[target/lhom-kwai]] and [[target/re-thak]] until they stand under the life raft; [[npc/ldongs]]" }
-    goal: "The cannon, three electrocutions, one explosion of three, the car lift, the life raft on two main targets, and five multi-kills along the way."
+    title: "Run 4: Re Thak's escort, the crane's 47 and the collectibles"
+    scope: all
+    status:
+      kills: "[[target/lhom-kwai]] early; [[target/re-thak]] only after she has escorted the hostages. Anyone else any time after that."
+      seen: "No alarm until [[target/re-thak]] has locked the hostages in."
+      bodies: "No body may be found until [[target/re-thak]] has locked the hostages in: a search sends her running and [[target/jin-noo]] to the hostages."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/druzhina-34-ica]] the mode issues."
+      exit: "None: the mission ends once the targets are dealt with."
+      alive:
+        - { who: "[[target/re-thak]]", until: escort }
+        - { who: "[[npc/ldongs]]" }
+    goal: "Kill [[target/lhom-kwai]] unseen before he escorts the hostages so that [[target/re-thak]] does it, drop the crane on bay 4 and then bay 7, and shoot everything that does not involve people."
     rules:
-      - "Game data: [[challenge/quintuple-trouble]] counts every time two or more targets die together (a shared explosion, a shared accident, one body-piercing round through two); five in this run."
-      - "No rating to keep."
+      - "No rating to keep, but no alarm before the escort: an evacuation sends [[target/re-thak]] to her car instead ([[challenge/in-the-spiders-web]] lost) and [[target/jin-noo]] to the hostages (mission failed). After the escort the collectibles can be shot in any order."
     loadout:
       start: "Fixed sniper position (the mode has no other)"
-      suit: "The mode's own suit"
+      suit: "Start disguise: the mode's own suit"
       pistol: "None: the mode issues only the rifle"
       gear: []
       smuggle: null
-      notes: ["The body-piercing rounds are for multi-kills through two soldiers in a line."]
+      notes: ["Standard rounds."]
     legs:
-      - { id: cannon, do: "The cannon, in the first seconds", earns: [kissing-the-gunners-daughter],
-          text: "Shoot the lock of the [[object/cannon]] container on the lowest part of the map. A soldier walks over to look; wait until he has turned back and is about to move off, then shoot the cannon. Timed right, the blast throws his body into the hole (cineas) or into the water (Polish guide) and he counts as hidden. The cannon fires only once per run.",
-          sources: [singapore-steam-cineas, singapore-steam-pl] }
-      - { id: cylinder, do: "Jin Noo and his two guards at the gas cylinder", earns: [burning-on-the-dock-of-the-bay],
-          text: "At the start [[target/jin-noo]] walks past a [[object/gas-cylinder]] with two soldiers. Shoot the ground next to the cylinder so they stop, then shoot the cylinder: three targets in one explosion (Polish guide). That is also the first multi-kill.",
-          unverified: "The Polish guide shows the cylinder only on a screenshot. If you cannot find it in time, cineas's way works with soldiers only: the [[object/explosives-container]] beside the hostages' starting containers, opened and shot when three soldiers stand by it. Keep the hostages out of the blast.",
-          sources: [singapore-steam-pl, singapore-steam-cineas] }
-      - { id: power, do: "Three electrocutions", earns: [unlimited-power],
-          text: "cineas's minute: right at the start shoot the water barrel on the left near the water to make a puddle. When the soldier near the building where [[target/re-thak]] later phones walks by, shoot the connector at the crossroads between the hostages, that building and the ship. Then, on the left, use the barrel puddle and a connector already lying in a pond as soldiers pass ([[object/puddle-sockets]]). A shot into the ground moves them if they are not yet suspicious. Two in one puddle at once is another multi-kill.",
-          sources: [singapore-steam-cineas, singapore-steam-pl] }
-      - { id: lift, do: "A soldier under the car lift", earns: [landlubber],
-          text: "A soldier walks round the garage. Shoot the ground under the raised car on the [[object/car-lift]] to bring him there, then shoot the control panel on its side.", sources: [singapore-steam-cineas, singapore-steam-pl] }
-      - { id: raft, do: "Lhom Kwai and Re Thak under the life raft", earns: [death-raft],
-          text: "Before [[target/lhom-kwai]] takes the hostages onto the ship he meets [[target/re-thak]] in front of the stairs to the ship. Shoot the [[object/life-raft]] hanging above them. Two main targets at once is also a multi-kill.",
-          note: "Before this run, cap the frame rate at 120 or less: in the game's settings, Graphics, turn V-Sync on and set the V-Sync interval to 2. A Steam guide written for exactly this bug (3629475639, Dec 2025) says only one target dies when the game runs above about 180 frames per second; a 2024 comment under cineas's guide reports 'only one dies no matter what'. Game data: the second main target must die by a life raft within 0.2 seconds of the first.",
-          unverified: "The frame-rate fix is one guide's statement (its two comments say only that the bug is still there in 2026). The Polish guide notes the earlier meeting of [[target/lhom-kwai]] with [[target/jin-noo]] is too far from the raft. If only one dies, kill the other and repeat this step in a later attempt of this run.",
-          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-steam-raftfix, singapore-peacock-challenges] }
-      - { id: multis, do: "Make up the five multi-kills", earns: [quintuple-trouble],
-          text: "Count what you have (cylinder, raft, perhaps a double electrocution) and make up the rest with body-piercing rounds through two soldiers standing one behind the other.",
-          unverified: "The game data counts any shot or accident that kills two or more targets together; the wiki adds that piercing counts. No source names places where soldiers line up, and the number of body-piercing rounds at rifle level 1 is not given; if they run out, the challenge waits for another attempt.",
-          sources: [singapore-peacock-challenges, singapore-wiki] }
+      - { id: kwai, do: "Kill Lhom Kwai unseen before the escort",
+          text: "Kill [[target/lhom-kwai]] before he starts to escort the hostages to the ship, at a moment when nobody is near enough to see him fall or find the body.",
+          note: "The wiki and cineas say before the escort; the Polish guide says it can wait until he comes down from the ship and pauses on the stairs. The earlier moment is the safer reading. cineas: shooting him as he climbs onto the boat or leaves it drops him out of sight.",
+          unverified: "No source names a spot where nobody sees him. If his body is found and the evacuation starts, kill [[target/jin-noo]] at once and restart for [[challenge/in-the-spiders-web]].",
+          sources: [singapore-wiki-challenges, singapore-steam-cineas, singapore-steam-pl] }
+      - { id: codename, do: "Crane on bay 4, then bay 7", earns: [codename-crane],
+          text: "Shoot open the box on the [[object/cargo-crane]], move it until the light shows bay 4, drop the container, then move to bay 7 and drop again: 4 then 7 spells 47.",
+          unverified: "Neither guide says whether the container rises again by itself after a drop or must be lifted with a button. If the second drop is not offered, play this run again for it.",
+          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-wiki-challenges] }
+      - { id: escort, do: "Let Re Thak escort the hostages", earns: [in-the-spiders-web],
+          text: "With [[target/lhom-kwai]] dead, [[target/re-thak]] takes over and leads the hostages to the container on the ship. The feat pops when they arrive. Shoot nothing near them meanwhile.",
+          sources: [singapore-steam-cineas, singapore-wiki-challenges] }
+      - { id: sky-ship, do: "Seagulls, ship lights, beer", earns: [seagulls-sing-your-hearts-away, ghost-ship, no-more-happy-hour],
+          text: "Hit five flying seagulls over the port. Shoot out all seven lights on the ship's tower and by the life rafts on its side. Shoot the [[object/beer-bottle]] next to the car lift in the garage.",
+          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-wiki] }
+      - { id: cords-ducks, do: "Six connectors, ten ducks", earns: [electric-feel, quack-on-the-trigger],
+          text: "Shoot six of the extension-cord connectors on the ground ([[object/puddle-sockets]]). Then find and shoot the ten rubber ducks: no source lists them in words, so open the HITMAPS map of this mission (link in the play view) and work through its duck markers.",
+          note: "cineas and the Polish guide only point to a picture for the ducks; the wiki page gives no places either. A live connector in a puddle electrocutes whoever stands in it; here that does no harm.",
+          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-hitmaps] }
+      - { id: containers, do: "Five container locks, Carlton Smith", earns: [on-the-waterfront, self-contained-research],
+          text: "Shoot the locks of five containers. One is the container behind the garage, below the next blue crate: it holds [[npc/carlton-smith]], and freeing him pays [[challenge/on-the-waterfront]]. The fifth lock pays [[challenge/self-contained-research]].",
+          sources: [singapore-steam-cineas, singapore-wiki] }
+      - { id: finish, do: "Finish the targets any way",
+          text: "Kill [[target/re-thak]], [[target/jin-noo]] and the soldiers any way you like. If [[challenge/between-the-devil]] did not pop in Run 3, first wait until [[target/jin-noo]] is in his office above the garage and shoot the [[object/ship-horn]].",
+          sources: [singapore-wiki-challenges, singapore-steam-pl] }
 
   - id: run-5
-    title: "Run 5: Silent Assassin and the million"
-    scope: m20
-    status: { kills: "Targets only, every one with a headshot, never a dock worker.", seen: "You cannot be spotted at your post. What counts is that no alarm, combat or evacuation starts.", bodies: "Every target's body must be hidden: in water, a trash pile, a container, the garage or a closed loading door. Nobody may see one.", cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/druzhina-34-ica]] the mode issues: standard rounds for kills, shockwave rounds only to push a dead body.", exit: "None: the mission ends once the targets are dealt with.", alive: "[[npc/ldongs]]; every dock worker" }
-    goal: "All eighteen targets with headshots, every body hidden, five of them in the water, the three main targets before the hostages are moved, no alarm: the Silent Assassin rating (Hawkeye) and a score above 1,000,000 (Seven Figures). Pure Poetry pops with the last open challenge."
+    title: "Run 5: Final sweep: Silent Assassin and the million"
+    scope: all
+    status:
+      kills: "Targets only, every one with a headshot, never a dock worker."
+      seen: "You cannot be spotted at your post. What counts is that no alarm, combat or evacuation starts."
+      bodies: "Every target's body must be hidden: in water, a trash pile, a container, the garage or a closed loading door. Nobody may see one."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/druzhina-34-ica]]: standard rounds for kills, shockwave rounds only to push a dead body."
+      exit: "None: the mission ends once the targets are dealt with."
+      alive: [{ who: "[[npc/ldongs]] and every dock worker" }]
+    goal: "All eighteen targets with headshots, every body hidden, five in the water, no alarm: the Silent Assassin rating (achievement Hawkeye) and a score above 1,000,000 (Seven Figures). Pure Poetry pops with the last open challenge."
     rules:
-      - "What breaks Silent Assassin (game data): combat, an evacuation or anyone escaping, the main hostage dying, a crowd fleeing, a body of someone you shot seen by a non-target, and any kill of a non-target. cineas found that a target noticing a body also voided it, so treat every found body as fatal."
-      - "Score (game data): every headshot is worth 1,500 plus 500 more than the one before, every hidden target body 2,000 plus 1,000 more than the one before, and Silent Assassin adds 50,000; a time bonus of up to 50,000 falls from the first kill to zero at fifteen minutes. That subtotal is multiplied by your challenge multiplier and doubled for Silent Assassin. Eighteen hidden headshots make 292,500 (more with kill streaks); with the Silent Assassin 50,000, the multiplier the four runs before leave (2.57: 3.0 less the 0.43 this run's five challenges add) and the doubling that is about 1,760,000 without any time bonus. Thirteen hidden headshots would already pass 1,000,000 at 2.57 (twelve make about 980,000 without a time bonus); at multiplier 1.0 the same perfect run would make only about 685,000, so the earlier runs are what makes the million safe."
-      - "cineas reports a bug where the Silent Assassin achievement did not pop with [[target/re-thak]] as the last kill; he ended with a soldier and it worked. End with a soldier."
+      - "What breaks Silent Assassin (game data): combat, an evacuation, the main hostage dying, a crowd fleeing, a body of someone you shot seen by a non-target, and any kill of a non-target. cineas found that a target noticing a body also voided it, so treat every found body as fatal."
+      - "The million needs the Silent Assassin rating (it doubles the score) and every body hidden (the hidden-body bonus grows with each one): without them the total stays near or below 1,000,000. Game data: headshots 1,500 plus 500 per earlier one, hidden target bodies 2,000 plus 1,000 per earlier one, Silent Assassin +50,000, a time bonus from 50,000 at the first kill down to 0 at fifteen minutes; that sum times the multiplier, times 2 for Silent Assassin."
+      - "Estimate: eighteen hidden headshots make 292,500; with Silent Assassin and no time bonus that is about 1,810,000 at the multiplier of 2.64 the four runs before leave, or about 2,055,000 if this run's own four challenges already count (they do in Peacock's model, 3.0). Without Silent Assassin it would be at most about 1,030,000 even at 3.0."
+      - "cineas reports that the Silent Assassin achievement did not pop with [[target/re-thak]] as the last kill; ending with a soldier worked. End with a soldier."
     loadout:
       start: "Fixed sniper position (the mode has no other)"
-      suit: "The mode's own suit"
+      suit: "Start disguise: the mode's own suit"
       pistol: "None: the mode issues only the rifle"
       gear: []
       smuggle: null
-      notes: ["Standard rounds for every kill: a body-piercing or shockwave kill may not count as a headshot. Shockwave rounds are for pushing a body that did not land out of sight (a 2024 comment under cineas's guide)."]
+      notes: ["Standard rounds for every kill: whether a shockwave round to the head counts as a headshot is not known. Shockwave rounds push a body that did not land out of sight (a 2024 comment under cineas's guide)."]
     legs:
-      - { id: blade, do: "Jin Noo into his container", earns: [],
-          text: "[[target/jin-noo]] starts next to a container. When he begins to walk, shoot the container's lock; he goes to look, his two guards stay behind the container without a view. Headshot him so that he falls into it: he is hidden at once and they never find him (a 2023 comment under cineas's guide).",
-          unverified: "One player's comment. If he does not fall inside, push the body in with a shockwave round before his guards come round.",
+      - { id: blade, do: "Jin Noo into his container",
+          towards: [skullcracker, dead-men-tell-no-tales],
+          text: "[[target/jin-noo]] starts next to a container. When he begins to walk, shoot the container's lock; he goes to look while his two guards stay behind it without a view. Headshot him so that he falls into it: hidden at once.",
+          unverified: "One player's comment (2023, under cineas's guide). If he does not fall inside, push the body in with a shockwave round before his guards come round.",
           sources: [singapore-steam-cineas] }
-      - { id: kwai, do: "Lhom Kwai into the water",
-          text: "Headshot [[target/lhom-kwai]] at a spot where the body drops into the water or into a hiding place, and do it before he starts to move the hostages (about four minutes in), so that [[challenge/clean-bill-of-health]] stays possible.",
-          unverified: "cineas names only 'when he climbs on the boat or leaves it' as an easy hiding place for his body; that is during or after the escort, when the hostages have already been moved. No source gives a hiding spot for him before the escort. If you find none, hide him at the boat anyway for [[challenge/dead-men-tell-no-tales]] and [[challenge/davy-jones-locker]], and earn [[challenge/clean-bill-of-health]] in a short separate attempt: cineas says to 'kill the three targets right from the start'.",
+      - { id: kwai, do: "Lhom Kwai at the boat",
+          towards: [skullcracker, dead-men-tell-no-tales, davy-jones-locker],
+          text: "Headshot [[target/lhom-kwai]] when he climbs onto the boat or leaves it, where the body drops out of sight or into the water, with nobody close.",
+          note: "cineas names this as an easy hiding place for him; the time of the escort no longer matters here, since [[challenge/clean-bill-of-health]] was earned in Run 1. If it did not pop there, kill all three main targets before the hostages are moved (about four minutes in) in this run instead.",
           sources: [singapore-steam-cineas, singapore-steam-pl] }
-      - { id: thak, do: "Re Thak at a hiding place", earns: [dead-men-tell-no-tales, clean-bill-of-health],
-          text: "[[target/re-thak]] passes many hiding places, containers and trash piles. Lure her in front of one with a shot into the ground, draw the soldiers near her away the same way, then headshot her. Three main targets hidden pays [[challenge/dead-men-tell-no-tales]]; all three dead before the hostages are moved (about four minutes in, Polish guide) pays [[challenge/clean-bill-of-health]] when the mission ends.",
-          note: "The clock stops now. From here on time only costs time bonus.",
-          sources: [singapore-steam-cineas, singapore-steam-pl] }
+      - { id: thak, do: "Re Thak at a hiding place", earns: [dead-men-tell-no-tales],
+          towards: [skullcracker],
+          text: "[[target/re-thak]] passes containers and trash piles. Lure her in front of one with a shot into the ground, draw the soldiers near her away the same way, then headshot her. Three main targets hidden pays [[challenge/dead-men-tell-no-tales]]. The clock stops.",
+          sources: [singapore-steam-cineas, singapore-steam-pl, singapore-peacock-challenges] }
       - { id: guards, do: "Fourteen soldiers, headshot and hidden", earns: [davy-jones-locker],
-          text: "One at a time, each where the body disappears: in the water from the docks or the boat (five there pays [[challenge/davy-jones-locker]]), in trash piles, in containers, in the garage containers (the soldier on the roof drops through the skylight), or at the truck loading doors, whose button opens them briefly (shoot it again if the body is not through in time). Make sure no one stands close or looks at the one you shoot. Kill fourteen of the fifteen soldiers this way; the last one comes in the next step.",
-          note: "Save one soldier for the very end (the next step).",
+          towards: [skullcracker, skeleton-crew],
+          text: "One at a time, each where the body disappears: into the water from the docks or the boat, trash piles, containers, the garage (the roof soldier drops through the skylight), or the truck loading doors, whose button opens them briefly. Nobody may stand close or look. The fifth in water pays [[challenge/davy-jones-locker]]. Leave one soldier.",
           sources: [singapore-steam-cineas, singapore-steam-pl] }
       - { id: finish, do: "Last soldier, results screen", earns: [skeleton-crew, skullcracker],
-          text: "Kill the last soldier, hidden like the rest: the fifteenth hidden soldier pays [[challenge/skeleton-crew]] and the eighteenth headshot pays [[challenge/skullcracker]]. On the results screen look for the Silent Assassin rating (achievement Hawkeye) and a total above 1,000,000 (Seven Figures). Pure Poetry pops when the last of the 28 challenges completes.",
-          unverified: "The score estimate is computed from the game's scoring rules as Peacock implements them, not from a player's result; cineas and the Polish guide both say a Silent Assassin run with a high multiplier makes the million easily. If the total falls short, this run can be repeated: the multiplier is then higher still. Whether a challenge earned during the run already counts in that run's multiplier is not settled for the official servers (in Peacock's copy of the scoring it does: the multiplier is read from the inventory at the results screen, and a challenge adds its multiplier item the moment it completes); the estimate does not rely on it. A Hitman Forum player reports about 2,400,000 as his Silent Assassin ceiling on Siberia with every challenge done, the same order of magnitude.",
-          sources: [singapore-peacock-scoring, singapore-steam-cineas, singapore-steam-pl, singapore-peacock-sa, siberia-forum-score] }
+          text: "Kill the last soldier, hidden like the rest: the fifteenth hidden soldier pays [[challenge/skeleton-crew]] and the eighteenth headshot [[challenge/skullcracker]]. On the results screen look for the Silent Assassin rating (Hawkeye) and a total above 1,000,000 (Seven Figures).",
+          unverified: "The score is computed from the game's scoring rules as Peacock implements them, not from a player's result; cineas and the Polish guide both say a Silent Assassin run with a high multiplier makes the million easily. If it falls short, or the rating was lost, replay this run: all 28 challenges then count (multiplier 3.0).",
+          sources: [singapore-peacock-scoring, singapore-steam-cineas, singapore-steam-pl, singapore-peacock-sa] }

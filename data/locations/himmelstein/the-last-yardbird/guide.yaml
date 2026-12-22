@@ -1,60 +1,383 @@
-# The Last Yardbird (Sniper Assassin, Himmelstein). Built 2026-12-19 from the game data kept by the Peacock project (contract,
-# challenge and global challenge files, scoring code), the Hitman wiki, Shacknews (Kevin Tucker, 2018) and the Polish Steam guide
-# 2506106167 (spotles). Nobody has played this plan for the guide.
-# Facts from the game data that shape it:
-# - The contract has "EnableSaving": false. No save, no load, no quick save anywhere.
-# - The Silent Assassin rating of this mode is the global challenge 029c4971 (GlobalChallenges.json, contract type "sniper"). It
-#   fails on: the ambient turning to combat, combat starting, targets escaping (an evacuation), a crowd evacuation, a murdered body
-#   seen by someone who is not a target, and any kill of a non-target. Missed shots cost nothing (penalty 0) and do not fail it.
-#   A body seen by a bodyguard is not on that list, but the Hantu Port Steam guide (cineas) reports that a target noticing a body
-#   voided the rating there, so the plan treats every found body as a risk.
-# - The three main-target kills are the primary objectives. The bodyguards' objective (also marked primary) completes when each
-#   bodyguard is dead or has escaped, or on the game's "all targets down" event; the 15-minute timer stops once the main targets are
-#   dead (MainTargetsDead). How the mission then ends with bodyguards alive is not in the data or the sources (see the last step).
-# - Validated 2026-12-19 against the game data and the sources named in sources.yaml; no source gives a spot-by-spot Silent
-#   Assassin route for this map, so the quiet-shot step keeps its marker.
-# His profile (2026-12-18): rifle level 3 (230,032 points earned here in earlier plays), Sleeping with the Fishes done, the locked
-# Steam achievement is Silent Sniper. The other 27 challenges are listed in challenges.yaml but not planned: no achievement of his
-# needs them (Perfectionist-style "all challenges" exists only for the other two sniper maps in his list).
+# The Last Yardbird (Sniper Assassin, Himmelstein). Rewritten on 2026-12-22 as a from-zero walkthrough: a player who has
+# finished the whole story and has never played this mission (rifle level 1, no challenge done, score multiplier 1.0).
+# Nobody has played this plan for the guide. Validated on 2026-12-22 (run order: the maze statue and the feats moved to the
+# last run, the final sweep; ammunition, rifle level, timer and rating wording corrected against the game data).
+# Sources: the game data kept by the Peacock project (contract THELASTYARDBIRD.json, _AUSTRIA_CHALLENGES.json,
+# _AUSTRIA_MASTERY.json, static/GlobalChallenges.json, static/SniperUnlockables.json, components/scoreHandler.ts and utils.ts),
+# the Hitman wiki (mission page, the mode page and the 28 challenge pages), Shacknews (2018), gamepressure (mission page), two
+# gameplay.tips guides (challenges, feats) and the Polish Steam guide 2506106167 (spotles), whose text an earlier session saved.
+# Facts from the game data that shape the plan:
+# - "EnableSaving": false. No save, no load, no quick save: every run is one block, and a failed attempt is a restart.
+# - Every challenge is scoped to one playthrough and pops on the spot; it stays earned if the run then fails.
+# - No loadout: the contract fixes 47's rifle (FIREARMS_SC_HERO_SNIPER_HM). The rules on loadouts, starts, outfits, exits,
+#   briefcases, cameras and fixed or quick saves of common.md cannot apply here; the classics (Silent Assassin, Suit Only, Sniper
+#   Assassin and their tier counters) are not counted in this mode: GLOBAL/_CLASSICS_CHALLENGES lists no sniper contract, so
+#   golden rule 1 (two classics runs) cannot apply. The mode's own Silent Assassin rating (GlobalChallenges 029c4971, contract
+#   type sniper) fails on combat, an evacuation (targets escaping), a crowd evacuation, a murdered body seen by someone who is not
+#   a target, and any kill of a non-target (by anyone); missed shots cost nothing.
+# - Mastery: the 20 levels belong to the rifle and come from the mission score (SNIPER_LEVEL_INFO: 50,000 for level 2, 150,000,
+#   500,000, 1,000,000 for level 5, 1,700,000 for level 6 ... 70,000,000 for level 20). Challenges give no XP; each adds to the
+#   mission's score multiplier for good (1.0 to 3.0). In Peacock a challenge finished in a run already counts for that run's
+#   multiplier (the drop enters the inventory when it completes; the multiplier is read at mission end). No run needs a level.
+# - Score (scoreHandler.ts and the contract): headshot 1,500 plus 500 per earlier headshot, hidden target body 2,000 plus 1,000
+#   per earlier one, accidents, explosions and streaks extra, civilian -3,000; time bonus 50,000 at the first kill falling to
+#   40,000 at 4 minutes, 35,000 at 8 and 0 at 15, counted from the first kill to the end of the mission (the last target down,
+#   not the moment the clock stops); Silent Assassin +50,000; then x challenge multiplier and x2 for Silent Assassin. Run 1: about
+#   (292,500 + 50,000 + time bonus) x 1.35 x 2 = 900,000 to 1,000,000 points, rifle level 4 (level 5 only from 1,000,000); the
+#   other runs roughly 150,000 to 300,000 each: about level 6 after Run 7. Nothing here needs more.
+# - Timer: 15 minutes from the intro; it stops when the three main targets are dead (MainTargetsDead). After 15 minutes the
+#   mission does not fail by itself: it waits for the targets to escape, and a main target escaping fails it.
+# Run fates (the main targets die once per playthrough): quiet hidden headshots (Run 1), all 18 inside 108 seconds (Run 2),
+# chandelier during the waltz (Run 3), cannon (Run 4), loudspeaker (Run 5), evacuation (Run 6), maze statue with every feat as the
+# final sweep (Run 7).
 intro: >-
-  A Sniper Assassin mission: you lie at one fixed spot above the mansion with one rifle and fifteen minutes to kill three main targets, with fifteen [[target/bodyguards|bodyguards]] as extra targets. Of what is still open here, only the Steam achievement Silent Sniper, "complete The Last Yardbird as Silent Assassin", is on your list, so this unit is one short run; the 27 open challenges are listed on the challenge page but planned in no run on purpose, because no locked achievement of yours needs them. Sniper Assassin has no location mastery: the mode's levels belong to the rifle, 20 levels earned with the mission score on the game's own uneven table (70,000,000 points for level 20; yours is level 3 with 230,032). Challenges here give no XP, and no achievement needs a rifle level, so this unit has no XP goal. Sniper missions cannot be saved: the game data turns saving off, so a mistake means restarting from the planning screen, which costs only a few minutes here. The mode lost its co-op part with HITMAN 3 (the wiki marks the two co-op characters as HITMAN 2 only); single player is all there is. There is no floor plan in this unit: HITMAPS draws these maps in a format the importer cannot read, so no step has a marker. Open the HITMAPS map (link on the map page) to see the hiding spots.
+  A Sniper Assassin mission: you lie at one fixed spot above the mansion of [[target/guillaume-maison|Maison]] with one rifle and fifteen minutes to kill
+  [[target/dorian-lang]], [[target/doris-lee]] and [[target/guillaume-maison]], with fifteen [[target/bodyguards|bodyguards]]
+  as extra targets. It is HITMAN 2 standard content, part of World of Assassination (game data: the location's own entitlement
+  LOCATION_AUSTRIA, like Hawke's Bay and Miami; the wiki lists Silent Sniper under HITMAN 2 Standard): whoever plays Hawke's Bay
+  to the Isle of Sgail has it, in the Sniper Assassin menu. 28 challenges in seven runs, one for each way the three main targets
+  can die: Run 1 is Silent Assassin with every target hidden by a headshot (the Steam achievement Silent Sniper), Run 2
+  [[challenge/faster-than-rocco]] for [[unlock/the-sniper-challenge-suit]], then the chandelier during the waltz, the cannon,
+  the loudspeaker, the evacuation, and last the final sweep: the maze statue and every feat while the clock stands still. There
+  is no location mastery: the mode's levels belong to the [[item/sieger-300-ghost]] and come from your score; level 1 already has
+  every ammunition type and no run needs more. Challenges give no XP; each one raises this mission's score multiplier for good,
+  and by the game's own scoring as the Peacock server implements it, a challenge finished in a run already counts for that run's
+  score. The game turns saving off here: a failed attempt is a restart. Single player only: HITMAN 3 dropped the mode's co-op, so
+  no challenge needs a partner. No floor plan: HITMAPS draws this map as tiles the importer cannot read, so no step has a marker.
 rules:
-  - "No saving in this mode. If the rating breaks, quit and start again."
-  - "What breaks Silent Assassin here (game data): combat, an evacuation or anyone escaping, a crowd panicking and fleeing, a body of someone you shot seen by a guest or staff member, and killing anyone who is not a target. Missed shots do not matter. The written guides add that a bodyguard who finds a body can cost the rating too, so keep every body out of sight."
-  - "Shots that land near people make them walk over to look. That is how you move a target to a better spot, and it is also how you draw a witness to a body. Shoot the ground only where nobody can then see a body."
+  - "No saving in this mode. A challenge pops the moment it is done and stays earned even if the run then fails."
+  - "Ammunition (wiki): the standard round is Body-Piercing, unlimited; it goes through one person into the one behind. Wall-Piercing rounds (through walls and bodies) and Shockwave rounds (a blast that pushes) are few. Switch with X on the default keys (Polish guide)."
+  - "A shot that lands near people makes the nearest ones walk over to look. That is how you move a target to a spot where the body drops out of sight (bushes, water, over a ledge), and also how you draw a witness to a body (gamepressure, Shacknews)."
+  - "Someone who sees a kill or a body gets a yellow marker; if it turns white he raises the alarm and the evacuation starts (gamepressure). For Silent Assassin (game data) what counts is a body seen by anyone who is not a target, combat, an evacuation, or a kill of anyone who is not a target; a guest who saw something cannot be silenced, since that kill fails the rating too."
+  - "The clock stops when the three main targets are dead; the remaining [[target/bodyguards|bodyguards]] can then be taken at leisure (gamepressure, Polish guide). The mission ends with the last target."
+  - "Shots at objects (walls, lamps, ducks, vases) raise no alarm by themselves (gamepressure)."
+blocks: true
 runs:
   - id: run-1
-    title: "Run 1: Silent Sniper"
-    scope: m20
-    status: { kills: "Targets only: the three main targets, and [[target/bodyguards|bodyguards]] only if a body could be found otherwise. Never a guest, the wedding party or staff.", seen: "You cannot be spotted at your post. What counts is that no alarm, no combat and no evacuation starts.", bodies: "No body of someone you shot may be seen by a guest or staff member; keep them out of sight of the [[target/bodyguards|bodyguards]] too.", cameras: "There are no cameras in this mode.", clothes: "The suit the mode gives you.", weapon: "The [[item/sieger-300-ghost]] the mode issues.", exit: "None: the mission ends by itself; never quit it from the menu, or the rating is lost (see the last step).", alive: "every guest and staff member" }
-    goal: "Kill [[target/dorian-lang]], [[target/doris-lee]] and [[target/guillaume-maison]] with no alarm and no body seen, for the Silent Assassin rating and the achievement Silent Sniper."
+    title: "Run 1: Silent Assassin, every target hidden by a headshot"
+    scope: all
+    status:
+      kills: "Only the eighteen targets, each with a headshot. Never a guest, the wedding party or staff."
+      seen: "You cannot be spotted at your post. What counts is that no alarm, no combat and no evacuation starts."
+      bodies: "Every body must drop out of sight: into water, bushes or over a ledge. No one but a target may see one."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/sieger-300-ghost]]: standard rounds for every kill; shockwave rounds only to push a dead body."
+      exit: "None: the mission ends when the last target is dead."
+      alive: [{ who: "every guest, the wedding party and the staff" }]
+    goal: "All eighteen targets with headshots, every body hidden, five of them in water, no alarm: the Silent Assassin rating (achievement Silent Sniper), [[challenge/sleeping-with-the-fishes]], [[challenge/bodysnatcher]], [[challenge/clean-slate]] and [[challenge/a-head-off-the-curve]]."
     rules:
-      - "The main way is three quiet headshots, each at a moment when nobody else looks and the body drops out of sight. The fallback is the [[object/chandelier]], which kills all three at once but in front of other people."
-      - "Leave the [[target/bodyguards|bodyguards]] alone unless one of them is about to find a body: every extra shot is another chance to be noticed."
+      - "Game data: [[challenge/a-head-off-the-curve]] fails on one target killed without a headshot, [[challenge/clean-slate]] and it on a bodyguard escaping. Kill only with standard rounds: whether a shockwave round to the head counts as a headshot is not known, so keep those for pushing bodies."
+      - "If the rating is lost, carry on: the four challenges still pop. Repeat the run later for Silent Sniper only."
     loadout:
       start: "Fixed sniper position (the mode has no other)"
-      suit: "The mode's own suit"
+      suit: "Start disguise: the mode's own suit"
       pistol: "None: the mode issues only the rifle"
       gear: []
       smuggle: null
       notes:
-        - "Sniper Assassin has no loadout screen of the usual kind and none of your inventory can be brought. You get the [[item/sieger-300-ghost]] with unlimited standard rounds and a few body-piercing and shockwave rounds (Polish Steam guide); your rifle level 3 adds only a bigger magazine and a faster reload."
-        - "Standard rounds are all you need for this run."
+        - "Sniper Assassin has no loadout of the usual kind: none of your inventory comes along. The mode issues the [[item/sieger-300-ghost]] with unlimited Body-Piercing rounds (the standard round) and a few Wall-Piercing and Shockwave rounds (wiki)."
     legs:
-      - { id: watch, do: "Watch the three main targets before you shoot",
-          text: "Let the first minute run. [[target/dorian-lang]] arrives by limousine with his daughter, [[target/doris-lee]] by helicopter, and [[target/guillaume-maison]] lives in the mansion. The guides list where bodies disappear on this map: bushes, water, over ledges, the attic window and the roof skylight (Shacknews; Polish Steam guide). The HITMAPS map marks 56 hiding spots. For each main target, pick a place on his or her path where a body would fall into one of those and where no guest stands close.",
-          sources: [himmelstein-wiki, himmelstein-shacknews, himmelstein-steam-pl, himmelstein-hitmaps] }
-      - { id: three-shots, do: "Three quiet headshots",
-          text: "Take each main target with a headshot when he or she stands alone at the edge of a hiding place. A shot into the ground nearby stops a walking target or makes it step over to look; the nearest person usually goes. Take the next one only when the previous body is out of sight. Any order works: the time bonus does not matter for this achievement.",
-          unverified: "No source describes a Silent Assassin route for this map spot by spot; Shacknews ('Targets count as being hidden if players can shoot them in such a way that their bodies fall into bushes, water, or over any ledges') and the Polish guide give only the hiding places and the luring trick; the Polish guide only adds that Silent Sniper usually comes together with the score achievement. In the game data a body seen by a bodyguard (a target) does not end the rating by itself, but a bodyguard who finds one may start an evacuation, which does. If a guest or staff member sees a body, or anyone starts to run, the rating is gone: restart. Fallback: the next step.",
-          sources: [himmelstein-shacknews, himmelstein-steam-pl, himmelstein-peacock-sa] }
-      - { id: chandelier, do: "Fallback: drop the chandelier on all three",
-          earns: [heavy-burden],
-          text: "If the quiet shots keep failing, start again and touch nothing. With 4:12 left on the clock all three main targets stand on the top floor of the mansion under the [[object/chandelier]]; shoot its chain and it kills all three. Do not shoot the chandelier earlier, or they meet somewhere else. This also pays [[challenge/heavy-burden]].",
-          unverified: "The kill is sourced (Shacknews: 'with 4:12 remaining on the clock, all three main targets will be on the top floor of the mansion standing under the elaborate chandelier'; the Polish guide says about five minutes before the end). Whether the rating survives is not: in the game data the rating fails on a murdered body seen by a non-target, and crushed victims are accident deaths, but people stand around in that room and a crowd fleeing (crowd evacuation) or an evacuation of the [[target/bodyguards|bodyguards]] would end it. No source reports a Silent Assassin result with the chandelier.",
-          sources: [himmelstein-shacknews, himmelstein-steam-pl, himmelstein-peacock-challenges] }
-      - { id: finish, do: "End the mission",
-          text: "With the three main targets dead the clock stops (Polish Steam guide; game data: the timer objective succeeds on MainTargetsDead), and the rating is decided when the contract ends: it holds unless something on the list in the rules has happened by then. The achievement Silent Sniper pops with the Silent Assassin rating on the results screen.",
-          unverified: "The sources do not say how the mission ends with [[target/bodyguards|bodyguards]] still alive: whether the game offers an exit once the main targets are dead or waits. In the game data their objective completes when each one is dead or has escaped. If no exit is offered, do not quit from the pause menu (that abandons the contract, and an abandoned contract has no rating): kill the remaining [[target/bodyguards|bodyguards]] the same way, one at a time with a headshot where the body drops out of sight, and nobody watching.",
-          note: "Results from earlier plays do not unlock it: a Hitman Forum player who moved his progress across platforms in 2026 reports that the three sniper Silent Assassin achievements (and the two 1,000,000-point ones) did not pop from old results and had to be played again, while the all-challenge ones did.",
-          sources: [himmelstein-steam-pl, himmelstein-peacock-contract, himmelstein-peacock-sa, himmelstein-forum-sa] }
+      - { id: water, do: "Three guards into the water at once",
+          towards: [sleeping-with-the-fishes, bodysnatcher, clean-slate, a-head-off-the-curve],
+          text: "Right at the start three [[target/bodyguards|bodyguards]] stand near water: two talk together by a heater, one stands near the water barrel by the mansion. Lure each to the edge with a shot into the ground, then headshot him so he falls in, one at a time with nobody looking.",
+          unverified: "Shacknews gives the three only by those words. If a body stays in view, push it in with a shockwave round before anyone turns. If a guest or staff member sees a body, the rating is gone (a bodyguard who sees one costs it only once his marker turns white): carry on for the challenges.",
+          sources: [himmelstein-shacknews, himmelstein-gamepressure, himmelstein-peacock-sa] }
+      - { id: limo-guard, do: "The limousine guard into the water tank",
+          towards: [sleeping-with-the-fishes, bodysnatcher, clean-slate, a-head-off-the-curve],
+          text: "Before [[target/dorian-lang]] gets out of the limousine on the driveway, lure the bodyguard waiting for him to the water tank with a shot and headshot him into it.",
+          sources: [himmelstein-gamepressure] }
+      - { id: early-guards, do: "The other early guards, hidden", earns: [sleeping-with-the-fishes],
+          towards: [bodysnatcher, clean-slate, a-head-off-the-curve],
+          text: "Take the guards Shacknews lists for the first minute: the one on the roof, the two on the mansion's upper walkway, the one by the bushes at the landing pad, the two by the pool at the maze entrance and the one by the staircase at the mansion's corner. Drop each into the pool, the bushes or over a ledge; the fifth body in water pays [[challenge/sleeping-with-the-fishes]].",
+          unverified: "Which guards stand close enough to water for the fifth is not said; the pool guards are the likely ones. If you have fewer than five in water by now, use any later guard who passes water.",
+          sources: [himmelstein-shacknews, himmelstein-gptips] }
+      - { id: lee, do: "Doris Lee and her guard at the landing pad",
+          towards: [bodysnatcher, clean-slate, a-head-off-the-curve],
+          text: "One bodyguard waits at the landing pad for [[target/doris-lee]]. Before she lands, draw him to the pad's edge and headshot him over it. When she has left the helicopter, headshot her where her body falls into bushes or over a ledge, with nobody near.",
+          unverified: "gamepressure throws this guard into the chasm with a shockwave round, which may not count as a headshot: use a standard round. Where [[target/doris-lee]] walks after landing is not described in detail (the gardens); take her only at a spot where the body disappears.",
+          sources: [himmelstein-gamepressure, himmelstein-shacknews] }
+      - { id: maison, do: "Maison and his guard from the study",
+          towards: [bodysnatcher, clean-slate, a-head-off-the-curve],
+          text: "[[target/guillaume-maison]] starts in his study on the upper floor of the mansion's left part with a bodyguard. Lure the guard onto a balcony and headshot him over the balustrade, then do the same with [[target/guillaume-maison]] when he steps out or moves to another room.",
+          unverified: "gamepressure names the balconies as the place for the guard; it gives no hiding place for [[target/guillaume-maison]] himself. Wait for a spot where he stands at a balustrade or by water.",
+          sources: [himmelstein-gamepressure] }
+      - { id: lang, do: "Dorian Lang, hidden",
+          towards: [bodysnatcher, clean-slate, a-head-off-the-curve],
+          text: "[[target/dorian-lang]] walks with his daughter to the wedding on the east side. Headshot him when he stands alone at a ledge, bushes or water, never in front of guests. The clock stops with the third main target.",
+          unverified: "No source gives a hiding place on his path. With the clock stopped (Polish guide; gamepressure) the rest of the run has no time limit.",
+          sources: [himmelstein-gamepressure, himmelstein-steam-pl] }
+      - { id: last-guards, do: "The last [[target/bodyguards|bodyguards]], hidden",
+          earns: [bodysnatcher, clean-slate, a-head-off-the-curve],
+          text: "The rest stand in the hedge maze, by the concert stage, on the mansion's second floor and on patrol round the wedding grounds. Lure each away from the guests and headshot him into cover. The fifteenth pays [[challenge/bodysnatcher]]; with it all eighteen are hidden ([[challenge/clean-slate]]) and headshot ([[challenge/a-head-off-the-curve]]).",
+          note: "The mission ends by itself when the last target is dead. Look for the Silent Assassin rating on the results screen: that pops Silent Sniper. A Hitman Forum player reports that old results did not pop the sniper Silent Assassin achievements after a platform move; a new run did. Score: about 900,000 to 1,000,000 points with this run's own four challenges in the multiplier (Peacock's model), so the rifle is at level 4 afterwards (Extended Magazine I, Flared Magwell I, Straight Pull Bolt I).",
+          sources: [himmelstein-shacknews, himmelstein-peacock-challenges, himmelstein-peacock-sa, himmelstein-forum-sa, himmelstein-peacock-scoring] }
+
+  - id: run-2
+    title: "Run 2: Faster Than Rocco"
+    scope: unlocks
+    status:
+      kills: "All eighteen targets as fast as you can; a guest only if one stands in the way of a shot."
+      seen: ok
+      bodies: ok
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/sieger-300-ghost]]: standard rounds go through one target into the next; wall-piercing rounds for targets indoors."
+      exit: "None: the mission ends when the last target is down."
+      alive: []
+    goal: "All eighteen targets down within 1:47 of the intro's end: [[challenge/faster-than-rocco]] and [[unlock/the-sniper-challenge-suit]]."
+    rules:
+      - "Game data: the challenge starts when the intro ends and completes on the game's 'all targets down' event before 108 seconds. That event is the one the bodyguard objective uses to close: all eighteen dead or escaped, not only the three main targets. No rating."
+      - "Why now: it is the map's only item unlock (golden rule 3), and Run 1 has already brought the rifle to level 4 (Straight Pull Bolt I, Flared Magwell I: faster shots and reloads)."
+      - "No source gives a route; this run strings together the positions the sources name. Expect several attempts. It can be retried at any later point: every run raises the rifle level, and later levels fire and reload faster (Straight Pull Bolt at 4, 8, 11, 18, Flared Magwell at 3, 10, 16, 20)."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "Start disguise: the mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["The [[item/sieger-300-ghost]] the mode issues: unlimited Body-Piercing standard rounds, a few Wall-Piercing and Shockwave rounds. No loadout choice."]
+    legs:
+      - { id: first-minute, do: "Seven guards and Maison in the first minute",
+          text: "Fire the moment the intro ends. The seven guards Shacknews says fall within the first minute: roof, the two on the upper walkway, the landing pad bushes, the two by the pool at the maze entrance, the staircase corner. In the study, [[target/guillaume-maison]] and his bodyguard stand close: one round through both.",
+          unverified: "No route for this challenge is published; the order is ours and no source times it. Alarms do not matter here, but an evacuation makes targets run, which costs time. If it cannot be done inside 1:47, restart; the attempt costs two minutes.",
+          sources: [himmelstein-shacknews, himmelstein-gamepressure] }
+      - { id: arrivals, do: "Lang and Lee as they arrive",
+          text: "[[target/dorian-lang]] gets out of the limousine on the driveway with his guard; [[target/doris-lee]] lands on the landing pad, where one guard waits. Shoot each pair as soon as they are in the open.",
+          unverified: "Whether [[target/doris-lee]]'s helicopter lands early enough to fit inside 1:47 is not given by any source (gamepressure: 'not long after starting').",
+          sources: [himmelstein-gamepressure, himmelstein-shacknews] }
+      - { id: rest, do: "The last five [[target/bodyguards|bodyguards]]", earns: [faster-than-rocco],
+          text: "Five remain in the hedge maze, by the concert stage, on the mansion's second floor and on patrol round the wedding. Use a wall-piercing round for the one indoors. The eighteenth target down inside 1:47 pays [[challenge/faster-than-rocco]] and [[unlock/the-sniper-challenge-suit]].",
+          unverified: "If the clock runs out, restart, or leave this challenge for a later attempt at a higher rifle level; nothing else on the map depends on it.",
+          sources: [himmelstein-shacknews, himmelstein-peacock-challenges, himmelstein-wiki-challenges] }
+
+  - id: run-3
+    title: "Run 3: The chandelier during the waltz"
+    scope: all
+    status:
+      kills: "At most eleven targets before the waltz; then the three main targets by the chandelier and four more during the dance. Never the bride or the groom."
+      seen: "No alarm: combat during the dance fails the waltz challenge."
+      bodies: "No body may be found before the chandelier: a search breaks up the meeting."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/sieger-300-ghost]] the mode issues."
+      exit: "None: the mission ends when the last target is down."
+      alive:
+        - { who: "[[target/dorian-lang]], [[target/doris-lee]] and [[target/guillaume-maison]], their personal [[target/bodyguards|bodyguards]] and one of the two rooftop guards", until: chandelier }
+        - { who: "the bride and the groom" }
+    goal: "Touch nothing that changes the targets' day, drop the [[object/chandelier]] on all three main targets while the couple dance, then four more targets before the waltz ends: [[challenge/heavy-burden]] and [[challenge/a-waltz-with-death]]."
+    rules:
+      - "Game data: [[challenge/a-waltz-with-death]] fails if 12 targets are dead before the dance, if combat starts or the dance ends before the seventh kill, or if the bride or groom dies. [[challenge/heavy-burden]] needs all three main targets killed by the same suspended object, each within a tenth of a second of the previous."
+      - "Do nothing that alerts the main targets: meetings may not happen once they are alerted (gamepressure; wiki: 'Do not distort anything')."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "Start disguise: the mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Standard rounds."]
+    legs:
+      - { id: wait, do: "Wait, thinning out a few guards",
+          text: "Let the day run. You may take a few [[target/bodyguards|bodyguards]] quietly where nobody sees the body, but leave alive the three main targets, their personal [[target/bodyguards|bodyguards]] and one of the two guards on the rooftop floor, and kill no more than eleven targets before the dance.",
+          note: "Those seven are the ones the wiki's walkthrough keeps for the waltz. The game data counts every target death before the dance against the limit of twelve.",
+          sources: [himmelstein-wiki-challenges, himmelstein-peacock-challenges] }
+      - { id: chandelier, do: "Drop the chandelier on all three", earns: [heavy-burden],
+          towards: [a-waltz-with-death],
+          text: "With about four minutes left (Shacknews: 4:12) the three main targets meet in the room on the mansion's top floor under the [[object/chandelier]], and the bride and groom start their waltz. When all three stand under it, shoot its chain: [[challenge/heavy-burden]], and three kills for the waltz if the dance has begun.",
+          unverified: "The wiki puts the meeting and the waltz at five to four minutes left and says the two can be done together; no source times them against each other. If the dance has not started, the three kills do not count for the waltz: shoot once the couple dance, if the targets are still there. Whether three deaths in front of the meeting's witnesses start combat (which fails the waltz) is not said: if it does, finish for [[challenge/heavy-burden]] and repeat the run for the waltz.",
+          sources: [himmelstein-shacknews, himmelstein-wiki-challenges, himmelstein-gamepressure, himmelstein-peacock-challenges] }
+      - { id: waltz, do: "Four more during the dance", earns: [a-waltz-with-death],
+          text: "While the couple still dance, shoot four more targets: the three personal [[target/bodyguards|bodyguards]] and the rooftop guard you kept. The seventh kill during the dance pays [[challenge/a-waltz-with-death]]. The clock has stopped.",
+          unverified: "Where the personal [[target/bodyguards|bodyguards]] stand at that moment is not described. A witness who raises the alarm starts combat and fails the waltz: take first whoever would see the others fall.",
+          sources: [himmelstein-wiki-challenges, himmelstein-shacknews] }
+      - { id: finish, do: "The last [[target/bodyguards|bodyguards]]",
+          text: "Kill the remaining [[target/bodyguards|bodyguards]] any way; the mission ends with the last one.",
+          sources: [himmelstein-gamepressure] }
+
+  - id: run-4
+    title: "Run 4: The cannon and five explosions"
+    scope: all
+    status:
+      kills: "No main target before the cannon. [[target/bodyguards|Bodyguards]] any time, but keep two for the heaters."
+      seen: "No alarm before the cannon: an alerted target skips the meeting."
+      bodies: "No body may be found before the cannon."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/sieger-300-ghost]] the mode issues."
+      exit: "None: the mission ends when the last target is down."
+      alive: [{ who: "[[target/dorian-lang]], [[target/doris-lee]] and [[target/guillaume-maison]]", until: cannon }]
+    goal: "Shoot the [[object/chandelier]] early so that the late meeting moves to the [[object/cannon]], blow up all three there, then two more targets in heater explosions within thirty seconds: [[challenge/got-a-light]] and [[challenge/boom-boom]]."
+    rules:
+      - "Game data: [[challenge/got-a-light]] needs all three main targets killed by an accident explosion, each within a tenth of a second of the previous; [[challenge/boom-boom]] counts target deaths by explosion and restarts 30 seconds after the first."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "Start disguise: the mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Standard rounds."]
+    legs:
+      - { id: early-chandelier, do: "Shoot the chandelier down early",
+          text: "Long before the meeting, shoot the chain of the [[object/chandelier]] in the top-floor room while nobody stands under it. The three main targets will now meet in front of the [[object/cannon]] in a room on the third floor.",
+          sources: [himmelstein-wiki-challenges, himmelstein-gamepressure, himmelstein-gptips, himmelstein-steam-pl] }
+      - { id: heaters, do: "Two guards next to heaters",
+          text: "With five to six minutes left, pick two [[target/bodyguards|bodyguards]] who stand alone near [[object/heaters]] away from the mansion, and draw each next to one with a shot into the ground. Keep them there with another shot if they start to walk off.",
+          unverified: "Shacknews describes luring guards to heaters for this challenge, but not which guards or for how long they stay. If they leave before the cannon fires, any two targets you can blow up within 30 seconds will do: the heaters by the main stairs explode too (gamepressure).",
+          sources: [himmelstein-shacknews, himmelstein-gamepressure] }
+      - { id: cannon, do: "Fire the cannon on all three", earns: [got-a-light],
+          towards: [boom-boom],
+          text: "With about five to four minutes left all three stand in the cannon's path. Shoot the [[object/cannon]]: the blast kills them, which pays [[challenge/got-a-light]] and starts the thirty seconds of [[challenge/boom-boom]] with three kills.",
+          sources: [himmelstein-wiki-challenges, himmelstein-gamepressure, himmelstein-gptips, himmelstein-peacock-challenges] }
+      - { id: boom, do: "Two heaters inside thirty seconds", earns: [boom-boom],
+          text: "At once shoot the two [[object/heaters]] next to your waiting guards. The fifth explosion death inside thirty seconds pays [[challenge/boom-boom]]. Then kill the remaining [[target/bodyguards|bodyguards]] any way; the clock has stopped.",
+          note: "gameplay.tips names the cannon meeting as the good moment for this challenge; the Polish guide says the two can be combined.",
+          sources: [himmelstein-gptips, himmelstein-shacknews, himmelstein-steam-pl, himmelstein-peacock-challenges] }
+
+  - id: run-5
+    title: "Run 5: Three guards electrocuted, Lang and Maison under the loudspeaker"
+    scope: all
+    status:
+      kills: "Three [[target/bodyguards|bodyguards]] by electrocution early; [[target/dorian-lang]] and [[target/guillaume-maison]] only by the loudspeaker; [[target/doris-lee]] only after it."
+      seen: "No alarm: an alerted target skips the late meeting."
+      bodies: "No body may be found before the loudspeaker."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/sieger-300-ghost]] the mode issues."
+      exit: "None: the mission ends when the last target is down."
+      alive: [{ who: "[[target/dorian-lang]], [[target/guillaume-maison]] and [[target/doris-lee]]", until: speaker }]
+    goal: "Raise the flag and shoot the photographer's lamp so that [[target/dorian-lang]] and [[target/guillaume-maison]] end up on the gallery balcony, electrocute three [[target/bodyguards|bodyguards]] within thirty seconds on the way, then drop the loudspeaker on the two: [[challenge/smokestack-lightnin]] and [[challenge/killer-shot]]."
+    rules:
+      - "Game data: [[challenge/smokestack-lightnin]] needs three target deaths by electricity inside 30 seconds; [[challenge/killer-shot]] needs both main targets killed by the loudspeaker within a tenth of a second."
+      - "All three main targets stay alive until the loudspeaker: [[target/dorian-lang]] first meets [[target/doris-lee]] in the maze after the flag goes up (Polish guide: spare the two who come there)."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "Start disguise: the mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Standard rounds."]
+    legs:
+      - { id: lamp-flag, do: "Raise the flag, shoot the photographer's lamp",
+          text: "At the start, shoot the [[object/flagpole]] mechanism in the hedge maze so the flag goes up, and the [[object/photographer-lamp]] at the photographer's stand. Then leave [[target/dorian-lang]], [[target/doris-lee]] and [[target/guillaume-maison]] alone.",
+          note: "gamepressure and the Polish guide say both are needed for the gallery balcony meeting; the wiki's walkthrough shoots the photographer's light and 'the pulley near the gazebo of the garden maze'.",
+          sources: [himmelstein-gamepressure, himmelstein-steam-pl, himmelstein-wiki-challenges] }
+      - { id: shock, do: "Three guards at a garden lamp", earns: [smokestack-lightnin],
+          text: "Draw three [[target/bodyguards|bodyguards]] next to a garden lamp with a sprinkler beside it, such as the [[object/sprinklers]] by the main walkway near the landing pad, with shots into the ground. Shoot the sprinkler, then the lamp: three electrocuted inside thirty seconds pays [[challenge/smokestack-lightnin]].",
+          note: "Other way (Shacknews): keep the two pad guards on the landing pad with shots, open both sprinklers just before the helicopter lands, and shoot both light fixtures when [[target/doris-lee]] and the two stand in the wet. That kills her early, and no source says whether [[target/dorian-lang]] still goes to the balcony without her; if he does not come, [[challenge/killer-shot]] needs another attempt.",
+          unverified: "The Polish guide names the lamp and sprinkler and three [[target/bodyguards|bodyguards]], not which ones or where. If a witness's marker turns white, the evacuation spoils the loudspeaker: then restart. If the third guard is out of reach, a later attempt with the other way above works for this challenge alone.",
+          sources: [himmelstein-steam-pl, himmelstein-shacknews, himmelstein-peacock-challenges] }
+      - { id: speaker, do: "Drop the loudspeaker on both", earns: [killer-shot],
+          text: "With 3:40 to 3:30 left [[target/dorian-lang]] and [[target/guillaume-maison]] meet in the room with the painting on the mansion's second floor, then step out onto the balcony. When both stand under the [[object/loudspeaker]], shoot it: [[challenge/killer-shot]].",
+          unverified: "The timing is the wiki's; gamepressure says only 'in the last four minutes'. If they do not come, kill them any way and play this run again for [[challenge/killer-shot]].",
+          sources: [himmelstein-wiki-challenges, himmelstein-gamepressure, himmelstein-steam-pl] }
+      - { id: finish, do: "Lee and the last [[target/bodyguards|bodyguards]]",
+          text: "Kill [[target/doris-lee]] (the clock stops) and the remaining [[target/bodyguards|bodyguards]] any way; the mission ends with the last one.",
+          sources: [himmelstein-gamepressure] }
+
+  - id: run-6
+    title: "Run 6: The wedding feats, then the evacuation"
+    scope: all
+    status:
+      kills: "No target before the evacuation starts. Then all eighteen. One guest may die to start it."
+      seen: ok
+      bodies: ok
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/sieger-300-ghost]] the mode issues; standard rounds through two in a line, shockwave rounds for a runner who is hard to hit."
+      exit: "None: the mission ends when the last target is down."
+      alive: [{ who: "every one of the eighteen targets", until: trigger }]
+    goal: "Spoil the wedding (bouquet and the priest's wine), then start an evacuation without having killed a target and kill all eighteen as they run: [[challenge/psycho-daisies]], [[challenge/faithless]], [[challenge/touch-and-go]] and [[challenge/no-loose-ends]]."
+    rules:
+      - "Game data: [[challenge/touch-and-go]] fails if a main target dies before the evacuation starts or one escapes; [[challenge/no-loose-ends]] fails if a bodyguard dies before combat starts or one escapes. A main target who escapes fails the mission."
+      - "Escape routes (wiki, Polish guide): [[target/dorian-lang]] back to the limousine, [[target/guillaume-maison]] to the helicopter, [[target/doris-lee]] round the mansion and down the cliff to a speedboat. [[target/bodyguards|Bodyguards]] leave one at a time with a red marker (gamepressure)."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "Start disguise: the mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Standard rounds, which also go through two in a line; the few shockwave rounds for a runner who is hard to hit (gamepressure)."]
+    legs:
+      - { id: bouquet, do: "Shoot the bridal bouquet", earns: [psycho-daisies],
+          text: "When the bride gets out of the limousine at the start, shoot the ground near her so she stops to look, then shoot the bouquet out of her hands: [[challenge/psycho-daisies]].",
+          sources: [himmelstein-steam-pl, himmelstein-gptips-feats, himmelstein-wiki-challenges] }
+      - { id: wine, do: "Shoot the priest's wine glass", earns: [faithless],
+          text: "Before the bride reaches the altar, shoot the wine glass of the priest at the altar, then wait: when he reaches for it and finds it gone, he gives up and leaves, which pays [[challenge/faithless]].",
+          unverified: "A wiki contributor found that the priest only left after the bride was also dead. If he keeps waiting, kill the bride: in this run that civilian death is also the shot that starts the evacuation (next step).",
+          sources: [himmelstein-gptips, himmelstein-gptips-feats, himmelstein-wiki-challenges] }
+      - { id: trigger, do: "Start the evacuation without killing a target",
+          text: "Kill a guest in plain sight of [[target/bodyguards|bodyguards]] (minus 3,000 points, which does not matter here) and let them raise the alarm. Kill no target before the main targets start to run.",
+          unverified: "The Polish guide gives this way for this map ('kill anyone, as long as the kill is seen'); gameplay.tips does [[challenge/no-loose-ends]] after starting the evacuation; gamepressure has a white marker alarm the whole map. Whether combat, which [[challenge/no-loose-ends]] needs, starts as well is not stated: if a bodyguard is killed before combat, that challenge is gone for this attempt.",
+          sources: [himmelstein-steam-pl, himmelstein-gptips, himmelstein-gamepressure, himmelstein-peacock-challenges] }
+      - { id: runners, do: "The three main targets on the run", earns: [touch-and-go],
+          text: "Kill [[target/dorian-lang]] before the limousine, [[target/guillaume-maison]] before the helicopter and [[target/doris-lee]] before the speedboat. The third pays [[challenge/touch-and-go]].",
+          sources: [himmelstein-wiki, himmelstein-steam-pl, himmelstein-shacknews] }
+      - { id: guards, do: "All fifteen [[target/bodyguards|bodyguards]] before one escapes", earns: [no-loose-ends],
+          text: "Shoot first the bodyguard with the red marker who is running for an exit; the others wait their turn (gamepressure). The fifteenth pays [[challenge/no-loose-ends]].",
+          note: "gameplay.tips advises the opposite order (the standing ones first); gamepressure says the runners leave one at a time, so the runner is the one that can be lost.",
+          sources: [himmelstein-gamepressure, himmelstein-gptips, himmelstein-peacock-challenges] }
+
+  - id: run-7
+    title: "Run 7: Final sweep: the maze statue, then every feat"
+    scope: all
+    status:
+      kills: "[[target/dorian-lang]] and [[target/doris-lee]] only by the statue. The base jumper, a civilian, last among the feats. Targets any time after the statue."
+      seen: "No alarm before the maze meeting, and none while the feats are open."
+      bodies: "No body may be found before the maze meeting."
+      cameras: "There are no cameras in this mode."
+      clothes: "The mode's own suit."
+      weapon: "The [[item/sieger-300-ghost]] the mode issues."
+      exit: "None: the mission ends when the last target is down."
+      alive:
+        - { who: "[[target/dorian-lang]] and [[target/doris-lee]]", until: statue }
+        - { who: "two [[target/bodyguards|bodyguards]], so that the mission does not end before the feats are done", until: finish }
+    goal: "Raise the flag so that [[target/dorian-lang]] and [[target/doris-lee]] meet in the hedge maze, drop the [[object/maze-statue]] on them, kill [[target/guillaume-maison]], and then, with the clock stopped, shoot every collectible of the map: thirteen feats, the base jumper last."
+    rules:
+      - "The feats come after the main targets so that no shot changes their day; with the clock stopped there is no hurry. Keep two [[target/bodyguards|bodyguards]] alive until the last feat: the mission ends with the last target."
+      - "The base jumper is not a target: his death is a civilian kill. If someone sees it and the evacuation starts, the [[target/bodyguards|bodyguards]] you kept run and the mission may end before the feats are done, so he comes last."
+    loadout:
+      start: "Fixed sniper position (the mode has no other)"
+      suit: "Start disguise: the mode's own suit"
+      pistol: "None: the mode issues only the rifle"
+      gear: []
+      smuggle: null
+      notes: ["Standard rounds; a shockwave round may help with the base jumper (wiki; Polish guide comments)."]
+    legs:
+      - { id: flag, do: "Raise the flag in the maze",
+          text: "Early on, shoot the [[object/flagpole]] mechanism at the base of the flagpole in the hedge maze. The flag goes up, and [[target/dorian-lang]] and [[target/doris-lee]] will meet in the maze later.",
+          sources: [himmelstein-shacknews, himmelstein-gptips, himmelstein-gamepressure, himmelstein-steam-pl] }
+      - { id: statue, do: "Drop the statue on Lang and Lee", earns: [an-elabyrinth-plot],
+          text: "With about eight minutes left (Shacknews: around the 7:40 mark) the two meet at the statue. Shoot the two planks holding the [[object/maze-statue]]: it falls on both and pays [[challenge/an-elabyrinth-plot]].",
+          sources: [himmelstein-shacknews, himmelstein-gamepressure, himmelstein-steam-pl] }
+      - { id: maison, do: "Guillaume Maison",
+          text: "Kill [[target/guillaume-maison]] any way, for example together with his bodyguard by the study (gamepressure). The clock stops.",
+          sources: [himmelstein-gamepressure] }
+      - { id: nature, do: "Fire, fence, hawks", earns: [prometheus, take-a-hike, hawkeye],
+          text: "Shoot the campfire in the cave below the landing pad, right of it (smoke rises from it). Shoot the sign on the fence across the hiker's mountain path near the waterfall. Shoot the three brown hawks circling over the mansion.",
+          sources: [himmelstein-gptips, himmelstein-gptips-feats, himmelstein-wiki-challenges, himmelstein-steam-pl] }
+      - { id: house, do: "Mice, painting, rice, lights", earns: [are-you-pondering-what-im-pondering, art-critic, and-he-shall-rice, blackout],
+          text: "Shoot the two mice in the kitchen and pantry. Shoot the large [[object/painting]] in the gallery on the second floor, wait for the butler to hang a new one, and shoot that too. Shoot the sack of rice on the right roof. Shoot all 18 light switches of the mansion's rooms.",
+          unverified: "No source lists the switches one by one (gameplay.tips: 'shoot the 18 light switches'; the Polish guide names one in the kitchen and pantry, one at the front entrance, one at the back of the room with the cake); use Instinct and go room by room.",
+          sources: [himmelstein-gptips, himmelstein-gptips-feats, himmelstein-wiki-challenges, himmelstein-steam-pl, himmelstein-peacock-challenges] }
+      - { id: pigeons, do: "Ten pigeons", earns: [how-do-you-due],
+          text: "Halfway up the mountain; by the white car in the parking lot on the left; in a tree on the cliff by the maze's lower right side; a balcony corner on the left of the house; the left roof tower; the central dome; the cornice by the cages and sacks on the right roof; the head of the right-most garden statue; one behind the rice sack; one behind a potted plant.",
+          note: "The last two are gameplay.tips' 'hidden' pigeons; the wiki adds one below the base jumper and one by a tree in front of the maze.",
+          sources: [himmelstein-gptips, himmelstein-gptips-feats, himmelstein-wiki-challenges] }
+      - { id: ducks, do: "Ten rubber ducks", earns: [quacker-than-the-eye],
+          text: "Top of the waterfall; the small aqueduct by the limousine's parking spot; the pond between the fountains and the maze; by a heater at the steps between maze and fountains; the pond by the mountain; the archway wall on the mansion's west side; its west roof; the eastern ledge of the highest dome; a kitchen shelf; the left garden statue.",
+          sources: [himmelstein-wiki-challenges, himmelstein-gptips] }
+      - { id: gnomes, do: "Six gnomes, in order", earns: [agnomaly],
+          text: "Each gnome appears only when the one before is shot: on the right ruined tower in the mountain pass west of the mansion; in the left pond of the ceremony courtyard; in the creek between the fountains and the mountain; in the river east of the courtyard by an island; in the far right upper fountain; in the pond by the southern aqueduct.",
+          sources: [himmelstein-wiki-challenges, himmelstein-gptips-feats, himmelstein-peacock-challenges] }
+      - { id: vases, do: "All 47 vases", earns: [kiln-time],
+          text: "Follow the edges of the gardens and shoot every potted plant or vase. The ones people miss: at the photographer's stand, at the top of the stairs in front of the house, and the half-hidden ones on the right of the wedding garden. The 47th pays [[challenge/kiln-time]].",
+          unverified: "No source lists all 47. The challenge counter shows how many are left.",
+          sources: [himmelstein-gptips, himmelstein-wiki-challenges] }
+      - { id: jumper, do: "The base jumper, last of the feats", earns: [the-higher-you-climb],
+          text: "On the mountain top a base jumper stands at the edge and cannot make up his mind. Shoot the bottle he puts down on a rock; when he pushes off to jump, shoot the rock just under his feet: [[challenge/the-higher-you-climb]].",
+          note: "The Polish guide's way; its comments say two or three tries are normal, and one player only got it with a shockwave round into the rock behind him. The wiki's walkthrough also uses a shockwave round on the ledge; gameplay.tips shoots him any time after he has looked down. He is a civilian: minus 3,000 points.",
+          unverified: "No source says whether he still waits on the summit this late in the mission (the wiki: without the bottle shot 'he will keep wussing out'). If he is gone, this feat needs an earlier attempt in another playthrough of this run, after the statue and before the other feats. If his death starts the evacuation, kill the two kept [[target/bodyguards|bodyguards]] before they escape; the mission then ends.",
+          sources: [himmelstein-steam-pl, himmelstein-wiki-challenges, himmelstein-gptips, himmelstein-gptips-feats] }
+      - { id: finish, do: "The last [[target/bodyguards|bodyguards]]",
+          text: "Kill the remaining [[target/bodyguards|bodyguards]] any way; the mission ends with the last one.",
+          sources: [himmelstein-gamepressure] }

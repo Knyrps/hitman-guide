@@ -4,4 +4,12 @@ kind: extra
 wiki: The Last Yardbird
 # No HITMAPS floor plan: HITMAPS offers this map only as tiles. imported/hitmaps.json is written by hand.
 hitmaps: null
-mastery: []
+# Sniper Assassin has no location mastery: the 20 levels belong to the mode's rifle (Sieger 300 Ghost) and are earned with the
+# mission score (game data: Peacock contractdata/SNIPER/_AUSTRIA_MASTERY.json drops FIREARMS_SC_HERO_SNIPER_HM_LVL_2 to _LVL_20;
+# components/utils.ts SNIPER_LEVEL_INFO: 50,000 points for level 2 ... 70,000,000 for level 20). Every level is a rifle upgrade
+# inside this mission only (wiki mastery table): 2/9/15/19 Extended Magazine I-IV, 3/10/16/20 Flared Magwell I-IV, 4/8/11/18
+# Straight Pull Bolt I-IV, 5/12 Rifle Precision I-II, 6 Steady Scope I, 13 Padded Stock I, 14 Extended Versatile Scope; the two
+# ammunition packs are listed below. Nothing for the main game drops here.
+mastery:
+  - { level: 7, ref: unlock/wall-piercing-ammo-pack }
+  - { level: 17, ref: unlock/shockwave-ammo-pack }
