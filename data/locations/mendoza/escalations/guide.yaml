@@ -1,141 +1,236 @@
-# Route for the three Mendoza escalations still open for him. Nobody has played them for this guide. Built on 2026-12-19.
-# Rules: levels, targets and complications from the contract files as kept by the Peacock project (MENDOZA/ESCALATION: GAUCHITO =
-# The Gauchito Antiquity, JACARANDA = The Pasquel Consortium, FRANGIPANI = The Envy Contention; names from
+# Route for the three Mendoza escalations of the official game, rewritten on 2026-12-22 for a new player (the inventory of
+# profiles/new-player.yaml plus everything the earlier locations' from-zero guides unlock; none of these escalations played).
+# Nobody has played them for this guide.
+# Rules: levels, targets and complications from the contract files as kept by the Peacock project (MENDOZA/ESCALATION: JACARANDA =
+# The Pasquel Consortium, GAUCHITO = The Gauchito Antiquity, FRANGIPANI = The Envy Contention; names from
 # static/EscalationCodenames.json). Routes from the Hitman wiki pages of the escalations, each with a walkthrough per level.
 # What the data adds to the wiki:
-# - The Envy Contention: the three open feats count the prescribed kills of all three levels in one play-through; starting level
-#   1 again resets them. Prescribed: level 1 Delgado by accident; level 2 Lei by the grape crusher, McInnis with a knife, Carlisle
-#   by poison; level 3 West by explosion, Dhar by electrocution, Rutter with a sniper rifle. The silent feats also need no
-#   witness, no murdered body seen and no recording; Unrivalled Assassin also fails if you start a level in anything but a suit.
-# Order: the free Pasquel Consortium first (shortest), then the Deluxe Gauchito Antiquity, then the long Envy replay.
+# - Entitlements: Pasquel LOCATION_ELEGANT (base game, like The Farewell); Gauchito H3_EXPANSION (Deluxe); Envy H3_DEADLYSINS_ENVY.
+# - Pasquel: every target only by the team's Sieger 300 Tactical; killing the sniper fails; level 1 restricted loadout, level 2
+#   adds No Disguise Changes, level 3 adds Targets Only and Hide All Bodies. Fixed suits: levels 1-2 the Black & White Tuxedo
+#   Set, level 3 TOKEN_OUTFIT_HERO_CHINESE_SUIT = The Black Dragon (the suit Chongqing's Lee Hong Derivation fixes; wiki: tuxedo).
+# - Gauchito: restricted loadout on every level, No Disguise Changes on levels 2-3, the Guru Suit, the Guru's syringe and grenade
+#   fixed on levels 2-3; every target must die poisoned (sick).
+# - Envy: no complications; the Odium Suit fixed on every level. Adequate, Exhaustive, Pedantic, Elusive and Unrivalled Assassin
+#   count the three levels of one play-through from level 1 (starting level 1 again resets them). Prescribed: level 1 Delgado by
+#   accident; level 2 Lei by the grape crusher, McInnis with a knife, Carlisle by poison; level 3 West by explosion, Dhar by
+#   electrocution, Rutter with a sniper rifle. The silent feats also need no witness, no murdered body seen, no recording;
+#   Unrivalled Assassin fails on any change of outfit or a start in anything but a suit. The Rival (743a63d1) knocked out or
+#   killed fails levels 1 and 2, and level 3 until the other three targets are dead (Pacify and Kill are Failure there).
+# Order: the free Pasquel Consortium first (shortest), then the Deluxe Gauchito Antiquity, then the Envy Contention.
 # Escalations cannot be saved, so there is no save, load or quick save.
-# Validated 2026-12-19: suits per level from the contract files (Pasquel 1-2 Black & White Tuxedo Set, Pasquel 3 another fixed
-# suit, Gauchito 2-3 Guru Suit, Envy 1-3 the Odium Suit, the reward for starting Envy); complications from the game-changer ids
-# (Restricted Loadout, No Disguise Changes, Targets Only, Hide all Bodies); Envy has none. Wiki (Escalation Contracts): once a
-# level is advanced it cannot be played again; the contract can only be reset to level 1 from the menu.
 intro: >-
-  Three escalation contracts on the map of The Farewell, 22,000 XP, all counting toward Mendoza mastery: [[challenge/the-pasquel-consortium]]
-  (free; every target shot by Yates' [[npc/sniper-team|sniper team]] on your camera's mark), [[challenge/the-gauchito-antiquity]] (Deluxe content,
-  which you own; poisoned targets, ending in a gassed [[area/barrel-room]]; its start and level 1 feats unlock the
-  [[unlock/guru-suit]] and two emetic items), and a replay of The Envy Contention (Seven Deadly Sins Act 6, which your profile
-  owns), complete in your profile but without its three top feats: [[challenge/pedantic-assassin]],
-  [[challenge/elusive-assassin]] and [[challenge/unrivalled-assassin]], which the plan takes in one silent, suit-only play-through
-  of all three levels. Skipped: The Yannini Yearning and The Argentine Acrimony (Peacock server only) and the Elusive Targets.
+  Three escalation contracts on the map of The Farewell, 12 feats, 32,000 XP, all of it Mendoza mastery. Play them after the
+  six runs of The Farewell. [[challenge/the-pasquel-consortium]] comes with the game, like the main mission: every target shot
+  by the [[npc/sniper-team|sniper team]] on your camera's mark. [[challenge/the-gauchito-antiquity]] needs the World of
+  Assassination or HITMAN 3 Deluxe Edition, or the Deluxe Pack: poisoned targets, ending in a gassed [[area/barrel-room]]; its
+  start and level 1 unlock the [[unlock/guru-suit]] and two emetic items. [[challenge/the-envy-contention]] needs Seven Deadly
+  Sins Act 6: Envy, the Seven Deadly Sins Collection, or the World of Assassination Deluxe Edition or Deluxe Pack; the plan plays
+  its three levels once, silently, in the suit, with every prescribed kill, which pays all eight of its feats. Whoever owns
+  only the main game plays Escalation 1 alone. Left out: two escalations that exist only on Peacock's private server, and the
+  Elusive Targets of this location (time-limited).
 rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "Every level ends at an exit; the Envy levels end when you sit down in your seat again."
-  - "Shortcuts: after the main unit's Runs 1 and 6 all three shortcuts stand open, which shortens Gauchito level 2 (the [[shortcut/backdoor]])."
-  - "Once a level is finished it cannot be played again; the contract can only be reset to level 1 from the menu (wiki). So if something goes wrong that a feat of this unit needs, restart the level from the pause menu instead of finishing it."
-  - "The wiki lists these escalations among the places where the main mission's discovery challenges count: an outfit you put on here (a [[disguise/gaucho]], a [[disguise/mercenary]]) or an area you enter counts for Hello, Cowboy, Chameleon and Discover Mendoza of The Farewell too (see that unit)."
-
+  - "Once a level is finished it cannot be played again; the contract can only be reset to level 1 from the menu (wiki). So if something goes wrong that a feat needs, restart the level from the pause menu instead of finishing it."
+  - "Shortcuts: after The Farewell's Runs 3 and 5 all three shortcuts stand open; Gauchito level 2 goes through the [[shortcut/backdoor]]."
+  - "The wiki lists these escalations among the places where The Farewell's discovery challenges count: an outfit you put on here or an area you enter counts for The Farewell's Chameleon, Hello, Cowboy and Discover Mendoza too (see that unit)."
+blocks: true
 runs:
   - id: run-1
     title: "Escalation 1: The Pasquel Consortium"
     scope: all
-    status: { kills: "Only the [[npc/sniper-team|sniper team]] kills, on your camera's order. Never kill or knock out the [[npc/sniper-team|sniper team]]. Level 3: kill nobody else at all.", seen: ok, bodies: "Level 3: every body hidden before you may leave; a target the team shoots into lavender, the pool or a roof counts as hidden (wiki).", cameras: ok, clothes: "Levels 2 and 3: the outfit you start in, no change", weapon: "your camera and the earpiece", exit: "[[exit/exfiltrate-via-boat]] (level 3: also [[exit/exfiltrate-in-don-yatess-car]])", alive: "the [[npc/sniper-team|sniper team]]; level 3 everyone but the five targets" }
-    goal: "Level 1: the earpiece from the storeroom behind the [[area/silo]], then [[target/alfredo-gonzales]] and [[target/daniel-limpano]] in the [[area/lower-gardens]] marked with the camera and shot by the team. Level 2 adds [[target/fabian-hector]] on the bedroom balcony and [[target/ben-torro]] in the [[area/villa-back-yard]]; level 3 [[target/antonio-lopez]]."
+    ruleset: none
+    status:
+      kills: "Only the [[npc/sniper-team|sniper team]] kills, on your camera's order; never kill or knock out the team. Level 3: kill nobody else at all."
+      seen: ok
+      bodies: "Level 3: every body hidden before you may leave; a target the team shoots into lavender, the pool or a roof counts as hidden (wiki)."
+      cameras: ok
+      clothes: "Levels 2 and 3: the outfit you start in, no change."
+      weapon: "your camera and the earpiece"
+      exit: "[[exit/exfiltrate-via-boat]] on levels 1 and 2, [[exit/exfiltrate-in-don-yatess-car]] on level 3"
+      alive:
+        - { who: "the [[npc/sniper-team|sniper team]], always; on level 3 everyone but the targets" }
+    levels: [{ level: 1, from: l1-earpiece }, { level: 2, from: l2 }, { level: 3, from: l3 }]
+    goal: "Level 1: the earpiece from the storeroom behind the [[area/silo]], then [[target/alfredo-gonzales]] and [[target/daniel-limpano]] in the [[area/lower-gardens]] marked with the camera and shot by the team. Level 2 adds [[target/fabian-hector]] on the bedroom balcony and [[target/ben-torro]] in the [[area/villa-back-yard]]; level 3 [[target/antonio-lopez]]: [[challenge/the-pasquel-consortium]]."
     rules:
-      - "Game data and wiki: every target must die by the team's [[item/sieger-300-tactical]]; killing or knocking out the team fails the level. Level 1 restricted loadout; level 2 adds No Disguise Changes; level 3 adds Targets Only and Hide all Bodies."
+      - "Game data and wiki: every target must die by the team's [[item/sieger-300-tactical]]; killing the sniper fails the level. Level 1 restricted loadout; level 2 adds No Disguise Changes; level 3 adds Targets Only and Hide All Bodies."
     loadout:
       start: start/pasquel-boatdock
-      suit: "Levels 1 and 2: Black & White Tuxedo Set; level 3: another suit; all fixed by the contract (game data)"
-      pistol: "none (restricted loadout)"
-      gear: ["None (restricted loadout)", "None (restricted loadout)"]
+      suit: "Levels 1 and 2: Black & White Tuxedo Set; level 3: [[unlock/the-black-dragon|The Black Dragon]]; all fixed by the contract (game data; the wiki says the tuxedo on every level)"
+      pistol: "Restricted by the contract"
+      gear: ["Restricted by the contract", "Restricted by the contract"]
       smuggle: null
       notes:
         - "Restricted loadout (wiki): the camera and Yates' boat key only."
     legs:
-      - { id: l1-earpiece, do: "Level 1: a Gaucho outfit; the earpiece",
-          text: "From the dock take a [[disguise/gaucho]] outfit from one of the guards near by (allowed on level 1). Sneak through the lavender and under the [[area/silo]], using the crates and pallets as cover, and climb in at the open window on the north wall of the storeroom behind it for the earpiece.",
-          note: "The wiki puts the earpiece in the storeroom behind the towers. HITMAPS has only the main mission's earpiece, in the [[area/lower-gardens]], so there is no marker: follow the objective marker in the game.",
-          sources: [mendoza-wiki-pasquel, mendoza-peacock, mendoza-hitmaps] }
-      - { id: l1, at: exit/exfiltrate-via-boat, do: "Level 1: two marks, two shots; back to the boat",
-          text: "Find [[target/alfredo-gonzales]] and [[target/daniel-limpano]] in the [[area/lower-gardens]]. Get close but not too close, scan each with the camera and give the order. A shot counts as an accident even when seen. Back to the dock and out by boat.",
-          sources: [mendoza-wiki-pasquel] }
-      - { id: l2, at: exit/exfiltrate-via-boat, do: "Level 2: no disguise change; Hector on the balcony, Torro in the back yard",
-          text: "You start with the earpiece and may not change outfit, so stay hidden. Take the Villa Key from the shed at the dock. Mark and shoot the two in the gardens, using the lavender. At the northeast of the garden a locked door leads to the villa grounds; mind the guard in front of it (he carries a Villa Key too). Climb a drain pipe by the steps to the back patio and mark [[target/fabian-hector]] from the roof below the balcony; mark [[target/ben-torro]] from the lavender in front of him. Back the same way and out by boat.",
-          sources: [mendoza-wiki-pasquel, mendoza-hitmaps] }
-      - { id: l3, at: exit/exfiltrate-in-don-yatess-car, do: "Level 3: targets only, bodies hidden; Lopez last; out in Yates' car", earns: [the-pasquel-consortium], marks: [item/yatess-car-keys],
-          text: "Knock out nobody you cannot hide without killing. Lure [[target/alfredo-gonzales]] and [[target/daniel-limpano]] into lavender with a thrown object before you have them shot. Do not knock out the gate guard. [[target/ben-torro]] falls into the pool when shot. For [[target/fabian-hector]], knock out the other [[disguise/mercenary|mercenary]] on the upper floor and put him in the closet or box of the bedroom, then have Hector shot and hide him there too; watch for the Yates couple on that balcony. [[target/antonio-lopez]]: when he smokes leaning over the bar by the [[area/villa-front-yard]] he falls into lavender, or on the south balcony upstairs onto the roof. Take the car keys from the bedside table of the [[area/villa-bedroom]] and drive away.",
-          sources: [mendoza-wiki-pasquel, mendoza-gp-exits, mendoza-hitmaps] }
+      - id: l1-earpiece
+        do: "Level 1: a Gaucho outfit; the earpiece"
+        text: "Rules of level 1: [[target/alfredo-gonzales]] and [[target/daniel-limpano]], by the team only. Take a [[disguise/gaucho]] outfit from a guard near the dock. Sneak through the lavender and under the [[area/silo]], using the crates and pallets as cover, and climb in at the open window on the north wall of the storeroom behind it for the earpiece."
+        note: "The wiki puts the earpiece in the storeroom behind the towers. HITMAPS has only the main mission's earpiece, so there is no marker: follow the objective marker in the game."
+        sources: [mendoza-wiki-pasquel, mendoza-peacock, mendoza-hitmaps]
+      - id: l1
+        at: exit/exfiltrate-via-boat
+        do: "Level 1: two marks, two shots; back to the boat"
+        text: "Find [[target/alfredo-gonzales]] and [[target/daniel-limpano]] in the [[area/lower-gardens]]. Get close but not too close, scan each with the camera and give the order. Back to the dock and out by boat."
+        note: "Wiki: a shot from the team counts as an accident even when seen."
+        sources: [mendoza-wiki-pasquel]
+      - id: l2
+        at: exit/exfiltrate-via-boat
+        marks: [item/villa-key]
+        do: "Level 2: Hector on the balcony, Torro in the back yard"
+        text: "Rules of level 2: also [[target/fabian-hector]] and [[target/ben-torro]]; no outfit change. You start with the earpiece: stay hidden. Take the Villa Key from the dock shed, have the two in the gardens shot from the lavender, open the north-east garden door, climb a drain pipe by the patio steps and mark Hector from the roof below his balcony, Torro from the lavender. Out by boat."
+        note: "Wiki: a guard walks in front of the garden door (he carries a Villa Key too)."
+        sources: [mendoza-wiki-pasquel, mendoza-hitmaps]
+      - id: l3
+        at: exit/exfiltrate-in-don-yatess-car
+        marks: [item/yatess-car-keys]
+        do: "Level 3: targets only, bodies hidden; Lopez last; out in Yates' car"
+        earns: [the-pasquel-consortium]
+        text: "Rules of level 3: also [[target/antonio-lopez]]; kill nobody else; hide every body; you wear [[unlock/the-black-dragon|The Black Dragon]]. Lure the two in the gardens into lavender first. Spare the gate guard. In the bedroom put the other [[disguise/mercenary|mercenary]] in the closet, then have Hector shot and hide him too. Lopez falls into lavender when shot at the bar by the [[area/villa-front-yard]]. Car keys from the bedside table; drive off."
+        note: "Wiki: Torro falls into the pool when shot; on the south balcony upstairs Lopez falls onto the roof. Watch for the Yates couple on the bedroom balcony. The feat is awarded when the level ends."
+        sources: [mendoza-wiki-pasquel, mendoza-gp-exits, mendoza-hitmaps, mendoza-peacock]
 
   - id: run-2
     title: "Escalation 2: The Gauchito Antiquity"
     scope: all
-    status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "Levels 2 and 3: the [[unlock/guru-suit|Guru Suit]], no change", weapon: "every target must be poisoned before it dies", exit: "level 1 and 2: [[exit/shrine]]; level 3: [[exit/grapefield-exit]]", alive: "each target until it is sick" }
-    goal: "Level 1: collect the Guru's syringe, grenade and suit, then [[target/franco-rios]] poisoned and killed ([[challenge/gauchito-start]], [[challenge/gauchito-level-1]]). Level 2: three workers of the [[area/fermentation-room]] poisoned and killed. Level 3: five people of the [[area/barrel-room]] and the fridge poisoned at once through the rerouted ventilation."
+    ruleset: none
+    status:
+      kills: ok
+      seen: ok
+      bodies: ok
+      cameras: ok
+      clothes: "Levels 2 and 3: the [[unlock/guru-suit|Guru Suit]], no change."
+      weapon: "every target must be sick from poison when it dies"
+      exit: "[[exit/shrine]] on levels 1 and 2, [[exit/grapefield-exit]] on level 3"
+      alive:
+        - { who: "each target until it is sick" }
+    levels: [{ level: 1, from: l1-syringe }, { level: 2, from: l2 }, { level: 3, from: l3 }]
+    goal: "Level 1: collect the Guru's syringe, grenade and suit, then [[target/franco-rios]] poisoned and killed ([[challenge/gauchito-start]], [[challenge/gauchito-level-1]]). Level 2: three workers of the [[area/fermentation-room]] poisoned and killed. Level 3: five people of the [[area/barrel-room]] and the fridge poisoned at once through the rerouted ventilation ([[challenge/the-gauchito-antiquity]])."
     rules:
-      - "Wiki: a target only counts as poisoned while it is sick; knocked out, alerted or recovered, it must be poisoned again before you kill it."
+      - "Wiki: a target counts as poisoned only while it is sick; knocked out, alerted or recovered, it must be poisoned again before you kill it."
+      - "Game data: restricted loadout on every level; levels 2 and 3 fix the [[unlock/guru-suit|Guru Suit]], the Guru's syringe and grenade and forbid outfit changes."
     loadout:
-      start: start/parking-lot
+      start: "Fixed by the contract: by the [[start/parking-lot]] on level 1, at the [[start/shrine]] on levels 2 and 3"
       suit: "Black & White Tuxedo Set on level 1, the [[unlock/guru-suit|Guru Suit]] on levels 2 and 3, fixed by the contract"
-      pistol: "none (restricted loadout)"
-      gear: ["Guru's Pen Syringe Emetic (from level 2, given by the contract)", "Guru's Emetic Grenade (from level 2, given by the contract)"]
+      pistol: "Restricted by the contract"
+      gear: ["Guru's Pen Syringe Emetic (levels 2 and 3, given by the contract)", "Guru's Emetic Grenade (levels 2 and 3, given by the contract)"]
       smuggle: null
       notes:
-        - "Restricted loadout (wiki): level 1 starts by the [[start/parking-lot]] with only the camera; levels 2 and 3 start at the [[start/shrine]]."
+        - "Restricted loadout (wiki): level 1 starts with only the camera."
     legs:
-      - { id: l1-syringe, do: "Level 1: a Gaucho outfit; the syringe behind the sniper team",
-          text: "Sneak through the parking area, lure a [[disguise/gaucho]] into the tunnel at its far end, knock him out and take his outfit. Up the [[area/silo]] by the stairs or the yellow beams and take the syringe from the table behind the [[npc/sniper-team|sniper team]] (the objective marker shows it; HITMAPS has no node for it, so there is no map marker).",
-          sources: [mendoza-wiki-gauchito] }
-      - { id: l1-items, at: item/villa-key, do: "Level 1: Villa Key from the dock shed; a Mercenary; grenade; Guru Suit in the attic",
-          text: "Take the Villa Key in the shed by the dock and let yourself in at the locked northwest gate of the villa. Lure a [[disguise/mercenary]] into the lavender by the wall, knock him out and take his outfit. The grenade lies on a table under the west patio by some wine crates (enforcers near). The [[unlock/guru-suit|Guru Suit]] is in the [[area/villa-attic]]: in by an open window from the pipes at the back, or by the ladder of the [[area/villa-bathroom]]. Put it on once, then your [[disguise/mercenary]] outfit again.",
-          sources: [mendoza-wiki-gauchito, mendoza-hitmaps] }
-      - { id: l1, at: exit/shrine, do: "Level 1: Rios sick, then killed; out at the Shrine", earns: [gauchito-start, gauchito-level-1],
-          text: "Poison [[target/franco-rios]] in the [[area/villa-back-yard]] with the syringe or the grenade when nobody looks. When the skull shows above him he goes to vomit in the [[area/villa-bathroom]]: kill him there and hide him. Out at the [[start/shrine|shrine]] in the cave of the cliff south of the villa, by the cliff path.",
-          sources: [mendoza-wiki-gauchito, mendoza-peacock] }
-      - { id: l2, at: exit/shrine, do: "Level 2: grenade on Escobar and Iglesias; syringe on Castillo; back to the Shrine",
-          text: "From the [[start/shrine]] right along the path and through the [[shortcut/backdoor]]. [[target/aurelio-escobar]] and [[target/patricio-iglesias]] stand together at the top of the [[area/fermentation-room]] talking about the pump: throw the grenade at both before Escobar walks off. One vomits over the railing outside: push him over. Kill the other where he vomits (the [[area/staff-restroom]]). [[target/montes-castillo]] mops by the grape crusher: syringe him and kill him when he is sick, then hide him behind the wooden panels at the back of the crusher. Back to the [[start/shrine|shrine]].",
-          note: "Wiki: Escobar talks to Castillo once only; if you miss both chances, restart the level.",
-          sources: [mendoza-wiki-gauchito] }
-      - { id: l3, at: exit/grapefield-exit, do: "Level 3: reroute the air, emetic into the ventilation, five sick targets killed", earns: [the-gauchito-antiquity], marks: [object/terminal, "object/ventilation-system#1", "item/emetic-rat-poison#1"],
-          text: "At the guest toilets north of the [[area/reception]], knock out the [[disguise/bodyguard|bodyguard]] while his guest is in the stall, take his pistol and keycard and hide him behind the keycard door. In the [[area/security-room]] choose 03 at the panel over the [[area/barrel-room]]. Down to the [[area/tech-room]], deal with its worker and [[disguise/gaucho]] (bodies down the shaft), put its rat poison into the ventilation system, switch it on and at once off again. The five targets get sick: three go to the guest toilets, two to the cave in the [[area/secret-tunnel]] behind the barrel door, where two mercenaries stand; kill each while sick. Out through the grapefields.",
-          note: "Wiki alternative: shoot all five with the silenced pistol before they leave the [[area/barrel-room]].",
-          sources: [mendoza-wiki-gauchito, mendoza-hitmaps] }
+      - id: l1-syringe
+        do: "Level 1: a Gaucho outfit; the syringe behind the sniper team"
+        earns: [gauchito-start]
+        text: "Rules of level 1: collect the syringe, the grenade and the [[unlock/guru-suit|Guru Suit]], then [[target/franco-rios]] poisoned and killed. Sneak through the parking area, lure a [[disguise/gaucho]] into the tunnel at its far end, knock him out, take his outfit. Up the [[area/silo]] and take the syringe from the table behind the [[npc/sniper-team|sniper team]]."
+        note: "Game data: the start feat pops when the contract starts. HITMAPS has no node for the syringe: follow the objective marker."
+        sources: [mendoza-wiki-gauchito, mendoza-peacock]
+      - id: l1-items
+        at: item/villa-key
+        do: "Level 1: Villa Key; a Mercenary; grenade; Guru Suit in the attic"
+        text: "Take the Villa Key in the dock shed and open the locked north-west gate of the villa. Lure a [[disguise/mercenary]] into the lavender by the wall, knock him out, take his outfit. The grenade lies on a table under the west patio by wine crates. The [[unlock/guru-suit|Guru Suit]] is in the [[area/villa-attic]]: put it on once, then the [[disguise/mercenary|Mercenary]]'s outfit again."
+        note: "Wiki: into the attic by an open window from the pipes at the back, or by the ladder in the [[area/villa-bathroom]]; enforcers near the grenade."
+        sources: [mendoza-wiki-gauchito, mendoza-hitmaps]
+      - id: l1
+        at: exit/shrine
+        do: "Level 1: Rios sick, then killed; out at the Shrine"
+        earns: [gauchito-level-1]
+        text: "Poison [[target/franco-rios]] in the [[area/villa-back-yard]] with the syringe or the grenade when nobody looks. When the skull shows above him he goes to vomit in the [[area/villa-bathroom]]: kill him there and hide him. Out at the [[start/shrine|shrine]] in the cave of the cliff south of the villa."
+        sources: [mendoza-wiki-gauchito, mendoza-peacock]
+      - id: l2
+        at: exit/shrine
+        do: "Level 2: grenade on Escobar and Iglesias; syringe on Castillo; back to the Shrine"
+        text: "Rules of level 2: three poisoned workers, no outfit change. Via the [[shortcut/backdoor]], throw the grenade at [[target/aurelio-escobar]] and [[target/patricio-iglesias]] at the top of the [[area/fermentation-room]]; push the one who vomits over the railing, kill the other in the [[area/staff-restroom]]. Syringe [[target/montes-castillo]] by the crusher, kill him sick, hide him behind its panels."
+        note: "Wiki: Escobar talks to Castillo once only; if you miss both chances, restart the level."
+        sources: [mendoza-wiki-gauchito]
+      - id: l3
+        at: exit/grapefield-exit
+        marks: [object/terminal, "object/ventilation-system#1", "item/emetic-rat-poison#1"]
+        do: "Level 3: air rerouted, emetic into the ventilation, five sick targets killed"
+        earns: [the-gauchito-antiquity]
+        text: "Rules of level 3: five poisoned targets. Knock out the [[disguise/bodyguard|bodyguard]] in the guest toilets, take his pistol and keycard. In the [[area/security-room]] choose 03. In the [[area/tech-room]] put its rat poison into the ventilation, switch it on and off again. Kill each while sick: three in the guest toilets, two in the cave of the [[area/secret-tunnel]]. Out via the fields."
+        note: "Wiki: hide the [[disguise/bodyguard|bodyguard]] behind the keycard door; the [[area/tech-room|Tech Room]]'s worker and [[disguise/gaucho|Gaucho]] go down the shaft; two mercenaries stand in the cave. Alternative: shoot all five with the silenced pistol before they leave the [[area/barrel-room]]."
+        sources: [mendoza-wiki-gauchito, mendoza-hitmaps, mendoza-peacock]
 
   - id: run-3
     title: "Escalation 3: The Envy Contention, every prescribed kill, silent, in the suit"
     scope: all
-    status: { kills: "Only the targets, each with its prescribed method; the Rival only on level 3", seen: "no", bodies: "No murdered body found; an accident body found at the moment of the accident is fine. McInnis' body must never be seen.", cameras: "If recorded, destroy the recording before the level ends; the recorder is in the [[area/security-room]].", clothes: "the suit you start in on every level", weapon: "per target: accident, crusher, knife, poison, explosion, electricity, sniper rifle", exit: "your seat by the [[area/parking-lot|Parking Lot]]", alive: "everyone but the targets" }
-    goal: "All three levels in one play-through, each target before the Rival gets it and with its prescribed method, without being seen and in the suit: [[challenge/unrivalled-assassin]], which also pays [[challenge/elusive-assassin]] and [[challenge/pedantic-assassin]]."
+    ruleset: "Silent Assassin, Suit Only"
+    status:
+      kills: "Only the targets, each with its prescribed method; the Rival only on level 3, after the other three. Never knock the Rival out: a knock-out fails the level like a kill (game data)."
+      seen: "no"
+      bodies: "No murdered body found; an accident body found at the moment of the accident is fine. McInnis' body must never be seen."
+      cameras: "Never be recorded: the recorder is in the [[area/security-room]], out of reach in the suit."
+      clothes: "[[unlock/the-odium-suit|The Odium Suit]] you start in, on every level."
+      weapon: "per target: accident, crusher, knife, poison, explosion, electricity, sniper rifle"
+      exit: "your seat by the [[area/parking-lot]], on every level"
+      alive:
+        - { who: "[[target/the-rival]]", until: l3 }
+        - { who: "everyone who is not a target" }
+    levels: [{ level: 1, from: l1 }, { level: 2, from: l2-lei }, { level: 3, from: l3-west }]
+    goal: "All three levels in one play-through from level 1, every target before the Rival gets it and by its prescribed method, unseen and in the suit: [[challenge/the-envy-contention-start]], [[challenge/the-envy-contention-level-1]], [[challenge/the-envy-contention]], [[challenge/adequate-assassin]], [[challenge/exhaustive-assassin]], [[challenge/pedantic-assassin]], [[challenge/elusive-assassin]], [[challenge/unrivalled-assassin]]."
     rules:
-      - "Game data: the three feats count the prescribed kills of levels 1, 2 and 3 of one play-through (1, 3 and 3 of them); starting level 1 resets them. A level finished with the rating broken still counts for [[challenge/pedantic-assassin]] but not for the other two, and it cannot be played again without resetting to level 1 (wiki). So when the silent or suit part breaks, restart that level from the pause menu; do not finish it."
-      - "The Rival cannot be stopped before level 3; Envy warns you before he strikes (wiki)."
+      - "Game data: the five assassin feats count the levels of one play-through started at level 1. A level finished with the rating broken still counts for Pedantic, Adequate and Exhaustive but not for Elusive and Unrivalled, and it cannot be replayed without resetting to level 1. So when the silent or suit part breaks, restart that level from the pause menu; do not finish it."
+      - "The Rival cannot be stopped before level 3; Envy warns you before he strikes (wiki). Game data: on levels 1 and 2, and on level 3 until the other three targets are dead, knocking the Rival out fails the level exactly as killing him does; so never knock him out, even to get past him."
+      - "Game data: Envy has no complications and fixes only the suit; the rest of the loadout is yours."
     loadout:
       start: start/envy-seat
-      suit: "The Odium Suit, fixed by the contract on all three levels (game data; it is the reward for starting this escalation, which you have; the wiki's walkthrough calls it the Black & White Tuxedo Set). It counts as your suit for [[challenge/unrivalled-assassin]]."
-      pistol: item/ica19-silverballer
-      gear: [item/lethal-pills, item/lockpick-mk-iii]
+      suit: "[[unlock/the-odium-suit|The Odium Suit]], fixed by the contract on all three levels (game data); it counts as your suit"
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "Envy has no complications (wiki); the loadout is yours. The pills are for Carlisle's appetizers on level 2. The level-2 knife and the level-3 rifle and case are given by Envy."
+        - "The [[gear/lethal-poison]] (pills or a vial) is for Carlisle's appetizers on level 2. The level-2 knife and the level-3 rifle with its case are given by Envy (wiki)."
+        - "The wiki's walkthrough plays in the Black & White Tuxedo Set; the game data fixes [[unlock/the-odium-suit|The Odium Suit]] on every level, and this guide follows the data."
     legs:
-      - { id: l1, do: "Level 1: Delgado electrocuted at the Asado lamp; back to your seat",
-          text: "Pick up the invitation behind the man smoking by the [[area/parking-lot]]. Take a screwdriver (shed by the dock, the barrel in the [[area/production-room]] or the [[area/cinema]]). When [[target/hector-delgado]] smokes east of the [[object/asado-pit]] by the hose and the electric lamp, sabotage the lamp beforehand, then turn the faucet on while he stands there: he is electrocuted. Kill him before the Rival poisons his wine. Sit down in your seat.",
-          note: "The same lamp corner as the main unit's Run 1 (HITMAPS: two faucets, three lamps east of the [[area/asado]]).",
-          sources: [mendoza-wiki-envy, mendoza-peacock, mendoza-hitmaps] }
-      - { id: l2-lei, at: object/grape-crusher, do: "Level 2: Lei into the grape crusher",
-          text: "Down the cliff path to the [[area/malbec-field]] (knock out the [[disguise/gaucho]] in the middle of the path and hide him), up the crates and in at the vent you open with your camera. Crouch along the conveyor belt, then left up to the crusher, behind the worker there: knock him out and hide him. Push [[target/sister-lei]] into the crusher before she sees you.",
-          sources: [mendoza-wiki-envy] }
-      - { id: l2-mcinnis, do: "Level 2: McInnis with the Cat's Claw, unseen",
-          text: "Take the wrench from the table by the worker with the clipboard next to the crusher. Kill [[target/derek-mcinnis]] with [[item/cats-claw]] when nobody can see: when he cleans the floor of the crusher, then hide him behind its wooden panels, or after you have broken the wine pump, when he goes outside to smoke and stands by a crate. Nobody may ever see his body.",
-          sources: [mendoza-wiki-envy] }
-      - { id: l2, do: "Level 2: lethal pills on Carlisle's appetizers; back to your seat",
-          text: "At the wine table north of the [[object/asado-pit]], when [[target/emma-carlisle]] stands near and the man who also tastes the appetizers looks away, put the [[item/lethal-pills]] on them. Be quick: the Rival rigs a gas heater lamp next to her. Back to your seat.",
-          note: "Wiki: a lethal vial can also be made from a poisonous flower in the distillation kit in the corridor behind the table, repaired with the wrench.",
-          sources: [mendoza-wiki-envy] }
-      - { id: l3-west, at: object/shaft, do: "Level 3: a propane flask down the chimney onto West",
-          text: "Take a propane flask (behind the [[start/shrine]] or in the shed by the dock), climb the pipes into the [[area/villa-bedroom]] and drop it down the chimney shaft when [[target/helen-west]] stands at the fireplace of the [[area/villa-foyer]] below: it explodes next to her.",
-          note: "You may first take the Rival's rifle off its mount on the [[area/silo]] and drop it: he then has to walk to his targets, which gives you more time (wiki).",
-          sources: [mendoza-wiki-envy, mendoza-hitmaps] }
-      - { id: l3-dhar, do: "Level 3: Dhar electrocuted in the back yard", marks: ["object/faucet#15", "object/faucet#16", "object/lamp#1", "object/lamp#2"],
-          text: "Turn on the tap of the [[area/villa-back-yard]] so the water runs to the electric floor lamp where [[target/karan-dhar]] stops. From the [[area/villa-roof]], shoot the lamp with the [[item/jaeger-7-green-eye]] when he stands in the water and no guard does.",
-          unverified: "The wiki does not say which of the back yard lamps; HITMAPS has four lamps and two taps there. Marked are the two taps and the lamp nearest each; shoot whichever stands in the water where he stops.",
-          sources: [mendoza-wiki-envy, mendoza-hitmaps] }
-      - { id: l3-rutter, at: area/asado, do: "Level 3: Rutter knocked out in the lavender, shot with the rifle",
-          text: "When Envy warns that the Rival is about to strike, [[target/maxwell-rutter]] walks up to the [[area/asado]] floor and stands by a lavender patch. Hide in it, knock him out when he stands next to it and shoot him with the rifle there.",
-          sources: [mendoza-wiki-envy] }
-      - { id: l3, do: "Level 3: the Rival killed and hidden; back to your seat", earns: [pedantic-assassin, elusive-assassin, unrivalled-assassin],
-          text: "Now [[target/the-rival]] becomes a target and walks to his seat. Kill him somewhere quiet, for example in the tunnel between the [[area/parking-lot]] and the [[area/silo]] if he was using the rifle, and hide him. Sit down in your seat. The three feats pop at the end.",
-          sources: [mendoza-wiki-envy, mendoza-peacock, mendoza-wiki-escalations] }
+      - id: l1
+        marks: ["object/faucet#36", "object/faucet#37", "object/lamp#9", "object/lamp#10", "object/lamp#11"]
+        do: "Level 1: Delgado electrocuted at the Asado lamp; back to your seat"
+        earns: [the-envy-contention-start, the-envy-contention-level-1]
+        towards: [adequate-assassin, exhaustive-assassin, pedantic-assassin, elusive-assassin, unrivalled-assassin]
+        text: "Rules of level 1: [[target/hector-delgado]], by an accident, before the Rival. Take the invitation behind the man smoking by the [[area/parking-lot]] and a screwdriver (dock shed, barrel in the [[area/production-room]] or the [[area/cinema]]). Sabotage the lamp east of the [[object/asado-pit]]; when he smokes there, turn the faucet on. Then sit down in your seat."
+        note: "Wiki: kill him before the Rival poisons his wine. Game data: the start feat pops at the start, the level-1 feat when the level ends. HITMAPS: two faucets and three lamps there (marked)."
+        sources: [mendoza-wiki-envy, mendoza-peacock-envy, mendoza-hitmaps]
+      - id: l2-lei
+        at: object/grape-crusher
+        do: "Level 2: Lei into the grape crusher"
+        warn: [trespassing, unseen]
+        text: "Rules of level 2: [[target/sister-lei]] by the crusher, [[target/derek-mcinnis]] by a knife, [[target/emma-carlisle]] by poison. Down the cliff path to the [[area/malbec-field]] (knock out the [[disguise/gaucho|Gaucho]] on the path, hide him), up the crates and in at the vent you open with your camera. Along the belt to the crusher; knock out its worker, hide him; push Lei in unseen."
+        sources: [mendoza-wiki-envy, mendoza-peacock-envy]
+      - id: l2-mcinnis
+        do: "Level 2: McInnis with the Cat's Claw, unseen"
+        warn: [unseen]
+        text: "Take the wrench from the table by the worker with the clipboard next to the crusher. Kill [[target/derek-mcinnis]] with [[item/cats-claw]] when nobody can see: while he cleans the floor of the crusher (hide him behind its wooden panels), or after you have broken the wine pump, when he goes outside to smoke by a crate."
+        note: "Wiki: his body being found fails the rating, unlike the accidents."
+        sources: [mendoza-wiki-envy]
+      - id: l2
+        do: "Level 2: your poison on Carlisle's appetizers; back to your seat"
+        towards: [adequate-assassin, exhaustive-assassin, pedantic-assassin, elusive-assassin, unrivalled-assassin]
+        text: "At the wine table north of the [[object/asado-pit]], when [[target/emma-carlisle]] stands near and the man who also tastes the appetizers looks away, put your [[gear/lethal-poison]] on them. Be quick: the Rival rigs a gas heater lamp next to her. Back to your seat."
+        note: "Wiki: a lethal vial can also be made from a poisonous flower in the distillation kit in the corridor behind the table, repaired with the wrench."
+        sources: [mendoza-wiki-envy]
+      - id: l3-west
+        at: object/shaft
+        marks: [item/propane-flask]
+        do: "Level 3: a propane flask down the chimney onto West"
+        text: "Rules of level 3: [[target/helen-west]] by an explosion, [[target/karan-dhar]] by electricity, [[target/maxwell-rutter]] by a sniper rifle, then the Rival. Take a propane flask (behind the [[start/shrine]] or in the dock shed), climb the pipes into the [[area/villa-bedroom]] and drop it down the chimney shaft when West stands at the fireplace of the [[area/villa-foyer]]."
+        note: "Wiki: taking the Rival's rifle off its mount on the [[area/silo]] and dropping it makes him walk to his targets, which gives you more time."
+        sources: [mendoza-wiki-envy, mendoza-hitmaps]
+      - id: l3-dhar
+        marks: ["object/faucet#15", "object/faucet#16", "object/lamp#1", "object/lamp#2"]
+        do: "Level 3: Dhar electrocuted in the back yard"
+        text: "Turn on the tap of the [[area/villa-back-yard]] so the water runs to the electric floor lamp where [[target/karan-dhar]] stops. From the [[area/villa-roof]] shoot the lamp with the [[item/jaeger-7-green-eye]] when he stands in the water and no guard does."
+        unverified: "The wiki does not say which of the back yard lamps; HITMAPS has four lamps and two taps there. Marked are the two taps and the lamp nearest each; shoot whichever stands in the water where he stops."
+        sources: [mendoza-wiki-envy, mendoza-hitmaps]
+      - id: l3-rutter
+        at: area/asado
+        do: "Level 3: Rutter knocked out in the lavender, shot with the rifle"
+        warn: [unseen]
+        text: "When Envy warns that the Rival is about to strike, [[target/maxwell-rutter]] walks up to the [[area/asado]] floor and stands by a lavender patch. Hide in it, knock him out when he stands next to it and shoot him with the rifle there."
+        sources: [mendoza-wiki-envy]
+      - id: l3
+        do: "Level 3: the Rival killed and hidden; back to your seat"
+        earns: [the-envy-contention, adequate-assassin, exhaustive-assassin, pedantic-assassin, elusive-assassin, unrivalled-assassin]
+        text: "Now [[target/the-rival]] becomes a target and walks to his seat. Kill him somewhere quiet, for example in the tunnel between the [[area/parking-lot]] and the [[area/silo]] if he was using the rifle, and hide him. Sit down in your seat. The feats pop when the level ends."
+        note: "Game data: the completion and the five assassin feats are awarded when level 3 ends."
+        sources: [mendoza-wiki-envy, mendoza-peacock-envy, mendoza-wiki-escalations]
