@@ -1,77 +1,108 @@
-# Mumbai, mission Chasing a Ghost. Places, objects and map items come from HITMAPS; this file adds people,
-# outfits worn by people, his own gear and the rewards. Sources: Hitman wiki mission and challenge pages, HITMAPS notes.
+# Mumbai, mission Chasing a Ghost. Places, objects and map items come from HITMAPS; this file adds people, outfits worn
+# by people and the mastery rewards. Sources: Hitman wiki mission and challenge pages, HITMAPS notes, ludo.guide parts 499
+# to 528. People who roam have no pin.
 - { id: target/vanya-shah, type: target, name: Vanya Shah, wiki: Vanya Shah, aliases: [Vanya],
-    summary: "Target. The Queen of the Slums. Stays in the train yard with her escort unless a meeting calls her out." }
+    summary: "Target. The Queen of the Slums. Moves between the train yard, the bathing pool and the small courtyard by her carriage with her assistant Rima, unless a meeting calls her out." }
 - { id: target/dawood-rangan, type: target, name: Dawood Rangan, wiki: Dawood Rangan, aliases: [Rangan, Dawood],
-    summary: "Target. Film producer. Stays on the upper floors of his tower unless a meeting calls him out." }
-- { id: target/maelstrom, type: target, name: The Maelstrom, wiki: Wazir Kale, aliases: [Maelstrom, Wazir Kale],
+    summary: "Target. Film producer. Stays on the upper floors of his tower (third and fourth floor; he questions the mole on the floor above) unless a meeting or his portrait calls him out." }
+- { id: target/maelstrom, type: target, name: The Maelstrom, wiki: Wazir Kale, aliases: [Maelstrom, Wazir Kale, Wazir],
     summary: "Target. Wazir Kale, leader of the Crows. Walks the streets unmarked and looks different in every playthrough. He is marked once you have seen him at a meeting or hold his picture. Killing him unmarked counts all the same." }
 
 - { id: npc/kashmirian, type: npc, name: Karan Dhar, wiki: Karan Dhar, pin: item/apartment-key, aliases: [Kashmirian],
-    summary: "The Kashmirian, a hired sniper at the Sniper Spot in the chawl. He has a contract on Rangan and one on Vanya. The pin is the Apartment Key he carries (HITMAPS: \"Carried by the Kashmirian\"), where he stands at his rifle before his first shot. He leaves when his rifle is taken or when somebody else kills his mark." }
+    summary: "The Kashmirian, a hired sniper at the Sniper Spot in the chawl, with a contract on Rangan and one on Vanya. The pin is the Apartment Key he carries, where he stands at his rifle. He carries his laptop dongle unless you start at the Chawls. He leaves when his rifle is taken." }
 - { id: npc/rima-shah, type: npc, name: Rima Shah, aliases: [Rima],
-    summary: "Vanya's attendant. Walks with her, also to the meeting under the rowboat. Not a target." }
+    summary: "Vanya's attendant. Walks with her, also to the meeting under the rowboat; drinks first at the tea cart. Not a target." }
 - { id: npc/mike, type: npc, name: Mike, wiki: Mike,
-    summary: "Vanya's mole, held at the edge of the unfinished floor of the tower. Rangan questions him and in the end throws him off. He runs for good once Rangan is dead and the guard at the start of his walkway is gone." }
+    summary: "Vanya's mole, held at the edge of the unfinished floor of the tower. Rangan questions him and in the end throws him off. He runs for good once Rangan is dead and the guards at his walkway are gone." }
 - { id: npc/neha, type: npc, name: Neha,
     summary: "The Maelstrom's old love. Lives in the house on the hill with the flag pole on its roof." }
 - { id: npc/painter, type: npc, name: Soham Hussain, pin: object/place-item, aliases: [painter],
     summary: "Rangan's portrait painter in the Studio. He lacks one tube of paint. With it he fetches Rangan for a sitting." }
-- { id: npc/foreman, type: npc, name: Gurdeep Gokhale, aliases: [Laundry Foreman],
-    summary: "The new foreman of the Mumbai Laundry. Once the old business documents lie on his table he goes to meet Vanya on the Yellow Skywalk." }
+- { id: npc/foreman, type: npc, name: Gurdeep Gokhale, aliases: [new foreman],
+    summary: "The new foreman of the Mumbai Laundry. Once the old business documents lie on his table he goes to meet Vanya on the Yellow Skywalk, and walks back to his office afterwards." }
+- { id: npc/holy-man, type: npc, name: the Holy Man, aliases: [holy man],
+    summary: "Roams the slums on a loop through the streets; no fixed spot, so no marker. Look for him by the public toilet with the yellow door past the Tea Shops, on the bridge between the Slum Square and the Food District, or at the food stand of the Food District." }
+- { id: npc/sagar, type: npc, name: Sagar, aliases: [Sagar the barber],
+    summary: "The barber, upstairs over his closed shop by the Textile District, with his wife. His outfit, razor and key open the shop." }
+- { id: npc/gregory-arthur, type: npc, name: Gregory Arthur,
+    summary: "The lead actor of Rangan's film. Wanders the slums and stops on the bridge at the Slum Alley to be sick into the sewer." }
 
 - { id: disguise/holy-man, type: disguise, name: Holy Man, wiki: Holy Man (outfit),
-    summary: "Worn by the one Holy Man, who roams the slums on a loop through the streets; no fixed spot, so no marker. Look for him around the public toilet with the yellow door past the Tea Shops, or on the bridge between the Slum Square and the Food District. Gives access to nothing, but two challenges ask for it." }
+    summary: "Worn by the one Holy Man, who roams the slums. Gives access to nothing, but three challenges ask for it." }
 - { id: disguise/bollywood-bodyguard, type: disguise, name: Bollywood Bodyguard, wiki: Bollywood Bodyguard (outfit),
-    summary: "Rangan's own guards. Allowed in the whole tower and on the construction site; the only outfit allowed on the Fourth Floor. A clothes pile lies in Rangan's Bathroom only on Casual; otherwise it comes off a bodyguard, for example the one a running sink lures into that bathroom." }
-- { id: disguise/local-security, summary: "A clothes pile in the chawl, one floor below the start apartment. Allowed on the construction site and in the lower floors of the tower." }
-- { id: disguise/food-vendor, summary: "A clothes pile on the ground floor below the Foreman's Office. Needed to serve and poison tea openly." }
-- { id: disguise/metal-worker, summary: "Two clothes piles: one upstairs by the Foreman's Office, one upstairs in the Metal Worker's District. The Metal Forge start begins in it, but an outfit you start in does not count for Chameleon or Become a Metal Worker: put it on from a pile." }
-- { id: disguise/queens-guard, summary: "Vanya's guards. Two clothes piles: one by the Shopping District, one in the Mumbai Laundry. Gets you into the laundry and the train yard." }
-- { id: disguise/thug, summary: "A member of the Crows. Allowed on all their ground: the hill, the Crows' Back Alley, Rooftop, Guard Post and Hideout and their flats in the slums. Some Thugs see through it. The Hills start begins in it; one clothes pile lies west of the Slum Alley." }
+    summary: "Rangan's own guards. Allowed in the whole tower and on the construction site; the only outfit allowed on the Fourth Floor. On Professional there is no clothes pile: take it off a bodyguard, for example the one a running sink lures into Rangan's Bathroom." }
+- { id: disguise/barber, type: disguise, name: Barber, wiki: Barber (outfit), summary: "Sagar's outfit. Opens and runs the barber shop." }
+- { id: disguise/tailor, type: disguise, name: Local Tailor, wiki: Tailor (outfit), aliases: [Tailor outfit],
+    summary: "The tailor's outfit, from his shop by the Textile District. Vanya's servant leads him to her to take her measurements." }
+- { id: disguise/painter, type: disguise, name: Painter, wiki: Painter (outfit), summary: "The portrait painter's outfit. Most of the tower except the Security Room and the upper floors." }
+- { id: disguise/kashmirian, type: disguise, name: Kashmirian outfit, wiki: Kashmirian (outfit), summary: "The sniper's suit. Same access as your own suit; the Crows take him to the Maelstrom after a frisk." }
+- { id: disguise/laundry-foreman, type: disguise, name: Laundry Foreman, wiki: Laundry Foreman (outfit), summary: "The foreman's outfit. Attends Vanya's meeting on the Yellow Skywalk." }
+- { id: disguise/laundry-worker, type: disguise, name: Laundry Worker, wiki: Laundry Worker (outfit), summary: "The laundry, the sewers by it, the Yellow Skywalk and the civilian part of the train yard." }
+- { id: disguise/lead-actor, type: disguise, name: Lead Actor, wiki: Lead Actor (outfit), summary: "Gregory Arthur's outfit. The photo shoot at the tower starts for him." }
+- { id: disguise/dancer, summary: "A clothes pile behind the stairs that lead down from the Yellow Skywalk into the laundry. Counts like the Lead Actor for Become a Denim Angel." }
+- { id: disguise/bollywood-crew, type: disguise, name: Bollywood Crew, wiki: Bollywood Crew (outfit), summary: "The film crew. On Professional no pile: lure a crew member with the vacuum cleaner in the Tower Lobby." }
+- { id: disguise/elite-thug, type: disguise, name: Elite Thug, wiki: Elite Thug (outfit), summary: "The Crows' guards in the hideout and armory." }
+- { id: disguise/vanyas-servant, type: disguise, name: Vanya's Servant, wiki: Vanya's Servant (outfit), aliases: [Servant outfit],
+    summary: "Vanya's servants. Can poison food and drink at the tea cart once serving. A generator in the train yard lures one out." }
+- { id: disguise/queens-bodyguard, type: disguise, name: Queen's Bodyguard, wiki: Queen's Bodyguard (outfit),
+    summary: "Vanya's inner guards: the train yard ground floor except the bathing pool, the catwalks and the roof. The guard in the train yard's Security Room wears it." }
+- { id: disguise/local-security, summary: "A clothes pile in the chawl, one floor below the Chawls start apartment. Allowed on the construction site and in the lower floors of the tower." }
+- { id: disguise/food-vendor, summary: "A clothes pile on the ground floor of the Foreman's Office (east door locked on Professional). Needed to serve and poison food and tea openly." }
+- { id: disguise/metal-worker, summary: "Two clothes piles: one upstairs by the Foreman's Office, one upstairs in the Metal Workers' District. The Metal Forge start begins in it, but an outfit you start in does not count for Chameleon or Become a Metal Worker." }
+- { id: disguise/queens-guard, summary: "Vanya's guards. Two clothes piles: one in the Mumbai Laundry, one in the Shopping District. Gets you into the laundry and the outer train yard." }
+- { id: disguise/thug, summary: "A member of the Crows: the hill, their alleys, rooftop, guard post and hideout. Some Thugs see through it. One clothes pile lies west of the Slum Alley." }
 
 - { id: poi/nehas-house, type: poi, name: Neha's house, pin: object/glass-of-red-wine,
     summary: "The house on the hill. Table with two wine glasses outside by the kitchen door, flag pole on the roof. The game has no area name for it." }
 - { id: poi/vanyas-basin, type: poi, name: Vanya's wash basin,
-    summary: "A water basin on the side of the train yard, between the wagons, where Vanya washes her face alone; bushes next to it. Trespassing in any outfit. Not the Steam Pool. The game has no name for it and HITMAPS has no pin, so it has no marker: it lies behind the wagon with the camera recorder (the Security Room of the train yard), through which two walkthroughs reach it." }
+    summary: "A water basin on the side of the train yard, between the wagons, where Vanya washes her face alone; bushes next to it. Trespassing in any outfit. Not the Steam Pool. HITMAPS has no pin: it lies behind the wagon with the train yard's Security Room." }
 
 - { id: object/kick-ladder, name: Hill ladder, summary: "The ladder between the Junkyard and the hill. It hangs folded up: shoot it down from below, or kick it down from above." }
 - { id: object/glass-of-red-wine, summary: "Two glasses on the table outside Neha's house. The Maelstrom drinks from the one farther from the house when the flag calls him. Poisoning it is suspicious in any outfit." }
 - { id: object/flag-pole, summary: "On the roof of Neha's house. The button raises the flag and calls the Maelstrom to her. It can be pressed or shot. Two Thugs stand next to it and raise it themselves after a while." }
-- { id: object/forge, summary: "A brick or the Colored Smoke thrown into a forge colours the smoke. That is the signal for Vanya and Rangan to meet under the rowboat. The guides use the unattended one in the Junkyard, at the foot of the hill ladder." }
+- { id: object/forge, summary: "A brick or the Colored Smoke thrown into a forge colours the smoke: the signal for Vanya and Rangan to meet under the rowboat. The guides use the unattended one in the Junkyard, at the foot of the hill ladder." }
 - { id: object/rowboat, summary: "Hangs on the south side of the Crows' Guard Post, above the spot where Vanya and Rangan meet. A shot at its mounting drops it." }
 - { id: object/phone, summary: "Eight payphones. A call costs one coin and works only after you have read the Kashmirian's laptop, with exactly one of Rangan and Vanya dead. The other one then meets the Maelstrom." }
-- { id: object/laptop, summary: "The one in the Kashmirian's Apartment needs his dongle. Reading it is suspicious in any outfit. It gives the phone numbers." }
+- { id: object/laptop, summary: "The one in the Kashmirian's Apartment needs his dongle and gives the phone numbers; the one on the Fourth Floor is Rangan's. Reading either is suspicious in any outfit." }
 - { id: object/look-through-scope, name: The Kashmirian's rifle, summary: "On a tripod at the Sniper Spot, pointed at the Studio. Its scope is off: adjust it and he hits Rangan. Take the rifle and he runs." }
 - { id: object/place-item, name: Paint box, summary: "In the Studio. Takes the Tube of Paint. Suspicious unless you are dressed as the painter, so do it unseen." }
 - { id: object/laundry-business-documents, name: Foreman's table, summary: "In the Foreman's Office. Takes the Laundry Business Documents." }
-- { id: object/cup-of-tea-selectable, name: Tea booth, summary: "Four booths at the Tea Shops, one per flavour. The tea can be poisoned and served openly by a Food Vendor." }
+- { id: object/cup-of-tea-selectable, name: Tea booth, summary: "Four booths at the Tea Shops, one per flavour, and three more tea stands. The tea can be poisoned and served openly by a Food Vendor once serving." }
 - { id: object/rail-switch, summary: "In the Container Area. With a Lever in it you can send the train into the train yard." }
 - { id: object/crane, summary: "The crane controls, in a container on the construction site. From here the concrete pipe is moved over the Barge and dropped." }
-- { id: object/camera, summary: "All cameras are at the tower and in the train yard. None covers the hill, the Junkyard or the Crows' buildings by the water." }
+- { id: object/camera, summary: "Six on Professional: three at the tower and construction site, three at the train yard. None covers the hill, the Junkyard or the Crows' buildings by the water." }
 - { id: object/destroy-evidence, summary: "Two recorders: the Security Room in the tower and the Security Room in the train yard. Both are suspicious in any outfit." }
 
 - { id: item/brick, summary: "Knocks out when thrown. One lies next to the flag pole, several on the construction site. Thrown into a forge it colours the smoke like the Colored Smoke does. Hard Hat counts a brick knockout only on twelve fixed people of the construction site." }
-- { id: item/colored-smoke, summary: "Lies in a guarded room of the Crows' Hideout. The official way to send the smoke signal; a plain brick does the same." }
+- { id: item/colored-smoke, summary: "Lies in the Maelstrom's room in the Crows' Hideout. The official way to send the smoke signal; a plain brick does the same." }
 - { id: item/lever, summary: "For the Rail Switch. The nearest to the switch lies in the north-east of the Junkyard. It fills your hands." }
 - { id: item/beak-staff, summary: "Lethal in the hand and thrown. Illegal to carry and too big to hide." }
 - { id: item/expired-can-of-spaghetti-sauce, summary: "Knocks out in the hand or thrown. One lies on the table behind the Train Yard start, two at the Train Yard Entrance." }
-- { id: item/tube-of-paint, summary: "The paint the painter is missing. In the tower, on the level of the Security Room." }
+- { id: item/tube-of-paint, summary: "The paint the painter is missing. In the tower, under the north stairs of the floor of the Security Room." }
 - { id: item/laundry-business-documents, summary: "Notes of the old foreman. At the west corner of the Mumbai Laundry." }
 - { id: item/kashmirians-laptop-dongle, summary: "Lies next to you only at the Chawls start. From any other start the Kashmirian carries it." }
-- { id: item/luxury-apartment-keycard, summary: "Opens the upper floors of the tower. Several lie on the level of the Security Room." }
-- { id: item/coin, summary: "Yours from the loadout, and many on the map. A payphone call costs one." }
+- { id: item/luxury-apartment-keycard, summary: "Opens the upper floors of the tower. Several lie on the level of the Security Room, one in its storage room." }
+- { id: item/coin, summary: "Many on the map. A payphone call costs one, a tuk-tuk one or two, a cloth bundle five." }
+- { id: item/measuring-tape, summary: "The tailor's tool, on his desk. Counts as a garrote." }
 
-- { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol. Players shoot the ladder, the flag button and the rowboat mounting with it." }
-- { id: item/lethal-poison-vial, type: item, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "Loadout poison, one dose." }
-- { id: item/lockpick-mk-iii, type: item, name: Lockpick Mk III, wiki: Lockpick Mk III, summary: "Your lockpick. Opens most ordinary locked doors quietly." }
-- { id: item/sieger-300-ghost, type: item, name: Sieger 300 Ghost, wiki: Sieger 300 Ghost, summary: "Your silenced sniper rifle. Holding your breath slows time, which helps with moving targets." }
+- { id: unlock/ica19-silverballer-mk-ii, type: unlock, name: ICA19 Silverballer Mk II, wiki: ICA19 Silverballer Mk II, summary: "Mumbai mastery 2. A silenced pistol." }
+- { id: unlock/bartoli-12g-short-h, type: unlock, name: Bartoli 12G Short H, wiki: Bartoli 12G Short H, summary: "Mumbai mastery 5. A shotgun." }
+- { id: unlock/ica-remote-explosive-mk-ii, type: unlock, name: ICA Remote Explosive Mk II, wiki: ICA Remote Explosive Mk II, summary: "Mumbai mastery 7." }
+- { id: unlock/ica-proximity-micro-explosive, type: unlock, name: ICA Proximity Micro Explosive, wiki: ICA Proximity Micro Explosive, summary: "Mumbai mastery 10." }
+- { id: unlock/remote-emp-charge, type: unlock, name: Remote EMP Charge, wiki: Remote EMP Charge, summary: "Mumbai mastery 10. A tool that disables nearby electronics." }
+- { id: unlock/emetic-syringe-mk-ii, type: unlock, name: Emetic Syringe Mk II, wiki: Emetic Syringe Mk II, summary: "Mumbai mastery 13." }
+- { id: unlock/dak-x2-covert-special, type: unlock, name: DAK X2 Covert Special, wiki: DAK X2 Covert Special, summary: "Mumbai mastery 15. A suppressed sub-machine gun." }
+- { id: unlock/antique-curved-knife, type: unlock, name: Antique Curved Knife, wiki: Antique Curved Knife, summary: "Mumbai mastery 18. A melee weapon." }
+- { id: unlock/druzhina-34, type: unlock, name: Druzhina 34, wiki: Druzhina 34, summary: "Mumbai mastery 20. A piercing sniper rifle without a suppressor." }
 
 - { id: unlock/lethal-pills, type: unlock, name: Lethal Pills, wiki: Lethal Pills, summary: "Reward for Silent Assassin, Suit Only ×5 (counts across all maps)." }
 - { id: unlock/ica19-classicballer, type: unlock, name: ICA19 Classicballer, wiki: ICA19 Classicballer, summary: "Reward for Silent Assassin, Suit Only ×12." }
 - { id: unlock/classic-all-black-suit, type: unlock, name: Classic All-Black Suit, wiki: Classic All-Black Suit, summary: "Reward for Silent Assassin, Suit Only ×17." }
+- { id: unlock/classic-lockpick, type: unlock, name: Classic Lockpick, wiki: Classic Lockpick, summary: "Reward for Silent Assassin ×5." }
+- { id: unlock/classic-coin, type: unlock, name: Classic Coin, wiki: Classic Coin, summary: "Reward for Silent Assassin ×12." }
+- { id: unlock/fiber-wire-classic, type: unlock, name: Fiber Wire Classic, wiki: Fiber Wire Classic, summary: "Reward for Silent Assassin ×17." }
 - { id: unlock/remote-explosive-classic-rubber-duck, type: unlock, name: Remote Explosive Classic Rubber Duck, wiki: Remote Explosive Classic Rubber Duck, summary: "Reward for Sniper Assassin ×5." }
 - { id: unlock/black-leather-briefcase, type: unlock, name: Black Leather Briefcase, wiki: Black Leather Briefcase, summary: "Reward for Sniper Assassin ×12." }
-- { id: unlock/bartoli-woodsman-covert, type: unlock, name: ICA Bartoli Woodsman Hunting Rifle Covert, wiki: ICA Bartoli Woodsman Hunting Rifle Covert, summary: "Reward for Sniper Assassin ×17." }
+- { id: unlock/bartoli-woodsman-covert, type: unlock, name: ICA Bartoli Woodsman Hunting Rifle Covert, wiki: ICA Bartoli Woodsman Hunting Rifle Covert, summary: "Reward for Sniper Assassin ×17: suppressed and piercing. If you followed the earlier guides, Run 2 of this mission is your seventeenth." }
 - { id: unlock/fiber-wire-red-tie, type: unlock, name: Fiber Wire Red Tie, wiki: Fiber Wire Red Tie, summary: "Reward for A Tie to Die For." }
 - { id: unlock/rifle-case, type: unlock, name: Rifle Case, wiki: Rifle Case (Hitman 3), summary: "Reward for Back to Basics." }

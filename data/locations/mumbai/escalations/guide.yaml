@@ -13,8 +13,19 @@
 # straightforward ones. A third spent five hours on level 3 of The Hirani Evacuation. So: Dubious, Divine, Han, Chameleon,
 # Hirani, Raaz (last because its written level 3 route is cut off in the middle).
 # Escalations cannot be saved (EnableSaving is false in every contract file), so no run here has a save, a load or a quick save.
+# Rewritten 2026-12-22 for the from-zero walkthroughs: gear asked for by capability (the earlier version named the owner's items),
+# rule sets and escalation levels declared, level rules moved from the step texts into notes, Track 2 tiers 7 and 8 noted.
 intro: >-
-  Six escalation contracts, three levels each, played on the map of Chasing a Ghost. Each one pays a single feat of 4,000 XP when its third level is done, 24,000 XP in all. Each one is also a step on the cross-map "Escalation Track 2" tiers, which unlock items: your screen shows 2 of 11 tiers, so you have finished three to five such escalations, the third tier ([[unlock/ica-remote-concussion-device]]) comes at six and the fourth ([[unlock/magnesium-pouch]]) at nine, and these six reach both. Escalations cannot be saved: there is no save, no load and no quick save inside them, and a level you have passed cannot be played again unless you reset the whole contract to level 1. So the order is easiest first, and nothing optional is attached to any level.
+  Six escalation contracts, three levels each, played on the map of Chasing a Ghost: 24,000 XP, one feat of 4,000 XP each when
+  its third level is done; the XP counts toward Mumbai mastery. Play them after Chasing a Ghost and Illusions of Grandeur, at
+  mastery 20, so every start and stash is open. Order, easiest first: [[challenge/the-dubious-cohabitation]],
+  [[challenge/the-divine-descendance]], [[challenge/the-han-encasement]], [[challenge/the-chameleon-anonymity]],
+  [[challenge/the-hirani-evacuation]], [[challenge/the-raaz-algorithm]]. Each finished escalation also counts on the cross-map
+  Escalation Track 2 of HITMAN 2: after the earlier guides (Hawke's Bay one, Miami seven, Santa Fortuna seven) these are your
+  sixteenth to twenty-first, and the tiers at 18 and 21 pay the [[unlock/tac-smg-covert]] and the
+  [[unlock/ica-micro-remote-explosive]] (game data). Escalations cannot be saved: no save, no load and no quick save, and a
+  passed level cannot be replayed without resetting the contract to level 1. The current game has exactly these six here; two
+  more in the Peacock data (Artemis, Khakiasp) are Peacock's own and left out.
 rules:
   - "No saving. A mistake that breaks a rule fails the level on the spot and you start that level again from the planning screen. The plan therefore has no save and no load anywhere."
   - "A passed level is gone: the game offers the next level only. The one way back is to reset the contract to level 1 in the menu, which throws away the levels already done. Read a level through before you start it."
@@ -24,11 +35,13 @@ rules:
   - "You choose start and gear again at the planning screen of every level. Each run's loadout page shows level 3; its notes say what levels 1 and 2 take instead."
   - "Levels 1 and 2 are the rehearsal for level 3: every level repeats the earlier targets. Use them to learn the patrols."
   - "You own no screwdriver and no wrench. Nothing here needs one: sockets and canisters are shot."
-  - "The order is easy first, from three forum players: one ranking of all these escalations, one list of the short ones, and one account of how long [[challenge/the-hirani-evacuation]] took. How many levels of each you may already have passed is not visible in your recording; the game starts you at the level you are on."
+  - "The order is easy first, from three forum players: one ranking of all these escalations, one list of the short ones, and one account of how long [[challenge/the-hirani-evacuation]] took. The game starts you at the level you are on."
 runs:
   - id: run-1
     title: "Escalation 1: The Dubious Cohabitation"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-spot }, { level: 2, from: l2-chabra }, { level: 3, from: l3-coin }]
     status: { kills: "Never touch [[npc/kashmirian|the Kashmirian]] on level 3; other kills are fine.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "sniper rifle, fired from the [[area/chawl|chawl]] building only", exit: "[[exit/main-street]], on every level", alive: "[[npc/kashmirian|the Kashmirian]] always on level 3, awake and unhurt; each target until you are in position" }
     goal: "A shooting gallery from the top of the [[area/chawl|chawl]]: one guard on the building site, then one in the tower, then one on the roof of the [[area/train-yard|train yard]]. The catch on level 3 is that the sniper who owns the spot may not be touched."
     rules:
@@ -40,8 +53,9 @@ runs:
     loadout:
       start: start/chawls
       suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/sieger-300-ghost, item/ica-briefcase]
+      pistol: gear/silenced-pistol
+      gear: [gear/briefcase, gear/lockpick]
+      inCase: "A suppressed [[gear/sniper-rifle]]"
       smuggle: "[[item/coin]] in the [[pickup/balcony-pot]] stash"
       notes:
         - "The start is the apartment one floor below the [[area/sniper-spot]]. No agency pickup is nearer than the start itself, so the rifle rides in the gear with the briefcase; level 3 needs the case anyway to carry the rifle to a second position."
@@ -57,8 +71,7 @@ runs:
           sources: [wiki-dubious-cohabitation, ludo-mumbai-530] }
       - { id: l1-exit, at: exit/main-street, do: "Level 1: leave by Main Street", text: "Wait for the kill notification while you are still upstairs. Then drop the rifle, go down the stairs and out of the front entrance. The [[exit/tuk-tuk]] outside the north entrance is nearer but costs coins.", sources: [ludo-mumbai-530, wiki-dubious-cohabitation, mumbai-esc-peacock-dubious] }
       - { id: l2-chabra, at: area/sniper-spot, aim: target/abdul-chabra, do: "Level 2: the bodyguard in the tower",
-          text: "Rules of level 2: eliminate [[target/hemant-laghari|Laghari]] and [[target/abdul-chabra|Chabra]] from the [[area/chawl|chawl]] building, each in an accident or with a sniper rifle. Take the spot as on level 1. [[target/abdul-chabra|Chabra]] is on the [[area/fourth-floor]]: he stands at an open pane by the lift shaft, then smokes next to a [[object/gas-canister]] by a laptop. Shoot that canister once. When he lights up there, it kills him as an accident. Do not leave the building before that.",
-          note: "A plain rifle shot at the pane works too and is over at once; his body is then found soon, which costs nothing here. Use it if he is slow to light up.",
+          text: "Take the spot as on level 1. [[target/abdul-chabra|Chabra]] is on the [[area/fourth-floor]]: he stands at an open pane by the lift shaft, then smokes next to a [[object/gas-canister]] by a laptop. Shoot that canister once. When he lights up there, it kills him as an accident. Do not leave the building before that.", note: "Rules of level 2: eliminate [[target/hemant-laghari|Laghari]] and [[target/abdul-chabra|Chabra]] from the [[area/chawl|chawl]] building, each in an accident or with a sniper rifle. A plain rifle shot at the pane works too and is over at once; his body is then found soon, which costs nothing here. Use it if he is slow to light up.",
           sources: [wiki-dubious-cohabitation, mumbai-esc-peacock-dubious] }
       - { id: l2-laghari, at: area/sniper-spot, aim: target/hemant-laghari, do: "Level 2: the guard on the building site", text: "As on level 1. You can do it while the canister leaks.", sources: [wiki-dubious-cohabitation] }
       - { id: l2-exit, at: exit/main-street, do: "Level 2: leave by Main Street", text: "Wait upstairs for both kill notifications before you go: a target who dies while you are outside the building fails the level.", sources: [wiki-dubious-cohabitation, mumbai-esc-peacock-dubious] }
@@ -71,14 +84,16 @@ runs:
           sources: [wiki-dubious-cohabitation, mumbai-esc-forum-kashmirian, mumbai-esc-peacock-complications] }
       - { id: l3-two, at: area/sniper-spot, aim: target/abdul-chabra, do: "Level 3: the two from the Sniper Spot", text: "Canister for [[target/abdul-chabra|Chabra]], then [[target/hemant-laghari|Laghari]], as on level 2. Wait for both kill notifications. Then pack your rifle back into the briefcase.", sources: [wiki-dubious-cohabitation, mumbai-esc-peacock-dubious] }
       - { id: l3-dhar, do: "Level 3: the bodyguard on the roof, from the lower balcony",
-          text: "Carry the closed case down to the [[poi/kashmirians-balcony|balcony outside the Kashmirian's Apartment]], on the southern corner one floor below, and go to its end. [[target/vivaan-dhar|Dhar]] patrols a walkway on the roof of the [[area/train-yard|train yard]], under the [[area/water-tanks]]. He walks to a point on your right and stops; a small gap in the roof shows his head there. Unpack and shoot.",
+          text: "Carry the closed case down to the [[poi/kashmirians-balcony|balcony outside the Kashmirian's Apartment]], on the southern corner one floor below, and go to its end. [[target/vivaan-dhar|Dhar]] patrols a walkway on the roof of the [[area/train-yard|train yard]], under the [[area/water-tanks]]. He stops at a point on your right, where a small gap in the roof shows his head. Unpack and shoot.",
           unverified: "The position comes from the wiki alone; the written route is cut off before this level, and the one forum player who describes it says only that the last target needs 'a bit of a strange angle for the shot'. The game checks this kill against the building as it does the others, so stay on the balcony until the notification comes. Take him last: other bodyguards on the roof may find him. If you cannot reach the balcony with the case, the wiki's other way is to climb: over the balcony of the [[area/sniper-spot]], down the pipe, along the ledge to the balcony below and on to its end.",
           sources: [wiki-dubious-cohabitation, mumbai-esc-forum-ranking-2021, mumbai-esc-peacock-dubious] }
       - { id: l3-exit, at: exit/main-street, do: "Level 3: leave at once by Main Street", earns: [the-dubious-cohabitation], text: "When the third notification has come, leave the rifle and go. The contract is complete when you leave.", sources: [wiki-dubious-cohabitation] }
 
   - id: run-2
     title: "Escalation 2: The Divine Descendance"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-serve }, { level: 2, from: l2-bottle }, { level: 3, from: l3-pistol }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "level 2: an accident for the Holy Man; level 3: a loud gun for him, an accident for the citizen", exit: "a [[exit/tuk-tuk]] on levels 1 and 2, [[exit/boat]] on level 3", alive: "[[target/kafe-hudsa|Hudsa]] and [[target/lucky-parminder|Parminder]] each until his own prescribed death; on level 3 everyone else awake but one" }
     goal: "The Holy Man walks a loop through the streets, and a citizen stands on it. Level 1 is a poisoned plate; level 3 is the hard one, with a loud shot that nobody may trace and only one knockout to spend."
     rules:
@@ -90,22 +105,21 @@ runs:
     loadout:
       start: start/metal-forge
       suit: "Start disguise: [[disguise/metal-worker]]"
-      pistol: item/hwk21
-      gear: [item/lockpick-mk-iii, item/coin]
-      smuggle: "[[item/krugermeier-2-2]] in the [[pickup/beach]] stash (level 3 only)"
+      pistol: gear/unsilenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: "[[gear/silenced-pistol]] in the [[pickup/beach]] stash (level 3 only)"
       notes:
-        - "Level 1 instead: [[start/slums]] start as a [[disguise/food-vendor]], [[item/lethal-poison-vial]] and coins. Level 2 instead: this start, [[item/ica19-silverballer]] as the pistol, [[item/lethal-poison-vial]] and coins, nothing smuggled."
-        - "Level 3 needs two pistols: the loud [[item/hwk21]] for [[target/kafe-hudsa|Hudsa]] and a silenced one for the wall socket. Only one fits the holster, so the written route puts the silenced one into the [[pickup/beach]] stash."
+        - "Level 1 instead: [[start/slums]] start as a [[disguise/food-vendor]], [[gear/lethal-poison]] and coins. Level 2 instead: this start, [[gear/silenced-pistol]] as the pistol, [[gear/lethal-poison]] and coins, nothing smuggled."
+        - "Level 3 needs two pistols: the loud [[gear/unsilenced-pistol]] for [[target/kafe-hudsa|Hudsa]] and a silenced one for the wall socket. Only one fits the holster, so the written route puts the silenced one into the [[pickup/beach]] stash."
         - "HITMAPS shows locked doors a few steps from that stash. If one is in the way, you carry the lockpick."
         - "The doors of the [[poi/radio-house]] are locked: lockpick. As a [[disguise/metal-worker]] you may be inside."
     legs:
       - { id: l1-serve, at: object/food-plate-selectable, do: "Level 1: poison a plate and serve the Holy Man",
-          text: "Rules of level 1: eliminate [[target/kafe-hudsa|Hudsa]], any method, any disguise, no complication. You start behind a food stall in the [[area/food-district]]. Put the [[item/lethal-poison-vial]] on the plate; in this outfit nobody minds. [[target/kafe-hudsa|Hudsa]] comes walking from the direction of the [[area/central-square]]. Serve him when he passes, and step away from the stall once he eats and the Thug nearby looks elsewhere.",
+          text: "You start behind a food stall in the [[area/food-district]]. Put the [[gear/lethal-poison]] on the plate; in this outfit nobody minds. [[target/kafe-hudsa|Hudsa]] comes walking from the direction of the [[area/central-square]]. Serve him when he passes, and step away from the stall once he eats and the Thug nearby looks elsewhere.", note: "Rules of level 1: eliminate [[target/kafe-hudsa|Hudsa]], any method, any disguise, no complication.",
           sources: [wiki-divine-descendance, ludo-mumbai-531, mumbai-esc-peacock-divine, hitmaps-mumbai] }
       - { id: l1-exit, at: "exit/tuk-tuk#4", do: "Level 1: leave by the nearest Tuk-Tuk", text: "Wait for the kill notification first. This driver wants one coin (HITMAPS); the others on the map want two.", sources: [ludo-mumbai-531, hitmaps-mumbai] }
       - { id: l2-bottle, at: "object/water-bottle#7", do: "Level 2: poison the citizen's water bottle",
-          text: "Rules of level 2: eliminate [[target/kafe-hudsa|Hudsa]] in an accident and [[target/lucky-parminder|Parminder]] by any method, any disguise, no complication. From the start run to the [[area/shopping-district]]. Across from the north stairs to [[area/mumbai-hills]] stands the bottle [[target/lucky-parminder|Parminder]] drinks from. Pour the vial in while he is at the far end of his walk and nobody looks: it is suspicious in any outfit.",
-          note: "The wiki's other way: serve him poisoned tea from the booth of the [[area/tea-shops]] nearest to him, which needs the [[disguise/food-vendor]] outfit.",
+          text: "From the start run to the [[area/shopping-district]]. Across from the north stairs to [[area/mumbai-hills]] stands the bottle [[target/lucky-parminder|Parminder]] drinks from. Pour the vial in while he is at the far end of his walk and nobody looks: it is suspicious in any outfit.", note: "Rules of level 2: eliminate [[target/kafe-hudsa|Hudsa]] in an accident and [[target/lucky-parminder|Parminder]] by any method, any disguise, no complication. The wiki's other way: serve him poisoned tea from the booth of the [[area/tea-shops]] nearest to him, which needs the [[disguise/food-vendor]] outfit.",
           sources: [wiki-divine-descendance, ludo-mumbai-531, hitmaps-mumbai] }
       - { id: l2-sign, do: "Level 2: drop a shop sign on the Holy Man",
           text: "Back to the [[area/metal-workers-district]] and up the outside stairs of the [[poi/radio-house]]. [[target/kafe-hudsa|Hudsa]] walks into the district and stops under a small sign. Shoot the sign with the silenced pistol while he stands there.",
@@ -113,14 +127,13 @@ runs:
           sources: [ludo-mumbai-531, wiki-divine-descendance, hitmaps-mumbai] }
       - { id: l2-exit, at: "exit/tuk-tuk#3", do: "Level 2: leave by the Tuk-Tuk north of the district", text: "Both kill notifications must have come. The driver wants two coins.", sources: [ludo-mumbai-531, hitmaps-mumbai] }
       - { id: l3-pistol, at: pickup/beach, do: "Level 3: fetch the silenced pistol from the stash",
-          text: "Rules of level 3: eliminate [[target/kafe-hudsa|Hudsa]] with a non-silenced firearm and [[target/lucky-parminder|Parminder]] in an accident, and you may pacify one person in the whole level; a second knockout fails it. In the game's data [[target/kafe-hudsa|Hudsa]] must die by a bullet from a weapon without a silencer; anything else that kills him fails the level. Go through the [[area/tea-shops]] to the stash by the water and take the [[item/krugermeier-2-2]].",
-          note: "The written route first looks into the alley off the [[area/shopping-district]] and leaves for the stash when the patrolling Thug starts talking to the standing one. That is its clock for everything after.",
+          text: "In the game's data [[target/kafe-hudsa|Hudsa]] must die by a bullet from a weapon without a silencer; anything else that kills him fails the level. Go through the [[area/tea-shops]] to the stash by the water and take the [[gear/silenced-pistol]].", note: "Rules of level 3: eliminate [[target/kafe-hudsa|Hudsa]] with a non-silenced firearm and [[target/lucky-parminder|Parminder]] in an accident, and you may pacify one person in the whole level; a second knockout fails it. The written route first looks into the alley off the [[area/shopping-district]] and leaves for the stash when the patrolling Thug starts talking to the standing one. That is its clock for everything after.",
           sources: [wiki-divine-descendance, ludo-mumbai-531, mumbai-esc-peacock-divine, mumbai-esc-peacock-complications, hitmaps-mumbai] }
       - { id: l3-house, at: "item/iron#2", do: "Level 3: lay a trail of coins in the workshop house",
           text: "Enter the [[poi/radio-house]] by its north door, pick the lock, and go upstairs. Take the [[item/iron]]. Lay one coin on the balcony in front of the door, one a few steps inside and one near the closet. Then crouch on the balcony.",
           sources: [ludo-mumbai-531, wiki-divine-descendance] }
       - { id: l3-hudsa, at: "poi/radio-house#1", do: "Level 3: lure the Holy Man upstairs and shoot him",
-          text: "When [[target/kafe-hudsa|Hudsa]] reaches the stack of trash bags at the corner below, throw the iron onto the balcony where it meets the metal stairs and pick it up again. He comes up and follows the coins inside. Go in, keep the door open, and when he bends for the last coin shoot him with the [[item/hwk21]], holster it and put him into the closet. Leave by the inside stairs and the south door.",
+          text: "When [[target/kafe-hudsa|Hudsa]] reaches the stack of trash bags at the corner below, throw the iron onto the balcony where it meets the metal stairs and pick it up again. He comes up and follows the coins inside. When he bends for the last coin, shoot him with the [[gear/unsilenced-pistol]], holster it and put him into the closet. Leave by the inside stairs and the south door.",
           note: "Another worker of the district sometimes comes into this house. If he is in the way, shoot him with the silenced pistol: a kill does not use up your one knockout.",
           unverified: "One written source, and it says itself that this part varies: the other worker may stand on the balcony, and the guard who comes for the shot may take either staircase. The wiki's own lure is the [[object/transistor-radio]] in the same house, switched on as he passes.",
           sources: [ludo-mumbai-531, ludo-mumbai-532, wiki-divine-descendance] }
@@ -135,7 +148,9 @@ runs:
 
   - id: run-3
     title: "Escalation 3: The Han Encasement"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-crane }, { level: 2, from: l2-taser }, { level: 3, from: l3-prepare }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the crane, then electricity, then an explosion", exit: "[[exit/main-street-north]], on every level", alive: "[[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] until the cylinder hangs still above them; [[target/dev-bedi|Bedi]] until the other three are dead" }
     goal: "A concrete cylinder dropped on two guards, then a taser in a puddle, then a gas canister. On level 3 the kills must follow each other within 60 seconds, so everything is set up before the first one."
     rules:
@@ -147,23 +162,22 @@ runs:
     loadout:
       start: start/barge
       suit: "Start disguise: [[disguise/local-security]]"
-      pistol: item/ica19-silverballer
-      gear: [item/lockpick-mk-iii, item/ica-proximity-taser]
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/taser]
       smuggle: "[[item/coin]] at the [[pickup/construction-site]] agency pickup"
       notes:
         - "Level 1 needs none of the gear; take it anyway and walk the route."
         - "The lockpick is for the crane container, locked from level 2. The wiki's other way is a crowbar lying near the bay, which is loud."
-        - "Your own [[item/ica-proximity-taser]] is the written route's tool for [[target/hemant-laghari|Laghari]]. The wiki's way is the [[item/car-battery]] that lies next to the crane controls, thrown into the same puddle."
+        - "You own both kinds of [[gear/taser]]: the ICA Proximity Taser (Miami mastery 10), which the written route drops for [[target/hemant-laghari|Laghari]], and the ICA Remote Taser (Santa Fortuna mastery 17). Take the remote one: it goes off only when you press, so a wrong guard in the puddle does not spend it. The wiki's way is the [[item/car-battery]] that lies next to the crane controls, thrown into the same puddle."
         - "The pickup is the green container in the middle of the [[area/construction-site|construction site]]. From level 2 its back is locked, the other side is open. The coins move the guard who leans outside the crane container."
     legs:
       - { id: l1-crane, at: object/crane, do: "Level 1: drop the cylinder on the two guards",
-          text: "Rules of level 1: eliminate [[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] with the crane. Both stand on the [[area/barge|Barge]] where you start. Walk to the storage container in the south-west corner of the [[area/construction-site|construction site]]; a guard leans outside it. Inside, use the controls to move the concrete cylinder over the two men. Wait until it has stopped swaying, then drop it.",
+          text: "Both stand on the [[area/barge|Barge]] where you start. Walk to the storage container in the south-west corner of the [[area/construction-site|construction site]]; a guard leans outside it. Inside, use the controls to move the concrete cylinder over the two men. Wait until it has stopped swaying, then drop it.", note: "Rules of level 1: eliminate [[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] with the crane.",
           sources: [wiki-mumbai-han, ludo-mumbai-533, mumbai-esc-peacock-han, hitmaps-mumbai] }
       - { id: l1-exit, at: exit/main-street-north, do: "Level 1: leave by Main Street - North", text: "Out through the [[area/tower-garden]]. The written route takes a [[exit/tuk-tuk]] on the [[area/central-square]] instead.", sources: [ludo-mumbai-533, hitmaps-mumbai] }
       - { id: l2-taser, at: object/water-pump, aim: target/hemant-laghari, do: "Level 2: pump, puddle, taser",
-          text: "Rules of level 2: eliminate [[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] with the crane and [[target/hemant-laghari|Laghari]] in an electrocution accident; the crane container is now locked. [[target/hemant-laghari|Laghari]] is north of the start. Switch on the [[object/water-pump]] when he stands next to the guard who leans on the cement pit; at any other moment the wrong guard comes. Drop the taser into the puddle and walk away. He comes to the pump and it kills him.",
-          note: "The taser goes off when someone moves next to it and kills whoever stands in the water (wiki). The game only asks that [[target/hemant-laghari|Laghari]] dies of an electric shock. That it is he who walks into the puddle depends on the moment you switch the pump on; the wiki and the written route agree on that moment. If another guard comes, the taser is spent on him: restart the level. The wiki's way: fetch the [[item/car-battery]] from beside the crane controls first, lure him the same way and throw it into the puddle when he stands in it; then stay unseen for a few seconds.",
-          sources: [ludo-mumbai-533, wiki-mumbai-han, mumbai-esc-wiki-proximity-taser, mumbai-esc-peacock-han, hitmaps-mumbai] }
+          text: "[[target/hemant-laghari|Laghari]] is north of the start. Switch on the [[object/water-pump]] when he stands next to the guard who leans on the cement pit; at any other moment the wrong guard comes. Drop the [[gear/taser]] into the puddle and step out of sight. When he stands at the pump in the water, set it off.", note: "Rules of level 2: eliminate [[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] with the crane and [[target/hemant-laghari|Laghari]] in an electrocution accident; the crane container is now locked. The written route drops a proximity taser, which goes off by itself when he moves next to it (you own one from Miami mastery 10); the remote taser from Santa Fortuna mastery 17 does the same when you press the button and kills whoever stands in the water (wiki), which is why this guide takes it. The game only asks that [[target/hemant-laghari|Laghari]] dies of an electric shock. That it is he who walks into the puddle depends on the moment you switch the pump on; the wiki and the written route agree on that moment. If another guard comes, the taser is spent on him: restart the level. The wiki's way: fetch the [[item/car-battery]] from beside the crane controls first, lure him the same way and throw it into the puddle when he stands in it; then stay unseen for a few seconds.",
+          sources: [ludo-mumbai-533, wiki-mumbai-han, mumbai-esc-wiki-proximity-taser, mumbai-esc-wiki-remote-taser, miami-peacock-mastery, sf-peacock-mastery, mumbai-esc-peacock-han, hitmaps-mumbai] }
       - { id: l2-coins, at: pickup/construction-site, do: "Level 2: take the coins from the pickup", text: "From the open side of the green container.", sources: [ludo-mumbai-533, wiki-mumbai-han] }
       - { id: l2-door, at: object/crane, do: "Level 2: pick the crane container",
           text: "Throw a coin round the side of the container so that the leaning guard goes to look, and pick the lock while he is away. The written route subdues him instead.",
@@ -171,7 +185,7 @@ runs:
       - { id: l2-drop, at: object/crane, do: "Level 2: drop the cylinder", text: "As on level 1: align, wait until it hangs still, drop.", sources: [wiki-mumbai-han] }
       - { id: l2-exit, at: exit/main-street-north, do: "Level 2: leave by Main Street - North", text: "On the way out, watch where and when [[target/dev-bedi|Bedi]] stops to smoke. You need that on level 3.", sources: [hitmaps-mumbai] }
       - { id: l3-prepare, at: object/crane, marks: ["pickup/construction-site", "object/crane"], do: "Level 3: coins, lock, and align the crane without dropping",
-          text: "Rules of level 3: eliminate [[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] with the crane, [[target/hemant-laghari|Laghari]] in an electrocution accident and [[target/dev-bedi|Bedi]] in an explosion; the crane container is locked; when you eliminate your first target you must eliminate another within 60 seconds, and the countdown stops when all are dead. Take the coins, pick the container and move the cylinder over the two men. Do not drop it yet.",
+          text: "Take the coins, pick the container and move the cylinder over the two men. Do not drop it yet.", note: "Rules of level 3: eliminate [[target/rajiv-chauhan|Chauhan]] and [[target/prem-goel|Goel]] with the crane, [[target/hemant-laghari|Laghari]] in an electrocution accident and [[target/dev-bedi|Bedi]] in an explosion; the crane container is locked; when you eliminate your first target you must eliminate another within 60 seconds, and the countdown stops when all are dead.",
           unverified: "Aligning before the first kill is this guide's ordering, made for the 60 seconds. The one written route simply repeats level 2 and trusts the timing. If the cylinder will not stay in place while you are away, play it in the written order.",
           sources: [wiki-mumbai-han, ludo-mumbai-533, mumbai-esc-peacock-han, mumbai-esc-peacock-complications] }
       - { id: l3-taser, at: object/water-pump, aim: target/hemant-laghari, do: "Level 3: start the clock with the taser",
@@ -183,11 +197,14 @@ runs:
           text: "Go to the west side of the concrete pit, crouch and look toward the crates at the south wall under the crane. A [[object/gas-canister]] stands there, and [[target/dev-bedi|Bedi]] stops next to it. Two shots at the canister.",
           unverified: "One written source for where to stand and which canister; the wiki confirms that he smokes next to one outside a shipping container. HITMAPS has three canisters on the site and none is tied to him, so this step has no marker. He must be the last to die: an explosion scares the other targets off their places. If he is not at the canister in time, the level is lost, which is why the taser waits for his round.",
           sources: [ludo-mumbai-533, wiki-mumbai-han, mumbai-esc-peacock-han, hitmaps-mumbai] }
-      - { id: l3-exit, at: exit/main-street-north, do: "Level 3: leave by Main Street - North", earns: [the-han-encasement], text: "The clock stops when all four are dead. The contract is complete when you leave.", sources: [wiki-mumbai-han] }
+      - { id: l3-exit, at: exit/main-street-north, do: "Level 3: leave by Main Street - North", earns: [the-han-encasement], text: "The clock stops when all four are dead. The contract is complete when you leave.", note: "Cross-map: your eighteenth HITMAN 2 escalation if you followed the earlier guides: Escalation Track 2 tier 7, the [[unlock/tac-smg-covert]] (game data).", sources: [wiki-mumbai-han, mumbai-esc-peacock-track2, wiki-mumbai-track2] }
 
   - id: run-4
     title: "Escalation 4: The Chameleon Anonymity"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-lure }, { level: 2, from: l2-sanjeev }, { level: 3, from: l3-two }]
+    requires: [{ gear: lethal-poison, with: [syringe] }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "no", weapon: "any; each kill in its named outfit", exit: "[[exit/main-street]], on every level", alive: "each target until you wear the outfit his death asks for" }
     goal: "Three guards in the [[area/mumbai-laundry|laundry]], each of whom must die while you wear a particular outfit, and those outfits burn out after 60 seconds. The trick is to knock the man out first and to change only for the kill."
     rules:
@@ -202,17 +219,16 @@ runs:
     loadout:
       start: start/laundry
       suit: "Start disguise: [[disguise/laundry-worker]]"
-      pistol: item/ica19-silverballer
-      gear: [item/modern-lethal-syringe, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "This is the written route's loadout. Level 1 needs only the coins."
+        - "This is the written route's loadout: a lethal syringe (choose a syringe, not pills) and the lockpick. Level 1 needs only the coins."
         - "The syringe is for [[target/aditya-balakrishna|Balakrishna]] from level 2: one touch from behind, with no time lost on the clock."
         - "[[target/rajender-sanjeev|Sanjeev]] sees through your starting outfit. Stay out of his sight until he is down."
     legs:
       - { id: l1-lure, at: area/eastern-sewers, do: "Level 1: lure the first guard into the sewers and subdue him",
-          text: "Rules of level 1: eliminate [[target/rajender-sanjeev|Sanjeev]] with any method while disguised as a [[disguise/dancer]]; Hot Disguise applies. Let the opening scene finish before you move, or you are spotted. Go down the south stairs into the [[area/eastern-sewers]]. Near the north stairs stands a large tub: throw a coin onto the wooden floor beside it, go back up, come down behind [[target/rajender-sanjeev|Sanjeev]] when he walks to the coin and subdue him. Drag him back up the south stairs.",
+          text: "Let the opening scene finish before you move, or you are spotted. Go down the south stairs into the [[area/eastern-sewers]]. Near the north stairs stands a large tub: throw a coin onto the wooden floor beside it, go back up, come down behind [[target/rajender-sanjeev|Sanjeev]] when he walks to the coin and subdue him. Drag him back up the south stairs.", note: "Rules of level 1: eliminate [[target/rajender-sanjeev|Sanjeev]] with any method while disguised as a [[disguise/dancer]]; Hot Disguise applies.",
           sources: [ludo-mumbai-530, wiki-chameleon-anonymity, mumbai-esc-peacock-chameleon] }
       - { id: l1-dancer, at: disguise/dancer, do: "Level 1: put on the Dancer outfit: 60 seconds",
           text: "Up the nearby stairs. The clothes lie under the second flight of the stairs to the [[area/yellow-skywalk]]. From the moment you change you have 60 seconds, and in this outfit you are a trespasser in the [[area/mumbai-laundry|laundry]]. Drop back down near the sewer stairs.",
@@ -238,7 +254,7 @@ runs:
           sources: [ludo-mumbai-530, wiki-chameleon-anonymity, mumbai-esc-peacock-complications] }
       - { id: l2-exit, at: exit/main-street, do: "Level 2: leave by Main Street", text: "Through the alley beside the [[area/mumbai-laundry|laundry]] and past the [[area/chawl|chawl]]. No hurry in this outfit.", sources: [ludo-mumbai-530, wiki-chameleon-anonymity] }
       - { id: l3-two, at: target/aditya-balakrishna, do: "Level 3: the first two guards, as on level 2",
-          text: "Rules of level 3: eliminate [[target/rajender-sanjeev|Sanjeev]] as a [[disguise/dancer]], [[target/aditya-balakrishna|Balakrishna]] as a [[disguise/queens-guard]] and [[target/puran-prailebish|Prailebish]] as a [[disguise/thug|Thug]]; Hot Disguise applies. Play level 2 up to the moment you wear the [[disguise/queens-bodyguard]] outfit. Pick up the shotgun [[target/aditya-balakrishna|Balakrishna]] dropped.",
+          text: "Play level 2 up to the moment you wear the [[disguise/queens-bodyguard]] outfit. Pick up the shotgun [[target/aditya-balakrishna|Balakrishna]] dropped.", note: "Rules of level 3: eliminate [[target/rajender-sanjeev|Sanjeev]] as a [[disguise/dancer]], [[target/aditya-balakrishna|Balakrishna]] as a [[disguise/queens-guard]] and [[target/puran-prailebish|Prailebish]] as a [[disguise/thug|Thug]]; Hot Disguise applies.",
           sources: [ludo-mumbai-530, wiki-chameleon-anonymity] }
       - { id: l3-shotgun, do: "Level 3: send the third guard off with the shotgun and knock him out",
           text: "[[target/puran-prailebish|Prailebish]] should be near the east end of his patrol. Drop the shotgun in front of him; he picks it up and carries it toward the [[area/train-yard|train yard]] over the short bridge near the container. Take an [[item/iron]] from the south side of the [[area/mumbai-laundry|laundry]], wait by the bridge and knock him out with it as he gets there.",
@@ -251,7 +267,9 @@ runs:
 
   - id: run-5
     title: "Escalation 5: The Hirani Evacuation"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-fuse }, { level: 2, from: l2-joshi }, { level: 3, from: l3-joshi }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "none needed; the shaft does it", exit: "[[exit/main-street-north]], on every level", alive: "nobody has to stay alive; the three may even be killed before they are dumped" }
     goal: "Three people from three floors of the tower go down its [[poi/elevator-shaft|elevator shaft]]. From level 2 nobody may see anything, and on level 3 you do it all in the outfit you start in, trespassing on two floors."
     rules:
@@ -263,18 +281,16 @@ runs:
     loadout:
       start: start/barge
       suit: "Start disguise: [[disguise/local-security]]"
-      pistol: item/ica19-silverballer
-      gear: [item/electronic-key-hacker, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [gear/key-hacker, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
         - "The wiki names the [[start/photo-shoot]] start as nearest for level 1. The written route starts level 3 on the [[area/barge|Barge]], in the outfit that may walk the lower floors and pick up keycards; this plan uses it on every level."
-        - "The [[item/electronic-key-hacker]] opens the side door of the [[area/studio]] on level 3 and saves the trip for a [[item/luxury-apartment-keycard]]. Levels 1 and 2 do not need it."
+        - "The [[gear/key-hacker]] opens the side door of the [[area/studio]] on level 3 and saves the trip for a [[item/luxury-apartment-keycard]]. Levels 1 and 2 do not need it."
         - "On level 2 you may take a [[disguise/bollywood-bodyguard]] outfit for the [[area/fourth-floor]]. On level 3 you may not."
     legs:
       - { id: l1-fuse, at: "object/fusebox#1", aim: target/aakash-joshi, do: "Level 1: lure the crew member with the fusebox",
-          text: "Rules of level 1: dump [[target/aakash-joshi|Joshi]] down the tower's [[poi/elevator-shaft|elevator shaft]], no complication. From the [[area/barge|Barge]] cross the [[area/construction-site|construction site]] and take the tower stairs up to the [[pickup/car-park|car park]], on the level of the [[area/makeup-area]]. [[target/aakash-joshi|Joshi]] talks to a colleague by a car and cools himself at a fan. Switch the [[object/fusebox]] off: the fan stops and he comes to switch it on. Subdue him behind the car.",
-          note: "Another crew member walks through from the [[area/makeup-area]] now and then.",
+          text: "From the [[area/barge|Barge]] cross the [[area/construction-site|construction site]] and take the tower stairs up to the [[pickup/car-park|car park]], on the level of the [[area/makeup-area]]. [[target/aakash-joshi|Joshi]] talks to a colleague by a car and cools himself at a fan. Switch the [[object/fusebox]] off: the fan stops and he comes to switch it on. Subdue him behind the car.", note: "Rules of level 1: dump [[target/aakash-joshi|Joshi]] down the tower's [[poi/elevator-shaft|elevator shaft]], no complication. Another crew member walks through from the [[area/makeup-area]] now and then.",
           sources: [wiki-hirani-evacuation, ludo-mumbai-529, mumbai-esc-peacock-hirani, hitmaps-mumbai] }
       - { id: l1-dump, at: "poi/elevator-shaft#0", do: "Level 1: drag him to the shaft and dump him",
           text: "Two guards sit in the [[area/security-room]] next to the [[poi/elevator-shaft|elevator shaft]]. Wait until the one who can see you has left, drag [[target/aakash-joshi|Joshi]] over and dump him.",
@@ -295,7 +311,7 @@ runs:
           text: "Rules of level 3: dump [[target/aakash-joshi|Joshi]], [[target/reyansh-mani|Mani]] and [[target/babu-raav|Raav]] down the [[poi/elevator-shaft|elevator shaft]]; do not get spotted; and if you change your starting outfit at any point the level fails. Start with [[target/aakash-joshi|Joshi]] exactly as on level 2.",
           sources: [wiki-hirani-evacuation, ludo-mumbai-529] }
       - { id: l3-studio, at: "area/studio#0", aim: target/babu-raav, do: "Level 3: into the Studio by the side door",
-          text: "The [[area/studio]] is off limits in your outfit and its main doors are guarded. Open the side door with the [[item/electronic-key-hacker]]. Inside are [[target/babu-raav|Raav]] and one bodyguard: subdue the bodyguard first, out of the painter's sight, then [[target/babu-raav|Raav]]. Drag [[target/babu-raav|Raav]] out by the side door to the [[poi/elevator-shaft|elevator shaft]] and dump him.",
+          text: "The [[area/studio]] is off limits in your outfit and its main doors are guarded. Open the side door with the [[gear/key-hacker]]. Inside are [[target/babu-raav|Raav]] and one bodyguard: subdue the bodyguard first, out of the painter's sight, then [[target/babu-raav|Raav]]. Drag [[target/babu-raav|Raav]] out by the side door to the [[poi/elevator-shaft|elevator shaft]] and dump him.",
           note: "Watch for a woman of the film crew who wanders the rooms nearby, and for Rangan, who leans over the balcony of his office and looks straight at this side.",
           unverified: "The wiki names the key hacker for this door; the written route used a [[item/luxury-apartment-keycard]] instead, so the hacker has one source and nobody's account of using it here. Fallbacks: a keycard from the level of the [[area/security-room]], which your outfit may pick up (HITMAPS); or the gap in the wall near the door and the ledge behind it. The written route draws the bodyguard away by dropping a pistol on the floor. It is also the forum's hardest level here: people far away can see a drag.",
           sources: [wiki-hirani-evacuation, ludo-mumbai-529, mumbai-esc-forum-hirani, hitmaps-mumbai] }
@@ -307,7 +323,10 @@ runs:
 
   - id: run-6
     title: "Escalation 6: The Raaz Algorithm"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-mallick }, { level: 2, from: l2-two }, { level: 3, from: l3-climb }]
+    requires: [{ gear: lethal-poison, with: [syringe] }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "the [[exit/tuk-tuk]] at the [[area/junkyard]], on every level", alive: "[[npc/vanya-shah|Vanya]] always; [[target/rima-shah|Rima]] until the tea or the cage" }
     goal: "Three people in the middle of [[npc/vanya-shah|Vanya]]'s court. Level 1 is a bird cage and a cup of tea. Level 3 takes the servant's outfit away, forbids being seen, and leaves the roof walkways and the cages."
     rules:
@@ -320,20 +339,19 @@ runs:
     loadout:
       start: start/train
       suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/modern-lethal-syringe, item/ica-remote-taser]
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/taser]
       smuggle: "[[item/coin]] in the [[pickup/old-tyre]] stash"
       notes:
-        - "Levels 1 and 2 instead: [[start/train-yard]] start as [[disguise/vanyas-servant]], with the [[item/lethal-poison-vial]] in place of the taser. Level 1 does not need the syringe."
+        - "Levels 1 and 2 instead: [[start/train-yard]] start as [[disguise/vanyas-servant]], with the [[gear/lethal-poison]] in place of the taser. Level 1 does not need the syringe. Take a lethal syringe, not pills."
         - "The coins are the fare for the [[exit/tuk-tuk]], two of them. The stash lies on your way out; HITMAPS shows no locked door beside it."
         - "The syringe is for [[target/daksh-bhatt|Bhatt]]. The taser is the written route's lure and trap for [[target/ramesh-mallick|Mallick]] on level 3; the pistol and a bird cage are the fallback."
     legs:
       - { id: l1-mallick, at: area/steam-pool, do: "Level 1: a bird cage for the bodyguard",
-          text: "Rules of level 1: eliminate [[target/ramesh-mallick|Mallick]] and [[target/rima-shah|Rima]], any method, any disguise, no complication, no restricted start. [[target/ramesh-mallick|Mallick]] wanders behind the [[area/audience-area]] and walks under two hanging bird cages by the [[area/steam-pool]] on his way to the throne. Crouch in the bushes there and shoot the chain of a cage when he is under it. Do not hit the servant who tends the grass.",
-          note: "HITMAPS marks the cages as Overhead Light. The written route does it differently: a shot into a beam by the carriage to draw him, then a headshot from the top of a stack of pallets.",
+          text: "[[target/ramesh-mallick|Mallick]] wanders behind the [[area/audience-area]] and walks under two hanging bird cages by the [[area/steam-pool]] on his way to the throne. Crouch in the bushes there and shoot the chain of a cage when he is under it. Do not hit the servant who tends the grass.", note: "Rules of level 1: eliminate [[target/ramesh-mallick|Mallick]] and [[target/rima-shah|Rima]], any method, any disguise, no complication, no restricted start. HITMAPS marks the cages as Overhead Light. The written route does it differently: a shot into a beam by the carriage to draw him, then a headshot from the top of a stack of pallets.",
           sources: [wiki-raaz-algorithm, ludo-mumbai-532, mumbai-esc-peacock-raaz, hitmaps-mumbai] }
       - { id: l1-tea, at: object/cup-of-tea, aim: target/rima-shah, do: "Level 1: poison the tea",
-          text: "At the tea tray at the back of the [[area/train-yard|train yard]], serve the tea and pour the [[item/lethal-poison-vial]] in. The servant who normally serves it sees through your outfit, so do it while he is away. [[target/rima-shah|Rima]] tastes the tea before [[npc/vanya-shah|Vanya]] drinks; you need not stay.",
+          text: "At the tea tray at the back of the [[area/train-yard|train yard]], serve the tea and pour the [[gear/lethal-poison]] in. The servant who normally serves it sees through your outfit, so do it while he is away. [[target/rima-shah|Rima]] tastes the tea before [[npc/vanya-shah|Vanya]] drinks; you need not stay.",
           sources: [wiki-raaz-algorithm, ludo-mumbai-532, hitmaps-mumbai] }
       - { id: l1-exit, at: "exit/tuk-tuk#1", marks: ["pickup/old-tyre", "exit/tuk-tuk#1"], do: "Level 1: out by the window, coins from the tyre, Tuk-Tuk",
           text: "Sneak through the bushes to the broken window and climb out, go through the shipping container in front of you, take the coins from the [[pickup/old-tyre]] stash and walk to the [[exit/tuk-tuk]] at the [[area/junkyard]]. Wait there until [[target/rima-shah|Rima]] is dead, then pay.",
@@ -349,14 +367,14 @@ runs:
           text: "Run on to the last crate before the corner. A guard ahead stops at that corner and leans on the railing. When he does, vault the railing, drop onto the roof of the carriage and down to the ground, and leave by the broken window as on level 1. Wait at the [[exit/tuk-tuk]] until [[target/rima-shah|Rima]] is dead.",
           sources: [ludo-mumbai-532] }
       - { id: l3-climb, at: area/trainyard-walkways, do: "Level 3: from the train up to the walkways", status: { seen: "no", clothes: "no" },
-          text: "Rules of level 3: eliminate [[target/ramesh-mallick|Mallick]], [[target/rima-shah|Rima]] and [[target/daksh-bhatt|Bhatt]]; do not get spotted; suit only: undercover starting locations are no longer available, and if you change to another disguise than your suit you fail the mission. From the start run north to a flatbed wagon with a shipping container. Climb the wagon and the container, jump down onto a stack of pallets and to the ground, and climb the pipe up to the [[area/trainyard-walkways]]. Climb over the railing at its left end and keep moving past the guard ahead. Use the stack of pipes as cover, go left down the stairs to the walkway, left again, and stop at the corner.",
+          text: "From the start run north to a flatbed wagon with a shipping container. Climb the wagon and the container, jump down onto a stack of pallets and to the ground, and climb the pipe up to the [[area/trainyard-walkways]]. Over the railing at its left end, past the guard ahead, behind the stack of pipes, go left down the stairs to the walkway, left again, and stop at the corner.", note: "Rules of level 3: eliminate [[target/ramesh-mallick|Mallick]], [[target/rima-shah|Rima]] and [[target/daksh-bhatt|Bhatt]]; do not get spotted; suit only: undercover starting locations are no longer available, and if you change to another disguise than your suit you fail the mission.",
           unverified: "One written source, and its text breaks off in the middle of this climb: after 'go to the left end of the railing' a passage is missing, and it resumes at the stack of pipes. The wiki confirms only that pipes outside the [[area/train-yard|train yard]] lead up to the walkways. No second written route for this level was found on the forum, the wiki or Steam. Walk the walkways on level 2, where your servant's outfit lets you look, and find this railing, the pipes and the stairs from above before you play level 3.",
           sources: [ludo-mumbai-532, ludo-mumbai-533, wiki-raaz-algorithm, mumbai-esc-peacock-raaz] }
       - { id: l3-bhatt, at: area/trainyard-walkways, do: "Level 3: clear the corner and stab the walkway guard",
           text: "A guard leans on the railing at the corner. When he straightens up and walks off, snap his neck from behind and leave him lying; the written route does the same to a second guard there. Then cross the short connecting walkway with the syringe out and stab [[target/daksh-bhatt|Bhatt]] as you reach him.",
           sources: [ludo-mumbai-533] }
       - { id: l3-mallick, at: area/trainyard-walkways, do: "Level 3: draw the bodyguard up and leave the taser for him",
-          text: "Back on the connecting walkway, drop the [[item/ica-remote-taser]] at your feet as [[target/ramesh-mallick|Mallick]] passes below and pick it up again. He comes up to look, sees the bodies and turns back. Put the taser down at the junction he has just passed and move away. On his way back he finds it and picks it up: press the trigger while it is in his hand.",
+          text: "Back on the connecting walkway, drop the [[gear/taser]] at your feet as [[target/ramesh-mallick|Mallick]] passes below and pick it up again. He comes up to look, sees the bodies and turns back. Put the taser down at the junction he has just passed and move away. On his way back he finds it and picks it up: press the trigger while it is in his hand.",
           note: "The wiki explains why this kills: the remote taser kills a person who stands in water or who holds the device, and that death counts as an accident. It also says a guard deactivates the taser once he has picked it up, so the trigger must come during the pickup, not after. If you are late, he keeps the dead taser and walks on: leave him and use the fallback you have rehearsed twice, the chain of a bird cage by the [[area/steam-pool]] when he walks under it, shot from the walkway with nobody looking at you. If he is only stunned, finish him unseen: neck or pistol.",
           sources: [ludo-mumbai-533, mumbai-esc-wiki-remote-taser, wiki-raaz-algorithm] }
       - { id: l3-rima, do: "Level 3: a bird cage for the attendant",
@@ -365,4 +383,5 @@ runs:
           sources: [ludo-mumbai-533, wiki-raaz-algorithm, hitmaps-mumbai] }
       - { id: l3-exit, at: "exit/tuk-tuk#1", marks: ["pickup/old-tyre", "exit/tuk-tuk#1"], do: "Level 3: railing, carriage, window, tyre, Tuk-Tuk", earns: [the-raaz-algorithm],
           text: "Vault the railing by the first guard you killed, drop onto the carriage and to the ground, out by the broken window, coins from the [[pickup/old-tyre]] stash, and pay the driver at the [[area/junkyard]]. The contract is complete when you leave.",
-          sources: [ludo-mumbai-533, hitmaps-mumbai] }
+          note: "Cross-map: your twenty-first HITMAN 2 escalation if you followed the earlier guides: Escalation Track 2 tier 8, the [[unlock/ica-micro-remote-explosive]] (game data).",
+          sources: [ludo-mumbai-533, hitmaps-mumbai, mumbai-esc-peacock-track2, wiki-mumbai-track2] }

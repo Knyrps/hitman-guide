@@ -1,262 +1,1113 @@
-# Route for Chasing a Ghost (Mumbai), main mission only. Built on 2026-12-18 from two agent reports: the status and first
-# draft read from his recording, and a fact-check that attacked that draft. Where they disagreed the fact-check is used.
-# Corrections that came out of it and must not be lost: a plain brick sends the smoke signal (three sources), so the
-# Colored Smoke is only the fallback; the ladder to the hill must be shot down; the rowboat is shot from outside the
-# Crows' building; the forge for the signal is the one in the Junkyard, not the Metal Forge start; Sniper Assassin from the
-# outlook has a known failure (guards come running), so Run 2 carries a second route; the crane needs the Local Security
-# outfit; Vanya is drowned at an unnamed wash basin, not at the Steam Pool; the draft's Runs 10 and 11 are one hub.
-# Nothing here has been played for this guide.
-# Validated 2026-12-18 against the game's challenge definitions (Peacock), the wiki, forum and Steam threads. Changes that
-# must not be lost: a disguise you start in does NOT count for Chameleon or a Become challenge, so Run 3 starts in the chawl
-# and puts the Metal Worker clothes on from a pile; the TV with the tea commercial is the public one in the Slum Square;
-# the Thug outfit is allowed on the Crows' Guard Post, so Run 2 knocks nobody out by default, takes the rifle at The Hill
-# pickup and shoots the three targets one by one; Hard Hat only counts on twelve fixed people of the construction site;
-# the Bollywood Bodyguard clothes pile in Rangan's Bathroom exists only on Casual; Rangan's fall into the concrete is
-# confirmed by three players; the tapes are collected as a Thug.
+# Chasing a Ghost (Mumbai), from-zero walkthrough. Written 2026-12-22 for a player who arrives with every location before Mumbai
+# in story order done at top mastery (HITMAN 1, Hawke's Bay, Miami, Santa Fortuna) and Mumbai at mastery 1.
+# Built from the game's own data (Peacock: challenge definitions, contract, mastery) and published routes: ludo.guide parts 499
+# to 528 (one author, machine-condensed; parts 513 to 516 and 526 to 528 are one long challenge run), Gameranx (suit-only),
+# the Hitman wiki (challenge pages, one player's Taste of Your Own Cure route), Hitman Forum and Steam threads. The earlier
+# guide for this mission (written for a player with mastery 20 and 32 open challenges) supplied sourced steps of Runs 1, 3, 6
+# and 7. Validated 2026-12-22: the draft's eleven runs merged into seven (golden rule 7: split by loadout, not by length), the
+# helpers' run starts at the Barge, the Fourth Floor challenges moved into the run that clears that floor, the Kashmirian dies
+# before Rangan in the sweep (ludo.guide part 515). Nothing here has been played for this guide.
 intro: >-
-  Mastery is 20, so these four runs only collect the 32 open challenges of the main mission, 87,000 XP in all. Runs 1 and 2 are the missing classics and need their exit. Runs 3 and 4 need no exit: every challenge there pops on the spot and stays earned after a load. No challenge of this mission unlocks an item; Run 2 is the fifth sniper rating, which does. The six escalations and the Special Assignment Illusions of Grandeur are planned separately.
+  Three targets: [[target/vanya-shah]] in her [[area/train-yard]], [[target/dawood-rangan]] in his tower, and [[target/maelstrom]],
+  who walks the streets unmarked and looks different every time. Seven runs, 199,000 XP, every challenge of the mission; mastery
+  20 comes in Run 4. Runs 1 and 2 are [[challenge/the-classics|the classics]]: suit-only with a poisoned glass and the rowboat, then three rifle shots from
+  the [[area/crows-guard-tower]]. Run 3 lets the helpers work ([[npc/kashmirian|the Kashmirian]], the [[npc/painter|painter]],
+  [[npc/foreman|the foreman]]) and, on branches from three saves, puts you in their clothes. Run 4 is electricity: the [[area/train-yard|train yard]] and the
+  [[area/fourth-floor]] of the tower. Run 5 is the film shoot, the [[disguise/barber|barber]] and the [[disguise/tailor|tailor]], Run 6 the payphone (tea and the
+  crane, or the mole and the [[exit/train|train]]), Run 7 the final sweep. Then play Illusions of Grandeur and the escalations; their XP also counts for Mumbai
+  mastery.
 rules:
-  - "Pops survive a load. Half-filled counters may not, so never load in the middle of [[challenge/memoirs]] or [[challenge/within-a-broader-scope]]."
-  - "[[target/maelstrom|The Maelstrom]] looks different every time and is not marked at the start. He is marked once you have seen him arrive at a meeting. A kill on him counts without the mark."
-  - "Large items fill your hands: the rifle briefcase, a [[item/lever]], a [[item/beak-staff]]. Pick each up right before its use."
+  - "Play on Professional: the routes, the pins and the six cameras are those of Professional (HITMAPS, ludo.guide part 511)."
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and the exit challenges need the mission end, and an exit opens only once all three targets are dead. Runs that need no exit end from the pause menu."
+  - "[[target/maelstrom|The Maelstrom]] is not marked at the start. He is marked once you have seen him at a meeting or hold his picture; a kill on him counts without the mark (game data), but [[challenge/waiting-for-a-sign]] wants him identified first (wiki)."
+  - "You own no crowbar, wrench or screwdriver: the steps take them from the map. Large items fill your hands (a [[item/lever]], a [[item/car-battery]], a [[item/beak-staff]], a briefcase): pick each up right before its use."
+  - "[[challenge/chameleon]] counts all nineteen outfits across playthroughs (game data: scope hit), but only outfits you put on during the mission, never the one you start in. Each run lists what it adds."
 runs:
+  # ---------------------------------------------------------------------------------------------------------------------------
   - id: run-1
     title: "Run 1: Silent Assassin, Suit Only"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: "no", cameras: "no", clothes: "no", weapon: "poison and the rowboat; the pistol only on objects", exit: "[[exit/boat]]", alive: "[[target/vanya-shah|Vanya]] and [[target/dawood-rangan|Rangan]] until they stand under the rowboat; [[npc/rima-shah|Rima]] and every guard always" }
-    goal: "Poison for [[target/maelstrom|the Maelstrom]], the rowboat for the other two. One accident kills two targets and is a named kill, and the flag on the way pays twice."
+    ruleset: "Silent Assassin, Suit Only"
+    status:
+      kills: { is: forbidden }
+      seen: { is: forbidden }
+      bodies: { is: forbidden, say: "Knock out nobody: the route touches no one" }
+      cameras: { is: forbidden, say: "No camera on this route: stay out of the tower and the [[area/train-yard|train yard]]" }
+      clothes: { is: forbidden }
+      weapon: "poison in the wine for [[target/maelstrom|the Maelstrom]], the rowboat for the other two; the pistol only on objects"
+      exit: "[[exit/boat]]"
+      alive:
+        - { who: "Everyone but the targets, above all [[npc/rima-shah|Rima]], who walks with [[target/vanya-shah|Vanya]] to the rowboat" }
+        - { who: "[[target/maelstrom|The Maelstrom]], until he drinks", until: drink }
+        - { who: "[[target/vanya-shah|Vanya]] and [[target/dawood-rangan|Rangan]], until they stand under the rowboat", until: shot }
+    goal: "In your suit, unseen: lethal poison in [[target/maelstrom|the Maelstrom]]'s wine at [[poi/nehas-house]], the flag shot up to call him, a brick in the forge to call the other two, and the rowboat dropped on both. One poison kill and one accident that is a named double kill. Out by the boat."
     rules:
-      - "Camera check: every camera is at the tower or in the [[area/train-yard]]. This route stays on [[area/mumbai-hills|the hill]], in the [[area/junkyard]] and by the water, so no evidence has to be wiped."
-      - "Knock nobody out. The published routes get the rating without touching anyone."
-      - "Do not add errands. The whole run takes about five minutes."
+      - "Play it first. Game data: [[challenge/silent-assassin-suit-only]] (and with it [[challenge/silent-assassin]] and [[challenge/suit-only]]) fails on any non-target kill, a witness, a recording left at the end, a murdered body seen or an outfit change."
+      - "The published route (Gameranx, the Hitman Forum, ludo.guide part 523 for the glass and the flag) starts at the boat, which opens at mastery 4. At mastery 1 you walk there from [[start/main-street]] in your suit, as ludo.guide part 513 does."
+      - "Camera check: every camera is at the tower or the [[area/train-yard]] (HITMAPS; ludo.guide part 511). This route stays on [[area/mumbai-hills|the hill]], in the [[area/junkyard]] and by the water, so nothing needs wiping."
+      - "No published route does all classics in one run here: ludo.guide part 524, the rifle route from the [[area/crows-guard-tower]], changes into Crow outfits, so it is not suit-only. This guide plays two runs."
+      - "If a rating fails at the end, the kill challenges stay earned; play this run again after Run 7 for the rating. Run 2 (the [[start/boat]], mastery 4) and Run 3 (the [[start/barge]], mastery 5) stay open either way."
     loadout:
-      start: start/boat
-      suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/lethal-poison-vial, item/lockpick-mk-iii]
+      start: start/main-street
+      suit: "47's Signature Suit (any suit counts)"
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/lockpick]
       smuggle: null
       notes:
-        - "The vial is for the wine glass. The pistol is for three objects: the ladder, the flag button and the rowboat mounting."
-        - "The lockpick is only for the fallback shooting position inside the [[area/crows-guard-post]]. No door is in the way of the main route."
-        - "No smuggled item. A crowbar for the rowboat would mean standing on the Crows' building."
+        - "Lethal poison that goes into a drink (pills or a vial) is for the wine. The pistol shoots three objects: the ladder, the flag button and the rowboat mounting."
+        - "The lockpick is only for the fallback shooting position inside the [[area/crows-guard-post]]."
     legs:
-      - { id: start, at: start/boat, do: Start at the boat in your suit, text: "" }
-      - { id: ladder, at: object/kick-ladder, do: Shoot the ladder down, text: "Through the [[area/junkyard]] to the folded ladder at the foot of [[area/mumbai-hills|the hill]]. One shot brings it down. Climb up.",
-          note: "A second way up: the green-edged ledges just left of the ladder.", sources: [gx-mumbai-saso, forum-mumbai-classics, hitmaps-mumbai] }
-      - { id: wine, at: "object/glass-of-red-wine#0", do: Poison the Maelstrom's glass, quicksave: true,
-          text: "The table stands outside, by the kitchen door of [[poi/nehas-house]]. Two glasses: take the one farther from the house. Poisoning is suspicious in any outfit, so wait until nobody looks.",
-          sources: [hitmaps-mumbai, forum-mumbai-classics, gx-mumbai-saso] }
-      - { id: brick, quicksave: "Before you climb to the roof. The two Thugs up there are the risky part.", at: "item/brick#1", do: Take the brick on the roof, text: "It lies next to the flag pole. Take it before you touch the button.", sources: [hitmaps-mumbai, wiki-mumbai-wabs, gx-mumbai-saso] }
-      - { id: flag, at: object/flag-pole, do: Shoot the flag button, earns: [red-flag, hoist-the-flag],
-          text: "From a few steps away, when both Thugs look elsewhere. Then get off the roof at once: jump down the wall, or hide in the closet.",
-          unverified: "[[challenge/red-flag]] from a shot is confirmed. For [[challenge/hoist-the-flag]] the game data only asks that the flag goes up, with no condition on how, and one walkthrough lists both after a run that only shot the button. No second player says so outright. If it does not pop, press the button by hand in Run 2.",
-          sources: [wiki-mumbai-redflag, forum-mumbai-classics, gx-mumbai-saso, mumbai-peacock-challenges, mumbai-ludo-528, mumbai-ludo-523] }
-      - { id: forge, at: "object/forge#4", do: Throw the brick into the forge,
-          text: "Back down the ladder. The unattended forge is in the [[area/junkyard]], right at its foot. Aim into the fire and throw. The smoke changes colour: a plain brick does this, three written routes and the wiki use one. Hit nobody; if a worker stands close, wait.",
-          note: "[[target/maelstrom|The Maelstrom]] walks to [[poi/nehas-house]] meanwhile and drinks. You do not have to watch. Should the smoke not change after all, the [[item/colored-smoke]] from the [[area/crows-hideout]] does the same, at the cost of several knockouts.",
-          sources: [wiki-mumbai-wabs, gx-mumbai-saso, forum-mumbai-classics, wiki-colored-smoke] }
-      - { id: shot, quicksave: "Near the exit, in a spot where nobody watches you and you see the rowboat on the south side of the [[area/crows-guard-post]].", at: exit/boat, aim: object/rowboat, do: Drop the rowboat on both, earns: [in-cahoots],
-          text: "[[target/vanya-shah|Vanya]] arrives first. Wait until [[target/dawood-rangan|Rangan]] has stopped next to her; Instinct shows the boat above them. Shoot the mounting: the pole under the boat. Both have to die in the same instant, the game allows a tenth of a second between them. Then check the screen for a killed non-target.",
-          unverified: "The exact aim point differs between sources (the pole, the bar under the boat, its top right). One player finds the spot hard to hit from here with this pistol. If it will not drop, load the quick save, pick the back door of the [[area/crows-guard-post]] and shoot from the stairs to its roof; that is trespassing, so leave through the upper doorway at once. [[npc/rima-shah|Rima]] walks with [[target/vanya-shah|Vanya]] to the meeting: no source reports her or a guard dying under the boat, and both published routes got the rating, but nobody says where she stands. If a non-target dies, load the quick save and wait for her to step away.",
-          sources: [forum-mumbai-classics, gx-mumbai-saso, wiki-mumbai-cahoots, hitmaps-mumbai, mumbai-peacock-challenges] }
-      - { id: exit, at: exit/boat, do: Leave by boat, earns: [silent-assassin-suit-only, suit-only],
-          text: "Leave only when all three targets are shown as dead. If [[target/maelstrom|the Maelstrom]] has not drunk yet, wait out of sight.", note: "This is the sixth of twelve for [[challenge/saso-x12]].", sources: [gx-mumbai-saso] }
+      - id: walk
+        at: area/metal-workers-district
+        do: Walk ludo's line to the Metal Worker's District
+        text: "In your suit, as ludo.guide part 513 walks it: from [[start/main-street]] through [[area/central-square]], past the [[area/chawl]] and the [[area/mumbai-laundry]] to the [[area/textile-district]], through the [[area/shopping-district]] and east along the south edge of [[area/mumbai-hills|the hill]] to the [[area/tea-shops]], then into the [[area/metal-workers-district]]."
+        note: "Part 513 walks this in the suit behind a tour group and keeps away from the enforcer in the [[area/shopping-district]] by taking the south edge of [[area/mumbai-hills|the hill]]. From mastery 4 the [[start/boat]] start puts you a minute from the ladder."
+        unverified: "Only one walkthrough describes this line, and it follows a tour group that may draw less attention than a lone walker. If a Thug or guard turns on you, back off and take the next public street toward the water; nothing is lost before the glass, so a restart costs nothing."
+        variants:
+          - requires: [{ start: start/boat }]
+            do: Start at the boat
+            text: "From the [[start/boat]] walk west along the [[area/beach]] into the [[area/junkyard]] to the folded ladder at the foot of [[area/mumbai-hills|the hill]]."
+            replaces: [walk, beach]
+        sources: [ludo-mumbai-513, hitmaps-mumbai]
+      - id: beach
+        at: object/kick-ladder
+        do: Through the house to the beach and the ladder
+        text: "Cut through the house ludo.guide calls the Beige House to the road along the [[area/beach]], walk along it past the [[exit/boat]], and go on west into the [[area/junkyard]] to the folded ladder at the foot of [[area/mumbai-hills|the hill]]."
+        note: "Part 513 takes the house and that road to the [[exit/boat|boat]]; from the boat on toward the [[exit/train|train]] to the ladder is the forum's and Gameranx's way."
+        unverified: "Which house part 513 means is given only by its own name for it, between the [[area/metal-workers-district]] and the road by the water; part 515 enters it by its north door. If you cannot find a way through, walk round it on the public street; the suit is allowed on the [[area/beach]]."
+        sources: [ludo-mumbai-513, ludo-mumbai-515, forum-mumbai-classics, gx-mumbai-saso, hitmaps-mumbai]
+      - id: ladder
+        at: object/kick-ladder
+        do: Shoot the ladder down
+        text: "One shot with the [[gear/silenced-pistol]] brings it down when nobody looks. Climb up to [[area/mumbai-hills|the hill]]."
+        note: "A second way up: the green-edged ledges just left of the ladder."
+        sources: [gx-mumbai-saso, forum-mumbai-classics, hitmaps-mumbai]
+      - id: wine
+        at: "object/glass-of-red-wine#0"
+        do: Poison the Maelstrom's glass
+        quicksave: true
+        text: "The table stands outside the kitchen door of [[poi/nehas-house]]. Of the two glasses, poison the one farther from the house with your [[gear/lethal-poison]]. Poisoning is suspicious in any outfit: wait until nobody looks."
+        note: "Gameranx says the left glass seen from the kitchen door; ludo.guide part 523 says the glass on the south side of the table. Both are the one farther from the house."
+        sources: [gx-mumbai-saso, mumbai-ludo-523, forum-mumbai-classics, hitmaps-mumbai]
+      - id: brick
+        at: "item/brick#1"
+        do: Take the brick on the roof
+        quicksave: "Before you climb to the roof. The two Thugs up there are the risky part."
+        text: "Climb the ledges outside the house to the roof. The [[item/brick]] lies next to the flag pole: take it before you touch the button."
+        sources: [gx-mumbai-saso, hitmaps-mumbai, wiki-mumbai-wabs]
+      - id: flag
+        at: object/flag-pole
+        do: Shoot the flag button
+        earns: [red-flag, hoist-the-flag]
+        text: "From a few steps away, when both Thugs look elsewhere, shoot the button. Then get off the roof at once, the way you came."
+        note: "A couple of steps from the button is enough for [[challenge/red-flag]] (wiki). The game data counts [[challenge/hoist-the-flag]] when the flag goes up, with no condition on how."
+        unverified: "That the shot also pays [[challenge/hoist-the-flag]] rests on the data and one walkthrough's challenge list (ludo.guide parts 523 and 528); no second player says so outright. If it does not pop, Run 2 presses the button by hand and it pops there."
+        sources: [wiki-mumbai-redflag-trivia, gx-mumbai-saso, mumbai-ludo-523, mumbai-ludo-528, mumbai-peacock-challenges]
+      - id: forge
+        at: "object/forge#4"
+        do: Throw the brick into the forge
+        text: "Back down the ladder. The unattended forge stands right at its foot in the [[area/junkyard]]. Throw the brick into the fire: the smoke changes colour. Hit nobody; if a worker stands close, wait."
+        note: "Gameranx and the wiki use a plain brick; the [[item/colored-smoke]] in the [[area/crows-hideout]] does the same at the cost of several knock-outs (ludo.guide part 523)."
+        sources: [gx-mumbai-saso, wiki-mumbai-wabs, forum-mumbai-classics, wiki-colored-smoke]
+      - id: drink
+        do: Wait for the Maelstrom's drink
+        earns: [mission-story-flames-rekindled, tasteless-traceless, the-ghost]
+        towards: [versatile-assassin]
+        text: "Find a quiet spot near the pier where nobody watches you. After the flag, [[target/maelstrom|the Maelstrom]] walks up to [[poi/nehas-house]], sits down with [[npc/neha]] and drinks. Wait for his kill notice."
+        note: "You do not have to watch him; Gameranx leaves at once. If the meeting under the rowboat starts first, do the next step and his notice comes later. The mission story counts when his meeting with [[npc/neha]] starts (wiki; game data: its opportunity completes); poisoning the glass already set off her talk with the guard (Hitman Forum)."
+        unverified: "When [[challenge/mission-story-flames-rekindled]] pops is given only by the wiki's wording. If it does not pop here, it pops in Run 2, when he comes to the same meeting."
+        sources: [gx-mumbai-saso, mumbai-ludo-523, forum-mumbai-classics, mumbai-peacock-challenges]
+      - id: shot
+        at: exit/boat
+        aim: object/rowboat
+        do: Drop the rowboat on both
+        quicksave: "Where you see the rowboat on the south side of the [[area/crows-guard-post]] and nobody sees you."
+        earns: [in-cahoots, someone-could-hurt-themselves, the-queen, the-showman]
+        towards: [versatile-assassin]
+        text: "[[target/vanya-shah|Vanya]] arrives first. Wait until [[target/dawood-rangan|Rangan]] stands next to her and they talk, then shoot the left side of the mounting under the boat. Both must die in the same instant (a tenth of a second, game data)."
+        note: "Game data: [[challenge/in-cahoots]] is both targets killed by the rowboat within 0.1 seconds; [[challenge/someone-could-hurt-themselves]] is any target death the game files as an accident."
+        unverified: "Two things are not confirmed. The aim point differs between sources (the bar under the boat, the left side of its mounting); if it will not drop, load the quick save, pick the back door of the [[area/crows-guard-post]] and shoot from the stairs to its roof, leaving at once (trespassing). And that the rowboat counts as an accident: if [[challenge/someone-could-hurt-themselves]] does not pop, Run 5's electrocution pays it (electrocution is filed as an accident). No source reports [[npc/rima-shah|Rima]] dying under the boat; if a non-target dies, load the quick save."
+        sources: [gx-mumbai-saso, mumbai-ludo-523, forum-mumbai-classics, wiki-mumbai-cahoots, mumbai-peacock-challenges]
+      - id: exit
+        at: exit/boat
+        do: Leave by boat
+        earns: [silent-assassin-suit-only, silent-assassin, suit-only]
+        towards: [the-classics, saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17]
+        text: "Leave only when all three targets show as dead, from the pier by the [[exit/boat]]."
+        note: "The cross-map tiers are already complete if you followed the earlier guides (Santa Fortuna's runs paid the seventeenth suit-only and silent ratings)."
+        sources: [gx-mumbai-saso, mumbai-peacock-challenges]
 
+  # ---------------------------------------------------------------------------------------------------------------------------
   - id: run-2
     title: "Run 2: Sniper Assassin"
     scope: m20
-    status: { kills: "no", seen: "no", bodies: ok, cameras: "no", clothes: "[[disguise/thug]] from the start", weapon: "[[item/sieger-300-ghost]] for every kill", exit: "[[exit/boat]]", alive: "all three targets until their shot; [[npc/rima-shah|Rima]] and every guard always" }
-    goal: "All three from the [[area/crows-guard-tower]]. The same three shots are two named kills, and the exit completes [[challenge/the-classics]]."
+    ruleset: "Sniper Assassin"
+    requires: [{ start: start/boat }, { gear: sniper-rifle, with: [suppressed] }]
+    status:
+      kills: { is: forbidden, say: "Kill only the targets; knock out the Crows who are in your way" }
+      seen: { is: forbidden }
+      bodies: "Hide every Crow you knock out in the closets and containers of the [[area/crows-hideout]]: a found body sends guards up the tower."
+      cameras: { is: forbidden, say: "No camera on this route" }
+      clothes: { is: allowed }
+      weapon: "a [[gear/sniper-rifle]] for all three, from the [[area/crows-guard-tower]]"
+      exit: "[[exit/boat]]"
+      alive:
+        - { who: "Everyone but the targets: knock out, never kill" }
+        - { who: "[[target/dawood-rangan|Rangan]], until he questions [[npc/mike]]", until: rangan }
+        - { who: "[[target/maelstrom|The Maelstrom]], until he walks back from the meeting", until: maelstrom }
+        - { who: "[[target/vanya-shah|Vanya]], until she comes for the smoke signal", until: vanya }
+    goal: "The written [[challenge/sniper-assassin|Sniper Assassin]] route: from the [[start/boat]] into the Crows' house by the water, the guards there quietly out of the way, then three headshots from the [[area/crows-guard-tower]] above it: [[target/dawood-rangan|Rangan]] at his tower, [[target/maelstrom|the Maelstrom]] after the flag meeting, [[target/vanya-shah|Vanya]] on her way to the smoke signal."
     rules:
-      - "Found bodies do not matter here. Being seen does. After a shot the guards search and fire at the tower, and a heard gunshot then counts as being spotted. Several players lost the rating exactly this way, others kept it. So: save before every shot, and leave the tower after every shot."
-      - "Stand back from the edge when you fire. At the wall of the tower you have no cover."
-      - "All three shots must be fired while you stand on the tower, in one go without loading an older save, or [[challenge/within-a-broader-scope]] does not count them."
-      - "Knockouts are allowed, but as a [[disguise/thug]] none is needed: the outfit is allowed on the Crows' buildings. Stay away from Thugs with a white dot over the head."
-      - "A rifle in your hands is illegal in every outfit. Carry it in its briefcase and unpack it on top of the tower."
-      - "Camera check: none on [[area/mumbai-hills|the hill]], in the [[area/junkyard]] or on the Crows' buildings by the water."
+      - "Game data: [[challenge/sniper-assassin]] fails on a target killed with anything but a sniper rifle, a non-target kill, a witness or a recording. A found body does not fail it; a guard who sees you does."
+      - "Game data: [[challenge/within-a-broader-scope]] counts sniper kills of targets only while you stand on the tower; leaving it does not reset the count, but a load to an older save does. So never load a save from before a kill you made from the tower; use the quick saves after each kill."
+      - "After each shot the Crows search the tower (Steam players). Drop the rifle, climb down into the [[area/crows-hideout]] and wait there until the search is over, as the written route does."
+      - "Camera check: none on [[area/mumbai-hills|the hill]], in the [[area/junkyard]] or on the Crows' buildings by the water (HITMAPS)."
+      - "The rating from the outlook is not confirmed (see the last step): one player lost it because [[target/dawood-rangan|Rangan]]'s bodyguards saw him. The fallback there is a replay with the forum's current route."
     loadout:
-      start: start/hills
-      suit: "Start disguise: [[disguise/thug]]"
-      pistol: item/ica19-silverballer
-      gear: [item/lockpick-mk-iii, item/coin]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/the-hill]] agency pickup"
-      notes:
-        - "The start is a few steps from the flag pole, and the outfit belongs to the gang that holds the tower."
-        - "The rifle waits on a platform on the side of [[area/mumbai-hills|the hill]], between [[poi/nehas-house]] and the ladder down to the [[area/junkyard]]. It uses only the smuggled slot, and no locked door is near it. It is silenced."
-        - "The lockpick opens the locked back door of the [[area/crows-guard-post]] if you want to meet nobody. Coins pull single guards away."
-    saves:
-      - { id: flag, name: FLAG, kind: save, captures: "At the start, flag not raised, nothing touched. The fallback route starts here." }
-    legs:
-      - { id: start, at: start/hills, do: Start on the hill as a Thug, text: "" }
-      - { id: flag-save, at: start/hills, do: "Save to slot 1 (FLAG)", save: flag, text: "Before you touch anything." }
-      - { id: brick, at: "item/brick#1", do: Take the brick by the flag pole, text: "On the roof of [[poi/nehas-house]].", sources: [hitmaps-mumbai, wiki-mumbai-wabs, mumbai-steam-tower] }
-      - { id: flag, at: object/flag-pole, do: Raise the flag, text: "Press the button if [[challenge/hoist-the-flag]] is still open, otherwise shoot it from a few steps away as in Run 1. Two Thugs stand next to it; one player removes one of them first.", sources: [wiki-mumbai-wabs, mumbai-steam-tower, forum-mumbai-classics] }
-      - { id: rifle, at: pickup/the-hill, do: Fetch the rifle briefcase, text: "On the platform on the side of [[area/mumbai-hills|the hill]], on your way down. Carry it closed.", sources: [hitmaps-mumbai, mumbai-steam-tower] }
-      - { id: forge, at: "object/forge#4", do: Throw the brick into the forge, text: "Down to the [[area/junkyard]]: kick the ladder down when nobody looks, or drop down the ledges beside it. The unattended forge at the foot of the ladder, as in Run 1. Put the case down, throw, pick it up again. [[target/vanya-shah|Vanya]] and [[target/dawood-rangan|Rangan]] set off for the rowboat.", sources: [wiki-mumbai-wabs, forum-mumbai-classics, mumbai-steam-tower, hitmaps-mumbai] }
-      - { id: climb, at: area/crows-guard-tower, do: Climb the tower, quicksave: true,
-          text: "Walk into the [[area/crows-guard-post]], up to its roof and up the ladder. The [[disguise/thug]] outfit is allowed in the whole building. Two Thugs stand on the roof below the tower: leave them alone. Unpack the rifle only on top, out of their sight.",
-          note: "The quiet way in: the outside stairs behind the generator lead to a locked door on the upper floor. Pick it.",
-          unverified: "Whether one of the two on the roof sees through the outfit is not documented. If one has a white dot, subdue both from behind and hide them in the cabinet downstairs, as the routes in the suit do.",
-          sources: [mumbai-wiki-thug, mumbai-ludo-508, gp-mumbai-rangan, wiki-mumbai-scope, wiki-mumbai-toyoc, forum-mumbai-classics, hitmaps-mumbai] }
-      - { id: pair, quicksave: "Before the first shot.", at: area/crows-guard-tower, aim: object/rowboat, do: Shoot Rangan and Vanya on their way, earns: [within-scope],
-          text: "[[target/dawood-rangan|Rangan]] comes down from his tower and over the [[area/construction-site]], [[target/vanya-shah|Vanya]] comes along the [[area/beach]]. Take each while still far from you: one player shoots [[target/dawood-rangan|Rangan]] on his way down and [[target/vanya-shah|Vanya]] as she walks past the sleeping man with the potted plants. One headshot each; holding your breath slows time. After each shot lay the rifle down, climb down into the [[area/crows-guard-post]] and wait until the search is over. Then go up, quicksave, next shot.",
-          note: "The spot under the rowboat, right below you, is the last chance for both: two headshots in a row, then down at once. If [[target/maelstrom|the Maelstrom]] shows at [[poi/nehas-house]] before them, take him first. The order does not matter.",
-          unverified: "Whether the rating survives is the open point of this run. One player gives this order and kept the rating; three others were found on this tower every time. Just crouching up there does not end the search. If the rating icon breaks, load the quick save and shoot from farther back; if it keeps breaking, take the last step.",
-          sources: [mumbai-steam-tower, mumbai-steam-tower-2, ludo-mumbai-524, wiki-mumbai-wabs, wiki-mumbai-scope, gp-mumbai-rangan, forum-mumbai-coolclub, mumbai-peacock-challenges] }
-      - { id: third, at: area/crows-guard-tower, aim: poi/nehas-house, do: Shoot the Maelstrom at Neha's house, quicksave: true, earns: [within-a-broader-scope],
-          text: "After the flag he walks up to [[poi/nehas-house]], changes clothes inside and sits down with [[npc/neha]] at the table outside. He is not marked, so find him through the scope: the man who comes to her table. Shoot him as he enters the house or as he leaves down the steps. The kill counts without the mark.",
-          note: "Two more sight lines from the tower: on his way back, when he comes into view left of a large concrete pillar, and when he passes through the [[area/train-yard]].",
-          unverified: "The sight line to the house comes from one player and is not described further. If you cannot find him, go to the house, watch him arrive so that he is marked, return and follow him with Instinct for one of the other two lines. If he never shows, see the last step.",
-          sources: [mumbai-steam-tower, gp-mumbai-maelstrom, ludo-mumbai-524, wiki-mumbai-wabs, mumbai-peacock-contract, wiki-mumbai-maelstrom] }
-      - { id: exit, at: exit/boat, do: Leave by boat, earns: [sniper-assassin, the-classics],
-          text: "Leave the rifle, climb down and walk to the pier.", note: "This is the fifth for [[challenge/sniper-assassin-x5]].", sources: [ludo-mumbai-524, mumbai-steam-tower] }
-      - { id: fallback, load: flag, at: poi/nehas-house, do: "Only if the rating broke: the second route", earns: [sniper-assassin, the-classics],
-          text: "The two named kills have popped by now and stay. Load slot 1. Fetch the rifle first, then raise the flag. [[target/maelstrom|The Maelstrom]] enters the house alone to change: shoot him there with the rifle at close range. Shoot [[target/vanya-shah|Vanya]] in the [[area/train-yard]] where she drinks her tea or washes her face, and [[target/dawood-rangan|Rangan]] from the roof of the small Crows tower when he walks out of his tower onto the [[area/construction-site]]. A shot at point-blank range counts as a sniper kill.",
-          unverified: "Two players describe this route, one from 2024 (about seven minutes), one on Master in 2018. Not checked here.", sources: [forum-mumbai-classics, mumbai-steam-tower-2, forum-mumbai-coolclub, wiki-sniper] }
-
-  - id: run-3
-    title: "Run 3: The Kashmirian's job and the tea"
-    scope: m20
-    status: { kills: "Kill only [[target/maelstrom|the Maelstrom]], with the tea. [[npc/kashmirian|The Kashmirian]] shoots the other two", seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/local-security]], then [[disguise/queens-guard]], [[disguise/metal-worker]], [[disguise/food-vendor]]", exit: "none needed", alive: "[[npc/kashmirian|the Kashmirian]] to the end; [[target/dawood-rangan|Rangan]] and [[target/vanya-shah|Vanya]] until he shoots them; the [[npc/painter|painter]] and [[npc/foreman|the foreman]]; [[target/maelstrom|the Maelstrom]] until the tea" }
-    goal: "Let [[npc/kashmirian|the Kashmirian]] do both his contracts and meet [[target/maelstrom|the Maelstrom]]. You only carry paint and paper, put on the one outfit still missing, and pour the last tea."
-    rules:
-      - "Never kill [[target/dawood-rangan|Rangan]] or [[target/vanya-shah|Vanya]] yourself. If anyone but [[npc/kashmirian|the Kashmirian]] does it, he flees and [[challenge/the-kashmirian]] is lost for this playthrough."
-      - "Never take his outfit or his rifle. Without the rifle he runs to the bus stop at once."
-      - "No phone calls in this run. They are his."
-      - "An outfit you start in does not count for [[challenge/chameleon]] or a Become challenge. It has to be put on during the mission. That is why this run does not start at the [[start/metal-forge|Metal Forge]]."
-    loadout:
-      start: start/chawls
-      suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/lethal-poison-vial, item/lockpick-mk-iii]
+      start: start/boat
+      suit: "47's Signature Suit"
+      pistol: gear/silenced-pistol
+      gear: [gear/briefcase, gear/lockpick]
+      inCase: "A suppressed [[gear/sniper-rifle]]"
       smuggle: null
       notes:
-        - "The start apartment is on the same balcony as the [[area/kashmirians-apartment]], one floor above the [[disguise/local-security]] clothes and a few steps from the [[area/sniper-spot]]."
-        - "The vial is for the tea. The lockpick is a spare: no door of this run has to be opened."
-        - "The [[item/kashmirians-laptop-dongle]] next to you is not needed in this run."
+        - "The written route's loadout (ludo.guide part 524): the rifle packed in a briefcase. The thrown case is also the first knock-out, which is why this beats the [[pickup/construction-site]] agency pickup (open at mastery 7, far from the tower)."
+        - "The lockpick is the spare for the locked doors of the Crows' house; the [[item/beach-house-key]] comes off the first guard."
     legs:
-      - { id: start, at: start/chawls, do: Start in the chawl apartment, text: "In your suit.", sources: [hitmaps-mumbai, mumbai-wiki-chameleon, mumbai-steam-startdisguise, mumbai-steam-startdisguise-2] }
-      - { id: security, at: disguise/local-security, do: Change into Local Security, text: "The clothes pile is in the [[area/chawl]], one floor below the start apartment. The outfit is allowed in the lower floors of the tower, [[area/studio]] included.", sources: [hitmaps-mumbai, ludo-mumbai-519, mumbai-wiki-local-security] }
-      - { id: scope, at: object/look-through-scope, do: Adjust the Kashmirian's scope, quicksave: true,
-          text: "At the [[area/sniper-spot]] on top of the [[area/chawl]]; a door in the hallway next to the start apartment leads up. Do it behind his back, without being noticed. Adjust only; leave the rifle on its tripod.", sources: [gp-mumbai-rangan, wiki-mumbai-karan, wiki-mumbai-toyoc, hitmaps-mumbai] }
-      - { id: tube, at: item/tube-of-paint, do: Take the Tube of Paint, text: "In the tower, on the level of the [[area/security-room]]. Take a [[item/luxury-apartment-keycard]] from the same level.", sources: [hitmaps-mumbai, ludo-mumbai-519] }
-      - { id: paint, quicksave: "Outside the room, before you go in.", at: object/place-item, do: Put the paint into the paint box,
-          text: "Let the bodyguard finish his talk with the [[npc/painter|painter]] first. Then place the tube when neither looks. The [[npc/painter|painter]] fetches [[target/dawood-rangan|Rangan]] for his sitting.", sources: [hitmaps-mumbai, ludo-mumbai-519] }
-      - { id: tv, do: Note the tea flavour from the TV,
-          text: "On your way out of the tower. A public TV in the [[area/slum-square]] shows news and then a tea commercial. Its colour is the colour of one of the four booths at the [[area/tea-shops]]: green, purple, magenta or orange. That is [[target/maelstrom|the Maelstrom]]'s favourite in this playthrough; it changes with every restart.",
-          note: "Other TVs show the same commercial: one in the [[area/kashmirians-apartment]] (in through the open window from the balcony) and one in the [[area/security-room]] of the tower.",
-          sources: [mumbai-forum-tea-tv, wiki-mumbai-flava, ludo-mumbai-519] }
-      - { id: papers, at: item/laundry-business-documents, do: Fetch the Laundry Business Documents,
-          text: "Change into the [[disguise/queens-guard]] pile by the [[area/shopping-district]] on the way. The documents lie at the west corner of the [[area/mumbai-laundry]]. Keep them.", sources: [ludo-mumbai-519, hitmaps-mumbai] }
-      - { id: first, at: area/kashmirians-apartment, do: Wait for the shot on Rangan, earns: [the-artist],
-          text: "From the window by the apartment, outside. When [[target/dawood-rangan|Rangan]] sits for the portrait, [[npc/kashmirian|the Kashmirian]] shoots him. He then moves into the apartment and sets his rifle up there. Go in and look through its scope.",
-          note: "[[challenge/the-artist]] may pop earlier, when the painting is finished.", sources: [ludo-mumbai-519, gp-mumbai-vanya, hitmaps-mumbai, wiki-mumbai-karan] }
-      - { id: table, quicksave: "Before you place the papers.", at: object/laundry-business-documents, do: Put the documents on the foreman's table,
-          text: "Upstairs, on the table at the south-west side, when nobody looks. [[npc/foreman|The foreman]] reads them and leaves for his meeting with [[target/vanya-shah|Vanya]] on the [[area/yellow-skywalk]].", sources: [ludo-mumbai-519, hitmaps-mumbai] }
-      - { id: worker, at: "disguise/metal-worker#0", do: Put on the Metal Worker clothes, earns: [become-a-metal-worker, chameleon],
-          text: "The pile on the same floor, by the [[area/foremans-office]]. Both pop the moment you wear it: it is the only outfit of the nineteen you have never put on. Then go straight down; the outfit has no business up here.",
-          note: "A second pile lies upstairs in the [[area/metal-workers-district]].", sources: [hitmaps-mumbai, mumbai-peacock-challenges, mumbai-wiki-chameleon] }
-      - { id: vendor, at: disguise/food-vendor, do: Change into the Food Vendor outfit, text: "Downstairs, on the ground floor.", sources: [ludo-mumbai-519, hitmaps-mumbai] }
-      - { id: second, at: area/yellow-skywalk, do: Wait for the shot on Vanya, earns: [the-foreman],
-          text: "Watch from a distance. [[npc/kashmirian|The Kashmirian]] shoots her during her speech on the bridge.", sources: [ludo-mumbai-519, gp-mumbai-vanya] }
-      - { id: follow, at: area/crows-back-alley, do: Follow the Kashmirian to the Crows, earns: [the-kashmirian, the-helping-hand],
-          text: "He walks to a payphone, calls, and then goes to the [[area/crows-back-alley]]. Stay well behind him and wait until he is inside. The pops come when he meets [[target/maelstrom|the Maelstrom]] below.", sources: [ludo-mumbai-519, wiki-mumbai-karan, wiki-mumbai-helping, forum-mumbai-coolclub] }
-      - { id: tea, quicksave: "At the booth of his flavour.", at: area/tea-shops, do: Poison his favourite tea and serve him, earns: [whats-your-flava],
-          text: "At the [[area/tea-shops]], behind the booth with the colour from the TV. Poison the tea with the vial and wait. When [[target/maelstrom|the Maelstrom]] comes close enough, serve him. Serve nobody else from that cup.",
-          note: "A second way to find the booth: watch which one he walks up to, and stand there. If the wrong man drinks or nothing pops, load the quick save.",
-          unverified: "That he comes back to the [[area/tea-shops]] after meeting [[npc/kashmirian|the Kashmirian]] comes from one walkthrough.", sources: [ludo-mumbai-519, wiki-mumbai-flava, hitmaps-mumbai, gp-mumbai-maelstrom, mumbai-peacock-challenges] }
+      - id: ball
+        at: "item/chennai-cricket-ball#0"
+        do: Take the cricket ball on the beach
+        text: "From the [[start/boat]] walk to the [[area/beach]] and take the [[item/chennai-cricket-ball]]. Carry the case closed."
+        sources: [ludo-mumbai-524, hitmaps-mumbai]
+      - id: enforcer
+        at: "object/generator#5"
+        do: Lure the guard to the generator
+        quicksave: true
+        towards: [chameleon]
+        text: "On the east side of the [[area/crows-guard-post]] stands a generator. When the walking guard inside is in the corner by it, switch it off. Wait at the foot of the stairs, sneak back and knock him out with the thrown briefcase when he switches it on. Take his [[disguise/thug]] outfit and the [[item/beach-house-key]]; leave the case there."
+        note: "He sees through the outfit (an enforcer), which is why he goes first. [[challenge/chameleon|Chameleon]]: [[disguise/thug]]."
+        sources: [ludo-mumbai-524, mumbai-ludo-523, hitmaps-mumbai]
+      - id: inside
+        at: area/crows-hideout
+        do: The sitting guard, and down to the hideout
+        text: "Go in and knock out the sitting guard from behind. Drag both men down into the [[area/crows-hideout]] and dump them in the closet at the foot of the stairs. Take their rifles."
+        sources: [ludo-mumbai-524, mumbai-ludo-523]
+      - id: armory
+        at: area/crows-armory
+        do: The three guards of the hallway and armory
+        towards: [chameleon]
+        text: "Knock out the three guards in the hallway and the [[area/crows-armory]] one at a time, when each has his back to you, and hide them in the closets. Wear the [[disguise/elite-thug]] outfit of one of them."
+        note: "ludo.guide part 523 gives the way: from the north door of the armory when the guard inside turns his back; a dropped rifle outside the east door and a thrown wrench at the weapons box pull the next two apart. [[challenge/chameleon|Chameleon]]: [[disguise/elite-thug]]."
+        sources: [ludo-mumbai-524, mumbai-ludo-523]
+      - id: roof-guard
+        at: area/crows-guard-post
+        do: The patrolling guard on the roof
+        text: "Take one of the rifles up to the roof of the [[area/crows-guard-post]] and lay it on the floor. Go down to the north door of the armory: the patrolling guard finds the rifle and carries it to the weapons box. Knock him out there and hide him in the hallway closet."
+        sources: [ludo-mumbai-524, mumbai-ludo-523]
+      - id: case
+        at: area/crows-hideout
+        do: Fetch the case, unpack in the Maelstrom's room
+        text: "Fetch the briefcase from outside. In [[target/maelstrom|the Maelstrom]]'s room of the [[area/crows-hideout]] take the rifle out and leave the case. Take the [[item/colored-smoke]] lying there."
+        sources: [ludo-mumbai-524, hitmaps-mumbai]
+      - id: rangan
+        at: area/crows-guard-tower
+        aim: area/fifth-floor
+        do: Shoot Rangan at the mole
+        quicksave: "On the tower, before the shot."
+        earns: [within-scope, straight-shot]
+        towards: [within-a-broader-scope, versatile-assassin]
+        text: "Up to the roof and the ladder to the [[area/crows-guard-tower]]. Zoom in on the tower and wait until [[target/dawood-rangan|Rangan]] questions [[npc/mike]] at the edge of the unfinished floor. Shoot him in the head."
+        note: "This shot may also pop [[challenge/drop-the-mike]] and [[challenge/a-mumbai-overcoat]] (game data: neither checks the weapon; Run 6 shoots him at the same moment with a pistol). If they pop, skip that part of Run 6."
+        unverified: "Whether his bodyguards see you on the tower: one player (Hitman Forum, 2026) lost the rating on this route for that reason. Shoot only when nobody on the floor looks your way, and go down at once. If the rating fails at the end, see the exit step."
+        sources: [ludo-mumbai-524, wiki-mumbai-scope, forum-mumbai-coolclub, mumbai-peacock-challenges]
+      - id: hide-1
+        at: area/crows-hideout
+        do: Down at once and wait
+        text: "Drop the rifle, climb down the ladder and run down to the [[area/crows-hideout]] before the bodyguards see you on the tower. Wait there until the search is over."
+        sources: [ludo-mumbai-524, mumbai-steam-tower]
+      - id: sitter
+        at: area/crows-guard-post
+        do: The sitting guard on the roof
+        text: "Lay another rifle behind the guard who sits on the roof, go down, take an [[item/iron]] and throw it toward the rifle from the stairs. He carries it to the weapons box: knock him out there and hide him in the closet."
+        sources: [ludo-mumbai-524, mumbai-ludo-523, hitmaps-mumbai]
+      - id: flag
+        at: object/flag-pole
+        do: Press the flag button and watch him arrive
+        earns: [the-man-and-the-legend]
+        text: "Up to the [[area/mumbai-hills|hill]], into [[poi/nehas-house]] and up to the roof. Press the button, run down and out and take cover to the right of the door. When [[target/maelstrom|the Maelstrom]] arrives you have identified him."
+        note: "If [[challenge/hoist-the-flag]] did not pop in Run 1, it pops here. Your outfit is allowed on [[area/mumbai-hills|the hill]] (wiki, Thug outfit)."
+        unverified: "[[challenge/the-man-and-the-legend]] may already have popped in Run 1, if the game counted him identified when he came to [[npc/neha]] there (you had left by then); then nothing pops here."
+        sources: [ludo-mumbai-524, mumbai-ludo-511, mumbai-wiki-thug, mumbai-peacock-challenges]
+      - id: meeting
+        at: area/crows-guard-tower
+        do: Back to the tower for the meeting's end
+        text: "Run back up to the [[area/crows-guard-tower]], take the rifle, crouch and wait until the meeting at [[poi/nehas-house]] is over."
+        note: "If [[challenge/mission-story-flames-rekindled]] did not pop in Run 1, it pops when this meeting starts."
+        sources: [ludo-mumbai-524, mumbai-peacock-challenges]
+      - id: maelstrom
+        at: area/crows-guard-tower
+        do: Shoot the Maelstrom on his way back
+        quicksave: "Before the shot."
+        towards: [within-a-broader-scope]
+        text: "Follow him with Instinct as he walks back toward the house below you. When he comes into view left of a large concrete pillar, shoot him in the head. Drop the rifle and go down to the [[area/crows-hideout]] until the guards have come and gone."
+        sources: [ludo-mumbai-524, mumbai-steam-tower]
+      - id: smoke
+        at: "object/forge#4"
+        do: The smoke signal
+        text: "Run to the unattended forge in the [[area/junkyard]] and throw the [[item/colored-smoke]] into the middle of the fire. Run back up to the [[area/crows-guard-tower]]."
+        unverified: "That [[target/vanya-shah|Vanya]] still answers the smoke with [[target/dawood-rangan|Rangan]] dead rests on this one walkthrough (part 524). If she does not come within a few minutes, shoot her with the rifle where she drinks her tea in the [[area/train-yard]], as the forum route does, for the rating; [[challenge/within-a-broader-scope]] then needs the replay the exit step describes."
+        sources: [ludo-mumbai-524, mumbai-ludo-523, forum-mumbai-classics]
+      - id: vanya
+        at: area/crows-guard-tower
+        do: Shoot Vanya on her way
+        quicksave: "Before the shot."
+        earns: [within-a-broader-scope]
+        text: "Follow [[target/vanya-shah|Vanya]] with Instinct as she comes toward the house and shoot her the moment she is clear of a large boat south of it. Drop the rifle, stay crouched and back into the corner until things settle down."
+        sources: [ludo-mumbai-524, wiki-mumbai-wabs]
+      - id: exit
+        at: exit/boat
+        do: Leave by boat
+        earns: [sniper-assassin, the-classics]
+        towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17]
+        text: "Climb down, leave the house and walk to the [[exit/boat]]."
+        note: "If you followed the earlier guides this is your seventeenth sniper rating: [[challenge/sniper-assassin-x17]] pays the [[unlock/bartoli-woodsman-covert]], a suppressed rifle that also pierces."
+        unverified: "The rating on this route is not confirmed: one player (Hitman Forum, 2026) got [[challenge/within-a-broader-scope]] here but no [[challenge/sniper-assassin]], because [[target/dawood-rangan|Rangan]]'s men saw him. Fallback, the forum's current route (2024), with this loadout from the [[start/boat]]: up the ladder as in Run 1; at [[poi/nehas-house]] lure [[npc/neha]] and her guard with a thrown coin and knock both out from the doorway, hide them in the closet, wear his [[disguise/thug]] outfit and press the flag button; knock out [[target/maelstrom|the Maelstrom]] when he comes in alone and shoot him point blank with the rifle; take the brick; shoot [[target/vanya-shah|Vanya]] where she drinks her tea in the [[area/train-yard]]; brick into the forge; from the [[area/crows-guard-tower]] shoot [[target/dawood-rangan|Rangan]] as he walks out to the [[area/construction-site]]. It pays the rating, [[challenge/the-classics]], [[challenge/within-scope]] and, with a headshot, [[challenge/straight-shot]], but not [[challenge/within-a-broader-scope]]: if that one is still open, play this run's outlook route again after Run 7 with no rating to keep; it pops at the third shot."
+        sources: [ludo-mumbai-524, forum-mumbai-classics, forum-mumbai-coolclub, mumbai-peacock-challenges]
+
+  # ---------------------------------------------------------------------------------------------------------------------------
+  - id: run-3
+    title: "Run 3: The helpers, and you in their clothes"
+    scope: m20
+    ruleset: none
+    requires: [{ start: start/barge }]
+    status:
+      kills: "Kill only [[target/maelstrom|the Maelstrom]]: with the wire on one branch, with the tea on the last. [[npc/kashmirian|The Kashmirian]] shoots the other two."
+      seen: { is: allowed, say: "Avoid it: an alarm can stop the helpers' scenes" }
+      bodies: "Hide everyone you knock out in the closet or container the step names."
+      cameras: { is: allowed }
+      clothes: "[[disguise/painter]], [[disguise/laundry-worker]], [[disguise/laundry-foreman]], [[disguise/kashmirian]] on branches; [[disguise/queens-guard]], [[disguise/metal-worker]], [[disguise/food-vendor]] on the main line"
+      weapon: "[[gear/fiber-wire]] or lethal poison in the tea for [[target/maelstrom|the Maelstrom]]"
+      exit: "[[exit/crows-nest-tunnel]] on one branch, a [[exit/tuk-tuk]] on the last"
+      alive:
+        - { who: "[[npc/kashmirian|The Kashmirian]], [[npc/painter|the painter]] and [[npc/foreman|the foreman]]: knocked out at most" }
+        - { who: "[[target/dawood-rangan|Rangan]], until [[npc/kashmirian|the Kashmirian]] shoots him (first on the branch where you paint him)", until: sitting }
+        - { who: "[[target/vanya-shah|Vanya]], until [[npc/kashmirian|the Kashmirian]] shoots her on the bridge", until: second }
+        - { who: "[[target/maelstrom|The Maelstrom]], until the wire (branch) or the tea", until: wire }
+    saves:
+      - { id: s3-studio, name: STUDIO, captures: "At the south door of the [[area/studio]], the [[npc/painter|painter]] and the bodyguard done talking, the [[item/tube-of-paint]], the keycard, the pill jar and a coin on you, the scope adjusted, [[target/dawood-rangan|Rangan]] alive." }
+      - { id: s3-office, name: OFFICE, captures: "By the [[area/foremans-office]] with the [[item/laundry-business-documents]], [[target/dawood-rangan|Rangan]] shot by [[npc/kashmirian|the Kashmirian]], [[npc/foreman|the foreman]] at his table, [[target/vanya-shah|Vanya]] not yet on the bridge." }
+      - { id: s3-alley, name: ALLEY, captures: "By the payphone in the [[disguise/food-vendor]] outfit, [[npc/kashmirian|the Kashmirian]] just off the phone with [[target/maelstrom|the Maelstrom]], the pill jar, your wire and a coin on you, both other targets dead." }
+    goal: "ludo.guide parts 519 and 520 in one run: [[npc/kashmirian|the Kashmirian]] shoots [[target/dawood-rangan|Rangan]] and [[target/vanya-shah|Vanya]] while the real [[npc/painter|painter]] and [[npc/foreman|foreman]] do their part, and on branches from three saves you take the place of [[npc/painter|the painter]], [[npc/foreman|the foreman]] and [[npc/kashmirian|the Kashmirian]]. One branch garrottes [[target/maelstrom|the Maelstrom]] in the Crows' hideout, the last poisons his tea."
+    rules:
+      - "Order: the branches in which you are [[npc/painter|the painter]] and [[npc/foreman|the foreman]] pop and load; the one in which you are [[npc/kashmirian|the Kashmirian]] ends at the [[exit/crows-nest-tunnel]], then load slot 3 for the tea, which ends at a [[exit/tuk-tuk]]."
+      - "Never kill [[target/dawood-rangan|Rangan]] or [[target/vanya-shah|Vanya]] yourself, never take [[npc/kashmirian|the Kashmirian]]'s rifle, and make no phone call. If anyone but he kills one of them, he flees and his challenges are lost for this playthrough."
+      - "Frisks: the Crows frisk the [[disguise/kashmirian]] twice. Before the back alley drop your pistol and every illegal item; the wire stays with you (part 520 garrottes after both frisks)."
+      - "Starts at the [[start/barge]] (mastery 5), so it is open even if both classic ratings failed. You start in [[disguise/local-security]], which does not count for [[challenge/chameleon]] here."
+      - "[[challenge/chameleon|Chameleon]] in this run: [[disguise/painter]], [[disguise/queens-guard]], [[disguise/laundry-worker]], [[disguise/laundry-foreman]], [[disguise/metal-worker]], [[disguise/food-vendor]], [[disguise/kashmirian]]."
+    loadout:
+      start: start/barge
+      suit: "Start disguise: [[disguise/local-security]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/fiber-wire, gear/lockpick]
+      smuggle: null
+      notes:
+        - "Part 520's start and wire; the lockpick opens the east door of the [[area/foremans-office]], locked on Professional (ludo.guide part 512). The lethal poison for the tea is the [[item/lethal-poison-pill-jar]] in the [[area/kashmirians-apartment]] (part 519), so no gear slot goes to it."
+        - "Coins for the [[exit/tuk-tuk]] lie in the [[area/chawl]] (HITMAPS)."
+    legs:
+      - id: scope
+        at: object/look-through-scope
+        do: Adjust the Kashmirian's scope
+        quicksave: true
+        text: "From the [[start/barge]] go to the [[area/chawl]] and up to the [[area/sniper-spot]]. Adjust his scope behind his back without being noticed, and leave the rifle on its tripod. Take a [[item/coin]] in the [[area/chawl]] on your way."
+        sources: [ludo-mumbai-520, gp-mumbai-rangan, wiki-mumbai-karan, hitmaps-mumbai]
+      - id: pills
+        at: "item/lethal-poison-pill-jar#1"
+        do: The pill jar in his apartment
+        text: "Along the hallway to the balcony and in through the open window of the [[area/kashmirians-apartment]]. Take the [[item/lethal-poison-pill-jar]] from the luggage. The TV here shows a tea commercial: its flavour is the one [[target/maelstrom|the Maelstrom]] drinks."
+        note: "The same commercial runs on the public TV in the [[area/slum-square]] and in the tower's [[area/security-room]] (Hitman Forum, ludo.guide part 527)."
+        unverified: "Part 519 does this in the suit; whether the apartment is off limits in the [[disguise/local-security]] outfit is not documented. Go in when nobody looks; if someone reacts, leave by the window and come back when he has gone."
+        sources: [ludo-mumbai-519, ludo-mumbai-527, mumbai-forum-tea-tv, hitmaps-mumbai]
+      - id: tube
+        at: item/tube-of-paint
+        do: Keycard and the Tube of Paint
+        text: "In the tower, on the floor of the [[area/security-room]]: a [[item/luxury-apartment-keycard]] in the storage room, the [[item/tube-of-paint]] under the north stairs. Then to the south door of the [[area/studio]], taking the [[item/hammer]] by the elevator shaft, and let the bodyguard finish his talk with [[npc/painter|the painter]]."
+        sources: [ludo-mumbai-519, ludo-mumbai-520, hitmaps-mumbai]
+      - id: studio-save
+        at: area/studio
+        do: "Save to slot 1 (STUDIO)"
+        save: s3-studio
+        text: "When the talk is over, before you do anything in the room."
+      - id: painter
+        at: area/studio
+        do: "Branch: knock out the painter, wear his outfit"
+        earns: [become-the-painter]
+        towards: [chameleon]
+        text: "Knock out [[npc/painter|the painter]], then the bodyguard; hide both in the closet and wear the [[disguise/painter]] outfit."
+        sources: [ludo-mumbai-520, mumbai-ludo-504]
+      - id: sitting
+        at: area/rangans-office
+        do: "Branch: Rangan sits for you"
+        earns: [mission-story-broad-strokes]
+        text: "Wait in the office on the floor above for [[target/dawood-rangan|Rangan]], follow him to the [[area/studio]] and begin the painting. Wait for the pop (the shot through the window comes during the sitting), then load slot 1."
+        note: "Part 520 credits the mission story when the session starts."
+        sources: [ludo-mumbai-520, mumbai-peacock-challenges]
+      - id: paint
+        load: s3-studio
+        at: object/place-item
+        do: Put the paint into the paint box
+        text: "Load slot 1. Place the tube in the box behind the couch when neither looks. [[npc/painter|The painter]] fetches [[target/dawood-rangan|Rangan]] for his sitting."
+        sources: [ludo-mumbai-519, hitmaps-mumbai]
+      - id: guard
+        at: "disguise/queens-guard#1"
+        do: Change into Queen's Guard
+        towards: [chameleon]
+        text: "Leave the tower. Take the [[disguise/queens-guard]] clothes in the [[area/shopping-district]]."
+        sources: [ludo-mumbai-519, hitmaps-mumbai]
+      - id: papers
+        at: item/laundry-business-documents
+        do: Fetch the Laundry Business Documents
+        text: "At the west corner of the [[area/mumbai-laundry]]. Keep them."
+        sources: [ludo-mumbai-519, hitmaps-mumbai]
+      - id: first
+        at: area/kashmirians-apartment
+        do: Wait for the shot on Rangan
+        earns: [the-artist, artists-at-work]
+        towards: [proxy-killer]
+        text: "Go up to the open window by the [[area/kashmirians-apartment]] and stay outside. When [[target/dawood-rangan|Rangan]] sits for his portrait, [[npc/kashmirian|the Kashmirian]] shoots him and then sets his rifle up in the apartment."
+        note: "Game data: [[challenge/the-artist]] counts when the [[npc/painter|painter]] finishes, [[challenge/artists-at-work]] when the shot through the painting lands; both may pop a moment before the kill."
+        sources: [ludo-mumbai-519, gp-mumbai-vanya, wiki-mumbai-karan, mumbai-peacock-challenges]
+      - id: office-save
+        at: area/foremans-office
+        do: "Save to slot 2 (OFFICE)"
+        save: s3-office
+        text: "By the [[area/foremans-office]], documents in hand, before you go in."
+      - id: worker
+        at: "object/transistor-radio#3"
+        do: "Branch: the laundry worker, by the radio"
+        towards: [chameleon]
+        text: "Pick the east door of the [[area/foremans-office]]. Switch the radio on at the foot of the stairs and hide; knock out the [[disguise/laundry-worker]] who comes to switch it off and dump him in the container. Put his outfit on once."
+        sources: [ludo-mumbai-520, mumbai-ludo-528, mumbai-ludo-504, mumbai-ludo-512, hitmaps-mumbai]
+      - id: foreman
+        at: "object/transistor-radio#3"
+        do: "Branch: the foreman, by the radio"
+        earns: [become-the-foreman]
+        towards: [chameleon]
+        text: "Switch the radio on again. [[npc/foreman|The foreman]] comes down: knock him out, hide him and wear the [[disguise/laundry-foreman]] outfit."
+        sources: [ludo-mumbai-520, mumbai-ludo-504]
+      - id: bridge
+        at: area/yellow-skywalk
+        do: "Branch: to the meeting on the bridge"
+        earns: [mission-story-a-matter-of-discipline]
+        text: "Talk to the guard on the east side of the [[area/mumbai-laundry]] and follow him to the [[area/yellow-skywalk]]. Talk to [[target/vanya-shah|Vanya]] when she arrives. Wait for the pop, then load slot 2."
+        unverified: "Part 520 walks this without having brought the documents; that the guard still leads you after you carried them here (slot 2) is not documented. If he does not, or [[target/vanya-shah|Vanya]] never comes, load slot 2 and play on: this mission story then stays open, and only this branch needs a later replay of the run up to slot 2."
+        sources: [ludo-mumbai-520, mumbai-peacock-challenges]
+      - id: table
+        load: s3-office
+        at: object/laundry-business-documents
+        do: Put the documents on the foreman's table
+        quicksave: "Before you place the papers."
+        text: "Load slot 2. Upstairs in the [[area/foremans-office]], on the table at the south-west side, when nobody looks. [[npc/foreman|The foreman]] reads them and leaves to meet [[target/vanya-shah|Vanya]] on the [[area/yellow-skywalk]]."
+        sources: [ludo-mumbai-519, mumbai-ludo-528, hitmaps-mumbai]
+      - id: metal
+        at: "disguise/metal-worker#0"
+        do: Put on the Metal Worker clothes
+        earns: [become-a-metal-worker]
+        towards: [chameleon]
+        text: "The pile on the same floor by the [[area/foremans-office]]. Then go straight down: the outfit has no business up here."
+        sources: [hitmaps-mumbai, mumbai-peacock-challenges, mumbai-wiki-chameleon]
+      - id: vendor
+        at: disguise/food-vendor
+        do: Change into the Food Vendor outfit
+        towards: [chameleon]
+        text: "On the ground floor of the [[area/foremans-office]]. Keep it on to the end of the run."
+        sources: [ludo-mumbai-519, mumbai-ludo-501, hitmaps-mumbai]
+      - id: second
+        at: area/yellow-skywalk
+        do: Wait for the shot on Vanya
+        earns: [the-foreman, teamwork, proxy-killer]
+        text: "Watch from a distance: [[npc/kashmirian|the Kashmirian]] shoots [[target/vanya-shah|Vanya]] during her speech on the bridge, then walks to a payphone and calls."
+        note: "Game data: [[challenge/proxy-killer]] completes with [[challenge/artists-at-work]] and [[challenge/teamwork]]."
+        sources: [ludo-mumbai-519, ludo-mumbai-520, gp-mumbai-vanya, mumbai-peacock-challenges]
+      - id: alley-save
+        do: "Save to slot 3 (ALLEY)"
+        save: s3-alley
+        text: "Near the payphone, when he has hung up and before he walks to the [[area/crows-back-alley]]."
+      - id: kashmirian
+        at: "object/fusebox#0"
+        do: "Branch: the Kashmirian's outfit"
+        quicksave: true
+        earns: [become-the-kashmirian]
+        towards: [chameleon]
+        text: "In the [[area/crows-back-alley]] switch off the fusebox and wait in the small alley toward the [[area/slum-square]]. Knock him out when he has switched it on again, unseen, dump him in the container and wear his [[disguise/kashmirian]] outfit. Drop your pistol, the pill jar and anything else illegal."
+        sources: [ludo-mumbai-520, hitmaps-mumbai]
+      - id: meeting
+        at: area/crows-hideout
+        do: "Branch: meet the Maelstrom as the Kashmirian"
+        earns: [the-cool-club]
+        warn: [frisk]
+        text: "Into the [[area/crows-back-alley]]: you are frisked and taken down to the [[area/crows-hideout]], frisked again, and talk to [[target/maelstrom|the Maelstrom]]."
+        sources: [ludo-mumbai-520, forum-mumbai-coolclub, mumbai-peacock-challenges]
+      - id: wire
+        at: area/crows-hideout
+        do: "Branch: garrotte him at the broken TV"
+        earns: [piano-man]
+        towards: [versatile-assassin]
+        text: "While you talk he walks over to the broken TV. Garrotte him there with your [[gear/fiber-wire]] and dump him in the container."
+        sources: [ludo-mumbai-520, mumbai-peacock-challenges]
+      - id: nest
+        at: exit/crows-nest-tunnel
+        do: "Branch: out through the Crows' tunnel"
+        earns: [out-of-the-nest]
+        text: "Take the [[item/hideout-key]] in the [[area/crows-armory]] and leave by the [[exit/crows-nest-tunnel]]. All three are dead. After the mission end, load slot 3."
+        sources: [ludo-mumbai-520, hitmaps-mumbai]
+      - id: follow
+        load: s3-alley
+        at: area/crows-back-alley
+        do: Follow the Kashmirian to the Crows
+        earns: [the-kashmirian, the-helping-hand]
+        text: "Load slot 3. He walks to the [[area/crows-back-alley]]; stay well behind him. The pops come when he meets [[target/maelstrom|the Maelstrom]] below."
+        sources: [ludo-mumbai-519, wiki-mumbai-karan, wiki-mumbai-helping, forum-mumbai-coolclub]
+      - id: tea
+        at: area/tea-shops
+        do: Poison his favourite tea and serve him
+        quicksave: "At the booth of his flavour."
+        earns: [whats-your-flava]
+        text: "At the [[area/tea-shops]] the booth whose colour matches the commercial is his. Start serving, poison the tea from the [[item/lethal-poison-pill-jar]] and serve [[target/maelstrom|the Maelstrom]] when he comes close."
+        note: "If a guard stands too close, an emetic tea for him first clears the way (part 519)."
+        unverified: "That he comes back to the [[area/tea-shops]] after the meeting comes from one walkthrough. Watch which booth he walks up to; if the wrong man drinks, load the quick save."
+        sources: [ludo-mumbai-519, mumbai-forum-tea-tv, wiki-mumbai-flava, mumbai-peacock-challenges]
+      - id: exit
+        at: "exit/tuk-tuk#4"
+        do: Leave by tuk-tuk
+        earns: [lets-get-the-tuk-out-of-here]
+        text: "This [[exit/tuk-tuk]] by the [[area/food-district]] wants one coin (HITMAPS). All three targets are dead by now."
+        sources: [ludo-mumbai-519, hitmaps-mumbai]
 
   - id: run-4
-    title: "Run 4: Final sweep"
+    title: "Run 4: Electricity, the train yard and the Fourth Floor"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: "Hide every body in [[target/dawood-rangan|Rangan]]'s tower and the ones a step hides; elsewhere they may lie.", cameras: ok, clothes: "changes with each part", weapon: any, exit: "none needed", alive: "at the main save: all three targets, [[npc/kashmirian|the Kashmirian]] and Mike. Each part says who dies." }
-    goal: "Everything that is left, as three parts from one save. [[target/dawood-rangan|Rangan]] has to die in three different ways, so three parts is the minimum."
+    ruleset: none
+    requires: [{ start: start/metal-forge }]
+    status:
+      kills: { is: allowed, say: "Knock out rather than kill in the [[area/train-yard|train yard]]: an alarm there stops her routine. In the tower kill four of [[target/dawood-rangan|Rangan]]'s bodyguards as the steps say" }
+      seen: { is: allowed }
+      bodies: "Hide everyone you knock out or kill in the [[area/train-yard|train yard]] and in the tower; elsewhere they may lie."
+      cameras: { is: allowed }
+      clothes: "[[disguise/queens-guard]], [[disguise/queens-bodyguard]], [[disguise/vanyas-servant]], [[disguise/local-security]], [[disguise/bollywood-bodyguard]], [[disguise/metal-worker]], as each step says"
+      weapon: "electricity for all three on the main line"
+      exit: { is: allowed, say: "Any exit, or quit from the menu" }
+      alive:
+        - { who: "[[target/vanya-shah|Vanya]], until the first branch (every branch kills her its own way and is loaded away; the main line kills her with the battery in her pool)", until: drown }
+        - { who: "[[npc/painter|The painter]] and [[npc/mike]]: never by your hand" }
+        - { who: "[[target/dawood-rangan|Rangan]], until the water cooler", until: cooler }
+        - { who: "[[target/maelstrom|The Maelstrom]], until the puddle", until: puddle }
+    saves:
+      - { id: s4-pool, name: POOL, captures: "In the [[area/train-yard|train yard]] as a [[disguise/queens-bodyguard]], diary read, the [[disguise/vanyas-servant]] outfit worn once, the crowbar and a spaghetti can on you, the [[item/car-battery]] dropped inside the window by the [[area/security-room]], [[target/vanya-shah|Vanya]] on her round." }
+      - { id: s4-steam, name: STEAM, captures: "Water tanks on, [[item/wrench]] and battery on you, inside the civilian area by the [[area/steam-pool]], [[target/vanya-shah|Vanya]] not yet meditating." }
+    goal: "ludo.guide parts 520 and 521: [[target/vanya-shah|Vanya]] four ways from two saves in her [[area/train-yard|train yard]] (drowned, knocked out by a can, the bird cage, the steam pool) and, on the main line, electrocuted in her pool. In the tower, part 515's four bodyguard kills, the TV guard and [[target/dawood-rangan|Rangan]]'s laptop on the [[area/fourth-floor]], then [[target/dawood-rangan|Rangan]] at a water cooler and [[target/maelstrom|the Maelstrom]] in a puddle: all three by electricity."
     rules:
-      - "Slot 1 is the hub. Part A and Part B are loaded away; Part C is kept and ends with the loose ends."
-      - "The laptop is read before the hub save, so both phone calls work in their parts."
-      - "No rating in this run. Being seen only matters where a step says so."
+      - "Order: the branches that end in a load first, the main line last. Everything on the main line must hold for all three electric kills: [[challenge/mumbai-blackout]] counts them in one playthrough (game data)."
+      - "Needs the [[start/metal-forge]] start (mastery 13). As written you arrive at mastery 16; if the ratings of Runs 1 and 2 both failed you may be at 12 or 13. If the start is still closed, play Run 6 (from [[start/main-street]]) first."
+      - "[[challenge/chameleon|Chameleon]] in this run: [[disguise/queens-bodyguard]], [[disguise/vanyas-servant]], [[disguise/local-security]] (you start in the [[disguise/metal-worker]], so this is the first time you put it on), [[disguise/bollywood-bodyguard]]."
+      - "[[challenge/versatile-assassin]] pops at the drowning: the other four kinds came in Runs 1, 2 and 3."
+      - "[[challenge/boyz-n-dawood]] counts kills of fourteen named bodyguards in one playthrough (game data); the four here are the four part 515 kills for it."
+    loadout:
+      start: start/metal-forge
+      suit: "Start disguise: [[disguise/metal-worker]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: null
+      notes:
+        - "The written route's loadout (silenced pistol, coins, lockpick). The crowbar, the wrench, the screwdriver, the razor and the batteries come from the map."
+    legs:
+      - id: picture
+        at: "object/clock-radio#1"
+        do: The Maelstrom's picture
+        text: "In the [[area/food-district]] a man on the stairs above the bakery holds a picture. Switch on the clock radio in the flat behind him, hide in the closet, knock him out when he comes in and take [[intel/a-picture-of-maelstrom]]. Now [[target/maelstrom|the Maelstrom]] is marked."
+        sources: [ludo-mumbai-520, mumbai-ludo-512, hitmaps-mumbai]
+      - id: battery
+        at: "item/car-battery#0"
+        do: A car battery and the guard's clothes
+        warn: [hands-full]
+        text: "Take the [[item/car-battery]] at the [[area/tea-shops]], then the [[disguise/queens-guard]] clothes in the [[area/shopping-district]] on your way to the [[area/train-yard]]."
+        sources: [ludo-mumbai-520, hitmaps-mumbai]
+      - id: in
+        at: "area/security-room#0"
+        do: In through the window, the guard's outfit
+        towards: [chameleon]
+        text: "On the south-west side take a [[item/crowbar]] from the crate and an [[item/expired-can-of-spaghetti-sauce]] from the [[area/train-yard-entrance]]. Climb in through the window by the [[area/security-room]], drop the battery, knock out the guard inside, hide him in the closet and wear his [[disguise/queens-bodyguard]] outfit."
+        sources: [ludo-mumbai-520, ludo-mumbai-514, mumbai-ludo-510, hitmaps-mumbai]
+      - id: diary
+        at: area/vanya-shahs-carriage
+        do: Read Vanya's diary
+        earns: [a-secret-grudge]
+        text: "Into the main yard to [[area/vanya-shahs-carriage]] when she is not there, and read her diary."
+        sources: [ludo-mumbai-514, mumbai-peacock-challenges]
+      - id: servant
+        do: The servant's outfit by the generator
+        towards: [chameleon]
+        text: "In the civilian area switch off the generator east of the guest car. Knock out the servant who comes to switch it on, drag him into the foliage, put on his [[disguise/vanyas-servant]] outfit once and the guard's again."
+        sources: [ludo-mumbai-514, mumbai-ludo-509]
+      - id: pool-save
+        do: "Save to slot 1 (POOL)"
+        save: s4-pool
+        text: "Out by the door to the bathing pool, hidden in the foliage there."
+      - id: drown
+        do: "Branch: drown her"
+        earns: [hold-my-hair, versatile-assassin]
+        text: "When [[target/vanya-shah|Vanya]] comes alone to wash her face, drown her from behind. Wait for the pops, then load."
+        sources: [ludo-mumbai-520, mumbai-wiki-rima, mumbai-peacock-challenges]
+      - id: can
+        load: s4-pool
+        do: "Branch: the spaghetti can"
+        earns: [ex-pirate-spa-ghet-it]
+        text: "Load slot 1. When she stands alone at the basin, knock her out with the can, by hand or thrown. Wait for the pop, then load."
+        note: "Game data: any target knocked out by the can counts."
+        sources: [wiki-mumbai-expirate, mumbai-peacock-challenges, ludo-mumbai-520]
+      - id: cage
+        load: s4-pool
+        at: area/trainyard-walkways
+        do: "Branch: the bird cage"
+        quicksave: true
+        earns: [free-bird]
+        text: "Load slot 1. Up to the catwalk above her area and on to the junction near [[area/vanya-shahs-carriage]]. Knock out the guard who stops at the junction, then the one leaning on the railing ahead. When she walks under the bird cage over the tracks, shoot its chain. Then load."
+        sources: [ludo-mumbai-520, ludo-mumbai-521, wiki-mumbai-board]
+      - id: tanks
+        load: s4-pool
+        at: object/water-tank-pressure
+        do: The water tanks on the roof
+        earns: [steamin]
+        text: "Load slot 1. Up to the [[area/train-yard-rooftop]]; wait until the patrolling guard is away from the [[area/water-tanks]], drop a weapon in front of the standing guard so he carries it off, and turn the tanks on. Take a [[item/wrench]] and go back down for the battery."
+        sources: [ludo-mumbai-521, ludo-mumbai-514, hitmaps-mumbai]
+      - id: steam-save
+        at: area/steam-pool
+        do: "Save to slot 2 (STEAM)"
+        save: s4-steam
+        text: "Through the doors by the [[area/steam-pool]] into the civilian area; drop the battery there first."
+      - id: metime
+        at: object/heater
+        do: "Branch: the steam pool's heater"
+        earns: [me-time]
+        text: "A woman tells [[target/vanya-shah|Vanya]] the pool works. Crouch by the heater of the [[area/steam-pool]]; when she sits down to meditate, override it with the wrench and leave. The pool explodes. Then load."
+        sources: [ludo-mumbai-521, hitmaps-mumbai]
+      - id: rima
+        load: s4-steam
+        at: area/trainyard-walkways
+        do: Rima and the woman out of the way
+        quicksave: true
+        text: "Load slot 2. When [[target/vanya-shah|Vanya]] goes to the pool, [[npc/rima-shah|Rima]] smokes on the catwalk: knock her out and hide her. Lay a coin outside the doors, make the woman by the pool turn round and open the doors so she sees it; knock her out there and hide her in the foliage east of the building."
+        sources: [ludo-mumbai-521]
+      - id: pool-kill
+        at: area/steam-pool
+        do: The battery in her pool
+        earns: [mumbai-electric]
+        towards: [mumbai-blackout]
+        text: "Pick up the battery. When she comes back and meditates, knock her out with the crowbar, drag her so she lies fully in the water, step out of the pool and throw the battery at her."
+        sources: [ludo-mumbai-521, wiki-mumbai-blackout, mumbai-peacock-challenges]
+      - id: security
+        at: disguise/local-security
+        do: Local Security and a keycard
+        towards: [chameleon]
+        text: "Put on the [[disguise/local-security]] clothes in the [[area/chawl]], one floor below the [[start/chawls]] start apartment. In the tower take a [[item/luxury-apartment-keycard]] in the storage room on the floor of the [[area/security-room]]."
+        sources: [ludo-mumbai-521, ludo-mumbai-515, hitmaps-mumbai]
+      - id: studio
+        at: area/studio
+        do: The Studio's bodyguard
+        quicksave: true
+        towards: [boyz-n-dawood]
+        text: "At the south door of the [[area/studio]] let the bodyguard finish his talk with [[npc/painter|the painter]]. Knock out the [[npc/painter|painter]], stun the bodyguard and break his neck; dump both in the closet."
+        note: "Part 515 kills this bodyguard as the first of the four and then finds [[target/dawood-rangan|Rangan]] on his usual round between the [[area/fourth-floor]] and the floors below."
+        sources: [ludo-mumbai-515, mumbai-peacock-challenges]
+      - id: bathroom
+        at: area/rangans-bathroom
+        do: Two bodyguards by the sink
+        quicksave: true
+        towards: [boyz-n-dawood, chameleon]
+        text: "In [[area/rangans-bathroom]] take the [[item/barber-razor]], turn on a sink and hide in the closet. Kill the bodyguard who comes with the razor, hide him and wear his [[disguise/bollywood-bodyguard]] outfit. Turn the sink on again: when [[target/dawood-rangan|Rangan]] comes down, a second one comes. Kill and hide him the same way."
+        sources: [ludo-mumbai-515, mumbai-ludo-507]
+      - id: floor
+        at: "object/generator#4"
+        do: The fourth kill and the Fourth Floor
+        quicksave: true
+        earns: [boyz-n-dawood]
+        text: "Up to the [[area/fourth-floor]]. Kill the guard at the north-west corner and dump him in the container. When [[target/dawood-rangan|Rangan]] is not on the floor, knock out the guard at the elevator shaft and the one beside him, then lure the patrolling guard with the generator by the west stairs; hide them in the container. Take the [[item/screwdriver]] here."
+        note: "Part 515 kills the north-west guard for the challenge; part 521 clears the rest for the cooler."
+        unverified: "Game data names the fourteen bodyguards by id only; that these four are among them rests on part 515. If nothing pops with the north-west guard, kill the guard at the elevator shaft instead of knocking him out."
+        sources: [ludo-mumbai-515, ludo-mumbai-521, ludo-mumbai-517, mumbai-peacock-challenges, hitmaps-mumbai]
+      - id: tv
+        at: "object/generator#4"
+        do: The guard watching TV
+        earns: [shows-over]
+        text: "Switch off the generator again to lure the guard who sits in front of the cricket in the break area. Knock him out when he switches it back on and hide him in the container."
+        note: "Game data and the wiki: [[challenge/shows-over]] is pacifying this one guard. Part 517 takes him differently: stun him from behind when the standing guard has followed [[target/dawood-rangan|Rangan]] to the mole."
+        sources: [ludo-mumbai-521, ludo-mumbai-517, wiki-mumbai-showsover, mumbai-peacock-challenges]
+      - id: laptop
+        at: "object/laptop#0"
+        do: Rangan's laptop
+        earns: [a-dark-scheme]
+        text: "When [[target/dawood-rangan|Rangan]] has gone downstairs, read the laptop at the north-west side of the [[area/fourth-floor]]."
+        sources: [ludo-mumbai-515, ludo-mumbai-527, hitmaps-mumbai]
+      - id: cooler
+        at: "object/water-cooler#2"
+        do: Rangan at the water cooler
+        towards: [mumbai-blackout]
+        text: "After he has thrown [[npc/mike]] off, one guard stands at the break area: lure him with the generator and hide him. When [[target/dawood-rangan|Rangan]] comes back, knock him out from behind, lay him between the water cooler and the outlet on the floor, then shoot the outlet and then the cooler."
+        note: "This is part 521's way: both shots. HITMAPS marks the water cooler as needing a screwdriver, which is why you carry one."
+        unverified: "Whether the shots alone do it is one walkthrough's word. If nothing happens, use the [[item/screwdriver]] on the cooler while he lies there."
+        sources: [ludo-mumbai-521, hitmaps-mumbai, wiki-mumbai-blackout]
+      - id: puddle
+        at: area/slum-alley
+        do: The Maelstrom in a puddle
+        quicksave: true
+        earns: [mumbai-blackout]
+        marks: ["item/car-battery#5"]
+        text: "Wear the [[disguise/metal-worker]] clothes from the pile in the [[area/metal-workers-district]]. At the bridge in the [[area/slum-alley]] knock out [[npc/gregory-arthur]] and the guard nearby; hide them under the bridge. Knock out [[target/maelstrom|the Maelstrom]] when he passes, lay him in the big puddle there and throw the [[item/car-battery]] that lies a few steps from the bridge into it."
+        note: "Part 521 takes a battery \"a few feet away\"; HITMAPS has one a few steps from the bridge (marked)."
+        sources: [ludo-mumbai-521, wiki-mumbai-blackout, mumbai-peacock-challenges]
+      - id: exit
+        do: Leave
+        text: "All three are dead. Leave by the nearest exit or quit from the menu: no challenge needs the end."
+        sources: [ludo-mumbai-521]
+
+
+  # ---------------------------------------------------------------------------------------------------------------------------
+  - id: run-5
+    title: "Run 5: The film shoot, the barber and the tailor"
+    scope: all
+    ruleset: none
+    requires: [{ start: start/metal-forge }]
+    status:
+      kills: { is: allowed, say: "Knock out rather than kill: an alarm stops the shoot, the shop and the fitting" }
+      seen: { is: allowed, say: "Avoid it in the tower: the shoot needs a calm floor" }
+      bodies: "Hide everyone you knock out in the closet or container the step names."
+      cameras: { is: allowed }
+      clothes: "[[disguise/lead-actor]], [[disguise/bollywood-crew]], then the [[disguise/metal-worker]] again, [[disguise/barber]], [[disguise/tailor]], as each step says"
+      weapon: "the fan for [[target/dawood-rangan|Rangan]], the measuring tape for [[target/vanya-shah|Vanya]], a sign (or the razor on a branch) for [[target/maelstrom|the Maelstrom]]"
+      exit: { is: allowed, say: "Any exit at the end, or quit from the menu" }
+      alive:
+        - { who: "[[npc/gregory-arthur]], knocked out only" }
+        - { who: "[[target/dawood-rangan|Rangan]], until the fan", until: fan }
+        - { who: "[[target/maelstrom|The Maelstrom]], until the razor branch (loaded away) or the sign", until: duette }
+        - { who: "[[target/vanya-shah|Vanya]], until her fitting", until: standstill }
+    saves:
+      - { id: s5-shave, name: SHAVE, captures: "In the open [[area/barber-shop|barber shop]] as the [[disguise/barber]], [[target/maelstrom|the Maelstrom]] sitting down in your chair, the coins of the earlier shaves on you, [[target/dawood-rangan|Rangan]] dead." }
+    goal: "ludo.guide parts 515 and 522 in one run: the [[disguise/lead-actor|lead actor]]'s outfit, the [[area/film-shoot|photo shoot]], the [[challenge/the-fan-manual|fan manual]] and the missing script, and the fan that blows [[target/dawood-rangan|Rangan]] off the floor. Then the [[disguise/barber|barber]]'s shop for coins (and [[target/maelstrom|the Maelstrom]] once with the razor on a branch), three cloth bundles, the [[disguise/tailor|tailor]]'s tape on [[target/vanya-shah|Vanya]], and [[target/maelstrom|the Maelstrom]] under a falling sign."
+    rules:
+      - "Order as in the sources: part 515 kills [[target/dawood-rangan|Rangan]] with the fan before it goes to the [[area/barber-shop|barber shop]], and part 522 plays the [[disguise/barber|barber]], the fitting and the sign after [[target/dawood-rangan|Rangan]] is dead."
+      - "The cloth costs five coins a bundle, fifteen in all: the shaves pay them (two coins per customer, four from [[target/maelstrom|the Maelstrom]], part 522)."
+      - "[[challenge/chameleon|Chameleon]] in this run: [[disguise/lead-actor]], [[disguise/bollywood-crew]], [[disguise/barber]], [[disguise/tailor]]."
+    loadout:
+      start: start/metal-forge
+      suit: "Start disguise: [[disguise/metal-worker]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: null
+      notes:
+        - "The written route's loadout (part 522). The lockpick opens the back door of the [[area/barber-shop|barber shop]], locked on Professional (ludo.guide part 512); the coin lures the wife of [[npc/sagar]]. The screwdriver comes from the map."
+    legs:
+      - id: crew-talk
+        at: area/central-square
+        do: Talk to the crew
+        text: "From the [[start/metal-forge]] go to [[area/central-square]] and talk to the film crew there: it starts the mission story of the [[area/film-shoot|photo shoot]]."
+        sources: [ludo-mumbai-515, hitmaps-mumbai]
+      - id: actor
+        at: area/slum-alley
+        do: The lead actor's outfit
+        quicksave: true
+        earns: [become-a-denim-angel]
+        towards: [chameleon]
+        text: "Wait near the bridge to the [[area/food-district]] in the [[area/slum-alley]]. When [[npc/gregory-arthur]] is sick at the sewer and the patrolling guard has his back to you, knock him out with a thrown object so he falls into the sewer. Go down and take his [[disguise/lead-actor]] outfit."
+        sources: [ludo-mumbai-515, mumbai-ludo-506]
+      - id: shoot
+        at: area/film-shoot
+        do: Start the photo shoot
+        earns: [smashing-baby, mission-story-picture-perfect]
+        text: "Into the tower by the front entrance, up to the [[area/film-shoot]] and talk to the photographer. Play the shoot until [[target/dawood-rangan|Rangan]] says he wants to talk to you, then leave."
+        sources: [ludo-mumbai-515, ludo-mumbai-527, mumbai-peacock-challenges]
+      - id: crew
+        at: object/vacuum-cleaner
+        do: The crew outfit
+        towards: [chameleon]
+        text: "In the [[area/tower-lobby]] switch on the vacuum cleaner by the elevator shaft, hide behind the boards and knock out the crew member who switches it off; hide him in the container by the door. Wear his [[disguise/bollywood-crew]] outfit."
+        sources: [ludo-mumbai-527, ludo-mumbai-515, mumbai-ludo-506, hitmaps-mumbai]
+      - id: manual
+        at: intel/industrial-fan-instructions
+        do: Keycard and the fan manual
+        earns: [the-fan-manual]
+        text: "In the storage room on the floor of the [[area/security-room]] take a [[item/luxury-apartment-keycard]] and [[intel/industrial-fan-instructions]]."
+        sources: [ludo-mumbai-515, ludo-mumbai-527, hitmaps-mumbai]
+      - id: script
+        at: item/the-missing-script
+        do: The missing script
+        earns: [not-in-the-script]
+        text: "At the elevator shaft on the floor above, throw something at [[item/the-missing-script]] so it falls to the bottom, then climb down for it."
+        sources: [ludo-mumbai-515, hitmaps-mumbai]
+      - id: fan-prep
+        at: object/fan
+        do: Sabotage the fan, the script to the director
+        text: "At the [[area/film-shoot]] take a [[item/screwdriver]] and sabotage the fan, then give the script to the director: she brings [[target/dawood-rangan|Rangan]] and the actress together for the last scene."
+        sources: [ludo-mumbai-515, ludo-mumbai-527, hitmaps-mumbai]
+      - id: fan
+        at: object/fan-control-panel
+        do: The fan
+        quicksave: true
+        earns: [it-was-his-biggest-fan, mission-story-gone-with-the-wind]
+        text: "You are told to work the fan during the scene. When the actress walks away and he stands alone, turn it up: it blows him off the floor. Then leave the tower."
+        unverified: "When the mission story counts is not documented (game data: its opportunity completes); it may pop already when the director takes the script."
+        sources: [ludo-mumbai-515, wiki-mumbai-fan, mumbai-peacock-challenges]
+      - id: worker
+        at: "disguise/metal-worker#1"
+        do: Back into the Metal Worker clothes
+        text: "In the [[area/metal-workers-district]] go into the house part 515 calls the Beige House by its north door and put on the [[disguise/metal-worker]] clothes upstairs."
+        sources: [ludo-mumbai-515, ludo-mumbai-522, hitmaps-mumbai]
+      - id: picture
+        at: "object/clock-radio#1"
+        do: The Maelstrom's picture
+        text: "In the [[area/food-district]] a man on the stairs above the bakery holds a picture. Switch on the clock radio in the flat behind him, hide in the closet, knock him out when he comes in and take [[intel/a-picture-of-maelstrom]]. [[challenge/waiting-for-a-sign]] needs him identified."
+        sources: [ludo-mumbai-522, ludo-mumbai-519, mumbai-ludo-512, wiki-mumbai-sign]
+      - id: barber
+        at: area/barber-shop
+        do: The barber's outfit
+        quicksave: true
+        earns: [become-the-barber]
+        towards: [chameleon]
+        text: "Pick the back door of the [[area/barber-shop]]. Lay a coin by the door, sneak upstairs and take cover. Knock out his wife when she comes down to the coin, then [[npc/sagar]] upstairs; hide him in the closet and wear his [[disguise/barber]] outfit. Take his [[item/barber-razor]] and the [[item/barbershop-key]]."
+        sources: [ludo-mumbai-522, ludo-mumbai-516, mumbai-ludo-512]
+      - id: open
+        at: object/lock
+        do: Open the shop
+        earns: [mission-story-a-close-shave]
+        text: "Unlock the shop front with the key."
+        sources: [ludo-mumbai-522, mumbai-ludo-523, hitmaps-mumbai]
+      - id: shave
+        at: object/serve-customer-as-the-barber
+        do: Shave for coins
+        text: "Serve customers at the stand outside and shave them in the chair; each leaves two coins. Keep going until [[target/maelstrom|the Maelstrom]] comes to sit down."
+        unverified: "When he comes is not documented; part 526 shaves fifteen men, him among them. If he has not come after a dozen customers, go on with the cloth and the sign; [[challenge/barbershop-duette]] then needs a replay of this run up to here."
+        sources: [ludo-mumbai-522, ludo-mumbai-526, hitmaps-mumbai]
+      - id: shave-save
+        at: object/start-shaving
+        do: "Save to slot 1 (SHAVE)"
+        save: s5-shave
+        text: "When he sits down, before you start."
+      - id: duette
+        at: object/start-shaving
+        do: "Branch: the razor"
+        earns: [barbershop-duette]
+        text: "Start shaving him and kill him with the razor during the conversation. Wait for the pop, then load."
+        sources: [ludo-mumbai-522, wiki-mumbai-barbershop, mumbai-peacock-challenges]
+      - id: coins
+        load: s5-shave
+        at: object/start-shaving
+        do: Let him live, more coins
+        text: "Load slot 1. Shave him and let him go: he pays four coins. Shave on until you hold at least fifteen."
+        sources: [ludo-mumbai-522]
+      - id: cloth
+        at: object/textile-merchant
+        do: Buy all three cloth bundles
+        earns: [make-it-work, big-spender]
+        text: "At a cloth vendor in the [[area/textile-district]] buy the [[item/cerulean-cloth-bundle]], the [[item/carmine-cloth-bundle]] and the [[item/sage-cloth-bundle]], five coins each."
+        sources: [ludo-mumbai-522, hitmaps-mumbai, mumbai-peacock-challenges]
+      - id: tailor
+        at: "object/fusebox#4"
+        do: The tailor's outfit and tape
+        earns: [become-the-tailor]
+        towards: [chameleon]
+        text: "Over the [[area/old-skywalk]] to the roof of the [[area/tailor]] shop and down to its first floor. Switch off the fusebox, hide by the bed and knock out the [[disguise/tailor|tailor]] when he switches it on; dump him in the container. Wear his [[disguise/tailor]] outfit; take the [[item/measuring-tape]] and the coins and letter from his desk. Drop your pistol."
+        sources: [ludo-mumbai-522, ludo-mumbai-514, hitmaps-mumbai]
+      - id: fitting
+        at: area/audience-area
+        do: Present the cerulean cloth
+        earns: [mission-story-a-dress-to-die-for]
+        warn: [frisk]
+        text: "Meet the servant outside the shop and follow him to the [[area/audience-area]]; you are frisked on the way. Show [[target/vanya-shah|Vanya]] the cerulean bundle: she leads you to [[area/vanya-shahs-carriage]], with [[npc/rima-shah|Rima]] behind."
+        sources: [ludo-mumbai-522, mumbai-ludo-523, mumbai-peacock-challenges]
+      - id: standstill
+        at: area/vanya-shahs-carriage
+        do: Garrotte her with the tape
+        quicksave: true
+        earns: [stand-still]
+        text: "When [[npc/rima-shah|Rima]] has her back to you, garrotte [[target/vanya-shah|Vanya]] with the [[item/measuring-tape]] while you take her measurements. Knock out Rima and dump both in the container."
+        note: "Game data: the kill must be by the tape while you wear the [[disguise/tailor|tailor]]'s outfit."
+        sources: [ludo-mumbai-522, wiki-mumbai-standstill, mumbai-peacock-challenges]
+      - id: back
+        at: area/tailor
+        do: Back for your gear and clothes
+        text: "Leave the [[area/train-yard]] the way you came, go back to the [[area/tailor]] shop and take your pistol and the [[disguise/metal-worker]] outfit you left there."
+        sources: [ludo-mumbai-522]
+      - id: sign
+        do: The sign on the Maelstrom
+        quicksave: true
+        earns: [waiting-for-a-sign]
+        text: "Go up to the balcony of the house part 522 calls the Beige House: the one in the [[area/metal-workers-district]] with the [[disguise/metal-worker]] clothes upstairs, where you changed. Lure the patrolling guard there into the restroom with a thrown item and deal with him. Wait for [[target/maelstrom|the Maelstrom]] to stand under the smaller of two overlapping signs, and shoot that sign down."
+        note: "Part 522: only the smaller sign counts. If he will not stop under it, knock him out as he gets there, drag him under it and shoot."
+        unverified: "The place is part 522's alone. HITMAPS marks only two overlapping [[object/shop-sign|shop signs]] as lethal when shot down, upstairs south of the [[area/shopping-district]] by [[area/mumbai-hills|the hill]], not by the [[area/metal-workers-district]]; which of the two places is right is not settled. If the Beige House balcony has no pair of overlapping signs, try those two. If the kill does not pop, load the quick save and wait for his next pass."
+        sources: [ludo-mumbai-522, ludo-mumbai-515, wiki-mumbai-sign, hitmaps-mumbai, mumbai-peacock-challenges]
+      - id: exit
+        do: Leave
+        text: "All three are dead: leave by any exit, or quit from the menu. No challenge needs the end."
+        sources: [ludo-mumbai-522]
+
+  # ---------------------------------------------------------------------------------------------------------------------------
+  - id: run-6
+    title: "Run 6: The payphone"
+    scope: all
+    ruleset: none
+    status:
+      kills: { is: allowed }
+      seen: { is: allowed, say: "Avoid it in the [[area/train-yard|train yard]] and on the Fourth Floor: the tea and the mole need calm floors" }
+      bodies: "Hide everyone you knock out in the [[area/train-yard|train yard]] and on the Fourth Floor: the next target walks there."
+      cameras: { is: allowed }
+      clothes: "[[disguise/queens-guard]], [[disguise/queens-bodyguard]], [[disguise/vanyas-servant]] and [[disguise/local-security]] on the tea branch; [[disguise/local-security]] and [[disguise/bollywood-bodyguard]] on the mole branch"
+      weapon: "tea and the concrete pipe on one branch; your pistol and the [[exit/train|train]] on the other"
+      exit: "Any exit on the tea branch; the [[exit/train]] on the mole branch"
+      alive:
+        - { who: "[[npc/rima-shah|Rima]], who drinks first, and [[npc/mike]], always" }
+        - { who: "[[target/vanya-shah|Vanya]], until the tea (on the mole branch until the [[exit/train|train]])", until: tea }
+        - { who: "[[target/dawood-rangan|Rangan]] and [[target/maelstrom|the Maelstrom]], until the crane (on the mole branch until the shot and the [[exit/train|train]])", until: crane }
+    saves:
+      - { id: s6-laptop, name: LAPTOP, captures: "In the [[area/kashmirians-apartment]] with the laptop read, [[npc/kashmirian|the Kashmirian]] knocked out and hidden, a coin on you, all three targets alive and on their routine." }
+    goal: "ludo.guide parts 517 and 518: the laptop of [[npc/kashmirian|the Kashmirian]] gives the phone numbers, then two branches from one save. Tea: [[target/vanya-shah|Vanya]] poisoned at her tea cart as a servant, a call to [[target/dawood-rangan|Rangan]], a brick on the building site and the concrete pipe dropped on him and [[target/maelstrom|the Maelstrom]]. Mole: [[target/dawood-rangan|Rangan]] shot as he grabs the mole so he falls into the wet concrete, the mole set free, a call to [[target/vanya-shah|Vanya]] and the [[exit/train|train]] into her yard."
+    rules:
+      - "The two calls exclude each other: [[challenge/no-you-hang-up]] needs [[target/vanya-shah|Vanya]] dead and [[target/dawood-rangan|Rangan]] alive, [[challenge/call-her-maybe]] the reverse. Both branches end the mission: play the tea branch first, then load slot 1 for the mole."
+    loadout:
+      start: start/main-street
+      suit: "47's Signature Suit"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/lethal-poison]
+      smuggle: null
+      notes:
+        - "The written route takes the pill jar from the [[area/kashmirians-apartment]]; your own lethal poison saves the trip. Coins for the calls lie on the map."
+    legs:
+      - id: dongle
+        at: area/sniper-spot
+        do: The Kashmirian's key and dongle
+        text: "Into the [[area/chawl]] and up to the [[area/sniper-spot]]. Knock out [[npc/kashmirian|the Kashmirian]] from behind, hide him and take the [[item/apartment-key]] and his dongle. Take a [[item/coin]] in the [[area/chawl|chawl]]."
+        sources: [ludo-mumbai-518, ludo-mumbai-517, hitmaps-mumbai]
+      - id: laptop
+        at: "object/laptop#1"
+        do: Read his laptop
+        text: "In the [[area/kashmirians-apartment]] use the dongle on the laptop. Now a payphone call works once exactly one of [[target/dawood-rangan|Rangan]] and [[target/vanya-shah|Vanya]] is dead."
+        sources: [ludo-mumbai-518, ludo-mumbai-517, hitmaps-mumbai]
+      - id: laptop-save
+        at: "object/laptop#1"
+        do: "Save to slot 1 (LAPTOP)"
+        save: s6-laptop
+        text: "Before you leave the apartment."
+      - id: in
+        at: "area/security-room#0"
+        do: "Tea branch: into the train yard"
+        text: "Take the [[disguise/queens-guard]] clothes in the [[area/shopping-district]], a [[item/crowbar]] from the crate at the [[area/train-yard]], and climb in through the window by the [[area/security-room]]. Knock out the guard inside, hide him and wear his outfit."
+        sources: [ludo-mumbai-518, mumbai-ludo-510, hitmaps-mumbai]
+      - id: servant
+        do: "Tea branch: a servant by the carriage generator"
+        text: "When [[target/vanya-shah|Vanya]] and [[npc/rima-shah|Rima]] are away from the small courtyard, switch off the generator by [[area/vanya-shahs-carriage]]. Hide, knock out the servant who switches it on, and wear his [[disguise/vanyas-servant]] outfit."
+        sources: [ludo-mumbai-518, mumbai-ludo-509]
+      - id: tea
+        at: object/cup-of-tea
+        do: "Tea branch: poison her tea and serve it"
+        quicksave: true
+        earns: [tea-time]
+        text: "Serve at the tea cart. When the two arrive, serve [[npc/rima-shah|Rima]] first; when she has turned her back, poison the tea with your [[gear/lethal-poison]] and serve [[target/vanya-shah|Vanya]]."
+        note: "HITMAPS: Rima drinks first; poison afterwards. Game data counts her death by that tea; the wiki asks for the servant's outfit, and the cup is suspicious in any other."
+        sources: [ludo-mumbai-518, wiki-mumbai-teatime, hitmaps-mumbai, mumbai-peacock-challenges]
+      - id: call
+        at: object/phone
+        do: "Tea branch: phone Rangan"
+        earns: [no-you-hang-up]
+        text: "Get the [[disguise/local-security]] clothes in the [[area/chawl]], then use any payphone (one coin). [[target/dawood-rangan|Rangan]] agrees to meet [[target/maelstrom|the Maelstrom]] on the [[area/barge]]."
+        sources: [ludo-mumbai-518, wiki-mumbai-hangup, hitmaps-mumbai]
+      - id: brick
+        at: area/construction-site
+        do: "Tea branch: a brick on the building site"
+        earns: [hard-hat]
+        text: "On the [[area/construction-site]] take a [[item/brick]] and knock out the guard who stands hidden by a large pipe at the south-east side."
+        note: "Game data: only twelve fixed people of the site count. Parts 515 and 527 both take this guard."
+        unverified: "Which twelve the data does not say by name. If nothing pops, take another man who belongs to the site."
+        sources: [ludo-mumbai-515, ludo-mumbai-527, wiki-mumbai-hardhat, mumbai-peacock-challenges]
+      - id: crane
+        at: object/crane
+        do: "Tea branch: drop the pipe on both"
+        quicksave: true
+        earns: [the-suspension-is-murder]
+        text: "The crane controls are in a blue container on the [[area/construction-site]]. When both stand on the [[area/barge]], move the concrete pipe over them in the view from above and drop it. Both must be hit by the same drop (half a second, game data). All three are dead: leave by any exit, then load slot 1."
+        sources: [ludo-mumbai-518, wiki-mumbai-suspension, wiki-mumbai-han, mumbai-peacock-challenges]
+      - id: bodyguard
+        load: s6-laptop
+        at: area/rangans-bathroom
+        do: "Mole branch: up the tower, the bodyguard's outfit"
+        text: "Load slot 1. [[disguise/local-security]] from the pile one floor below the apartment, a [[item/luxury-apartment-keycard]] in the tower's storage room, then [[area/rangans-bathroom]]: a sink on, hide in the closet, knock out the bodyguard who comes, hide him and wear his [[disguise/bollywood-bodyguard]] outfit. Do not dawdle: in the end [[target/dawood-rangan|Rangan]] throws [[npc/mike]] off."
+        sources: [ludo-mumbai-517, mumbai-ludo-507]
+      - id: clear
+        at: "object/generator#4"
+        do: "Mole branch: clear the Fourth Floor"
+        quicksave: true
+        text: "On the [[area/fourth-floor]] switch off the generator behind the west stairs when the patrolling guard nears the break area, knock him out; then the guard at the elevator shaft and the one behind the door next to it. Hide them in the containers."
+        sources: [ludo-mumbai-517, hitmaps-mumbai]
+      - id: show
+        at: area/fourth-floor
+        do: "Mole branch: the guard watching TV"
+        text: "When [[target/dawood-rangan|Rangan]] goes up to [[npc/mike]], the standing guard follows him: stun the sitting one in front of the cricket and hide him in the container north of you."
+        note: "Part 517's clearing; [[challenge/shows-over]] was already paid in Run 4."
+        sources: [ludo-mumbai-517]
+      - id: shot
+        at: area/fifth-floor
+        do: "Mole branch: headshot when Rangan grabs Mike"
+        quicksave: "Behind a pillar near the two, before he grabs him."
+        earns: [drop-the-mike, a-mumbai-overcoat]
+        text: "Wait until [[target/dawood-rangan|Rangan]] holds him by the face, then one shot to his head with your pistol. He falls into the wet concrete below. Run behind the west stairs and let the guards come and calm down."
+        note: "If Run 2's rifle shot already paid both, skip to the mole: any kill of [[target/dawood-rangan|Rangan]] works for the call."
+        unverified: "[[challenge/drop-the-mike]] is touchy: several players shot this way without the pop. What worked for others: [[target/vanya-shah|Vanya]] still alive, the shot after his first line, or from above. If it does not pop, load the quick save and try another moment."
+        sources: [ludo-mumbai-517, mumbai-steam-dropmike, wiki-mumbai-overcoat]
+      - id: free
+        at: area/fifth-floor
+        do: "Mole branch: set the mole free"
+        earns: [live-to-mole-another-day]
+        text: "He hides and comes back to his ledge. Switch off the generator again, throw the lead pipe near the guard closest to him at the light, and knock him out at the generator; do the same with the other guard. Once both are gone he runs."
+        sources: [ludo-mumbai-517, wiki-mumbai-mole, mumbai-forum-mole]
+      - id: call-vanya
+        at: object/phone
+        do: "Mole branch: phone Vanya"
+        earns: [call-her-maybe]
+        text: "Any payphone, one coin. She agrees to meet [[target/maelstrom|the Maelstrom]] in the [[area/train-yard]]."
+        sources: [ludo-mumbai-518, wiki-mumbai-callher, hitmaps-mumbai]
+      - id: lever
+        at: "item/lever#0"
+        do: "Mole branch: take a Lever"
+        warn: [hands-full]
+        text: "In the north-east part of the [[area/junkyard]]. It fills your hands: go straight to the switch."
+        sources: [ludo-mumbai-518, hitmaps-mumbai, wiki-mumbai-board]
+      - id: switch
+        at: object/rail-switch
+        do: "Mole branch: send the train into the train yard"
+        quicksave: true
+        earns: [everybody-on-board]
+        text: "Put the lever into the switch in the [[area/container-area]]. When both have stopped at the small courtyard inside the [[area/train-yard]] and the [[exit/train]] comes, pull it. Both must die within three seconds (game data). The exit prompt during the crash ends the mission."
+        sources: [ludo-mumbai-518, wiki-mumbai-board, hitmaps-mumbai, mumbai-peacock-challenges]
+
+  # ---------------------------------------------------------------------------------------------------------------------------
+  - id: run-7
+    title: "Run 7: Final sweep"
+    scope: all
+    ruleset: none
+    requires: [{ start: start/chawls }, { mastery: 18 }, { gear: sniper-rifle, with: [suppressed] }]
+    status:
+      kills: { is: allowed }
+      seen: { is: allowed, say: "Avoid it in the tower: an alarm keeps [[target/dawood-rangan|Rangan]] away from his sitting" }
+      bodies: "Hide everyone you deal with in the tower: a found body there can stop [[target/dawood-rangan|Rangan]] coming to his sitting."
+      cameras: "Shoot five cameras while they still record: never touch a recorder in this run."
+      clothes: "[[disguise/thug]] and the [[disguise/dancer]] once for the tapes, then [[disguise/holy-man]] for both kills, [[disguise/local-security]] in between"
+      weapon: "a sniper rifle for [[npc/kashmirian|the Kashmirian]], a [[item/beak-staff]] for [[target/dawood-rangan|Rangan]]"
+      exit: { is: allowed, say: "No exit needed: quit from the menu at the end" }
+      alive:
+        - { who: "[[target/vanya-shah|Vanya]] and [[target/maelstrom|the Maelstrom]], all run: nobody needs them dead" }
+        - { who: "[[npc/kashmirian|The Kashmirian]], at his rifle, until your shot", until: kashmirian }
+        - { who: "[[target/dawood-rangan|Rangan]], until he walks into the [[area/studio|Studio]]", until: staff-kill }
+    goal: "Everything still open, in one playthrough: the five tapes, the last outfits, five live cameras, then the wiki player's [[npc/holy-man|Holy Man]] route into the tower, [[npc/kashmirian|the Kashmirian]] shot from the [[area/studio]] and [[target/dawood-rangan|Rangan]] killed with a [[item/beak-staff]] as he walks in, and at the end the areas still missing."
+    rules:
+      - "[[challenge/memoirs]] and [[challenge/privacy-please]] count in one playthrough (game data): never load a save from before a tape or a camera you already have."
+      - "Cameras: ludo.guide part 524 says a camera counts only while it records. The wiki player wipes the tower's recorder; you do not."
+      - "Both kill challenges want the [[disguise/holy-man]] outfit at the moment of the kill (game data). [[challenge/taste-of-your-own-cure]] also wants a sniper rifle and you inside the [[area/studio]]."
+      - "[[npc/kashmirian|The Kashmirian]] dies before [[target/dawood-rangan|Rangan]]: ludo.guide part 515 warns that he leaves the [[area/sniper-spot]] once [[target/dawood-rangan|Rangan]] is dead."
     loadout:
       start: start/chawls
-      suit: Any suit
-      pistol: item/ica19-silverballer
-      gear: [item/lockpick-mk-iii, item/coin]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/car-park]] agency pickup"
+      suit: "47's Signature Suit"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: "A suppressed [[gear/sniper-rifle]] at the [[pickup/car-park]] agency pickup (mastery 18)"
       notes:
-        - "Only at this start does the [[item/kashmirians-laptop-dongle]] lie next to you, so [[npc/kashmirian|the Kashmirian]] stays untouched."
-        - "The rifle waits in the tower, two floors below the [[area/studio]]. Only Part A uses it."
-        - "Coins pay the payphone and lure the [[disguise/holy-man]]. The lockpick opens the wagon next to [[poi/vanyas-basin]], the door by the last tape and, if the window is watched, the [[area/kashmirians-apartment]]."
-    saves:
-      - { id: hub, name: HUB, kind: hard, captures: "On the balcony of the [[area/chawl]] in your suit, laptop read, nobody harmed, all targets on their normal rounds." }
-      - { id: basin, name: BASIN, kind: save, captures: "Hidden in the bushes at [[poi/vanyas-basin]] as a [[disguise/queens-guard]], can in hand, [[target/vanya-shah|Vanya]] on her way." }
+        - "The wiki player's loadout: rifle at the [[pickup/car-park]], silenced pistol, coins. The pickup lies in the tower two floors below the [[area/studio]]; the rifle waits there in a briefcase."
+        - "The lockpick is for the door by the tape in the [[area/crows-hideout]]; the coins lure the [[npc/holy-man|Holy Man]]."
     legs:
-      - { id: start, at: start/chawls, do: Start in the chawl apartment, text: "Take the [[item/kashmirians-laptop-dongle]] lying next to you.", sources: [hitmaps-mumbai, wiki-mumbai-karan] }
-      - { id: laptop, at: "object/laptop#1", do: Read the Kashmirian's laptop, quicksave: true,
-          text: "In the [[area/kashmirians-apartment]], a few doors along. Go along the balcony and climb in through the open window; the doors need his key or the lockpick. Reading is suspicious in any outfit; the room is empty while he is at the [[area/sniper-spot]].", sources: [hitmaps-mumbai, gp-mumbai-rangan, ludo-mumbai-519] }
-      - { id: hub-save, at: "object/laptop#1", do: "Save to slot 1 (HUB)", save: hub, text: "Climb back out to the balcony first, so that no load puts you into his room. The one save all three parts start from. It is made in the first minute, so the mole scene of Part C is still far off." }
-
-      - { id: a-holy, do: "Part A: take the Holy Man's outfit", status: { clothes: "[[disguise/holy-man]] for both kills", alive: "[[target/dawood-rangan|Rangan]] until he enters the [[area/studio]]; [[npc/kashmirian|the Kashmirian]] at his rifle until your shot" },
-          text: "He roams the streets on a loop and has no fixed spot, so there is no marker. Wait at the yellow door of the public toilet past the [[area/tea-shops]]. Put a coin in front of the open door, throw a second one inside, follow him in, shut the door, snap his neck and take his outfit.",
-          note: "If he walks the loop the other way round, follow him to the quiet bridge between the [[area/slum-square]] and the [[area/food-district]] and take him there.",
-          sources: [wiki-mumbai-toyoc] }
-      - { id: a-staff, at: "item/beak-staff#0", do: Take a Beak Staff, quicksave: true,
-          text: "On the [[area/crows-rooftop]], reached over the [[area/old-skywalk]]. Slip past the two guards at the entrance on their left. The staff is illegal and cannot be hidden, so keep out of sight from here on.", sources: [wiki-mumbai-toyoc, hitmaps-mumbai] }
-      - { id: a-tower, at: "area/security-room#1", do: Get into the tower and change to Local Security, quicksave: true,
-          text: "Over the [[area/construction-site]] and up the south stairs. In the [[area/security-room]] shoot the two guards, hide them in the closet (a found body in the tower can stop [[target/dawood-rangan|Rangan]] coming to his sitting) and put on one of their outfits. The [[disguise/holy-man]] clothes now lie here. Take the [[item/tube-of-paint]] and a [[item/luxury-apartment-keycard]] on this level, and the rifle briefcase from the [[pickup/car-park]].",
-          unverified: "One player's route from the wiki; it also shoots two cameras and hides two crew members on the way in.", sources: [wiki-mumbai-toyoc, hitmaps-mumbai] }
-      - { id: a-paint, at: object/place-item, do: Place the paint and change back, quicksave: true,
-          text: "Leave briefcase and staff behind the boxes by the west staircase. In the [[area/studio]] place the tube after the bodyguard has talked to the [[npc/painter|painter]]. The [[npc/painter|painter]] leaves to fetch [[target/dawood-rangan|Rangan]]. Snap the neck of the bodyguard who stays and hide him: [[target/dawood-rangan|Rangan]] is on his way to this room. Run down, put the [[disguise/holy-man]] outfit back on, come up again and fetch briefcase and staff.",
-          sources: [wiki-mumbai-toyoc] }
-      - { id: a-rifle, at: area/studio, aim: npc/kashmirian, do: Shoot the Kashmirian from the Studio, earns: [taste-of-your-own-cure],
-          text: "The room is empty for a moment. Unpack the rifle and shoot [[npc/kashmirian|the Kashmirian]] at his spot on the [[area/chawl]] roof. The shot has to come from inside the [[area/studio]], in the [[disguise/holy-man]] outfit. Do it now: once [[target/dawood-rangan|Rangan]] is dead he leaves.",
-          unverified: "The wiki player did it the other way round, staff first and rifle seconds later. This order has no time pressure, but nobody reports it. If [[target/dawood-rangan|Rangan]] does not come afterwards, load the last quicksave and keep the wiki order.", sources: [wiki-mumbai-toyoc, hitmaps-mumbai, mumbai-peacock-challenges] }
-      - { id: a-bird, at: area/studio, do: Throw the staff at Rangan, earns: [bird-of-prey],
-          text: "Lay the rifle down and take the [[item/beak-staff]] in your hand. When [[target/dawood-rangan|Rangan]] walks in with the [[npc/painter|painter]], throw it at him. What happens afterwards does not matter: this part is loaded away.", sources: [wiki-mumbai-toyoc, wiki-mumbai-bird, mumbai-peacock-challenges] }
-
-      - { id: b-guard, load: hub, at: disguise/queens-guard, do: "Part B: change into Queen's Guard", status: { clothes: "[[disguise/queens-guard]], later [[disguise/local-security]]", alive: "[[target/vanya-shah|Vanya]] until the basin; [[target/dawood-rangan|Rangan]] and [[target/maelstrom|the Maelstrom]] until the [[area/barge]]" },
-          text: "Load slot 1. Two clothes piles exist: one in the [[area/mumbai-laundry]], one by the [[area/shopping-district]].", sources: [hitmaps-mumbai, ludo-mumbai-520] }
-      - { id: b-can, at: "item/expired-can-of-spaghetti-sauce#2", do: Take a can of spaghetti sauce, text: "At the [[area/train-yard-entrance]]. Another lies on the table behind the [[start/train-yard|Train Yard start]], right next to the wagon you are heading for.", sources: [hitmaps-mumbai, wiki-mumbai-expirate] }
-      - { id: b-hide, do: Hide at Vanya's wash basin, quicksave: true,
-          text: "A water basin on the side of the [[area/train-yard]], between the wagons, where she comes alone to wash her face. Its entrance has a guard, so go through the wagon with the camera recorder, the [[area/security-room]]: pick its door or climb in through the window beside it, deal with the one guard inside, and leave by the door on the basin side. Hide in the bushes next to the basin. You are trespassing here in any outfit.",
-          unverified: "The game has no name for the place and HITMAPS has no pin, so this step has no marker. Two walkthroughs describe this way in, in different words. It is not the [[area/steam-pool]].", sources: [gp-mumbai-vanya, ludo-mumbai-520, mumbai-wiki-rima, mumbai-wiki-vanya, hitmaps-mumbai] }
-      - { id: basin-save, do: "Save to slot 2 (BASIN)", save: basin, text: "When she walks up." }
-      - { id: b-pirate, do: Knock her out with the can, earns: [ex-pirate-spa-ghet-it], text: "From behind, a hit or a throw. Any target counts; she is the one who stands alone.", sources: [wiki-mumbai-expirate, mumbai-peacock-challenges] }
-      - { id: b-drown, load: basin, do: Drown her, earns: [hold-my-hair, versatile-assassin],
-          text: "Load slot 2. When she bends over the basin, use the prompt from behind. Hide her in the bushes. [[challenge/versatile-assassin]] pops with it, because the other four kinds are done.", sources: [gp-mumbai-vanya, ludo-mumbai-520, mumbai-wiki-rima] }
-      - { id: b-call, at: object/phone, do: Phone Rangan, earns: [no-you-hang-up],
-          text: "Any payphone, one coin. He agrees to meet [[target/maelstrom|the Maelstrom]] on the [[area/barge]].", sources: [wiki-mumbai-hangup, hitmaps-mumbai, gp-mumbai-rangan] }
-      - { id: b-security, at: disguise/local-security, do: Change into Local Security, text: "The pile in the [[area/chawl]]. The [[area/construction-site]] needs this outfit.", sources: [ludo-mumbai-518, hitmaps-mumbai, mumbai-wiki-local-security] }
-      - { id: b-hat, at: "item/brick#7", do: Knock someone out with a brick, earns: [hard-hat],
-          text: "On the [[area/construction-site]]. He needs no helmet, but not everybody counts: the game lists twelve people of the site. Take a worker or guard who belongs there and stands alone, not someone passing through, and hide him.",
-          unverified: "Which twelve is not readable from the data; it holds only their ids. If nothing pops, take another man of the site.", sources: [wiki-mumbai-hardhat, hitmaps-mumbai, mumbai-peacock-challenges] }
-      - { id: b-crane, at: object/crane, do: Drop the pipe on the Barge, quicksave: true, earns: [the-suspension-is-murder],
-          text: "The controls are in a container in the south-west corner of the site; a guard leans outside it. In this mission the container is open. Wait until [[target/dawood-rangan|Rangan]] and [[target/maelstrom|the Maelstrom]] stand on the [[area/barge]]. The controls show the site from above: move the concrete pipe over them and let go. Both must be hit by the same drop, and you have one drop, so quicksave before it.",
-          note: "The guides only say: position the pipe over the [[area/barge]] in the view from above. Nobody gives a finer aiming tip.", sources: [wiki-mumbai-suspension, ludo-mumbai-518, wiki-mumbai-han, gp-mumbai-rangan, mumbai-peacock-challenges] }
-
-      - { id: c-security, load: hub, at: disguise/local-security, do: "Part C: change into Local Security", status: { clothes: "[[disguise/local-security]], then [[disguise/bollywood-bodyguard]]", alive: "[[target/dawood-rangan|Rangan]] and Mike until the shot; [[target/vanya-shah|Vanya]] and [[target/maelstrom|the Maelstrom]] until the [[exit/train|train]]" },
-          text: "Load slot 1. Then straight to the tower: [[target/dawood-rangan|Rangan]] throws Mike off in the end, so do not dawdle.", sources: [ludo-mumbai-517, hitmaps-mumbai] }
-      - { id: c-bodyguard, at: area/rangans-bathroom, do: Get a Bollywood Bodyguard outfit,
-          text: "Take a [[item/luxury-apartment-keycard]] on the level of the [[area/security-room]] and go up to [[area/rangans-bathroom]]. On Casual a clothes pile lies there. On Professional and Master it does not: turn on a sink, hide in the closet, and snap the neck of the bodyguard who comes in from his post outside to turn it off. Hide him (in the tower a found body brings [[target/dawood-rangan|Rangan]]'s guards) and take his clothes. Only this outfit is allowed on the [[area/fourth-floor]].",
-          note: "Another player took the outfit from the guard at the elevator shaft on the [[area/fourth-floor]] instead.",
-          unverified: "The sink lure comes from one walkthrough. HITMAPS agrees that there is no clothes pile.", sources: [mumbai-ludo-507, ludo-mumbai-517, hitmaps-mumbai, mumbai-steam-dropmike, mumbai-wiki-bodyguard] }
-      - { id: c-clear, at: "object/generator#4", do: Clear the Fourth Floor, quicksave: true,
-          text: "Switch off the generator behind the west stairs to pull the patrolling guard, and snap his neck. Do the same with the guard at the elevator shaft and the one behind the door next to it. Hide all three in the containers: [[target/dawood-rangan|Rangan]] walks this floor next.", sources: [ludo-mumbai-517, hitmaps-mumbai] }
-      - { id: c-show, at: area/fourth-floor, do: Knock out the guard watching TV, earns: [shows-over],
-          text: "He sits in front of the cricket match. When [[target/dawood-rangan|Rangan]] goes up to Mike, the guard standing beside him follows. Now knock the sitting one out and hide him.", sources: [wiki-mumbai-showsover, ludo-mumbai-517] }
-      - { id: c-shot, quicksave: "Behind a pillar, behind the two and out of the guards' sight, before he grabs him.", at: area/fifth-floor, do: Headshot when Rangan grabs Mike, earns: [drop-the-mike, a-mumbai-overcoat],
-          text: "Wait until [[target/dawood-rangan|Rangan]] holds him by the face and has said his first line, then one shot with the silenced pistol from behind. He falls over the edge into the wet concrete below, and that fall is [[challenge/a-mumbai-overcoat]]. Run behind the west stairs and let the guards come up and calm down.",
-          unverified: "[[challenge/drop-the-mike]] is touchy: several players shot him this way and it did not pop. What worked for others: [[target/vanya-shah|Vanya]] still alive (she is, in this part), the shot only after his first line, or at his words 'was that a yes?'; one player insists on shooting from above. If it does not pop, or he lets go before you fire, load the quick save and try another moment.", sources: [mumbai-steam-dropmike, ludo-mumbai-517, ludo-mumbai-518, wiki-mumbai-overcoat, wiki-mumbai-mole] }
-      - { id: c-free, at: area/fifth-floor, do: Remove the guards beside Mike, earns: [live-to-mole-another-day],
-          text: "He first hides and comes back to his ledge. He only runs for good when the guard at the start of the walkway to him is gone; a walkthrough removes two. Lure them off one at a time with the generator and snap their necks. The pop comes when he has got some way down the tower.", sources: [wiki-mumbai-mole, wiki-mumbai-mike, ludo-mumbai-517, mumbai-forum-mole, mumbai-steam-dropmike] }
-      - { id: c-call, at: object/phone, do: Phone Vanya, earns: [call-her-maybe],
-          text: "Any payphone, one coin. She agrees to meet [[target/maelstrom|the Maelstrom]] in the [[area/train-yard]].", sources: [wiki-mumbai-callher, hitmaps-mumbai, gp-mumbai-vanya] }
-      - { id: c-lever, at: "item/lever#0", do: Take the Lever in the Junkyard, text: "In the north-east part of the [[area/junkyard]]. It fills your hands; go straight to the switch.", sources: [hitmaps-mumbai, wiki-mumbai-board] }
-      - { id: c-switch, at: object/rail-switch, do: Send the train into the train yard, quicksave: true, earns: [everybody-on-board],
-          text: "Put the lever into the switch in the [[area/container-area]]. Watch [[target/vanya-shah|Vanya]] and [[target/maelstrom|the Maelstrom]] with Instinct. When both have stopped on the tracks inside the [[area/train-yard]] and the [[exit/train|train]] comes, pull.",
-          note: "The exit prompt during the crash is not needed. Stay in the mission for the last steps.", sources: [wiki-mumbai-board, ludo-mumbai-518, hitmaps-mumbai, gp-mumbai-maelstrom] }
-      - { id: c-thug, at: disguise/thug, do: Change into the Thug outfit, text: "The clothes pile west of the [[area/slum-alley]]. Three of the five tapes lie on Crows' ground, and this outfit is allowed there. Keep away from Thugs with a white dot.", sources: [hitmaps-mumbai, mumbai-wiki-thug, mumbai-ludo-508] }
-      - { id: c-tapes, at: intel/maelstrom-manifesto-3, marks: [intel/maelstrom-manifesto-1, intel/maelstrom-manifesto-2, intel/maelstrom-manifesto-3, intel/maelstrom-manifesto-4, intel/maelstrom-manifesto-5], do: Collect the five tapes, quicksave: true, earns: [memoirs],
-          text: "All five in one go, with no load in between; the counter starts at zero in every playthrough. [[intel/maelstrom-manifesto-3|#3]] upstairs in the Crows' flat by the [[area/slum-alley]]. [[intel/maelstrom-manifesto-1|#1]] and [[intel/maelstrom-manifesto-4|#4]] a few steps apart in the [[area/shopping-district]], one by the shoe shop, one by the [[disguise/queens-guard]] clothes. [[intel/maelstrom-manifesto-2|#2]] upstairs in the house at the [[area/crows-back-alley]]. [[intel/maelstrom-manifesto-5|#5]] in a storage room of the [[area/crows-hideout]]; a door with a key lock is right next to it, so have the lockpick ready.",
-          sources: [hitmaps-mumbai, wiki-mumbai-memoirs, ludo-mumbai-526, mumbai-peacock-challenges] }
-      - { id: c-areas, at: area/crows-armory, do: Walk into the two missing areas, earns: [discover-mumbai],
-          text: "The counter stands at 50 of 52 and is kept between playthroughs. Open the map and compare its area names with the list of 52 on the wiki. You stand in the [[area/crows-hideout]] after the last tape, so start with what is around you: the [[area/crows-armory]] next door and the three sewers, then the upper levels of the tower.",
-          unverified: "The recording does not show which two are missing, and no source can. The pin is only the nearest candidate.", sources: [wiki-mumbai-discover, mumbai-peacock-challenges] }
+      - id: thug
+        at: disguise/thug
+        do: The Thug's clothes
+        text: "From the [[start/chawls]] start take a second [[item/coin]] in the [[area/chawl]]. Put on the [[disguise/thug]] clothes from the pile west of the [[area/slum-alley]]: three of the tapes lie on Crows' ground, where this outfit is allowed."
+        sources: [hitmaps-mumbai, mumbai-wiki-thug, mumbai-ludo-508]
+      - id: dancer
+        at: disguise/dancer
+        do: The dancer's clothes
+        towards: [chameleon]
+        text: "From the [[area/yellow-skywalk]] take the stairs down toward the [[area/mumbai-laundry]]; after the first flight turn round: the [[disguise/dancer]] clothes lie there. Put them on once, then the [[disguise/thug]] again."
+        sources: [ludo-mumbai-514, ludo-mumbai-527, hitmaps-mumbai]
+      - id: yard-cameras
+        at: "object/camera#4"
+        marks: ["object/camera#3", "object/camera#4", "object/camera#5"]
+        do: Shoot the three train-yard cameras
+        towards: [privacy-please]
+        text: "Shoot the three cameras of the [[area/train-yard]] with your pistol from outside, where nobody sees you: above its north and west corner entrances and above the south-west door."
+        unverified: "Which pin is which camera HITMAPS does not say; part 511 names their places. A shot from outside can draw guards: step back out of view after each one."
+        sources: [mumbai-ludo-511, ludo-mumbai-524, hitmaps-mumbai]
+      - id: tapes
+        at: intel/maelstrom-manifesto-3
+        marks: [intel/maelstrom-manifesto-1, intel/maelstrom-manifesto-2, intel/maelstrom-manifesto-3, intel/maelstrom-manifesto-4, intel/maelstrom-manifesto-5]
+        do: Collect the five tapes
+        earns: [memoirs]
+        text: "In one go, no load: tape 3 upstairs in the Crows' flat by the [[area/slum-alley]], tapes 1 and 4 in the [[area/shopping-district]] by the shoe shop and by the [[disguise/queens-guard]] clothes, tape 2 upstairs at the [[area/crows-back-alley]], tape 5 in a storage room of the [[area/crows-hideout]] (lockpick ready)."
+        sources: [hitmaps-mumbai, wiki-mumbai-memoirs, ludo-mumbai-526, ludo-mumbai-514]
+      - id: holy
+        do: The Holy Man's outfit
+        quicksave: true
+        earns: [become-the-holy-man, chameleon]
+        text: "Go to the [[area/tea-shops]]. If [[npc/holy-man|the Holy Man]] walks clockwise, wait at the yellow door of the public toilet past the tea shops: coin in front of the door, a second one inside, follow him in, shut the door and knock him out. Wear his [[disguise/holy-man]] outfit."
+        note: "If he walks the loop the other way, follow him to the quiet bridge between the [[area/slum-square]] and the [[area/food-district]] and take him there. [[challenge/chameleon]]: the nineteenth outfit if every earlier run went as written; if it does not pop, the one still missing is in a step marked unverified."
+        sources: [wiki-mumbai-toyoc, mumbai-peacock-challenges]
+      - id: staff
+        at: "item/beak-staff#0"
+        do: Take a Beak Staff
+        quicksave: true
+        warn: [illegal-item, hands-full]
+        text: "Up on the [[area/old-skywalk]] and east to the [[area/crows-rooftop]], left of the two guards at the entrance. Take the [[item/beak-staff]] on the right path. It is illegal and cannot be hidden: keep out of sight."
+        sources: [wiki-mumbai-toyoc, hitmaps-mumbai]
+      - id: stairs-camera
+        at: area/construction-site
+        do: To the tower, the camera on the stairs
+        towards: [privacy-please]
+        text: "Down the outside stairs of the [[area/crows-guard-post]], over the [[area/construction-site]] and up the south stairs to the tower. Shoot the camera at the top of the stairs."
+        sources: [wiki-mumbai-toyoc, mumbai-ludo-511]
+      - id: lobby
+        at: area/tower-lobby
+        do: The lobby crew and the fifth camera
+        quicksave: true
+        earns: [privacy-please]
+        text: "In the [[area/tower-lobby]] knock out the crew man leaning on the wall and hide him in the box by the door you came in by; wait behind the next double doors for the crew woman and hide her there too. Back at the double doors, shoot the camera above you."
+        unverified: "The wiki player shot exactly these two in the tower; which HITMAPS pins they are is not stated. If the pop does not come, shoot the third tower camera (above the main entrance or the [[pickup/car-park|car park]] ramp, part 511)."
+        sources: [wiki-mumbai-toyoc, mumbai-ludo-511, ludo-mumbai-525, mumbai-peacock-challenges]
+      - id: tower
+        at: "area/security-room#1"
+        do: Local Security in the Security Room
+        text: "Follow the guard into the [[area/security-room]], knock him out, then the guard up the stairs; hide both in its closet and wear [[disguise/local-security]]. Leave the recorder alone."
+        sources: [wiki-mumbai-toyoc, hitmaps-mumbai]
+      - id: case
+        at: pickup/car-park
+        do: Keycard, paint and the rifle
+        text: "Take the [[item/luxury-apartment-keycard]] in the storage room, the [[item/tube-of-paint]] beyond it and the rifle briefcase at the [[pickup/car-park]]. Leave case and staff behind the boxes by the west stairs on the [[area/studio]]'s floor."
+        sources: [wiki-mumbai-toyoc, hitmaps-mumbai]
+      - id: paint
+        at: object/place-item
+        do: Place the paint
+        quicksave: true
+        text: "After the bodyguard has talked to [[npc/painter|the painter]], place the tube. When the [[npc/painter|painter]] leaves to fetch [[target/dawood-rangan|Rangan]], close the doors, knock out the bodyguard who stays and hide him. Run down to the [[area/security-room]], put the [[disguise/holy-man]] outfit back on, come up and fetch case and staff."
+        sources: [wiki-mumbai-toyoc]
+      - id: kashmirian
+        at: area/studio
+        aim: npc/kashmirian
+        do: Shoot the Kashmirian from the Studio
+        quicksave: "Before you take the rifle out."
+        earns: [taste-of-your-own-cure]
+        text: "Before [[target/dawood-rangan|Rangan]] arrives: take the rifle out of the case at the [[area/studio]] window that looks at the [[area/chawl]] and shoot [[npc/kashmirian|the Kashmirian]] at his rifle on the [[area/sniper-spot]], still as the [[npc/holy-man|Holy Man]]. Put the rifle down and pick up the staff."
+        note: "Order of ludo.guide part 515, which shoots him from this window before [[target/dawood-rangan|Rangan]] dies. The wiki player threw the staff first and shot him seconds later."
+        unverified: "Whether [[npc/painter|the painter]] still brings [[target/dawood-rangan|Rangan]] after the shot is not documented (the wiki player's order avoided the question). If he has not come within a few minutes, load the quick save and do it the wiki way: the staff at [[target/dawood-rangan|Rangan]] as he walks in, the briefcase at [[npc/painter|the painter]], then this shot at once."
+        sources: [ludo-mumbai-515, wiki-mumbai-toyoc, mumbai-peacock-challenges]
+      - id: staff-kill
+        at: area/studio
+        do: The staff at Rangan
+        earns: [bird-of-prey]
+        text: "When [[target/dawood-rangan|Rangan]] walks in with the [[npc/painter|painter]], throw the staff at him. Knock out the [[npc/painter|painter]] with the thrown briefcase before he can raise the alarm."
+        sources: [wiki-mumbai-toyoc, wiki-mumbai-bird, mumbai-peacock-challenges]
+      - id: areas
+        do: Walk into the areas still missing
+        earns: [discover-mumbai]
+        text: "The counter is kept between playthroughs. Open the map and walk into every area it still shows as undiscovered; the wiki lists all 52. The sewers, the tower's upper floors and the [[area/train-yard|train yard]]'s rooftop are the usual gaps. Then quit from the menu."
+        note: "ludo.guide parts 514 and 527 name the [[area/train-tracks]], the [[area/eastern-sewers]] and [[area/northern-sewers]] and the [[area/fifth-floor]] among the places a long run must walk through."
+        sources: [wiki-mumbai-discover, ludo-mumbai-514, ludo-mumbai-527, mumbai-peacock-challenges]
