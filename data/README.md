@@ -130,7 +130,7 @@ runs: [ ... ]
 | `marks` | id list | When the step is about several places: they are highlighted, nothing else. One step, never one step per place. |
 | `earns` | challenge ids | What pops here. Only in a step every playthrough of the run passes. |
 | `towards` | challenge ids | This step counts for a challenge without finishing it (one of five kill methods, one of several discoveries). The step that finishes it has it in `earns`. See Blocks. |
-| `save` | save id | Save before this step. A step with only `save` (and `text`, `at`) is folded into the next step. |
+| `save` | save id | Save before this step. A step with only `save` (and `text`, `at`, `do`, `note`, `unverified`, `sources`) is folded into the next step: the save, its text, its `note`, its `unverified` and its sources move there, its `do` is dropped. The build fails if such a step carries anything else (`towards`, `marks`, `requires`, `warn`...): put the save on the step that acts. |
 | `load` | save id | Load this save at the start of the step (a branch). |
 | `quicksave` | bool or text | Throwaway save before this step (slots 4 and 5 alternate). A text says when or why ("When the floor is calm again."). |
 | `note` | text | Side note. |

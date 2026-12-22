@@ -302,7 +302,7 @@ export function loadMap(id: string) {
     const out: ResolvedLeg[] = [];
     // A leg that only makes a save is not a step of its own. It is folded into the next real step, which then
     // shows "save first" as a divider. The save still remembers where it was made.
-    let pending: { id: string; text: string; at?: string } | null = null;
+    let pending: { id: string; text: string; at?: string; unverified?: string; note?: string; sources: string[] } | null = null;
     run.legs.forEach((raw) => {
       const where = `${run.id}/${raw.id}`;
       const L = levelAt.get(raw.id);
@@ -310,7 +310,10 @@ export function loadMap(id: string) {
       if (raw.save && !raw.earns.length && !raw.aim && !raw.load) {
         if (pending) fail(`${where}: two saves in a row with no step between them`);
         if (raw.status) fail(`${where}: put status on a real step, not on a save`);
-        pending = { id: raw.save, text: raw.text, at: raw.at };
+        // The fold keeps the save, its text, its note, what is unknown about it and its sources. Anything else would vanish without a word.
+        const lost = Object.entries(raw).filter(([k, v]) => !['id', 'text', 'at', 'save', 'earns', 'do', 'unverified', 'note', 'sources'].includes(k) && v != null && v !== false && !(Array.isArray(v) && !v.length)).map(([k]) => k);
+        if (lost.length) fail(`${where}: a step that only makes a save is folded into the next step and would lose ${lost.join(', ')}; put the save on the step that acts`);
+        pending = { id: raw.save, text: raw.text, at: raw.at, unverified: raw.unverified, note: raw.note, sources: raw.sources ?? [] };
         return;
       }
       let leg = raw;
@@ -318,7 +321,7 @@ export function loadMap(id: string) {
       pending = null;
       if (fold) {
         if (leg.save) fail(`${where}: already makes a save, cannot also take ${fold.id}`);
-        leg = { ...leg, save: fold.id };
+        leg = { ...leg, save: fold.id, unverified: [fold.unverified, leg.unverified].filter(Boolean).join(' ') || undefined, note: [fold.note, leg.note].filter(Boolean).join(' ') || undefined, sources: [...new Set([...fold.sources, ...leg.sources])] };
       }
       for (const c of leg.earns) if (!cById.has(c)) fail(`${where}: unknown challenge ${c}`);
       for (const c of leg.towards) { if (!cById.has(c)) fail(`${where}: towards names an unknown challenge ${c}`); if (leg.earns.includes(c)) fail(`${where}: ${c} is in both earns and towards; the step that finishes it only earns it`); }
