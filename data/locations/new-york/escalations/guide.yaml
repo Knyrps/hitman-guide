@@ -23,6 +23,7 @@ intro: >-
   [[exit/armored-car]]. Play it after the four runs of Golden Handshake. Skipped: an escalation that exists only on a modded
   server.
 rules:
+  - "Places: floors as on the game's map (level -1 the basement, 0 the ground floor), directions as on the map, north up. The vault side means everything behind the glass doors at the south end of the [[area/deposit-boxes]]: [[area/vault-security]], the vault button and the [[area/loading-bay]]."
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. The one way back is to reset the contract to level 1. Read a level through before you start it."
   - "Every level fixes the outfit, [[disguise/bank-robber]] (changing it fails the level at once), and allows no gear at all; levels 2 and 3 also fix the start in the [[start/garage]], the escalation's own garage entrance (game data). On level 1 pick the [[start/garage]] yourself: Golden Handshake mastery 17 opened it. Almost every bank employee is suspicious of this outfit, though not the high security guards and the janitors (wiki): stay out of sight."
@@ -70,6 +71,7 @@ runs:
       - id: l1-recorder
         at: "object/destroy-evidence#2"
         do: "Level 1: surveillance guard knocked out, recorder destroyed"
+        marks: ["object/air-conditioner"]
         text: "Put the battery down by the [[object/air-conditioner]]. Into the west room of [[area/vault-security]]: knock out the high security guard at the surveillance box from behind, close the doors to the other room and destroy the [[object/destroy-evidence|recorder]]."
         sources: [ny-wiki-dalton, ny-ludo-651]
       - id: l1-gas
@@ -81,23 +83,25 @@ runs:
       - id: l1-glass
         at: object/big-red-button
         do: "Level 1: the guard at the vault button"
-        text: "Sneak to the [[object/big-red-button|vault button]]. Throw the battery to draw the guard who stands by the glass doors, knock him out with the [[item/claw-hammer]] where the others cannot see, and take his security keycard. Pick up the hammer and the battery again."
+        marks: ["object/locked-door#1"]
+        text: "Sneak to the [[object/big-red-button|vault button]]. Throw the battery to draw the guard who stands by the glass doors to the [[area/deposit-boxes]], knock him out with the [[item/claw-hammer]] where the others cannot see, and take his security keycard. Pick up the hammer and the battery again."
         sources: [ny-ludo-651, ny-wiki-dalton]
       - id: l1-erna
         do: "Level 1: into the Storage area, Erna into her puddle"
-        marks: ["object/photocopier#0"]
-        text: "Outside the [[area/deposit-boxes]] turn right and force the locked gate with the [[item/crowbar]]: [[target/erna-seamans|Erna]] mops her puddle in the [[area/storage|Storage]] area beside a guard. Switch on the [[object/photocopier]], knock the guard out with the battery when he comes, then throw the battery into the puddle while she stands in it."
+        marks: ["object/photocopier#0", "object/locked-door#0"]
+        text: "Go out by the glass doors into the [[area/deposit-boxes]], turn right (east) and force the locked gate with the [[item/crowbar]]: [[target/erna-seamans|Erna]] mops her puddle in the [[area/storage|Storage]] area beside a guard. Switch on the [[object/photocopier]], knock the guard out with the battery when he comes, then throw the battery into the puddle while she stands in it."
         note: "The wiki instead throws a coin from her cart to move the guard, and allows knocking her out with the battery and laying it in the puddle; either way the guard must not see her before she dies. The photocopier is the only one in the basement, next to the [[area/storage|Storage]] area (HITMAPS; the other two are upstairs)."
         sources: [ny-ludo-651, ny-wiki-dalton, ny-hitmaps]
       - id: l1-key
         at: item/money-transport-key
         do: "Level 1: the van key from the sleeping guard"
-        text: "Back to the [[area/deposit-boxes]] and through the gate towards the guard who sleeps on a chair on his own. Next to him lies the [[item/money-transport-key]]: take it without waking him."
+        text: "Back to the [[area/deposit-boxes]] and into the first room on the west side, to the guard who sleeps on a chair on his own. Next to him lies the [[item/money-transport-key]]: take it without waking him."
         sources: [ny-wiki-dalton, ny-ludo-651, ny-hitmaps]
       - id: l1-exit
         at: exit/armored-car
         do: "Level 1: back to the garage, out in the van"
-        text: "Back into the vault area through the keycard door (the guard's security keycard) and to the [[exit/armored-car]] in the [[area/loading-bay]]: drive off."
+        marks: ["object/locked-door#1"]
+        text: "Back to the vault side through the glass doors (the guard's security keycard) and to the [[exit/armored-car]] in the [[area/loading-bay]]: drive off."
         sources: [ny-wiki-dalton, ny-ludo-651, ny-hitmaps]
       - id: l2-gas
         at: object/air-conditioner
@@ -113,18 +117,19 @@ runs:
         sources: [ny-ludo-651, ny-wiki-dalton, ny-hitmaps]
       - id: l2-storage
         do: "Level 2: Holly by the dagger, Erna by the battery"
-        marks: ["object/photocopier#0"]
+        marks: ["object/photocopier#0", "object/locked-door#0"]
         text: "Force the gate into the [[area/storage|Storage]] area again. Switch on the [[object/photocopier]] to draw [[target/enoch-holly|Holly]] (the guard of level 1) and kill him with the [[item/burial-dagger]] out of [[target/erna-seamans|Erna]]'s sight, thrown or from behind. Take the dagger back, then throw the battery into her puddle while she stands in it."
         note: "The wiki throws the dagger at him while he still walks to the distraction, then pulls it out of him. Both [[target/enoch-holly|Holly]] and [[target/freeman-luoma|Luoma]] must die by the dagger itself (game data)."
         sources: [ny-ludo-651, ny-wiki-dalton, ny-peacock-esc]
       - id: l2-key
         at: item/money-transport-key
         do: "Level 2: the van key"
-        text: "As on level 1: through the gate by the [[area/deposit-boxes]] to the sleeping guard and take the [[item/money-transport-key]]."
+        text: "As on level 1: to the sleeping guard in the south-west room of the [[area/deposit-boxes]] and take the [[item/money-transport-key]]."
         sources: [ny-ludo-651, ny-wiki-dalton]
       - id: l2-luoma
         do: "Level 2: Luoma lured into the back room, the dagger"
-        text: "Back to the vault area, up the stairs behind the glass sliding door by the garage into the room behind the [[area/lost-and-found]]. Open the door to [[target/freeman-luoma|Luoma]]'s counter and throw the [[item/claw-hammer]] into the room to draw him in. Hide in the locker; when he is in and the door has closed behind him, step out and kill him with the [[item/burial-dagger]]."
+        marks: ["object/locked-door#2"]
+        text: "Back to the vault side, west and up the stairs behind the glass sliding door by the [[area/loading-bay]] into the [[area/lost-and-found]]'s back room. Open the door to [[target/freeman-luoma|Luoma]]'s counter and throw the [[item/claw-hammer]] into the room to draw him in. Hide in the locker; when he is in and the door has closed behind him, step out and kill him with the [[item/burial-dagger]]."
         note: "Part 651 lures him to the weapons box there with the hammer; the wiki route hides in the locker. Same room."
         sources: [ny-wiki-dalton, ny-ludo-651]
       - id: l2-exit
@@ -146,8 +151,8 @@ runs:
       - id: l3-flask
         at: "item/propane-flask#0"
         do: "Level 3: Luoma's pistol and a propane flask"
-        text: "Take [[target/freeman-luoma|Luoma]]'s pistol from where he fell, and the [[item/propane-flask]] at the south end of the room behind the [[area/lost-and-found]]."
-        note: "The wiki also offers the flask in the locked storeroom next to the [[area/it-room]], or shooting a car's fuel tank next to the two."
+        text: "Take [[target/freeman-luoma|Luoma]]'s pistol from where he fell, and the [[item/propane-flask]] at the south end of the back room."
+        note: "The wiki also offers the flask in the locked room north of the passage between the [[area/storage|Storage]] area and the [[area/it-room]], or shooting a car's fuel tank next to the two."
         sources: [ny-ludo-651, ny-wiki-dalton, ny-hitmaps]
       - id: l3-blast
         do: "Level 3: the flask between the two, shot from the stairs"

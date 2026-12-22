@@ -25,7 +25,7 @@
 intro: >-
   Five escalation contracts on the map of On Top of the World, 34,000 XP, all paid into Dubai mastery:
   [[challenge/the-sebastian-principle]] (the introduction escalation: one man killed three ways),
-  [[challenge/the-phoenix-ascension]] (a shovel, an assassin knocked out and then killed, a guard dragged into a storeroom),
+  [[challenge/the-phoenix-ascension]] (a shovel, an assassin knocked out and then killed, a guard dragged into the maintenance room),
   [[challenge/the-sinbad-stringent]] (hanging boxes hit with kitchen knives, then [[target/marcus-stuyvesant]] with a knife),
   [[challenge/the-asmodeus-waltz]] (five workers, then every kill with a golden gun in a devil's suit) and
   [[challenge/the-greed-enumeration]] (fifteen targets and every one of their coins). [[challenge/the-asmodeus-waltz|The Asmodeus Waltz]] needs the Deluxe content: the World of Assassination Deluxe Edition or Deluxe
@@ -36,6 +36,7 @@ intro: >-
   of the World: they use its shortcuts. No Dubai escalation counts on a cross-map escalation tier. Left out: the Elusive Target of
   this location (time-limited) and the escalations that exist only on the Peacock server.
 rules:
+  - "Places: floors as on the game's map, level -1 (the [[area/lobby]]) to level 5; directions as on the map, north up. The map prints [[area/security-room]] three times: 'west' is the one on level 2 above the [[area/black-gold-bar]], 'east' the one on level 2 by the artificial sun, the third is on level 3. [[area/storage]] stands behind the [[area/black-gold-bar]] on level 1 and behind the penthouse kitchen on level 4. The penthouse kitchen is the south-west end of the [[area/dining-area]]; the [[area/kitchen]] of the map is the staff one on level 0. The penthouse is levels 4 and 5. 'The corridor north of the [[area/server-room]]' is the staff corridor with the maintenance workers; the small locked room at its west end has the foot of the [[shortcut/penthouse-terrace-ladder]]."
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
   - "Every level ends at an exit. Dubai mastery is 20 after On Top of the World, so every start, pickup and loadout slot is open where a level lets you choose."
@@ -56,7 +57,7 @@ runs:
       alive:
         - { who: "[[target/sebastian-sato|Sato]], until his level's method is ready", until: l1 }
     levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3 }]
-    goal: "From the fixed start by the [[area/black-gold-bar]]: level 1, the chandelier over the [[area/private-bar]] dropped on [[target/sebastian-sato]] with a coin under it; level 2, a [[disguise/penthouse-guard]] outfit and a screwdriver, the wire plug in his puddle in the Waiting Room live; level 3, the [[item/sieger-300]] from the locked storeroom of the Maintenance Corridor, one shot from the penthouse corridor balcony, then along the ledge above the [[area/garden]] to the [[area/helipad]] for the helicopter key."
+    goal: "From the fixed start by the [[area/black-gold-bar]]: level 1, the chandelier over the [[area/private-bar]] dropped on [[target/sebastian-sato]] with a coin under it; level 2, a [[disguise/penthouse-guard]] outfit and a screwdriver, the wire plug in his puddle beside the elevator shaft on level 3 live; level 3, the [[item/sieger-300]] from the locked room at the west end of the corridor north of the [[area/server-room]], one shot from the balcony of the level-3 corridor, then along the ledge above the [[area/garden]] to the [[area/helipad]] for the helicopter key."
     rules:
       - "Fixed start by the [[area/black-gold-bar]] and a fixed loadout on every level: fiber wire and a coin, from level 2 also a silenced ICA19 (game data; wiki). Most of the map is closed off in this escalation (wiki)."
       - "Level 1: [[target/sebastian-sato]], any method. Level 2: an accident only; any other death of his fails the level. Level 3: a sniper rifle only; any other death fails it, and so does a shot from out of bounds. Then the objective to escape appears: picking up the helicopter key completes it (game data)."
@@ -73,28 +74,32 @@ runs:
       - id: l1
         at: "object/winch#0"
         do: "Level 1: the chandelier dropped on Sato"
+        marks: ["exit/staff-elevator"]
         text: "At once, before others arrive at the [[area/private-bar]]: up the stairs and left onto the balcony above the bar. When the guard there walks away, throw the coin under the large chandelier over the bar; [[target/sebastian-sato]] comes for it, and you release the [[object/winch]]. Leave down the elevator shaft the level marks as its exit."
         note: "The wiki's guided way, if the chandelier fails: an [[disguise/event-staff]] outfit from the restroom attendants, emetic rat poison from the [[area/storage]] behind the bar, Sato's whisky glass poisoned, and Sato drowned in the restroom when he gets sick. HITMAPS has one [[object/winch]] on this floor, right above the [[area/private-bar]]."
-        unverified: "The exit of this cut-down map is described only as 'the elevator shaft' the game marks, and has no pin. The wiki's ways to it: through the [[area/storage]] behind the [[area/black-gold-bar]] and up the staff stairs, or the stairs by the [[area/private-bar]] past the [[area/security-room]] and right."
+        unverified: "The exit of this cut-down map is described only as 'the elevator shaft' the game marks; the marker is the [[exit/staff-elevator]], which the wiki's description fits (it puts the shaft in the [[area/staff-hallways]]). The wiki's ways to it: through the [[area/storage]] behind the [[area/black-gold-bar]] and up the staff stairs, or the stairs by the [[area/private-bar]] past the west [[area/security-room]] and right."
         sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock, dubai-hitmaps]
       - id: l2
         do: "Level 2: the wire plug in Sato's puddle"
-        text: "[[target/sebastian-sato|Sato]] waits in the Waiting Room on the penthouse floor. Take the penthouse keycard next to the recorder in the [[area/security-room]] at the top of the staff stairs and open the door to the stairs up. At the top knock out the guard at the drinks dispenser and take his [[disguise/penthouse-guard]] outfit; take the screwdriver from the toolbox in the Maintenance Corridor."
+        marks: ["object/destroy-evidence#1", "object/locked-door#0"]
+        text: "[[target/sebastian-sato|Sato]] waits on level 3. Take the penthouse keycard by the recorder in the west [[area/security-room]] up the staff stairs; open the door to the stairs in the [[area/staff-hallways]]. At the top knock out the guard at the drinks dispenser, take his [[disguise/penthouse-guard]] outfit, and the screwdriver from the toolbox in the corridor north of the [[area/server-room]]."
         sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock]
       - id: l2-plug
         do: "Level 2: expose the wire, switch on"
-        text: "In the Waiting Room left of the elevator shaft at the end of the main corridor, when [[target/sebastian-sato|Sato]] is at the phone end, expose the wire of the plug lying in the puddle under the broken dispenser, then switch the outlet on. When he steps into the puddle he dies. Out down the elevator shaft next to it."
+        marks: ["exit/penthouse-elevator"]
+        text: "In the room left of the elevator shaft at the east end of the level-3 corridor, when [[target/sebastian-sato|Sato]] is at the phone end, expose the wire of the plug lying in the puddle under the broken dispenser, then switch the outlet on. When he steps into the puddle he dies. Out down the elevator shaft next to it."
         note: "The wiki warns: exposing the wire is suspicious in any outfit, and switching the outlet on before the wire is bare kills you. Shooting the outlet works too but may alarm him."
-        unverified: "HITMAPS shows two [[object/wire-plug|wire plugs]] of the main mission, not this level's Waiting Room puddle, so the step has no pin."
+        unverified: "HITMAPS shows two [[object/wire-plug|wire plugs]] of the main mission, not this level's puddle. The marker is the elevator shaft beside the room ([[exit/penthouse-elevator]])."
         sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock]
       - id: l3
-        do: "Level 3: the Sieger 300 from the storeroom"
-        text: "Up to the penthouse floor and into the [[disguise/penthouse-guard]] outfit as on level 2 (only this outfit may carry the rifle). Get the janitorial key from the maintenance woman on the phone, or shoot the lock with a guard's automatic weapon, and take the [[item/sieger-300]] from the storeroom at the end of the Maintenance Corridor."
+        do: "Level 3: the Sieger 300 from the locked room"
+        marks: ["object/locked-door#1"]
+        text: "Up to level 3 and into the [[disguise/penthouse-guard]] outfit as on level 2 (only this outfit may carry the rifle). Get the janitorial key from the maintenance woman on the phone, or shoot the lock with a guard's automatic weapon, and take the [[item/sieger-300]] from the locked room at the west end of the corridor north of the [[area/server-room]]."
         sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock]
       - id: l3-shot
         do: "Level 3: one shot from the balcony"
-        text: "From the balcony of the penthouse corridor the game points to, shoot [[target/sebastian-sato|Sato]] on his balcony across the [[area/atrium]]; the shot must kill him directly."
-        note: "Game data: a shot from out of bounds fails the level. The wiki also shoots from the Maintenance Corridor, where staff may see you."
+        text: "From the balcony of the level-3 corridor the game points to, shoot [[target/sebastian-sato|Sato]] on his balcony across the [[area/atrium]]; the shot must kill him directly."
+        note: "Game data: a shot from out of bounds fails the level. The wiki also shoots from the corridor north of the [[area/server-room]], where staff may see you."
         sources: [dubai-esc-wiki-sebastian, dubai-esc-peacock]
       - id: l3-exit
         at: exit/helicopter
@@ -110,7 +115,7 @@ runs:
     status:
       kills: "Never kill [[target/lucy-waller|Waller]] or [[target/naadim-yacoub|Yacoub]]; [[target/zana-kazem|Kazem]] only after he is knocked out. Others may die."
       seen: { is: allowed }
-      bodies: "Hide [[target/lucy-waller|Waller]] in the bushes; never put [[target/naadim-yacoub|Yacoub]] in a container before he lies in the storeroom."
+      bodies: "Hide [[target/lucy-waller|Waller]] in the bushes; never put [[target/naadim-yacoub|Yacoub]] in a container before he lies in the [[pickup/maintenance-room|Maintenance Room]]."
       cameras: { is: allowed }
       clothes: { is: allowed }
       weapon: "the [[item/shovel]] for [[target/lucy-waller|Waller]]; bare hands for the others"
@@ -119,11 +124,11 @@ runs:
         - { who: "[[target/lucy-waller|Waller]] and [[target/naadim-yacoub|Yacoub]]: knock out, never kill" }
         - { who: "[[target/zana-kazem|Kazem]], until he is knocked out (levels 2 and 3)", until: l2 }
     levels: [{ level: 1, from: l1 }, { level: 2, from: l2 }, { level: 3, from: l3-yacoub }]
-    goal: "From the [[start/atrium-lobby]] in your suit: [[target/lucy-waller]] knocked out with the shovel in the [[area/garden]] and hidden in the bushes; from level 2 [[target/zana-kazem]] lured to the corner of the railing, knocked out and thrown over it; on level 3 first [[target/naadim-yacoub]] knocked out in the staff stairwell behind the [[shortcut/atrium-lobby-door]] and dragged into its maintenance storage room. Out by the [[exit/atrium-elevator]]."
+    goal: "From the [[start/atrium-lobby]] in your suit: [[target/lucy-waller]] knocked out with the shovel in the [[area/garden]] and hidden in the bushes; from level 2 [[target/zana-kazem]] lured to the corner of the railing, knocked out and thrown over it; on level 3 first [[target/naadim-yacoub]] knocked out in the staff stairwell behind the [[shortcut/atrium-lobby-door]] and dragged into its [[pickup/maintenance-room|Maintenance Room]]. Out by the [[exit/atrium-elevator]]."
     rules:
       - "Level 1: knock out [[target/lucy-waller]] with the [[item/shovel]]. Killing her, or knocking her out any other way, fails the level (game data)."
       - "Level 2 adds [[target/zana-kazem]]: knock him out, then kill him. A kill before the knock-out fails the level; if he wakes up, the knock-out must be done again (game data)."
-      - "Level 3 adds [[target/naadim-yacoub]]: knock him out and lay him in the maintenance storage room. Killing him, putting him in a container, a body bag or off the map before he lies there fails the level (game data)."
+      - "Level 3 adds [[target/naadim-yacoub]]: knock him out and lay him in the [[pickup/maintenance-room|Maintenance Room]]. Killing him, putting him in a container, a body bag or off the map before he lies there fails the level (game data)."
     loadout:
       start: start/atrium-lobby
       suit: Any suit
@@ -131,7 +136,7 @@ runs:
       gear: [gear/lockpick, item/coin]
       smuggle: null
       notes:
-        - "Level 1 needs nothing; the coin lures [[target/zana-kazem|Kazem]] on level 2 (coins also lie on the bench behind him), the lockpick opens the storeroom on level 3 (wiki: lockpick, crowbar or the janitorial key). The pistol is never used on a person."
+        - "Level 1 needs nothing; the coin lures [[target/zana-kazem|Kazem]] on level 2 (coins also lie on the bench behind him), the lockpick opens the [[pickup/maintenance-room|Maintenance Room]] on level 3 (wiki: lockpick, crowbar or the janitorial key). The pistol is never used on a person."
     legs:
       - id: l1
         at: item/shovel
@@ -149,12 +154,13 @@ runs:
         text: "Down to the [[exit/atrium-elevator]]."
         sources: [dubai-esc-wiki-phoenix]
       - id: l3-yacoub
-        at: shortcut/atrium-lobby-door
-        do: "Level 3: Yacoub into the storeroom first"
+        at: "pickup/maintenance-room"
+        do: "Level 3: Yacoub into the Maintenance Room first"
+        marks: ["shortcut/atrium-lobby-door", "object/camera#5", "object/locked-door#2"]
         warn: [trespassing]
-        text: "Through the [[shortcut/atrium-lobby-door]] (opened in On Top of the World Run 4) into the staff stairwell, where [[target/naadim-yacoub]] walks. Knock him out near the maintenance storage room south of the stairs with the camera, open its door with your [[gear/lockpick]] and drag him in: the objective completes."
-        note: "The wiki: a maintenance woman cleans the stairs, a second guard walks the area and enters the storeroom, and a camera watches the stairs; shoot it or keep out of its view. Only once he lies inside may he go into the locker there."
-        unverified: "HITMAPS has no node for this storeroom, so the step has no pin. The wiki's other ways in: the doors at the back of the east public restroom or in the room under the stairs (staff keycard)."
+        text: "Through the [[shortcut/atrium-lobby-door]] (opened in On Top of the World Run 4) into the staff stairwell, where [[target/naadim-yacoub]] walks. Go up to level 0 and knock him out near the [[pickup/maintenance-room|Maintenance Room]] south of the stairs with the camera; open its door with your [[gear/lockpick]] and drag him in: the objective completes."
+        note: "The wiki: a maintenance woman cleans the stairs, a second guard walks the area and enters the room, and a camera watches the stairs; shoot it or keep out of its view. Only once he lies inside may he go into the locker there."
+        unverified: "That the wiki's maintenance storage room is HITMAPS' [[pickup/maintenance-room|Maintenance Room]] pickup is read from the map: it is the locked room south of these stairs, with a camera over them. The wiki's other ways in: the doors at the back of the east public restroom or in the room under the stairs (staff keycard)."
         sources: [dubai-esc-wiki-phoenix, dubai-esc-peacock, dubai-hitmaps]
       - id: l3
         at: exit/atrium-elevator
@@ -200,21 +206,24 @@ runs:
         sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock]
       - id: l1-rest
         do: "Level 1: the Garden and backstage boxes, out"
+        marks: ["object/electronic-window-shutter#1", "object/electronic-window-shutter#2"]
         text: "4: the knife stuck in a bench by a sound system in the [[area/garden]]; throw from the bushes at the box by the steps. 5: over the railing and round the building to the window of the [[area/art-installation-backstage]]; open it with your camera, take the knife behind the stacked panels and throw at the box outside. Leave by any open exit."
         sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock]
       - id: l2
         do: "Level 2: helipad, reception and security room boxes"
-        text: "1: up the ladder behind the [[area/art-installation-backstage]] to the [[area/helipad]]; the knife in a helicopter door, for the box by the sliding doors. 2: along the ledge; the knife from the reception desk, for the box outside the far left passage. 3: through the [[area/conference-room]]; the knife in the whiteboard of the [[area/security-room]], for the box by the balcony."
+        text: "1: up the ladder behind the [[area/art-installation-backstage]] to the [[area/helipad]]; the knife in a helicopter door, for the box by the sliding doors. 2: along the ledge; the knife from the reception desk, for the box outside the far left passage. 3: through the [[area/conference-room]]; the knife in the whiteboard of the [[area/security-room]] of level 3, for the box by the balcony."
         sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock]
       - id: l2-rest
         at: "exit/parachute#0"
         do: "Level 2: the last two boxes, out by parachute"
-        text: "4: the box outside the window at the end of the south corridor (open it with your camera); knives in the nearby storeroom and the corridor restroom. 5: with the janitorial key by the [[area/server-room]], the storeroom at the end of the Maintenance Corridor: its knife, thrown from the platform outside. Up the ladder there to the [[area/outdoor-area]] and out by the [[exit/parachute]]."
+        marks: ["object/electronic-window-shutter#0", "item/janitorial-key#0", "object/locked-door#1"]
+        text: "4: the box outside the window at the west end of the corridor (your camera opens it); knives in the room south of the [[area/server-room]] and the restroom beside it. 5: with the janitorial key from that room, the locked room (marked) in the corridor north of it: its knife, from the platform outside. Up the ladder there to the [[area/outdoor-area]] and out by the [[exit/parachute]]."
         note: "That ladder is the [[shortcut/penthouse-terrace-ladder]], lowered in On Top of the World Run 1. The wiki warns of Ingram, a guard at a drinks dispenser and a wall camera near box 4."
         sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock, dubai-hitmaps]
       - id: l3
         do: "Level 3: the rifle, five boxes shot"
-        text: "Back to the Maintenance Corridor: the [[item/hackl-leviathan-sniper-rifle-covert]] leans on a box near its storeroom. Shoot the box over the [[area/atrium]], then the storeroom lock; take its kitchen knife and climb to the [[area/outdoor-area]]. Shoot the box above you, the one by the [[area/master-suite]] balcony, the one over the [[area/courtyard]] and the fifth over the [[area/lounge]], unseen."
+        marks: ["object/locked-door#1"]
+        text: "In the corridor north of the [[area/server-room]] the [[item/hackl-leviathan-sniper-rifle-covert]] leans on a box by its locked room. Shoot the box over the [[area/atrium]], then the lock; take its kitchen knife and climb to the [[area/outdoor-area]]. Shoot the box above you, one by the [[area/master-suite]] balcony, one over the [[area/courtyard]] and one over the [[area/lounge]], unseen."
         note: "The wiki: for the [[area/master-suite]] box stand on the very corner by the driving range; for the [[area/lounge]] box climb a pipe from the [[area/courtyard]] onto the [[area/terrace]], or come by the back stairs."
         unverified: "Only one source walks this level."
         sources: [dubai-esc-wiki-sinbad, dubai-esc-peacock]
@@ -257,10 +266,12 @@ runs:
       - id: l1-pai
         earns: [the-asmodeus-waltz-start]
         do: "Level 1: Pai lured into a restroom"
+        marks: ["object/toilet-control-panel#0", "object/toilet-control-panel#1"]
         text: "Rules of level 1: three targets, any method, only your camera. [[target/basant-pai]] stands in the restrooms by the [[area/black-gold-bar]]. Tamper with the [[object/toilet-control-panel]] in the restroom next to the other staff member to draw him away, then with the one in the restroom with a closet to draw Pai in alone. Kill him and hide him in the closet."
         note: "The start feat pops as the level starts (game data) and gives you [[unlock/the-devils-own]]. The wiki's other lures: the overflowing sink (mind the mirror) or a coin from the bar between the [[area/atrium]] and the [[area/black-gold-bar]]."
         sources: [dubai-wiki-asmodeus, dubai-esc-peacock-desertrose, dubai-peacock]
       - id: l1-salman
+        at: "object/vine"
         do: "Level 1: up the vine to Salman"
         warn: [trespassing]
         text: "From the [[area/atrium]], go right at the top of the main stairs: a vine on the wall leads up right behind [[target/mahmood-salman]], who looks at his phone. Climb it unseen (an illegal act), kill him and hide him in the closet behind him. Take his silenced pistol."
@@ -268,15 +279,17 @@ runs:
       - id: l1-amir
         do: "Level 1: Amir shot from the balcony, out"
         at: exit/atrium-elevator
-        text: "From the same balcony shoot [[target/mariam-amir]] in the head with one shot while she works in the corridor by the [[area/server-room]]; the other maintenance worker should not hear it. Back down the vine and out by the [[exit/atrium-elevator]]."
-        unverified: "The wiki calls this 'much simpler' but does not say where she must stand. If you cannot see her, go up as the wiki's long way says: the eastern lift shaft or the scaffolding of the exhibition [[area/control-room]]."
+        text: "From the same balcony shoot [[target/mariam-amir]] in the head with one shot while she works in the corridor north of the [[area/server-room]]; the other maintenance worker should not hear it. Back down the vine and out by the [[exit/atrium-elevator]]."
+        unverified: "The wiki calls this 'much simpler' but does not say where she must stand. If you cannot see her, go up as the wiki's long way says: the eastern lift shaft or the scaffolding of the [[area/control-room]]."
         sources: [dubai-wiki-asmodeus]
       - id: l2-pai
         do: "Level 2: Pai by fire axe"
-        text: "Rules of level 2: one method each (see the run rules). Knock [[target/basant-pai|Pai]] out, take his [[disguise/event-staff]] outfit and keycard, the [[disguise/event-security]] outfit from the Laundry Room shelf and the [[item/fire-axe]] by the stairs next to it, and throw the axe at his head. Hide him in the closet."
+        marks: ["disguise/event-security", "item/fire-axe#1"]
+        text: "Rules of level 2: one method each (see the run rules). Knock [[target/basant-pai|Pai]] out, take his [[disguise/event-staff]] outfit and keycard, the [[disguise/event-security]] outfit from the shelf of the [[pickup/laundry-room]] next door and the [[item/fire-axe]] by the stairs next to it, and throw the axe at his head. Hide him in the closet."
         sources: [dubai-wiki-asmodeus, dubai-esc-peacock-desertrose, dubai-hitmaps]
       - id: l2-salman
         do: "Level 2: Salman over the railing"
+        marks: ["object/vine"]
         text: "Up to [[target/mahmood-salman|Salman]] as on level 1, knock him out and dump him over the nearby railing (an accident). Take his pistol."
         note: "The wiki advises against the chandelier nearby: another guard stands under it."
         sources: [dubai-wiki-asmodeus]
@@ -287,13 +300,15 @@ runs:
         sources: [dubai-wiki-asmodeus]
       - id: l2-amir
         do: "Level 2: Amir and the golf ball"
-        text: "Take the janitorial key from [[target/mariam-amir|Amir]] or open the maintenance room at the end of her corridor with a crowbar, and take the [[item/explosive-golf-ball]] she stored there. Drag her near the locker, away from the [[disguise/penthouse-guard|penthouse guard]] of the hallway, and set the ball off by her."
+        marks: ["object/locked-door#1", "item/explosive-golf-ball"]
+        text: "Take the janitorial key from [[target/mariam-amir|Amir]] or open the locked room at the west end of her corridor with a crowbar, and take the [[item/explosive-golf-ball]] she stored there. Drag her near the locker, away from the [[disguise/penthouse-guard|penthouse guard]] of the hallway, and set the ball off by her."
         unverified: "The wiki does not say how the ball is set off; it is an explosive that goes off on a hard impact (wiki mastery list): throw it at her or shoot it."
         sources: [dubai-wiki-asmodeus, dubai-hitmaps]
       - id: l2-chef
         do: "Level 2: Franculitta drowned, out"
+        marks: ["object/locked-door#3"]
         at: exit/atrium-elevator
-        text: "By the stairs at the west end of the level-3 corridor (a penthouse keycard or crowbar opens the door) into the storeroom behind the penthouse kitchen; knock out the staff member there. Lure [[target/roberto-franculitta]] in with the ice machine, then into its restroom with the sink, and drown him at the toilet. Out by the [[exit/atrium-elevator]]."
+        text: "By the stairs near the west end of the level-3 corridor (marked; a penthouse keycard or crowbar opens the door) into the [[area/storage]] behind the penthouse kitchen; knock out the staff member there. Lure [[target/roberto-franculitta]] in with the ice machine, then into its restroom with the sink, and drown him at the toilet. Out by the [[exit/atrium-elevator]]."
         note: "The contract's comment names emetic poison for him; the wiki's lure needs none."
         sources: [dubai-wiki-asmodeus, dubai-esc-peacock-desertrose]
       - id: l3-start
@@ -302,18 +317,21 @@ runs:
         sources: [dubai-wiki-asmodeus, dubai-esc-peacock-desertrose]
       - id: l3-malm
         do: "Level 3: Malm in the back room"
+        marks: ["object/artificial-sun-control-box"]
         text: "Reach [[target/oscar-malm|Malm]] by climbing round the building from the [[area/garden]] through an opened window, or through the [[area/staff-hallways]] past the patrolling guard. Lure him into the back room with the artificial sun control box and kill him there."
         sources: [dubai-wiki-asmodeus]
       - id: l3-amir
         do: "Level 3: Amir, then Salman from a vantage point"
-        text: "Leave the briefcase. Climb the ladder in that back room and vault the railing to level 4; go down the hallway and right to [[target/mariam-amir|Amir]]'s corridor and kill her as before. Then shoot [[target/mahmood-salman|Salman]] from a clear vantage point."
-        note: "The wiki advises against the vine with the briefcase: a guard may take the case away."
+        marks: ["object/ladder"]
+        text: "Leave the briefcase. Climb the ladder in that back room and vault the railing to the level-3 corridor; go along it and right to [[target/mariam-amir|Amir]]'s corridor and kill her as before. Then shoot [[target/mahmood-salman|Salman]] from a clear vantage point."
+        note: "The wiki says 'level 4' here; on the map the ladder leads to level 3, where she works. It advises against the vine with the briefcase: a guard may take the case away."
         sources: [dubai-wiki-asmodeus]
       - id: l3-chef
         at: exit/atrium-elevator
         earns: [the-asmodeus-waltz]
         do: "Level 3: Franculitta, out"
-        text: "By the stairs at the west end of the level-3 corridor (the gun shoots the door open) into the storeroom behind the kitchen; knock out the staff member, lure [[target/roberto-franculitta|Franculitta]] in and kill him. Back over the railing, down the ladder to the [[area/art-installation-backstage]] and out by the [[exit/atrium-elevator]]. The feat pops at the end screen."
+        marks: ["object/locked-door#3"]
+        text: "By the stairs near the west end of the level-3 corridor (marked; the gun shoots the door open) into the [[area/storage]] behind the penthouse kitchen; knock out the staff member, lure [[target/roberto-franculitta|Franculitta]] in and kill him. Back over the railing, down the ladder to the [[area/art-installation-backstage]] and out by the [[exit/atrium-elevator]]. The feat pops at the end screen."
         unverified: "The wiki names no exit for levels 2 and 3, only 'back to the public area'; the [[exit/atrium-elevator]] of level 1 is the nearest."
         sources: [dubai-wiki-asmodeus, dubai-esc-peacock-desertrose, dubai-peacock]
 
@@ -350,7 +368,8 @@ runs:
       - id: l1
         earns: [the-greed-enumeration-start]
         do: "Level 1: Salas and Kato"
-        text: "With [[item/the-devils-cane]]. 1: [[target/teresa-salas]] under the main stairs of the [[area/atrium]]: once the people nearby have gone up, knock her out, take her 2 coins, snap her neck. 2: [[target/hanako-kato]] in the Laundry Room off the restrooms of the [[area/black-gold-bar]] floor: open it with the restroom attendant's keycard, snap her neck, take her 3 coins, hide her."
+        marks: ["disguise/event-security"]
+        text: "With [[item/the-devils-cane]]. 1: [[target/teresa-salas]] under the main stairs of the [[area/atrium]]: once the people nearby have gone up, knock her out, take her 2 coins, snap her neck. 2: [[target/hanako-kato]] in the [[pickup/laundry-room]] off the restrooms of the [[area/black-gold-bar]] floor: open it with the restroom attendant's keycard, snap her neck, take her 3 coins, hide her."
         note: "The start feat pops as the level starts (game data) and gives you [[disguise/the-rapacious-suit]]. Lure the attendant into a stall with the sink or a coin and knock him out (wiki)."
         sources: [dubai-esc-wiki-greed, dubai-esc-peacock, dubai-esc-forum-greed]
       - id: l1-blocker
@@ -361,6 +380,7 @@ runs:
         sources: [dubai-esc-wiki-greed, dubai-esc-peacock, dubai-esc-forum-greed]
       - id: l2
         do: "Level 2: Wahba and Kelly To"
+        marks: ["object/water-bottle#2"]
         text: "In [[disguise/the-rapacious-suit]], never changed. 1: behind the [[shortcut/atrium-lobby-door]] knock out [[target/namimah-wahba]], throw her screwdriver at her head; 5 coins and her key to the rat poison upstairs. 2: poison [[target/kelly-to]]'s [[object/water-bottle]] by the east [[area/security-room]] (up the vine behind her stairs) and drown her when she is sick; 5 coins."
         sources: [dubai-esc-wiki-greed, dubai-esc-peacock, dubai-hitmaps]
       - id: l2-axe

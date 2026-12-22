@@ -42,13 +42,14 @@ intro: >-
   parachutes, Run 5 the final sweep. Play order on this location: Runs 1 to 5, then the escalations unit. Left out: nothing of
   this mission. [[challenge/back-to-basics]] and [[challenge/a-tie-to-die-for]] were earned in Hawke's Bay.
 rules:
+  - "Places: floors as on the game's map, level -1 (the [[area/lobby]]) to level 5; directions as on the map, north up. The map prints [[area/security-room]] three times: 'west' is the one on level 2 above the [[area/black-gold-bar]], 'east' the one on level 2 by the artificial sun, the third is on level 3. [[area/storage]] stands behind the [[area/black-gold-bar]] on level 1 and behind the penthouse kitchen on level 4. The penthouse kitchen is the south-west end of the [[area/dining-area]]; the [[area/kitchen]] of the map is the staff one on level 0. The penthouse is levels 4 and 5."
   - "Play on Professional. Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and the exit challenges need the mission end."
   - "An exit opens only once both targets are dead."
   - "The escape (game data): when a target starts his escape by parachute, the mission fails 20 seconds later unless the escape is stopped. For [[target/carl-ingram|Ingram]] his death stops the clock; for [[target/marcus-stuyvesant|Stuyvesant]] only the game's 'escape foiled' event does (his kill line names another id). Both try to escape after the evacuation alarm and when the meeting in the [[area/lounge]] ends with them alive (HITMAPS)."
   - "Mastery opens the starts: [[start/atrium-lobby]] at 2. Before level 2 the only start is the [[start/burj-al-ghazali-exterior]]: one gear item, no briefcase, no pistol (game data). The [[start/burj-al-ghazali-exterior]] never counts as a suit start here."
   - "No shortcut is open at first. Run 1 lowers the [[shortcut/ventilation-area-ladder]] and the [[shortcut/penthouse-terrace-ladder]], Run 4 the [[shortcut/helipad-ladder]] and the [[shortcut/atrium-lobby-door]]; opened shortcuts stay open in every later playthrough (gamepressure)."
   - "Every HITMAN 3 mission gives you [[item/your-camera]] in its own slot. It opens the electronic window shutters and takes the photos."
-  - "Cameras on Professional (HITMAPS): level 0 by the [[area/staff-area]] and by the [[area/meeting-room]], level 2 by the east [[area/security-room|security room]] and by the artificial sun, level 3 three on the long corridor. The two recorders are on level 2, by the east [[area/security-room|security room]] and in the [[area/staff-hallways]] (suspicious in any outfit). The third tile of the [[area/server-room]] computer switches every camera off (gamepressure)."
+  - "Cameras on Professional (HITMAPS): level 0 in the staff corridor behind the east public restrooms and by the [[area/meeting-room]], level 2 at the east [[area/security-room]] and on the balcony south of the artificial sun, level 3 three on the long corridor. The two recorders are on level 2, next to the east [[area/security-room]] and inside the west one (suspicious in any outfit). The third tile of the [[area/server-room]] computer switches every camera off (gamepressure)."
 blocks: true
 runs:
   - id: run-1
@@ -67,8 +68,8 @@ runs:
         - { who: "[[target/marcus-stuyvesant|Stuyvesant]], until the sun", until: sun }
         - { who: "[[target/carl-ingram|Ingram]], until the oil rig model", until: oilrig }
     saves:
-      - { id: s1-meet, name: MEET, captures: "In [[target/carl-ingram|Ingram]]'s office as [[disguise/the-assassin]], the mission story just finished, everyone sent out but one bodyguard; [[target/marcus-stuyvesant|Stuyvesant]] dead since the sun, all six shutters open, your crowbar in the bushes of the [[area/garden]]." }
-    goal: "From the forced [[start/burj-al-ghazali-exterior]] with your crowbar: [[target/marcus-stuyvesant|Stuyvesant]] electrocuted by the artificial sun at once, all six window shutters in this one playthrough, then [[npc/zana-kazem]]'s outfit and the mission story Bird of Prey up to the meeting in [[target/carl-ingram|Ingram]]'s office. One save: the oil rig model as a branch, the balcony railing on the main line, then two ladders lowered from above and out by parachute."
+      - { id: s1-meet, name: MEET, captures: "In the [[area/master-suite]] as [[disguise/the-assassin]], the mission story just finished, everyone sent out but one bodyguard; [[target/marcus-stuyvesant|Stuyvesant]] dead since the sun, all six shutters open, your crowbar in the bushes of the [[area/garden]]." }
+    goal: "From the forced [[start/burj-al-ghazali-exterior]] with your crowbar: [[target/marcus-stuyvesant|Stuyvesant]] electrocuted by the artificial sun at once, all six window shutters in this one playthrough, then [[npc/zana-kazem]]'s outfit and the mission story Bird of Prey up to the meeting in [[target/carl-ingram|Ingram]]'s [[area/master-suite]]. One save: the oil rig model as a branch, the balcony railing on the main line, then two ladders lowered from above and out by parachute."
     rules:
       - "No rating. This start allows one gear item and no pistol (game data); the crowbar is that item. It stays in the bushes before the frisk; the ladders later use the crowbar lying in the [[area/ventilation-area]]."
       - "Do the sun at once: PowerPyx warns that [[target/marcus-stuyvesant|Stuyvesant]] may take other paths later."
@@ -85,6 +86,7 @@ runs:
       - id: land
         at: start/burj-al-ghazali-exterior
         do: Land, the first shutter, through the curtain
+        marks: ["object/electronic-window-shutter#0"]
         towards: [easy-breezy, discover-dubai]
         text: "Follow the way the game shows down the outside of the tower and open the window shutter on it with [[item/your-camera]]. Through the access tunnel and the coatroom; at the curtain into the [[area/lobby]] you change into your suit by yourself."
         note: "The [[disguise/skydiving-suit]] stays on the clothing rack there (wiki)."
@@ -93,7 +95,7 @@ runs:
         do: Up to the security room, the alcove guard
         towards: [chameleon, discover-dubai]
         warn: [trespassing, unseen]
-        text: "Up the [[area/atrium]] stairs to the bar area and up the stairs next to the bar counter towards the [[area/security-room|security room]] of level 2. Go left past one guard to an alcove; when the lone guard there walks towards you, knock him out, take his [[disguise/event-security]] outfit and hide him in the alcove's closet."
+        text: "Up the [[area/atrium]] stairs, west to the [[area/black-gold-bar]] on level 1 and up the stairs next to its counter towards the west [[area/security-room]] on level 2. Go left past one guard to an alcove; when the lone guard there walks towards you, knock him out, take his [[disguise/event-security]] outfit and hide him in the alcove's closet."
         note: "gamepressure: the sun can be used without the mission story (In)Security only in this outfit."
         sources: [dubai-gp-insecurity, dubai-gp-disguises, dubai-gp-marcus]
       - id: fuse
@@ -106,6 +108,7 @@ runs:
       - id: fusebox
         at: "object/fusebox#9"
         do: The fuse into the empty fusebox
+        marks: ["object/ladder#0"]
         text: "Down the stairs, left between the two female workers to the hallway at the end, up the ladder behind the sun to the higher level of the scaffolding, and put the [[item/fuse-cell]] into the metal cabinet there."
         sources: [dubai-gp-marcus, dubai-powerpyx-all, dubai-hitmaps]
       - id: sun
@@ -120,13 +123,15 @@ runs:
         sources: [dubai-gp-marcus, dubai-powerpyx-all, dubai-hitmaps, dubai-peacock]
       - id: maint
         do: Staff door 4706, two shutters
+        marks: ["object/locked-door#0", "object/electronic-window-shutter#1", "object/electronic-window-shutter#2"]
         towards: [easy-breezy, discover-dubai]
         warn: [trespassing, unseen]
-        text: "Down to the [[area/lobby]], up the [[area/atrium]] stairs to level 0, turn left and follow the path to its end: open the keypad door with code 4706. Past the servant on the phone and the two guards, through the door on their left into the maintenance room of the [[area/staff-area]]. When the staff member and the guard there have left, open both window shutters with [[item/your-camera]]."
+        text: "Down to the [[area/lobby]], up the [[area/atrium]] stairs to level 0, left to the end of the path: open the keypad door with code 4706. Past the servant on the phone and the two guards, through the door on their left into the room at the west end of the [[area/staff-area]]. When the staff member and the guard there have left, open both window shutters with [[item/your-camera]]."
         unverified: "PowerPyx makes this way in the suit and throws a coin at the two guards; no source says whether [[disguise/event-security]] may pass them. Wait until both look away."
         sources: [dubai-powerpyx-saso, dubai-gp-windows, dubai-gp-codes]
       - id: climb
         do: Out of the window, the shutter on level 3
+        marks: ["object/beam", "object/electronic-window-shutter#3"]
         towards: [easy-breezy]
         warn: [unseen]
         quicksave: "Before you climb out."
@@ -136,6 +141,7 @@ runs:
         sources: [dubai-powerpyx-saso, dubai-gp-windows, dubai-hitmaps]
       - id: backstage
         do: Backstage, the last two shutters
+        marks: ["object/electronic-window-shutter#4", "object/electronic-window-shutter#5"]
         earns: [easy-breezy]
         towards: [discover-dubai]
         warn: [trespassing, unseen]
@@ -156,20 +162,21 @@ runs:
       - id: frisk
         do: Frisked, to the Conference Room
         warn: [frisk]
-        text: "Let the guards at the stairs to the [[area/penthouse-reception]] frisk you and go up. Speak to the [[npc/sheikh-omar-al-ghazali|Sheikh]]'s assistant; she leads you to the [[area/conference-room]]. Do not pick up the sharp tool on the table."
+        text: "Let the guards at the stairs from the [[area/garden]] floor up to the [[area/penthouse-reception]] frisk you and go up. Speak to the [[npc/sheikh-omar-al-ghazali|Sheikh]]'s assistant; she leads you to the [[area/conference-room]]. Do not pick up the sharp tool on the table."
         sources: [dubai-gp-bop]
       - id: reporter
         do: The reporter, photographed
-        text: "[[target/carl-ingram|Ingram]] arrives and asks you to silence the journalist [[npc/hans-lucht]] on the party floor. Find him, say you have information, lead him to the alcove where you took the [[disguise/event-security]] outfit, knock him out, photograph him with [[item/your-camera]] and hide him in the closet there."
+        text: "[[target/carl-ingram|Ingram]] arrives and asks you to silence the journalist [[npc/hans-lucht]] on the floors of the party (levels 0 and 1). Find him, say you have information, lead him to the alcove where you took the [[disguise/event-security]] outfit, knock him out, photograph him with [[item/your-camera]] and hide him in the closet there."
         note: "gamepressure lets you subdue or kill him; a knock-out is enough for the photo."
         sources: [dubai-gp-bop]
       - id: office
-        do: To Ingram's office, the photo shown
+        at: "object/meet-with-ingram"
+        do: To Ingram's suite, the photo shown
         earns: [mission-story-bird-of-prey]
         towards: [discover-dubai]
         warn: [frisk]
-        text: "Back to the assistant at the reception desk, frisked again, and follow her up to [[target/carl-ingram|Ingram]]'s office in the penthouse. Talk to him and show the photo."
-        unverified: "No source says whether the story still runs after [[target/marcus-stuyvesant|Stuyvesant]]'s death. If it stops, push [[target/carl-ingram|Ingram]] over the railing of the level-5 balcony from behind when he leans on it (PowerPyx; [[challenge/steep-task]]) and go on with step 'vent'; the oil rig model and the mission story then need a playthrough of their own from the [[start/atrium-lobby]]."
+        text: "Back to the assistant at the reception desk, frisked again, and follow her up to [[target/carl-ingram|Ingram]]'s office, the [[area/master-suite]] on level 5. Talk to him and show the photo."
+        unverified: "No source says whether the story still runs after [[target/marcus-stuyvesant|Stuyvesant]]'s death. If it stops, push [[target/carl-ingram|Ingram]] over the railing of the balcony west of the [[area/master-suite]] from behind when he leans on it (PowerPyx; [[challenge/steep-task]]) and go on with step 'vent'; the oil rig model and the mission story then need a playthrough of their own from the [[start/atrium-lobby]]."
         sources: [dubai-gp-bop, dubai-peacock]
       - id: meet-save
         do: "Save to slot 1 (MEET)"
@@ -192,7 +199,7 @@ runs:
         quicksave: true
         marks: ["item/screwdriver#7"]
         aim: object/railing
-        text: "Load slot 1. Take the screwdriver lying on the TV cabinet (small, easy to miss). On the level-5 balcony tamper with the [[object/railing]], then meet [[target/carl-ingram|Ingram]] there in [[disguise/the-assassin]] outfit: he leans on it and falls."
+        text: "Load slot 1. Take the screwdriver lying on the TV cabinet (small, easy to miss). On the balcony west of the [[area/master-suite]] tamper with the [[object/railing]], then meet [[target/carl-ingram|Ingram]] there in [[disguise/the-assassin]] outfit: he leans on it and falls."
         note: "gamepressure: the best moment is after Bird of Prey, with the screwdriver from the TV cabinet. HITMAPS: the railing needs a screwdriver and the meeting on the balcony as [[disguise/the-assassin]]."
         unverified: "gamepressure's page ends at the screwdriver; the rest is the HITMAPS note. Fallback (PowerPyx): he leans on that railing from time to time; push him over from behind when no guard looks."
         sources: [dubai-gp-carl, dubai-hitmaps, dubai-powerpyx-all, dubai-peacock]
@@ -203,7 +210,7 @@ runs:
         towards: [discover-dubai]
         marks: ["item/crowbar#0"]
         warn: [unseen]
-        text: "Out onto the penthouse balcony, over its edge onto the water-covered floor and right to the maintenance door in the wall with the waterfall: the [[area/ventilation-area]]. Take the [[item/crowbar]] lying in this room and break the lock of the ladder with it while nobody looks."
+        text: "Out onto the [[area/terrace]], over its edge onto the water-covered floor of the [[area/courtyard]] and right (east) to the maintenance door in the wall with the waterfall: the [[area/ventilation-area]]. Take the [[item/crowbar]] lying in this room and break the lock of the ladder with it while nobody looks."
         note: "GoSuNoob's way. HITMAPS: this ladder opens only from above, and needs a crowbar."
         sources: [dubai-gosunoob-shortcuts, dubai-hitmaps, dubai-powerpyx-shortcuts]
       - id: terrace
@@ -212,7 +219,7 @@ runs:
         earns: [shortcut-penthouse-terrace-ladder]
         towards: [discover-dubai]
         warn: [unseen]
-        text: "Back to the water-covered floor and left this time, out onto the [[area/outdoor-area]]. Near the golf platform open the trap door and break the ladder's lock with the same [[item/crowbar]]."
+        text: "Back to the water-covered floor of the [[area/courtyard]] and west this time, out onto the [[area/outdoor-area]]. Near the golf platform open the trap door and break the ladder's lock with the same [[item/crowbar]]."
         sources: [dubai-gosunoob-shortcuts, dubai-powerpyx-shortcuts, dubai-hitmaps]
       - id: exit
         at: "exit/parachute#0"
@@ -257,34 +264,38 @@ runs:
       - id: terminal
         at: "object/terminal#1"
         do: The middle terminal, floor plan and intel
-        text: "From the [[start/atrium-lobby]] up to the party floor (level 0) and through the crowd to the three terminals on the right. Use the middle one: it reveals the floor plan and the intel that starts the mission story How The Mighty Fall."
+        text: "From the [[start/atrium-lobby]] up to level 0 and through the crowd to the three terminals on the right. Use the middle one: it reveals the floor plan and the intel that starts the mission story How The Mighty Fall."
         note: "HITMAPS: the [[object/secure-room]] completes the story only when its mission story is under way; PowerPyx's route never reads this intel."
         sources: [dubai-gp-htmf, dubai-hitmaps]
       - id: keypad
         do: Staff door 4706, past the two guards
+        marks: ["object/locked-door#0"]
         towards: [discover-dubai]
         quicksave: "Before the two guards."
         warn: [trespassing, unseen]
-        text: "Back to the top of the [[area/atrium]] stairs, turn left, follow the path to its end and open the keypad door with code 4706. Walk past the servant on the phone, throw the [[item/coin]] into the hallway right of the two guards and slip through the door on their left into the maintenance room."
+        text: "Back to the top of the [[area/atrium]] stairs, turn left, follow the path to its end and open the keypad door (marked) with code 4706. Walk past the servant on the phone, throw the [[item/coin]] into the hallway right of the two guards and slip through the door on their left into the room with the two window shutters."
         unverified: "Whether the camera by the [[area/meeting-room]] sees this hallway is not known. If the display shows you recorded, carry on: step 'recorder' deals with it."
         sources: [dubai-powerpyx-saso, dubai-gp-codes, dubai-hitmaps]
       - id: climb
         do: Window shutters, out and up to level 3
+        marks: ["object/electronic-window-shutter#1", "object/electronic-window-shutter#2", "object/beam", "object/electronic-window-shutter#3"]
         warn: [unseen]
         text: "Open the window shutters with [[item/your-camera]]. When the two people in the room have left, climb out, follow the ledge all the way right, climb up the outside of the building and in through the window at the top: level 3."
         sources: [dubai-powerpyx-saso, dubai-gp-windows]
       - id: guard
         do: The lone Penthouse Guard knocked out
+        marks: ["object/hiding-spot#0"]
         quicksave: true
         warn: [unseen]
-        text: "Choke the single [[disguise/penthouse-guard|penthouse guard]] from behind when he turns left with his back to you, and put him in the closet of the maintenance room. Ignore the worker there; leave the guard's outfit."
+        text: "Choke the single [[disguise/penthouse-guard|penthouse guard]] from behind when he turns left with his back to you, and put him in the closet of the service room south of the [[area/server-room]]. Ignore the worker there; leave the guard's outfit."
         note: "PowerPyx: the worker does not notice. HITMAPS has the level-3 camera close to this corner: do it where the camera does not look."
         sources: [dubai-powerpyx-saso, dubai-hitmaps]
       - id: keycard
         at: item/server-room-keycard
         do: The keycard man knocked out
+        marks: ["object/hiding-spot#1"]
         warn: [unseen]
-        text: "Through the door where the guard stood: two workers. If the woman is on the phone, choke only the man; otherwise choke both. Take the [[item/server-room-keycard]] he drops and hide them in the closet."
+        text: "Through the door where the guard stood: two workers. If the woman is on the phone, choke only the man; otherwise choke both. Take the [[item/server-room-keycard]] he drops and hide them in the closet of the corridor."
         sources: [dubai-powerpyx-saso, dubai-hitmaps]
       - id: rack
         at: object/admin-access
@@ -307,6 +318,7 @@ runs:
         sources: [dubai-powerpyx-saso, dubai-hitmaps]
       - id: bedroom
         do: Second door, balcony, the Guest Bedroom
+        marks: ["object/locked-door#1"]
         towards: [discover-dubai]
         warn: [trespassing]
         text: "Leave by the second door at the back of the [[area/ventilation-area]], not the first. Turn left, climb up to the balcony and open the first door on the left with your [[gear/lockpick]]: the [[area/guest-bedroom]]. Step out again and wait until both targets gather in the [[area/lounge]] below."
@@ -343,14 +355,16 @@ runs:
         sources: [dubai-hitmaps, dubai-powerpyx-all, dubai-powerpyx-saso]
       - id: hallway
         do: The hallway guard, down to level 3
+        marks: ["object/stairs#0"]
         warn: [unseen]
-        text: "Choke the lone guard in the hallway that leads down to level 3 and put him in the second box of that room, the one on the right. Go down: you come out in front of the [[area/server-room]]."
+        text: "Choke the lone guard in the hallway that leads west to the stairs down to level 3 and put him in the second box of that room, the one on the right. Go down: you come out in front of the [[area/server-room]]."
         sources: [dubai-powerpyx-saso]
       - id: recorder
         at: "object/destroy-evidence#1"
         do: Only if recorded, the recorder
+        marks: ["object/stairs#1"]
         warn: [unseen]
-        text: "Only if the rating display shows that a camera recorded you: take the stairs by the [[area/server-room]] corridor down to the [[area/staff-hallways]] of level 2, destroy the recorder there while nobody looks and come back up. Otherwise skip this step."
+        text: "Only if the rating display shows that a camera recorded you: take the stairs south-east of the [[area/server-room]] down to the [[area/staff-hallways]] of level 2 and destroy the recorder in the west [[area/security-room]] north of them while nobody looks, then come back up. Otherwise skip this step."
         note: "Game data: destroying any recorder clears the recording; a camera that saw you sets it. With the cameras off since the computer, this is the last moment it matters."
         unverified: "Whether switching the cameras off at the computer also clears a recording is not known, so check the display. No source walks this detour or says who is in that room; HITMAPS marks the recorder suspicious in any outfit. If someone would see you, load the quick save of step 'down' and stay out of the cameras' view on the next try."
         sources: [dubai-hitmaps, dubai-peacock]
@@ -359,7 +373,7 @@ runs:
         do: Out by the penthouse elevator
         earns: [grand-connection, silent-assassin, silent-assassin-suit-only, suit-only]
         towards: [the-classics, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17, saso-x5, saso-x12, saso-x17, discover-dubai]
-        text: "Walk to the end of level 3 and down the [[exit/penthouse-elevator]] you opened at the computer. The ratings pop at the end screen."
+        text: "Walk to the east end of the level-3 corridor and down the [[exit/penthouse-elevator]] you opened at the computer. The ratings pop at the end screen."
         note: "Mastery 9 (48,000 XP): the [[pickup/penthouse-supply-room]] (level 6) is open for Run 3. PowerPyx's own route kills both with one sniper shot here and pays all four classics at once; this guide keeps the rifle for Run 3."
         sources: [dubai-powerpyx-saso, dubai-gp-exits, dubai-hitmaps, dubai-peacock]
 
@@ -372,7 +386,7 @@ runs:
       kills: { is: forbidden }
       seen: { is: forbidden }
       bodies: "Hide the people you knock out: a search can stop the meeting. A found body costs no rating."
-      cameras: { is: forbidden, say: "Keep out of the camera by the artificial sun and those of the level-3 corridor until the computer's third tile; step 'recorder' if the display still shows a recording" }
+      cameras: { is: forbidden, say: "Keep out of the camera south of the artificial sun and those of the level-3 corridor until the computer's third tile; step 'recorder' if the display still shows a recording" }
       clothes: { is: allowed, say: "Your suit, then [[disguise/penthouse-guard]]" }
       weapon: "the rifle for both targets on the main line; the [[item/janbiya]] and your [[gear/taser]] only in the branches"
       exit: "[[exit/staff-elevator]] after the last branch"
@@ -386,7 +400,7 @@ runs:
       - "Game data: [[challenge/sniper-assassin]] fails on a target killed by anything but a sniper rifle, a non-target death, a witness or a recording left at the end. Disguises, knock-outs and found bodies are allowed. Only the main line is rated; both branches end from the pause menu."
       - "[[challenge/conserving-ammunition]] needs both targets killed by one sniper bullet: a [[gear/sniper-rifle]] with piercing (owned since [[challenge/sniper-assassin-x17]])."
       - "Pickup: the [[pickup/penthouse-supply-room]] needs mastery 6 (30,000 XP); Runs 1 and 2 give 48,000, and 36,000 with every rating of Run 2 failed. If you are below level 6 anyway, play Run 4 first (it needs nothing from this run) and come back."
-      - "Camera check: before the computer the way passes the camera by the artificial sun on level 2 and the three of the level-3 corridor (HITMAPS). Stay out of their view; the third tile switches every camera off; step 'recorder' destroys the recorder beside the exit if the display still shows a recording."
+      - "Camera check: before the computer the way may pass the camera south of the artificial sun on level 2 and passes the three of the level-3 corridor (HITMAPS). Stay out of their view; the third tile switches every camera off; step 'recorder' destroys the recorder beside the exit if the display still shows a recording."
       - "The meeting ends in an escape when a target leaves it alive (HITMAPS; 20-second rule). Every branch kills or knocks out both before the room is opened."
     loadout:
       start: start/atrium-lobby
@@ -402,26 +416,29 @@ runs:
         towards: [discover-dubai]
         quicksave: "Before the railing."
         warn: [trespassing, unseen]
-        text: "From the [[start/atrium-lobby]] through the bar area to the [[area/art-gallery]]. Through the narrow staff door on the right, straight on and up the ladder to the metal footbridge, turn left and, when nobody looks, jump over the railing: level 3. Turn left at once."
+        text: "From the [[start/atrium-lobby]] through the [[area/black-gold-bar]] to the [[area/art-gallery]]. Through the narrow staff door on the right, straight on and up the ladder to the metal footbridge, turn left and, when nobody looks, jump over the railing: level 3. Turn left at once."
         sources: [dubai-gp-carl, dubai-gp-eyes]
       - id: guard
         do: The phoning Penthouse Guard, his outfit
+        marks: ["object/hiding-spot#2"]
         earns: [elite-heat]
         towards: [chameleon]
         warn: [unseen]
-        text: "One guard stands at the door of the [[area/security-room|security room]], on the phone. Knock him out from behind, take his [[disguise/penthouse-guard]] outfit and his keycard, and hide him in the closet of the [[area/security-room|security room]]; the other guard there sleeps."
+        text: "One guard stands at the door of the [[area/security-room]] of level 3, on the phone. Knock him out from behind, take his [[disguise/penthouse-guard]] outfit and his keycard, and hide him in the closet inside; the other guard there sleeps."
         sources: [dubai-gp-carl, dubai-gp-eyes, dubai-hitmaps]
       - id: worker
         do: A service worker out of the way
+        marks: ["object/hiding-spot#0"]
         warn: [unseen]
-        text: "Go into the service room on the left, knock out one of the service workers and hide him in its closet."
+        text: "Go into the service room south of the [[area/server-room]], knock out one of the service workers and hide him in its closet."
         note: "gamepressure's step on the way to the [[area/server-room]]."
         sources: [dubai-gp-carl]
       - id: keycard
         at: item/server-room-keycard
         do: The keycard man knocked out
+        marks: ["object/hiding-spot#1"]
         warn: [unseen]
-        text: "Through the [[area/server-room]] into the narrow hallway behind it. Knock out the man with the [[item/server-room-keycard]], take it and hide him in the closet."
+        text: "Through the [[area/server-room]] by its narrow east door into the corridor behind it. Knock out the man with the [[item/server-room-keycard]], take it and hide him in the closet."
         sources: [dubai-gp-carl, dubai-gp-htmf, dubai-hitmaps]
       - id: computer
         at: "object/terminal#5"
@@ -434,14 +451,15 @@ runs:
         at: pickup/penthouse-supply-room
         do: The rifle from the Penthouse Supply Room
         warn: [hands-full]
-        text: "Along the level-3 corridor to the [[area/penthouse-reception]] and into the room behind it: the [[pickup/penthouse-supply-room]]. Take the briefcase with your rifle and carry it closed."
+        text: "Along the level-3 corridor to the [[area/penthouse-reception]] and into the room on its west side: the [[pickup/penthouse-supply-room]]. Take the briefcase with your rifle and carry it closed."
         unverified: "No source uses this pickup on this route, and none says whether a [[disguise/penthouse-guard]] is stopped at the reception's frisk point. Keep the case closed (gamepressure: a case in hand alarms nobody); if a guard wants to search you, turn back and go round by the corridor."
         sources: [dubai-hitmaps, dubai-gp-carl]
       - id: lounge
         do: Through the narrow door, into the container
+        marks: ["object/locked-door#2", "object/hiding-spot#3"]
         quicksave: "Before you open the narrow door."
         warn: [unseen, hands-full]
-        text: "Back past the [[area/server-room]] to the narrow door at the end of the corridor and open it with the guard's keycard. Walk on to the [[area/lounge]]. When the guard who walks there looks away, get into the container on the left."
+        text: "Back past the [[area/server-room]] to the narrow door near the west end of the corridor (marked) and open it with the guard's keycard. Up the stairs and on to the [[area/lounge]]. When the guard who walks there looks away, get into the container on the left."
         note: "gamepressure: [[target/carl-ingram|Ingram]] is already there; [[target/marcus-stuyvesant|Stuyvesant]] comes a little later."
         unverified: "No source says whether you can get into the container holding the case. If you cannot, put the case down out of sight beside it first and pick it up again after the lock; if a guard takes it, load the quick save."
         sources: [dubai-gp-carl, dubai-powerpyx-saso]
@@ -473,7 +491,7 @@ runs:
         at: "object/sink#0"
         do: Both into the restroom, the sink overflowed
         quicksave: true
-        text: "Open the room with the [[object/secure-room]] panel. Drag both bodies, one at a time while nobody is near, to the restroom inside the [[area/storage|storage room]] behind the penthouse kitchen and lay them next to each other by the [[object/sink]]. Overflow it and wait until the water spreads under both."
+        text: "Open the room with the [[object/secure-room]] panel. Drag both bodies, one at a time while nobody is near, to the restroom inside the [[area/storage]] behind the penthouse kitchen and lay them next to each other by the [[object/sink]]. Overflow it and wait until the water spreads under both."
         note: "The wiki page of a Deluxe escalation on this map places a bathroom inside that [[area/storage|storage room]]."
         unverified: "One player post describes this (Hitman Forum t/22956 post 319), and that player did not lock the room but removed the two guards of the meeting first. If a guard sees the drag, load the quick save."
         sources: [dubai-forum-shv, dubai-hitmaps, dubai-wiki-asmodeus]
@@ -497,8 +515,9 @@ runs:
         sources: [dubai-gp-carl, dubai-powerpyx-saso, dubai-peacock]
       - id: leave
         do: Rifle left, room unlocked, down to level 2
+        marks: ["object/stairs#1", "object/locked-door#3"]
         warn: [unseen]
-        text: "Leave the rifle (gamepressure). Use the [[object/secure-room]] panel to open the room and go down the hallway to level 3: you come out in front of the [[area/server-room]]. Take the stairs by its corridor down to the [[area/staff-hallways]] of level 2."
+        text: "Leave the rifle (gamepressure). Use the [[object/secure-room]] panel to open the room and go down the hallway to level 3: you come out in front of the [[area/server-room]]. Take the stairs south-east of it (marked) down to the [[area/staff-hallways]] of level 2."
         note: "PowerPyx stores both bodies in the box on the left first; [[challenge/sniper-assassin]] does not need it."
         unverified: "No source walks from the [[area/server-room]] down to the [[area/staff-hallways]]; HITMAPS has a staircase between levels 2 and 3 by the corridor. If a guard blocks it, wait until he turns away. Leaving by the [[exit/penthouse-elevator]] instead keeps the rating; [[challenge/servant-exit]] is then taken from Run 5's slot 3 ([[save/s5-done]]) by the [[exit/staff-elevator]]."
         sources: [dubai-gp-carl, dubai-powerpyx-saso, dubai-hitmaps]
@@ -506,7 +525,7 @@ runs:
         at: "object/destroy-evidence#1"
         do: Only if recorded, the recorder
         warn: [unseen]
-        text: "Only if the rating display shows that a camera recorded you: destroy the recorder in the [[area/staff-hallways]], a few steps from the [[exit/staff-elevator]], while nobody looks. Otherwise skip this step."
+        text: "Only if the rating display shows that a camera recorded you: destroy the recorder in the west [[area/security-room]], just north of the [[exit/staff-elevator]], while nobody looks. Otherwise skip this step."
         note: "Game data: destroying any recorder clears the recording. The cameras are off since the computer, so this is the last moment it matters."
         unverified: "Whether switching the cameras off clears a recording is not known; check the display. HITMAPS marks the recorder suspicious in any outfit and says nothing about who is there. If someone would see you, load the quick save of step 'shot' and stay out of the cameras' view next time."
         sources: [dubai-hitmaps, dubai-peacock]
@@ -536,7 +555,7 @@ runs:
         - { who: "Both targets, until the evacuation", until: slip }
     saves:
       - { id: s4-prejump, name: PREJUMP, captures: "Right after the second evacuation reader in the [[disguise/penthouse-guard]] outfit: the evacuation running, both targets alive and on their way to the [[area/helipad]], the [[item/banana]] and the [[item/helicopter-key]] in your pockets, your silenced pistol, nobody alerted." }
-    goal: "From the [[start/atrium-lobby]]: the gold bar at the [[npc/sheikh-omar-al-ghazali|Sheikh]], the restroom attendant and the [[shortcut/atrium-lobby-door]], [[target/marcus-stuyvesant|Stuyvesant]] with his daughter and his whisky, a cook, then gamepressure's way to the level-3 [[area/security-room|security room]] for the banana and the evacuation keycard, the Penthouse Key and the scimitar, the helicopter key, the pilot and the [[shortcut/helipad-ladder]]. The evacuation, one save: the banana at the jump point, then both parachutes shot."
+    goal: "From the [[start/atrium-lobby]]: the gold bar at the [[npc/sheikh-omar-al-ghazali|Sheikh]], the restroom attendant and the [[shortcut/atrium-lobby-door]], [[target/marcus-stuyvesant|Stuyvesant]] with his daughter and his whisky, a cook, then gamepressure's way to the [[area/security-room]] of level 3 for the banana and the evacuation keycard, the Penthouse Key and the scimitar, the helicopter key, the pilot and the [[shortcut/helipad-ladder]]. The evacuation, one save: the banana at the jump point, then both parachutes shot."
     rules:
       - "No rating. Neither way exits: every exit challenge is paid elsewhere, and a parachute kill may fail the mission afterwards (20-second rule), which then costs nothing."
       - "The evacuation (game data and wiki): after the two readers both targets go to the [[area/helipad]], then put on skydiving suits and jump from the [[area/outdoor-area]]. Once a target's escape has started, the mission fails 20 seconds later unless he dies ([[target/carl-ingram|Ingram]]) or his escape is foiled ([[target/marcus-stuyvesant|Stuyvesant]])."
@@ -572,13 +591,14 @@ runs:
         earns: [waiter-cater]
         towards: [chameleon]
         warn: [unseen]
-        text: "Up the [[area/atrium]] stairs and right into the public restroom. When nobody else is inside, knock out the attendant, take his [[disguise/event-staff]] outfit and his [[item/burj-al-ghazali-staff-keycard]], and hide him in a stall."
+        text: "Up the [[area/atrium]] stairs and right into the public restroom on the east side of level 0. When nobody else is inside, knock out the attendant, take his [[disguise/event-staff]] outfit and his [[item/burj-al-ghazali-staff-keycard]], and hide him in a stall."
         sources: [dubai-gosunoob-shortcuts, dubai-thegamer-fmb, dubai-hitmaps]
       - id: lobbydoor
         at: shortcut/atrium-lobby-door
-        do: Through the maintenance corridor, the Lobby door opened
+        do: Through the staff corridor, the Lobby door opened
+        marks: ["object/locked-door#4"]
         earns: [shortcut-atrium-lobby-door]
-        text: "Through the other door of the restroom (the keycard opens it) into the maintenance corridor. Follow it, go down the stairs and open the glass door into the [[area/lobby]] from this side."
+        text: "Through the other door of the restroom (the keycard opens it) into the staff corridor. Follow it, go down the stairs and open the glass door into the [[area/lobby]] from this side."
         note: "HITMAPS: it opens only from the hallway side. The escalations use it."
         sources: [dubai-gosunoob-shortcuts, dubai-powerpyx-shortcuts, dubai-hitmaps]
       - id: storage
@@ -612,16 +632,16 @@ runs:
         unverified: "In which order he visits the two bars is not stated. If he comes here first, serve him and do the reunion afterwards; both stay earned."
         sources: [dubai-powerpyx-all, dubai-wiki-palette, dubai-hitmaps]
       - id: cook
-        do: A cook in the Staff Kitchen
+        do: A cook in the Kitchen
         towards: [chameleon, discover-dubai]
         warn: [unseen]
         text: "Down to level 0 into the [[area/staff-area]] and its [[area/kitchen]]. Knock out a cook where nobody sees it, take the [[disguise/kitchen-staff]] outfit and hide him."
-        unverified: "PowerPyx only names the outfit's place, the [[area/staff-area]] of level 0. If no cook can be caught alone, look in the locker room beside the kitchen."
+        unverified: "PowerPyx only names the outfit's place, the [[area/staff-area]] of level 0. If no cook can be caught alone, look in the room with the lockers south of it."
         sources: [dubai-powerpyx-all, dubai-gp-insecurity]
       - id: footbridge
         do: Through the art gallery's staff door to level 3
         warn: [trespassing, unseen]
-        text: "Back up through the bar area to the [[area/art-gallery]]. Through the narrow staff door on the right, up the ladder to the metal footbridge, left, and over the railing when nobody looks: level 3. Turn left."
+        text: "Back up through the [[area/black-gold-bar]] to the [[area/art-gallery]]. Through the narrow staff door on the right, up the ladder to the metal footbridge, left, and over the railing when nobody looks: level 3. Turn left."
         sources: [dubai-gp-eyes, dubai-gp-marcus]
       - id: guard
         at: "item/evacuation-keycard#0"
@@ -630,7 +650,7 @@ runs:
         towards: [discover-dubai]
         marks: ["item/banana#2", "object/safe#0"]
         warn: [unseen]
-        text: "Knock out the guard on the phone at the door of the [[area/security-room|security room]], take his [[disguise/penthouse-guard]] outfit and hide him in its closet (the other guard sleeps). Take the [[item/banana]] from the sleeping guard's desk and open the [[object/safe]] with code 6927: the [[item/evacuation-keycard]]."
+        text: "Knock out the guard on the phone at the door of the [[area/security-room]] of level 3, take his [[disguise/penthouse-guard]] outfit and hide him in its closet (the other guard sleeps). Take the [[item/banana]] from the sleeping guard's desk and open the [[object/safe]] with code 6927: the [[item/evacuation-keycard]]."
         sources: [dubai-gp-eyes, dubai-gp-codes, dubai-hitmaps]
       - id: key
         at: "item/penthouse-key#0"
@@ -654,8 +674,9 @@ runs:
       - id: helikey
         at: item/helicopter-key
         do: The helicopter key
+        marks: ["object/ladder#1"]
         earns: [rotor-ready]
-        text: "Onto the [[area/helipad]]. At the front of it a ladder leads down to a walkway on level 2: slide down and take the [[item/helicopter-key]] lying there, then climb back up."
+        text: "Onto the [[area/helipad]]. At its south-east edge a ladder (marked) leads down to a walkway on level 2: slide down and take the [[item/helicopter-key]] lying there, then climb back up."
         note: "PowerPyx: two guards usually stand at the top of that ladder; the knife-throwing targets swing by the walkway."
         sources: [dubai-powerpyx-all, dubai-hitmaps]
       - id: pilot
@@ -720,10 +741,10 @@ runs:
       - { id: s5-plate, name: PLATE, captures: "In the penthouse kitchen as [[disguise/famous-chef]], the chef hidden, the meal not yet prepared, [[target/carl-ingram|Ingram]] alive on his routine, [[target/marcus-stuyvesant|Stuyvesant]] dead; your [[gear/lethal-poison]], the [[item/explosive-golf-ball]], the [[item/helicopter-key]], your fiber wire and lockpick in your pockets." }
       - { id: s5-golf, name: GOLF, captures: "Right after the vacuum cleaner: [[target/carl-ingram|Ingram]] angry and on his way to the golf platform, the golf ball and the wire in your pockets, nobody hunting you." }
       - { id: s5-done, name: BOTHDEAD, captures: "Both targets dead, every area discovered, the [[item/helicopter-key]] in your pocket; the elevator doors open since the computer." }
-    goal: "From the [[start/atrium-lobby]]: the mission story (In)Security at once and [[target/marcus-stuyvesant|Stuyvesant]] pushed off, the helicopter key, your lethal poison from the stash, the [[area/server-room]] for the elevators and a body down a shaft, the golf ball, an [[disguise/art-crew]] outfit, the [[area/storage|storage room]] and the chef. Three saves: two poisoned dinners, then the radio and the vacuum, the wire at the golf platform and the golf ball; the [[npc/sheikh-omar-al-ghazali|Sheikh]] asleep, the last areas; out by helicopter, then in the [[disguise/skydiving-suit]] by the [[exit/atrium-elevator]]."
+    goal: "From the [[start/atrium-lobby]]: the mission story (In)Security at once and [[target/marcus-stuyvesant|Stuyvesant]] pushed off, the helicopter key, your lethal poison from the stash, the [[area/server-room]] for the elevators and a body down a shaft, the golf ball, an [[disguise/art-crew]] outfit, the [[area/storage]] behind the kitchen and the chef. Three saves: two poisoned dinners, then the radio and the vacuum, the wire at the golf platform and the golf ball; the [[npc/sheikh-omar-al-ghazali|Sheikh]] asleep, the last areas; out by helicopter, then in the [[disguise/skydiving-suit]] by the [[exit/atrium-elevator]]."
     rules:
       - "No rating. The dinner branches and the wire branch end from the pause menu; the helicopter branch and the main line end at an exit."
-      - "Do the mission story (In)Security first: it starts with [[target/marcus-stuyvesant|Stuyvesant]]'s visit to the [[area/security-room|security room]] right after the start (gamepressure; Gameranx)."
+      - "Do the mission story (In)Security first: it starts with [[target/marcus-stuyvesant|Stuyvesant]]'s visit to the west [[area/security-room]] right after the start (gamepressure; Gameranx)."
       - "[[challenge/versatile-assassin]] (game data): five kinds of kill in this mission; Runs 1 and 3 paid two, the branches here the other three. It pops at the fifth, the wire."
       - "[[challenge/suiting-attire]] (game data): the [[disguise/skydiving-suit]] must be put on by hand and worn at the exit, with no other change of outfit after it."
     loadout:
@@ -738,7 +759,7 @@ runs:
       - id: start
         do: Follow Stuyvesant to the security room
         towards: [discover-dubai]
-        text: "From the [[start/atrium-lobby]] go at once up to the party floor and left to the bar area. When [[target/marcus-stuyvesant|Stuyvesant]] goes up the stairs next to the bar counter, follow him to the [[area/security-room|security room]] of level 2 and listen: his replacement guard has not shown up."
+        text: "From the [[start/atrium-lobby]] go at once up the stairs and west to the [[area/black-gold-bar]] on level 1. When [[target/marcus-stuyvesant|Stuyvesant]] goes up the stairs next to the bar counter, follow him to the west [[area/security-room]] on level 2 and listen: his replacement guard has not shown up."
         sources: [dubai-gp-insecurity, dubai-gameranx-saso]
       - id: alcove
         do: The alcove guard, Event Security
@@ -749,7 +770,7 @@ runs:
         at: item/transfer-papers
         do: The replacement guard and his papers
         warn: [unseen]
-        text: "Down to the bar area, through the staff door left of the bar, right, through the double white doors and down the stairs to level 0. In the locker room beside the kitchen the replacement guard talks to a woman: knock him out from behind and take the [[item/transfer-papers]] from the bench."
+        text: "Down to the [[area/black-gold-bar]], through the staff door left of the counter, right, through the double white doors and down the stairs to level 0. In the room with the lockers south of the [[area/kitchen]] the replacement guard talks to a woman: knock him out from behind and take the [[item/transfer-papers]] from the bench."
         note: "HITMAPS: picking up the papers is suspicious in every outfit, so wait until the woman looks away."
         sources: [dubai-gp-insecurity, dubai-hitmaps]
       - id: test
@@ -757,7 +778,7 @@ runs:
         earns: [mission-story-insecurity]
         quicksave: "Before you introduce yourself."
         warn: [timed]
-        text: "Back to the [[area/security-room|security room]] and introduce yourself. Hand [[target/marcus-stuyvesant|Stuyvesant]] the papers and follow him to the knife-throwing test. Throw at each moving target the moment the white circle shows around it."
+        text: "Back to the west [[area/security-room]] and introduce yourself. Hand [[target/marcus-stuyvesant|Stuyvesant]] the papers and follow him to the knife-throwing test. Throw at each moving target the moment the white circle shows around it."
         sources: [dubai-gp-insecurity, dubai-peacock]
       - id: push
         do: Stuyvesant pushed off, the helicopter key
@@ -773,23 +794,26 @@ runs:
         text: "Down to level 0 and into the public restroom up the [[area/atrium]] stairs. Take your [[gear/lethal-poison]] from the [[pickup/atrium-toilet]] stash."
         sources: [dubai-hitmaps]
       - id: corridor
-        do: Up to level 3, into the utility room
+        do: Up to level 3, into the service room
         quicksave: "Before you step into the corridor."
         warn: [trespassing, unseen]
-        text: "Follow the way of the mission story How The Mighty Fall to level 3 by a side staircase. One guard and a wall camera watch the corridor: when the guard walks off and the camera faces away, slip into the utility room, the second door on the left."
+        text: "Follow the way of the mission story How The Mighty Fall to level 3 by a side staircase. One guard and a wall camera watch the corridor: when the guard walks off and the camera faces away, slip into the service room south of the [[area/server-room]], the second door on the left."
         unverified: "gamepressure says only 'using e.g. the side staircase'; no source names the stairs. If you cannot find them, use the staff door of the [[area/art-gallery]] and the footbridge as in Run 4."
         sources: [dubai-gp-htmf, dubai-gp-disguises]
       - id: worker
+        at: "item/janitorial-key#0"
         do: The floor service worker, his outfit, a key
+        marks: ["object/hiding-spot#0"]
         towards: [chameleon]
         warn: [unseen]
-        text: "Knock out the floor service worker inside from behind, take his [[disguise/maintenance-staff]] outfit and hide him in the closet of that room. Take the key that lies on the table there: it opens the small technical room next to the [[area/server-room]]."
+        text: "Knock out the floor service worker inside from behind, take his [[disguise/maintenance-staff]] outfit and hide him in the closet of that room. Take the [[item/janitorial-key]] from the table there: it opens the small locked room with the golf ball."
         sources: [dubai-gp-htmf, dubai-gp-carl, dubai-gp-disguises]
       - id: keycard
         at: item/server-room-keycard
         do: The server room keycard
+        marks: ["object/hiding-spot#1"]
         warn: [unseen]
-        text: "Through the double doors into the [[area/server-room]] and out by the narrow door on its right. In that corridor go left past the woman on the phone, knock out the man with the [[item/server-room-keycard]], take it and hide him in the closet."
+        text: "Through the double doors into the [[area/server-room]] and out by the narrow door on its east side. In that corridor go left past the woman on the phone, knock out the man with the [[item/server-room-keycard]], take it and hide him in the closet."
         sources: [dubai-gp-htmf, dubai-hitmaps]
       - id: computer
         at: "object/terminal#5"
@@ -800,8 +824,9 @@ runs:
         sources: [dubai-gp-htmf, dubai-powerpyx-all, dubai-powerpyx-saso]
       - id: golfball
         at: item/explosive-golf-ball
-        do: The golf ball from the technical room
-        text: "Open the small technical room next to the [[area/server-room]] with the key from the table and take the [[item/explosive-golf-ball]] from behind the red toolbox. It is small and easy to miss."
+        do: The golf ball from the locked room
+        marks: ["object/locked-door#5"]
+        text: "At the west end of the same corridor, north of the [[area/server-room]], open the small locked room with the [[item/janitorial-key]] and take the [[item/explosive-golf-ball]] from behind the red toolbox. It is small and easy to miss."
         note: "Your [[gear/lockpick]] may open the door as well (this guide's working rule for key doors); gamepressure uses the key."
         sources: [dubai-gp-carl, dubai-hitmaps]
       - id: shaft
@@ -817,22 +842,23 @@ runs:
         towards: [chameleon, discover-dubai]
         marks: ["item/crowbar#5"]
         warn: [unseen]
-        text: "To the [[area/control-room]] at the west end of level 3. Knock out a technician there where nobody sees it, put on his [[disguise/art-crew]] outfit and hide him. Take the [[item/crowbar]] lying nearby."
+        text: "To the [[area/control-room]] in the south-west of level 3. Knock out a technician there where nobody sees it, put on his [[disguise/art-crew]] outfit and hide him. Take the [[item/crowbar]] lying nearby."
         note: "PowerPyx names the [[area/control-room]] as the place of this outfit; HITMAPS has a crowbar there."
         unverified: "No source says how many work there. If none is alone, use a thrown object to draw one away."
         sources: [dubai-powerpyx-all, dubai-hitmaps]
       - id: staff
-        do: West stairs, the storage room, Penthouse Staff
+        do: West stairs, the Storage room, Penthouse Staff
+        marks: ["object/locked-door#2"]
         towards: [chameleon, discover-dubai]
         warn: [noise, unseen]
-        text: "Take the stairs at the west end of the level-3 corridor: force their door with the [[item/crowbar]] while nobody is near. At the top the door on the left leads into the [[area/storage|storage room]] behind the penthouse kitchen. Knock out the staff member there, hide him and put on his [[disguise/penthouse-staff]] outfit."
+        text: "Take the stairs near the west end of the level-3 corridor: force their door (marked) with the [[item/crowbar]] while nobody is near. At the top the door on the left leads into the [[area/storage]] behind the penthouse kitchen. Knock out the staff member there, hide him and put on his [[disguise/penthouse-staff]] outfit."
         note: "The way of the escalation The Asmodeus Waltz (wiki: a penthouse keycard or a crowbar opens that door). A forced door makes noise."
         sources: [dubai-wiki-asmodeus, dubai-hitmaps]
       - id: chef
         at: "item/coin#1"
         do: The chef lured, his outfit
         earns: [hot-one, chameleon]
-        text: "Take the [[item/coin]] from the kitchen counter and throw it into the room behind [[npc/roberto-franculitta]], the chef. When he comes to look, knock him out there, hide him and put on his [[disguise/famous-chef]] outfit."
+        text: "Take the [[item/coin]] from the kitchen counter and throw it into the [[area/storage]] behind [[npc/roberto-franculitta]], the chef. When he comes to look, knock him out there, hide him and put on his [[disguise/famous-chef]] outfit."
         note: "The eleventh outfit for [[challenge/chameleon]]: [[disguise/event-security]], [[disguise/the-assassin]] and [[disguise/ingrams-bodyguard]] in Run 1, [[disguise/penthouse-guard]] in Run 3, [[disguise/event-staff]], [[disguise/kitchen-staff]] and [[disguise/helicopter-pilot]] in Run 4, the other four here (game data counts them across playthroughs)."
         unverified: "If [[challenge/chameleon]] does not pop here, an outfit of an earlier run was missed: put on the missing one where that run took it, before the exit."
         sources: [dubai-powerpyx-all, dubai-gp-carl, dubai-hitmaps, dubai-peacock]
@@ -854,7 +880,7 @@ runs:
         at: "item/emetic-rat-poison#0"
         do: "Load slot 1 (PLATE): rat poison into the meal"
         status: { alive: [{ who: "[[target/carl-ingram|Ingram]], until the toilet", until: toilet }] }
-        text: "Load slot 1. Take the [[item/emetic-rat-poison]] from the pantry by the kitchen. Prepare the meal, put the rat poison into the plate and ring the bell."
+        text: "Load slot 1. Take the [[item/emetic-rat-poison]] from the [[area/storage]] behind the kitchen. Prepare the meal, put the rat poison into the plate and ring the bell."
         note: "PowerPyx: follow the dinner steps with rat poison instead of lethal poison."
         sources: [dubai-powerpyx-all, dubai-gp-poison, dubai-hitmaps]
       - id: toilet
@@ -873,7 +899,7 @@ runs:
         earns: [disturbing-the-peace]
         marks: ["object/vacuum-cleaner#3"]
         warn: [unseen]
-        text: "Load slot 1 and leave the meal alone. While [[target/carl-ingram|Ingram]] talks into his dictaphone in the [[area/study]], switch on the [[object/radio]]. When he uses the dictaphone again in the [[area/master-suite]], switch on the [[object/vacuum-cleaner]] there and move away at once."
+        text: "Load slot 1 and leave the meal alone. While [[target/carl-ingram|Ingram]] talks into his dictaphone in the [[area/study]], switch on the [[object/radio]] just north of it. When he uses the dictaphone again in the [[area/master-suite]], switch on the [[object/vacuum-cleaner]] there and move away at once."
         note: "HITMAPS gives the two rooms and marks both switches suspicious in any outfit; gamepressure warns that the vacuum alerts every guard and servant nearby."
         sources: [dubai-hitmaps, dubai-gp-carl, dubai-powerpyx-all]
       - id: golf-save

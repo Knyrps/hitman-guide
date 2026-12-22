@@ -1,6 +1,6 @@
 # Haven Island, mission The Last Resort. Places, objects and map items come from HITMAPS; this file adds people, outfits worn by
-# people and the rewards, puts HITMAPS area names that were split over two lines back on one, and renames two exits whose
-# HITMAPS names are plain words ("Speedboat", "Water Scooter").
+# people and the rewards, puts HITMAPS area names that were split over two lines back on one, and adds a word to two exits whose
+# HITMAPS names are plain words ("Speedboat", "Water Scooter") or like another one ("Speedboat Exit" at the resort pier).
 # Sources: Hitman wiki mission, challenge and character pages, HITMAPS notes, ludo.guide parts 670 to 693, gameranx, steamah.
 - { id: area/ljudmilas-bathroom, name: "Ljudmila's Bathroom" }
 - { id: area/ljudmilas-bedroom, name: "Ljudmila's Bedroom" }
@@ -12,10 +12,10 @@
 - { id: area/water-activity-center, name: Water Activity Center }
 - { id: area/welcome-center, name: Welcome Center }
 - { id: area/radio-tower, summary: "The tall mast at the Security Outpost. A ladder leads up behind the gate; the top sees most of the island (steamah)." }
-- { id: area/server-farm, summary: "The underground Haven facility below the villa. Main floor (level -3) with four server racks, the security station with a wire plug, a water cooler and a recorder, the locker room with the Gas Suit; level -2 holds the Control Room with the ventilation and a catwalk with three loudspeakers." }
+- { id: area/server-farm, summary: "The underground Haven facility below the villa. Level -3 is the server floor with four server racks, the station with wire plug, water cooler and recorder in the middle of its north side, and the Security Break Room on its south side; level -2 holds the Control Room with the ventilation, the Underground Storage Room and a catwalk with three loudspeakers." }
 - { id: area/control-room, summary: "Above the server floor. Three Tech Crew work here; the ventilation controls are on its east side (gameranx, ludo.guide part 688)." }
-- { id: exit/speedboat, name: Villa Pier Speedboat, aliases: [Steven's speedboat], summary: "Steven's speedboat at the villa pier. Needs the Speedboat Key (two on HITMAPS, one in the Home Theater). Gives Maritime Exfiltration." }
-- { id: exit/water-scooter, name: Water Scooter Exit, summary: "Steven's water scooter off the Private Island. Needs the Water Scooter Key from under the island bar. Gives Recreational Exfiltration. Gone if Steven died on it." }
+- { id: exit/speedboat, name: Speedboat (villa pier), aliases: [Steven's speedboat], summary: "Steven's speedboat at the villa pier. Needs the Speedboat Key (two on HITMAPS, one in the Home Theater). Gives Maritime Exfiltration." }
+- { id: exit/water-scooter, name: Water Scooter (exit), summary: "Steven's water scooter off the Private Island. Needs the Water Scooter Key from under the island bar. Gives Recreational Exfiltration. Gone if Steven died on it." }
 - { id: exit/plane-exit, summary: "The seaplane on the Private Villa Beach. Gives Arial Exfiltration." }
 
 - { id: target/tyson-williams, type: target, name: Tyson Williams, wiki: Tyson Williams, aliases: [Tyson],
@@ -47,11 +47,11 @@
 - { id: disguise/the-tropical-islander, type: disguise, name: The Tropical Islander, wiki: The Tropical Islander, aliases: [Tropical Islander],
     summary: "The default suit on this map; it counts as your suit for every suit-only rating. Hot Fizzsh unlocks it for every map." }
 - { id: disguise/swimwear, summary: "In the Shark Hut. Civilian outfit with the same access as the suit and no enforcers (ludo.guide part 670)." }
-- { id: disguise/gas-suit, summary: "In the locker room of the Server Farm. Protects you from gas in the ventilation (forum)." }
+- { id: disguise/gas-suit, summary: "In the room with the lockers south of the Security Break Room, on the server floor. Protects you from gas in the ventilation (forum)." }
 - { id: disguise/bodyguard, summary: "In a locker in the Secret Office; Tyson gives it to you when he promotes you." }
 - { id: disguise/boat-captain, type: disguise, name: Boat Captain, wiki: Boat Captain (outfit), summary: "Captain Rutherford's outfit. Civilian, no enforcers." }
 - { id: disguise/butler, type: disguise, name: Butler, wiki: Butler (outfit), summary: "The villa butler's outfit." }
-- { id: disguise/chef, type: disguise, name: Chef, wiki: Chef (outfit), summary: "Restaurant kitchen. Two chefs are lured one at a time by the Ice Machine in the Kitchen Pantry (ludo.guide part 682)." }
+- { id: disguise/chef, type: disguise, name: Chef, wiki: Chef (outfit), summary: "Restaurant kitchen. Two chefs are lured one at a time by the ice machine in the small pantry at the north-west corner of the Kitchen (ludo.guide part 682)." }
 - { id: disguise/doctor, type: disguise, name: Doctor, wiki: Doctor (outfit), summary: "Dr. Singh's outfit. Gives Doctor Rieper." }
 - { id: disguise/life-guard, type: disguise, name: Life Guard, wiki: Life Guard (outfit), summary: "Pool and beach guards. One comes into the Laundry Room when the clock radio is switched on (ludo.guide part 690)." }
 - { id: disguise/masseur, type: disguise, name: Masseur, wiki: Masseur (outfit), summary: "Spa staff. Gives I Got Your Back; lets you give Ljudmila her massage." }
@@ -64,7 +64,7 @@
 - { id: disguise/villa-staff, type: disguise, name: Villa Staff, wiki: Villa Staff (outfit), summary: "Villa servants. May serve food and poison drinks in the villa." }
 - { id: disguise/waiter, type: disguise, name: Waiter, wiki: Waiter (outfit), summary: "Restaurant and bar waiters. Serve the tiki drinks. The Restaurant's Kitchen start begins in it, but that does not count for Chameleon." }
 
-- { id: object/water-cooler, summary: "Six on the map. The one at the security station of the Server Farm stands by the wire plug: shot, its puddle meets the exposed wire (gameranx, steamah)." }
+- { id: object/water-cooler, summary: "Six on the map. The one at the station with the recorder on the server floor stands by the wire plug: shot, its puddle meets the exposed wire (gameranx, steamah)." }
 - { id: object/wire-plug, summary: "Two: in the Turtle Hut and at the security station of the Server Farm. A screwdriver exposes the wire." }
 - { id: object/server-rack, summary: "Four racks on the Server Farm floor. Pulled out, all four bring the three targets and their bodyguards down to reset the system (wiki, gameranx)." }
 - { id: object/ventilation, summary: "In the Control Room. Poison in it gasses everyone on the Server Farm floor, the Security Break Room and the walkways around (HITMAPS). Switching it is legal only in the Gas Suit." }
@@ -78,12 +78,25 @@
 - { id: object/medicine, summary: "By Tyson's bed. Steamah: he takes it once, about 16 minutes in, if the real doctor is alive; ludo.guide: after the check-up." }
 - { id: intel/island-pamphlet, name: Haven Pamphlet, aliases: [Island Pamphlet], summary: "Eleven on the map, all needed in one playthrough for Well Informed." }
 - { id: item/water-scooter-key, summary: "Under the bar on the Private Island (HITMAPS, ludo.guide part 690). The snorkel instructor carries a second one. Picking one up completes The Key Maker; given back to Steven it completes The Water Horse." }
-- { id: object/water-scooter, summary: "Many on the map. Steven's is the one at the north-east end of the Private Island (HITMAPS: used by Steven Bradley; a remote explosive on it completes MS Annihilation). The Water Scooter Exit is that same scooter." }
+- { id: object/water-scooter, summary: "Many on the map. Steven's is the one at the north-east end of the Private Island (HITMAPS: used by Steven Bradley; a remote explosive on it completes MS Annihilation). The exit is that same scooter." }
 - { id: intel/the-key-bearer, summary: "A man and a woman sitting in the water on the east side of the Natural Beach talk about Steven's lost scooter keys; hearing them starts the mission story The Water Horse (ludo.guide parts 685, 690)." }
 - { id: object/prepare-dish, summary: "At the back of the restaurant Kitchen. As a chef, prepare Ljudmila's dish here; poison added to it completes Vetrova's Special (wiki)." }
 - { id: object/treasure-chest, summary: "Under the deck of the Private Island, by the tree next to the crates under the bar. Dug up with a shovel once you hold all three map parts (wiki), it completes Pirates' Gold and holds Jarl's Pirate Saber and doubloons." }
 - { id: exit/dinghy-exit, summary: "The inflatable boat under the balcony overhang of the restaurant, on the south-west shore. Gives Inflatable Exfiltration." }
 
+
+- { id: pickup/underground-storage-room, summary: "Agency pickup in the room at the west end of level -2 of the Server Farm, with a crowbar and a pamphlet (HITMAPS). Mastery 19." }
+- { id: pickup/villa-beach-storage-area, summary: "Agency pickup beside the pool terrace, at the north-west end of the Private Villa Beach (HITMAPS). Mastery 17." }
+
+# Exact spots from HITMAPS pins the importer skips. The names are HITMAPS' group names, not labels of the game's map.
+- { id: object/locked-door, type: object, name: Locked Door, locations: [{ floor: 0, x: 227.3, y: -169 }, { floor: -1, x: 214.59, y: -158.96 }, { floor: 0, x: 179.06, y: -169.46 }],
+    summary: "Doors the steps point at (HITMAPS): the one by the ladder of the east escape hatch, the keycard door below the stairs on the east side of the villa, the west door in the villa's outer wall." }
+- { id: object/ladder, type: object, name: Ladder, locations: [{ floor: 1, x: 208.5, y: -205.81 }, { floor: 0, x: 225.4, y: -168.68 }],
+    summary: "Ladders (HITMAPS): up the Radio Tower (levels 1 to 3), and down the east escape hatch (levels 0 to -2)." }
+- { id: object/stairs, type: object, name: Stairs, locations: [{ floor: 0, x: 215.25, y: -153.75 }],
+    summary: "On the east side of the villa at beach level, down to the keycard door of the Server Farm (HITMAPS). ludo.guide calls this way the Emergency Exit; it is not named on the map." }
+- { id: object/hiding-spot, type: object, name: Hiding Spot, locations: [{ floor: 2, x: 190.72, y: -163.34 }, { floor: 0, x: 251.75, y: -230.88 }, { floor: 1, x: 190.19, y: -225.73 }, { floor: 1, x: 203.06, y: -244.39 }],
+    summary: "Closets and containers the steps use (HITMAPS): in the Master Bathroom, the Laundry Room, the Kitchen's pantry and the back of the Cocktail Bar." }
 
 - { id: unlock/remote-emetic-gas-device, type: unlock, name: Remote Emetic Gas Device (mastery), wiki: Remote Emetic Gas Device, summary: "Mastery 5. Makes everyone nearby sick." }
 - { id: unlock/sieker-1, type: unlock, name: Sieker 1, wiki: Sieker 1, summary: "Mastery 10. Emetic dart pistol." }

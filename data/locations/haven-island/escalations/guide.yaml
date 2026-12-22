@@ -47,7 +47,7 @@ runs:
       - { level: 3, from: l3-wait }
     goal: "Level 1: from the [[start/private-villa-pier]] across the [[area/villa]] grounds and the shallow water to the [[area/private-island]], dig up the treasure at once and leave on the water scooter. Level 2: the island cleared with the saber, [[target/steven-bradley|Steven]] first. Level 3: the same once [[target/earl-white|Earl White]] is out on the water, then both cannons."
     rules:
-      - "Level 1: retrieve the three map pieces (from the sea, from the [[npc/boat-captain|captain]], from the guard room) and dig up the pirate booty (game data). Digging it up also completes the three pieces (game data; the wiki: 'you can dig it up straight away')."
+      - "Level 1: retrieve the three map pieces (from the sea, from the [[npc/boat-captain|captain]], from the [[area/sec-break-room]]) and dig up the pirate booty (game data). Digging it up also completes the three pieces (game data; the wiki: 'you can dig it up straight away')."
       - "Level 2: kill eight targets with the saber: [[target/steven-bradley]], [[target/rami-carter]], [[target/clark-foster]], [[target/larry-cox]], [[target/nick-swanson]], [[target/william-patterson]], [[target/howard-garcia]] and [[target/xiang-guozhi]]. Any of them dying another way fails the level, and so does the saber ending out of reach (game data). Complications: No Disguise Changes, Restricted Loadout."
       - "Level 3 adds: eliminate [[target/earl-white]] and [[target/ashley-montague]] with the cannons (game data: the cannon set piece, or any explosion)."
       - "A shot fired on the island draws the guards of the [[area/spa]] and the [[area/gym]] too (ludo.guide part 693): if a guard fires, restart the level."
@@ -68,11 +68,12 @@ runs:
         note: "The [[disguise/villa-staff]] outfit belongs in the grounds of the [[area/villa]] (wiki)."
         sources: [haven-wiki-hornswoggle, haven-escalations-peacock-arctic]
       - id: l1-dig
+        at: "object/treasure-chest"
         do: "Level 1: the shovel under the bar, dig"
         warn: [trespassing]
         text: "Cross the shallow water behind the seaplane to the [[area/private-island]]. Under the bar a shovel leans against a palm tree: pick it up and dig where the prompt appears. If the treasure objective is still open after the dig, pick up the saber from the chest."
         note: "Wiki: the shovel and the chest are under the bar in the middle of the island; you are a trespasser on the island in this outfit, so watch the [[disguise/villa-guard|villa guards]] and the staff. Game data: the dig completes the three map pieces as well; the treasure objective opens once those three are done and completes on the dig or on picking up the saber that lies in the chest."
-        unverified: "That the dig works before any map piece is held rests on the game data and one wiki sentence; no route plays it that way. If no dig prompt appears, take the sea piece from the bottle at the ruined pier of the [[area/private-villa-beach]] (shoot it), then the guard room and captain pieces as the wiki describes."
+        unverified: "That the dig works before any map piece is held rests on the game data and one wiki sentence; no route plays it that way. If no dig prompt appears, take the sea piece from the bottle at the ruined pier at the south end of the [[area/private-villa-beach]] (shoot it), then the pieces from the [[area/sec-break-room]] and from the [[npc/boat-captain|captain]] at the [[area/cocktail-bar]] as the wiki describes."
         sources: [haven-wiki-hornswoggle, haven-escalations-peacock-arctic, haven-ludo-692]
       - id: l1-exit
         at: exit/water-scooter
@@ -94,8 +95,9 @@ runs:
         sources: [haven-ludo-693, haven-wiki-hornswoggle, haven-escalations-peacock-arctic]
       - id: l2-rest
         do: "Level 2: the other five guards, the two staff knocked out"
+        marks: ["object/camera#15"]
         warn: [unseen, noise]
-        text: "West through the foliage: rush the pair of guards and kill both with the saber before either fires; hide them. When the guard by the camera pole walks to the crates, lure him into the bushes with the thrown kettlebell and saber him. Knock out the waitress under the bar. South-east shore: stun the guard by the weapons box with the thrown kettlebell, saber the other, then the stunned one."
+        text: "West through the foliage: rush the pair of guards and kill both with the saber before either fires; hide them. When the guard by the camera pole (marked) walks to the crates, lure him into the bushes with the thrown kettlebell and saber him. Knock out the waitress under the bar. South-east shore: stun the guard by the weapons box with the thrown kettlebell, saber the other, then the stunned one."
         note: "ludo.guide part 693 knocks the waitress out with the kettlebell and shoots the camera with its pistol to move that guard; the wiki waits for him to walk away from the cameras instead, or throws something at the camera."
         unverified: "If a guard fires, the shot draws guards from the [[area/spa]] and the [[area/gym]] (ludo.guide part 693): restart the level."
         sources: [haven-ludo-693, haven-wiki-hornswoggle]
