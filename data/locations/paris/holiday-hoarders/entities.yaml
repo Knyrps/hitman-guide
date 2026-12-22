@@ -3,9 +3,9 @@
 # targets, Santa, outfits, his own gear and the unlocks. Sources: Hitman wiki (Holiday Hoarders and its challenge pages),
 # HITMAPS notes, ludo.guide parts 84 and 85, Hitman Forum, the game's challenge definitions as kept by the Peacock project.
 - { id: target/harry-bagnato, type: target, name: 'Harry "Smokey" Bagnato', wiki: Harry Bagnato, aliases: [Harry Bagnato, Bagnato, Harry],
-    summary: "Target. Starts on the middle floor near the AV Center and steals, in this order: Fireworks Remote Detonator, Circumcision Knife, Saber, Branson MD-2 Microphone, Cowboy Bust, Bust. Carries a crowbar." }
+    summary: "Target. Starts on the middle floor near the gallery above the Catwalk and steals, in this order: Fireworks Remote Detonator, Circumcision Knife, Saber, Branson MD-2 Microphone, Cowboy Bust, Bust. Carries a crowbar." }
 - { id: target/marv-gonif, type: target, name: 'Marv "Slick" Gonif', wiki: Marv Gonif, aliases: [Marv Gonif, Gonif, Marv],
-    summary: "Target. Starts in the cellar and steals, in this order: Coconut, Apricot, Cannonball, Toy Tank, Battle Axe, Shuriken. Plays the diorama on his way. Carries a crowbar." }
+    summary: "Target. Starts in the cellar (level 0) near the Wine Tasting Room and steals, in this order: Coconut, Apricot, Cannonball, Toy Tank, Battle Axe, Shuriken. Plays the diorama on his way. Carries a crowbar." }
 - { id: npc/santa, type: npc, name: Santa Claus, wiki: Santa Claus,
     summary: "Appears and vanishes around the palace in a fixed order of eleven stops, moving on when you come close or are spotted. One stop is the Locker Room in the cellar. Subdued from behind, he leaves his outfit." }
 
@@ -15,8 +15,8 @@
     summary: "Appears in the sixth present you fill. Putting it on completes Keeping the Magic Alive." }
 - { id: disguise/tech-crew, type: disguise, name: Tech Crew, wiki: Tech Crew (outfit), pin: start/undercover-in-av-center, summary: "The outfit of the Undercover in AV Center start." }
 - { id: disguise/auction-staff, type: disguise, name: Auction Staff, wiki: Auction Staff (outfit), summary: "Blue vest. Serves the upper floors; one stands alone in the Library." }
-- { id: disguise/cicada-bodyguard, type: disguise, name: CICADA Bodyguard, wiki: CICADA Bodyguard (outfit), summary: "Black suit; goes almost everywhere, the loft included. The written route takes it from Novikov's bodyguard after poisoning his sushi." }
-- { id: area/av-center, type: area, name: AV Center, pin: start/undercover-in-av-center, summary: "The gallery above the catwalk, one floor up. The Fireworks Remote Detonator lies here." }
+- { id: disguise/cicada-bodyguard, type: disguise, name: CICADA Bodyguard, wiki: CICADA Bodyguard (outfit), summary: "Black suit; goes almost everywhere, the attic included. The written route takes it from Novikov's bodyguard after poisoning his sushi." }
+- { id: area/av-center, type: area, name: gallery above the Catwalk, aliases: [AV Center], pin: start/undercover-in-av-center, summary: "Not named on the map: the gallery on level 2 round the open space above the Catwalk. The start Undercover in AV Center (mastery level 7) stands here, on its west side. The Fireworks Remote Detonator lies here." }
 
 - { id: object/empty-present, summary: "Large open presents under Christmas trees, visible in Instinct. Fifteen possible places, six active per start: two on the ground floor, two on the middle floor, two on the top floor, none in the cellar. Each takes one of the twelve wanted items; the sixth one turns into the Little Helper 47 outfit." }
 - { id: exit/dining-room-chimney, summary: "A fireplace on the middle floor. Needs the Santa 47 outfit. One of the two exits that count for The Gift That Keeps on Giving." }
@@ -25,7 +25,7 @@
 - { id: poi/meeting-spot, summary: "In the cellar. Where the two meet after finishing their rounds." }
 - { id: item/propane-flask, summary: "Large item. Shot, it explodes, and the game files the blast as an accident." }
 - { id: item/explosive-xmas-gift, summary: "A remote explosive wrapped as a present, found inside two presents. Carrying it is not suspicious." }
-- { id: item/brick, summary: "One inside a present in the cellar, one outside at the barge; the written route finds three near the security room." }
+- { id: item/brick, summary: "One inside a present in the cellar, one outside at the barge; the written route finds three in the room south of the Locker Room." }
 
 - { id: item/lethal-poison-pill-jar, summary: "Inside a present on the middle floor near the Living Quarters (HITMAPS). A lethal dose for a drink." }
 - { id: unlock/lethal-poison-vial, type: unlock, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "Paris mastery level 15: one lethal dose for food or drink." }
@@ -67,3 +67,11 @@
 - { id: area/voltaire-suite, name: "Voltaire Suite" }
 - { id: area/wine-cellars, name: "Wine Cellars" }
 - { id: area/wine-tasting-room, name: "Wine Tasting Room" }
+
+# Places the map does not name but the steps need, at the positions of HITMAPS' stair, pipe, ladder and security check pins.
+- { id: poi/staff-stairs, type: poi, name: staff stairs beside the Basement Kitchen, locations: [{ floor: 0, x: 125.7, y: -96.4 }, { floor: 1, x: 126.2, y: -95.8 }, { floor: 2, x: 126.7, y: -96.5 }],
+    summary: "Not named on the map. From the cellar (level 0), between the Basement Kitchen and the Wine Cellars, past the ground floor between The Grand Hall and the Catwalk, up to level 2 beside the gallery above the Catwalk." }
+- { id: poi/ladder-level-2-3, type: poi, name: ladder on the balcony of the Museum Director's Office, locations: [{ floor: 2, x: 159.2, y: -102.2 }, { floor: 3, x: 159.3, y: -102.1 }],
+    summary: "Not named on the map; HITMAPS calls it Ladder: Level 2-3. Ends in the attic, in the room of the Attic start." }
+- { id: poi/pipe-level-1-3, type: poi, name: drain pipe outside The Grand Hall, locations: [{ floor: 1, x: 119.7, y: -89.3 }, { floor: 1, x: 118.7, y: -99 }, { floor: 3, x: 119.7, y: -89.3 }, { floor: 3, x: 118.7, y: -99 }],
+    summary: "Not named on the map; HITMAPS marks two of them here, both called Pipe: Level 1-3, at either end of the outside wall of The Grand Hall. They lead from the ground floor up to the balcony side of the Auction Room." }

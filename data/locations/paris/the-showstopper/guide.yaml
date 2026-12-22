@@ -22,14 +22,14 @@
 # - Like Mist: a blown cover in any outfit but the Vampire Magician, then that outfit on (game data; nothing about a first wearing).
 # - Chameleon (ten outfits) and Discover Paris (39 areas) keep their count across playthroughs in the game data.
 intro: >-
-  This mission has sixty-six challenges, 171,000 XP, and six runs take a new player from mastery 1 to 20 on the way. Run 1 is the classic rating in your suit: one push off the auction balcony kills both targets and pays [[challenge/silent-assassin-suit-only]], [[challenge/silent-assassin]] and [[challenge/suit-only]]. Run 2 is [[challenge/sniper-assassin]] from the [[start/pile-driver-barge]] with the rifle that mastery level 5 gives you, and [[challenge/the-classics]] pops there. Run 3 removes [[npc/sebastian-sato]], drops the [[area/light-rig]] and pays [[challenge/like-mist]], which unlocks the [[unlock/vampire-magician-suit]]. Run 4 is the big one: [[npc/kurt-donovan]]'s outfit and phone open eighteen kills and stories from one save. Run 5 takes [[npc/helmut-kruger]]'s place at her meeting, then plays the blogger and the cocktail in your suit; Run 6, the final sweep, starts at the auction. Levels after the runs: 6, 8, 10, 19, 20, 20. Left out: nothing of this mission. The Elusive Targets, Freelancer and contracts are not planned; Holiday Hoarders and the four escalations have their own pages.
+  This mission has sixty-six challenges, 171,000 XP, and six runs take a new player from mastery 1 to 20 on the way. Run 1 is the classic rating in your suit: one push off the balcony of the [[area/auction-room]] kills both targets and pays [[challenge/silent-assassin-suit-only]], [[challenge/silent-assassin]] and [[challenge/suit-only]]. Run 2 is [[challenge/sniper-assassin]] from the [[start/pile-driver-barge]] with the rifle that mastery level 5 gives you, and [[challenge/the-classics]] pops there. Run 3 removes [[npc/sebastian-sato]], drops the [[area/light-rig]] and pays [[challenge/like-mist]], which unlocks the [[unlock/vampire-magician-suit]]. Run 4 is the big one: [[npc/kurt-donovan]]'s outfit and phone open eighteen kills and stories from one save. Run 5 takes [[npc/helmut-kruger]]'s place at her meeting, then plays the blogger and the cocktail in your suit; Run 6, the final sweep, starts at the auction. Levels after the runs: 6, 8, 10, 19, 20, 20. Left out: nothing of this mission. The Elusive Targets, Freelancer and contracts are not planned; Holiday Hoarders and the four escalations have their own pages.
 rules:
   - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The three ratings, [[challenge/the-classics]] and [[challenge/baron-larins-boat]] need the mission end, and an exit opens only when both targets are dead."
   - "Check the premise once: after the first pop in a branch of Run 3, load and look at the challenge in the pause menu. If it is gone, do not trust the branches."
-  - "Cameras: three on Professional, all in the [[area/av-center]]. The recorder ([[object/destroy-evidence]]) stands in the security room in the cellar and can be shot from the hallway outside."
+  - "Cameras: three on Professional, all in the [[area/av-center]] on the middle floor. The recorder ([[object/destroy-evidence]]) stands in the cellar, in the room south of the [[area/locker-room]], and can be shot from the hallway outside."
   - "No wrench and no crowbar is in a new player's inventory: every step names the one on the map."
   - "[[challenge/chameleon]] (ten outfits) and [[challenge/discover-paris]] (39 areas) keep their count across playthroughs. An outfit you start in only counts once you put it on again."
-  - "Floors: the cellar below the ground floor (where the [[area/basement-kitchen]] and the [[exit/basement]] exit are), then ground floor, middle floor, top floor, and the loft above (where the [[start/attic]] start is)."
+  - "Levels, as the map counts them: 0 is the cellar (with the [[area/basement-kitchen]] and the [[exit/basement]] exit), 1 the ground floor, 2 the middle floor, 3 the top floor with the auction rooms in the west and the [[start/attic|attic]] in the east. North is the top of the map. A place the map does not name is described from the nearest named one."
 blocks: true
 runs:
   - id: run-1
@@ -47,7 +47,7 @@ runs:
       alive:
         - { who: "Everyone but the two targets" }
         - { who: "[[target/dalia-margolis|Margolis]] and [[target/viktor-novikov|Novikov]], until the push", until: push }
-    goal: "One push kills both: the fireworks bring [[target/dalia-margolis|Margolis]] to the railing of the auction balcony and [[target/viktor-novikov|Novikov]] to the garden below her. It is an accident, so nobody has to be hidden, and it pays [[challenge/terminal-velocity]] on top of the three ratings."
+    goal: "One push kills both: the fireworks bring [[target/dalia-margolis|Margolis]] to the railing of the balcony of the [[area/auction-room]] and [[target/viktor-novikov|Novikov]] to the garden below her. It is an accident, so nobody has to be hidden, and it pays [[challenge/terminal-velocity]] on top of the three ratings."
     rules:
       - "Never change clothes. Kill nobody but the two targets; knocking people out unseen is allowed, and every sleeper goes into a container or closet."
       - "Camera evidence check: the route enters the [[area/av-center]], where all three cameras are. The recorder lies on the way there, so it is shot first; stay out of the cameras' view all the same."
@@ -62,30 +62,30 @@ runs:
         - "Mastery 1 offers only this start. The written route names it as the best one for the suit anyway."
         - "Nothing in the gear slots is needed; the lockpick is the spare for a door a guard has locked behind him."
     legs:
-      - { id: start, at: start/main-entrance, do: Start at the front door in your suit, text: "Walk in through the front door like a guest.", sources: [paris-ludo-73] }
+      - { id: start, at: start/main-entrance, do: Start at the Main Entrance in your suit, text: "Walk over the [[area/red-carpet]] into the [[area/entrance-hall]] like a guest.", sources: [paris-ludo-73] }
       - { id: invitation, at: "item/iago-invitation#0", do: Pick up the IAGO invitation, earns: [an-invitation-upstairs],
           text: "It lies in a restroom by the [[area/gift-shop]], off the [[area/entrance-hall]]. No one has to be touched for it.",
           note: "HITMAPS: a guest, Liza McKenzie, picks it up after her talk with St. Clair. If it is gone, she has it: the written route follows her into the restroom and takes it from her after subduing her.",
           sources: [paris-hitmaps, paris-ludo-79, paris-ludo-73, paris-peacock] }
       - { id: recorder, quicksave: true, at: object/destroy-evidence, do: Down to the cellar and shoot the recorder, towards: [discover-paris], warn: [trespassing, unseen],
-          text: "Take the stairs down from the [[area/entrance-hall]] and cut through the [[area/locker-room]]. Shoot the recorder on the desk of the security room through the door from the hallway, while one guard is at the hallway entrance and the other at the server wall. Then drop the pistol.",
+          text: "Take the stairs down by the [[pickup/basement-stairwell]] in the [[area/entrance-hall]] and cut through the [[area/locker-room]]. The recorder stands on the desk of the room south of it: shoot it through the door from the hallway, while one guard is at the hallway entrance and the other at the server wall. Then drop the pistol.",
           note: "The whole cellar is staff ground for a man in a suit. Crouch, use the lockers and carts.",
           sources: [paris-ludo-66, paris-ludo-74] }
-      - { id: cooks, quicksave: true, at: area/wine-cellars, marks: [area/wine-cellars, area/basement-kitchen], do: Clear the three cooks out of your way, warn: [trespassing, unseen],
-          text: "Throw a fire extinguisher into the south room of the [[area/wine-cellars]], subdue the cook who comes and put him in the container there. Throw a lead pipe at the wine crates near the [[area/basement-kitchen]] for the second cook. Subdue the last one in the [[area/basement-kitchen]] and hide him in the container of the west store room.",
-          note: "Both throwables lie in the north hallway.",
-          unverified: "One written route (ludo.guide part 74), machine-condensed and cut off before this step. Unknown: where each cook stands on Professional when you arrive. Load the quick save before each cook if one turns. Fallback: reach the [[area/av-center]] from above, by the guest entrance and the guest stairs; nobody has published that way for the suit.",
+      - { id: cooks, quicksave: true, at: "item/fire-extinguisher#3", marks: ["item/fire-extinguisher#3", "item/lead-pipe#0", area/basement-kitchen], do: Clear the three cooks out of your way, warn: [trespassing, unseen],
+          text: "Throw a fire extinguisher into the room south of the [[area/wine-cellars]], subdue the cook who comes and put him in the container there. Throw a lead pipe at the wine crates near the [[area/basement-kitchen]] for the second cook. Subdue the last one in the [[area/basement-kitchen]] and hide him in the container of the store room north of it.",
+          note: "HITMAPS: the extinguisher hangs in the hallway north of the [[area/wine-cellars]]; the pipe lies in the store room of the [[pickup/pantry]] stash, just inside its north door.",
+          unverified: "One written route (ludo.guide part 74), machine-condensed and cut off before this step. Unknown: where each cook stands on Professional when you arrive. Load the quick save before each cook if one turns. Fallback: reach the [[area/av-center]] from above, by the [[poi/guest-entrance]] and the stairs behind it; nobody has published that way for the suit.",
           sources: [paris-ludo-74] }
       - { id: technician, quicksave: true, at: object/rack-case, do: Up the staff stairs and take the technician, warn: [trespassing, unseen],
-          text: "The stairs beside the [[area/basement-kitchen]] end at the [[area/av-center]]. Switch the [[object/rack-case]] off while the two guards walk away and go back to the black crates by the entrance. When [[npc/tech-crew-member|the technician]] turns to leave, subdue him and drag him into the container behind you.",
+          text: "The [[poi/staff-stairs]] end at the [[area/av-center]]. Switch the [[object/rack-case]] off while the two guards walk away and go back to the black crates by the entrance. When [[npc/tech-crew-member|the technician]] turns to leave, subdue him and drag him into the container behind you.",
           sources: [paris-ludo-74, paris-hitmaps] }
       - { id: remote, at: item/fireworks-remote-detonator, do: Take the Fireworks Remote Detonator, earns: [mission-story-playing-with-fire], warn: [trespassing, unseen],
           text: "It lies on the table in the [[area/av-center]]. Go back down the same stairs and through the cellar the way you came.",
           sources: [paris-ludo-74, paris-hitmaps, paris-peacock] }
-      - { id: guests, at: area/three-lions-fountain, do: Show the invitation at the guest entrance, earns: [im-invited],
-          text: "Back up to the [[area/entrance-hall]], out on the north side and in again at the guest entrance by the [[area/three-lions-fountain]]. Show the invitation to the CICADA men there.",
+      - { id: guests, at: poi/guest-entrance, do: Show the invitation at the guest entrance, earns: [im-invited],
+          text: "Back up to the [[area/entrance-hall]], out on the north side and in again at the [[poi/guest-entrance]]. Show the invitation to the CICADA men there.",
           sources: [paris-ludo-74, paris-peacock] }
-      - { id: upstairs, quicksave: "Before the frisk.", at: area/auction-room, do: Through the frisk to the auction balcony, towards: [discover-paris], warn: [frisk],
+      - { id: upstairs, quicksave: "Before the frisk.", at: area/auction-room, do: Through the frisk to the balcony of the auction, towards: [discover-paris], warn: [frisk],
           text: "Let yourself be frisked on the next floor and climb to the [[area/auction-room]]. Walk out onto its balcony and to the south end.",
           note: "If [[target/dalia-margolis|Margolis]] gives her speech while you are in the room, [[challenge/iago-at-work]] pops as a gift; Run 6 collects it for certain.",
           unverified: "Whether the [[item/fireworks-remote-detonator]] and the [[gear/lockpick]] pass the frisk is not documented. Before the frisk, check your inventory: illegal items are marked. If one is, load the quick save, drop the lockpick, and throw the remote up the stairs past the guards before you are frisked, then pick it up behind them; the wiki passes an axe over this frisk that way in an escalation.",
@@ -98,8 +98,8 @@ runs:
           note: "The game data wants [[target/viktor-novikov|Novikov]] killed by her fall, so wait for her line. A fall is an accident, which pays [[challenge/someone-could-hurt-themselves]], the first of the five for [[challenge/versatile-assassin]].",
           unverified: "No source makes this push in the suit: the wiki's route wears [[disguise/auction-staff]], and its [[challenge/bad-habits]] route names a bodyguard who loiters in this corner of the balcony. A push that someone sees is a murder and costs the rating. If he faces the railing, throw something to turn him first. If the push is seen, or she falls and [[target/viktor-novikov|Novikov]] lives, load the quick save.",
           sources: [paris-ludo-74, paris-wiki-terminal-velocity, paris-wiki-bad-habits, paris-hitmaps, paris-peacock] }
-      - { id: exit, at: exit/main-gates, do: Walk out by the main gates, earns: [silent-assassin-suit-only, silent-assassin, suit-only], towards: [the-classics, saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17],
-          text: "Down the guest stairs and out over the [[area/red-carpet]]. The three ratings pop at the mission end.",
+      - { id: exit, at: exit/main-gates, do: Leave by the Main Gates, earns: [silent-assassin-suit-only, silent-assassin, suit-only], towards: [the-classics, saso-x5, saso-x12, saso-x17, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17],
+          text: "Down the stairs you came up and out through the [[area/entrance-hall]] over the [[area/red-carpet]]. The three ratings pop at the mission end.",
           sources: [paris-ludo-74, paris-peacock] }
 
   - id: run-2
@@ -133,31 +133,31 @@ runs:
         - "Mastery after Run 1 is 6: the [[start/undercover-in-kitchen]] start (2), the [[pickup/shed]] pickup (3) and the [[unlock/jaeger-7]] (5) are yours. It is the only rifle a new player owns."
         - "The lockpick opens the gate to the [[area/barge]]. The pistol is for the recorder."
     legs:
-      - { id: start, at: start/undercover-in-kitchen, do: Start in the cellar kitchen, text: "You are [[disguise/palace-staff]] in the [[area/basement-kitchen]]: the cellar is your ground.", sources: [paris-hitmaps, paris-peacock-mastery] }
+      - { id: start, at: start/undercover-in-kitchen, do: Start in the Basement Kitchen, text: "You are [[disguise/palace-staff]] in the [[area/basement-kitchen]]: the cellar is your ground.", sources: [paris-hitmaps, paris-peacock-mastery] }
       - { id: recorder, quicksave: true, at: object/destroy-evidence, do: Shoot the recorder, warn: [unseen],
-          text: "Walk to the hallway outside the security room. When neither guard looks, shoot the recorder through the door.",
+          text: "Walk to the hallway outside the room south of the [[area/locker-room]]. When neither guard looks, shoot the recorder through the door.",
           note: "Destroying it is suspicious in any outfit (HITMAPS), so nobody may see the shot.",
           sources: [paris-ludo-66, paris-ludo-74, paris-hitmaps] }
       - { id: technician, quicksave: true, at: object/rack-case, do: Take the technician's outfit, towards: [chameleon], warn: [trespassing, unseen],
-          text: "Up the stairs beside the [[area/basement-kitchen]] to the [[area/av-center]]. Switch the [[object/rack-case]] off while the two guards walk away and wait by the black crates. Subdue [[npc/tech-crew-member|the technician]] when he turns to leave, hide him in the container and put on [[disguise/tech-crew]].",
+          text: "Up the [[poi/staff-stairs]] to the [[area/av-center]]. Switch the [[object/rack-case]] off while the two guards walk away and wait by the black crates. Subdue [[npc/tech-crew-member|the technician]] when he turns to leave, hide him in the container and put on [[disguise/tech-crew]].",
           sources: [paris-ludo-74, paris-hitmaps, paris-wiki-tech-crew] }
       - { id: remote, at: item/fireworks-remote-detonator, do: Take the Fireworks Remote Detonator,
           text: "From the table in the [[area/av-center]]. Then go down to the ground floor and out into [[area/the-north-garden]].",
           sources: [paris-hitmaps, paris-ludo-74] }
-      - { id: rifle, at: pickup/shed, do: Fetch the rifle from the shed, warn: [illegal-item, unseen],
-          text: "The [[pickup/shed]] pickup stands on the north side of the gardens. Take the case and carry it closed.",
-          unverified: "Whether the shed itself is off limits for [[disguise/tech-crew]] is not documented (the wiki names the dock, the pavilion garden and the grass by the [[exit/helicopter]] as forbidden). If the minimap shows trespassing, wait until nobody looks.",
+      - { id: rifle, at: pickup/shed, do: Fetch the rifle from the Shed, warn: [illegal-item, unseen],
+          text: "The [[pickup/shed]] pickup stands between [[area/the-north-garden]] and the [[area/three-lions-fountain]]. Take the case and carry it closed.",
+          unverified: "Whether the shed itself is off limits for [[disguise/tech-crew]] is not documented (the wiki names the dock, the [[area/pagoda-garden]] and the grass by the [[exit/helicopter]] as forbidden). If the minimap shows trespassing, wait until nobody looks.",
           sources: [paris-hitmaps, paris-wiki-showstopper, paris-wiki-tech-crew] }
-      - { id: barge, quicksave: "On the pile-driver, before the fireworks.", at: start/pile-driver-barge, do: Pick the gate and climb the pile-driver, towards: [discover-paris], warn: [trespassing, unseen],
-          text: "Go left from [[area/the-north-garden]] towards the [[area/barge]], pick the lock of the gate and climb up the [[area/barge]] to the top of the pile-driver. Unpack the rifle there.",
+      - { id: barge, quicksave: "On the pile-driver, before the fireworks.", at: start/pile-driver-barge, do: Pick the gate and climb the barge, towards: [discover-paris], warn: [trespassing, unseen],
+          text: "Go down the stairs west of the [[pickup/shed]], pick the lock of the gate at the bottom and climb the ladder of the [[area/barge]] to the top of its pile-driver. Unpack the rifle there.",
           note: "The wiki's route for [[challenge/in-plain-sight]]. The same spot is the start of mastery level 17.",
           sources: [paris-wiki-in-plain-sight, paris-hitmaps, paris-wiki-tech-crew] }
       - { id: shots, at: start/pile-driver-barge, aim: poi/terminal-velocity, do: "Fireworks, then both within ten seconds", earns: [in-plain-sight, straight-shot], towards: [versatile-assassin], warn: [timed, noise],
-          text: "Set off the fireworks. [[target/viktor-novikov|Novikov]] comes out below the auction balcony and glares at the sky; [[target/dalia-margolis|Margolis]] steps onto the balcony above him. Shoot him in the head, then move straight up to her and shoot again.",
+          text: "Set off the fireworks. [[target/viktor-novikov|Novikov]] comes out below the balcony of the [[area/auction-room]] and glares at the sky; [[target/dalia-margolis|Margolis]] steps onto the balcony above him. Shoot him in the head, then move straight up to her and shoot again.",
           note: "The wiki recommends a rifle with the Marksman perk, which the [[item/jaeger-7]] lacks. A head shot on either pays [[challenge/straight-shot]]. Noise alone fails nothing in the game data; only being spotted, the combat state or the end of the fireworks do.",
           unverified: "The [[item/jaeger-7]] has no suppressor. Unknown: whether the first loud shot puts the palace into the combat state or sends [[target/dalia-margolis|Margolis]] away from the railing before the second. If the double kill fails, load the quick save and try again; the rating survives as long as nobody spots you.",
           sources: [paris-wiki-in-plain-sight, paris-wiki-novikov, paris-wiki-jaeger, paris-peacock] }
-      - { id: exit, at: exit/basement, do: Leave by the cellar door, earns: [sniper-assassin, the-classics], towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17], warn: [unseen],
+      - { id: exit, at: exit/basement, do: Leave by the Basement exit, earns: [sniper-assassin, the-classics], towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17], warn: [unseen],
           text: "Leave the rifle, climb down, go back past the [[area/pier]] and out by the [[exit/basement]] exit. [[challenge/sniper-assassin]] pops at the mission end, and [[challenge/the-classics]] with it, because Run 1 brought the other three.",
           unverified: "No source describes the walk from the [[area/barge]] to the exit after the shots. If guards block the way, wait on the [[area/barge]] until the search has calmed down.",
           sources: [paris-hitmaps, paris-peacock] }
@@ -178,7 +178,7 @@ runs:
       alive:
         - { who: "[[npc/sebastian-sato]], until he is sick", until: sato }
         - { who: "[[target/viktor-novikov|Novikov]], until the rig falls", until: rig }
-    goal: "Make [[npc/sebastian-sato|Sato]] sick and get rid of him, so that [[target/viktor-novikov|Novikov]] makes the closing speech himself, alone under the [[area/light-rig]]. From a save on the rig: drop it on him, or go back into the loft for [[challenge/like-mist]], the item unlock of this mission."
+    goal: "Make [[npc/sebastian-sato|Sato]] sick and get rid of him, so that [[target/viktor-novikov|Novikov]] makes the closing speech himself, alone under the [[area/light-rig]]. From a save on the rig: drop it on him, or go back into the [[start/attic|attic]] for [[challenge/like-mist]], the item unlock of this mission."
     rules:
       - "Nothing here is rated. Only [[npc/sebastian-sato|Sato]]'s death must go unseen and his body must stay hidden."
       - "Never put on the [[disguise/vampire-magician]] outfit before the last step: [[challenge/like-mist]] wants your cover blown first."
@@ -194,7 +194,7 @@ runs:
     saves:
       - { id: rig, name: RIG, kind: save, captures: "On the platform of the [[area/light-rig]] in [[disguise/tech-crew]] with a crowbar, [[npc/sebastian-sato|Sato]] dead and hidden, the show still running." }
     legs:
-      - { id: start, at: start/undercover-in-dressing-area, do: Start backstage as a stylist, text: "You are in the [[area/dressing-room]] corner, a few steps from [[npc/sebastian-sato|Sato]].", sources: [paris-hitmaps] }
+      - { id: start, at: start/undercover-in-dressing-area, do: Start backstage as a stylist, text: "You are in the west corner of the [[area/dressing-room]], a few steps from [[npc/sebastian-sato|Sato]].", sources: [paris-hitmaps] }
       - { id: schedule, at: intel/stage-schedule, do: Pick up the stage schedule, earns: [ducks-in-a-row],
           text: "Behind the [[area/catwalk]], on a box at the north end of the back area near the ramp. In this outfit you may be there.",
           sources: [paris-wiki-ducks, paris-hitmaps, paris-peacock] }
@@ -210,11 +210,11 @@ runs:
           note: "Game data: after his death nobody may spot you, witness it or find him before the body is hidden. With him gone, [[target/viktor-novikov|Novikov]] gives the closing speech himself (wiki).",
           unverified: "No source says which toilet or corner he walks to. Follow him with Instinct; if a guest sees the kill, load the quick save.",
           sources: [paris-wiki-setting-the-stage, paris-wiki-novikov, paris-wiki-lights-out, paris-peacock] }
-      - { id: crew, at: area/catwalk, do: A tech crew outfit in the stairwell, towards: [chameleon, discover-paris], warn: [unseen],
-          text: "Take the stairway by the [[area/catwalk]] up to the middle floor. Subdue the tech crewman in the stairwell, hide him and put on [[disguise/tech-crew]].",
-          sources: [paris-wiki-showstopper-challenge] }
-      - { id: attic, at: area/museum-directors-office, do: From the office balcony up into the loft, towards: [discover-paris], warn: [trespassing],
-          text: "Walk to the [[area/museum-directors-office]], out onto its balcony and up the ladder to the loft. Go through the door ahead and wait until the two CICADA men have finished their talk about the [[area/light-rig]].",
+      - { id: crew, at: "poi/staff-stairs#1", do: A tech crew outfit on the staff stairs, towards: [chameleon, discover-paris], warn: [unseen],
+          text: "Take the stairs between [[area/the-grand-hall]] and the [[area/catwalk]] (the [[poi/staff-stairs]]) up to the middle floor. Subdue the tech crewman on them, hide him and put on [[disguise/tech-crew]].",
+          sources: [paris-hitmaps, paris-wiki-showstopper-challenge] }
+      - { id: attic, at: "poi/ladder-level-2-3#0", do: From the office balcony up into the attic, towards: [discover-paris], warn: [trespassing],
+          text: "Walk to the [[area/museum-directors-office]], out onto its balcony and up the ladder to the [[start/attic|attic]]. Go through the door ahead and wait until the two CICADA men have finished their talk about the [[area/light-rig]].",
           note: "Their talk starts the mission story (HITMAPS: eavesdrop on the CICADA men).",
           sources: [paris-wiki-showstopper-challenge, paris-wiki-lights-out, paris-hitmaps] }
       - { id: crowbar, at: "item/crowbar#0", do: "Crowbar, then out of the window to the rig", towards: [discover-paris], warn: [trespassing, unseen],
@@ -225,8 +225,8 @@ runs:
           text: "Around minute 19 to 20 he walks onto the [[area/catwalk]] for the speech. Break the winch with the crowbar while he stands below. Watch both popups, then load [[save/rig]].",
           note: "The winch also breaks when its support is shot or an explosive goes off next to it (HITMAPS).",
           sources: [paris-wiki-showstopper-challenge, paris-wiki-lights-out, paris-wiki-novikov, paris-hitmaps, paris-peacock] }
-      - { id: mist, load: rig, at: disguise/vampire-magician, do: "Branch: blow your cover, then the cape", earns: [like-mist], towards: [chameleon], quicksave: "Back in the loft, before you attack.", warn: [hostile-area],
-          text: "Load [[save/rig]] and climb back into the loft. Attack one of the guards so that you are compromised, then run east between the two sheeted cabinets into the [[area/attic-chamber]]. While a guard is still searching, put on the [[disguise/vampire-magician]] outfit at the foot of the statue where nobody sees you, then quit.",
+      - { id: mist, load: rig, at: disguise/vampire-magician, do: "Branch: blow your cover, then the cape", earns: [like-mist], towards: [chameleon], quicksave: "Back in the attic, before you attack.", warn: [hostile-area],
+          text: "Load [[save/rig]] and climb back into the [[start/attic|attic]]. Attack one of the guards so that you are compromised, then run east between the two sheeted cabinets into the [[area/attic-chamber]]. While a guard is still searching, put on the [[disguise/vampire-magician]] outfit at the foot of the statue where nobody sees you, then quit.",
           note: "Game data: a blown cover in any outfit but this one, then this outfit on; nothing about the first wearing. It unlocks the [[unlock/vampire-magician-suit]].",
           unverified: "Players found it unreliable since its return: one got it only after about ten tries. If it does not pop, load the quick save and repeat rather than change again.",
           sources: [paris-ludo-76, paris-ludo-77, paris-hitmaps, paris-peacock, paris-wiki-like-mist, paris-wiki-vampire-outfit, paris-forum-like-mist, paris-forum-like-mist-works] }
@@ -252,7 +252,7 @@ runs:
     rules:
       - "Nothing here is rated."
       - "Time: [[target/viktor-novikov|Novikov]] walks onto the [[area/catwalk]] about 19 minutes into the mission (wiki). The first two branches need [[save/kurt]] made before that, so play the steps up to it without detours."
-      - "[[target/viktor-novikov|Novikov]] sees through the [[disguise/cicada-bodyguard]] outfit, and so do several CICADA men in the gardens and the loft. Keep your distance."
+      - "[[target/viktor-novikov|Novikov]] sees through the [[disguise/cicada-bodyguard]] outfit, and so do several CICADA men in the gardens and the [[start/attic|attic]]. Keep your distance."
       - "Do not mix the cocktail before the save: once he is sick, the meeting and the stage are gone on that line."
       - "Both wire kills belong to the main line after the last branch; [[challenge/the-personal-touch]] counts them inside one playthrough."
     loadout:
@@ -262,7 +262,7 @@ runs:
       gear: [gear/fiber-wire, gear/remote-explosive]
       smuggle: null
       notes:
-        - "Mastery after Run 3 is 10, which gives the [[unlock/napoleon-blownaparte]], a remote explosive: that is the explosive in your gear slot. If you are a level short and have none, the loft step takes the [[item/remote-explosive]] that lies in [[area/cicada-security-control]] instead."
+        - "Mastery after Run 3 is 10, which gives the [[unlock/napoleon-blownaparte]], a remote explosive: that is the explosive in your gear slot. If you are a level short and have none, the step for the cape takes the [[item/remote-explosive]] that lies in [[area/cicada-security-control]] instead."
         - "Rat poison and a wrench come from the cellar."
     saves:
       - { id: kurt, name: KURT, kind: hard, captures: "In [[disguise/cicada-bodyguard]] with the [[item/bodyguards-phone]], a wrench, the [[item/fireworks-remote-detonator]], your explosive and a second [[item/emetic-rat-poison]]. Both targets alive and calm, before [[target/viktor-novikov|Novikov]]'s speech, cocktail not mixed." }
@@ -270,43 +270,44 @@ runs:
       - { id: toilet, name: TOILET, kind: hard, captures: "[[target/viktor-novikov|Novikov]] is on his way into the restroom, sick and alone, you wait in the closet by the bowl. [[target/dalia-margolis|Margolis]] alive." }
     legs:
       - { id: start, at: intel/cocktail-recipe, do: Read the cocktail recipe, earns: [bare-knuckle-boxer],
-          text: "In the west store room by the [[area/basement-kitchen]]. Without it the bar will not let you mix the drink.",
+          text: "In the store room north of the [[area/basement-kitchen]]. Without it the bar will not let you mix the drink.",
           sources: [paris-ludo-68, paris-hitmaps, paris-wiki-drink-opp, paris-peacock] }
       - { id: poison, at: "item/emetic-rat-poison#2", marks: ["item/emetic-rat-poison#2", "item/wrench#1"], do: Rat poison and a wrench,
-          text: "The [[item/emetic-rat-poison]] lies in the store room on the east side of the cellar; a wrench lies in the hallway by the [[area/locker-room]].",
+          text: "The [[item/emetic-rat-poison]] lies in the store room of the [[pickup/pantry]] stash, east of the [[area/wine-cellars]]; a wrench lies in the hallway east of the [[area/locker-room]].",
           sources: [paris-ludo-71, paris-ludo-66, paris-hitmaps] }
       - { id: sushi, at: "object/sushi-plate#2", marks: ["object/sushi-plate#2", "item/emetic-rat-poison#4", "item/emetic-rat-poison#5"], do: Poison Kurt's sushi,
-          text: "In the ground-floor [[area/kitchen]] behind the [[area/bar]]. Poison his plate when the woman who watches it has moved away and pocket a second box of rat poison. Then hide in the closet by the bowl of the restroom next door.",
+          text: "In the [[area/kitchen]] west of the [[area/bar]]. Poison his plate when the woman who watches it has moved away and pocket a second box of rat poison. Then hide in the closet by the bowl of the restroom south of the [[area/kitchen]], across the corridor.",
           note: "HITMAPS names this plate as his.",
           sources: [paris-ludo-66, paris-ludo-70, paris-hitmaps] }
       - { id: kurt, at: "object/sink#4", do: Kill Kurt and take his outfit and phone, earns: [close-personal-protection], towards: [chameleon], warn: [unseen],
           text: "[[npc/kurt-donovan]] tastes the sushi and comes in alone. Snap his neck at the bowl, put on [[disguise/cicada-bodyguard]] and take the [[item/bodyguards-phone]] and his pistol. Put him in the second hiding place of the restroom, not in the closet by the bowl: you need that one again.",
           note: "Game data: his death pays if nobody spots you, witnesses it or finds him in the next five seconds. HITMAPS shows two hiding places side by side in this restroom.",
-          unverified: "Whether the second hiding place takes a body is not documented. If it does not, drag him into one of the two containers in the [[area/kitchen]] next door (HITMAPS) while nobody looks.",
+          unverified: "Whether the second hiding place takes a body is not documented. If it does not, drag him into one of the two containers in the [[area/kitchen]] across the corridor (HITMAPS) while nobody looks.",
           sources: [paris-ludo-66, paris-ludo-70, paris-wiki-watch-your-step, paris-hitmaps, paris-peacock] }
       - { id: remote, at: item/fireworks-remote-detonator, do: Fetch the Fireworks Remote Detonator, towards: [discover-paris],
           text: "Up to the [[area/av-center]] and take it from the table. The outfit is allowed there.",
           sources: [paris-ludo-71, paris-ludo-74] }
       - { id: kurt-save, at: item/fireworks-remote-detonator, do: "Save (KURT)", save: kurt, text: "The hub of this run, before the speech. Every branch below starts here.",
-          unverified: "No source times the steps up to here, nor when [[npc/kurt-donovan]] tastes the sushi. If [[target/viktor-novikov|Novikov]] has already given his speech when you save, the stage branches are lost on this save; the rest still works. Play them in a fresh start then: straight up the staff stairs to the [[area/av-center]], a quick save before minute 19, the shot, load, and the speaker after the speech.",
+          unverified: "No source times the steps up to here, nor when [[npc/kurt-donovan]] tastes the sushi. If [[target/viktor-novikov|Novikov]] has already given his speech when you save, the stage branches are lost on this save; the rest still works. Play them in a fresh start then: straight up the [[poi/staff-stairs]] to the [[area/av-center]], a quick save before minute 19, the shot, load, and the speaker after the speech.",
           sources: [paris-wiki-speechless, paris-wiki-novikov] }
       - { id: speechless, at: area/av-center, do: "Branch: shoot Novikov on stage", earns: [speechless],
           text: "Stay in the [[area/av-center]]. Around minute 19 he walks onto the [[area/catwalk]] with [[npc/sebastian-sato|Sato]]. From a corner out of the guards' and cameras' view, shoot him while he is on stage. Watch the popup, then load [[save/kurt]].",
           note: "Game data: any firearm kill between his walk onto the stage and his return.",
           sources: [paris-wiki-speechless, paris-wiki-novikov, paris-peacock] }
       - { id: speaker, load: kurt, at: "object/speaker#0", aim: poi/viktor-novikov-flash-interview-spot, do: "Branch: drop the speaker on him", earns: [public-speaker],
-          text: "Load [[save/kurt]] and wait by the speaker in the north-east corner of the [[area/av-center]]. After his speech reporters stop him on the [[area/terrace]] right below it: shoot its supports. Watch the popup, then load [[save/kurt]].",
+          text: "Load [[save/kurt]] and go into the room north of the [[area/av-center]], east of the [[area/museum-owners-study]]. Wait at its north window, where the speaker hangs outside. After his speech reporters stop him on the [[area/terrace]] right below it: shoot its supports. Watch the popup, then load [[save/kurt]].",
           note: "HITMAPS gives the speaker and the interview spot the same position. The wiki breaks the mounting with a crowbar instead.",
+          unverified: "The place comes from the two HITMAPS pins and the floor plan; no source describes the shot from this window. If you have no line on the supports from there, load the save and shoot them from the [[area/terrace]] below.",
           sources: [paris-wiki-public-speaker, paris-wiki-novikov, paris-hitmaps-nodes, paris-peacock] }
-      - { id: balcony, load: kurt, quicksave: true, at: "object/gas-heater-lamp#0", do: Up the drain pipe to the auction balcony, warn: [unseen],
-          text: "Load [[save/kurt]]. Climb the drain pipe on the patio outside [[area/the-grand-hall]] to the auction balcony. Drop [[npc/kurt-donovan]]'s pistol in front of the guard by the lamp so that he carries it off.",
+      - { id: balcony, load: kurt, quicksave: true, at: "object/gas-heater-lamp#0", marks: ["poi/pipe-level-1-3#0", "poi/pipe-level-1-3#1"], do: Up the drain pipe to the balcony of the auction, warn: [unseen],
+          text: "Load [[save/kurt]]. Climb the [[poi/pipe-level-1-3]] to the balcony of the [[area/auction-room]]. Drop [[npc/kurt-donovan]]'s pistol in front of the guard by the lamp so that he carries it off.",
           sources: [paris-ludo-71, paris-ludo-72, paris-wiki-bad-habits, paris-hitmaps] }
       - { id: habits, at: "object/gas-heater-lamp#0", do: "Branch: loosen her lamp, then the fireworks", earns: [bad-habits], warn: [unseen],
           text: "Loosen the valve of the gas lamp with the wrench and go back down. Set off the fireworks: [[target/dalia-margolis|Margolis]] comes out onto the balcony and lights a cigarette beside the lamp. Watch the popup, then load [[save/kurt]].",
           note: "The wiki's route for [[challenge/bad-habits]]: both targets are still alive when the fireworks start, so she is not in lockdown.",
           sources: [paris-wiki-bad-habits, paris-ludo-71, paris-hitmaps, paris-peacock] }
       - { id: escort, load: kurt, at: object/talk-to-max-decker, do: Escort Decker to the pavilion, earns: [mission-story-a-private-meeting], towards: [discover-paris], warn: [enforcer],
-          text: "Load [[save/kurt]]. [[npc/max-decker]] sits in the lounge at the north-east corner of the [[area/terrace]]. Talk to him and walk ahead of him to the pavilion in the [[area/pagoda-garden]]; touch no lamp there.",
+          text: "Load [[save/kurt]]. [[npc/max-decker]] sits at the north-east corner of the [[area/terrace]]. Talk to him and walk ahead of him to the pavilion in the [[area/pagoda-garden]]; touch no lamp there.",
           note: "He follows a bodyguard only after his phone call with [[target/viktor-novikov|Novikov]] (HITMAPS); if the prompt is missing, wait near him until he has phoned.",
           sources: [paris-ludo-71, paris-wiki-private-meeting, paris-hitmaps, paris-peacock] }
       - { id: seine, at: poi/the-seine-river, do: "Branch: push him into the Seine", earns: [in-seine], warn: [unseen],
@@ -317,20 +318,20 @@ runs:
           text: "Load [[save/kurt]]. In the [[area/pagoda-garden]], loosen the valve of the north lamp in the pavilion with the wrench while the patrol looks elsewhere.",
           sources: [paris-wiki-smoking-hazard, paris-ludo-71, paris-hitmaps] }
       - { id: escort-lamp, at: object/talk-to-max-decker, do: Escort Decker again, warn: [enforcer],
-          text: "Talk to [[npc/max-decker]] in the lounge at the north-east corner of the [[area/terrace]] and walk ahead of him to the pavilion. Then take a place from which you see the lamp but [[target/viktor-novikov|Novikov]] does not see you.",
+          text: "Talk to [[npc/max-decker]] at the north-east corner of the [[area/terrace]] and walk ahead of him to the pavilion. Then take a place from which you see the lamp but [[target/viktor-novikov|Novikov]] does not see you.",
           sources: [paris-wiki-smoking-hazard, paris-ludo-71, paris-hitmaps] }
       - { id: lamp, at: poi/novikovs-meeting-spot-with-max-decker, aim: "object/gas-heater-lamp#8", do: "Branch: shoot the lamp during the meeting", earns: [smoking-hazard, do-svedanja], warn: [noise],
           text: "When the two stand beside the lamp and talk, shoot it. Watch both popups, then load [[save/kurt]].",
           note: "HITMAPS ties both challenges to this lamp: a gas lamp kill, and an explosion kill during the meeting.",
           unverified: "The wiki warns that a valve loosened too early lets [[npc/max-decker|Decker]]'s cigarette set it off before [[target/viktor-novikov|Novikov]] arrives; its own guide loosens it before the escort all the same. If the lamp goes off without him, load [[save/kurt]], escort first and loosen the valve once both men are in the pavilion and look away.",
           sources: [paris-wiki-smoking-hazard, paris-wiki-do-svedanja, paris-ludo-72, paris-hitmaps, paris-peacock] }
-      - { id: cape, load: kurt, at: disguise/vampire-magician, do: The cape from the loft, towards: [chameleon], warn: [trespassing, enforcer],
-          text: "Load [[save/kurt]]. Go to the [[area/museum-directors-office]] on the middle floor, out onto its balcony and up the ladder into the loft. In the [[area/attic-chamber]], put on the [[disguise/vampire-magician]] outfit where nobody sees you. Without a remote explosive in your loadout, first take the one in [[area/cicada-security-control]].",
-          note: "Nothing has to be blown this time: [[challenge/like-mist]] is done. Which explosive you lay next: your [[unlock/napoleon-blownaparte]] (mastery 10), or the one from the loft.",
+      - { id: cape, load: kurt, at: disguise/vampire-magician, marks: ["poi/ladder-level-2-3#0", disguise/vampire-magician], do: The cape from the attic, towards: [chameleon], warn: [trespassing, enforcer],
+          text: "Load [[save/kurt]]. Go to the [[area/museum-directors-office]] on the middle floor, out onto its balcony and up the ladder into the [[start/attic|attic]]. In the [[area/attic-chamber]], put on the [[disguise/vampire-magician]] outfit where nobody sees you. Without a remote explosive in your loadout, first take the one in [[area/cicada-security-control]].",
+          note: "Nothing has to be blown this time: [[challenge/like-mist]] is done. Which explosive you lay next: your [[unlock/napoleon-blownaparte]] (mastery 10), or the one from [[area/cicada-security-control]].",
           unverified: "Only HITMAPS places the [[item/remote-explosive]] in [[area/cicada-security-control]]; a CICADA man sits at that desk. Take it while he looks away, in the bodyguard outfit, before you change.",
           sources: [paris-wiki-showstopper-challenge, paris-wiki-vampire-outfit, paris-hitmaps] }
       - { id: charge, at: poi/code-17-safe-room, do: Lay the explosive in the safe room, warn: [trespassing, unseen],
-          text: "Back down the ladder to the [[area/museum-directors-office]]. Lay the explosive under the chandelier in the middle of the room when the guard in the storage room in front looks away.",
+          text: "Back down the ladder to the [[area/museum-directors-office]]. Lay the explosive under the chandelier in the middle of the room when the guard in the room west of it, with the vase, looks away.",
           sources: [paris-wiki-watch-your-step, paris-wiki-novikov, paris-hitmaps] }
       - { id: code17-call, at: object/winch#17, do: Call Code 17 and wait by the winch, warn: [trespassing],
           text: "Use the [[item/bodyguards-phone]] and call Code 17. Both targets are brought into the office and stand under the chandelier. Wait out of sight near the winch of that chandelier.",
@@ -347,7 +348,7 @@ runs:
           note: "Game data: both must die by an explosion within a tenth of a second of each other.",
           sources: [paris-wiki-safe-room, paris-wiki-novikov, paris-peacock] }
       - { id: vase, at: item/vase-challenge, do: Shoot the vase, earns: [bull-in-a-china-shop], warn: [noise],
-          text: "In the storage room in front of the office, shoot the big red and white vase. Then load [[save/kurt]].",
+          text: "In the room west of the [[area/museum-directors-office]], shoot the big red and white vase. Then load [[save/kurt]].",
           note: "The guards in the room notice it; the challenge has popped by then.",
           sources: [paris-ludo-79, paris-hitmaps, paris-wiki-bull, paris-peacock] }
       - { id: cocktail, load: kurt, at: object/tend-the-bar, do: Mix his cocktail with rat poison, earns: [a-drink-to-die-for], towards: [chameleon],
@@ -362,7 +363,7 @@ runs:
           text: "Load [[save/toilet]]. Same moment, this time with the [[gear/fiber-wire]]. Hide him in the closet you came out of; [[challenge/the-personal-touch]] shows 1 of 2.",
           sources: [paris-ludo-68, paris-peacock] }
       - { id: pipe, quicksave: true, at: "object/sink#0", do: Up the pipe into her bathroom, warn: [trespassing],
-          text: "Put [[npc/kurt-donovan]]'s outfit back on, climb the pipe on the patio to the top floor and get into the bathroom of the [[area/voltaire-suite]].",
+          text: "Put [[npc/kurt-donovan]]'s outfit back on, climb the [[poi/pipe-level-1-3]] to the top floor and get into the bathroom of the [[area/voltaire-suite]].",
           sources: [paris-ludo-71, paris-ludo-76] }
       - { id: sink, at: "object/sink#0", do: Clear her suite with the sink, warn: [unseen],
           text: "Let the sink overflow; snap the neck of the guard who comes and put him in the closet. When she is back, run the sink again for her bodyguard and deal with him the same way.",
@@ -372,7 +373,7 @@ runs:
           sources: [paris-ludo-72, paris-ludo-68, paris-peacock] }
       - { id: key, at: "item/speedboat-key#1", do: Take the speedboat key, warn: [unseen],
           text: "One lies near her bathroom on this floor. Picking it up is suspicious in any outfit: do it unseen.",
-          note: "HITMAPS shows a second key in the [[area/museum-owners-study]] on the middle floor (on Master the bodyguard carries that one); the wiki names only the study. Either works.",
+          note: "HITMAPS shows a second key in the [[area/museum-owners-study]] on the middle floor (on Master the bodyguard carries that one); the wiki names only that one. Either works.",
           sources: [paris-hitmaps, paris-wiki-baron] }
       - { id: exit, at: exit/speedboat, do: Leave by Baron Larin's boat, earns: [baron-larins-boat],
           text: "Down the pipe and to the [[exit/speedboat]] by the [[area/pier]]. It pays at the mission end.",
@@ -407,21 +408,21 @@ runs:
       smuggle: "[[gear/remote-explosive]] at the [[pickup/basement-stairwell]] agency pickup"
       notes:
         - "Mastery is 19 by now: the [[unlock/lethal-poison-vial]] (15) is the lethal dose for the cocktail, and your [[unlock/napoleon-blownaparte]] (10) the explosive."
-        - "The pickup inside the [[start/main-entrance]] holds your explosive, so both gear slots stay free. The wiki and HITMAPS list it from level 1; if the planning screen does not offer it, put the explosive in the lockpick's slot and open the car park door with the [[item/palace-master-key]] from the cellar instead."
+        - "The pickup inside the [[start/main-entrance]] holds your explosive, so both gear slots stay free. The wiki and HITMAPS list it from level 1; if the planning screen does not offer it, put the explosive in the lockpick's slot and open the [[area/vip-parking]] door with the [[item/palace-master-key]] from the cellar instead."
     saves:
-      - { id: entrance, name: ENTRANCE, kind: save, captures: "Just inside the front door in your suit, your explosive picked up, the coin thrown; nobody touched, both targets alive." }
-      - { id: kruger, name: KRUGER, kind: save, captures: "On the sofa of [[target/dalia-margolis|Margolis]]' office as [[disguise/helmut-kruger]], the meeting under way, rat poison in your pocket; she is alone with you." }
+      - { id: entrance, name: ENTRANCE, kind: save, captures: "Just inside the [[start/main-entrance]] in your suit, your explosive picked up, the coin thrown; nobody touched, both targets alive." }
+      - { id: kruger, name: KRUGER, kind: save, captures: "On the sofa of the [[area/voltaire-suite]] as [[disguise/helmut-kruger]], the meeting under way, rat poison in your pocket; she is alone with you." }
       - { id: scoop, name: SCOOP, kind: save, captures: "Explosive in the camera, lens handed over, [[npc/lana-caprice]] on her way to the fountain; both targets alive." }
     legs:
-      - { id: start, at: start/main-entrance, do: Start at the front door, text: "Pick up your explosive at the [[pickup/basement-stairwell]] just inside.", sources: [paris-hitmaps, paris-wiki-showstopper] }
-      - { id: fountain, at: area/red-carpet, marks: ["item/coin#2", "area/red-carpet"], do: A coin into the fountain, earns: [careful-what-you-wish-for],
-          text: "Take the coin in the [[area/gift-shop]] when nobody looks, walk out to the fountain near the [[start/main-entrance]] and throw it in.",
+      - { id: start, at: start/main-entrance, do: Start at the Main Entrance, text: "Pick up your explosive at the [[pickup/basement-stairwell]] just inside.", sources: [paris-hitmaps, paris-wiki-showstopper] }
+      - { id: fountain, at: poi/viktor-novikovs-interview-with-lana-caprice, marks: ["item/coin#2", "poi/viktor-novikovs-interview-with-lana-caprice"], do: A coin into the fountain, earns: [careful-what-you-wish-for],
+          text: "Take the coin in the [[area/gift-shop]] when nobody looks, walk out to the fountain on the [[area/red-carpet]] and throw it in.",
           note: "The wiki places the challenge at the fountain near the [[start/main-entrance]]. If nothing pops, try the [[area/three-lions-fountain]].",
           sources: [paris-wiki-careful, paris-hitmaps, paris-peacock] }
       - { id: entrance-save, at: start/main-entrance, do: "Save (ENTRANCE)", save: entrance, text: "Here the run splits: [[npc/helmut-kruger|Kruger]] first, then the suit." }
       - { id: kruger, quicksave: true, at: intel/helmut-krugers-phone-call, do: Take Kruger's outfit, towards: [chameleon], warn: [unseen],
-          text: "[[npc/helmut-kruger]] has his picture taken near the [[exit/helicopter]] behind the palace, then walks to the far north-west corner to phone. Subdue him there when the CICADA men on the gravel path look away, put on [[disguise/helmut-kruger]] and hide him in the container nearby.",
-          note: "The wiki: guards walk the path and round the [[exit/helicopter]], and one may turn the corner by the shed. The fence along the path hides a body for a moment.",
+          text: "[[npc/helmut-kruger]] has his picture taken near the [[exit/helicopter]] behind the palace, then walks to the far north-west corner of [[area/the-north-garden]] to phone. Subdue him there when the CICADA men on the gravel path look away, put on [[disguise/helmut-kruger]] and hide him in the container nearby.",
+          note: "The wiki: guards walk the path and round the [[exit/helicopter]], and one may turn the corner by the shed there. The fence along the path hides a body for a moment.",
           sources: [paris-wiki-15-seconds, paris-wiki-more-than, paris-hitmaps] }
       - { id: call, at: intel/helmut-krugers-cell-phone, do: Call Dalia from his phone,
           text: "Pick up his phone from the ground and call [[target/dalia-margolis|Margolis]] from your inventory.",
@@ -432,7 +433,7 @@ runs:
           note: "It is for the second branch at the meeting: an emetic in her glass sends her to the toilet (wiki).",
           unverified: "Only HITMAPS places this box, and nobody says whether the model may walk there. If the area is off limits, take it while nobody looks, or take the one in the [[area/catering-delivery-area]] on the same side.",
           sources: [paris-hitmaps, paris-wiki-15-seconds] }
-      - { id: makeup, marks: ["object/sit-down-as-helmut-kruger#0", "poi/walk-catwalk"], do: Make-up and the catwalk,
+      - { id: makeup, marks: ["object/sit-down-as-helmut-kruger#0", "poi/walk-catwalk"], do: Make-up and the Catwalk,
           text: "Sit down in the chair in the middle of the [[area/dressing-room]] for the make-up. Then take the ramp on the west side behind the [[area/catwalk]] and walk it to the end.",
           sources: [paris-wiki-15-seconds, paris-wiki-more-than, paris-hitmaps] }
       - { id: suite, at: area/voltaire-suite, do: Up to her suite, earns: [mission-story-15-seconds-of-fame],
@@ -440,7 +441,7 @@ runs:
           note: "The wiki: the story is complete when you enter the room.",
           sources: [paris-wiki-15-seconds, paris-hitmaps, paris-peacock] }
       - { id: sit, at: "object/sit-down-as-helmut-kruger#1", do: Sit down on the sofa, earns: [the-undercover-model],
-          text: "Sit down on the sofa in her office. The meeting begins.",
+          text: "Sit down on the sofa in the [[area/voltaire-suite]]. The meeting begins.",
           note: "Game data: it pops when the meeting starts; HITMAPS puts it on this sofa.",
           sources: [paris-hitmaps, paris-wiki-15-seconds, paris-peacock] }
       - { id: kruger-save, at: "object/sit-down-as-helmut-kruger#1", do: "Save (KRUGER)", save: kruger, text: "Once she has started talking." }
@@ -453,8 +454,8 @@ runs:
           text: "Load [[save/kruger]] and listen to the end. When she phones at the window, pour the rat poison into the glass on the table across the room and sit down again. She drinks and goes to the toilet of her bathroom: follow and drown her there.",
           note: "The wiki describes the phone call, the glass and the toilet; she also puts a bottle of cyanide on the table at the end of the talk.",
           sources: [paris-wiki-15-seconds, paris-wiki-health, paris-peacock] }
-      - { id: lens, load: entrance, at: item/camera-lens, do: Pick the car park door and take the lens, warn: [trespassing, unseen],
-          text: "Load [[save/entrance]]. In the [[area/gift-shop]], pick the lock of the door to the [[area/vip-parking]]. The [[item/camera-lens]] lies in the news van in the south-east corner; taking it is suspicious in any outfit.",
+      - { id: lens, load: entrance, at: item/camera-lens, do: Pick the door to the VIP Parking and take the lens, warn: [trespassing, unseen],
+          text: "Load [[save/entrance]]. In the [[area/gift-shop]], pick the lock of the door to the [[area/vip-parking]]. The [[item/camera-lens]] lies in the news van in its south-east corner; taking it is suspicious in any outfit.",
           note: "The wiki opens the same door with a lockpick in an escalation. Its other ways: the [[item/palace-master-key]] from the cellar, or a disguise and the way in from [[area/the-south-garden]].",
           sources: [paris-wiki-rare-scoop-opp, paris-wiki-rare-scoop, paris-esc-wiki-kotti, paris-hitmaps] }
       - { id: camera, at: "object/camera#0", do: "Explosive into her camera, then the lens", earns: [a-rare-scoop], warn: [unseen],
@@ -463,19 +464,19 @@ runs:
           sources: [paris-wiki-rare-scoop-opp, paris-hitmaps, paris-peacock] }
       - { id: scoop-save, at: poi/viktor-novikovs-interview-with-lana-caprice, do: "Save (SCOOP)", save: scoop, text: "As she leaves for the fountain." }
       - { id: photobomb, at: poi/viktor-novikovs-interview-with-lana-caprice, do: "Branch: blow up the interview", earns: [photobomb, mission-story-a-rare-scoop],
-          text: "Follow her to the fountain by the [[area/red-carpet]] and wait for [[target/viktor-novikov|Novikov]]. When she steps away from the camera to check her stream, set it off. Watch the popups, then load [[save/scoop]].",
+          text: "Follow her to the fountain on the [[area/red-carpet]] and wait for [[target/viktor-novikov|Novikov]]. When she steps away from the camera to check her stream, set it off. Watch the popups, then load [[save/scoop]].",
           note: "Game data: [[challenge/photobomb]] wants an explosion kill of him between the start and the end of the interview.",
           unverified: "When the story counts as complete is not documented; HITMAPS and the wiki only say the interview follows the lens. If the story does not pop with the kill, load and wait until the interview has run a while.",
           sources: [paris-wiki-rare-scoop-opp, paris-wiki-novikov, paris-wiki-photobomb, paris-peacock] }
       - { id: stylist, load: scoop, at: area/dressing-room, do: A stylist's outfit, towards: [chameleon], warn: [unseen],
-          text: "Load [[save/scoop]]. In the room behind the [[area/catwalk]], climb into the closed part from its north side and subdue the man who phones there with his back to you. Hide him in the container beside you and put on [[disguise/stylist]].",
+          text: "Load [[save/scoop]]. In the [[area/dressing-room]], south of the [[area/catwalk]], climb into the closed part from its north side and subdue the man who phones there with his back to you. Hide him in the container beside you and put on [[disguise/stylist]].",
           sources: [paris-wiki-ducks] }
       - { id: basement, at: area/locker-room, marks: ["area/locker-room", "area/basement-kitchen"], do: Three outfits in the cellar, towards: [chameleon], warn: [unseen],
           text: "In the cellar, subdue a guard and a cook where nobody sees and put on [[disguise/security-guard]] and [[disguise/chef]] in turn. End in the [[disguise/palace-staff]] outfit that lies in the [[area/locker-room]].",
           note: "The wiki names that outfit in the [[area/locker-room]]. Each outfit counts the first time you put it on.",
           sources: [paris-wiki-drink-opp, paris-wiki-showstopper, paris-peacock] }
       - { id: recipe, at: intel/cocktail-recipe, do: Read the recipe again,
-          text: "In the west store room by the [[area/basement-kitchen]]. The bar needs it in every playthrough.",
+          text: "In the store room north of the [[area/basement-kitchen]]. The bar needs it in every playthrough.",
           sources: [paris-wiki-drink-opp, paris-hitmaps] }
       - { id: punch, quicksave: "Behind the bar, before he orders.", at: object/bare-knuckle-boxer, do: A lethal cocktail, earns: [knockout-punch, tasteless-traceless, versatile-assassin],
           text: "Wait behind the [[area/bar]]. When he orders, mix the cocktail and pour in your lethal vial. He drinks and dies: watch the popups, then quit.",
@@ -510,7 +511,7 @@ runs:
       smuggle: null
       notes:
         - "This start (mastery 19) hands you the invitation and skips the frisk, so the pistol comes along."
-        - "The lethal vial is for her glass; the lockpick for doors in the loft."
+        - "The lethal vial is for her glass; the lockpick for doors in the [[start/attic|attic]]."
     saves:
       - { id: speech, name: SPEECH, kind: save, captures: "In your seat at the auction, before her speech." }
       - { id: rieper, name: RIEPER, kind: save, captures: "In the [[area/auction-room]], she has just greeted you, nobody suspects you." }
@@ -518,7 +519,7 @@ runs:
       - { id: start, at: start/undercover-at-iago-auction, do: Start at the auction, text: "Stay in your seat.", sources: [paris-hitmaps] }
       - { id: speech-save, at: start/undercover-at-iago-auction, do: "Save (SPEECH)", save: speech, text: "At once, before she speaks." }
       - { id: centre, at: "object/chandelier#3", do: "Branch: the chandelier during her speech", earns: [center-of-attention], warn: [noise],
-          text: "Go out onto the balcony and to the left. When her speech begins, shoot the chain of the front chandelier so that it falls on her. Watch the popup, then load [[save/speech]].",
+          text: "Go out onto the balcony of the [[area/auction-room]] and to the left. When her speech begins, shoot the chain of the front chandelier so that it falls on her. Watch the popup, then load [[save/speech]].",
           note: "HITMAPS ties the challenge to this chandelier; the game data accepts two chandeliers of the room. [[challenge/iago-at-work]] may pop here already (HITMAPS ties it to this start).",
           sources: [paris-wiki-center, paris-hitmaps, paris-peacock] }
       - { id: greeting, load: speech, at: start/undercover-at-iago-auction, do: Hear her speech and her greeting, earns: [iago-at-work, the-mysterious-mr-rieper],
@@ -526,14 +527,14 @@ runs:
           sources: [paris-ludo-72, paris-hitmaps, paris-peacock] }
       - { id: rieper-save, at: start/undercover-at-iago-auction, do: "Save (RIEPER)", save: rieper, text: "Right after the greeting." }
       - { id: glass-staff, at: area/attic-storage, do: An auction staff outfit, towards: [chameleon], warn: [unseen],
-          text: "Go into [[area/attic-storage]] next to the auction and throw something at the foot of the window nearest the door: the [[disguise/auction-staff]] man nearby comes in. Subdue him and put on his outfit.",
+          text: "Go into [[area/attic-storage]], east of the [[area/auction-room]], and throw something at the foot of the window nearest the door: the [[disguise/auction-staff]] man nearby comes in. Subdue him and put on his outfit.",
           sources: [paris-ludo-79, paris-ludo-73, paris-hitmaps] }
       - { id: glass, at: "object/glass-of-champagne#2", do: "Branch: poison her glass", earns: [to-your-very-good-health], warn: [unseen],
-          text: "Pour your lethal vial into her glass at the reception on the balcony side. Wait for her to drink, watch the popup, then load [[save/rieper]].",
+          text: "Pour your lethal vial into her glass at the reception in the north-west corner of the top floor. Wait for her to drink, watch the popup, then load [[save/rieper]].",
           unverified: "When she comes back to this glass after the greeting, phone call and suite is not stated anywhere; follow her with Instinct and wait.",
           sources: [paris-ludo-79, paris-hitmaps-nodes, paris-wiki-health, paris-peacock] }
-      - { id: bathroom, load: rieper, at: pickup/top-floor-bathroom, do: Through the loft into her bathroom, warn: [trespassing],
-          text: "Load [[save/rieper]]. The door beside the guest stairs leads into the north loft: step in, climb out of the window next to it and shimmy along the ledge into the bathroom of the [[area/voltaire-suite]]. Hide in the closet.",
+      - { id: bathroom, load: rieper, at: pickup/top-floor-bathroom, do: Through the attic into her bathroom, warn: [trespassing],
+          text: "Load [[save/rieper]]. The door beside the north stairs leads into [[area/attic-storage]]: step in, climb out of the window next to it and shimmy along the ledge into the bathroom of the [[area/voltaire-suite]]. Hide in the closet.",
           sources: [paris-ludo-72, paris-ludo-70] }
       - { id: pistol, at: pickup/top-floor-bathroom, do: "Branch: shoot her in the bathroom", earns: [a-break-from-the-auction],
           text: "She phones about Mr. Rieper, talks to [[npc/sophus-fatale]] and then comes in alone. Shoot her in your suit. Watch the popup, then load [[save/rieper]].",
@@ -544,7 +545,7 @@ runs:
           note: "Taken again here because an outfit put on in a branch that is loaded away may not keep its count.",
           sources: [paris-ludo-79, paris-hitmaps] }
       - { id: piano, at: object/piano, do: Knock someone out with the piano, earns: [piano-forty-seven], warn: [unseen],
-          text: "Down to the middle floor. Push the pin of the [[object/piano]] near the [[area/living-quarters]]: someone from the next room comes over to look. When he leans over the keys, push the pin again.",
+          text: "Down to the middle floor. Push the pin of the [[object/piano]] in the room west of the [[area/living-quarters]]: someone from the next room comes over to look. When he leans over the keys, push the pin again.",
           note: "Game data: any knock-out by this piano. The wiki describes the same two pushes in an escalation on this map. Done before the hack, while the floor is calm.",
           sources: [paris-hitmaps, paris-wiki-piano-47, paris-esc-wiki-videl, paris-peacock] }
       - { id: sheikh, at: poi/sheikh-salman-al-ghazali, do: Become the Sheikh, earns: [mission-story-guest-of-honor, chameleon], warn: [unseen],
@@ -556,7 +557,7 @@ runs:
           unverified: "The wiki only links a video; the game data counts one interaction at the auction while you wear this outfit. If no bid prompt appears, stand where he usually sits and wait for the next lot.",
           sources: [paris-wiki-excellency, paris-peacock] }
       - { id: dongle, at: item/laptop-dongle, do: Take the laptop dongle, earns: [the-key-to-the-auction], warn: [unseen],
-          text: "In [[area/cicada-security-control]] in the loft, take the [[item/laptop-dongle]] from the desk beside the seated bodyguard while he looks away.",
+          text: "In [[area/cicada-security-control]] on the top floor, take the [[item/laptop-dongle]] from the desk beside the seated bodyguard while he looks away.",
           sources: [paris-esc-wiki-kotti, paris-esc-ludo-83, paris-hitmaps, paris-peacock] }
       - { id: hack, at: object/iago-auction-laptop, do: Hack her laptop, earns: [mission-story-a-quick-break], warn: [unseen],
           text: "In the [[area/auction-office]], look at the laptop, then plug the dongle in when nobody is watching. The auction stops and she comes to check it.",
