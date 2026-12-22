@@ -3,23 +3,23 @@
 # node for and his own gear. People who walk a round get no map pin (owner rule 2026-12-18). Sources: Hitman wiki (Landslide
 # and its challenge pages), HITMAPS notes, ludo.guide parts 143 to 159, the game's challenge definitions (Peacock).
 - { id: target/marco-abiatti, type: target, name: Marco Abiatti, wiki: Marco Abiatti, aliases: [Abiatti, Marco],
-    summary: "Target. The mayoral candidate. Walks the harbour rally with a bodyguard, takes the main stage, drinks at the harbour wine booth, confesses in the church and meets Salvatore Bravuomo in his office in the town hall. Goes to the north side of the graveyard only if his meeting is rescheduled, and to the fireworks barge only with the photographer." }
+    summary: "Target. The mayoral candidate. Walks the rally on the beach square with a bodyguard, takes the main stage, drinks at the wine booth there, confesses in the church and meets Salvatore Bravuomo in his office in the town hall. Goes to the north side of the graveyard only if his meeting is rescheduled, and to the fireworks barge only with the photographer." }
 - { id: npc/father-francesco, type: npc, name: Father Francesco, wiki: Father Francesco, pin: poi/father-francesco,
     summary: "The priest. Hides on the balcony of the church. Played on the organ, he comes down; after Abiatti's confession both climb the tower, where Abiatti threatens him." }
 - { id: npc/salvatore-bravuomo, type: npc, name: Salvatore Bravuomo, wiki: Salvatore Bravuomo, aliases: [Bravuomo, Salvatore],
-    summary: "Abiatti's lawyer. Uses a locked toilet in the restrooms of the town hall square, then meets Abiatti in his office upstairs. Knocked out, he keeps Abiatti at the harbour." }
+    summary: "Abiatti's lawyer. Uses a locked cabin in the public toilets of the town hall square, then meets Abiatti in his office upstairs. Knocked out, he keeps Abiatti on the beach square." }
 - { id: npc/photographer, type: npc, name: The photographer,
-    summary: "Walks past the toilet cabins by the lower entrance of the Sanguine shop. In his outfit you can lead Abiatti to the fireworks barge." }
-- { id: disguise/bodyguard, type: disguise, name: Bodyguard, wiki: Bodyguard (Landslide), summary: "Taken from the guard lured into the church restrooms with a coin. The written guide calls it the master outfit of this mission." }
+    summary: "Walks past the toilet cabins below the Sanguine Shop. In his outfit you can lead Abiatti to the fireworks barge." }
+- { id: disguise/bodyguard, type: disguise, name: Bodyguard, wiki: Bodyguard (Landslide), summary: "Taken from the guard lured into the public toilets east of the morgue with a coin. The written guide calls it the master outfit of this mission." }
 - { id: disguise/red-plumber, type: disguise, name: Red Plumber, summary: "Taken from the red plumber in the sewers." }
 - { id: disguise/green-plumber, type: disguise, name: Green Plumber, summary: "Taken from the green plumber in the sewers." }
 - { id: disguise/church-staff, type: disguise, name: Church Staff, summary: "Taken from the church staff man in the church basement." }
 - { id: disguise/priest, type: disguise, name: Priest, wiki: Father Francesco (outfit), pin: poi/father-francesco, summary: "Father Francesco's outfit. Wearing it pays Changing Collar; Abiatti confesses to it." }
 - { id: disguise/photographer, type: disguise, name: Photographer, summary: "The photographer's outfit; lets you lead Abiatti to the fireworks barge." }
 - { id: disguise/salvatore-bravuomo, type: disguise, name: Salvatore Bravuomo, aliases: [Lawyer], summary: "The lawyer's outfit. Wearing it pays I Object!; the guards lead it to Abiatti's meeting, with a frisk." }
-- { id: disguise/bohemian, type: disguise, name: Bohemian, summary: "Taken from the man in the Hippie's apartment at the top of the town hall tower." }
-- { id: disguise/security, type: disguise, name: Security, summary: "Taken from the guard in the secondary office of the town hall." }
-- { id: object/destroy-evidence, summary: "Two recorders: the church basement and the secondary office of the town hall." }
+- { id: disguise/bohemian, type: disguise, name: Bohemian, summary: "Taken from the man in the Hippie's Apartment." }
+- { id: disguise/security, type: disguise, name: Security, summary: "Taken from the guard in the level 6 office of the town hall." }
+- { id: object/destroy-evidence, summary: "Two recorders: the church basement and the level 6 office of the town hall." }
 - { id: object/pen, summary: "On the desk in Bravuomo's office. Abiatti stands in front of it during the meeting." }
 - { id: object/loudspeaker, summary: "The speakers over the stage. Abiatti stands under the east one above the back of the stage." }
 
@@ -29,6 +29,40 @@
 - { id: item/fiber-wire, type: item, name: Fiber Wire, wiki: Fiber Wire, summary: "Your garrote." }
 - { id: item/lethal-poison-vial, type: item, name: Lethal Poison Vial, wiki: Lethal Poison Vial, summary: "One dose for a glass." }
 - { id: item/remote-breaching-charge, type: item, name: Remote Breaching Charge, wiki: Remote Breaching Charge, summary: "Your small remote charge. On the winch it drops the church bell." }
+- { id: pickup/ica-safe-house, type: pickup, name: ICA Safe House, summary: "The only agency pickup of this mission (Hitman wiki, Landslide). HITMAPS has no pin for it here." }
+
+# Areas of the in-game map. HITMAPS has no area pins for this mission; names and positions are those of its World of Tomorrow page, the
+# same town map (the shared nodes of both pages lie within about half a unit of each other). Only the areas the guide names.
+- { id: area/apartments, type: area, name: "Apartments", kind: Area,
+    locations: [{ floor: 2, x: 94.13, y: -82.25 }, { floor: 3, x: 93.5, y: -83.25 }] }
+- { id: area/beach, type: area, name: "Beach", kind: Area,
+    locations: [{ floor: 0, x: 78.47, y: -82.2 }, { floor: 1, x: 78.47, y: -82.22 }, { floor: 2, x: 78.47, y: -82.22 }, { floor: 3, x: 78.47, y: -82.22 }, { floor: 4, x: 78.47, y: -82.22 }, { floor: 5, x: 78.47, y: -82.22 }, { floor: 6, x: 78.47, y: -82.22 }, { floor: 7, x: 78.47, y: -82.22 }] }
+- { id: area/beach-square, type: area, name: "Beach Square", kind: Area,
+    locations: [{ floor: 1, x: 86.88, y: -81.31 }, { floor: 2, x: 87.25, y: -81.13 }, { floor: 3, x: 86.75, y: -81.75 }, { floor: 5, x: 86.38, y: -80.88 }, { floor: 6, x: 87.13, y: -80.75 }, { floor: 7, x: 86.69, y: -79.94 }] }
+- { id: area/bell-tower, type: area, name: "Bell Tower", kind: Area,
+    locations: [{ floor: 6, x: 73.19, y: -60.63 }] }
+- { id: area/catacombs, type: area, name: "Catacombs", kind: Area,
+    locations: [{ floor: 0, x: 77.28, y: -64.53 }] }
+- { id: area/church, type: area, name: "Church", kind: Area,
+    locations: [{ floor: 1, x: 76.56, y: -64.13 }] }
+- { id: area/graveyard, type: area, name: "Graveyard", kind: Area,
+    locations: [{ floor: 1, x: 66.19, y: -54.31 }, { floor: 2, x: 65.31, y: -53.31 }, { floor: 3, x: 65.94, y: -54.19 }, { floor: 5, x: 64.5, y: -53.25 }, { floor: 6, x: 65.19, y: -53.94 }, { floor: 7, x: 64.69, y: -53.56 }] }
+- { id: area/hairdresser, type: area, name: "Hairdresser", kind: Area,
+    locations: [{ floor: 1, x: 93.88, y: -73.41 }] }
+- { id: area/hippies-apartment, type: area, name: "Hippie's Apartment", kind: Area,
+    locations: [{ floor: 7, x: 117, y: -99 }] }
+- { id: area/morgue, type: area, name: "Morgue", kind: Area,
+    locations: [{ floor: 1, x: 82.44, y: -60.81 }] }
+- { id: area/pier, type: area, name: "Pier", kind: Area,
+    locations: [{ floor: 0, x: 53.84, y: -91.78 }, { floor: 1, x: 53.84, y: -91.78 }, { floor: 2, x: 53.84, y: -91.78 }, { floor: 3, x: 53.84, y: -91.78 }, { floor: 4, x: 53.84, y: -91.78 }, { floor: 5, x: 53.84, y: -91.78 }, { floor: 6, x: 53.84, y: -91.78 }, { floor: 7, x: 53.84, y: -91.78 }] }
+- { id: area/sanguine-shop, type: area, name: "Sanguine Shop", summary: "The map puts this label on the cafe; the clothing shop is next door to the west.", kind: Area,
+    locations: [{ floor: 2, x: 81.63, y: -92.19 }] }
+- { id: area/town-hall, type: area, name: "Town Hall", kind: Area,
+    locations: [{ floor: 5, x: 117.09, y: -96.28 }, { floor: 6, x: 116.38, y: -95.75 }] }
+- { id: area/town-hall-square, type: area, name: "Town Hall Square", kind: Area,
+    locations: [{ floor: 3, x: 107.63, y: -97.75 }] }
+- { id: area/winery, type: area, name: "Winery", kind: Area,
+    locations: [{ floor: 1, x: 92.38, y: -74.22 }] }
 
 # Rewards of the cross-map classics tiers (game data, GLOBAL/_CLASSICS_CHALLENGES.json; names from the Hitman wiki).
 - { id: unlock/lethal-pills, type: unlock, name: Lethal Pills, wiki: Lethal Pills, summary: "Reward for Silent Assassin, Suit Only ×5 (counts across all maps)." }

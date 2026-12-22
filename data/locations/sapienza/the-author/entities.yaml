@@ -3,23 +3,23 @@
 # node for, his own gear and the unlocks. People who walk a round get no map pin (owner rule 2026-12-18). Sources: Hitman wiki
 # (The Author, Craig Black, Brother Akram, Super Fan), HITMAPS notes, ludo.guide parts 316 to 327, Peacock game data.
 - { id: target/craig-black, type: target, name: Craig Black, wiki: Craig Black, aliases: [Craig],
-    summary: "Target. The author. Reads and signs books in the church with his bodyguard, drinks from his bottle there, walks out into the graveyard now and then. Comes to the crypt for a photo shoot once the lamp works. At the stroke of midnight (about ten minutes in, or earlier via the clockworks) he meets Akram on the north wall of the graveyard, takes the virus and leaves by the town gate." }
+    summary: "Target. The author. Reads and signs books in the church with his bodyguard, drinks from his bottle there, walks out into the graveyard now and then. Comes to the catacombs for a photo shoot once the lamp works. At the stroke of midnight (about ten minutes in, or earlier via the clockworks) he meets Akram on the north wall of the graveyard, takes the virus and leaves by the Town Gate." }
 - { id: target/brother-akram, type: target, name: Brother Akram, wiki: Brother Akram, aliases: [Akram],
-    summary: "Target. Meditates in his apartment upstairs in his building near the beach square, with four bodyguards, and breathes the steam of the pot on his stove. Carries the virus to the meeting and goes home afterwards." }
+    summary: "Target. Meditates in his apartment upstairs in the Apartments by the beach square, with four bodyguards, and breathes the steam of the pot on his stove. Carries the virus to the meeting and goes home afterwards." }
 - { id: npc/super-fan, type: npc, name: The Super Fan, aliases: [James King],
-    summary: "Craig Black's masked fan. Walks the sewers and phones near a junction with a container; carries a reading invitation." }
+    summary: "Craig Black's masked fan. Walks the sewers and phones where the tunnels meet by a container; carries a reading invitation." }
 - { id: npc/mike-vogt, type: npc, name: Mike Vogt, wiki: Mike Vogt,
-    summary: "The critic, at the terrace shops cafe. Carries a reading invitation." }
+    summary: "The critic, at the cafe of the Sanguine Shop. Carries a reading invitation." }
 - { id: disguise/super-fan, type: disguise, name: Super Fan, wiki: Super Fan (outfit), aliases: [Ghostly Fan],
     summary: "The white cloak and mask of the fan in the sewers. Church and sewers, not the graveyard or the morgue building. Needed for Purify the Spirits and True Fan." }
-- { id: disguise/craig-black, type: disguise, name: Craig Black (outfit), summary: "His own clothes. The church grounds, the crypt and Akram's apartment; Akram takes you for him at the meeting." }
-- { id: disguise/brother-akram, type: disguise, name: Brother Akram (outfit), summary: "Akram's red jacket. The church grounds except the morgue building and the crypt; Craig sees through it after a while at the meeting." }
+- { id: disguise/craig-black, type: disguise, name: Craig Black (outfit), summary: "His own clothes. The church grounds, the catacombs and Akram's apartment; Akram takes you for him at the meeting." }
+- { id: disguise/brother-akram, type: disguise, name: Brother Akram (outfit), summary: "Akram's red jacket. The church grounds except the morgue building and the catacombs; Craig sees through it after a while at the meeting." }
 - { id: disguise/bodyguard, type: disguise, name: Bodyguard, summary: "The black-suited guards; the outfit with the most access. Eleven of them see through it." }
-- { id: disguise/church-staff, type: disguise, name: Church Staff, summary: "From the church staff man behind the reading area." }
-- { id: object/pen, summary: "Behind the reading area. Craig stands in front of it while he signs books." }
-- { id: object/destroy-evidence, summary: "Three recorders: the church basement, Rocco's apartment and the secondary office of the town hall. One destroyed switches off every camera (ludo.guide part 323)." }
+- { id: disguise/church-staff, type: disguise, name: Church Staff, summary: "From the church staff man behind the book reading." }
+- { id: object/pen, summary: "Behind the screens of the book reading in the church. Craig stands in front of it while he signs books." }
+- { id: object/destroy-evidence, summary: "Three recorders: the church basement, Rocco's Apartment and the level 6 office of the town hall. One destroyed switches off every camera (ludo.guide part 323)." }
 - { id: poi/meeting-spot, summary: "The north wall of the graveyard, where Akram leaves the virus for Craig." }
-- { id: exit/harbor-boat, summary: "The speedboat at the pier." }
+- { id: exit/harbor-boat, summary: "The speedboat at the landing stage north of the beach." }
 
 - { id: item/krugermeier-2-2, type: item, name: Krugermeier 2-2, wiki: Krugermeier 2-2, summary: "Your small silenced pistol." }
 - { id: item/ica19-silverballer, type: item, name: ICA19 Silverballer, wiki: ICA19 Silverballer, summary: "Your silenced pistol." }
@@ -33,6 +33,41 @@
 - { id: unlock/super-fan-suit, type: unlock, name: Super Fan (suit), wiki: Super Fan (suit), summary: "Reward of True Fan. A suit for every mission." }
 - { id: unlock/explosive-pen, type: unlock, name: Explosive Pen, wiki: Explosive Pen, summary: "Reward of Boom Beats Blah. A small remote explosive." }
 - { id: item/ica-remote-explosive, type: item, name: ICA Remote Explosive, wiki: ICA Remote Explosive, summary: "Your remote explosive. Put down, walk away, set it off." }
+
+# Areas of the in-game map. HITMAPS has no area pins for this mission; names and positions are those of its World of Tomorrow page, the
+# same town map (the shared nodes of both pages lie within about half a unit of each other). Only the areas the guide names.
+- { id: area/apartments, type: area, name: "Apartments", kind: Area,
+    locations: [{ floor: 2, x: 94.13, y: -82.25 }, { floor: 3, x: 93.5, y: -83.25 }] }
+- { id: area/beach, type: area, name: "Beach", kind: Area,
+    locations: [{ floor: 0, x: 78.47, y: -82.2 }, { floor: 1, x: 78.47, y: -82.22 }, { floor: 2, x: 78.47, y: -82.22 }, { floor: 3, x: 78.47, y: -82.22 }, { floor: 4, x: 78.47, y: -82.22 }, { floor: 5, x: 78.47, y: -82.22 }, { floor: 6, x: 78.47, y: -82.22 }, { floor: 7, x: 78.47, y: -82.22 }] }
+- { id: area/beach-sewer-entrance, type: area, name: "Beach Sewer Entrance", kind: Area,
+    locations: [{ floor: 0, x: 82.53, y: -76.18 }] }
+- { id: area/bell-tower, type: area, name: "Bell Tower", kind: Area,
+    locations: [{ floor: 6, x: 73.19, y: -60.63 }] }
+- { id: area/catacombs, type: area, name: "Catacombs", kind: Area,
+    locations: [{ floor: 0, x: 77.28, y: -64.53 }] }
+- { id: area/church, type: area, name: "Church", kind: Area,
+    locations: [{ floor: 1, x: 76.56, y: -64.13 }] }
+- { id: area/graveyard, type: area, name: "Graveyard", kind: Area,
+    locations: [{ floor: 1, x: 66.19, y: -54.31 }, { floor: 2, x: 65.31, y: -53.31 }, { floor: 3, x: 65.94, y: -54.19 }, { floor: 5, x: 64.5, y: -53.25 }, { floor: 6, x: 65.19, y: -53.94 }, { floor: 7, x: 64.69, y: -53.56 }] }
+- { id: area/hairdresser, type: area, name: "Hairdresser", kind: Area,
+    locations: [{ floor: 1, x: 93.88, y: -73.41 }] }
+- { id: area/hippies-apartment, type: area, name: "Hippie's Apartment", kind: Area,
+    locations: [{ floor: 7, x: 117, y: -99 }] }
+- { id: area/ice-cream-shop, type: area, name: "Ice Cream Shop", kind: Area,
+    locations: [{ floor: 3, x: 116.97, y: -96.47 }, { floor: 4, x: 117.31, y: -97.25 }] }
+- { id: area/morgue, type: area, name: "Morgue", kind: Area,
+    locations: [{ floor: 1, x: 82.44, y: -60.81 }] }
+- { id: area/roccos-apartment, type: area, name: "Rocco's Apartment", kind: Area,
+    locations: [{ floor: 5, x: 98.03, y: -89.16 }] }
+- { id: area/sanguine-shop, type: area, name: "Sanguine Shop", summary: "The map puts this label on the cafe; the clothing shop is next door to the west.", kind: Area,
+    locations: [{ floor: 2, x: 81.63, y: -92.19 }] }
+- { id: area/town-hall, type: area, name: "Town Hall", kind: Area,
+    locations: [{ floor: 5, x: 117.09, y: -96.28 }, { floor: 6, x: 116.38, y: -95.75 }] }
+- { id: area/town-hall-tower, type: area, name: "Town Hall Tower", kind: Area,
+    locations: [{ floor: 7, x: 116, y: -92.63 }] }
+- { id: area/winery, type: area, name: "Winery", kind: Area,
+    locations: [{ floor: 1, x: 92.38, y: -74.22 }] }
 
 # Rewards of the cross-map classics tiers (game data, GLOBAL/_CLASSICS_CHALLENGES.json; names from the Hitman wiki).
 - { id: unlock/lethal-pills, type: unlock, name: Lethal Pills, wiki: Lethal Pills, summary: "Reward for Silent Assassin, Suit Only ×5 (counts across all maps)." }
