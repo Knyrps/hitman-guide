@@ -3,7 +3,33 @@ mission: Death in the Family
 kind: story
 wiki: Death_in_the_Family
 hitmaps: { game: hitman3, location: dartmoor, mission: death-in-the-family, variant: Professional }
-# Mastery is complete (level 20, 114,000 XP in the synced profile of 2026-12-18), so every start, pickup and loadout slot is open
-# (among them the Zachary's Bedroom start as the Private Investigator, mastery 16, and the Walking Cane, mastery 18) and the
-# mastery list is not tracked here.
-mastery: []
+# Mastery from the game data as kept by the Peacock project (contractdata/DARTMOOR/_DARTMOOR_MASTERY.json), names from the Hitman
+# wiki page "Death in the Family", section Mastery: every level matches. No own XpPerLevel or MaxLevel, so the defaults apply
+# (6,000 XP per level, top level 20 at 114,000 XP). The Garden Show's and the escalations' challenges pay into the same mastery
+# (LocationId LOCATION_PARENT_ANCESTRAL). No loadout limit on the location (LocationsData.json: LimitedLoadout false) and none on
+# the Main Road start. Two later starts are not listed separately: Main Road after the family gathering (mastery 18) and Behind
+# Mansion after the family gathering (mastery 19) share the entities start/main-road and start/behind-mansion with the earlier ones.
+mastery:
+  - { level: 1, ref: start/main-road }
+  - { level: 2, ref: pickup/deliveries }
+  - { level: 2, ref: unlock/lockpick-mk-iii-dartmoor }
+  - { level: 3, ref: pickup/bathroom }
+  - { level: 4, ref: start/garden }
+  - { level: 5, ref: pickup/greenhouse }
+  - { level: 5, ref: unlock/ica19-shortballer }
+  - { level: 6, ref: start/staff-room }
+  - { level: 7, ref: pickup/changing-room }
+  - { level: 7, ref: unlock/sedative-poison-vial-dartmoor }
+  - { level: 8, ref: start/behind-mansion }
+  - { level: 9, ref: pickup/graveyard }
+  - { level: 10, ref: unlock/ica-remote-audio-distraction-mk-iii }
+  - { level: 11, ref: start/library }
+  - { level: 12, ref: pickup/library }
+  - { level: 13, ref: unlock/kukri-knife }
+  - { level: 14, ref: pickup/hallway }
+  - { level: 15, ref: unlock/proximity-explosive-duck }
+  - { level: 16, ref: start/zacharys-bedroom }
+  - { level: 17, ref: pickup/laundry-room }
+  - { level: 18, ref: unlock/walking-cane }
+  - { level: 20, ref: unlock/classic-cut-long-coat-suit-with-gloves }
+  - { level: 20, ref: unlock/bartoli-woodsman-hunting-rifle }
