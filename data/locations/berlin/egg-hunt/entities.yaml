@@ -1,22 +1,36 @@
-# Berlin Egg Hunt. Map items and objects from HITMAPS (its own Berlin Egg Hunt mission; HITMAPS pins no eggs, rabbits, areas or
-# starts for it). This file adds the rabbits, the eggs and the Ducky pistol as named things without pins, and the rewards.
+# Berlin Egg Hunt. Map items and objects from HITMAPS (its own Berlin Egg Hunt mission, which has no eggs, rabbits, areas or
+# starts). The eggs, the Ducky pistol, the rabbit outfit and the two starts have pins on HITMAPS' Apex Predator map, in its Egg
+# Hunt variant; both use the same map and coordinates, so they are entered here by hand. The rabbits have no pin anywhere.
 # Sources: Hitman wiki (Berlin Egg Hunt, Duck Hunt, Oocyanin Hunt), the game data as kept by the Peacock project.
 - { id: target/white-rabbit, type: target, name: the White Rabbit, wiki: White Rabbit, aliases: [White Rabbit],
     summary: "A man in a white suit and rabbit mask who taunts you and teleports. A target only on level 3, after the other three rabbits: he runs to the Water Channels, then into the woods through a concrete cylinder to his hideout (wiki). Killing or knocking him out earlier is forbidden on level 1." }
 - { id: target/pink-rabbit, type: target, name: the Pink Rabbit, aliases: [Pink Rabbit, Pálmar],
-    summary: "Pálmar Ágúst Gíslason, an Icelandic party guy. Levels 1 and 2: dances by an egg light display near the crane; on level 2 he walks between two glowing eggs. Level 3: in the Chill Out area by the canal (wiki)." }
+    summary: "Pálmar Ágúst Gíslason, an Icelandic party guy. Levels 1 and 2: dances by an egg light display near the crane; on level 2 he walks between two glowing eggs. Level 3: at the Chill Out, by the canal (wiki)." }
 - { id: target/blue-rabbit, type: target, name: the Blue Rabbit, aliases: [Blue Rabbit, Halldór],
-    summary: "Halldór Einar Gíslason. Level 2: drinks juice at the Juice Bar and dances under a disco ball in a tree. Level 3: in the open Chill Out area, now and then behind a container (wiki)." }
+    summary: "Halldór Einar Gíslason. Level 2: drinks juice at the Juice Bar and dances under a disco ball in a tree. Level 3: in the open part of the Chill Out, now and then behind a container (wiki)." }
 - { id: target/red-rabbit, type: target, name: the Red Rabbit, aliases: [Red Rabbit, Gunnlaugur],
     summary: "Gunnlaugur Davíð Gíslason. Level 2: dances by the Water Channels south of the Chill Out (trespassing in your suit). Level 3: by the locked doors into the club near the Chill Out (wiki)." }
 - { id: item/red-easter-egg, type: item, name: red easter egg, aliases: [red egg],
-    summary: "Thrown at someone's feet, a lethal gas cloud; six on the map for all three levels: on the red girder by the Pink Rabbit, in an egg in the delivery area west of the Juice Bar, behind a locked container south of the Chill Out, behind the Chill Out bar by the staff trailer, behind the three-eyed pig silo, on containers in the staff area north of the canals (wiki)." }
+    locations: [{ floor: 0, x: 168.31, y: 409.56 }, { floor: 0, x: 226.12, y: 421.75 }, { floor: 0, x: 236.06, y: 401.25 }, { floor: 0, x: 260.0, y: 381.0 }, { floor: 0, x: 272.69, y: 369.75 }, { floor: 1, x: 254.25, y: 356.81 }],
+    summary: "Thrown at someone's feet, a lethal gas cloud; six on the map (HITMAPS), in this order: on the red girder by the Pink Rabbit, in a big egg west of the Juice Bar, behind a locked container on the west side of the Chill Out, behind the Chill Out bar by the staff trailer, behind the three-eyed pig silo, on containers in the staff area between the Chill Out and the Water Channels (wiki)." }
 - { id: item/blue-easter-egg, type: item, name: blue easter egg, aliases: [blue egg],
-    summary: "Thrown at someone's feet, a sedative gas cloud that knocks them out. Level 1 has one behind the two guards on the forest path, one in front of the frisking guard, one in front of the two guards at the staff area (wiki)." }
+    locations: [{ floor: 0, x: 175.5, y: 245.62 }, { floor: 0, x: 128.06, y: 306.72 }, { floor: 0, x: 170.44, y: 344.13 }],
+    summary: "Thrown at someone's feet, a sedative gas cloud that knocks them out. Level 1 has one behind the two guards on the forest path, one in front of the frisking guard, one in front of the two guards at the staff area (wiki); HITMAPS has more, the pins are these three." }
 - { id: item/green-easter-egg, type: item, name: green easter egg, aliases: [green egg], summary: "Emetic gas: the victim goes off to be sick (wiki)." }
 - { id: item/ducky-pistol, type: item, name: "ICA19 F/A Stealth \"Ducky\" Edition", wiki: "ICA19 F/A Stealth \"Ducky\" Edition", aliases: [Ducky pistol],
-    summary: "A silenced pistol hidden in a large egg around the back entrance (wiki, Duck Hunt); level 1's walkthrough finds it in an egg next to the two guards at the entrance to the staff area. The only weapon that counts for Duck Hunt." }
-- { id: disguise/yellow-rabbit-suit, type: disguise, name: Yellow Rabbit Suit, summary: "Taken from the man looking at a rabbit statue on level 1; levels 2 and 3 start in it and forbid changing out (wiki; game data)." }
+    locations: [{ floor: 0, x: 172.47, y: 377.34 }],
+    summary: "A silenced pistol in a big egg on the club's west side (HITMAPS), behind the two guards at the entrance to the staff area (wiki). The only weapon that counts for Duck Hunt." }
+- { id: disguise/yellow-rabbit-suit, type: disguise, name: Yellow Rabbit Suit, locations: [{ floor: 0, x: 120.63, y: 261.13 }], summary: "Taken from the man looking at a rabbit statue on level 1; levels 2 and 3 start in it and forbid changing out (wiki; game data)." }
+# HITMAPS start names of the Egg Hunt variant.
+- { id: start/into-the-forest, type: start, name: Into the Forest, summary: "The fixed start of level 1, at the south entrance of the forest (HITMAPS; wiki).", locations: [{ floor: 2, x: 236.49, y: 132.68 }] }
+- { id: start/outside-club-hoelle, type: start, name: Outside Club Hölle, summary: "The fixed start of levels 2 and 3, at the back of the queue (HITMAPS; wiki).", locations: [{ floor: 0, x: 160.25, y: 309.25 }] }
+# Areas of the Apex Predator map, same map and positions; HITMAPS' Egg Hunt mission has none.
+- { id: area/juice-bar, type: area, name: Juice Bar, kind: Area, icon: area, locations: [{ floor: 0, x: 257.63, y: 438.13 }] }
+- { id: area/chill-out, type: area, name: Chill Out, kind: Area, icon: area, locations: [{ floor: 0, x: 250.88, y: 402.81 }] }
+- { id: area/water-channels, type: area, name: Water Channels, kind: Area, icon: area, locations: [{ floor: 0, x: 270.06, y: 321.94 }] }
+- { id: area/radio-tower, type: area, name: Radio Tower, kind: Area, icon: area, locations: [{ floor: 0, x: 205.94, y: 210.69 }] }
+- { id: area/back-entrance, type: area, name: Back Entrance, kind: Area, icon: area, locations: [{ floor: 0, x: 191.88, y: 433.63 }] }
+
 - { id: unlock/the-yellow-rabbit-suit, type: unlock, name: The Yellow Rabbit Suit, wiki: The Yellow Rabbit Suit, summary: "Reward of Duck Hunt." }
 - { id: unlock/blue-easter-egg, type: unlock, name: Blue Easter Egg (reward), wiki: Blue Easter Egg, summary: "Reward of Oocyanin Hunt." }
 - { id: unlock/the-raver, type: unlock, name: The Raver, wiki: The Raver, summary: "Reward for completing the Berlin Egg Hunt." }

@@ -39,7 +39,8 @@ rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "A passed level is gone: the game offers the next one only. Read a level through before you start it."
   - "Every level ends at an exit. After Death in the Family your Dartmoor mastery is 20, so every start and slot is open where a level lets you choose."
-  - "The [[shortcut/balcony-ladder]] to the balcony of Zachary's bedroom and the [[shortcut/maintenance-ladder]] stand open since Death in the Family Run 1 (wiki: an opened shortcut can be used in the escalations)."
+  - "The [[shortcut/balcony-ladder]] to the balcony of [[area/zacharys-room]] and the [[shortcut/maintenance-ladder]] stand open since Death in the Family Run 1 (wiki: an opened shortcut can be used in the escalations)."
+  - "Map: north is the top. The ground floor is the map's level 0, the 1st floor level 1, the 2nd floor level 2; level 3 is the upper level of [[area/alexa-carlisles-office]] and the roof. [[area/secret-room]] is the label of four places: on level 1 beside [[area/zacharys-room]], beside the upper [[area/library]] and between the [[area/small-office]] and [[area/rebeccas-room]], on level 2 beside the [[area/private-room]]. A place in small letters is a description, not a map label."
 runs:
   - id: run-1
     title: "Escalation 1: The Baskerville Barney"
@@ -65,7 +66,7 @@ runs:
       gear: [gear/emetic-poison, gear/taser]
       smuggle: null
       notes:
-        - "The silenced pistol shoots the chandelier chains. The emetic poison is the fallback for [[target/edward-carlisle]] (the wiki uses the emetic rat poison by the bins outside the [[area/dining-room]]); the taser electrifies his puddle from a distance on level 3 (wiki). Coins and propane flasks come from the map."
+        - "The silenced pistol shoots the chandelier chains. The emetic poison is the fallback for [[target/edward-carlisle]] (the wiki uses the [[item/emetic-rat-poison]] by the bins outside the [[area/dining-room]]); the taser electrifies his puddle from a distance on level 3 (wiki). Coins and propane flasks come from the map."
     legs:
       - id: l1
         do: "Level 1: Death in the Family Run 6"
@@ -73,12 +74,15 @@ runs:
         note: "The wiki's level 1 from the [[start/library]]: [[target/patrick-carlisle]] under the [[area/library]] chandelier, [[target/emma-carlisle]] lured with a coin under a [[area/sitting-room]] one, [[target/gregory-carlisle]] under his when the crash makes him stand."
         sources: [dartmoor-esc-wiki-baskerville, dartmoor-wiki-full-bodied, dartmoor-peacock]
       - id: l2-family
+        at: object/radio#0
+        marks: [object/radio#0, "object/chandelier#15", "object/window#0"]
         do: "Level 2: Rebecca and Edward, then the three again"
-        text: "In your suit. Up the [[area/library]] stairs, switch on the radio at the top, knock out the staff woman who comes and box her. Shoot the chandelier between the [[area/trophy-room]] and the [[area/sitting-room]] on [[target/rebecca-carlisle]]. Push [[target/edward-carlisle]] out of the open [[area/dining-room]] window, lured there with coins. The other three as on level 1; out by any exit."
+        text: "In your suit. Up the [[area/library]] stairs, switch on the [[object/radio]] at the top, knock out the staff woman who comes and box her. Shoot the chandelier between the [[area/trophy-room]] and the [[area/sitting-room]] on [[target/rebecca-carlisle]]. Push [[target/edward-carlisle]] out of the open [[object/window]] in the north-east corner of the [[area/dining-room]], lured there with coins. The other three as on level 1; out by any exit."
         note: "Wiki: watch the guard looking for his locker key outside the [[area/dining-room|Dining Room]] window and the two patrolling guards."
         sources: [dartmoor-esc-wiki-baskerville, dartmoor-peacock]
       - id: l3
         earns: [the-baskerville-barney]
+        marks: ["object/chandelier#12", "object/chandelier#13", "object/window#0"]
         do: "Level 3: all five within 60 seconds each"
         text: "First, before the clock runs: knock out [[target/rebecca-carlisle]] and leave her on the balcony outside the [[area/trophy-room]], and [[target/patrick-carlisle]] behind the table and trunks at the back of the [[area/library]]. Then the chain: the two [[area/sitting-room]] chandeliers, the two dumps (railing, window), [[target/edward-carlisle]] last at his window. Out by any exit."
         note: "Wiki: Edward is the farthest; if he is too slow to reach, poison him, knock him out while he is sick, overflow the sink and leave a car battery by him, then throw it into the puddle when his turn comes."
@@ -92,7 +96,7 @@ runs:
     ruleset: none
     levels: [{ level: 1, from: start }, { level: 2, from: l2-razor }, { level: 3, from: l3-shotgun }]
     status: { kills: "Level 1: any way. Level 2: the barber razor only. Level 3: the hunting shotgun only, and nobody but the targets.", seen: "Being seen fails nothing, but everybody treats you as a trespasser.", bodies: "Level 2: every dead or unconscious body hidden before you leave. Levels 1 and 3: ok.", cameras: "none on this map (HITMAPS)", clothes: "The [[unlock/formal-hunting-attire|Formal Hunting Attire]] the contract gives you, never changed.", weapon: "level 1 push; level 2 [[item/barber-razor]]; level 3 [[item/bartoli-hunting-shotgun-deluxe]]", exit: "[[exit/river-bridge]]", alive: [{ who: "the lawyer in the [[area/small-office]] on level 3 (Targets Only there); nobody else needs to live" }] }
-    goal: "From the fixed start behind the mansion in the [[unlock/formal-hunting-attire|Formal Hunting Attire]] with nothing in your pockets: level 1, [[target/lucian-barker]] pushed off the balcony of [[area/zacharys-room]] and [[target/ben-moore]] pushed out of the [[area/small-office]] window; level 2 the same two and [[target/isaac-hunter]] with the [[item/barber-razor]], every body hidden; level 3 those three and the two bodyguards on the office balcony with the [[item/bartoli-hunting-shotgun-deluxe]]. Out by the [[exit/river-bridge]] each time."
+    goal: "From the fixed start behind the mansion in the [[unlock/formal-hunting-attire|Formal Hunting Attire]] with nothing in your pockets: level 1, [[target/lucian-barker]] pushed off the balcony of [[area/zacharys-room]] and [[target/ben-moore]] pushed out of the [[area/small-office]] window; level 2 the same two and [[target/isaac-hunter]] with the [[item/barber-razor]], every body hidden; level 3 those three and the two bodyguards on the balcony outside [[area/alexa-carlisles-office]] with the [[item/bartoli-hunting-shotgun-deluxe]]. Out by the [[exit/river-bridge]] each time."
     rules:
       - "Every level: fixed start behind the mansion, Restricted Loadout, No Disguise Changes; a target counts only while you wear the hunting attire (game data). Starting level 1 pays [[challenge/the-percival-passage-start]] and the [[unlock/formal-hunting-attire|Formal Hunting Attire]]."
       - "Level 1 starts just before Alexa gathers her family for the meeting (wiki)."
@@ -116,9 +120,9 @@ runs:
         text: "Along the east side of the [[area/garden]] to the [[shortcut/balcony-ladder]] and up to the balcony of [[area/zacharys-room]], where [[target/lucian-barker]] stands alone. Push him over the railing: an accident, so his body being found does no harm."
         sources: [dartmoor-esc-wiki-percival, dartmoor-hitmaps]
       - id: l1-moore
-        at: area/small-office
+        at: "object/window#1"
         do: "Level 1: Moore pushed out of the Small Office window"
-        text: "Through [[area/zacharys-room]] and wait in the corridor between it and the [[area/small-office]] until [[target/ben-moore]] stands at the window. Go in, keeping away from the lawyer, and push him out of the window."
+        text: "Through [[area/zacharys-room]] and wait in the corridor between it and the [[area/small-office]] until [[target/ben-moore]] stands at the [[object/window]]. Go in, keeping away from the lawyer, and push him out of the window."
         note: "Wiki alternative: shoot both from the ground with the Hackl 9S Covert from south of the [[area/trophy-room]], but the guards there make that hard."
         sources: [dartmoor-esc-wiki-percival]
       - id: l1-exit
@@ -129,13 +133,14 @@ runs:
         sources: [dartmoor-esc-wiki-percival, dartmoor-hitmaps, dartmoor-peacock]
       - id: l2-razor
         at: item/barber-razor
-        do: "Level 2: the barber razor from the 1st-floor bathroom"
-        text: "Up the [[shortcut/balcony-ladder]] again, through the house to the 1st-floor bathroom and take the [[item/barber-razor]]."
-        unverified: "The wiki reaches the bathroom from the [[area/trophy-room]] balcony by a pipe and an open window; from Zachary's balcony the way through the corridors is not described. If guards block it, go round by the pipe."
+        do: "Level 2: the barber razor from the bathroom on the 1st floor"
+        text: "Up the [[shortcut/balcony-ladder]] again, through the house to the bathroom east of [[area/emma-and-gregorys-room]] on the 1st floor and take the [[item/barber-razor]]."
+        unverified: "The wiki reaches the bathroom from the [[area/trophy-room]] balcony by a pipe and an open window; from Zachary's balcony the way through the corridors is not described. If guards block it, go round by that [[object/pipe]] on the north wall."
         sources: [dartmoor-esc-wiki-percival, dartmoor-hitmaps]
       - id: l2-kills
+        marks: ["object/pipe#1"]
         do: "Level 2: Barker, Moore and Hunter by the razor, all hidden"
-        text: "Kill [[target/lucian-barker]] with the razor on the balcony and hide him in the closet of [[area/zacharys-room]]; kill [[target/ben-moore]] and box him in the [[area/small-office]]. Over the ledge, across the front to the pipe up to the office balcony. Past the two bodyguards into [[area/alexa-carlisles-office]], throw the razor at [[target/isaac-hunter]]'s head and box him under the stairs."
+        text: "Kill [[target/lucian-barker]] with the razor on the balcony and hide him in the closet of [[area/zacharys-room]]; kill [[target/ben-moore]] and box him in the [[area/small-office]]. Over the ledge, west along the north wall to the [[object/pipe]] up to the office's balcony. Past the two bodyguards into [[area/alexa-carlisles-office]], throw the razor at [[target/isaac-hunter]]'s head and box him under the stairs."
         sources: [dartmoor-esc-wiki-percival, dartmoor-peacock]
       - id: l2-exit
         at: exit/river-bridge
@@ -144,8 +149,9 @@ runs:
         sources: [dartmoor-esc-wiki-percival]
       - id: l3-shotgun
         at: item/bartoli-hunting-shotgun-deluxe
+        marks: ["object/pipe#1", "object/pipe#2", item/bartoli-hunting-shotgun-deluxe]
         do: "Level 3: the hunting shotgun above the office"
-        text: "By the same way to the balcony of [[area/alexa-carlisles-office]], then up the other pipe there to the top of the house, where the [[item/bartoli-hunting-shotgun-deluxe]] and its ammunition lie at the top of the stairs above the office."
+        text: "By the same way to the balcony of [[area/alexa-carlisles-office]], then up the other [[object/pipe]] there to level 3, where the [[item/bartoli-hunting-shotgun-deluxe]] and its ammunition lie at the top of the stairs above the office."
         note: "Game data: the level's only allowed kill weapon is the Deluxe version of the Bartoli Hunting Shotgun; it is the one lying here, not the ones behind glass on the ground floor."
         sources: [dartmoor-esc-wiki-percival, dartmoor-hitmaps]
       - id: l3-kills
@@ -156,9 +162,10 @@ runs:
         sources: [dartmoor-esc-wiki-percival, dartmoor-peacock]
       - id: l3-exit
         at: exit/river-bridge
+        marks: ["object/pipe#3", exit/river-bridge]
         earns: [the-percival-passage]
         do: "Level 3: out by the river bridge"
-        text: "Round the outside, onto the small balcony, down and out by the [[exit/river-bridge]]. [[challenge/the-percival-passage]] pops and unlocks the [[unlock/bartoli-hunting-shotgun-deluxe]] and the Hunter's Briefcase."
+        text: "Round the outside, onto the small balcony at the east end of the corridor beside [[area/zacharys-room]], down its [[object/pipe]] and out by the [[exit/river-bridge]]. [[challenge/the-percival-passage]] pops and unlocks the [[unlock/bartoli-hunting-shotgun-deluxe]] and the Hunter's Briefcase."
         sources: [dartmoor-esc-wiki-percival, dartmoor-peacock]
 
 
@@ -218,19 +225,19 @@ runs:
       - id: l2-rest
         do: "Level 2: Graham, Sharp and Moss, out by a shell"
         earns: [self-care-2, sleeper-agent-2]
-        text: "[[target/jude-graham]]: turn on the faucet in the top-right corner of the [[area/garden]] and throw the car battery from the shell by the [[disguise/mansion-guard|mansion guard]] into the puddle. [[target/flynn-sharp]]: the battery into his puddle by the crates, or push him into the pond. [[target/jane-moss]]: push her over the balcony railing when the bodyguard looks away. Out by a shell."
+        text: "[[target/jude-graham]]: turn on the faucet in the top-right corner of the [[area/garden]] and throw the car battery from the shell by the [[disguise/mansion-guard|mansion guard]] into the puddle. [[target/flynn-sharp]]: the battery into his puddle by the crates, or push him into the pond. [[target/jane-moss]]: push her over the railing of the balcony outside the [[area/trophy-room]] when the bodyguard looks away. Out by a shell."
         sources: [dartmoor-esc-wiki-sloth, dartmoor-peacock]
       - id: l3
         do: "Level 3: the SMG, Fernsby, Hunt and Ford"
         earns: [tortoise-and-the-hare-3]
-        text: "The jogger runs round the outside of the manor: shoot her first from a southern balcony with the rifle there. Take the [[unlock/slapdash-smg|Slapdash SMG]] from the shell above the [[area/foyer]]. Drop a [[area/sitting-room]] chandelier on [[target/mr-fernsby]] and the [[area/foyer]] one on [[target/lawrence-hunt]]; push [[target/aron-ford-jr]] out of the window of [[area/rebeccas-room]]."
+        text: "The jogger runs round the outside of the manor: shoot her first with the rifle on a balcony on the south side. Take the [[unlock/slapdash-smg|Slapdash SMG]] from the shell above the [[area/foyer]]. Drop a [[area/sitting-room]] chandelier on [[target/mr-fernsby]] and the [[area/foyer]] one on [[target/lawrence-hunt]]; push [[target/aron-ford-jr]] out of the window of [[area/rebeccas-room]]."
         note: "Wiki: a rifle lies on the southern balconies of the 1st and 2nd floors on this level."
         unverified: "No source hides her body here; shoot her where she falls out of sight of the guards. The vitality limit is 30%, so there is room to wait for a clear moment."
         sources: [dartmoor-esc-wiki-sloth, dartmoor-peacock]
       - id: l3-rest
         do: "Level 3: Mary Moore and Stone, out above the office"
         earns: [sabbatical, self-care-3, sleeper-agent-3]
-        text: "[[target/mary-moore]]: in [[area/alexa-carlisles-bedroom]], doors shut, the other staff member knocked out, the scissors from the bathroom thrown at her. [[target/ben-stone]]: lure him to the office balcony, kill him and box him. Exit above the office at the top of the stairs."
+        text: "[[target/mary-moore]]: in [[area/alexa-carlisles-bedroom]], doors shut, the other staff member knocked out, the scissors from the bathroom thrown at her. [[target/ben-stone]]: lure him to the balcony outside [[area/alexa-carlisles-office]], kill him and box him. Exit at the top of the office's stairs, on level 3."
         unverified: "The wiki route is written for completion, not for these feats; no source says whether anyone walks in on [[target/mary-moore]] before you leave."
         sources: [dartmoor-esc-wiki-sloth, dartmoor-peacock]
 
@@ -251,7 +258,7 @@ runs:
     goal: "From the [[area/private-room]], where your own body lies: on every level three waves stopped before any Inhibitor reaches the top floor, which pays the start, the level-1 feat, the three Power feats and the whole contract."
     rules:
       - "Game data: Restricted Loadout, No Disguise Changes, no penalty for non-target kills; enemies drop no weapons. The Power feats fail the moment an Inhibitor reaches the top floor; the level itself goes on."
-      - "Wiki method: collect throwables on the way down, then crouch behind cover near each entry and throw at the enemies without taking cover; they do not spot you. The groups arrive in this order: the staff area (east), the steps outside the [[area/sitting-room]] (north), the terrace outside the [[area/trophy-room]] (west), the main entrance into the [[area/foyer]] (south)."
+      - "Wiki method: collect throwables on the way down, then crouch behind cover near each entry and throw at the enemies without taking cover; they do not spot you. The groups arrive in this order: the staff side by the [[area/kitchen]] (east), the steps outside the [[area/sitting-room]] (north), the balcony outside the [[area/trophy-room]] (west), the main entrance into the [[area/foyer]] (south)."
       - "Wiki: the next countdown starts only when every Inhibitor of a wave is down. Knock one Inhibitor out instead of killing him and you have all the time you want to prepare; the radio in [[area/alexa-carlisles-office]] skips a countdown."
     loadout:
       start: "Fixed by the contract: [[area/private-room]]"
@@ -266,16 +273,16 @@ runs:
         do: "Level 1: three waves, nobody upstairs"
         earns: [the-wrath-termination-start, power-of-frenzy, the-wrath-termination-level-1]
         text: "Seven Deadly Sins Act 7 content: start the escalation. Take the throwables in the [[area/secret-room]] next to you and on the way down. Inhibitors are bodyguards with shotguns, their allies bikers with rifles: take the Inhibitors first, never at close range, by the throw-from-cover method at each entry. With the third wave down, return to your body."
-        note: "Game data: the start feat pops when the level starts, [[challenge/power-of-frenzy|Power of Frenzy]] and the level-1 feat when it ends. Wiki: the [[area/secret-room|secret room]] next to you holds a proximity explosive and the Roar Flash Grenade behind rusty-nail cabinets; a propane flask from the [[area/kitchen]] and a car battery open [[area/mr-fernsbys-office]]."
+        note: "Game data: the start feat pops when the level starts, [[challenge/power-of-frenzy|Power of Frenzy]] and the level-1 feat when it ends. Wiki: the [[area/secret-room]] next to you holds a proximity explosive and the Roar Flash Grenade behind rusty-nail cabinets; a propane flask from the [[area/kitchen]] and a car battery open [[area/mr-fernsbys-office]]."
         sources: [dartmoor-esc-wiki-wrath, dartmoor-peacock]
       - id: l2
         earns: [power-of-fury]
         do: "Level 2: three waves, nobody upstairs"
-        text: "Take the rusty nail in the [[area/private-room]] and throwables on the way down. Waves: the staff area, the terrace and the [[area/foyer]]; then also the [[area/sitting-room]]; then all four with two Inhibitors at some. Inhibitors are elite guards with shotguns: take them first, never at close range. With the third wave down, back to your body in the [[area/private-room]]."
+        text: "Take the rusty nail in the [[area/private-room]] and throwables on the way down. Waves: the staff side, the [[area/trophy-room]] and the [[area/foyer]]; then also the [[area/sitting-room]]; then all four with two Inhibitors at some. Inhibitors are elite guards with shotguns: take them first, never at close range. With the third wave down, back to your body in the [[area/private-room]]."
         note: "Wiki: the [[area/mr-fernsbys-office]] cabinets hold a Bartoli 12G Short H and a Bartoli Woodsman Hunting Rifle on this level; a propane flask from the [[area/kitchen]] thrown at its door and a car battery thrown after it open the door without spending a crowbar."
         sources: [dartmoor-esc-wiki-wrath, dartmoor-peacock]
       - id: l3
         earns: [power-of-rage, the-wrath-termination]
         do: "Level 3: three waves of armoured commandos"
-        text: "Same method. Inhibitors and allies are armoured commandos with silenced SMGs: explosives and thrown weapons work best. Open the [[area/mr-fernsbys-office]] cabinet with [[unlock/the-shashka-beast|the Shashka Beast]] with a nail; proximity explosives are in the crates of the secret rooms that open after waves 1 and 2. With the third wave down, back to your body."
+        text: "Same method. Inhibitors and allies are armoured commandos with silenced SMGs: explosives and thrown weapons work best. Open the [[area/mr-fernsbys-office]] cabinet with [[unlock/the-shashka-beast|the Shashka Beast]] with a nail; proximity explosives are in a crate of the [[area/secret-room]] by the upper [[area/library]] (open after wave 1) and of the one beside [[area/zacharys-room]] (after wave 2). With the third wave down, back to your body."
         sources: [dartmoor-esc-wiki-wrath, dartmoor-peacock]

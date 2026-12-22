@@ -44,7 +44,7 @@ intro: >-
   her office safe. Six runs, 134,000 XP, every challenge of the mission; mastery tops out at level 20 (114,000 XP) in Run 5. No
   shortcut is open at first, and the first playthrough offers only the [[exit/bike|motorcycle exit]], so Run 1 is unrated: the murder mystery
   as the [[disguise/private-investigator]], all three verdicts from one save, both ladders opened from above. Run 2 is
-  [[challenge/silent-assassin-suit-only]] up the new ladder into her [[area/private-room|private room]], Run 3 [[challenge/sniper-assassin]] from the
+  [[challenge/silent-assassin-suit-only]] up the new ladder into her [[area/private-room]], Run 3 [[challenge/sniper-assassin]] from the
   roof onto the open grave, Run 4 the family, the hammer and three deaths upstairs, Run 5 the final sweep with the photo shoot and
   the funeral. Run 6 is [[challenge/full-bodied]] inside the escalation The Baskerville Barney. Play order on this location: Runs 1
   to 5, then the bonus mission's unit, then the escalations unit, whose first level is Run 6 here. Left out: nothing
@@ -57,6 +57,8 @@ rules:
   - "Mastery opens the starts: [[start/garden]] at 4, [[start/staff-room]] at 6, [[start/behind-mansion]] at 8, [[start/library]] at 11, [[start/zacharys-bedroom]] at 16. Before that only the [[start/main-road]]."
   - "There is no security camera on this map (HITMAPS; wiki), so no run has a camera step."
   - "You own no wrench and no screwdriver: they come from the map (a [[item/wrench]] at the fountain, a [[item/screwdriver]] by the photographer's camera)."
+  - "Map: north is the top. The ground floor is the map's level 0, the 1st floor level 1, the 2nd floor level 2; level 3 is the upper level of [[area/alexa-carlisles-office]] and the roof. The [[area/library]] label is on level 0, but the room goes up to level 1 (the texts call that part the upper [[area/library]])."
+  - "One label, four places: a [[area/secret-room]] lies on level 1 beside [[area/zacharys-room]], beside the upper [[area/library]] and between the [[area/small-office]] and [[area/rebeccas-room]], and on level 2 beside the [[area/private-room]]. A place in small letters is a description, not a map label."
 blocks: true
 runs:
   - id: run-1
@@ -93,28 +95,28 @@ runs:
     legs:
       - id: wall
         at: start/main-road
+        marks: ["object/window#0"]
         do: Over the wall, after the investigator
         towards: [discover-dartmoor]
-        text: "From the [[start/main-road]] climb over the broken wall on the right and follow [[npc/phineas-whitmer]] towards the manor, keeping to the bushes. When he goes in, climb in through the window to the right of the main entrance."
-        sources: [dartmoor-ppx-mmo]
+        text: "From the [[start/main-road]] climb over the broken wall on the right and follow [[npc/phineas-whitmer]] towards the manor, keeping to the bushes. When he goes in, climb in through the [[object/window]] to the right of the main entrance."
+        sources: [dartmoor-ppx-mmo, dartmoor-hitmaps]
       - id: pi
         do: The investigator knocked out, his outfit on
         earns: [elementary-my-dear-diana]
         towards: [chameleon, discover-dartmoor]
         warn: [unseen]
-        text: "When he stops in the corridor, knock him out from behind, keep the side doors shut, hide him in the closet at the end of the corridor and put on the [[disguise/private-investigator]]."
-        sources: [dartmoor-ppx-mmo, dartmoor-peacock]
+        text: "When he stops in the corridor with the gun displays, east of the [[area/foyer]], knock him out from behind. Keep the side doors shut, hide him in the closet at the end of that corridor and put on the [[disguise/private-investigator]]."
+        sources: [dartmoor-ppx-mmo, dartmoor-gp-locations, dartmoor-peacock]
       - id: foyer
-        at: area/foyer
         do: Alexa in the Foyer, then Mr. Fernsby
         text: "Go to the [[area/foyer]] and meet [[target/alexa-carlisle|Alexa]]. Then follow [[npc/mr-fernsby]]: he takes you up to [[area/zacharys-room]]."
         sources: [dartmoor-ppx-mmo]
       - id: zachary
-        at: area/zacharys-room
-        marks: [intel/zacharys-suicide-note, intel/zacharys-laptop, intel/mansion-floor-plan, intel/secret-room]
-        do: "Zachary's room: six clues"
+        at: intel/zacharys-body
+        marks: [intel/zacharys-body, intel/whisky-glass-and-bottle, intel/zacharys-suicide-note, intel/zacharys-laptop, intel/mansion-floor-plan, intel/secret-room]
+        do: "Zachary's Room: six clues"
         towards: [house-cleaning]
-        text: "Scan Zachary's body and the whisky glass and bottle on the night table with [[item/your-camera]], read the [[intel/zacharys-suicide-note|suicide note]] and the [[intel/zacharys-laptop|laptop]], find the [[intel/secret-room]] and the [[intel/mansion-floor-plan|floor plan]]. Open the map: the camera clues carry a camera icon."
+        text: "Scan [[intel/zacharys-body]] and the [[intel/whisky-glass-and-bottle]] on the night table with [[item/your-camera]], read the [[intel/zacharys-suicide-note|suicide note]] and the [[intel/zacharys-laptop|laptop]], find the [[intel/secret-room]] and the [[intel/mansion-floor-plan|floor plan]]. Open the map: the camera clues carry a camera icon."
         sources: [dartmoor-ppx-mmo, dartmoor-hitmaps]
       - id: balcony
         at: shortcut/balcony-ladder
@@ -126,7 +128,6 @@ runs:
         unverified: "No source says whether the investigator may use the crowbar there unseen without trouble. If someone comes, wait on the balcony until they leave; the ladder is also opened from here in any later playthrough."
         sources: [dartmoor-ppx-shortcuts, dartmoor-wiki-shortcut-balcony, dartmoor-hitmaps, dartmoor-peacock-shortcuts]
       - id: info
-        at: area/foyer
         do: Back to Mr. Fernsby for more information
         text: "Down to [[npc/mr-fernsby]] in the [[area/foyer]] and ask him for more information. The suspects and the places to search appear in your Intel tab."
         sources: [dartmoor-ppx-mmo]
@@ -136,13 +137,13 @@ runs:
         text: "All on the ground floor, a green icon above their heads: [[npc/patrick-carlisle]] in the [[area/library]], [[npc/gregory-carlisle]] in the [[area/sitting-room]], [[npc/edward-carlisle]] in the [[area/dining-room]], [[npc/rebecca-carlisle]] between the [[area/trophy-room]] and the [[area/sitting-room]]. [[npc/emma-carlisle]] comes to complain to [[npc/gregory-carlisle|Gregory]]: wait by him."
         sources: [dartmoor-ppx-mmo]
       - id: emma-room
-        at: area/emma-and-gregorys-room
-        marks: [intel/letter-from-emmas-mother, intel/greenhouse-key-chain, item/walking-cane]
-        do: "Emma and Gregory's room: four clues and the cane"
+        at: "object/locked-door#0"
+        marks: [intel/letter-from-emmas-mother, intel/greenhouse-key-chain, intel/shoes-and-footprints, item/walking-cane]
+        do: "Emma and Gregory's Room: four clues and the cane"
         earns: [dya-like-dags]
         towards: [house-cleaning]
         warn: [unseen]
-        text: "1st floor, north-west wing: pick the door with your [[gear/lockpick]]. Read the [[intel/letter-from-emmas-mother]] and the [[intel/greenhouse-key-chain]], scan the shoes and footprints on the floor, and take the bulldog [[item/walking-cane]] while nobody looks in."
+        text: "[[area/emma-and-gregorys-room]] is on the 1st floor in the north-west: pick its door with your [[gear/lockpick]]. Read the [[intel/letter-from-emmas-mother]] and the [[intel/greenhouse-key-chain]], scan the [[intel/shoes-and-footprints]] on the floor, and take the bulldog [[item/walking-cane]] while nobody looks in."
         note: "HITMAPS: picking up the cane is suspicious in any outfit, and taking it completes [[challenge/dya-like-dags|D'ya Like Dags]]."
         sources: [dartmoor-ppx-mmo, dartmoor-hitmaps, dartmoor-peacock]
       - id: letter
@@ -150,22 +151,22 @@ runs:
         do: "The cane switch, Montgomery's letter"
         earns: [dogs-secrets]
         towards: [discover-dartmoor]
-        text: "With the [[item/walking-cane]] in your hand, use the [[object/mysterious-switch]] on the balcony of the upper [[area/library]]: a [[area/secret-room]] opens. Take [[intel/montgomerys-long-lost-letter]]; without it the verdict on Zachary is not offered."
+        text: "With the [[item/walking-cane]] in your hand, use the [[object/mysterious-switch]] on the east wall of the upper [[area/library]], by its north door: a [[area/secret-room]] opens. Take [[intel/montgomerys-long-lost-letter]]; without it the verdict on Zachary is not offered."
         note: "HITMAPS: the switch needs the cane, is unsuspicious only for the [[disguise/private-investigator]] and completes [[challenge/dogs-secrets|Dog's Secrets]]; the letter 'makes Zachary's suicide a viable conclusion'."
         sources: [dartmoor-hitmaps, dartmoor-ppx-all, dartmoor-peacock]
       - id: rebecca-room
-        at: area/rebeccas-room
-        marks: [intel/rebeccas-laptop]
-        do: "Rebecca's room: two clues"
+        at: "object/locked-door#1"
+        marks: [intel/rebeccas-notebook, intel/rebeccas-laptop]
+        do: "Rebecca's Room: two clues"
         towards: [house-cleaning]
-        text: "1st floor, south-east wing: pick the door. Scan [[npc/rebecca-carlisle|Rebecca]]'s notebook on the table with your camera and read [[intel/rebeccas-laptop]]."
+        text: "[[area/rebeccas-room]] is on the 1st floor in the south-east: pick its door. Scan [[intel/rebeccas-notebook]] on the table with your camera and read [[intel/rebeccas-laptop]]."
         sources: [dartmoor-ppx-mmo, dartmoor-hitmaps]
       - id: fernsby-office
-        at: area/mr-fernsbys-office
+        at: "object/locked-door#2"
         marks: [intel/zacharys-half-burnt-diary, intel/mr-fernsbys-list, intel/mr-fernsbys-pills]
-        do: "Mr. Fernsby's office: three clues"
+        do: "Mr. Fernsby's Office: three clues"
         towards: [house-cleaning]
-        text: "Ground floor, east of the [[area/foyer]]: pick the lock. Take [[intel/zacharys-half-burnt-diary]] from the fireplace, [[intel/mr-fernsbys-list]] and [[intel/mr-fernsbys-pills]]."
+        text: "[[area/mr-fernsbys-office]] is on the ground floor east of the [[area/foyer]], behind the south end of the [[area/staff-room]]: pick its lock. Take [[intel/zacharys-half-burnt-diary]] from the fireplace, [[intel/mr-fernsbys-list]] and [[intel/mr-fernsbys-pills]]."
         note: "HITMAPS: the diary excludes Zachary's suicide and the letter makes it possible again. PowerPyx collects every clue and is offered all three verdicts."
         sources: [dartmoor-ppx-mmo, dartmoor-hitmaps]
       - id: wrench
@@ -175,15 +176,14 @@ runs:
         sources: [dartmoor-ppx-all, dartmoor-forum-62-181, dartmoor-hitmaps]
       - id: greenhouse
         at: object/distillation-kit
-        marks: [intel/lab-equipment]
+        marks: ["object/locked-door#3", intel/lab-equipment, intel/poison-dosage-table]
         do: "The Greenhouse: two clues, the kit repaired"
         earns: [house-cleaning]
         towards: [discover-dartmoor]
-        text: "Pick the [[area/greenhouse]] door. Examine the [[intel/lab-equipment]], scan the poison dosage table to its right with your camera, then repair the [[object/distillation-kit]] with the wrench. Do not brew poison yourself: the kit is for [[npc/emma-carlisle|Emma]]."
+        text: "Pick the [[area/greenhouse]] door. Examine the [[intel/lab-equipment]], scan the [[intel/poison-dosage-table]] to its right with your camera, then repair the [[object/distillation-kit]] with the wrench. Do not brew poison yourself: the kit is for [[npc/emma-carlisle|Emma]]."
         note: "Game data: [[challenge/house-cleaning|House Cleaning]] counts the five rooms of interest; this is the fifth. Wiki: with the kit repaired, Emma uses it to poison [[target/alexa-carlisle|Alexa]]'s drink."
         sources: [dartmoor-ppx-mmo, dartmoor-ppx-all, dartmoor-wiki-emma, dartmoor-hitmaps, dartmoor-peacock]
       - id: report
-        at: area/foyer
         do: Reported to Mr. Fernsby, up to Alexa
         earns: [mission-story-means-motive-and-opportunity]
         text: "Back to [[npc/mr-fernsby]] in the [[area/foyer]]: tell him you are done. He leads you past the guards up to [[area/alexa-carlisles-office]]."
@@ -199,7 +199,6 @@ runs:
         text: "Sit down and accuse [[npc/mr-fernsby]]. [[target/alexa-carlisle|Alexa]] pardons him and calls a family meeting in the [[area/sitting-room]]."
         sources: [dartmoor-ppx-all, dartmoor-wiki-loyalty, dartmoor-wiki-zachary, dartmoor-peacock]
       - id: meeting-photo
-        at: area/sitting-room
         do: A photo of Alexa at the family meeting
         earns: [nothing-as-it-seems]
         text: "Down to the [[area/sitting-room]]. While [[target/alexa-carlisle|Alexa]] speaks to the family, stand behind her across the doorway and photograph her with your camera. Take several shots: photo challenges can take ten seconds or more to pop."
@@ -242,16 +241,17 @@ runs:
         earns: [someone-could-hurt-themselves]
         towards: [versatile-assassin]
         quicksave: "When she walks out."
-        text: "Wait for [[target/alexa-carlisle|Alexa]] to walk out onto the balcony, follow her and push her over the railing from behind when nobody looks."
-        note: "PowerPyx describes exactly this after the verdict: 'an accidental death'. Game data: an accident kill of the target pays [[challenge/someone-could-hurt-themselves|Someone Could Hurt Themselves]]."
+        text: "Wait for [[target/alexa-carlisle|Alexa]] to walk out of her office onto a balcony, follow her and push her over the railing from behind when nobody looks."
+        note: "PowerPyx describes exactly this after the verdict: 'an accidental death'. Game data: an accident kill of the target pays [[challenge/someone-could-hurt-themselves|Someone Could Hurt Themselves]]. The office has balconies on level 2 and one on its upper level (HITMAPS); the source does not say which one she uses, so follow her."
         sources: [dartmoor-ppx-mmo, dartmoor-peacock]
       - id: roof
         at: shortcut/maintenance-ladder
+        marks: ["object/window#1", shortcut/maintenance-ladder]
         do: Up to the roof, the maintenance ladder opened
         earns: [shortcut-maintenance-ladder]
         warn: [unseen]
         quicksave: "Before you climb."
-        text: "Up the stairs of [[area/alexa-carlisles-office]] to its upper level. From the stairs climb onto the ledge, shimmy along it above the stairs and out of the window onto the roof. Go to the top of the [[shortcut/maintenance-ladder]] and break it open with your [[gear/crowbar]]."
+        text: "Up the stairs of [[area/alexa-carlisles-office]] to its upper level. From the stairs climb onto the ledge, shimmy along it above the stairs and out of the [[object/window]] onto the roof. Go west to the top of the [[shortcut/maintenance-ladder]] and break it open with your [[gear/crowbar]]."
         note: "PowerPyx gives this way up from the office for the shortcut. Run 2 and Run 3 climb up this ladder from outside."
         unverified: "No source says how the office behaves after her fall. If people stop you on the stairs, leave the office, take the outfit of the lone [[disguise/bodyguard]] in the [[area/trophy-room]] (PowerPyx: he is easy to take, and the outfit is allowed on the 2nd floor) and come back up."
         sources: [dartmoor-ppx-shortcuts, dartmoor-wiki-shortcut-maintenance, dartmoor-ppx-all, dartmoor-ppx-casefile, dartmoor-hitmaps, dartmoor-peacock-shortcuts]
@@ -262,17 +262,17 @@ runs:
         sources: [dartmoor-peacock-contract, dartmoor-hitmaps]
 
   - id: run-2
-    title: "Run 2: Silent Assassin, Suit Only: the pillow in her private room"
+    title: "Run 2: Silent Assassin, Suit Only: the pillow in her Private Room"
     scope: m20
     ruleset: "Silent Assassin, Suit Only"
     status:
       kills: "Only [[target/alexa-carlisle|Alexa]]; the office guard is choked out, never killed."
-      bodies: "Box the office guard in the box of the office and [[target/alexa-carlisle|Alexa]] in the box of the passage."
+      bodies: "Box the office guard in the box of the office and [[target/alexa-carlisle|Alexa]] in the box of the [[area/secret-room]]."
       cameras: { is: allowed, say: "There are none on this map (HITMAPS)." }
       weapon: "the pillow in her room, or your lethal [[gear/lethal-poison|syringe]]; a coin for the guard; your [[gear/silenced-pistol]] only for the chandelier fallback"
       exit: "[[exit/bike]]"
       alive: [{ who: "everyone but [[target/alexa-carlisle|Alexa]]" }]
-    goal: "PowerPyx's published suit-only route, now that Run 1 opened the [[shortcut/maintenance-ladder]]: from the [[start/main-road]] round the back, up the pipes and the ladder, in through the office window, the guard choked out, the case file from the safe, then into the secret passage beside her [[area/private-room]]. The unicorn horn and the peep hole there, then the pillow while she cries into it, and out the same way to the motorcycle. Fallback kill: gameranx's moose chandelier from the office's top level."
+    goal: "PowerPyx's published suit-only route, now that Run 1 opened the [[shortcut/maintenance-ladder]]: from the [[start/main-road]] round the back, up the pipes and the ladder, in through the office window, the guard choked out, the case file from the safe, then into the [[area/secret-room]] beside her [[area/private-room]]. The unicorn horn and the peep hole there, then the pillow while she cries into it, and out the same way to the motorcycle. Fallback kill: gameranx's moose chandelier from the office's top level."
     rules:
       - "Game data: [[challenge/silent-assassin-suit-only|Silent Assassin, Suit Only]] fails on a non-target kill, a witness, a murdered body seen, a start in another outfit or any change of outfit; a knock-out alone does not fail it."
       - "Needs a ladder opened in Run 1. Main line the [[shortcut/maintenance-ladder]] (PowerPyx); if it is still shut, go in by the [[shortcut/balcony-ladder]] as the second step's yellow note says (gameranx)."
@@ -294,16 +294,18 @@ runs:
         sources: [dartmoor-ppx-saso]
       - id: climb
         at: shortcut/maintenance-ladder
+        marks: ["object/pipe#0", "object/pipe#1", shortcut/maintenance-ladder]
         do: Up the pipes and the maintenance ladder
-        text: "Climb the pipes outside the [[area/trophy-room]] entrance, shimmy right along the ledges to the next pipe and climb it to the [[shortcut/maintenance-ladder]]. Up the ladder to the roof."
-        unverified: "Run 1 opened this ladder in its last branch, from the roof (unconfirmed). If it is shut, take gameranx's way: up the [[shortcut/balcony-ladder]] into [[area/zacharys-room]], the bookshelf switch into the [[area/secret-room]], its door to the hallway, out of the window on the right and up the pipe to the office; skip the next step's window."
+        text: "Climb the [[object/pipe]] outside the west entrance of the [[area/trophy-room]], shimmy right along the ledges to the next pipe and climb it to the [[shortcut/maintenance-ladder]]. Up the ladder to the roof."
+        unverified: "Run 1 opened this ladder in its last branch, from the roof (unconfirmed). If it is shut, take gameranx's way: up the [[shortcut/balcony-ladder]] into [[area/zacharys-room]], the bookshelf switch into the [[area/secret-room]], its door to the 1st-floor hallway, out of the window on the right and up the pipe beside it to the office; skip the next step's window."
         sources: [dartmoor-ppx-saso, dartmoor-ppx-shortcuts, dartmoor-gameranx-saso]
       - id: guard
+        at: "object/window#1"
         do: In through the office window, the guard choked out
         warn: [unseen]
         quicksave: "On the roof, before the window."
-        text: "Climb in through the window of [[area/alexa-carlisles-office]]. Wait until only the one guard is inside, throw the coin to turn him, choke him from behind and put him in the box in the room."
-        sources: [dartmoor-ppx-saso, dartmoor-gameranx-saso]
+        text: "Climb in from the roof through the [[object/window]] above the stairs of [[area/alexa-carlisles-office]]. Wait until only the one guard is inside, throw the coin to turn him, choke him from behind and put him in the box in the room."
+        sources: [dartmoor-ppx-saso, dartmoor-gameranx-saso, dartmoor-hitmaps]
       - id: case-file
         at: object/safe
         marks: [object/armchair-button]
@@ -312,38 +314,39 @@ runs:
         sources: [dartmoor-ppx-saso, dartmoor-gameranx-saso, dartmoor-hitmaps, dartmoor-peacock-contract]
       - id: passage
         at: "object/button#1"
-        do: Through the private room into the passage
-        text: "Into the [[area/private-room]] on the left of the office (red padding on the walls). The [[object/button]] at its far end opens the secret passage: go in and close it behind you."
+        do: Through the Private Room into the Secret Room
+        text: "Into the [[area/private-room]] on the west side of the office (red padding on the walls). The [[object/button]] at its south end opens the [[area/secret-room]]: go in and close it behind you."
         sources: [dartmoor-ppx-saso, dartmoor-hitmaps]
       - id: horn
         at: "item/unicorn-horn#2"
-        do: The unicorn horn in the passage
+        do: The unicorn horn in the Secret Room
         earns: [magic-is-real]
-        text: "In the passage, pick up the [[item/unicorn-horn]] and put it down again."
-        note: "PowerPyx: the broken-off horn lies in this secret passage behind the [[area/private-room|private room]]. HITMAPS: obtaining one completes [[challenge/magic-is-real|Magic is Real]]."
+        text: "In the [[area/secret-room]], pick up the [[item/unicorn-horn]] and put it down again."
+        note: "PowerPyx: the broken-off horn lies in this secret passage beside the [[area/private-room]]. HITMAPS: obtaining one completes [[challenge/magic-is-real|Magic is Real]]."
         sources: [dartmoor-ppx-all, dartmoor-hitmaps, dartmoor-peacock]
       - id: peep
         at: "object/peep-hole#4"
         marks: ["object/peep-hole#4", "object/peep-hole#5"]
         do: Alexa through a peep hole
         earns: [peeping-47]
-        text: "Wait in the passage; she can take five to ten minutes to come. When [[target/alexa-carlisle|Alexa]] is in her office or the [[area/private-room]], look through one of the two [[object/peep-hole|peep holes]] HITMAPS marks for it."
+        text: "Wait in the [[area/secret-room]]; she can take five to ten minutes to come. When [[target/alexa-carlisle|Alexa]] is in her office or the [[area/private-room]], look through one of the two [[object/peep-hole|peep holes]] HITMAPS marks for it."
         sources: [dartmoor-ppx-saso, dartmoor-ppx-all, dartmoor-hitmaps, dartmoor-peacock]
       - id: kill
         at: "object/button#2"
         do: Smothered with her pillow
         earns: [sweet-dreams]
         towards: [tasteless-traceless, versatile-assassin]
-        quicksave: "When she has come into the private room alone."
-        text: "She comes in alone, curses, sits down and cries into a pillow; then she notices nothing. Open the door with the [[object/button]], walk up behind her and smother her with the pillow. Drag her into the passage, close the door and put her in the box there."
+        quicksave: "When she has come into her room alone."
+        text: "She comes in alone, curses, sits down and cries into a pillow; then she notices nothing. Open the door with the [[object/button]], walk up behind her and smother her with the pillow. Drag her into the [[area/secret-room]], close the door and put her in the box there."
         note: "PowerPyx: her bodyguard waits outside, and while she cries into the pillow you reach her from behind unnoticed (he chokes her). Wiki: in this room the player can smother her with a pillow. Hers is a murdered body: box it."
         unverified: "Poison option, unsourced: if the prompt offers your lethal syringe on her, use it instead; it may pay [[challenge/tasteless-traceless|Tasteless, Traceless]] too (Run 4 pays it for certain). If she never comes in alone, load the quick save and use the fallback: gameranx's chandelier from the office's top level, then [[challenge/sweet-dreams|Sweet Dreams]] in Run 4 (see the next step's note)."
         sources: [dartmoor-ppx-saso, dartmoor-wiki-alexa, dartmoor-wiki-sweet-dreams, dartmoor-forum-422, dartmoor-peacock]
       - id: out
         at: "object/button#3"
+        marks: ["object/button#3", "object/window#2", "object/pipe#0"]
         do: Out by the hallway door and the window
-        text: "Leave the passage by its other door, the [[object/button]] to the 2nd-floor hallway. Turn right at once and climb out of the open window at the end of the hallway. Shimmy left all the way to the balcony above the [[area/trophy-room]], hang from its ledge and slide down the pipe."
-        note: "Fallback (gameranx), if the pillow failed: on the office's top level, shoot the chain of the moose-antler [[object/chandelier]] when [[target/alexa-carlisle|Alexa]] stands under it; her guard splits off. That pays [[challenge/i-find-this-amoosing|I Find This Amoosing]]; the pillow then waits for Run 4's slot 3 (PowerPyx: drag her, knocked out, into the [[area/private-room|private room]])."
+        text: "Leave the [[area/secret-room]] by its other door, the [[object/button]] to the 2nd-floor hallway. Turn right at once and climb out of the open [[object/window]] at the west end of the hallway. Shimmy left all the way to the balcony on level 1 above the [[area/trophy-room]] entrance, hang from its ledge and slide down the [[object/pipe]]."
+        note: "Fallback (gameranx), if the pillow failed: on the office's top level, shoot the chain of the moose-antler [[object/chandelier]] when [[target/alexa-carlisle|Alexa]] stands under it; her guard splits off. That pays [[challenge/i-find-this-amoosing|I Find This Amoosing]]; the pillow then waits for Run 4's slot 3 (PowerPyx: drag her, knocked out, into the [[area/private-room]])."
         sources: [dartmoor-ppx-saso, dartmoor-gameranx-saso, dartmoor-ppx-all, dartmoor-hitmaps]
       - id: exit
         at: exit/bike
@@ -390,16 +393,18 @@ runs:
         sources: [dartmoor-ppx-saso, dartmoor-ppx-all]
       - id: climb
         at: shortcut/maintenance-ladder
+        marks: ["object/pipe#0", "object/pipe#1", shortcut/maintenance-ladder]
         do: Up the pipes and the maintenance ladder
-        text: "Up the pipes outside the [[area/trophy-room]], right along the ledges, up the next pipe and the [[shortcut/maintenance-ladder]] to the roof."
-        unverified: "If the ladder is shut (Run 1 opened it unconfirmed): up the [[shortcut/balcony-ladder]], through [[area/zacharys-room]] and the [[area/secret-room]] to the hallway, out of the window on the right and up the pipe to the office (gameranx). Do the next step there, then climb from the office stairs window onto the roof (PowerPyx, [[challenge/keep-calm-and-aim|Keep Calm and Aim]])."
+        text: "Up the [[object/pipe]] outside the west entrance of the [[area/trophy-room]], right along the ledges, up the next pipe and the [[shortcut/maintenance-ladder]] to the roof."
+        unverified: "If the ladder is shut (Run 1 opened it unconfirmed): up the [[shortcut/balcony-ladder]], through [[area/zacharys-room]] and the [[area/secret-room]] beside it to the hallway, out of the window on the right and up the pipe to the office (gameranx). Do the next step there, then climb from the office stairs window onto the roof (PowerPyx, [[challenge/keep-calm-and-aim|Keep Calm and Aim]])."
         sources: [dartmoor-ppx-saso, dartmoor-gameranx-saso, dartmoor-ppx-all]
       - id: guard
+        at: "object/window#1"
         do: The office guard choked out, the case file
         warn: [unseen]
         quicksave: "On the roof, before the window."
         marks: [object/safe]
-        text: "In through the window of [[area/alexa-carlisles-office]], turn the lone guard with the coin, choke him and box him. Press the [[object/armchair-button]] and take the [[item/case-file-on-arthur-edwards]] from the [[object/safe]] (1975). Back out through the window onto the roof."
+        text: "In through the roof [[object/window]] of [[area/alexa-carlisles-office]], turn the lone guard with the coin, choke him and box him. Press the [[object/armchair-button]] and take the [[item/case-file-on-arthur-edwards]] from the [[object/safe]] (1975). Back out through the window onto the roof."
         sources: [dartmoor-ppx-saso, dartmoor-hitmaps]
       - id: nests
         at: "item/birds-nest#0"
@@ -466,7 +471,7 @@ runs:
       - "No rating. Knock people out, do not kill them: the hammer challenge counts knock-outs (game data: pacified with a hammer), and found bodies would disturb [[target/alexa-carlisle|Alexa]]."
       - "Game data, one playthrough each: [[challenge/its-a-fhammerly-affair|It's a Fhammerly Affair]] needs [[npc/edward-carlisle|Edward]], [[npc/emma-carlisle|Emma]], [[npc/gregory-carlisle|Gregory]], [[npc/patrick-carlisle|Patrick]] and [[npc/rebecca-carlisle|Rebecca]] knocked out with a hammer; [[challenge/thornbridge-manor-keys|Thornbridge Manor Keys]] five keys picked up; [[challenge/tuppence|Tuppence]] both tokens. [[challenge/cue-balled|Cue Balled]] and [[challenge/second-hand-news|Second-Hand News]] knock out [[npc/patrick-carlisle|Patrick]] and [[npc/gregory-carlisle|Gregory]] with other items, so each is a branch before his hammer."
       - "Both tokens complete the case-file objective (HITMAPS), so this run's exit needs no safe."
-      - "Start: the [[start/library]] needs mastery 11 (60,000 XP). If a failed rating left you below it, start in the [[start/staff-room]] (mastery 6) as [[disguise/mansion-guard]] and first put on the unused [[disguise/mansion-staff]] outfit in the small room at the end of the corridor with the gun displays (Gamepressure); or play this location's bonus mission unit first (23,000 XP)."
+      - "Start: the [[start/library]] needs mastery 11 (60,000 XP). If a failed rating left you below it, start in the [[start/staff-room]] (mastery 6) as [[disguise/mansion-guard]] and first put on the unused [[disguise/mansion-staff]] outfit in the small room at the north end of the corridor with the gun displays, south-west of the [[area/dining-room]] (Gamepressure); or play this location's bonus mission unit first (23,000 XP)."
       - "Every knock-out is hidden at once, and each one gets a quick save before it: a found body sends [[target/alexa-carlisle|Alexa]] into lockdown and would spoil every branch after the save [[save/s4-kills|KILLS]]."
       - "A disguise you start in counts for [[challenge/chameleon|Chameleon]] only once you put it on again: changing back into the [[disguise/mansion-staff]] outfit after the guard's outfit counts it."
     loadout:
@@ -483,7 +488,7 @@ runs:
         earns: [voyeurism]
         towards: [discover-dartmoor]
         text: "From the [[start/library]] go into the 1st-floor hallway between the upper [[area/library]] and [[area/emma-and-gregorys-room]]. A maid and a bodyguard sometimes stand flirting by the wall: from where they cannot see you, photograph them together with your camera, several shots."
-        note: "Wiki: if they see you, they stop flirting for a while. On the [[start/staff-room]] fallback (see the rules), first take the unused [[disguise/mansion-staff]] outfit from the small room at the end of the gun-display corridor (Gamepressure) and put it on."
+        note: "Wiki: if they see you, they stop flirting for a while. On the [[start/staff-room]] fallback (see the rules), first take the unused [[disguise/mansion-staff]] outfit from the small room at the north end of the corridor with the gun displays (Gamepressure) and put it on."
         sources: [dartmoor-wiki-voyeurism, dartmoor-ppx-all, dartmoor-gp-locations, dartmoor-peacock]
       - id: hammer
         at: "item/hammer#2"
@@ -510,7 +515,6 @@ runs:
         text: "Load slot 1. This time knock out [[npc/patrick-carlisle]] with the [[item/hammer]] when nobody looks, and hide him in a container nearby."
         sources: [dartmoor-hitmaps, dartmoor-peacock]
       - id: edward
-        at: area/dining-room
         do: Edward knocked out at the piano
         earns: [elton-would-be-proud]
         towards: [its-a-fhammerly-affair]
@@ -565,7 +569,7 @@ runs:
         sources: [dartmoor-ppx-all, dartmoor-hitmaps, dartmoor-peacock-contract]
       - id: master
         at: item/mansion-master-key
-        do: The master key in his office
+        do: The master key in Mr. Fernsby's Office
         earns: [thornbridge-manor-keys]
         warn: [unseen]
         text: "Open [[area/mr-fernsbys-office]] with his key and take the [[item/mansion-master-key]] while nobody looks in."
@@ -586,12 +590,11 @@ runs:
         do: The guard's outfit from the staff locker, and back
         towards: [chameleon]
         warn: [unseen]
-        text: "Pick the staff locker in the staff quarters with your [[gear/lockpick]], put on the [[disguise/mansion-guard]] outfit inside, then at once change back into your [[disguise/mansion-staff]] outfit lying at your feet."
+        text: "In the small room north of the [[area/staff-room]] (where the [[pickup/changing-room]] pickup is) pick the staff locker with your [[gear/lockpick]], put on the [[disguise/mansion-guard]] outfit inside, then at once change back into your [[disguise/mansion-staff]] outfit lying at your feet."
         note: "HITMAPS: the locker needs the staff locker key or a lockpick. Both outfits now count for [[challenge/chameleon|Chameleon]]."
         sources: [dartmoor-hitmaps, dartmoor-ppx-all, dartmoor-peacock]
       - id: lawyer
-        at: area/small-office
-        marks: [intel/the-lawyers-files]
+        at: intel/the-lawyers-files
         do: The lawyer's outfit and his laptop
         earns: [justice-for-a-prize, dont-kill-the-messenger]
         towards: [chameleon, discover-dartmoor]
@@ -601,11 +604,11 @@ runs:
         unverified: "No source says when he is alone; the room has a bodyguard at times (escalation level files place one there). If he is never alone, lure him out with a thrown item."
         sources: [dartmoor-ppx-all, dartmoor-hitmaps, dartmoor-peacock]
       - id: moment
-        at: area/zacharys-room
+        at: intel/zacharys-body
         do: Alexa at Zachary's side photographed
         earns: [a-private-moment]
-        text: "Next door in [[area/zacharys-room]]: at some point of her rounds [[target/alexa-carlisle|Alexa]] sits on a chair beside his body and speaks to him. Photograph her then, several shots."
-        unverified: "No source gives the time of her visit, nor whether [[disguise/mansion-staff]] may stand in that room. A forum player was told to photograph from the [[area/secret-room]] behind the room's mirror. If she does not come before her tea, go on; the photo then needs another playthrough."
+        text: "Across the corridor in [[area/zacharys-room]]: at some point of her rounds [[target/alexa-carlisle|Alexa]] sits on a chair beside his body and speaks to him. Photograph her then, several shots."
+        unverified: "No source gives the time of her visit, nor whether [[disguise/mansion-staff]] may stand in that room. A forum player was told to photograph from the [[area/secret-room]] beside it, behind the room's mirror. If she does not come before her tea, go on; the photo then needs another playthrough."
         sources: [dartmoor-ppx-all, dartmoor-forum-62-181, dartmoor-wiki-private-moment, dartmoor-peacock]
       - id: wrench
         at: "item/wrench#0"
@@ -614,7 +617,7 @@ runs:
         sources: [dartmoor-ppx-all, dartmoor-hitmaps]
       - id: greenhouse
         at: object/distillation-kit
-        marks: [item/boat-key, "item/poisonous-flower-emetic#0"]
+        marks: ["object/locked-door#3", item/boat-key, "item/poisonous-flower-emetic#0"]
         do: "The Greenhouse: a lethal vial brewed, the boat key"
         towards: [poison-ivy]
         warn: [unseen]
@@ -631,7 +634,7 @@ runs:
         do: Emetic tea, drowned in her toilet
         earns: [hold-my-hair]
         towards: [versatile-assassin]
-        text: "When nobody looks, put your emetic poison in the cup of tea in [[area/alexa-carlisles-bedroom]]. When [[target/alexa-carlisle|Alexa]] drinks it she goes to be sick in her own bathroom next door: follow her in and drown her in the toilet."
+        text: "When nobody looks, put your emetic poison in the cup of tea in [[area/alexa-carlisles-bedroom]]. When [[target/alexa-carlisle|Alexa]] drinks it she goes to be sick in her own bathroom, west of the bedroom: follow her in and drown her in the toilet."
         note: "PowerPyx gives this way. HITMAPS: the cup is unsuspicious only for [[disguise/mansion-staff]]."
         unverified: "Her tea time is not described. If her bodyguard follows her into the bathroom, load slot 3 and try again."
         sources: [dartmoor-ppx-all, dartmoor-hitmaps, dartmoor-peacock]
@@ -652,7 +655,7 @@ runs:
         earns: [i-find-this-amoosing]
         warn: [unseen]
         quicksave: "On the roof, before the window."
-        text: "Load slot 3. Up the pipes and the [[shortcut/maintenance-ladder]], in through the office window; choke the lone guard when the office is clear and hide him. Go up the office stairs to its top level and wait. When [[target/alexa-carlisle|Alexa]] stands right under the moose-antler [[object/chandelier]], shoot its chain with your pistol."
+        text: "Load slot 3. Up the pipes and the [[shortcut/maintenance-ladder]], in through the roof [[object/window]] of [[area/alexa-carlisles-office]]; choke the lone guard when the office is clear and hide him. Go up the office stairs to its top level and wait. When [[target/alexa-carlisle|Alexa]] stands right under the moose-antler [[object/chandelier]], shoot its chain with your pistol."
         note: "Gameranx's way: from the office's top level, her guard splits off when she comes in. Game data: only an accident by a falling object from this chandelier counts; IOI fixed it not popping in patch 3.110 (Hitman Forum)."
         unverified: "PowerPyx: she stands under it only 'every now and then'. If she does not, knock her out when she is alone and drag her under it (PowerPyx). If the ladder is shut, go in by the [[shortcut/balcony-ladder]] and the hallway window pipe (gameranx)."
         sources: [dartmoor-gameranx-saso, dartmoor-ppx-all, dartmoor-ppx-saso, dartmoor-hitmaps, dartmoor-forum-13620, dartmoor-forum-14736, dartmoor-peacock]
@@ -660,7 +663,7 @@ runs:
         at: exit/boat
         do: Down and out by the boat
         earns: [dont-rock-the-boat]
-        text: "Back down the ladder and the pipes, south past the [[area/greenhouse]] to the boat by the water and leave with the [[item/boat-key]]."
+        text: "Back down the ladder and the pipes, then north along the west side of the [[area/garden]] to the boat by the water, west of the [[area/greenhouse]], and leave with the [[item/boat-key]]."
         sources: [dartmoor-ppx-all, dartmoor-hitmaps, dartmoor-peacock]
 
   - id: run-5
@@ -731,11 +734,13 @@ runs:
         note: "PowerPyx: shooting the birds is the story's first task; the gardener nearby can get spooked."
         sources: [dartmoor-ppx-final, dartmoor-hitmaps]
       - id: areas
+        at: "object/fake-book#1"
         do: The areas still grey on your map
         earns: [discover-dartmoor]
-        text: "Open the map and walk through every area still undiscovered; Runs 1 to 4 have covered most of the house and grounds."
-        unverified: "Game data: 22 areas, counted over all playthroughs; no saved source lists them. The ones this route may not have passed are the far corners of the grounds (the river, the boat landing, the edges of the [[area/graveyard]]) and the hidden rooms. Walk them before you save."
-        sources: [dartmoor-peacock, dartmoor-hitmaps]
+        text: "Open the map and walk through every area whose name is still missing. Runs 1 to 4 lead through all but two: the [[area/kitchen]] east of the [[area/staff-room]], and the [[area/secret-room]] between the [[area/small-office]] and [[area/rebeccas-room]], opened by the [[object/fake-book]] in the south wall of the [[area/small-office]]."
+        unverified: "Which two are left is read off the routes of Runs 1 to 4, not played: trust your map. HITMAPS: pulling the book is suspicious in any outfit, so do it while nobody looks. If you cannot get up there in this outfit, finish the run and visit them in any later one, for example from the [[start/library]]."
+        note: "Game data: 22 areas over all playthroughs; the wiki lists them: 11 on level 0, 7 on level 1 (three of them called [[area/secret-room]]) and 4 on level 2, none on level 3."
+        sources: [dartmoor-wiki-discover, dartmoor-peacock, dartmoor-hitmaps]
       - id: save-photo
         do: "Save to slot 1 (PHOTO)"
         save: s5-photo
@@ -818,7 +823,7 @@ runs:
         at: exit/hearse
         do: Away in the hearse
         earns: [last-responder]
-        text: "To the [[exit/hearse]] parked next to the manor and leave with the [[item/hearse-key]]."
+        text: "To the [[exit/hearse]] parked west of the [[area/library]] and leave with the [[item/hearse-key]]."
         note: "PowerPyx: the hearse key comes from the undertaker; the case file from the safe completes the second objective."
         sources: [dartmoor-ppx-all, dartmoor-hitmaps, dartmoor-peacock]
 

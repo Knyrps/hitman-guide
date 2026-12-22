@@ -21,7 +21,8 @@ intro: >-
 rules:
   - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
   - "Only your camera comes with you (restricted loadout, game data). From level 2 you start in the [[disguise/yellow-rabbit-suit]] and may not change out of it."
-  - "Six red eggs (lethal gas) lie on the map, and every level starts afresh with all six (wiki: 'There are only 6, but that will be enough for every level'): in an egg in the delivery corner west of the Juice Bar, behind the Chill Out bar by the staff trailer, behind the three-eyed pig silo, on containers in the staff area north of the canals, behind a locked container south of the Chill Out, and on the girder by the [[target/pink-rabbit]]."
+  - "Six [[item/red-easter-egg|red eggs]] (lethal gas) lie on the map, and every level starts afresh with all six (wiki: 'There are only 6, but that will be enough for every level'): on the girder by the [[target/pink-rabbit]]; in a big egg west of the [[area/juice-bar]]; behind a locked container on the west side of the [[area/chill-out]], by the west bridge over the canal; behind the bar of the [[area/chill-out]] by the staff trailer; behind the three-eyed pig silo east of it; on containers one level up in the staff area between the [[area/chill-out]] and the [[area/water-channels]]."
+  - "Map: north is the top. HITMAPS gives this mission no area labels; the names here are those of Apex Predator, which plays on the same map, and the eggs are HITMAPS' pins for the Egg Hunt on that map. The staff area is the ground behind the club, north of the two guards; it has no name on the map. A place in small letters is a description, not a map label."
 runs:
   - id: run-1
     title: "Berlin Egg Hunt: three levels"
@@ -42,10 +43,10 @@ runs:
     rules:
       - "Level 1: follow the [[target/white-rabbit]] (never harm him), take the Yellow Rabbit's outfit, kill the [[target/pink-rabbit]] (game data)."
       - "Level 2: the pink, blue and red rabbits; no outfit change (game data)."
-      - "Level 3: the rabbits have moved to the Chill Out area; after them the [[target/white-rabbit]] (game data; wiki)."
+      - "Level 3: the rabbits have moved to the [[area/chill-out]]; after them the [[target/white-rabbit]] (game data; wiki)."
       - "No marker for the rabbits: HITMAPS pins none of them on this map."
     loadout:
-      start: "Fixed by the contract: the south entrance of the forest on level 1, the back of the queue at the club entrance on levels 2 and 3"
+      start: "Fixed by the contract: [[start/into-the-forest]] on level 1 (the south entrance of the forest), [[start/outside-club-hoelle]] on levels 2 and 3 (the back of the queue)"
       suit: "Start disguise: your suit on level 1, the [[disguise/yellow-rabbit-suit]] on levels 2 and 3 (fixed)"
       pistol: "none (restricted loadout)"
       gear: []
@@ -54,23 +55,27 @@ runs:
         - "Nothing to choose: only the camera (wiki; game data)."
     legs:
       - id: l1-guards
+        at: "item/blue-easter-egg#0"
         do: "Level 1: the forest path, a blue egg on two guards"
-        text: "Follow the [[target/white-rabbit]] towards the club and never harm him. Past the radio tower go round the fallen tree on the left. Two guards block the path: take the [[item/blue-easter-egg]] behind them and throw it at their feet; they fall asleep."
+        text: "Follow the [[target/white-rabbit]] towards the club and never harm him. Past the [[area/radio-tower]] go round the fallen tree on the left. Two guards block the path: take the [[item/blue-easter-egg]] behind them and throw it at their feet; they fall asleep."
         note: "Game data: following him is a primary objective of this level, so no exit opens without it; harming him fails the level."
-        sources: [berlin-egg-wiki, berlin-egg-peacock]
+        sources: [berlin-egg-wiki, berlin-egg-peacock, berlin-egg-hitmaps]
       - id: l1-suit
+        at: disguise/yellow-rabbit-suit
         do: "Level 1: the Yellow Rabbit's outfit"
         text: "Further down the path, knock out the man looking at a rabbit statue and take the [[disguise/yellow-rabbit-suit]] (the objective appears when you come close)."
-        sources: [berlin-egg-wiki]
+        sources: [berlin-egg-wiki, berlin-egg-hitmaps]
       - id: l1-egg
+        at: "item/blue-easter-egg#1"
+        marks: ["item/blue-easter-egg#1", "item/blue-easter-egg#2", item/ducky-pistol]
         do: "Level 1: a blue egg from the club entrance"
-        text: "At the club the frisking guard lets the yellow rabbit through. A second blue egg lies in front of him: take it along. Go north past the two guards at the staff area (a third blue egg lies there, and the [[item/ducky-pistol]] in an egg next to them)."
-        sources: [berlin-egg-wiki, berlin-egg-wiki-duck]
+        text: "At the club the frisking guard lets the yellow rabbit through. A second blue egg lies in front of him: take it along. Go north past the two guards at the staff area (a third blue egg lies there); the [[item/ducky-pistol]] is in a big egg behind them, on the club's west side."
+        sources: [berlin-egg-wiki, berlin-egg-wiki-duck, berlin-egg-hitmaps]
       - id: l1-pink
-        at: object/crane
+        at: "item/red-easter-egg#0"
         do: "Level 1: the blue egg on the Pink Rabbit, then kill him"
         earns: [oocyanin-hunt]
-        text: "The [[target/pink-rabbit]] dances by the egg light near the crane. Throw the blue egg at his feet. Once he is asleep, kill him: the red egg on the girder beside him does it in one throw. Leave by the [[exit/bicycle]] near the frisking guard."
+        text: "The [[target/pink-rabbit]] dances by the egg light near the crane, west of the club's north end. Throw the blue egg at his feet. Once he is asleep, kill him: the red egg on the girder beside him does it in one throw. Leave by the [[exit/bicycle]] near the frisking guard."
         note: "Game data: [[challenge/oocyanin-hunt]] wants the target knocked out by the sedative within 15 seconds of the egg bursting; the wiki only says 'pacify any of the rabbits with the blue egg'."
         unverified: "The wiki's level-1 walkthrough uses the blue eggs on guards only; that one reaches the [[target/pink-rabbit]] unspent is the data's reading. If the egg misses, throw the red egg, finish the level, and try a blue egg on a rabbit on level 3 (the wiki uses blue eggs there too)."
         sources: [berlin-egg-wiki, berlin-egg-wiki-oocyanin, berlin-egg-peacock]
@@ -81,27 +86,29 @@ runs:
         sources: [berlin-egg-wiki, berlin-esc-peacock]
       - id: l2-blue
         do: "Level 2: the Blue Rabbit under the disco ball"
-        text: "The [[target/blue-rabbit]] drinks at the Juice Bar and dances under a disco ball hanging from a tree nearby: a red egg at his feet."
+        text: "The [[target/blue-rabbit]] drinks at the [[area/juice-bar]] and dances under a disco ball hanging from a tree nearby: a red egg at his feet."
         sources: [berlin-egg-wiki]
       - id: l2-red
         do: "Level 2: the Red Rabbit pushed into the channel"
         warn: [trespassing, unseen]
-        text: "The [[target/red-rabbit]] dances by the Water Channels south of the Chill Out area. Push him into the channel when the male crew member walking there looks away. Leave by any exit."
+        text: "The [[target/red-rabbit]] dances by the [[area/water-channels]] south of the [[area/chill-out]]. Push him into the channel when the male crew member walking there looks away. Leave by any exit."
         note: "Wiki: reach him past the car park near the main entrance, or behind the three-eyed pig silo and along the wall over the canal."
         sources: [berlin-egg-wiki]
       - id: l3-ducky
+        at: item/ducky-pistol
         do: "Level 3: the Ducky pistol first"
-        text: "From the back of the queue, first take the [[item/ducky-pistol]] from its large egg: next to the two guards at the staff area, as on level 1."
-        unverified: "The wiki places the pistol there on level 1 and 'around the back entrance' on the [[challenge/duck-hunt]] page; that it is in the same egg on level 3 is not said. Look there first; if it is not there, search the back entrance."
-        sources: [berlin-egg-wiki, berlin-egg-wiki-duck]
+        text: "From the back of the queue, first take the [[item/ducky-pistol]] from its big egg behind the two guards at the staff area, on the club's west side."
+        unverified: "The wiki places the pistol there on level 1 and 'around the [[area/back-entrance]]' on the [[challenge/duck-hunt]] page; HITMAPS has one pin for it, west of the club, for all levels. If it is not there, search the [[area/back-entrance]]."
+        sources: [berlin-egg-wiki, berlin-egg-wiki-duck, berlin-egg-hitmaps]
       - id: l3-rabbits
-        do: "Level 3: the three rabbits in the Chill Out area"
-        text: "The three rabbits now dance in and around the Chill Out area south of the canal bridges. Red eggs at their feet are the simplest way; keep any blue egg you still need."
+        do: "Level 3: the three rabbits at the Chill Out"
+        marks: ["item/red-easter-egg#2", "item/red-easter-egg#3", "item/red-easter-egg#4"]
+        text: "The three rabbits now dance in and around the [[area/chill-out]] south of the canal bridges. Red eggs at their feet are the simplest way; keep any blue egg you still need."
         note: "Wiki: other ways are an electrocution of the [[target/pink-rabbit]] with the rusty screwdriver from the staff trailer and a bag of bricks for the [[target/red-rabbit]] in front of the locked club doors."
         sources: [berlin-egg-wiki]
       - id: l3-white
         do: "Level 3: the White Rabbit with the Ducky pistol"
         earns: [duck-hunt, berlin-egg-hunt]
-        text: "When the third falls, the [[target/white-rabbit]] appears in the Chill Out area and runs: to a pillar at the Water Channels, then into the woods past armed ICA agents, through a concrete cylinder to his hideout, where he sits down. Shoot him there with the Ducky pistol. Leave by any exit."
-        note: "The wiki's other way, the Druzhina 34 with wall-piercing rounds on top of the radio tower, does not count for [[challenge/duck-hunt]]: only the Ducky pistol does (game data). [[challenge/berlin-egg-hunt]] pops when the level ends."
+        text: "When the third falls, the [[target/white-rabbit]] appears at the [[area/chill-out]] and runs: to a pillar at the [[area/water-channels]], then into the woods past armed ICA agents, through a concrete cylinder to his hideout, where he sits down. Shoot him there with the Ducky pistol. Leave by any exit."
+        note: "The wiki's other way, the Druzhina 34 with wall-piercing rounds on top of the [[area/radio-tower]], does not count for [[challenge/duck-hunt]]: only the Ducky pistol does (game data). [[challenge/berlin-egg-hunt]] pops when the level ends."
         sources: [berlin-egg-wiki, berlin-egg-wiki-duck, berlin-egg-peacock]

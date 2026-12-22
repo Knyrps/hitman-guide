@@ -71,6 +71,8 @@ rules:
   - "Counters that must fill in one playthrough: [[challenge/concrete-ornithology]] (7 photos), [[challenge/drive-it-home]] (6 agents), [[challenge/t-47]] (5 shotgun kills), [[challenge/rule-of-threes]] (3 rifle kills from the tower). Never load in the middle of one."
   - "Cameras in the rated runs: they rotate and show their beam as a grid of light; pass when they face away or directly under them (gamepressure). A camera that sees you records you, and wiping either recorder clears it, so a wipe is only worth anything after the last camera you pass. The rated runs keep out of every beam and load the quick save if the HUD shows a recording."
   - "You own no wrench and no screwdriver: the one step that needs a screwdriver takes a [[disguise/technician|Technician]]'s."
+  - "Map: north is the top. The long building in the middle is the club: level 0 its public corridors, level -1 the [[area/projection-bar]] and the upper part of the [[area/pipe-room]], level -2 the [[area/basement-bar]], the [[area/dance-floor]], the [[area/dj-booth]] and the [[area/boiler-room]], levels 2 and 3 its roof. The [[area/chill-out]] and the [[area/juice-bar]] lie outside, east of it."
+  - "The bikers' building is the one north of the club; it has no name of its own on the map: level 0 the [[area/biker-hangout]], the [[area/garage]] and [[area/drug-packaging]], level 1 the [[area/grow-house]], level 2 the [[area/sniper-nest]]. A tunnel on level -1 and the [[area/overpass]] on level 3 join it to the club. A place in small letters is a description, not a map label."
 blocks: true
 runs:
   - id: run-1
@@ -92,7 +94,7 @@ runs:
       - "The first playthrough is forced from the [[start/bus-stop]]: no gear, no concealed weapon (game data), [[exit/into-the-forest]] as the only exit (HITMAPS), the agents not marked (wiki). Everything you use lies on the map or is dropped by an agent."
       - "Game data: [[challenge/silent-assassin-suit-only]] fails on any kill without the target flag, a crowd death, a witness who is not a dead target, a recording left at the end, a murdered body seen, or any change of outfit. An accident body found at the moment of the accident does not fail it. Every agent is a target from the first minute of this start."
       - "The order is gamepressure's SASO tips: [[target/agent-price|Price]] first, [[target/agent-thames|Thames]] at the crane without a disguise, the bikers' building unseen by its cameras ([[target/agent-rhodes|Rhodes]] and [[target/agent-tremaine|Tremaine]], the generator), the [[area/overpass]], [[target/agent-green|Green]] on the roof last, down the roof shortcut into the club and out by a public way. The way to the back of the club and up to the bikers' building is PowerPyx's SASO route; the kills are gamepressure's agent pages."
-      - "Camera check: HITMAPS has cameras above the club's rear entrance, in the bikers' building (floor 0, and three on floor 1 round the [[area/grow-house]]), inside the club on levels -1 and -2 and at the [[area/juice-bar]] security check. The two recorders are in the bikers' building's surveillance room (two bikers inside at all times) and in the club's on level -2 (gamepressure). The route keeps out of the beams, with a quick save before each place they cover. If a recording cannot be undone by a load, the cure comes last: on the way out, in the club's surveillance room on level -2 (gamepressure: by the north-east staircase from the public floor, distract one of its two bikers, knock him out, hide him, destroy the recording), then out of the club without passing another beam."
+      - "Camera check: HITMAPS has cameras above the club's rear entrance, in the bikers' building (level 0, and three on level 1 round the [[area/grow-house]]), inside the club on levels -1 and -2 and at the guarded gate east of the [[area/juice-bar]]. The two recorders ([[object/destroy-evidence]]) are in the bikers' building, in the room south-west of the [[area/grow-house]] on level 1 (two bikers inside at all times), and in the club, in a room east of the [[area/dj-booth]] on level -2 (gamepressure; HITMAPS). The route keeps out of the beams, with a quick save before each place they cover. If a recording cannot be undone by a load, the cure comes last: on the way out, at the club's recorder on level -2 (gamepressure: by the north-east staircase from the public floor, distract one of its two bikers, knock him out, hide him, destroy the recording), then out of the club without passing another beam."
       - "[[challenge/concrete-ornithology]] counts seven photos in this playthrough; all seven birds lie on this route. Bird Art pops on the mission summary (gamepressure)."
       - "Mastery after this run: level 6 if every pop comes (32,000 XP). Run 2 needs 3 ([[start/club-entrance]]), which even a failed rating leaves you."
     loadout:
@@ -115,22 +117,23 @@ runs:
         at: "item/combat-knife#0"
         do: The knife on the forest path
         towards: [discover-berlin]
-        text: "Take the path [[exit/into-the-forest|into the forest]] next to the car with its lights on. Take the [[item/combat-knife]] from the body on the path. A little further Olivia calls and the map opens."
+        text: "Take the forest path next to the car with its lights on. Take the [[item/combat-knife]] from the body on the path. A little further Olivia calls and the map opens."
         sources: [berlin-gp-price, berlin-hitmaps]
       - id: price
         quicksave: true
         do: Agent Price, his earpiece
         warn: [unseen]
-        text: "A few steps further [[target/agent-price]] comes [[exit/into-the-forest|into the forest]]. When he turns his back, kill him with the knife or snap his neck, and take the ICA earpiece he drops. Drag him well off the path into the trees. Leave his pistol and drop the knife there."
+        text: "A few steps further [[target/agent-price]] comes along the path. When he turns his back, kill him with the knife or snap his neck, and take the ICA earpiece he drops. Drag him well off the path into the trees. Leave his pistol and drop the knife there."
         note: "gamepressure's SASO tip: start here and kill [[target/agent-price|Price]] 'very easily', your first agent out of the way. He has no challenge of his own but counts towards the five (game data; gamepressure). The earpiece lets you overhear the agents."
         unverified: "No source says whether anyone passes this part of the forest later; the agents who flee after the fifth kill run for the club's exits (gamepressure; PowerPyx), not here. A body nobody finds fails nothing; if the end screen shows a body found, it was the likeliest one: next time drag him further."
         sources: [berlin-gp-price, berlin-gp-agents, berlin-peacock-contract]
       - id: west
         at: "poi/yellow-bird-graffiti#0"
+        marks: ["poi/yellow-bird-graffiti#0", "object/vault#0"]
         do: "Bird 1, then over the wall behind the two guards"
         towards: [concrete-ornithology, discover-berlin]
         warn: [trespassing, unseen]
-        text: "Past the [[area/radio-tower]] to the club; do not join the queue. Keep left round the club's west side: the first bird is a short way north of the queue, by the two guards on the path north. Photograph it. Just before those two guards turn right and climb over that wall to get behind them."
+        text: "Past the [[area/radio-tower]] to the club; do not join the queue. Keep left round the club's west side: the first bird is a short way north of the queue, by the two guards on the path north. Photograph it. Just before those two guards turn right and [[object/vault|vault]] that wall to get behind them."
         note: "gamepressure (Bird Art): a notice top right confirms each photo after a few seconds; the zoom helps. PowerPyx: once over, you are behind the club, short of the [[area/biker-hangout]]."
         sources: [berlin-pp-saso, berlin-gp-birdart, berlin-hitmaps]
       - id: crowbar
@@ -177,11 +180,13 @@ runs:
         sources: [berlin-gp-thames, berlin-gp-agents, berlin-wiki-crane, berlin-hitmaps, berlin-peacock]
       - id: bikers
         quicksave: true
+        at: "object/scale#0"
+        marks: ["object/scale#0", "object/vault#1"]
         do: Over the wall and up the red container into the bikers' building
         towards: [discover-berlin]
         warn: [trespassing, unseen]
-        text: "Through the bushes towards the [[area/biker-hangout]] and through the hole in the fence, so its two guards do not see you. Climb over the low wall into the public party area by the [[area/juice-bar]]. In its delivery corner, where a delivery man in red stands about, climb the red container with graffiti to floor 1 of the bikers' building."
-        note: "PowerPyx's SASO route, steps 3 to 5. No marker: no source places the red container. gamepressure: do not let any camera in the bikers' building spot you; floor 1 has three (HITMAPS)."
+        text: "Through the bushes towards the [[area/biker-hangout]] and through the hole in the fence, so its two guards do not see you. Climb over the low wall into the public party area by the [[area/juice-bar]]. In its corner west of the [[area/juice-bar]], where a delivery man in red stands about, climb the red container with graffiti to level 1 of the bikers' building."
+        note: "PowerPyx's SASO route, steps 3 to 5. The markers are HITMAPS' climb onto the containers in that corner and the opening above them into level 1; that this is PowerPyx's red container is read off the map. gamepressure: do not let any camera in the bikers' building spot you; level 1 has three (HITMAPS)."
         sources: [berlin-pp-saso, berlin-gp-agents, berlin-hitmaps]
       - id: bricks
         quicksave: true
@@ -191,12 +196,12 @@ runs:
         earns: [suck-a-bag-of-bricks, the-veteran]
         towards: [clean-house]
         warn: [unseen]
-        text: "[[target/agent-rhodes]] walks between the surveillance room and the [[area/grow-house]]. When he is near, switch on the [[object/sprinkler-unit]] outside the [[area/grow-house]], go up to floor 2 to the bag of bricks above it and wait for him to come below; the coin puts him on the spot. Kick the bag down. Then, unseen, switch the sprinkler off and take the [[item/lethal-pills]] he drops."
+        text: "[[target/agent-rhodes]] walks between the [[area/grow-house]] and the recorder room south-west of it. When he is near, switch on the [[object/sprinkler-unit]] outside the [[area/grow-house]], go up to level 2 to the bag of bricks above it and wait for him to come below; the coin puts him on the spot. Kick the bag down. Then, unseen, switch the sprinkler off and take the [[item/lethal-pills]] he drops."
         note: "gamepressure ([[target/agent-rhodes|Rhodes]]): this kill, and he drops an SMG and [[item/lethal-pills|Lethal Pills]] 'which you can use to poison the other ICA agents'. The bag's death is an accident. Game data: [[challenge/suck-a-bag-of-bricks]] needs a target killed by the bag."
         unverified: "Neither source says where to stand or how long he takes, and a camera hangs near the unit (HITMAPS). If he walks off, load the quick save and lure him again. If the bag cannot be made to work, choke him after a coin lure (PowerPyx; drag him behind the unit): [[challenge/the-veteran]] still pops, and [[challenge/suck-a-bag-of-bricks]] then waits for Run 3 (the bag on the club roof over [[target/agent-davenport]]'s table, gamepressure)."
         sources: [berlin-gp-rhodes, berlin-pp-saso, berlin-hitmaps, berlin-peacock]
       - id: tremaine
-        quicksave: "On floor 2, short of the Sniper Nest, pills in your pocket."
+        quicksave: "On level 2, short of the Sniper Nest, pills in your pocket."
         at: "object/coffee-glass#1"
         marks: ["object/generator#0"]
         do: The generator for the biker, the pills for Tremaine
@@ -214,7 +219,7 @@ runs:
         earns: [concrete-ornithology]
         towards: [discover-berlin]
         warn: [trespassing, unseen]
-        text: "Up the stairs to the [[area/overpass]], the bridge from the bikers' building to the club roof. In the room on the club roof next to it, photograph the two birds; get all the birds of the last one into the frame. That is the seventh photo."
+        text: "Up the stairs to the [[area/overpass]], the bridge from the bikers' building to the club roof. In the room on the club roof at its south end, photograph the two birds; get all the birds of the last one into the frame. That is the seventh photo."
         note: "gamepressure (Bird Art): the sixth and seventh murals are in this room. gamepressure's SASO tip takes the [[area/overpass|Overpass]] from the bikers' building to the roof."
         sources: [berlin-gp-birdart, berlin-gp-agents, berlin-hitmaps]
       - id: green
@@ -243,9 +248,9 @@ runs:
         do: Down the ladder, out of the club, into the forest
         earns: [silent-assassin, silent-assassin-suit-only, suit-only]
         towards: [the-classics, silent-assassin-x5, silent-assassin-x12, silent-assassin-x17, saso-x5, saso-x12, saso-x17]
-        text: "Kill nobody now. Climb down the [[shortcut/skylight-ladder]] to the balcony and make your way to the club's public floor and out of the front door, keeping out of every camera beam. Walk south past the queue and the [[area/radio-tower]] to [[exit/into-the-forest]]."
+        text: "Kill nobody now. Climb down the [[shortcut/skylight-ladder]] to the balcony and make your way to the club's public floor and out of the front door, keeping out of every camera beam. Walk south-west past the queue to [[exit/into-the-forest]], between the club and the [[area/radio-tower]]."
         note: "gamepressure's SASO tip: the roof shortcut takes you to the main level of the club, from where it is easy to leave the building by a public way. From the [[start/bus-stop]] this is the only exit (HITMAPS). Bird Art pops on the summary. [[challenge/the-classics]] waits for Run 2."
-        unverified: "No source walks from the balcony to the public floor; if guards there turn you back, climb up again, go back across the roof and leave the way you came (down the containers by the [[area/biker-hangout]], past the crane, over that wall). If the HUD shows a recording you could not load away, do the wipe in the level -2 surveillance room (run rules) before you leave the club."
+        unverified: "No source walks from the balcony to the public floor; if guards there turn you back, climb up again, go back across the roof and leave the way you came (down the containers by the [[area/biker-hangout]], past the crane, over that wall). If the HUD shows a recording you could not load away, do the wipe at the recorder on level -2 (run rules) before you leave the club."
         sources: [berlin-gp-agents, berlin-gp-inside, berlin-gp-cctv, berlin-gp-birdart, berlin-hitmaps, berlin-peacock-classics]
 
   - id: run-2
@@ -269,7 +274,7 @@ runs:
       - "Game data: [[challenge/rule-of-threes]] counts three target kills by sniper rifle while you stand in the tower; [[challenge/whos-sniping-the-sniper]] a headshot on [[target/agent-tremaine|Tremaine]] with a sniper rifle; [[challenge/drive-it-home]] six agents in one playthrough; [[challenge/straight-shot]] the first headshot on any target. Aim for the head: gamepressure warns that agents may survive a hit to the body and then alert everyone."
       - "Why this order: the balcony pair first, so the fifth death comes on the tower, from where the crane is in sight; most agents flee by the exit next to the crane (gamepressure). The [[exit/bicycle]] lies on the road between the tower and the club, and no camera watches it; the scooter and the [[exit/motorcycle|motorcycle]] stand under the cameras of the [[area/back-entrance|back entrance]] and the bikers' building (HITMAPS), and Run 3 pays them."
       - "Never carry the case into the queue: the guard frisks guests (gamepressure). The rifle goes back into the case before you walk past people."
-      - "Camera check: the way up passes the camera above the club's rear entrance; the balcony and the tower lie outside the camera beams HITMAPS shows. If a recording cannot be undone by a load, the only cure is the club's surveillance room on level -2 as the very last thing before you leave (gamepressure: distract one of its two bikers, knock him out, hide him), then keep out of every beam to the exit."
+      - "Camera check: the way up passes the camera above the club's rear entrance; the balcony and the tower lie outside the camera beams HITMAPS shows. If a recording cannot be undone by a load, the only cure is the club's recorder ([[object/destroy-evidence]]) on level -2, east of the [[area/dj-booth]], as the very last thing before you leave (gamepressure: distract one of its two bikers, knock him out, hide him), then keep out of every beam to the exit."
       - "Mastery after this run: level 10 if every pop comes (56,000 XP)."
     loadout:
       start: start/club-entrance
@@ -283,18 +288,21 @@ runs:
     legs:
       - id: west
         at: start/club-entrance
+        marks: [start/club-entrance, "object/vault#0"]
         do: Out of the queue, over the wall behind the two guards
         towards: [discover-berlin]
         warn: [trespassing, unseen]
-        text: "Step out of the queue with the case and walk west along the front of the club to the road on its left side. Just before the two guards there turn right and climb over that wall to get behind them: you are behind the club, short of the [[area/biker-hangout]]."
+        text: "Step out of the queue with the case and walk west along the front of the club to the road on its left side. Just before the two guards there turn right and [[object/vault|vault]] that wall to get behind them: you are behind the club, short of the [[area/biker-hangout]]."
         note: "PowerPyx's SASO route, step 1, which Run 1 also took."
         sources: [berlin-pp-saso, berlin-hitmaps, berlin-peacock-starts]
       - id: climb
         quicksave: true
+        at: "object/scale#1"
+        marks: ["object/scale#1", "object/ladder#0"]
         do: Up the containers to the club roof
         warn: [trespassing, unseen]
         text: "Through the bushes towards the [[area/biker-hangout]] and through the hole in the fence, past its two guards. Climb the containers on the right (the blue one behind a parked car) to the top of a ladder: the club roof."
-        note: "PowerPyx's SASO route, step 3. No marker: no source places the containers."
+        note: "PowerPyx's SASO route, step 3. The markers are HITMAPS' climb onto the container at the club's north side and the ladder from level 1 to the roof; that these are PowerPyx's containers is read off the map."
         unverified: "No source climbs here with a briefcase in hand. If 47 will not climb with it, unpack the rifle at the foot of the containers where nobody can see and carry it on your back from here to the balcony, unseen; leave the case. Keep out of the beam of the camera above the rear entrance."
         sources: [berlin-pp-saso, berlin-gp-inside, berlin-hitmaps]
       - id: ladder
@@ -316,11 +324,12 @@ runs:
         sources: [berlin-gp-chamberlin, berlin-peacock]
       - id: banner
         quicksave: "When the club is calm again."
+        at: target/agent-banner
         do: Banner on the walkway below
         earns: [the-wall]
         towards: [clean-house, drive-it-home]
         text: "[[target/agent-banner]] leans on the railing of the walkway on level -1 next to the Light Tree, below this balcony. Shoot him in the head when nobody stands between."
-        note: "gamepressure ([[target/agent-banner|Banner]]): he stays on that walkway all mission. HITMAPS puts the balcony straight above the Light Tree. No marker: the walkway has no own pin."
+        note: "gamepressure ([[target/agent-banner|Banner]]): he stays on that walkway all mission. HITMAPS puts the balcony straight above the Light Tree. The marker is the syringe he carries (HITMAPS)."
         unverified: "No source shoots him from this balcony. If you have no clear line, load the quick save and wait; failing that, go back up to the roof and shoot [[target/agent-davenport]] at his table by the [[area/chill-out]] instead (gamepressure drops the roof's bag of bricks on him there, so the roof edge looks down on it): [[challenge/the-rookie]] then pops here and [[challenge/the-wall]] in Run 3's light show."
         sources: [berlin-gp-banner, berlin-gp-davenport, berlin-hitmaps]
       - id: tower-walk
@@ -331,7 +340,8 @@ runs:
         text: "Pack the rifle into the case. Up the ladder, across the roof while [[target/agent-green|Green]] looks away, down the containers, through the fence hole, past the crane and over that wall. Along the club's west side and south down the road to the [[area/radio-tower]]."
         sources: [berlin-pp-saso, berlin-gp-tower, berlin-hitmaps]
       - id: gate
-        at: area/radio-tower
+        at: "object/locked-door#0"
+        marks: ["object/locked-door#0", "object/ladder#1"]
         do: The tower gate picked, up the outside ladder
         text: "Pick the gate of the [[area/radio-tower]] with your [[gear/lockpick]]. Do not take the stairs: two laser tripwires there alert the agents and make [[target/agent-tremaine]] watch the tower. Climb the outside ladder almost to the top and unpack the rifle."
         note: "gamepressure: lockpick or crowbar on the gate, the ladder instead of the stairs."
@@ -339,11 +349,11 @@ runs:
         sources: [berlin-gp-tower, berlin-gp-tremaine]
       - id: tremaine
         quicksave: "Rifle out, before the first tower shot (no more saves until the sixth agent)."
-        at: area/sniper-nest
+        at: item/bartoli-woodsman-hunting-rifle
         do: Tremaine in the Sniper Nest, a headshot
         earns: [whos-sniping-the-sniper]
         towards: [rule-of-threes, drive-it-home]
-        text: "Zoom in fully and hold your breath. Shoot [[target/agent-tremaine]] in the head in the [[area/sniper-nest]] on floor 2 of the bikers' building."
+        text: "Zoom in fully and hold your breath. Shoot [[target/agent-tremaine]] in the head in the [[area/sniper-nest]] on level 2 of the bikers' building."
         note: "Game data: [[challenge/whos-sniping-the-sniper]] (reward [[unlock/jaeger-7-covert]]) is a sniper-rifle headshot on him. gamepressure: shoot him first."
         sources: [berlin-gp-agents, berlin-gp-tremaine, berlin-peacock]
       - id: thames
@@ -397,7 +407,7 @@ runs:
     goal: "From the [[start/club-entrance]]: the guest list, the [[shortcut/entrance-backdoor]], the wire from the stash, the raver, the [[item/juice-bar-ticket]], [[npc/florida-man]] and the coconut, [[npc/rolf-hirschmuller|the club owner]]'s outfit, the safe and [[npc/dealer|the dealer]], the cocaine cloud, the food delivery and the [[shortcut/biker-basement-door]], the areas still dark, a [[disguise/technician]]'s outfit, a DJ's outfit. One save behind the [[area/dj-booth|DJ Booth]], then five branches: the plain climax ([[challenge/rave-on]]); the meeting with [[target/agent-montgomery|Montgomery]]; the [[area/juice-bar|Juice Bar]] with [[target/agent-swan|Swan]], [[target/agent-davenport|Davenport]] and the canal; the light show, [[target/agent-rhodes|Rhodes]], [[target/agent-tremaine|Tremaine]] and [[target/agent-lowenthal|Lowenthal]], out on the scooter; five shotgun kills as a [[disguise/biker]] and the [[exit/motorcycle]]."
     rules:
       - "One run, because everything here starts from the [[start/club-entrance]] (which [[challenge/rave-on]] needs, wiki) with the same loadout. The main line kills nobody, so every branch starts with all agents alive and the meeting stays possible. The branches that end the mission come last."
-      - "Outfits: what you take off lies where you changed. The branches go back for the one they need: [[disguise/rolf-hirschmuller|Rolf's outfit]] in the [[area/basement-bar]] (branch 2), the [[disguise/bartender]] outfit in the staff trailer (branch 3), the [[disguise/technician|Technician]]'s behind the booth (branch 4)."
+      - "Outfits: what you take off lies where you changed. The branches go back for the one they need: [[disguise/rolf-hirschmuller|Rolf's outfit]] where you hit [[npc/dealer]], by the [[area/basement-bar]] (branch 2), the [[disguise/bartender]] outfit at the [[pickup/chill-out-staff-trailer]] pickup (branch 3), the [[disguise/technician|Technician]]'s behind the booth (branch 4)."
       - "Kills that count by the target flag may fall on any agent, the fifth or a later one (map rules). [[challenge/drive-it-home]] counts six agents in one playthrough by id; if Run 2 did not pay it, the last branch does."
       - "[[challenge/t-47]] (game data): five target kills by a shotgun while you wear the [[disguise/biker]] outfit, then the [[exit/motorcycle|motorcycle]] exit in it. Other kills do not fail it."
       - "Partied Out (achievement) is [[challenge/crane-trauma]] (Run 1), [[challenge/how-the-turntables]] and [[challenge/the-47th-trick-in-the-book]] (wiki; PowerPyx): it pops with the last of them, in branch 4. Mastery 20 (Warehouse Veteran) comes in branch 4 as well, at [[target/agent-lowenthal|Lowenthal]]."
@@ -427,7 +437,7 @@ runs:
         earns: [shortcut-entrance-backdoor]
         towards: [discover-berlin]
         warn: [trespassing, unseen]
-        text: "Inside, go to the [[shortcut/entrance-backdoor]], the parking lot door next to the [[area/club-entrance]] counter, and unlock it from the inside while nobody looks."
+        text: "Inside, go to the [[shortcut/entrance-backdoor]], the outside door at the south-east corner of the club, next to the [[area/club-entrance]] counter, and unlock it from the inside while nobody looks."
         note: "gamepressure: it cannot be opened from outside with a lockpick or crowbar; once unlocked it stays open in every later playthrough and lets you skip the queue and the frisk. This run comes back in by it."
         unverified: "Neither source says whether a guest may stand at that door. If staff look on, wait for them to turn away."
         sources: [berlin-gp-inside, berlin-hitmaps, berlin-peacock]
@@ -476,9 +486,9 @@ runs:
         earns: [sweet-dreams, the-candy-man]
         towards: [chameleon]
         warn: [unseen]
-        text: "To the [[area/basement-bar]]. Hit [[npc/dealer]] with the cocaine brick in close combat when nobody looks. Drag him aside, put on his outfit and pick the brick up again. [[disguise/rolf-hirschmuller|Rolf's outfit]] stays here: branch 2 comes back for it."
-        note: "Game data: [[challenge/sweet-dreams]] needs him knocked out by the brick itself. HITMAPS pins the pills he carries in the [[area/basement-bar|Basement Bar]]."
-        unverified: "Whether the brick can be picked up again after the hit is not said. If not, take the second brick from [[area/drug-packaging]] on floor 0 of the bikers' building when you pass there (step basement-door) and do the fan after it."
+        text: "To the corridor between the [[area/basement-bar]] and the toilets north of it, where [[npc/dealer]] stands. Hit him with the cocaine brick in close combat when nobody looks. Drag him aside, put on his outfit and pick the brick up again. [[disguise/rolf-hirschmuller|Rolf's outfit]] stays here: branch 2 comes back for it."
+        note: "Game data: [[challenge/sweet-dreams]] needs him knocked out by the brick itself. HITMAPS pins the pills he carries north of the [[area/basement-bar]], PowerPyx names the bar itself: he is in one or the other."
+        unverified: "Whether the brick can be picked up again after the hit is not said. If not, take the second brick from [[area/drug-packaging]] on level 0 of the bikers' building when you pass there (step basement-door) and do the fan after it."
         sources: [berlin-pp-all, berlin-hitmaps, berlin-peacock]
       - id: fan
         at: "object/fan#0"
@@ -504,8 +514,8 @@ runs:
         do: The food delivered to the bikers
         earns: [the-wurst-delivery]
         towards: [discover-berlin]
-        text: "Walk to the scooter at the [[area/garage|garage]] door of the bikers' building. Unlock its box with the [[item/scooter-key]], take the food (no poison) and ring the [[object/doorbell]]. A [[disguise/biker|biker]] comes out and takes it; the challenge pops once he sits down to eat."
-        note: "PowerPyx: it completes when the [[disguise/biker|biker]] sits down to eat. HITMAPS: the doorbell must be rung for the food to be eaten; the scooter and its box stand at the [[area/garage|garage]] door (gamepressure: a back area of the club as well)."
+        text: "Walk to the scooter at the gate on the south side of the bikers' building, west of the [[area/biker-hangout]]. Unlock its box with the [[item/scooter-key]], take the food (no poison) and ring the [[object/doorbell]]. A [[disguise/biker|biker]] comes out and takes it; the challenge pops once he sits down to eat."
+        note: "PowerPyx: it completes when the [[disguise/biker|biker]] sits down to eat. HITMAPS: the doorbell must be rung for the food to be eaten; the scooter, its box and the doorbell are at the gate that a button opens. It is not a door of the [[area/garage]] on the map, although gamepressure calls it one."
         sources: [berlin-gp-lowenthal, berlin-gp-exits, berlin-pp-all, berlin-hitmaps]
       - id: basement-door
         quicksave: true
@@ -514,9 +524,9 @@ runs:
         earns: [shortcut-biker-basement-door]
         towards: [discover-berlin]
         warn: [trespassing, unseen]
-        text: "While the [[disguise/biker|biker]] takes the food in, slip into the bikers' building behind him. Find the [[shortcut/biker-basement-door]] from the stairwell side (HITMAPS pin) and unlock it, then leave the building the same way."
+        text: "While the [[disguise/biker|biker]] takes the food in, slip into the bikers' building behind him. At the foot of the stairs in the building's south-west corner find the [[shortcut/biker-basement-door]] and unlock it, then leave the building the same way."
         note: "gamepressure: take the moment of the delivery to sneak in; a camera looks down the corridor near the hangout (no rating here). The door cannot be opened from outside."
-        unverified: "No source walks from the [[area/garage|garage]] door to that stairwell. If bikers stop you, load the quick save and wait for a quieter moment; the shortcut pays only [[challenge/shortcut-biker-basement-door]], which you can also take in branch 5, inside the bikers' building as a [[disguise/biker]]."
+        unverified: "No source walks from the gate to that stairwell. If bikers stop you, load the quick save and wait for a quieter moment; the shortcut pays only [[challenge/shortcut-biker-basement-door]], which you can also take in branch 5, inside the bikers' building as a [[disguise/biker]]."
         sources: [berlin-gp-lowenthal, berlin-gp-inside, berlin-hitmaps]
       - id: technician
         quicksave: true
@@ -558,10 +568,10 @@ runs:
         sources: [berlin-wiki-raveon, berlin-v-forum-588, berlin-hitmaps]
       - id: rolf-outfit
         load: s3-booth
-        at: area/basement-bar
+        at: "item/bag-of-medicine-pills#1"
         do: "Branch 2: back into Rolf's outfit"
         warn: [unseen]
-        text: "Load [[save/s3-booth|BOOTH]]. Walk to the [[area/basement-bar]], to the spot where you changed into [[disguise/dealer|the dealer's outfit]], and put [[disguise/rolf-hirschmuller|Rolf's outfit]] on again. The phonebook is in your pocket."
+        text: "Load [[save/s3-booth|BOOTH]]. Walk back towards the [[area/basement-bar]], to the spot where you changed into [[disguise/dealer|the dealer's outfit]], and put [[disguise/rolf-hirschmuller|Rolf's outfit]] on again. The phonebook is in your pocket."
         sources: [berlin-gp-lastcall, berlin-hitmaps]
       - id: meeting
         quicksave: "In Rolf's outfit with the phonebook, before you call."
@@ -581,17 +591,17 @@ runs:
       - id: trailer
         load: s3-booth
         at: disguise/bartender
-        do: "Branch 3: the staff trailer, bartender outfit and rat poison"
+        do: "Branch 3: the Chill Out Staff Trailer, bartender outfit and rat poison"
         towards: [chameleon]
-        text: "Load [[save/s3-booth|BOOTH]]. Through the club to the [[area/chill-out]] on its east side. The small trailer behind the bar is unlocked: take the [[item/emetic-rat-poison]] and put on the unused [[disguise/bartender]] outfit inside it."
+        text: "Load [[save/s3-booth|BOOTH]]. Through the club to the [[area/chill-out]] on its east side. The small trailer behind the bar (the [[pickup/chill-out-staff-trailer]] pickup) is unlocked: take the [[item/emetic-rat-poison]] and put on the unused [[disguise/bartender]] outfit inside it."
         note: "gamepressure (Swan, [[target/agent-davenport|Davenport]], poison pages): the trailer holds an unused [[disguise/bartender|bartender]] outfit and emetic rat poison; the door is unlocked."
         sources: [berlin-gp-swan, berlin-gp-poison, berlin-gp-davenport, berlin-hitmaps]
       - id: juice-bar
         at: object/serve-juice-as-a-bartender
-        marks: ["item/emetic-rat-poison#3"]
+        marks: ["item/emetic-rat-poison#3", "object/scale#0", "object/scale#2"]
         do: Behind the Juice Bar as a bartender
         warn: [trespassing]
-        text: "In the delivery corner west of the [[area/juice-bar]] take the second [[item/emetic-rat-poison]]. Climb the container in the corner and walk across to the back of the [[area/juice-bar]]. Send its [[disguise/bartender|bartender]] away and take his place."
+        text: "In the corner west of the [[area/juice-bar]], where the [[npc/food-delivery-guy]] stood, take the second [[item/emetic-rat-poison]]. Climb the containers in the corner and walk across to the back of the [[area/juice-bar]]. Send its [[disguise/bartender|bartender]] away and take his place."
         note: "gamepressure (Swan page; Holle Club page): the container in the delivery corner leads to the back of the [[area/juice-bar|Juice Bar]], rat poison lies in that corner, and the [[disguise/bartender|bartender]] can be sent away by interacting with him."
         sources: [berlin-gp-swan, berlin-gp-inside, berlin-hitmaps]
       - id: juice
@@ -607,7 +617,7 @@ runs:
         do: The scrap sword between the tanks
         earns: [scavenger]
         warn: [illegal-item, unseen]
-        text: "Down from the counter by the container. Take the scrap sword from between the large round tanks east of the [[area/juice-bar]], by the canal, when nobody looks."
+        text: "Down from the counter by the container. Take the scrap sword from between the large round tanks south-east of the [[area/juice-bar]], by the canal, when nobody looks."
         note: "PowerPyx: few outfits may carry it openly (a [[disguise/biker|biker]] may). Keep out of sight with it until the next step."
         sources: [berlin-pp-all, berlin-gp-agents, berlin-hitmaps]
       - id: swan
@@ -638,7 +648,6 @@ runs:
         sources: [berlin-gp-davenport, berlin-pp-saso, berlin-peacock]
       - id: canal
         quicksave: true
-        at: area/water-channels
         do: "The Water Channels: two outfits, one body in the canal"
         earns: [spree-party]
         towards: [chameleon]
@@ -670,16 +679,16 @@ runs:
       - id: fumigate
         quicksave: "Insecticide in hand."
         at: object/sprinkler-unit
-        marks: [item/insecticide]
+        marks: ["object/stairs#0", item/insecticide]
         do: "Rhodes fumigated in the Grow House"
         earns: [paging-dr-greenthumb]
         warn: [trespassing]
-        text: "Through the tunnel on level -1 to the bikers' building, floor 1. Take the [[item/insecticide]] from the storage room next to the [[area/grow-house]], pour it into the side of the [[object/sprinkler-unit]], lure [[target/agent-rhodes]] to the end of its pipe with a thrown item and switch it on. If he only falls asleep, snap his neck."
+        text: "Through the tunnel on level -1 to the bikers' building, level 1. Take the [[item/insecticide]] from the room east of the [[area/grow-house]], pour it into the side of the [[object/sprinkler-unit]], lure [[target/agent-rhodes]] to the end of its pipe with a thrown item and switch it on. If he only falls asleep, snap his neck."
         note: "PowerPyx: the insecticide into the unit, switched on once the agent is in the room. gamepressure: the target dies or falls unconscious and can be finished off; the tunnel on level -1 joins the club and the bikers' building. HITMAPS: eliminating him with the unit completes the challenge. Three agents down."
         unverified: "Game data holds only the event, not its trigger: whether the insecticide alone fires it is not settled. If nothing pops once he is down, load the quick save and pour your own lethal poison into the unit instead (gamepressure: insecticide or lethal poison): then the unit itself kills him."
         sources: [berlin-gp-rhodes, berlin-gp-inside, berlin-pp-all, berlin-hitmaps, berlin-peacock]
       - id: own-rifle
-        quicksave: "Floor 2, before the Sniper Nest."
+        quicksave: "Level 2, before the Sniper Nest."
         at: item/bartoli-woodsman-hunting-rifle
         marks: ["object/generator#0"]
         do: Tremaine with his own rifle
@@ -690,14 +699,14 @@ runs:
       - id: lowenthal
         do: Lowenthal by the wire, the fifth agent
         earns: [piano-man, versatile-assassin, the-englishman, clean-house]
-        text: "Leave the rifle. Down to floor 0: [[target/agent-lowenthal]] walks between the [[area/biker-hangout]], the [[area/garage]] and [[area/drug-packaging]]. Follow him until his back is to everyone and garrote him with your [[gear/fiber-wire]]. The other agents now run for the exits."
-        note: "gamepressure ([[target/agent-lowenthal|Lowenthal]]) for his round; its best spot for a melee kill is the upper left corner of the [[area/garage|garage]], by the passage to the furnace room. [[challenge/versatile-assassin]] pops with the wire, its fifth part after Runs 1 and 2 and branch 3. [[challenge/clean-house]] pops with him, the tenth target challenge (if Run 2's sixth agent was one of the later ones, it popped earlier). Mastery 20 is reached here."
+        text: "Leave the rifle. Down to level 0: [[target/agent-lowenthal]] walks between the [[area/biker-hangout]], the [[area/garage]] and [[area/drug-packaging]]. Follow him until his back is to everyone and garrote him with your [[gear/fiber-wire]]. The other agents now run for the exits."
+        note: "gamepressure ([[target/agent-lowenthal|Lowenthal]]) for his round; its best spot for a melee kill is the north-west corner of the [[area/garage]], by the passage to the room with the [[object/incinerator]]. [[challenge/versatile-assassin]] pops with the wire, its fifth part after Runs 1 and 2 and branch 3. [[challenge/clean-house]] pops with him, the tenth target challenge (if Run 2's sixth agent was one of the later ones, it popped earlier). Mastery 20 is reached here."
         sources: [berlin-gp-lowenthal, berlin-gp-agents, berlin-wiki-cleanhouse, berlin-peacock]
       - id: scooter
         at: exit/delivery-scooter
         do: Out on the scooter
         earns: [the-wurst-getaway]
-        text: "Out to the scooter at the [[area/garage|garage]] door of the bikers' building and ride away with the [[item/scooter-key]]. After the summary, load [[save/s3-booth|BOOTH]] from the menu for the last branch."
+        text: "Out to the scooter at the gate on the south side of the bikers' building and ride away with the [[item/scooter-key]]. After the summary, load [[save/s3-booth|BOOTH]] from the menu for the last branch."
         note: "HITMAPS: the scooter exit needs the scooter key and completes [[challenge/the-wurst-getaway]]."
         sources: [berlin-gp-exits, berlin-hitmaps]
       - id: biker
@@ -705,25 +714,25 @@ runs:
         do: "Branch 5: an unused Biker outfit, the motorcycle key, a shotgun"
         earns: [chameleon]
         warn: [trespassing]
-        marks: [item/motorcycle-key, "item/tactical-bartoli-12g#1"]
-        text: "Load [[save/s3-booth|BOOTH]]. Through the tunnel on level -1 to the bikers' building. Put on the unused [[disguise/biker]] outfit in the toilet next to the [[area/biker-hangout]], take the [[item/motorcycle-key]] from the small table there and the [[item/tactical-bartoli-12g]] in the same room."
+        at: disguise/biker
+        marks: [disguise/biker, item/motorcycle-key, "item/tactical-bartoli-12g#1"]
+        text: "Load [[save/s3-booth|BOOTH]]. Through the tunnel on level -1 to the bikers' building. Put on the unused [[disguise/biker]] outfit in the toilet just north of the [[area/biker-hangout]], take the [[item/motorcycle-key]] from the small table in the [[area/biker-hangout]] and the [[item/tactical-bartoli-12g]] in the same room."
         note: "gamepressure: an unused [[disguise/biker|biker]] outfit lies in the toilet near the hangout, the key in the hangout. HITMAPS pins the key and a Tactical Bartoli 12G in the [[area/biker-hangout|Biker Hangout]]. The [[disguise/biker|Biker]] is the tenth outfit for [[challenge/chameleon]], after branch 3's three."
-        unverified: "Whether the shotgun can be carried openly as a [[disguise/biker|biker]] is not said. If it is not there, the Bartoli Hunting Shotgun in the gun case behind the [[area/grow-house]] on floor 1 (PowerPyx)."
+        unverified: "Whether the shotgun can be carried openly as a [[disguise/biker|biker]] is not said. If it is not there, the Bartoli Hunting Shotgun in the gun case south of the [[area/grow-house]] on level 1 (PowerPyx; HITMAPS)."
         sources: [berlin-gp-exits, berlin-gp-inside, berlin-gp-lowenthal, berlin-pp-all, berlin-hitmaps]
       - id: shotgun-1
         quicksave: true
-        at: area/biker-hangout
         do: "Shotgun 1 and 2: Lowenthal, Rhodes"
         towards: [t-47, drive-it-home]
-        text: "In the [[disguise/biker]] outfit, shoot [[target/agent-lowenthal]] on floor 0, then [[target/agent-rhodes]] on floor 1. From here on it is loud: shoot whoever attacks you, and save when it is calm."
+        text: "In the [[disguise/biker]] outfit, shoot [[target/agent-lowenthal]] on level 0, then [[target/agent-rhodes]] on level 1. From here on it is loud: shoot whoever attacks you, and save when it is calm."
         note: "gamepressure (T-47): attack agents who walk alone or in small groups, and save whenever it calms down. Kills of anyone who is not an agent do not count against it."
         sources: [berlin-gp-agents, berlin-gp-lowenthal, berlin-gp-rhodes, berlin-peacock]
       - id: shotgun-3
         quicksave: "When it is calm again."
-        at: area/sniper-nest
+        at: item/bartoli-woodsman-hunting-rifle
         do: "Shotgun 3 and 4: Tremaine, Green"
         towards: [t-47, drive-it-home]
-        text: "Up to floor 2 and shoot [[target/agent-tremaine]] in the [[area/sniper-nest]]. Cross the [[area/overpass]] to the club roof and shoot [[target/agent-green]] on his round, still as a [[disguise/biker]]."
+        text: "Up to level 2 and shoot [[target/agent-tremaine]] in the [[area/sniper-nest]]. Cross the [[area/overpass]] to the club roof and shoot [[target/agent-green]] on his round, still as a [[disguise/biker]]."
         unverified: "No source walks this order. If [[target/agent-green|Green]] is out of reach, take any other agent you meet: any five agents count, as long as each dies by the shotgun while you wear the [[disguise/biker|biker]] outfit."
         sources: [berlin-gp-tremaine, berlin-gp-green, berlin-gp-agents]
       - id: shotgun-5
@@ -781,7 +790,8 @@ runs:
         - "Both explosives are your own; the map has no explosive device, only four [[item/propane-flask|propane flasks]] (HITMAPS). The [[start/dj-booth]] (mastery 16, open since Run 3) is on level -2 like the office. The pistol is for a propane flask in the top-up step; never shoot an agent with it."
     legs:
       - id: office
-        at: area/hirschm-llers-office
+        at: object/club-owners-chair
+        marks: ["object/stairs#1", object/club-owners-chair]
         do: From the booth to the club owner's office
         warn: [trespassing]
         text: "Leave the [[area/dj-booth]] and go to the [[area/hirschm-llers-office]] on this level, the way Run 3 goes in: from the north-east stairwell turn right and take the right-hand door; a camera watches that door, so keep to the right-hand wall."
@@ -822,7 +832,7 @@ runs:
         at: "item/propane-flask#1"
         marks: ["item/propane-flask#2", "item/propane-flask#3"]
         do: "Only if fewer than five: Lowenthal and Green by propane flasks"
-        text: "Skip this if the challenge has popped. Otherwise, in the same playthrough: [[target/agent-lowenthal]] walks floor 0 of the bikers' building past two [[item/propane-flask|propane flasks]] in and by the [[area/biker-hangout]]; [[target/agent-green]] walks the club roof past another. Shoot a flask with your pistol when one of them is next to it."
+        text: "Skip this if the challenge has popped. Otherwise, in the same playthrough: [[target/agent-lowenthal]] walks level 0 of the bikers' building past two [[item/propane-flask|propane flasks]] in and by the [[area/biker-hangout]]; [[target/agent-green]] walks the club roof past another. Shoot a flask with your pistol when one of them is next to it."
         note: "Wiki walkthrough: [[target/agent-lowenthal|Lowenthal]] hangs around the [[area/biker-hangout|Biker Hangout]] with its two flasks; [[target/agent-green|Green]] walks near a flask on his round. The challenge counts agents by id, so these still count after the fifth death."
         unverified: "No source says when each passes his flask; wait in sight of it with Instinct. Once five agents are dead the others run for the exits, and one still walking may leave his flask: if the count cannot be reached, restart the mission."
         sources: [berlin-c47-wiki-walkthrough, berlin-gp-lowenthal, berlin-gp-green, berlin-hitmaps, berlin-c47-peacock]
