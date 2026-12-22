@@ -1,36 +1,69 @@
-# Carpathian Mountains, "Untouchable". Areas, map items, both mastery starts and the one exit come from HITMAPS (Professional
-# variant). HITMAPS draws the long train in four rows, shown here as floors 0 to 3: the lab at the back (0), the passenger cars
-# up to the bar (1), the guard and freight cars (2), the offices and the Constant's car at the front (3).
-# This file adds the target, the rewards, cleaner names for nodes whose names are ordinary words, and the facts the two runs
-# lean on. Guards and staff stand or walk in their cars and get no pin.
-# Sources: Hitman wiki (Untouchable, its walkthrough, The Setup, Codename 47), gamepressure (Untouchable pages), Hitman Forum
-# t/1668 and t/19883, HITMAPS notes, the game data as kept by the Peacock project.
+# Carpathian Mountains, "Untouchable". Areas, map items, two of the three starts and the one exit come from HITMAPS (Professional
+# variant). HITMAPS draws the long train in four rows, shown here as floors 0 to 3: the lab at the back (0), the cars from the Lab
+# Storage to the bar (1), the guard and freight cars (2), the offices and the Constant's car at the front (3).
+# This file adds the target, the people the guides name, the outfits HITMAPS lists without a pin, the Reflection start, the rewards
+# and the facts the runs lean on. Guards and staff stand or walk in their cars and get no pin.
+# Sources: game data as kept by the Peacock project; Hitman wiki (Untouchable, its walkthrough, the outfit pages, A New Father,
+# Exhibition Shooting); gamepressure (Untouchable pages); HITMAPS nodes and its disguise list; Hitman Forum t/1668 and t/19883.
 - { id: target/arthur-edwards, type: target, name: Arthur Edwards, wiki: Arthur Edwards, aliases: [The Constant, Edwards], pin: area/constants-office,
-    summary: "The only target, in his office car at the front of the train, past the lever that detaches the rest (gamepressure). Nobody else is near him by then; under threat he just stands and waits (wiki). Three endings: the serum injected into him, any kill (then pull the emergency brake to finish), or the serum injected into yourself after you have held it for about 47 seconds (wiki; gamepressure)." }
+    summary: "The only target, in his office car at the front of the train, past the lever that uncouples the rest (gamepressure). Under threat he just stands and waits; a shot to a limb knocks him out (wiki). Three endings: the serum injected into him, any kill (then pull the emergency brake), or the serum injected into yourself after holding it for about 47 seconds (wiki; gamepressure)." }
+- { id: npc/aldous-wells, type: npc, name: Aldous Wells, wiki: Aldous Wells, aliases: [Wells],
+    summary: "The Providence doctor at the desk in the lab, the first person 47 meets; he carries the [[item/blue-laboratory-keycard]] and wears the [[disguise/providence-doctor]] outfit (wiki; HITMAPS)." }
+- { id: npc/dimitri-belikof, type: npc, name: Dimitri Belikof, wiki: Dimitri Belikof, aliases: [Belikof],
+    summary: "The commando leader, in the car right after the open wagon with the five commandos (the second open wagon of the guard cars); he wears the [[disguise/providence-commando-leader]] outfit (wiki; gamepressure; PowerPyx)." }
 
-- { id: start/laboratory, name: Laboratory (start), summary: "Mastery 2. 47 wakes on the morgue table in the lab at the back of the train, skipping the opening dream (wiki; HITMAPS). No gear: no gear slot, no concealed weapon, no pickup (game data)." }
-- { id: start/outdoors, name: Outdoors (start), summary: "Mastery 3. On the open log wagon in the middle of the train, behind the workbench car, with no extra outfit or weapon (gamepressure; HITMAPS). No gear (game data). A forum player calls it the 'secret route' for Silent Assassin, Suit Only (Hitman Forum t/1668 post 464)." }
+# Starts.
+- { id: start/reflection, type: start, name: Reflection, wiki: Untouchable,
+    summary: "Mastery 1, the only start of a new player. 47 walks through a dream in his suit and wakes on the morgue table of the lab in the Subject 47 outfit (wiki: the 'first default suit' of this start is 47's suit, the second Subject 47). No gear: no gear slot, no concealed weapon, no pickup (game data). Not on the map." }
+- { id: start/laboratory, name: Laboratory (start), summary: "Mastery 2. 47 wakes on the morgue table in the lab, skipping the dream (wiki; HITMAPS). No gear (game data)." }
+- { id: start/outdoors, name: Outdoors (start), summary: "Mastery 3. On the open log wagon in the middle of the train, before the workbench car, with no extra outfit or weapon (gamepressure; HITMAPS). No gear (game data). A forum player calls it the 'secret route' for Silent Assassin, Suit Only (Hitman Forum t/1668 post 464)." }
 - { id: area/offices, name: Offices (area) }
 - { id: exit/stop-train,
     summary: "The emergency brake at the very front of the Constant's car. Only needed when he was killed rather than injected; it is not used once the serum went into either of you (HITMAPS; gamepressure)." }
 
-- { id: item/serum, summary: "In the briefcase in the Constant's car. Injected into him: Losing Everything and the mission's end. Held for about 47 seconds without using it, it lets you inject yourself: A New Father, the secret ending, and the end of The Setup (wiki; gamepressure; Hitman Forum t/19883)." }
-- { id: item/fuse-cell, summary: "Four on HITMAPS: in a box in the Lab Storage, on the floor near the first set of overload lights, in the Cargo Car and in a cabinet near the last set. Put into a set of overload lights it sets off a flash that blinds everyone near for a while (wiki walkthrough: 'recommended for SA runs'; gamepressure)." }
-- { id: object/overload-lights, summary: "Three sets in the guard and freight cars (HITMAPS: each needs a fuse cell). The first is at the open wagon with five guards before the commando cars (gamepressure)." }
-- { id: item/flash-grenade-mk-iii, summary: "In a box near the last set of overload lights (HITMAPS: break the box with a rusty crowbar, one lies beside it, or shoot it; breaking it is suspicious). A forum player saves a flash grenade for the two clerks in the offices at the end (Hitman Forum t/1668 post 465)." }
-- { id: item/flash-grenade, summary: "In a cabinet in the passenger cars that a rusty crowbar or rusty old nail opens (HITMAPS)." }
-- { id: item/fragmentation-grenade, summary: "Four on HITMAPS in the guard cars: one by the first ammo crates (picking one up paid Forbidden Pineapple), one in the Ammo Container, two in the Cargo Car." }
-- { id: item/rusty-screwdriver, summary: "Breaks after one use (HITMAPS). Three lie on the train; the gasoline drums and water coolers need one." }
-- { id: object/water-cooler, summary: "Two in the offices at the front (HITMAPS: needs a screwdriver). A forum player found the leaks the way past the clerks (Hitman Forum t/1668 post 455)." }
-- { id: object/gasoline-drum, summary: "Five in the freight cars (HITMAPS: needs a screwdriver to puncture)." }
+# Outfits (HITMAPS disguise list; wiki outfit pages). Chameleon needs all seven of the train.
+- { id: disguise/subject-47, type: disguise, name: Subject 47, wiki: Subject 47, summary: "The suit of this mission: 47 wakes in it on every start, and no other suit can be chosen (wiki; game data). Suit Only means this outfit." }
+- { id: disguise/providence-doctor, type: disguise, name: Providence Doctor, wiki: Providence Doctor (outfit), summary: "Worn by [[npc/aldous-wells]] in the lab. Counts for [[challenge/47-phd]] and [[challenge/chameleon]]." }
+- { id: disguise/providence-security-guard-militia-zone, type: disguise, name: "Providence Security Guard (Militia Zone)", wiki: Providence Security Guard (outfit),
+    summary: "The hatted guard's outfit of the first cars; the first guard after the lab wears it (gamepressure). Counts for [[challenge/mall-cop]] and [[challenge/chameleon]] (game data)." }
+- { id: disguise/providence-security-guard-office, type: disguise, name: "Providence Security Guard (Office)", wiki: Providence Security Guard (outfit),
+    summary: "The suited guard's outfit of the office cars at the front (wiki: the bodyguard variant, 'found in the office cars'). Counts for [[challenge/chameleon]] only; even in it, carrying a weapon openly is illegal (wiki)." }
+- { id: disguise/providence-commando, type: disguise, name: Providence Commando, wiki: Providence Commando (outfit), summary: "Worn by the armoured commandos on the open wagons. Counts for [[challenge/heavy-duty]] and [[challenge/chameleon]]." }
+- { id: disguise/providence-commando-leader, type: disguise, name: Providence Commando Leader, wiki: Providence Commando Leader (outfit),
+    summary: "[[npc/dimitri-belikof]]'s outfit. All troops stand down for it, but it is not allowed in the office cars at the front (wiki). Counts for [[challenge/im-the-conductor-now]] and [[challenge/chameleon]]." }
+- { id: disguise/providence-elite-guard, summary: "Lies on a chair in the compartment of a sleeping guard just after the bar; you get it without a fight (gamepressure). Counts for [[challenge/youve-got-some-skills]] and [[challenge/chameleon]]." }
+- { id: disguise/office-staff, summary: "Hangs on a hanger in the first office car (gamepressure); not allowed in the cars before the offices (wiki). Counts for [[challenge/chameleon]]." }
+
+# Map items and objects the runs use.
+- { id: item/serum, summary: "In the briefcase in the Constant's car. Injected into him: [[challenge/losing-everything]] and the mission's end. Held for about 47 seconds without using it, it lets you inject yourself: [[challenge/a-new-father]] and the secret ending (wiki; gamepressure)." }
+- { id: item/fuse-cell, summary: "Four on HITMAPS: in a box in the [[area/lab-storage]] (crowbar or a shot; breaking it is illegal), on the floor by the first set of [[object/overload-lights]], in the [[area/cargo-car]], and in a cabinet in the commando leader's car (rusty old nail or crowbar). Put into a set of lights it sets off a flash that blinds everyone on that open wagon (wiki walkthrough: 'recommended for SA runs')." }
+- { id: object/overload-lights, summary: "Three sets, one on each open wagon of the guard cars (HITMAPS: each needs a fuse cell and blinds the people on top of the flatcar). The first wagon has a single guard, the second the five commandos (past the [[area/cargo-car]]), the third another group, after the commando leader's car (HITMAPS; gamepressure; PowerPyx)." }
+- { id: item/flash-grenade-mk-iii, summary: "In a box in the commando leader's car (HITMAPS: break the box with a rusty crowbar, one lies beside it, or shoot it; breaking it is suspicious). A forum player saves a flash grenade for the clerks in the offices (Hitman Forum t/1668 post 465); the guides' routes do without it." }
+- { id: item/fragmentation-grenade, summary: "Four on HITMAPS in the guard cars: one on the ammo tables of the car with two elite guards, after the elite guard's compartment (PowerPyx: in plain sight), one in the [[area/ammo-container]], two in the [[area/cargo-car]] (one of them in a box). Picking one up pays [[challenge/forbidden-pineapple]]." }
+- { id: item/rusty-screwdriver, summary: "Breaks after one use (HITMAPS). Three lie on the train; the gasoline drums and the water coolers need one." }
+- { id: object/water-cooler, summary: "Two in the offices at the front (HITMAPS: needs a screwdriver; suspicious in any outfit). A forum player found the leaks the way past the clerks (Hitman Forum t/1668 post 455)." }
 - { id: object/train-cars,
-    summary: "The lever on the platform between the offices and the Constant's car. Pulled, it uncouples every car behind it (gamepressure); only then does the door ahead open (HITMAPS). Whoever is still alive back there is gone for good." }
-- { id: item/hwk21-pale, summary: "A pistol on the train (three on HITMAPS); the first guard you meet also carries one (gamepressure)." }
-- { id: item/ica-tactical-shotgun-covert, summary: "Silenced shotgun; one lies on the crates of the small storage room behind the Passenger Car Door, with an SMG (gamepressure; HITMAPS)." }
-- { id: item/ica-smg-white-raptor-covert, summary: "Silenced SMG; four on HITMAPS, one in the same storage room as the shotgun (gamepressure)." }
+    summary: "The lever on the platform between the offices and the Constant's car. Pulled, it uncouples every car behind it (gamepressure); only then does the way ahead open (HITMAPS). Whoever is still alive back there is gone for good." }
+- { id: object/workbench, summary: "In the car after the open log wagon. With an [[item/hwk21-pale]] in your pocket it builds the HWK21 Pale Homemade Silencer: [[challenge/the-gun-muffler]] (HITMAPS: suspicious in any outfit; wiki)." }
+- { id: object/valve, summary: "At the east end of the [[area/ammo-container]] (HITMAPS: a [[item/yellow-valve]] fitted here opens the container door). Inside, the [[shortcut/container-door]] opens from within." }
+- { id: item/yellow-valve, summary: "Two on HITMAPS: one at the far end of the car with the roof hatch (for the [[object/hatch-control]]), one on a crate in the [[area/cargo-car]] (for the [[object/valve]] of the [[area/ammo-container]]; gamepressure calls it a knob)." }
+- { id: item/hwk21-pale, summary: "A pistol on the train (three on HITMAPS); the first guard after the lab also carries one (gamepressure; PCGamesN loots it). The [[object/workbench]] silences it." }
+- { id: item/ica-tactical-shotgun-covert, summary: "Silenced shotgun. One lies on the crates of the small storage room behind the [[shortcut/passenger-car-door]], with an SMG (gamepressure; HITMAPS); PowerPyx: that one pays [[challenge/got-my-boomstick]]. HITMAPS notes the challenge at another one, in the cars between the roof hatch and the open log wagon." }
+- { id: item/ica-smg-white-raptor-covert, summary: "Silenced SMG; four on HITMAPS, each pays [[challenge/spray-and-slay]]; one in the storage room behind the [[shortcut/passenger-car-door]] (gamepressure)." }
+- { id: item/soda-can, summary: "Four on HITMAPS: two in the passenger cars between the roof hatch and the open log wagon, two in the [[area/bar]]. Thrown at a guard's head it knocks him out: three such guards pay [[challenge/soda-slinger]]. Breakable (forum: only breakable throwables until the claw hammer)." }
+- { id: item/claw-hammer, summary: "In the commando leader's car, with crowbars, a screwdriver and the cabinet fuse cell: the first throwable on the train that does not break (Hitman Forum t/1668 post 453). PowerPyx knocks out two office workers with it." }
+- { id: item/ica19-black-lily, summary: "A pistol at the very front of the Constant's car, by the emergency brake (HITMAPS)." }
 
 # Rewards.
+- { id: unlock/ica19-goldballer, type: unlock, name: ICA19 Goldballer, wiki: ICA19 Goldballer, summary: "Reward for the challenge Untouchable." }
+- { id: unlock/hwk21-pale-homemade-silencer, type: unlock, name: HWK21 Pale Homemade Silencer, wiki: HWK21 Pale Homemade Silencer, summary: "Pistol. Mastery 2 of the Carpathian Mountains; this mission has no slot for it." }
+- { id: unlock/proximity-semtex-demo-block-mk-iii, type: unlock, name: Proximity Semtex Demo Block Mk III, wiki: Proximity Semtex Demo Block Mk III, summary: "Proximity explosive. Mastery 4 of the Carpathian Mountains; this mission has no slot for it." }
+- { id: unlock/ica-tactical-shotgun-covert, type: unlock, name: ICA Tactical Shotgun Covert (loadout), wiki: ICA Tactical Shotgun Covert, summary: "Silenced shotgun for your loadout. Mastery 5 of the Carpathian Mountains; this mission has no slot for it, the same gun lies on the train." }
 - { id: unlock/the-codename-47-suit, type: unlock, name: The Codename 47 Suit, wiki: The Codename 47 Suit, summary: "Reward for Codename 47, after all five chain challenges." }
+- { id: unlock/fiber-wire-red-tie, type: unlock, name: Fiber Wire Red Tie, wiki: Fiber Wire Red Tie, summary: "Reward for A Tie to Die For." }
+- { id: unlock/classic-lockpick, type: unlock, name: Classic Lockpick, wiki: Classic Lockpick, summary: "Reward for Silent Assassin ×5." }
+- { id: unlock/classic-coin, type: unlock, name: Classic Coin, wiki: Classic Coin, summary: "Reward for Silent Assassin ×12." }
+- { id: unlock/fiber-wire-classic, type: unlock, name: Fiber Wire Classic, wiki: Fiber Wire Classic, summary: "Reward for Silent Assassin ×17." }
+- { id: unlock/lethal-pills, type: unlock, name: Lethal Pills, wiki: Lethal Pills, summary: "Reward for Silent Assassin, Suit Only ×5." }
 - { id: unlock/ica19-classicballer, type: unlock, name: ICA19 Classicballer, wiki: ICA19 Classicballer, summary: "Reward for Silent Assassin, Suit Only ×12." }
 - { id: unlock/classic-all-black-suit, type: unlock, name: Classic All-Black Suit, wiki: Classic All-Black Suit, summary: "Reward for Silent Assassin, Suit Only ×17." }
-- { id: unlock/ica19-goldballer, type: unlock, name: ICA19 Goldballer, wiki: ICA19 Goldballer, summary: "Reward for the challenge Untouchable. You have it." }

@@ -1,254 +1,551 @@
-# Route for "Untouchable" (Carpathian Mountains). Nobody has played it for this guide. Built on 2026-12-19 from the synced
-# profile (3 of 25 challenges open, mastery 5 of 5), the game's challenge, contract and start definitions as kept by the Peacock
-# project, the Hitman wiki (mission page, its walkthrough, The Setup, Codename 47), the gamepressure Untouchable pages, HITMAPS
-# node notes and Hitman Forum threads t/1668 (location discussion) and t/19883 (the Codename 47 pack).
-# Planning notes that must not be lost:
-# - No gear at all: every start of this mission has zero gear slots, no concealed weapon and no pickups (game data:
-#   allunlockables.json, LoadoutSettings of the three starts; wiki: "no option to smuggle in any weapons or equipment"), and the
-#   suit cannot be chosen (Hitman Forum, patch threads of 2023). Everything comes from the train.
-# - Suit Only and Silent Assassin, Suit Only are open, Silent Assassin is done, so Run 1 is the one classics run. Killing anyone
-#   but the Constant fails it, despite the mission's "Providence members may be eliminated" (game data; wiki trivia; forum).
-#   The serum injected into him ends the mission without an exit. The Outdoors start skips the lab and the first cars (forum
-#   t/1668 post 464). Back to Basics and A Tie to Die For do not list this mission (game data).
-# - The Setup (Codename 47, step 5) cannot share a run with the classics: it needs 47 kills. It only counts if Explosions Run
-#   Loose (Berlin) is done before the mission starts (game data: it waits for a "chain active" event, sent by the game; Hitman Forum
-#   t/19883: each step needs the one before). It pops only on the self-injection ending, not on the last kill (t/19883 posts 18,
-#   19); a knocked-out guard does not count, which made one player play it twice (post 15). The lever that detaches the rear
-#   cars must come after the last kill: nobody behind it can be reached again.
-# - No source lists the 47 people by car. The game data only gives ids: 33 of the 47 are also the "allowed kills" of level 2 of
-#   the escalation The Proloff Parable, the Constant is not among them, and nothing ties an id to a car. Run 2 therefore kills
-#   everybody but the Constant, car by car in the order of the gamepressure walkthrough; that covers the list whatever it holds.
-#   Extra deaths of people not on the list break nothing: the challenge has no fail state, and the mission allows every kill.
-# - No camera or recorder on HITMAPS for this map; the SASO state in the profile shows no recording either.
-# - Steam: no achievement on your locked list belongs to this map. Train Surfing (all Untouchable challenges except The Setup,
-#   wiki) is not on that list; if it is still locked after all, Run 1's two classics are what it lacks.
+# From-zero walkthrough of "Untouchable" (Carpathian Mountains), drafted 2026-12-22 and validated the same day. Nobody has
+# played it for this guide.
+# Player: a new player who has finished every earlier location of the story at top mastery with every challenge their from-zero
+# guides pay (so the four earlier stops of the Codename 47 chain are done: Chongqing Run 2, Santa Fortuna Run 10, Bangkok Run 6,
+# Berlin Run 4); mastery 1 here, nothing done, no shortcut open.
+# Sources: the game data as kept by the Peacock project (contract UNTOUCHABLE.json, _CARPATHIAN_CHALLENGES.json,
+# _CARPATHIAN_MASTERY.json, static/allunlockables.json, GLOBAL/_CLASSICS_CHALLENGES.json); three published Silent Assassin, Suit
+# Only routes (PCGamesN and Gameranx from waking up in the lab, PowerPyx from the bar on); PowerPyx's all-challenges page;
+# Hitman wiki (mission page, its walkthrough, outfit pages, The Setup, A New Father, Exhibition Shooting); gamepressure
+# (Eliminate Arthur Edwards, mission information, best disguises, Bullet Train, secret ending); HITMAPS nodes and disguise list;
+# Hitman Forum t/1668 and t/19883.
+# Planning notes:
+# - No loadout at all: the three starts (Reflection at mastery 1, Laboratory at 2, Outdoors at 3) have zero gear slots, no
+#   containers, no concealed weapon (game data) and the suit cannot be chosen. Everything comes from the train.
+# - Contract: one primary, Arthur Edwards (his death or the event that completes it, which the serum ending sends); an optional,
+#   unscored "Providence members may be eliminated"; NonTargetKillsAllowed. No exit objective: the serum (either way) ends the
+#   mission; a kill needs the emergency brake, which pays no challenge, so the kill branch ends from the pause menu.
+# - No Sniper Assassin on this mission, so the classics are ONE run (Run 1, Silent Assassin, Suit Only). No camera on HITMAPS.
+# - Floor 2 (HITMAPS pins, gamepressure, PowerPyx, PCGamesN, Gameranx), back to front: the elite guard's compartment; the car with
+#   two elite guards and the ammo tables; the Ammo Container; open wagon 1 (overload lights #0, a fuse cell, a screwdriver, ONE
+#   guard); the Cargo Car (locked, a crowbar by its door); open wagon 2 (lights #1, the FIVE commandos); the commando leader's car
+#   (crowbars, claw hammer, screwdriver, the cabinet fuse cell); open wagon 3 (lights #2, another group); then the offices.
+# - Mastery: 6,000 XP per level, top level 5 (24,000). Run 1 24,000 (level 5 with its last pop), Run 2 22,000 (+4,000 Codename 47).
+# - Achievements on this map (wiki): Nightmare Fuel (Run 1 serum), Count Down From 47 (Run 1 self), Last Stop (mastery 5: Run 1
+#   self), Bullet Train (Run 2 bullet-train), Train Surfing (all but The Setup: Run 2 headshot). None is on the owner's list in
+#   data/game/achievements.yaml.
 intro: >-
-  Location mastery is complete (5 of 5), so this plan is only about what is still open: 3 challenges, 12,000 XP, plus the
-  [[challenge/codename-47]] reward, in two runs. This mission gives you no gear at all: no gear slots, no pistol, no pickups, and
-  no choice of suit; everything you use lies on the train. Run 1 is [[challenge/silent-assassin-suit-only]] from the
-  [[start/outdoors]]: through the passenger cars by the windows, the flash of a [[item/fuse-cell]] past the guards on the open
-  wagon, the offices, and the [[item/serum]] into [[target/arthur-edwards|the Constant]]. It also pays [[challenge/suit-only]]
-  and counts one step on the cross-map [[challenge/saso-x12|Silent Assassin, Suit Only]] tiers (your profile: 6 of 12). Run 2 is
-  step 5 of the [[challenge/codename-47|Codename 47]] chain, [[challenge/the-setup]]: from the [[start/laboratory]] every guard on
-  the train dies, car by car, before the lever, and then you inject yourself with the serum. It only counts once Explosions Run
-  Loose in Berlin is done (Run 6 of the Berlin plan); with it, [[challenge/codename-47]] completes and gives
-  [[unlock/the-codename-47-suit]]. Skipped: the escalation The Proloff Parable (completed in your profile) and the Elusive
-  Targets (time-limited). No Steam achievement on your locked list belongs to this map.
+  The last mission of the story: a train through the Carpathian Mountains and one target, [[target/arthur-edwards|the
+  Constant]], in the front car. 25 challenges, 46,000 XP, in two runs; mastery tops out at level 5 (24,000 XP) at the end of
+  Run 1. This mission gives you no gear at all: no gear slots, no pistol, no pickups, no choice of suit. Everything you use lies
+  on the train. Run 1 is the forced first playthrough from the [[start/reflection]] start, played as
+  [[challenge/silent-assassin-suit-only]] (no Sniper Assassin exists here) on the published suit-only routes: through the lab and
+  along the whole train in the [[disguise/subject-47]] outfit with windows, roofs, two flashes and knock-outs, then two endings off
+  one save: the [[item/serum]] into him, and the serum into yourself. Run 2 is the final sweep from the [[start/laboratory]]: all
+  seven outfits, both shortcuts, the weapons and the feats, every guard on the train killed, then two endings off one save after
+  the lever: a headshot ([[challenge/straight-shot]]), and the serum into yourself, which pays [[challenge/the-setup]] and
+  [[challenge/codename-47]] with [[unlock/the-codename-47-suit]]. [[challenge/the-setup]] counts only if the four earlier stops of
+  the [[challenge/codename-47]] chain are done in order (Chongqing Run 2, Santa Fortuna Run 10, Bangkok Run 6, Berlin Run 4 of this guide); if
+  they are not, everything else in Run 2 still pays, and [[challenge/the-setup]] needs Run 2's kills and its second branch again
+  later. Play order on this location: Run 1, Run 2, then the escalation unit (Deluxe content). This mission itself comes with the
+  base game. Left out: nothing of this mission; [[challenge/a-tie-to-die-for]] was earned in Hawke's Bay.
 rules:
-  - "Kill and feat challenges pop on the spot and stay earned after a load or a quit. The two classics need the mission end; [[challenge/the-setup]] needs the self-injection ending."
-  - "No gear: the game gives every start of this mission zero gear slots and no concealed weapon (game data), so the loadout cards below are empty on purpose."
-  - "Saving: Professional allows saves at any time (gamepressure, Saving the game) and the mission's game data sets no limit."
+  - "Play on Professional; saving is not limited. Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and [[challenge/untouchable]] need the mission end."
+  - "No gear: every start of this mission has zero gear slots and no concealed weapon (game data), so the loadout cards are empty on purpose."
+  - "In the [[disguise/subject-47]] outfit the whole train is a hostile area: anyone who sees you attacks (wiki walkthrough)."
+  - "Rusty items break after one use (Gameranx); the [[item/claw-hammer]] does not."
+  - "Mastery opens the [[start/laboratory]] at 2 and the [[start/outdoors]] at 3. Its rewards ([[unlock/hwk21-pale-homemade-silencer]] at 2, [[unlock/proximity-semtex-demo-block-mk-iii]] at 4, [[unlock/ica-tactical-shotgun-covert]] at 5) are for other maps."
+  - "No shortcut is open at first. Run 2 opens the [[shortcut/passenger-car-door]] and the [[shortcut/container-door]] from inside; they stay open in every later playthrough (gamepressure)."
   - "HITMAPS draws the train in four rows, shown as floors 0 to 3 from the back of the train to the front."
+blocks: true
 runs:
   - id: run-1
-    title: "Run 1: Silent Assassin, Suit Only from the Outdoors start"
+    title: "Run 1: Silent Assassin, Suit Only, two endings"
     scope: m20
-    status: { kills: "Kill nobody but [[target/arthur-edwards|the Constant]]: every other death fails both classics, whatever the mission's objectives say (game data; forum t/1668).", seen: "no", bodies: "Hide everyone you knock out where no patrol walks.", cameras: "HITMAPS shows no camera on this train.", clothes: "The start outfit only: never put on an outfit, not even one lying on a chair.", weapon: "thrown items to distract; your hands for the two knock-outs; the [[item/serum]] for [[target/arthur-edwards|the Constant]]", exit: "none: the serum ends the mission", alive: "everyone except [[target/arthur-edwards|the Constant]]" }
-    goal: "From the [[start/outdoors]] in the mission's own suit: past the dining car, the pool table car and the [[area/bar]] by the windows, past the sleeping elite guard without his outfit, the flash at the first [[object/overload-lights]], two knock-outs (the last guard of the open wagon and the commando leader), the offices, [[object/train-cars|the lever]], and the [[item/serum]] into [[target/arthur-edwards|the Constant]]: [[challenge/silent-assassin-suit-only]] and [[challenge/suit-only]]."
+    ruleset: "Silent Assassin, Suit Only"
+    saves:
+      - { id: r1-constant, name: CONSTANT, captures: "On the platform past the lever, the rear cars gone, nobody but [[target/arthur-edwards|the Constant]] ahead; you in the [[disguise/subject-47]] outfit, nothing seen, nobody killed." }
+    status:
+      kills: "Kill nobody but [[target/arthur-edwards|the Constant]]: every other death fails the ratings, whatever the mission's objectives say (game data; wiki). Knock-outs are allowed; never push or pull anyone out of a window."
+      seen: "no"
+      bodies: "Hide everyone you knock out where the route says; leave nobody in a patrol's view."
+      cameras: "HITMAPS shows no camera on this train."
+      clothes: "[[disguise/subject-47]] from waking to the end: never put on an outfit, not even one lying on a chair or a hanger."
+      weapon: "your hands for the knock-outs; a crowbar, the first guard's pistol for the workbench, a nail, fuse cells, a screwdriver and the claw hammer from the train; the [[item/serum]] for [[target/arthur-edwards|the Constant]]"
+      exit: "None: the serum ends the mission in both branches"
+      alive:
+        - { who: "[[target/arthur-edwards|the Constant]]", until: serum }
+        - { who: "everyone else on the train" }
+    goal: "The forced first playthrough, rated, on the published suit-only routes: the lab and its cold store ([[challenge/button-masher]]), the silencer at the workbench ([[challenge/the-gun-muffler]]), the cars by windows and roofs, two flashes and the offices, the lever and a save. Branch A: the [[item/serum]] into [[target/arthur-edwards|the Constant]] ([[challenge/losing-everything]], [[challenge/eliminate-the-constant]], [[challenge/untouchable]], [[challenge/silent-assassin-suit-only]], [[challenge/silent-assassin]], [[challenge/suit-only]]). Branch B: the serum into yourself ([[challenge/a-new-father]])."
     rules:
-      - "Everyone on the train treats the suit as a trespasser (wiki walkthrough: a hostile area in 47's own outfit). Stay out of sight everywhere; quick save before each car with guards."
-      - "Knock-outs are allowed (game data: no knock-out or unconscious-body condition in either classic), kills are not. Never push or pull anyone out of a window: that is a kill ([[challenge/snow-angel]])."
-      - "Only breakable things to throw until the claw hammer near the end (forum t/1668 post 453): pick up a [[item/soda-can]] or two in the [[area/bar]] and keep them for lures."
+      - "Game data: [[challenge/silent-assassin-suit-only]] fails on any kill that is not the target, a witness, a murdered body seen, a recording left at the end, or any change of outfit. Knock-outs, and knocked-out people being found, are not in its fail list. [[challenge/silent-assassin]] and [[challenge/suit-only]] come with it."
+      - "Way: PCGamesN's suit-only route (with Gameranx's) from waking up to the bar, PowerPyx's from the bar to the serum. PowerPyx: the serum ending pays [[challenge/silent-assassin-suit-only]], [[challenge/silent-assassin]] and [[challenge/suit-only]] in one go."
+      - "Why the serum: it is the poison kill golden rule 1 asks for and pays [[challenge/losing-everything]]; Run 2 takes the headshot."
+      - "PowerPyx: switch on the rating HUD (Options, Gameplay, HUD): two green pistols at the bottom left turn red the moment the rating is lost. Quick save before every guarded stretch and load it when they turn red."
+      - "Camera check: HITMAPS lists no camera and no evidence point on this map, so nothing to do."
+      - "Mastery after this run: level 4 (22,000 XP) after branch A, level 5 (24,000) after branch B, if every pop comes; level 2 (10,000) after branch A if the three ratings are lost. Run 2 needs level 2."
     loadout:
-      start: start/outdoors
-      suit: "Start disguise: none to choose. The mission puts you in its own suit, Subject 47 (wiki: the starting and default suit of the Laboratory and Outdoors starts), and offers no other (game data; Hitman Forum)."
+      start: start/reflection
+      suit: "Start disguise: none to choose. The dream starts in 47's suit and he wakes in [[disguise/subject-47]], the mission's own outfit (wiki)."
       pistol: "none: this mission has no concealed weapon slot (game data)"
       gear: []
       smuggle: null
       notes:
-        - "Every start of this mission has zero gear slots and no pickups (game data). The fuse cell, the screwdriver, a flash grenade and soda cans come from the train."
+        - "Every start of this mission has zero gear slots and no pickups (game data). The crowbar, the first guard's pistol, a nail, fuse cells, a screwdriver and the claw hammer come from the train."
     legs:
-      - id: start
-        at: start/outdoors
-        do: The log wagon, forward to the workbench car
-        text: "You start on the open log wagon in the middle of the train. Go forward into the car with the [[object/workbench]]; nothing there is needed ([[challenge/the-gun-muffler]] is done)."
-        sources: [carpathian-gp-info, carpathian-gp-edwards, carpathian-hitmaps, carpathian-forum-1668]
-      - id: dining
-        do: The dining car by the window on the left
+      - id: dream
+        do: The dream, to the morgue table
+        text: "Walk through the dream to its end. 47 wakes on the morgue table in the lab, in the [[disguise/subject-47]] outfit. Open the pause menu and look at the challenges: [[challenge/suit-only]] must not show as failed."
+        note: "The [[start/reflection]] start begins in 47's suit (game data: the Signature Suit) and the mission puts him in [[disguise/subject-47]] on waking (wiki: 'starting and 1st default suit', '2nd default suit'). What the data does say: [[disguise/subject-47]] is a suit by type (not a disguise) and the location's default suit, and PowerPyx's route in it pays all three ratings. It is the only start at mastery 1."
+        unverified: "No source says whether the scripted change into [[disguise/subject-47]] counts as a change of outfit for the suit ratings. If [[challenge/suit-only]] shows failed, play on for everything else; then replay this run from the [[start/laboratory]] (open at level 2, which this run reaches even without the ratings) right after it, before Run 2: from the doctor on, the steps are the same."
+        sources: [carpathian-wiki-untouchable, carpathian-peacock-starts, carpathian-peacock, carpathian-powerpyx-saso]
+      - id: doctor
+        at: "item/blue-laboratory-keycard#1"
         quicksave: true
-        text: "In the dining car a guard walks up to a window. When he does not look your way, climb out through the window on the left and work along the outside to the other side; wait there until he has turned away and climb back in behind him."
-        unverified: "The written route uses this window to throw the guard off the train (gamepressure), which is a kill. That he turns away often enough for you to slip past him is not written down. If not, wait outside the window for his next round; being seen means loading the quick save."
-        sources: [carpathian-gp-edwards, carpathian-forum-1668]
-      - id: pool
-        do: The pool table car along the outside, right side
+        warn: [unseen]
+        do: The doctor at his desk, knocked out
+        text: "Get off the table and go through the glass door. [[npc/aldous-wells]] sits at the desk: knock him out from behind, take his [[item/blue-laboratory-keycard]] and hide him in the closet. Leave his outfit."
+        note: "PCGamesN and Gameranx (suit-only): choke out the first doctor, take the keycard, stash the body; gamepressure: the closet. HITMAPS has the hiding spot in the room with the morgue table."
+        sources: [carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-gp-edwards, carpathian-hitmaps]
+      - id: coldstore
+        at: "item/rusty-crowbar#0"
         quicksave: true
-        text: "In the car with the pool table, look out through the window on the right and work along the outside to the end of the car (gamepressure). A forum player lures the guard at the front of this car with the [[object/fusebox]]; the one at the back stands by the window you need."
-        unverified: "The forum player found no clean way past the guard at the back, who blocks the window (t/1668 post 402); the written route pulls him out of the window, a kill. Wait for him to turn away and pass behind him; if he never does, knock him out from behind and hide him, and load if anyone sees it. The [[object/fusebox]] is suspicious in any outfit (HITMAPS): only when nobody looks."
-        sources: [carpathian-gp-edwards, carpathian-forum-1668, carpathian-hitmaps]
+        warn: [unseen]
+        do: Past the two staff; the cold store code
+        earns: [button-masher]
+        text: "In the next room sneak past the two staff while they face away; the keycard opens the blue doors. Open the cold store with code 1979 (the date on the poster to the left) and take the [[item/rusty-crowbar]] inside."
+        note: "PCGamesN: 'sneak past the two in the next room'; Gameranx: 'sneak by the next two'. Game data: the keypad pays [[challenge/button-masher]]."
+        sources: [carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-gp-edwards, carpathian-hitmaps]
+      - id: door
+        quicksave: true
+        do: The emergency door; along the outside and over the roof
+        text: "Pry open the large metal emergency door with the [[item/rusty-crowbar]]. Hold on to the outside wall and move along to the next car; where the ice begins, climb onto the roof, run to its end and drop down onto the open wagon."
+        note: "PCGamesN and Gameranx, both in the suit; the crowbar breaks (Gameranx: rusty items break after one use)."
+        unverified: "No source says whether prying the door draws the two staff. Pry it when they face away; if one comes, wait outside on the wall until he goes back, or load the quick save."
+        sources: [carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-gp-edwards]
+      - id: guard
+        at: "item/lab-storage-key#0"
+        quicksave: true
+        warn: [unseen]
+        do: The first guard, knocked out; take his pistol
+        text: "Knock out the guard on the open wagon from behind, take his [[item/hwk21-pale]] and hide him in the crate next to him. Leave his outfit."
+        note: "PCGamesN: 'take out the guard, loot him, and stuff the body in the conveniently located crate'. Gameranx: the pistol of a subdued guard is what the workbench needs. HITMAPS: a hiding spot right there. Carrying the pistol breaks no rating."
+        sources: [carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-hitmaps]
+      - id: hatch
+        at: "item/yellow-valve#0"
+        marks: [object/hatch-control]
+        do: Valve, roof hatch, over the roofs
+        text: "In the next car climb over the clutter and take the [[item/yellow-valve]] from behind the stacked barrels at its far end. Fit it to the [[object/hatch-control]] at the central pillar, turn it and climb onto the roof. Keep running over the roofs, watch for the train signals, and drop down onto the next open wagon."
+        note: "PCGamesN and gamepressure. Signals beside the track can knock you off a roof (gamepressure); PowerPyx: one passes every 10 seconds."
+        sources: [carpathian-pcgn-saso, carpathian-gp-edwards, carpathian-powerpyx-all, carpathian-hitmaps]
+      - id: crowded-car
+        quicksave: true
+        warn: [unseen]
+        do: Past the crowded car by the left windows
+        text: "Go on to the car crowded with guards. In its first vestibule go out of the window on the left, move along the outside, in through the next window, sneak up to just before the guards and out of another window on the left. Keep along the outside until you can climb back in at the far end."
+        note: "PCGamesN word for word; Gameranx: 'in the room with three guards, exit through the left window and walk along the exterior ledge'."
+        sources: [carpathian-pcgn-saso, carpathian-gameranx-saso]
+      - id: corridor-guard
+        quicksave: true
+        warn: [unseen]
+        do: The patrolling guard, compartment by compartment
+        text: "Go through the door and stay against the first wall before the patrolling guard. When he moves away, go into the first open compartment; when he is back at his post, go to the next one. Out through its window, along the outside to the left and back in through the last window. Cross the open wagon with the logs."
+        note: "PCGamesN; gamepressure locks the compartment door while he passes."
+        sources: [carpathian-pcgn-saso, carpathian-gp-edwards]
+      - id: bench
+        at: object/workbench
+        quicksave: true
+        warn: [unseen]
+        do: The silencer at the workbench
+        earns: [the-gun-muffler]
+        text: "In the car after the log wagon, when nobody looks, use the [[object/workbench]]: it builds the silencer onto the [[item/hwk21-pale]]."
+        note: "Gameranx's suit-only route: 'Here, you can create the [[unlock/hwk21-pale-homemade-silencer]] pistol if you picked up a pistol from any of the subdued guards on the way.' Game data: the craft pays [[challenge/the-gun-muffler]]."
+        unverified: "HITMAPS calls using the bench suspicious in any outfit, and no source says who can see it. If anyone looks this way, skip it: Run 2 builds the silencer anyway, and [[challenge/the-gun-muffler]] then pops there."
+        sources: [carpathian-gameranx-saso, carpathian-wiki-gun-muffler, carpathian-hitmaps]
+      - id: three-soldiers
+        quicksave: true
+        warn: [unseen]
+        do: The car with three soldiers, over its roof
+        text: "Go on through the cars until one holds three soldiers. Jump out of the window on the right, climb to the roof and drop down on the other side. A guard stands by the window there: wait until he leaves, then creep along until you can climb back onto the roof."
+        note: "PCGamesN word for word."
+        sources: [carpathian-pcgn-saso]
+      - id: roof-nail
+        at: "item/rusty-old-nail#4"
+        quicksave: true
+        warn: [unseen]
+        do: Along the roof; the nail; in through a window
+        text: "Walk the roof, watching for signals, to where it goes no further: pick up the [[item/rusty-old-nail]] there. Hang down on the left side, drop to the ledge, move right and climb in through the window. Then go left into the next car."
+        note: "PCGamesN: 'there's a guard but somehow he won't notice you'. HITMAPS has this nail on the roof."
+        sources: [carpathian-pcgn-saso, carpathian-hitmaps]
       - id: bar
         at: area/bar
-        do: The bar by the windows, soda cans
-        text: "Go out through the window on the right and in again through another, jump over the bar counter, go behind the guards to the window on the right and out again; forward, in through the next window, and on (gamepressure). Pick up the [[item/soda-can|soda cans]] by the counter on the way."
-        note: "Forum t/1668 post 464 (a run for [[challenge/silent-assassin-suit-only]] from the [[start/outdoors]]): nearly spotted in the bar once, by a random head turn; 'free 9 times out of 10'."
-        sources: [carpathian-gp-edwards, carpathian-forum-1668, carpathian-hitmaps]
+        quicksave: true
+        warn: [unseen]
+        do: The nail on the bar door; behind the two guards
+        text: "Open the locked door to the [[area/bar]] with the [[item/rusty-old-nail]]. Vault behind the counter and sneak past behind the two guards to the windows on the right; climb out and move right as far as you can."
+        note: "PCGamesN to the door and the counter; PowerPyx from here on ('Sneak through the bar behind the two guards. Go through the windows on the right, shimmy as far to the right as it lets you')."
+        sources: [carpathian-pcgn-saso, carpathian-powerpyx-saso, carpathian-hitmaps]
       - id: sleeper
         at: disguise/providence-elite-guard
-        do: In by the window to the sleeping guard; leave his outfit
-        text: "In the next car use the window on the right again, go forward and in through the nearest open window: a compartment with a sleeping guard, who ignores you if you make no noise. A [[disguise/providence-elite-guard]] outfit lies on the chair: leave it."
-        sources: [carpathian-gp-edwards, carpathian-gp-disguises, carpathian-hitmaps]
-      - id: corridor
+        do: Into the sleeping guard's compartment; leave his outfit
+        text: "Climb in through the window where a guard sits asleep: he does not notice you. A [[disguise/providence-elite-guard]] outfit lies on the chair: leave it."
+        note: "PowerPyx step 2 and PCGamesN; gamepressure: the outfit on the chair."
+        sources: [carpathian-powerpyx-saso, carpathian-pcgn-saso, carpathian-gp-disguises, carpathian-hitmaps]
+      - id: corridor-window
+        quicksave: "In the compartment, before you step out."
+        warn: [unseen]
         do: Out of the compartment and straight out of the corridor window
-        quicksave: true
-        text: "Two or three guards stand in the corridor outside. When their heads are turned, step out of the compartment and straight out through the window on the opposite side of the corridor; the detection meter will not get halfway (forum)."
-        note: "Forum t/1668 posts 411 to 414: this is the spot that seems to force the outfit; the answer is that corridor window."
-        sources: [carpathian-forum-1668]
-      - id: roof
+        text: "Look for the window opposite in Instinct first. Then run straight out of the compartment and climb out of that window before the guards in the corridor turn."
+        note: "PowerPyx step 3: 'make a manual save beforehand. The guards in the hallway can spot you if you're being too slow'; PCGamesN: 'it will look impossible but the two guards won't notice you if you're fast'."
+        sources: [carpathian-powerpyx-saso, carpathian-pcgn-saso, carpathian-forum-1668]
+      - id: roofs
+        do: Over the armoury car and the container
+        text: "Move left along the outside, drop down at the end of the roof and climb the ladder to the next roof. Hang down on its left side, move left, climb back up and walk to the end of the roof; drop down past the container onto the first open wagon."
+        note: "PowerPyx step 4; Gameranx: 'climb over the container and you'll drop down to find a guard near a Fuse Box'. Below lie the car with two elite guards and the ammo tables and the [[area/ammo-container]]."
+        sources: [carpathian-powerpyx-saso, carpathian-gameranx-saso, carpathian-hitmaps]
+      - id: single-guard
         at: "item/fuse-cell#1"
-        do: Over the roof; the fuse cell and a screwdriver
         marks: ["item/rusty-screwdriver#2"]
-        text: "Climb the ladder to the roof, drop down on the left side and work along the wall, climb up again and walk ahead. One guard stands further on: pass him. Take the [[item/fuse-cell]] from the floor there, and the [[item/rusty-screwdriver]] that lies near it (for the offices at the end)."
-        unverified: "The written route says this guard can be bypassed or knocked out but not how to bypass him (gamepressure). Wait for him to look away; if you must knock him out, hide him where the open wagon's guards cannot see."
-        sources: [carpathian-gp-edwards, carpathian-hitmaps]
+        quicksave: true
+        warn: [unseen]
+        do: Fuse cell and screwdriver; the single guard
+        text: "Take the [[item/fuse-cell]] and the [[item/rusty-screwdriver]] from the floor of this open wagon. Knock out its single guard from behind without being seen and leave him out of sight of the wagon ahead. Do not use the [[object/overload-lights]] here."
+        note: "PowerPyx step 5: 'pick up the Fuse and Screwdriver on the other end. Take out the single guard here non-lethally without being seen.' Gameranx sneaks past him instead."
+        unverified: "No source names a hiding place on this wagon. A knocked-out body being found is not in the ratings' fail list (game data), but it starts a search: if he lies in view, drag him behind cover, or sneak past him as Gameranx does."
+        sources: [carpathian-powerpyx-saso, carpathian-gameranx-saso, carpathian-hitmaps, carpathian-peacock]
+      - id: over-cargo
+        do: Over the Cargo Car
+        text: "Climb the ladder onto the roof of the next car, the locked [[area/cargo-car]], walk over it and drop down at its far end. The next open wagon holds five commandos."
+        note: "PowerPyx step 5 ('climb the next roof and drop down at the end'); gamepressure: 'climb the ladder to the roof of the next train car. There are five guards stationed on the next open wagon'. HITMAPS: the ladder by the door of the [[area/cargo-car]]."
+        sources: [carpathian-powerpyx-saso, carpathian-gp-edwards, carpathian-hitmaps]
       - id: flash
+        at: "object/overload-lights#1"
         quicksave: true
-        at: "object/overload-lights#0"
-        do: Fuse cell into the lights; run past the blinded guards
-        text: "Five guards stand on the next open wagon. Put the [[item/fuse-cell]] into the [[object/overload-lights]]: the flash blinds them all. Run straight through. The last guard, at the far end, must not see what comes next: knock him out from behind and put him in the container there."
-        note: "Wiki walkthrough: the fuse cells stun the commandos long enough to clear the area unseen, 'recommended for SA runs'. Forum t/1668 post 464: after the first flash this is one of the two dangerous parts; that player hides in a box because they may come in to search."
-        unverified: "Which box is not said, and HITMAPS has no hiding spot pinned here. If they start searching, get into the container with the body or a closet in the next car and wait; load the quick save if anyone sees you."
-        sources: [carpathian-gp-edwards, carpathian-wiki-walkthrough, carpathian-forum-1668, carpathian-hitmaps]
+        warn: [unseen]
+        do: Flash the five commandos and run through
+        text: "When the patrolling guard has turned away, put the [[item/fuse-cell]] into the [[object/overload-lights]]: the flash blinds everyone on the wagon. Run straight past them into the next car and close the door behind you."
+        note: "PowerPyx step 6; Gameranx: wait for the patrolling guard to turn away; wiki: the flash is 'recommended for SA runs'. Gameranx hides in the container of the next car while they search."
+        unverified: "If they come searching, get into the container in the next car (Gameranx) and wait; load the quick save if anyone sees you."
+        sources: [carpathian-powerpyx-saso, carpathian-gameranx-saso, carpathian-wiki-walkthrough, carpathian-hitmaps]
       - id: leader
-        do: The commando leader, knocked out from his crate
         quicksave: true
-        text: "In the next car hide by the entrance and wait for one of the guards to walk to the other end. Then knock out the man standing by the crate from behind (the commando leader) and put him in the chest on the left. Do not put on his outfit."
-        note: "Forum t/1668 post 353 (a [[challenge/silent-assassin-suit-only]] run on Master): he looks straight at the exit all the time, so you 'probably have to knock out' him."
-        sources: [carpathian-gp-edwards, carpathian-gp-disguises, carpathian-forum-1668]
-      - id: guards
-        do: The guard cars behind him, to the offices
-        marks: ["object/overload-lights#1", "item/flash-grenade-mk-iii#0", "item/rusty-crowbar#7", "item/claw-hammer#0"]
-        text: "Go on through the guard and freight cars towards the front. A forum player calls this section easy with a [[item/fuse-cell]] in the next [[object/overload-lights]] (HITMAPS: a second set further on). Near the end of this row the [[item/flash-grenade-mk-iii]] lies in a box: HITMAPS says the box must be broken with a [[item/rusty-crowbar]] (one lies right beside it) or shot open, and breaking it is suspicious, so do it when nobody looks. Keep the grenade for the offices. The [[item/claw-hammer]] lies in the same car: the first throwable that does not break (forum t/1668 post 453)."
-        unverified: "No source walks this part in the suit. The written route walks it in the leader's outfit, which you may not wear. HITMAPS puts the nearest spare fuse cells in the [[area/cargo-car]] (locked, its key carried by an elite guard) and in a cabinet near the third set of lights. Quick save before each car; where a guard blocks the way, a [[item/soda-can]] thrown past him or a knock-out from behind (hidden) is allowed, a kill is not."
-        sources: [carpathian-forum-1668, carpathian-hitmaps, carpathian-gp-edwards]
-      - id: offices
+        warn: [unseen]
+        do: The commando leader, knocked out
+        text: "Two guards stand here with their backs to you. Wait until one salutes and leaves, then knock out the one who stays, [[npc/dimitri-belikof]], from behind and put him in the box on the left. Leave his outfit."
+        note: "PowerPyx step 6 ('choke out the only guard that's left, store him in the box on the left'); Gameranx: 'subdue the Commander in this car'; gamepressure: the man by the crate, the chest on the left."
+        sources: [carpathian-powerpyx-saso, carpathian-gameranx-saso, carpathian-gp-edwards]
+      - id: cache
+        at: "item/fuse-cell#3"
+        marks: ["item/rusty-crowbar#5", "item/claw-hammer#0", "item/rusty-screwdriver#1"]
+        warn: [unseen]
+        do: Crowbar, hammer, screwdriver; the cabinet fuse cell
+        text: "In this car take a [[item/rusty-crowbar]], the [[item/claw-hammer]] and the [[item/rusty-screwdriver]]. Open the panel on the right with the crowbar and take the [[item/fuse-cell]] from it."
+        note: "PowerPyx step 7; PCGamesN: 'steal everything: fuse, crowbars and the claw hammer'. HITMAPS: the cabinet opens with a rusty old nail or crowbar; a second crowbar lies here. Gameranx's spare: a fuse cell from the box in the [[area/lab-storage]] (crowbar from that room), which this route skips."
+        sources: [carpathian-powerpyx-saso, carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-hitmaps]
+      - id: last-wagon
+        at: "object/overload-lights#2"
         quicksave: true
-        at: area/offices
-        do: "The offices: the clerks"
-        marks: ["object/water-cooler#0", "object/water-cooler#1"]
-        text: "At the front the cars become offices with staff at their desks. Do not take the [[disguise/office-staff]] outfit that hangs in the first office. Two clerks work face to face at their computers: puncture a [[object/water-cooler]] with the [[item/rusty-screwdriver]] to draw people to the leak, and throw the [[item/flash-grenade-mk-iii]] when the two clerks block the way; pass them while they are blinded, or knock one out from behind and hide him."
-        note: "Forum t/1668: the clerks are 'the only thing' one player could not pass without throwing things (post 454); 'save a flash grenade for these guys' (465); another knocked them out unseen (466); water leaks helped a third past the woman at her desk, the man at his monitors and a guard (455). Gamepressure: the outfit hangs on a hanger in the first office."
-        unverified: "No source gives the exact order. Use one tool at a time, from the quick save each try."
-        sources: [carpathian-forum-1668, carpathian-gp-edwards, carpathian-hitmaps]
+        warn: [unseen]
+        do: The last open wagon, flashed
+        text: "Step out to the last open wagon. While its guards look away, put the [[item/fuse-cell]] into the [[object/overload-lights]] and run past them into the next car."
+        note: "PowerPyx step 7; PCGamesN: 'you won't need to hide here as the guard won't chase you'; Gameranx: 'flash all the guards here and run by'."
+        sources: [carpathian-powerpyx-saso, carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-hitmaps]
+      - id: hallway-guard
+        quicksave: true
+        warn: [unseen]
+        do: The hallway guard, from an empty compartment
+        text: "In this car one guard walks the hallway; leave the [[disguise/office-staff]] outfit on its rack. When he walks to the far end with his back to you, step into an empty compartment on the left and close the door. When he has passed back, follow behind him into the next car."
+        note: "PowerPyx step 8."
+        sources: [carpathian-powerpyx-saso, carpathian-hitmaps]
+      - id: leak
+        at: "object/water-cooler#0"
+        quicksave: true
+        warn: [unseen]
+        do: A water leak for the guard
+        text: "Puncture the [[object/water-cooler]] on the right with the [[item/rusty-screwdriver]]. The guard comes to see; sneak past behind him without touching him and go into the next car."
+        note: "PowerPyx step 9; Gameranx does the same in what it calls the server car."
+        sources: [carpathian-powerpyx-saso, carpathian-gameranx-saso, carpathian-hitmaps]
+      - id: clerks
+        quicksave: true
+        warn: [unseen]
+        do: Three office workers and the claw hammer
+        text: "Three workers sit here. Throw the [[item/claw-hammer]] at the first woman's head; pick it up and throw it at the man who sits with his back to you. Throw it into the corner behind the third; when she comes to look, knock her out."
+        note: "PowerPyx step 10. Gameranx: the partition between the desks keeps the last two from seeing each other."
+        unverified: "No source says whether picking the hammer up again is seen. If it goes wrong, load the quick save and do it PCGamesN's way: draw one at a time with a throw and knock each out where the others cannot see."
+        sources: [carpathian-powerpyx-saso, carpathian-pcgn-saso, carpathian-gameranx-saso]
       - id: lever
         at: object/train-cars
         do: Out on the platform, pull the lever
-        text: "Through the last office and out: pull [[object/train-cars|the lever]] that detaches the cars behind you. From here on nobody is left but [[target/arthur-edwards|the Constant]]."
-        sources: [carpathian-gp-edwards, carpathian-wiki-walkthrough, carpathian-hitmaps]
+        text: "Through the last office and out onto the platform: pull the lever of the [[object/train-cars]]. The cars behind you are uncoupled, with everyone you knocked out."
+        note: "PowerPyx step 11; Gameranx: 'now you don't have to worry about any bodies being discovered'. HITMAPS: the door ahead only opens after this."
+        sources: [carpathian-powerpyx-saso, carpathian-gameranx-saso, carpathian-hitmaps]
       - id: serum
+        save: r1-constant
         at: item/serum
-        do: The serum into the Constant
-        earns: [silent-assassin-suit-only, suit-only]
-        text: "Go on through the compartments to [[target/arthur-edwards|the Constant]] in [[area/constants-office|his office]]. Take the [[item/serum]] from the briefcase, and when he turns his back, walk up behind him and inject him. The mission ends with the cutscene: [[challenge/silent-assassin-suit-only]] and [[challenge/suit-only]] on the summary."
-        note: "Game data: the injection completes the target objective, and neither classic counts it as a kill of a non-target. [[challenge/losing-everything]] is this kill; it is done."
-        sources: [carpathian-gp-edwards, carpathian-peacock, carpathian-wiki-walkthrough]
+        do: "Branch A: the serum into the Constant"
+        earns: [losing-everything, eliminate-the-constant, untouchable, silent-assassin-suit-only, silent-assassin, suit-only]
+        towards: [silent-assassin-x5, silent-assassin-x12, silent-assassin-x17, saso-x5, saso-x12, saso-x17]
+        text: "Save ([[save/r1-constant]]). Walk into [[area/constants-office|his office]]; he sees you in a cutscene. Take the [[item/serum]] from his desk, walk up behind [[target/arthur-edwards|the Constant]] and inject him. The cutscene ends the mission."
+        note: "PowerPyx: 'He will always notice you in a cutscene when you walk in, this won't void anything'; the serum earns [[challenge/silent-assassin-suit-only]], [[challenge/silent-assassin]] and [[challenge/suit-only]] 'in one go'. Game data: the serum completes the target objective, which also pays [[challenge/eliminate-the-constant]]; the mission end pays [[challenge/untouchable]] ([[unlock/ica19-goldballer]]). The Steam achievement Nightmare Fuel comes with the end."
+        sources: [carpathian-powerpyx-saso, carpathian-gp-edwards, carpathian-peacock, carpathian-peacock-classics]
+      - id: self
+        load: r1-constant
+        at: item/serum
+        do: "Branch B: hold the serum, inject yourself"
+        earns: [a-new-father]
+        text: "Load [[save/r1-constant]]. Go to [[target/arthur-edwards|the Constant]], take the [[item/serum]] from his desk and keep it in your hand; do nothing else. After about 47 seconds he urges you to use it on yourself and a new prompt appears: inject yourself."
+        note: "Wiki ([[challenge/a-new-father]]): wait 47 seconds with the syringe; gamepressure: about a minute, syringe in hand. The Steam achievement Count Down From 47 comes with it, and Last Stop with mastery level 5 if every pop of this run came. The mission ends in a padded cell."
+        sources: [carpathian-wiki-new-father, carpathian-gp-secret, carpathian-powerpyx-all, carpathian-peacock]
 
   - id: run-2
-    title: "Run 2: Codename 47, step 5: The Setup"
-    scope: unlocks
-    status: { kills: "Kill every guard and everyone else on the train except [[target/arthur-edwards|the Constant]]; never leave anyone knocked out.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "whatever the train offers: pistols, the shotgun and SMG, fragmentation grenades", exit: "none: injecting yourself ends the mission", alive: "[[target/arthur-edwards|the Constant]] until the end" }
-    goal: "Only after Explosions Run Loose (Berlin). From the [[start/laboratory]]: every guard on the train killed, car by car from the lab to the offices (a knock-out does not count), the count checked before [[object/train-cars|the lever]], then the [[item/serum]] held until you can inject yourself: [[challenge/the-setup]] and with it [[challenge/codename-47]] ([[unlock/the-codename-47-suit]])."
+    title: "Run 2: Final sweep from the Laboratory, and The Setup"
+    scope: all
+    ruleset: none
+    requires: [{ mastery: 2 }]
+    saves:
+      - { id: r2-platform, name: PLATFORM, captures: "On the platform past the lever: every guard of the train dead, the counter of [[challenge/the-setup]] at 47 if the chain was live, [[target/arthur-edwards|the Constant]] alive, the silenced pistol in your pocket." }
+    status:
+      kills: { is: required, say: "Kill every guard on the train before the lever, and every guard you knock out for an outfit or a soda can. Spare only [[target/arthur-edwards|the Constant]] until the end." }
+      seen: ok
+      bodies: ok
+      cameras: ok
+      clothes: { is: allowed, say: "Every outfit of the train, one after the other" }
+      weapon: "the first guard's pistol, silenced at the workbench; the storage room's shotgun and SMG; fragmentation grenades; soda cans for three knock-outs"
+      exit: "None: branch 1 ends from the pause menu, the self-injection ends branch 2"
+      alive:
+        - { who: "[[target/arthur-edwards|the Constant]]", until: headshot }
+    goal: "From the [[start/laboratory]], everything still open: all seven outfits ([[challenge/47-phd]], [[challenge/mall-cop]], [[challenge/youve-got-some-skills]], [[challenge/heavy-duty]], [[challenge/im-the-conductor-now]], then [[challenge/chameleon]]), a train signal, the storage room's guns and its door, a guard off the train, three soda cans, a grenade and the container door, with every guard killed on the way. After the lever one save: a headshot ([[challenge/straight-shot]]), then the serum into yourself ([[challenge/the-setup]], [[challenge/codename-47]])."
     rules:
-      - "Counts only after step 4 of the chain: Explosions Run Loose in Berlin (Run 6 of the Berlin plan) must be done before you start this mission. Game data: the challenge only counts kills after the game sends its chain 'active' signal; when in the mission that comes is not in the data, and that it needs the step before is the forum's (Hitman Forum t/19883: each challenge needs the one before). If you finished the Berlin step in the same sitting, start this mission fresh afterwards."
-      - "What counts (game data): 47 particular people must die in this playthrough, each death once; then the ending event finishes it. The wiki and the challenge say 'all guards on the train'. No source lists them, so kill everybody except [[target/arthur-edwards|the Constant]]: that covers the list whoever is on it."
-      - "Never leave anyone knocked out: one player had to play it twice because he probably knocked a guard out and forgot to kill him (t/19883 post 15); the game data counts only deaths. Kills by accident or a push off the train are kills: one player did the chain on this train 'blasting baddies or kicking them off the train' (post 44)."
-      - "The commando leader and the eleven commandos take about three and a half times the damage of anyone else and their helmets stop headshots (wiki: 17 close shots from the HWK21). Use fragmentation grenades, the shotgun at close range, or push them off the train."
-      - "[[object/train-cars|The lever]] uncouples every car behind it (gamepressure): anyone still alive back there is lost, and the challenge with them. Pull it only when the count is complete."
-      - "It pops only when you inject yourself, not at the last kill, though it may look complete then (t/19883 posts 18, 19)."
+      - "[[challenge/the-setup]] counts only if the four earlier stops of the [[challenge/codename-47]] chain are done, in order: The Red Dragon (Chongqing Run 2), Say Hello to my Little Friend (Santa Fortuna Run 10), Traditions of the Trade (Bangkok Run 6), Explosions Run Loose (Berlin Run 4) of this guide (game data; Hitman Forum t/19883). If they are not, everything else in this run still pays; [[challenge/the-setup]] then needs this run's kills and its branch 2 again once they are."
+      - "Game data for [[challenge/the-setup]]: once the chain is live, 47 listed people must die in this playthrough, each once; it pops only on the self-injection after the 47th, not at the last kill (t/19883 posts 18, 19). 46 of the 47 are the guards [[challenge/snow-angel]] counts; the 47th is one person the data does not name."
+      - "Never leave a guard knocked out: one player had to replay because he probably forgot one (t/19883 post 15). Pushes off the train count as kills (post 44). The lab's doctor and two staff can only be knocked out (no weapon in the lab); they are not guards, see the count step."
+      - "The lever uncouples every car behind it (gamepressure): anyone still alive back there is lost, and the challenge with them. Pull it only when the count is complete."
+      - "The commando leader and the commandos take about three and a half times the damage of anyone else and their helmets stop headshots (wiki: 17 close shots from the HWK21). Use fragmentation grenades, the shotgun at close range, or the flash first."
+      - "[[challenge/chameleon]] (game data) is kept on the profile across playthroughs: seven outfits, the two security guard outfits counted separately. [[challenge/soda-slinger]] needs three guards knocked out by a soda can in this one playthrough."
+      - "Way: gamepressure's walkthrough (in outfits) and its shortcut and Bullet Train pages, PowerPyx's all-challenges page and Gameranx for the offices."
+      - "Mastery: level 5, the top, is reached in Run 1; nothing here changes it."
     loadout:
       start: start/laboratory
-      suit: "Start disguise: none to choose. The mission puts you in its own suit (game data)."
+      suit: "Start disguise: none to choose. You wake in [[disguise/subject-47]] (game data)."
       pistol: "none: this mission has no concealed weapon slot (game data)"
       gear: []
       smuggle: null
       notes:
-        - "Weapons come from the train and from the guards: the first guard's pistol, the shotgun and SMG in the storage room behind the [[shortcut/passenger-car-door]], fragmentation grenades in the guard cars (HITMAPS; gamepressure)."
+        - "The first guard's [[item/hwk21-pale]] becomes your silenced pistol at the [[object/workbench]]; the shotgun and SMG lie in the storage room behind the [[shortcut/passenger-car-door]]; grenades lie in the guard cars (gamepressure; PowerPyx; HITMAPS)."
     legs:
-      - id: lab
-        at: start/laboratory
-        do: "The lab: everyone in it, the keycard, the cold store, the crowbar"
-        marks: ["item/rusty-crowbar#0"]
-        text: "Get off the morgue table and through the glass door. Kill the doctor at the desk and take his [[item/blue-laboratory-keycard]]; kill the two staff further down the corridor. In the next room open the cold store with the code 1979 (on the poster to the left), take the [[item/rusty-crowbar]] inside and break open the large metal door with it."
-        note: "Gamepressure knocks the doctor out and avoids the two; here everyone dies, because nobody says who is on the list of 47."
-        sources: [carpathian-gp-edwards, carpathian-wiki-walkthrough, carpathian-hitmaps]
-      - id: first-guard
-        at: "item/lab-storage-key#0"
-        do: Along the outside, the first guard and his pistol
-        text: "Along the outside wall of the car to the next one, up onto the roof where it is icy. One guard stands ahead: drop down behind him and kill him (his neck from behind), take his pistol and the [[item/lab-storage-key]] he carries."
-        note: "HITMAPS: the key is carried by a security guard here; gamepressure: he has a pistol."
-        sources: [carpathian-gp-edwards, carpathian-gp-bullet-train, carpathian-hitmaps]
-      - id: valve
-        at: object/hatch-control
-        do: Valve, hatch, the sleeping guard and the corridor guard
-        marks: ["item/yellow-valve#0"]
-        text: "In the next car take the [[item/yellow-valve]] from the floor at the far end, fit it at the [[object/hatch-control]] at the near end and open the roof hatch. Outside, keep right, into the next car: shoot the guard sleeping there. In the car after it a guard patrols the corridor: shoot him too."
+      - id: doctor
+        at: "item/blue-laboratory-keycard#1"
+        do: The doctor's outfit
+        earns: [47-phd]
+        towards: [chameleon]
+        text: "Get off the table and through the glass door. Knock out [[npc/aldous-wells]] at his desk from behind, take his [[item/blue-laboratory-keycard]] and put on his [[disguise/providence-doctor]] outfit. Hide him in the closet."
+        note: "gamepressure: knock him out, take the keycard, 'you can change into his stuff (Ph.D. challenge)'. No weapon lies in the lab, so he stays knocked out."
         sources: [carpathian-gp-edwards, carpathian-hitmaps]
-      - id: guns
+      - id: lab
+        at: "item/rusty-crowbar#0"
+        do: Past the staff; cold store, crowbar, metal door
+        text: "Walk past the two staff to the next room, open the cold store with code 1979 and take the [[item/rusty-crowbar]]. Pry open the large metal door with it, move along the outside wall to the next car and climb onto the roof where the ice begins."
+        note: "[[challenge/button-masher]] popped in Run 1."
+        unverified: "No source says whether the staff accept the doctor's outfit; HITMAPS marks two places in the lab where it blends in. If they react, knock them out from behind."
+        sources: [carpathian-gp-edwards, carpathian-hitmaps]
+      - id: guard
+        at: "item/lab-storage-key#0"
+        do: The first guard's outfit and pistol
+        earns: [mall-cop]
+        towards: [chameleon]
+        warn: [noise]
+        text: "Drop down behind the guard on the open wagon, knock him out and put on his [[disguise/providence-security-guard-militia-zone]] outfit. Take his [[item/hwk21-pale]] and shoot him."
+        note: "gamepressure (Bullet Train): 'Change into his clothes and take the pistol.' The pistol is not silenced yet: a shot can draw others."
+        sources: [carpathian-gp-bullet-train, carpathian-gp-edwards, carpathian-hitmaps]
+      - id: hatch
+        at: "item/yellow-valve#0"
+        marks: [object/hatch-control, "item/hwk21-pale#0"]
+        do: Valve, roof hatch, over the roofs
+        text: "In the next car take the [[item/yellow-valve]] from its far end, fit it to the [[object/hatch-control]] and turn it. Pick up the [[item/hwk21-pale]] lying ahead for its rounds. Out through the hatch, keep right along the roofs to the next cars."
+        sources: [carpathian-gp-edwards, carpathian-pcgn-saso, carpathian-hitmaps]
+      - id: soda-1
+        quicksave: true
+        at: "item/soda-can#0"
+        warn: [noise]
+        do: A soda can; the guards up to the patrolled corridor
+        towards: [soda-slinger]
+        text: "In the next passenger car pick up the [[item/soda-can]]. Throw it at the head of a guard who stands apart: he drops. Shoot him, then every other guard of these cars, the sleeping one included."
+        note: "gamepressure walks through here in the guard's outfit past a sleeping guard; the suit routes climb around a car crowded with guards, three in one room (PCGamesN, Gameranx). HITMAPS: the can lies here."
+        unverified: "Which guard stands apart is not written. If the throw misses or the others turn on you, load the quick save: the count must reach three in this playthrough."
+        sources: [carpathian-gp-edwards, carpathian-pcgn-saso, carpathian-gameranx-saso, carpathian-hitmaps, carpathian-wiki-soda, carpathian-peacock]
+      - id: soda-2
+        quicksave: true
+        at: "item/soda-can#1"
+        warn: [noise]
+        do: A second can for the corridor guard
+        towards: [soda-slinger]
+        text: "In the next car pick up the second [[item/soda-can]]. When the guard who patrols the corridor is alone, throw it at his head, then shoot him. Kill any other guard of this car, and cross the open wagon with the logs."
+        note: "gamepressure: one guard patrols this corridor."
+        unverified: "As before: load the quick save if the throw misses."
+        sources: [carpathian-gp-edwards, carpathian-hitmaps, carpathian-wiki-soda, carpathian-peacock]
+      - id: silencer
+        at: object/workbench
+        do: The silencer at the workbench
+        text: "In the car after the log wagon build the silencer onto the [[item/hwk21-pale]] at the [[object/workbench]]."
+        note: "The pistol becomes the [[unlock/hwk21-pale-homemade-silencer]] (wiki). [[challenge/the-gun-muffler]] popped in Run 1; if Run 1 skipped the bench, it pops here."
+        sources: [carpathian-gp-bullet-train, carpathian-wiki-gun-muffler, carpathian-hitmaps]
+      - id: snow-angel
+        quicksave: true
+        do: The dining car guard off the train
+        earns: [snow-angel]
+        text: "In the dining car, when its guard does not look, climb out of the window on the left and wait below it. When he comes to the window, grab him and throw him off the train."
+        note: "gamepressure does exactly this for [[challenge/snow-angel]]. Game data: a guard killed by a push; it is also a kill for [[challenge/the-setup]]."
+        sources: [carpathian-gp-edwards, carpathian-peacock]
+      - id: signal
+        do: Onto the roof; shoot a train signal
+        earns: [exhibition-shooting]
+        text: "From the window go left and climb onto the roof. Wait for a train signal beside the track (it glows in Instinct) and shoot it with the silenced pistol."
+        note: "PowerPyx: 'The train will pass these every 10 seconds'. Wiki: they stand on alternating sides and can knock you off the roof."
+        sources: [carpathian-powerpyx-all, carpathian-wiki-exhibition, carpathian-gp-bullet-train]
+      - id: storage
         at: "item/ica-tactical-shotgun-covert#2"
-        do: Through the open log wagon to the storage room; shotgun and SMG
         marks: ["item/ica-smg-white-raptor-covert#2"]
-        text: "Through the open wagon with the tree and the [[object/workbench]] car. The small storage room behind the [[shortcut/passenger-car-door]] (opened for good in an earlier playthrough) holds the [[item/ica-tactical-shotgun-covert]] and an [[item/ica-smg-white-raptor-covert]] on its crates: take both."
-        note: "Gamepressure reaches the room from outside (window on the left, up to the roof, in through the small window); the shortcut door is the inside way and is done in your profile."
-        sources: [carpathian-gp-bullet-train, carpathian-gp-info, carpathian-hitmaps]
-      - id: passenger
-        at: area/bar
-        do: "Dining car, pool table car, bar: every guard"
+        do: Into the storage room; shotgun and SMG
+        earns: [got-my-boomstick, spray-and-slay]
+        text: "On the roof go to the right side, drop lower and climb in through the small window of the storage room. Take the [[item/ica-tactical-shotgun-covert]] and the [[item/ica-smg-white-raptor-covert]] from the crates on the left."
+        note: "gamepressure (shortcuts and Bullet Train): the way in and both guns. PowerPyx: [[challenge/got-my-boomstick]] and [[challenge/spray-and-slay]] come from these two."
+        sources: [carpathian-gp-info, carpathian-gp-bullet-train, carpathian-powerpyx-all, carpathian-hitmaps]
+      - id: shortcut-door
+        at: shortcut/passenger-car-door
+        do: Unlock the passenger car door from inside
+        earns: [shortcut-passenger-car-door]
+        text: "Unlock the [[shortcut/passenger-car-door]] from inside the storage room. It stays open in later playthroughs."
+        sources: [carpathian-gp-info, carpathian-hitmaps]
+      - id: bullet-train
         quicksave: true
-        text: "Three guards stand in the compartment next to the storage room (gamepressure): kill them first. Then the guard at the dining car window, the guards of the pool table car, and the guards of the [[area/bar]]. Use the shotgun or the SMG; throwing a guard out of a window also kills him ([[challenge/snow-angel]] is done)."
-        sources: [carpathian-gp-bullet-train, carpathian-gp-edwards, carpathian-forum-1668]
-      - id: sleeper
+        do: Three guards, three guns
+        text: "In the next compartment stand three guards. Kill one with the silenced pistol, one with the shotgun and one with the SMG. Then kill the rest of the dining car's guards."
+        note: "gamepressure (Bullet Train): 'There are three guards in the next compartment. Eliminate each of them using a different weapon.' This pays the Steam achievement Bullet Train; it is not a challenge."
+        sources: [carpathian-gp-bullet-train]
+      - id: passenger-cars
+        quicksave: true
+        marks: ["item/passenger-cart-key#1", object/fusebox]
+        do: "Passenger cars and the pool table car: every guard"
+        text: "Go on car by car and kill every guard: the passenger cars (a [[item/passenger-cart-key]] lies on a small table for their locked door) and the car with the pool table."
+        note: "Gameranx names the key on the table and the [[object/fusebox]] room; gamepressure: guards in the pool table car."
+        sources: [carpathian-gameranx-saso, carpathian-gp-edwards, carpathian-hitmaps]
+      - id: soda-3
+        quicksave: true
+        at: "item/soda-can#2"
+        marks: ["item/soda-can#3"]
+        do: The third can, in the bar
+        earns: [soda-slinger]
+        text: "In the [[area/bar]] pick up a [[item/soda-can]] by the counter and knock out one of its guards with it. Then shoot him and every other guard of the bar."
+        unverified: "As before; a second can lies by the counter for a miss."
+        sources: [carpathian-hitmaps, carpathian-wiki-soda, carpathian-peacock]
+      - id: elite
         at: disguise/providence-elite-guard
-        do: The sleeping elite guard and the corridor outside
-        text: "Through the window into the compartment with the sleeping guard: kill him. Then the two or three guards in the corridor outside it."
-        sources: [carpathian-gp-edwards, carpathian-forum-1668]
-      - id: ammo
-        at: "item/fragmentation-grenade#0"
-        do: Roof, the guard by the fuse cell, grenades and the fuse cell
-        marks: ["item/fuse-cell#1"]
-        text: "Up the ladder, over the roof as the written route goes, and kill the guard who stands further on. Pick up the [[item/fuse-cell]] from the floor there and the [[item/fragmentation-grenade]] by the ammo crates."
-        note: "HITMAPS has one more grenade inside the [[area/ammo-container]] (its door needs a [[item/yellow-valve]]) and two in the [[area/cargo-car]] further on."
-        unverified: "How many grenades you can carry at once is not stated; take every one you pass."
-        sources: [carpathian-gp-edwards, carpathian-gp-info, carpathian-hitmaps]
-      - id: wagon
-        at: "object/overload-lights#0"
-        do: Flash the five on the open wagon, then grenades
+        do: The elite guard's outfit; the sleeper and the corridor
+        earns: [youve-got-some-skills]
+        towards: [chameleon]
+        text: "In the next car get into the sleeping guard's compartment (through the window on the right, as gamepressure does) and put on the [[disguise/providence-elite-guard]] outfit from the chair. Kill the sleeping guard and the two or three guards in the corridor outside."
+        sources: [carpathian-gp-edwards, carpathian-gp-disguises, carpathian-forum-1668, carpathian-hitmaps]
+      - id: armoury
         quicksave: true
-        text: "Put the [[item/fuse-cell]] into the [[object/overload-lights]]: the five guards on the open wagon are blinded. Throw a [[item/fragmentation-grenade]] into the middle of them, then finish whoever still stands with the shotgun at close range. Kill the last guard at the far end too."
-        unverified: "That a grenade kills these armoured men outright is not written anywhere; the wiki only gives their durability against pistol shots. If they survive, keep to cover and use the shotgun at close range, or push one off the train while he is blinded. Check the count afterwards (last step) before you go on."
+        at: "item/fragmentation-grenade#0"
+        marks: ["item/ica-smg-white-raptor-covert#1", "item/ica-tactical-shotgun-covert#1"]
+        do: The car with the ammo tables; a grenade
+        earns: [forbidden-pineapple]
+        text: "In the next car two elite guards patrol among tables of weapons and ammunition. Kill both, then pick up the [[item/fragmentation-grenade]] there; take the ammunition and spare guns you want."
+        note: "PowerPyx: 'a room with two Elite Guards patrolling and lots of weapons and ammo on the tables (Shotgun, SMG, Grenades). Pick up the frag grenades from here.' HITMAPS ties [[challenge/forbidden-pineapple]] to this grenade."
+        sources: [carpathian-powerpyx-all, carpathian-hitmaps]
+      - id: wagon-1
+        quicksave: true
+        at: "item/fuse-cell#1"
+        marks: ["item/rusty-screwdriver#2"]
+        do: Over the container; the single guard, the fuse cell
+        text: "Climb over the [[area/ammo-container]] onto the open wagon beyond it. Kill its single guard and take the [[item/fuse-cell]] and the [[item/rusty-screwdriver]] from the floor."
+        note: "Gameranx: 'climb over the container and you'll drop down to find a guard near a Fuse Box'; gamepressure (shortcuts): 'go over the top, overpower one guard'."
+        sources: [carpathian-gameranx-saso, carpathian-gp-info, carpathian-powerpyx-saso, carpathian-hitmaps]
+      - id: cargo
+        quicksave: true
+        at: "item/rusty-crowbar#4"
+        marks: [area/cargo-car, "item/yellow-valve#1", "item/fuse-cell#2", "item/fragmentation-grenade#1"]
+        warn: [noise]
+        do: Into the Cargo Car; valve, fuse cell, grenade
+        text: "Break the lock of the [[area/cargo-car]] with the [[item/rusty-crowbar]] lying by its door. Kill the guards inside, among them the elite guard with the [[item/cargo-car-key]]. Take the [[item/yellow-valve]] from the crate, the [[item/fuse-cell]] and a [[item/fragmentation-grenade]]."
+        note: "gamepressure (shortcuts): 'enter the locked container opposite (break the lock with an object). On the wooden crate you will find a knob.' PCGamesN: two guards inside. HITMAPS: the crowbar beside the door, the key on an elite guard inside."
+        sources: [carpathian-gp-info, carpathian-pcgn-saso, carpathian-hitmaps]
+      - id: container
+        at: object/valve
+        marks: [shortcut/container-door, "item/fragmentation-grenade#3"]
+        do: The Ammo Container; unlock its door from inside
+        earns: [shortcut-container-door]
+        text: "Back to the [[area/ammo-container]]: fit the [[item/yellow-valve]] at its [[object/valve]], open the door and go in. Take the [[item/fragmentation-grenade]] inside and unlock the [[shortcut/container-door]] on the other side."
+        note: "gamepressure: 'Install the knob, open the door, go inside and unlock the door on the other side.' It stays open in later playthroughs."
+        sources: [carpathian-gp-info, carpathian-hitmaps]
+      - id: commando
+        quicksave: true
+        at: "object/overload-lights#1"
+        warn: [noise]
+        do: Flash the five; grenades; a commando's outfit
+        earns: [heavy-duty]
+        towards: [chameleon]
+        text: "Climb over the [[area/cargo-car]] to the next open wagon. Put a [[item/fuse-cell]] into the [[object/overload-lights]]; while the five commandos are blinded, throw [[item/fragmentation-grenade|grenades]] among them and finish them with the shotgun close up. Put on one's [[disguise/providence-commando]] outfit."
+        note: "gamepressure: five commandos on this wagon, the flash blinds them, and a commando's outfit pays [[challenge/heavy-duty]] (gamepressure knocks out the last one; an outfit from a dead one is the same). Wiki: their armour takes about three and a half times the damage and helmets stop headshots."
+        unverified: "No source describes this fight. If the grenades do not kill them, keep to cover and use the shotgun close up; load the quick save if it goes badly."
         sources: [carpathian-gp-edwards, carpathian-wiki-walkthrough, carpathian-wiki-untouchable, carpathian-hitmaps]
       - id: leader
-        do: The commando leader's car
         quicksave: true
-        text: "In the next car the commando leader stands by a crate with guards around him (gamepressure). Kill them all: a grenade, then the shotgun."
-        sources: [carpathian-gp-edwards, carpathian-gp-disguises, carpathian-wiki-untouchable]
-      - id: freight
-        at: area/cargo-car
-        do: "The freight cars: every guard up to the offices"
-        marks: ["item/cargo-car-key#0", "object/gasoline-drum#0", "object/gasoline-drum#1", "object/gasoline-drum#2"]
-        text: "Go on car by car to the front, killing every guard: the elite guards between the freight cars, the one who carries the [[item/cargo-car-key]] (the [[area/cargo-car]] holds two more grenades), and the rest. A [[object/gasoline-drum]] punctured with a [[item/rusty-screwdriver]] and set off is another way to bring down a group."
-        unverified: "No source describes this stretch for a fight; HITMAPS only shows the items. Clear each car before entering the next and quick save in between."
-        sources: [carpathian-hitmaps, carpathian-gp-edwards, carpathian-gp-disguises]
+        marks: ["item/fuse-cell#3", "item/claw-hammer#0", "item/rusty-crowbar#5", "item/rusty-screwdriver#1"]
+        do: The commando leader's car; his outfit and the tools
+        earns: [im-the-conductor-now]
+        towards: [chameleon]
+        text: "In the next car kill [[npc/dimitri-belikof]] and the guard with him (shotgun close up) and put on his [[disguise/providence-commando-leader]] outfit. Take the [[item/claw-hammer]], a [[item/rusty-crowbar]], the [[item/rusty-screwdriver]], and the [[item/fuse-cell]] from the panel on the right (crowbar)."
+        note: "PowerPyx: the leader stands in the car after the first group of commandos, with a guard who salutes and leaves; gamepressure knocks him out by his crate instead. Wiki: in his outfit all troops stand down, everywhere but the office cars."
+        unverified: "If the fight on the open wagon drew them out, they are among the dead there; take the outfit from the leader's body wherever he fell."
+        sources: [carpathian-powerpyx-all, carpathian-powerpyx-saso, carpathian-gp-edwards, carpathian-wiki-outfits, carpathian-hitmaps]
+      - id: last-wagon
+        quicksave: true
+        at: "object/overload-lights#2"
+        warn: [noise]
+        do: The last open wagon, flashed and cleared
+        text: "Step out to the last open wagon. Put the other [[item/fuse-cell]] into the [[object/overload-lights]] and kill its guards while they are blinded, with grenades and the shotgun."
+        note: "PowerPyx, PCGamesN and Gameranx flash this wagon too; the wiki's armour figures hold for any commando here."
+        unverified: "No source says how many stand here. Clear it from the doorway of the leader's car and quick save between groups."
+        sources: [carpathian-powerpyx-saso, carpathian-pcgn-saso, carpathian-wiki-untouchable, carpathian-hitmaps]
+      - id: office-outfit
+        at: disguise/office-staff
+        do: The office outfit from the rack
+        towards: [chameleon]
+        text: "In the first office car put on the [[disguise/office-staff]] outfit from its rack when nobody looks."
+        note: "gamepressure; wiki: the leader's outfit is not allowed in the office cars; HITMAPS: putting this one on is suspicious."
+        sources: [carpathian-gp-edwards, carpathian-wiki-outfits, carpathian-hitmaps]
+      - id: bodyguard
+        quicksave: true
+        do: The suited guard at the end of the hall
+        earns: [chameleon]
+        text: "Throw the [[item/claw-hammer]] at the head of the suited guard at the end of the hall: he drops. Put on his [[disguise/providence-security-guard-office]] outfit, the seventh, then shoot him."
+        note: "Gameranx: 'The guards here are wearing suits. Knock out the guard at the end of the hall with a brick, can or hammer'. Wiki and game data: the suited variant counts separately for [[challenge/chameleon]]."
+        sources: [carpathian-gameranx-saso, carpathian-wiki-outfits, carpathian-peacock, carpathian-hitmaps-disguises]
       - id: offices
+        quicksave: true
         at: area/offices
-        do: "The offices: everyone"
-        text: "In the [[area/offices]] at the front kill everyone, staff and guards alike, before you go out onto the platform."
-        sources: [carpathian-gp-edwards, carpathian-hitmaps]
+        do: "The offices: every guard"
+        text: "Go through the office cars to the platform and kill every guard there with the silenced pistol; the workers may die too."
+        note: "Gameranx and PowerPyx: one guard in the next car (the water cooler draws him), three workers in the last. The workers are not guards: they need not die, killing them costs nothing."
+        sources: [carpathian-gameranx-saso, carpathian-powerpyx-saso, carpathian-hitmaps]
       - id: count
+        quicksave: "Before the lever, every car still attached."
         at: object/train-cars
         do: Check the count before the lever
-        text: "Before you touch [[object/train-cars|the lever]], open the pause menu and look at [[challenge/the-setup]] in this mission's challenges: it should read 47 of 47. If it is short, walk back through the cars with Instinct on (the living show through walls) and kill whoever is left, knocked-out people included."
-        note: "The game data gives this challenge a counter (47 to reach). On the forum the Berlin step's counter (the same kind) showed each kill on screen ('It showed the 4th… a few seconds later it showed the 5th', t/19883 post 24), and for this challenge a player saw it 'looking like it's completed when you kill the final guard' (post 19)."
-        unverified: "No source says where in the menus the count can be read. If you cannot find it, the walk back with Instinct is the check."
+        text: "Before you touch the lever, open the pause menu and look at [[challenge/the-setup]]: it should read 47 of 47. If it is short, walk back through the cars with Instinct on and kill whoever is left, knocked-out people included."
+        note: "The game data gives this challenge a counter (47 to reach). On the forum the Berlin step's counter showed each kill on screen (t/19883 post 24), and this one looked complete at the last guard (post 19)."
+        unverified: "No source says where the count can be read, nor who the 47th person is. If it reads 46, the doctor and the two staff of the lab are the first to check: go back with the pistol (the [[shortcut/passenger-car-door]] and [[shortcut/container-door]] are open) and kill them. If the count cannot be found, the walk back with Instinct is the check."
         sources: [carpathian-peacock, carpathian-forum-19883]
       - id: lever
-        quicksave: true
         at: object/train-cars
         do: Pull the lever
-        text: "Pull [[object/train-cars|the lever]]: the cars behind you are gone. If you find out afterwards that someone was missed, load the quick save."
+        text: "Pull the lever of the [[object/train-cars]]: the cars behind you are gone."
         sources: [carpathian-gp-edwards, carpathian-wiki-walkthrough]
+      - id: headshot
+        save: r2-platform
+        do: "Branch 1: a headshot for the Constant"
+        earns: [straight-shot]
+        text: "Save ([[save/r2-platform]]). Go to [[target/arthur-edwards|the Constant]] in [[area/constants-office|his office]] and shoot him in the head with the silenced pistol. Then end the mission from the pause menu."
+        note: "gamepressure: just shoot him in the head for [[challenge/straight-shot]]; it pops on the kill and stays after a quit. The emergency brake after a kill pays no open challenge. The Steam achievement Train Surfing (every challenge of this mission but [[challenge/the-setup]]) comes here."
+        sources: [carpathian-gp-edwards, carpathian-wiki-untouchable, carpathian-peacock]
       - id: self
+        load: r2-platform
         at: item/serum
-        do: Hold the serum about 47 seconds, inject yourself
+        do: "Branch 2: hold the serum about 47 seconds, inject yourself"
         earns: [the-setup, codename-47]
-        text: "Go to [[target/arthur-edwards|the Constant]] in [[area/constants-office|his office]]. Take the [[item/serum]] from the briefcase and keep it in your hand; do nothing else. After about 47 seconds he urges you to use it on yourself and a new prompt appears: inject yourself. [[challenge/the-setup]] pops, and with it, as the fifth of five, [[challenge/codename-47]] and [[unlock/the-codename-47-suit]]."
-        note: "Wiki, [[challenge/the-setup]]: 'pick up the syringe in the briefcase and wait 47 seconds then the option will pop up'; gamepressure: about a minute, syringe in hand. [[challenge/a-new-father]] is the same ending and done already. This is the last step of the chain; nothing follows it."
-        unverified: "If it does not pop, someone on the list was alive at the lever. Load the quick save (made before the lever, so every car is still attached) and walk the cars once more with Instinct; if nobody is left there either, the whole run has to be replayed."
+        text: "Load [[save/r2-platform]]. Go to [[target/arthur-edwards|the Constant]], take the [[item/serum]] from his desk and keep it in your hand. After about 47 seconds he urges you to use it on yourself: inject yourself."
+        note: "Wiki ([[challenge/the-setup]]): 'pick up the syringe in the briefcase and wait 47 seconds then the option will pop up'. [[challenge/codename-47]] and [[unlock/the-codename-47-suit]] come with the fifth chain challenge (game data). This is the last stop of the chain."
+        unverified: "If it does not pop, either the chain was not live or someone on the list was alive at the lever. Load the quick save of the count step (every car still attached) and walk the cars once more with Instinct; if nobody is left there either, replay the run."
         sources: [carpathian-wiki-setup, carpathian-gp-secret, carpathian-forum-19883, carpathian-peacock, carpathian-wiki-codename47]

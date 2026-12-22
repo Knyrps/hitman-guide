@@ -1,0 +1,120 @@
+# From-zero walkthrough of the escalation on the Carpathian Mountains, drafted 2026-12-22. Nobody has played it for this guide.
+# The Proloff Parable: three levels on the train of Untouchable. Sources: the Hitman wiki page (objectives, complications and a
+# walkthrough per level), the contract files as kept by the Peacock project (PROLOFF1 to PROLOFF3: entitlement H3_EXPANSION, the
+# objectives and their fail states), the feats in CARPATHIAN/_CARPATHIAN_CHALLENGES.json, HITMAPS for the map items.
+# Escalations cannot be saved, so no step has a save, a load or a quick save. The feats pay Carpathian Mountains mastery, which
+# Untouchable has already filled. The contract is in no cross-map escalation track (game data).
+intro: >-
+  One escalation contract, [[challenge/the-proloff-parable]], three levels on the train of Untouchable in the [[disguise/the-white-shadow]] outfit with a katana. It is
+  Deluxe content: it needs the World of Assassination Deluxe Edition, the HITMAN 3 Deluxe Edition, or the Deluxe Pack
+  (contract entitlement H3_EXPANSION; wiki). Owning the main mission is not enough. Three feats, 6,000 XP: one when you start it,
+  one after level 1 (the [[unlock/sieger-300-arctic]] and the White Katana), one after level 3. Play it after Untouchable Runs 1
+  and 2. Run 2 opens the [[shortcut/passenger-car-door]] and the [[shortcut/container-door]]; whether they are open inside this
+  contract too is not known, so level 2 is written to work without them.
+rules:
+  - "No saving inside an escalation. A broken rule fails the level and you start that level again."
+  - "The start, the outfit and the loadout are fixed by the contract (restricted loadout on every level)."
+  - "Each level ends where the walkthrough says; the feats pop when level 1 and level 3 end."
+blocks: true
+runs:
+  - id: run-1
+    title: "Escalation 1: The Proloff Parable"
+    scope: all
+    ruleset: none
+    status:
+      seen: ok
+      bodies: ok
+      cameras: ok
+      exit: "level 1: as the contract shows; level 2: the door to the office cars; level 3: the lever"
+    levels:
+      - { level: 1, from: l1-outfit, status: { kills: "Kill [[target/aldous-wells]] with the katana only; anyone else: ok", clothes: "[[disguise/the-white-shadow]] once you have it", weapon: "the [[item/white-katana]] for the target; never lose it", alive: [{ who: "[[target/aldous-wells]]", until: l1-wells }] } }
+      - { level: 2, from: l2-katana, status: { kills: { is: required, say: "Kill someone with the katana at least every 20 seconds until [[target/george-asimov]] is dead; non-target kills cost nothing on this level" }, clothes: "[[disguise/the-white-shadow]], never changed", weapon: "the [[item/white-katana]], then the [[item/sieger-300-arctic]]; never lose either", alive: [{ who: "[[target/george-asimov]]", until: l2-asimov }, { who: "[[target/philip-gibson]]", until: l2-gibson }] } }
+      - { level: 3, from: l3-sneak, status: { kills: "Kill only [[target/thea-shelley]], with the katana", seen: "no", clothes: "[[disguise/the-white-shadow]], never changed", weapon: "the [[item/white-katana]]; no knock-outs at all", alive: [{ who: "[[target/thea-shelley]]", until: l3-shelley }, { who: "everyone else" }] } }
+    goal: "Level 1: the [[disguise/the-white-shadow]] outfit and the katana in the [[area/lab-storage]], then [[target/aldous-wells]]. Level 2: twenty-second katana kills through the passenger cars to [[target/george-asimov]], then the rifle for [[target/philip-gibson]]. Level 3: unseen through the [[area/offices]] to [[target/thea-shelley]], then the padlocked lever."
+    rules:
+      - "Level 1 (game data): put on [[disguise/the-white-shadow]] and pick up the [[item/white-katana]]; then [[target/aldous-wells]] must die by the katana while you wear the outfit; any other death of his, or losing the katana, fails the level. Losing the crowbar before the katana fails it too."
+      - "Level 2: no change of outfit. Picking up the katana starts a 20-second timer ('The Blade Hungers!'); every katana kill resets it, and it stops when [[target/george-asimov]] dies by the katana. Non-target kills carry no penalty here. Then [[target/philip-gibson]] dies by any means; losing the rifle fails the level."
+      - "Level 3: no change of outfit, no knock-out of anyone, no kill but the target, do not get spotted; [[target/thea-shelley]] dies by the katana."
+    loadout:
+      start: "Fixed by the contract: level 1 on the roof of the [[area/lab-storage]] car, level 2 on the roof of the guard car after it, level 3 at the back of the office cars (wiki)."
+      suit: "Start disguise: fixed by the contract (the Subject 47 outfit of the mission on level 1, [[disguise/the-white-shadow]] on levels 2 and 3)"
+      pistol: "none: restricted loadout"
+      gear: []
+      smuggle: null
+    legs:
+      - id: l1-outfit
+        at: area/lab-storage
+        marks: ["item/rusty-old-nail#0", "item/rusty-crowbar#2"]
+        do: "Level 1: the outfit, a nail and a crowbar"
+        earns: [the-proloff-parable-start]
+        text: "Rules of level 1: [[target/aldous-wells]] by the katana, in the [[disguise/the-white-shadow]] outfit. Drop down from the roof and go through the door behind you. Put on [[disguise/the-white-shadow]], take the [[item/rusty-old-nail]] from the rack, vault over a crate and take the [[item/rusty-crowbar]] behind it."
+        note: "The start feat pops as the contract starts (game data). Wiki walkthrough of level 1."
+        sources: [carpathian-wiki-proloff, carpathian-peacock-proloff, carpathian-hitmaps]
+      - id: l1-katana
+        do: "Level 1: pry open the crate; the katana"
+        text: "Go back to the crate with the objective marker and pry it open with the [[item/rusty-crowbar]]: take the [[item/white-katana]]. The target is revealed."
+        note: "Game data: losing the crowbar before this fails the katana objective."
+        sources: [carpathian-wiki-proloff, carpathian-peacock-proloff]
+      - id: l1-wells
+        do: "Level 1: back to the lab; Wells by the katana"
+        text: "Sneak past or knock out the security guard in the way, go over and past the military truck and unlock the door with the [[item/rusty-old-nail]]. Kill [[target/aldous-wells]] with the [[item/white-katana]]."
+        unverified: "The wiki does not say where the truck and the door are; the lab lies behind the [[area/lab-storage]] car. A knock-out is allowed on this level."
+        sources: [carpathian-wiki-proloff, carpathian-peacock-proloff]
+      - id: l1-exit
+        do: "Level 1: exfiltrate"
+        earns: [the-proloff-parable-level-1]
+        text: "Leave the way the contract's exit marker shows. The level-1 feat pops as the level ends: the [[unlock/sieger-300-arctic]] and the White Katana are yours."
+        unverified: "The wiki only says 'then exfiltrate'; which exit level 1 uses is not written. Follow the marker in Instinct."
+        sources: [carpathian-wiki-proloff, carpathian-peacock]
+      - id: l2-katana
+        do: "Level 2: the katana; kill your way forward"
+        warn: [timed]
+        text: "Rules of level 2: never change outfit; katana kills every 20 seconds until [[target/george-asimov]] dies by the katana; then [[target/philip-gibson]], any way. Pick up the [[item/white-katana]] and kill everyone you meet with it, car by car, before the timer runs out."
+        note: "Wiki: 'be bold and reckless. Eliminate everyone you encounter'. In groups of three or more, shoot one in the legs to stun him first. A thrown katana that kills also counts."
+        unverified: "Behind the [[shortcut/passenger-car-door]] lies an SMG for the leg shots, but no source says whether Untouchable's opened shortcuts are open in this contract. If the door is shut, take a gun from a guard you killed instead."
+        sources: [carpathian-wiki-proloff, carpathian-peacock-proloff, carpathian-gp-info]
+      - id: l2-commandos
+        at: "item/fragmentation-grenade#0"
+        do: "Level 2: the five commandos"
+        warn: [timed]
+        text: "On the way take the [[item/fragmentation-grenade]] lying among the ammo tables of the car with two elite guards. Further on, out on an open wagon, five commandos wait: use cover and shoot their legs, or thin them out with the grenade, but kill at least one with the katana to keep the timer alive."
+        note: "PowerPyx (Untouchable): the grenades lie in plain sight on the ammo tables. HITMAPS: a second one lies inside the [[area/ammo-container]], which Untouchable Run 2 opens."
+        unverified: "Whether the [[shortcut/container-door]] opened in Untouchable is open in this contract is not known; the grenade on the tables needs no shortcut. The five stand on the second open wagon of the guard cars, past the [[area/cargo-car]] (Untouchable's map data and routes); the wiki only says 'at the end of this stretch'."
+        sources: [carpathian-wiki-proloff, carpathian-powerpyx-all, carpathian-hitmaps]
+      - id: l2-asimov
+        do: "Level 2: Asimov by the katana"
+        text: "[[target/george-asimov]] stands in the car just beyond the commandos: kill him with the [[item/white-katana]]. The timer stops."
+        sources: [carpathian-wiki-proloff, carpathian-peacock-proloff]
+      - id: l2-gibson
+        do: "Level 2: the rifle; Gibson from the roof"
+        text: "Take the [[item/sieger-300-arctic]] from the back of that car, go outside and up the ladder to its roof (watch for train signals). Shoot [[target/philip-gibson]] through the window of the car door ahead, or shoot the fusebox next to it to draw him out first."
+        note: "Wiki: a chain keeps you off the next car until he is dead; any way of killing him counts (headshot, a gas canister, burning oil drums)."
+        sources: [carpathian-wiki-proloff, carpathian-peacock-proloff]
+      - id: l2-exit
+        do: "Level 2: through the door to the office cars"
+        text: "With [[target/philip-gibson|Gibson]] dead the chain breaks: go up to the door of the office cars and leave there."
+        sources: [carpathian-wiki-proloff]
+      - id: l3-sneak
+        at: area/offices
+        warn: [unseen]
+        do: "Level 3: through the offices unseen"
+        text: "Rules of level 3: only [[target/thea-shelley]], by the katana; no knock-outs, no other kill, not spotted. Get behind the nearby guard into an empty compartment, close the door and let him pass. In the next room follow the patrolling guard and hide in the empty locker on your right until he has passed."
+        sources: [carpathian-wiki-proloff, carpathian-peacock-proloff]
+      - id: l3-workers
+        warn: [unseen]
+        do: "Level 3: past the two office workers"
+        text: "In the next room one worker circles two desks anticlockwise and another walks across by the far door. Go round with the first, crouched behind cover, and when both face away run to the next car."
+        sources: [carpathian-wiki-proloff]
+      - id: l3-shelley
+        at: area/constants-office
+        warn: [unseen]
+        do: "Level 3: Shelley by the katana"
+        text: "[[target/thea-shelley]] works in this car. When she goes round the table and turns her back to work on a tablet, kill her with the [[item/white-katana]]."
+        sources: [carpathian-wiki-proloff]
+      - id: l3-lever
+        at: object/train-cars
+        earns: [the-proloff-parable]
+        do: "Level 3: shoot the padlock, pull the lever"
+        text: "The lever of the [[object/train-cars]] carries a large padlock. Take the pistol [[target/thea-shelley|Shelley]] dropped (or the shotgun at the back of the car), shoot the padlock off and pull the lever: the contract is complete."
+        note: "Wiki: running out of ammunition before the padlock breaks leaves no way out; restart the level then."
+        sources: [carpathian-wiki-proloff, carpathian-peacock]

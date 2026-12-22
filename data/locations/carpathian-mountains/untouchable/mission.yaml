@@ -3,7 +3,16 @@ mission: Untouchable
 kind: story
 wiki: Untouchable
 hitmaps: { game: hitman3, location: carpathian-mountains, mission: untouchable, variant: Professional }
-# The Carpathian Mountains have 5 mastery levels (game data: _CARPATHIAN_MASTERY.json, MaxLevel 5, no own XpPerLevel, so the
-# default 6,000 applies; 24,000 XP at level 5). The synced profile of 2026-12-18 has 5 of 5 (24,000 XP), so both extra starts
-# (Laboratory at 2, Outdoors at 3) are open and the mastery list is not tracked here.
-mastery: []
+# Mastery from the game data as kept by Peacock (contractdata/CARPATHIAN/_CARPATHIAN_MASTERY.json: MaxLevel 5, no own
+# XpPerLevel, so the default 6,000 applies; level 5 at 24,000 XP), checked against the Hitman wiki mission page (Mastery) and
+# gamepressure (mission information): every level matches. Starts (static/allunlockables.json): Reflection (UnlockOrder 0, the
+# dream that ends on the morgue table; 47's suit, then Subject 47), Laboratory (2) and Outdoors (3), all three with zero gear
+# slots, no containers and no concealed weapon, so the pistol, explosive and shotgun below are only of use on other maps.
+# HITMAPS has no pin for the Reflection start (it is not on the train).
+mastery:
+  - { level: 1, ref: start/reflection }
+  - { level: 2, ref: start/laboratory }
+  - { level: 2, ref: unlock/hwk21-pale-homemade-silencer }
+  - { level: 3, ref: start/outdoors }
+  - { level: 4, ref: unlock/proximity-semtex-demo-block-mk-iii }
+  - { level: 5, ref: unlock/ica-tactical-shotgun-covert }
