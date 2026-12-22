@@ -1,14 +1,22 @@
-# Route for the five Whittleton Creek escalations. Nobody has played them for this guide. Built on 2026-12-18 from two
-# independent passes: a researcher (rules quoted from the wiki, written routes from ludo.guide parts 574 to 578) and a
-# fact-checker. Where they disagreed the fact-check is used: the order follows risk, not possible double counts; no Another
-# Life challenge is hung onto an escalation; The McCallister Ransack level 3 takes the wiki's order (Cassidy house first);
-# the newspaper knocks out only as a melee hit; both gardeners in Helen West's garden are guards.
+# Route for the five Whittleton Creek escalations, rewritten on 2026-12-22 for the from-zero walkthrough: the player of
+# profiles/new-player.yaml after every location before Whittleton Creek, Another Life Runs 1 to 5 (mastery 20) and A Bitter
+# Pill. Nobody has played them for this guide. The routes were built on 2026-12-18 from two independent passes (wiki and
+# ludo.guide parts 574 to 578, then a fact-check) and validated against the contract files of all fifteen levels as kept by the
+# Peacock project; this rewrite names gear by what it does, removes the owner's personal state, and adds rule sets, levels and
+# the Escalation Track 2 count.
+# Peacock checks of 2026-12-22 (static/EscalationCodenames.json, contractdata/WHITTLETON/ESCALATION): six escalation groups exist
+# for the location; Thornbush ("The Dammchicu Disaster") is marked isPeacock and exists only on the Peacock server, so the
+# current game has exactly the five below and nothing is missing. All need Another Life's access (ACCESS_HIT_SKUNK). Each feat
+# is awarded when the level-3 contract ends (ContractEnd of the group's last contract).
 # Escalations cannot be saved, so no run here has a save, a load or a quick save.
-# Validated on 2026-12-18 against the contract files of all fifteen levels as kept by the Peacock project (the game's own data):
-# objectives and complications match the wiki word for word in meaning; every level ends at an exit and each feat is awarded when
-# the level-3 contract ends; the data adds fail conditions the wiki does not spell out (see the rules of each run).
 intro: >-
-  Five escalation contracts, three levels each, played on the daytime map of Another Life. Each one pays a single feat of 4,000 XP when its third level is done, 20,000 XP in all, and each one is a step on the cross-map "Escalation Track 2" tiers (1, 3, 6, 9, 12 and so on), which unlock items; your inventory shows the first two tier rewards, so these five carry you at least to the third. Escalations cannot be saved: there is no save, no load and no quick save inside them, and a level you have passed cannot be played again unless you reset the whole contract to level 1. So the order is safest first, and nothing optional is attached to any level.
+  Five escalation contracts, three levels each, played on the daytime map of Another Life once its five runs are done. Each
+  one pays a single feat of 4,000 XP when its third level is done, 20,000 XP in all, counted for the location mastery that
+  Another Life has already filled. Each is also one step on the cross-map Escalation Track 2 of HITMAN 2 (game data): after
+  the earlier guides (Hawke's Bay one, Miami seven, Santa Fortuna seven, Mumbai six) these are your twenty-second to
+  twenty-sixth, and the tiers at 24 and 26 pay the Hot Summer Suit and the El Matador pistol. Escalations cannot be saved:
+  there is no save, no load and no quick save inside them, and a level you have passed cannot be played again unless you
+  reset the whole contract to level 1. So the order is safest first, and nothing optional is attached to any level.
 rules:
   - "No saving. A mistake that breaks a rule fails the level on the spot and you start that level again from the planning screen. The plan therefore has no save and no load anywhere."
   - "A passed level is gone: the game offers the next level only. The one way back is to reset the contract to level 1 in the menu, which throws away the levels already done. Read a level through before you start it."
@@ -17,10 +25,13 @@ rules:
   - "At an exit, wait until the objective notifications have finished before you leave. One written route warns that leaving early forces a restart."
   - "You choose start and gear again at the planning screen of every level; starts and stashes are the ones your mastery has unlocked. Escalations need the online connection."
   - "Some Another Life challenges are listed by the wiki as possible inside these contracts. That is not confirmed for the current game and the main plan already earns them with saves. Take one as a gift if it pops; do not play for it."
+blocks: true
 runs:
   - id: run-1
     title: "Escalation 1: The Covert Dispersal"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-hanson }, { level: 2, from: l2-hanson }, { level: 3, from: l3-blumberg }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "any", exit: "[[exit/bridge]], on every level", alive: "[[target/barton-rentz|Rentz]] until [[target/lance-hanson|Hanson]]'s body has been found (level 3)" }
     goal: "The plain one: up to three undercover bodyguards at the Wilsons' party, any method, any disguise, no complication. Players call it as straightforward as an escalation can be."
     rules:
@@ -30,16 +41,16 @@ runs:
     loadout:
       start: start/bbq-party
       suit: "Start disguise: [[disguise/server]]"
-      pistol: item/ica19-chrome
-      gear: [item/modern-lethal-syringe, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
+        - "Where a step throws a coin, any item picked up on the map does the same. Your [[gear/lockpick]] has the slot instead and replaces any lockpick a step fetches from the map."
         - "The start puts you a few steps from all three targets, already dressed for the party."
         - "Coins pull one man at a time away from the others. The syringe is a kill from behind; with two or three targets, use it on the one who is hardest to get alone and snap the necks of the others after subduing them."
     legs:
       - { id: l1-hanson, do: "Level 1: pull Hanson off the fence and kill him",
-          text: "Rules of level 1: eliminate [[target/lance-hanson]], any method, any disguise, no complication. He leans on the fence toward the [[area/schmidt-property]], smoking. Climb over the fence next to him, open the door there and throw a coin so that he walks into the back yard of the [[area/schmidt-property]]; or pull him to the outside stairs of the [[area/wine-cellar]] and drag him in. Nobody comes to either place. Syringe from behind.",
+          text: "Level 1: only [[target/lance-hanson]]. He leans on the fence toward the [[area/schmidt-property]], smoking. Climb the fence next to him, open the door there and throw a coin so he walks into that back yard, or pull him to the outside stairs of the [[area/wine-cellar]]. Nobody comes to either place. Syringe from behind.",
           note: "The written route is quicker and rougher: stop serving, lay a coin about fifteen feet north-west of him and stab him when he reaches it. Its author says it gets you spotted about one time in three, which fails nothing here.",
           sources: [wiki-covert-dispersal, ludo-wc-576, whittleton-creek-escalations-peacock-covert] }
       - { id: l1-exit, at: exit/bridge, do: "Level 1: leave by the covered bridge", text: "Through the [[area/public-park]]. Let the notifications finish first.", sources: [ludo-wc-576] }
@@ -55,15 +66,18 @@ runs:
       - { id: l3-hanson, do: "Level 3: kill Hanson where he will be found",
           text: "This time his body is the bait. Kill [[target/lance-hanson|Hanson]] with the syringe in the open, a few steps north-west of his place at the fence where a coin has pulled him, and walk away. A guest finds him and reports to [[target/barton-rentz|Rentz]]: the wiki calls him the first guard a civilian reports that death to.",
           sources: [wiki-covert-dispersal, ludo-wc-576] }
-      - { id: l3-rentz, at: "area/janus-property#1", do: "Level 3: follow Rentz and the body", earns: [the-covert-dispersal],
-          text: "[[target/barton-rentz|Rentz]] carries the body to the shed in the back yard of the [[area/janus-property]]. The written route gets there before him: over the fence from the Wilsons' yard, in through the shed window, and one of the two guards who stand near the shed is pulled inside with a thrown item and killed behind the closed door (snap his neck). Then wait outside the window. When [[target/barton-rentz|Rentz]] has dragged the body in, follow, close the door, snap his neck and leave by the window. The feat is awarded when the level ends at the exit.",
+      - { id: l3-rentz, at: "area/janus-property#1", do: "Level 3: follow Rentz and the body",
+          text: "[[target/barton-rentz|Rentz]] carries the body to the shed in the back yard of the [[area/janus-property]]. Be there first: over the fence from the Wilsons' yard and in by the shed window; pull one of its two guards in with a thrown item, snap his neck. Wait outside the window. When [[target/barton-rentz|Rentz]] has dragged the body in, follow, close the door, snap his neck, out by the window.",
+          note: "The wiki names him as the guard a guest reports [[target/lance-hanson|Hanson]]'s death to.",
           unverified: "One written route (ludo.guide parts 576 and 577), machine-condensed; the wiki confirms only that he is the guard who comes to the body. That yard is guarded and off limits in your outfit, and the route does not say how long he takes. Nothing here is rated, so being seen fails nothing, but a firefight can kill you. Fallback that needs no body and no yard: pull him away from the gazebo with coins like the other two, as the last of the three.",
           sources: [ludo-wc-576, ludo-wc-577, wiki-covert-dispersal] }
-      - { id: l3-exit, at: exit/bridge, do: "Level 3: leave by the covered bridge", text: "The contract is complete when you leave.", sources: [ludo-wc-577] }
+      - { id: l3-exit, at: exit/bridge, do: "Level 3: leave by the covered bridge", earns: [the-covert-dispersal], text: "The contract is complete when you leave. Cross-map: your twenty-second HITMAN 2 escalation if you followed the earlier guides, on Escalation Track 2 (game data).", sources: [ludo-wc-577] }
 
   - id: run-2
     title: "Escalation 2: The Nolan Disinfection"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-fence }, { level: 2, from: l2-garage }, { level: 3, from: l3-inside }]
     status: { kills: "Kill no target by hand: only the gas may kill them. Others may die, except [[npc/spencer-green]] from level 2.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the fumigator only", exit: "[[exit/bridge]], on every level", alive: "all targets until the gas runs; [[npc/spencer-green]] always from level 2; [[npc/nolan-cassidy|Cassidy]] and his personal bodyguard" }
     goal: "Gas the [[area/cassidy-property|Cassidy house]] with its own [[object/fumigation-machine|fumigator]] while the right people are inside and the wrong ones are not. Easy to work out and plain to carry out, players say; the waiting is the hard part."
     rules:
@@ -77,30 +91,30 @@ runs:
     loadout:
       start: start/fumigation
       suit: "Start disguise: [[disguise/exterminator]]"
-      pistol: item/ica19-chrome
-      gear: [item/lethal-pills, item/modern-sedative-syringe]
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/sedative-poison]
       smuggle: null
       notes:
         - "The outfit lets you work the [[object/fumigation-machine|fumigator]] without anyone minding. Inside the [[area/cassidy-property|Cassidy house and grounds]] you are still a trespasser."
-        - "Your own [[item/lethal-pills]] are what the written route puts into the machine. Whether it also takes a vial or a syringe is not documented. Map fallback: the [[item/lethal-poisonous-frog]] in the [[area/protected-reservoir]]."
+        - "The written route puts lethal pills into the machine: take [[gear/lethal-poison]] pills (this location's mastery 7 gives them too). Whether a vial or a syringe works is not documented. Map fallback: the [[item/lethal-poisonous-frog]] in the [[area/protected-reservoir]]."
         - "The sedative is for [[npc/spencer-green]] on levels 2 and 3, as a forum player advises. Level 1 does not need it."
         - "The pistol is for the camera by the machine and the recorder. No lockpick: the door in the fence of the [[area/cassidy-property]] can be climbed over."
     legs:
       - { id: l1-fence, at: "object/camera#4", do: "Level 1: through the reservoir to the machine",
           text: "Rules of level 1: all six bodyguards, [[npc/spencer-green]] included, must die by the fumigator; nobody may be killed another way. From [[target/james-batty|Batty]]'s garden go through the [[area/protected-reservoir]], climb over the fence into the [[area/cassidy-property|Cassidy grounds]] and shoot the camera that watches the machine on the south side of the house.",
           sources: [ludo-wc-574, wiki-nolan-disinfection] }
-      - { id: l1-poison, at: "object/fumigation-machine#1", do: "Level 1: poison the machine and wait", text: "Put the [[item/lethal-pills]] in, then hide in the bush beside it. Do not switch on yet.", sources: [ludo-wc-574, hitmaps-wc] }
+      - { id: l1-poison, at: "object/fumigation-machine#1", do: "Level 1: poison the machine and wait", text: "Put the [[gear/lethal-poison|lethal pills]] in, then hide in the bush beside it. Do not switch on yet.", sources: [ludo-wc-574, hitmaps-wc] }
       - { id: l1-gas, at: "object/fumigation-machine#0", do: "Level 1: switch on at the right moment",
           text: "At the start [[npc/nolan-cassidy|Cassidy]] and his personal bodyguard are inside and one target, [[target/keven-body]], is out patrolling the back yard. Stay in the bush until he walks away from the machine, then go and stand at it. The moment he walks back into the house, switch on: by then [[npc/nolan-cassidy|Cassidy]] should be outside. Get back over the fence.",
           note: "The wiki names the same two conditions: [[target/keven-body]] indoors, [[npc/nolan-cassidy|Cassidy]] and his bodyguard out. If you switch on too early, [[target/keven-body]] may still walk into the gas by himself, but [[npc/exterminator|the other exterminator]] may have switched it off by then.",
           sources: [ludo-wc-574, wiki-nolan-disinfection, whittleton-creek-escalations-peacock-nolan] }
       - { id: l1-exit, at: exit/bridge, do: "Level 1: leave by the covered bridge", text: "Wait until every objective notification has finished before you step onto the [[exit/bridge]], or you may be forced to restart.", sources: [ludo-wc-574] }
       - { id: l2-garage, at: "object/generator#3", do: "Level 2: pull one target into the garage",
-          text: "Rules of level 2: the five bodyguards without [[npc/spencer-green]] must die by the fumigator, and [[npc/spencer-green]] must stay alive. Run west out of [[target/james-batty|Batty]]'s garden to the street and into the garage of the [[area/cassidy-property]], close the garage door behind you and start the generator inside. One target comes out of the house to switch it off; [[npc/spencer-green]] does not come this time. Subdue the man, switch the generator off and drag him back into the house: asleep or awake, he has to be indoors for the gas.",
+          text: "Level 2: five bodyguards by the gas, [[npc/spencer-green]] alive. Run west out of [[target/james-batty|Batty]]'s garden to the street into the garage of the [[area/cassidy-property]], close the door and start the generator. One target comes to switch it off ([[npc/spencer-green]] does not, this time): subdue him, switch it off and drag him back indoors, where the gas reaches him.",
           note: "The generator stands inside the garage, next to its door into the house; the map pin and a forum player's description agree on that.",
           sources: [ludo-wc-574, hitmaps-wc, whittleton-creek-escalations-forum-garage-generator, whittleton-creek-escalations-peacock-nolan] }
       - { id: l2-spencer, at: area/security-room, do: "Level 2: put Spencer in the garage",
-          text: "[[npc/nolan-cassidy|Cassidy]] has left by now and [[npc/spencer-green]] is in the [[area/security-room]]. Use the [[item/modern-sedative-syringe]] on him from behind, shoot the recorder, and drag him into the garage, where the gas does not reach. Close the garage door, go back in, close the inner door and leave through the window.",
+          text: "[[npc/nolan-cassidy|Cassidy]] has left by now and [[npc/spencer-green]] is in the [[area/security-room]]. Use the [[gear/sedative-poison]] on him from behind, shoot the recorder, and drag him into the garage, where the gas does not reach. Close the garage door, go back in, close the inner door and leave through the window.",
           note: "The wiki's other hiding place is the closet of the sleeping quarters upstairs, after dealing with that room's camera.",
           sources: [ludo-wc-574, wiki-nolan-disinfection, forum-esc-nolan-tip] }
       - { id: l2-gas, at: "object/fumigation-machine#1", do: "Level 2: poison, wait for Keven Body, switch on",
@@ -109,18 +123,21 @@ runs:
       - { id: l3-inside, at: area/security-room, do: "Level 3: the same indoor work as level 2",
           text: "Rules of level 3: the five bodyguards and [[target/james-batty]] must die by the fumigator, and [[npc/spencer-green]] must stay alive. First repeat level 2 up to the window: one target lured with the garage generator and dragged back indoors, [[npc/spencer-green]] asleep in the garage. Do not poison the machine yet.", sources: [ludo-wc-574, wiki-nolan-disinfection] }
       - { id: l3-exterminator, at: "object/fumigation-machine#3", do: "Level 3: remove the other exterminator",
-          text: "Back at the [[area/batty-property]], switch on the machine there. It poisons nobody, but it brings [[npc/exterminator|the other exterminator]] over: snap his neck (dead, he can never switch your machine off) and hide him, because you drag [[target/james-batty|Batty]] past here next. The written route does not say why it removes him; he works around this house, where you are about to drag [[target/james-batty|Batty]] away, and the wiki says he is also the one who switches a running machine off.", sources: [ludo-wc-574, wiki-nolan-disinfection, hitmaps-wc] }
+          text: "Back at the [[area/batty-property]], switch on the machine there. It poisons nobody but brings [[npc/exterminator|the other exterminator]] over: snap his neck and hide him, because you drag [[target/james-batty|Batty]] past here next.",
+          note: "The written route does not say why it removes him; he works around this house, and the wiki says he is the one who switches a running machine off, which a dead man never does.", sources: [ludo-wc-574, wiki-nolan-disinfection, hitmaps-wc] }
       - { id: l3-batty, at: area/batty-property, do: "Level 3: knock out Batty and carry him over",
           text: "[[target/james-batty|Batty]] is on his back porch. Subdue him (never kill him) and drag him to the gate; let the woman on the sidewalk pass, then drag him along the fence to the garage of the [[area/cassidy-property]], open it, go through and lay him inside the house. Close up behind you.",
           note: "The wiki's way goes the other side: through the [[area/protected-reservoir]] and the door in the fence of the [[area/cassidy-property]], which is locked from that side, so the body has to go over the fence.",
           sources: [ludo-wc-574, wiki-nolan-disinfection] }
-      - { id: l3-gas, at: "object/fumigation-machine#1", do: "Level 3: poison and switch on", earns: [the-nolan-disinfection],
+      - { id: l3-gas, at: "object/fumigation-machine#1", do: "Level 3: poison and switch on",
           text: "Out through the window. When the patrolling target has gone back in and [[npc/nolan-cassidy|Cassidy]] is out, put the pills in and switch on. The exit opens when all six are dead, and the feat is awarded when the level ends there.", sources: [ludo-wc-574, whittleton-creek-escalations-peacock-nolan, whittleton-creek-bitter-pill-peacock-challenges] }
-      - { id: l3-exit, at: exit/bridge, do: "Level 3: leave by the covered bridge", text: "Notifications first, then the [[exit/bridge]].", sources: [ludo-wc-574] }
+      - { id: l3-exit, at: exit/bridge, do: "Level 3: leave by the covered bridge", earns: [the-nolan-disinfection], text: "Notifications first, then the [[exit/bridge]]. Cross-map: your twenty-third HITMAN 2 escalation if you followed the earlier guides, on Escalation Track 2 (game data).", sources: [ludo-wc-574] }
 
   - id: run-3
     title: "Escalation 3: The McCallister Ransack"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-opener }, { level: 2, from: l2-opener }, { level: 3, from: l3-prepick }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "none needed", exit: "[[exit/bridge]] on levels 1 and 2, [[exit/bus-stop]] on level 3", alive: "nobody is a target; nobody needs to die" }
     goal: "A burglary. No targets, only things to take: an egg, a letter opener and, on the last level, a golden idol from a safe. The complications sound worse than they are, players say; level 3 is a matter of order."
     rules:
@@ -136,8 +153,8 @@ runs:
     loadout:
       start: start/suburb-sign
       suit: "Start disguise: [[disguise/gardener]]"
-      pistol: item/ica19-chrome
-      gear: [item/lockpick-mk-iii, item/coin]
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/throwable]
       smuggle: null
       notes:
         - "The lockpick opens [[target/helen-west]]'s front door and bedroom and the safe. Fallback for the bedroom: her key, which she carries. A crowbar opens the safe too, but loudly."
@@ -166,13 +183,15 @@ runs:
           sources: [wiki-mccallister-ransack, ludo-wc-578, whittleton-creek-escalations-peacock-mccallister, whittleton-creek-escalations-peacock-complications, forum-esc-nolan-tip] }
       - { id: l3-egg, do: "Level 3: egg within 90 seconds",
           text: "Out of the same window. Go through the garden gate when the camera at the back door is turned away, run to the Wilson house and climb the pipe by its front door. Take the [[item/imperial-filigree-egg]] and pocket it. The clock starts again.", sources: [ludo-wc-578, wiki-mccallister-ransack] }
-      - { id: l3-opener, at: item/letter-opener, do: "Level 3: letter opener within 90 seconds", earns: [the-mccallister-ransack],
-          text: "Drop down, through the south gate, across the back yard of the [[area/lewinsky-property]] into the back yard of the [[area/west-property]], in by the open window and up to the bedroom. Take the [[item/letter-opener]]. The feat is awarded when the level ends at the exit.", sources: [ludo-wc-578, wiki-mccallister-ransack] }
-      - { id: l3-exit, at: exit/bus-stop, do: "Level 3: leave by the bus stop", text: "Out by the study window and over the garden fence, not through a door, with all three items on you. It is the nearer exit from here.", sources: [wiki-mccallister-ransack, ludo-wc-578, whittleton-creek-escalations-peacock-mccallister] }
+      - { id: l3-opener, at: item/letter-opener, do: "Level 3: letter opener within 90 seconds",
+          text: "Drop down, through the south gate, across the back yard of the [[area/lewinsky-property]] into the back yard of the [[area/west-property]], in by the open window and up to the bedroom. Take the [[item/letter-opener]].", sources: [ludo-wc-578, wiki-mccallister-ransack] }
+      - { id: l3-exit, at: exit/bus-stop, do: "Level 3: leave by the bus stop", earns: [the-mccallister-ransack], text: "Out by the study window and over the garden fence, not through a door, with all three items on you. It is the nearer exit from here. Cross-map: your twenty-fourth HITMAN 2 escalation if you followed the earlier guides: Escalation Track 2 tier 9, the Hot Summer Suit (game data).", sources: [wiki-mccallister-ransack, ludo-wc-578, whittleton-creek-escalations-peacock-mccallister] }
 
   - id: run-4
     title: "Escalation 4: The Batty Tranquility"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-dale }, { level: 2, from: l2-dale }, { level: 3, from: l3-dale }]
     status: { kills: ok, seen: ok, bodies: ok, cameras: ok, clothes: "[[disguise/mailman]] for every knockout", weapon: "package, rake, newspaper: one each", exit: "[[exit/bridge]], on every level", alive: "[[npc/mailman|Dale Anderson]] until you have outfit and package; each target until its own knockout" }
     goal: "Three knockouts with three named things, all dressed as the [[disguise/mailman]]. Nothing here is hard to understand; it wants careful hands, because there is one package and one rake."
     rules:
@@ -180,34 +199,35 @@ runs:
       - "Level 1: knock out [[target/james-batty]] with his own package, as the [[disguise/mailman]]. Level 2: also [[target/amelia-garros]] with a rake. Level 3: also [[target/aiden-kelly]] with a newspaper, and all three must be dumped in the [[area/whittleton-creek|creek]]."
       - "Each knockout counts only with the named thing and only while you wear the [[disguise/mailman]] outfit; the contract files check both at the moment the target goes down. That includes [[target/amelia-garros|Garros]] and the rake: be in the outfit before you lay it down, wherever you are when she steps on it."
       - "A target knocked out any other way, or killed before the right knockout, fails the level at once. So no sedative, no fists and no stray item on these three."
-      - "Once you wear the outfit, keep it on. The contract files hold a fail event for losing the [[disguise/mailman]] outfit that is live until [[target/james-batty|Batty]] is down; what sets it off is in the level's script and not documented. Take outfit and package from [[npc/mailman|Dale Anderson]] first thing, and do not put him anywhere he could die."
+      - "Once you wear the outfit, keep it on. The contract files hold a fail event for losing the [[disguise/mailman]] outfit that is live until [[target/james-batty|Batty]] is down; what sets it off is in the level's script and not documented. Take package and outfit from [[npc/mailman|Dale Anderson]] first thing, and do not put him anywhere he could die."
       - "A newspaper knocks out only as a melee hit. Thrown, it just knocks the person down."
       - "The [[item/rake]] is the only one and breaks on the first person who steps on it. If anyone but [[target/amelia-garros|Garros]] walks into it, the level cannot be finished."
       - "The rake fills your hands and cannot be thrown or hidden. Fetch it directly before you lay it down."
-      - "Take the package with the outfit, before [[npc/mailman|Dale Anderson]] has delivered it."
+      - "Accept the package from [[npc/mailman|Dale Anderson]] by talking to him, then put him to sleep for the outfit (owner's game: he must hand it over before he is knocked out), and before he has delivered it."
       - "Level 3: a body only goes into the creek where the bank has no foliage. Once a target has been knocked out the right way it may die; the water kills it anyway. The counter on screen counts the three bodies in the creek."
       - "Level 3: the contract files also hold a fail event for a wrong dump. What sets it off is not documented, so put these three nowhere but into the creek: no container, no closet."
     loadout:
       start: start/whittleton-creek
       suit: Any suit
-      pistol: item/ica19-chrome
-      gear: [item/modern-sedative-syringe, item/lockpick-mk-iii]
+      pistol: gear/silenced-pistol
+      gear: [gear/sedative-poison, gear/lockpick]
       smuggle: null
       notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
+        - "Where a step throws a coin, any item picked up on the map does the same. Your [[gear/lockpick]] has the slot instead and replaces any lockpick a step fetches from the map."
         - "The written route starts here too, with the same syringe and coins. Its third item, a briefcase as a decoy, does not fit two gear slots; a coin does the same job."
         - "The syringe puts [[npc/mailman|Dale Anderson]] to sleep where he stands. The pistol is for two cameras on level 3."
     legs:
       - { id: l1-dale, at: npc/mailman, do: "Level 1: take the mailman's outfit and the package",
-          text: "Rules of level 1: knock out [[target/james-batty]] with his own package while dressed as the [[disguise/mailman]]. [[npc/mailman|Dale Anderson]] stands at the end of [[area/mapletree-ln]] by the [[area/road-work]], talking to a resident. Wait behind the big tree. When the talk is over the resident walks away by himself and [[npc/mailman|Dale Anderson]] stops to pick mail up from the ground: use the syringe on him from behind then, take outfit and [[item/package]] and drag him onto the porch of the nearest house.",
-          note: "The written route does not wait for the talk to end: it drops a briefcase behind the tree and throws a coin at the tree, so that the resident finds the case and carries it off to the [[disguise/police-deputy|deputies]]. A coin alone pulls him away for a shorter time. Watch for the jogger and for the politician with his deputy, who pass this corner.",
+          text: "Level 1: knock out [[target/james-batty]] with his package, as the [[disguise/mailman]]. [[npc/mailman|Dale Anderson]] talks to a resident at the end of [[area/mapletree-ln]] by the [[area/road-work]]. When the resident has gone, talk to him and accept the [[item/package]]. Then, when he stoops for mail, use the syringe from behind, take his outfit and drag him onto the nearest porch.",
+          unverified: "Owner's game (Another Life): [[npc/mailman|Dale Anderson]] must hand over the package before he is knocked out. The contract files ask for [[target/james-batty|Batty]] knocked out with the package item, so it is part of this level; whether he offers the errand here as in the mission is not documented. If he has no talk prompt, sedate him and look for the package where he falls; if none drops, restart the level.",
+          note: "The written route sedates him at once and takes the package from him; it does not wait for the talk to end: it drops a briefcase behind the tree and throws a coin at the tree, so that the resident finds the case and carries it off to the [[disguise/police-deputy|deputies]]. A coin alone pulls him away for a shorter time. Watch for the jogger and for the politician with his deputy, who pass this corner.",
           sources: [wiki-batty-tranquility, ludo-wc-575, whittleton-creek-escalations-peacock-batty] }
       - { id: l1-batty, at: area/garden-shed, do: "Level 1: knock out Batty with the package",
           text: "At the [[area/batty-property]] climb over the fence by the north gate. His yard is off limits even in this outfit, and a [[disguise/garbage-man|garbage man]] sometimes comes to the side of it to text. Hit [[target/james-batty|Batty]] with the [[item/package]] from behind, or throw it at his head.",
           sources: [ludo-wc-575, wiki-batty-tranquility] }
       - { id: l1-exit, at: exit/bridge, do: "Level 1: leave by the covered bridge", text: "Through the [[area/protected-reservoir]].", sources: [ludo-wc-575] }
       - { id: l2-dale, at: npc/mailman, do: "Level 2: outfit and package again",
-          text: "Rules of level 2: [[target/james-batty]] with the package and [[target/amelia-garros]] with a rake, both as the [[disguise/mailman]]. Begin exactly as on level 1.", sources: [ludo-wc-575] }
+          text: "Rules of level 2: [[target/james-batty]] with the package and [[target/amelia-garros]] with a rake, both as the [[disguise/mailman]]. Begin exactly as on level 1: talk to him, accept the package, then the syringe.", sources: [ludo-wc-575] }
       - { id: l2-rake, at: item/rake, do: "Level 2: fetch the rake",
           text: "Behind the pickup truck at the [[pickup/r-cross-driveway]] stash. From now on your hands are full until it lies on the ground.", sources: [wiki-batty-tranquility, hitmaps-wc] }
       - { id: l2-lay, at: pickup/creek-shed, do: "Level 2: lay the rake in the jogger's path",
@@ -218,24 +238,26 @@ runs:
           text: "The generator by his shed pulls him out of sight of the street if he stands badly.", sources: [ludo-wc-575] }
       - { id: l2-exit, at: exit/bridge, do: "Level 2: leave by the covered bridge", text: "Only once both objectives show as done.", sources: [ludo-wc-575] }
       - { id: l3-dale, at: npc/mailman, do: "Level 3: outfit, package and two newspapers",
-          text: "Rules of level 3: [[target/james-batty]] with the package, [[target/amelia-garros]] with a rake, [[target/aiden-kelly]] with a newspaper, all as the [[disguise/mailman]], and all three dumped in the [[area/whittleton-creek|creek]]. Start as before and also pick up two of the newspapers he drops: one to throw, one to hit with.",
+          text: "Rules of level 3: [[target/james-batty]] with the package, [[target/amelia-garros]] with a rake, [[target/aiden-kelly]] with a newspaper, all as the [[disguise/mailman]], and all three dumped in the [[area/whittleton-creek|creek]]. Start as before (talk, package, then the syringe) and also pick up two of the newspapers he drops: one to throw, one to hit with.",
           sources: [ludo-wc-575, wiki-batty-tranquility] }
       - { id: l3-garros, at: pickup/creek-shed, do: "Level 3: rake for Garros, then into the creek",
-          text: "Fetch the [[item/rake]] and carry it along the sidewalk round the [[exit/garbage-truck|garbage truck]] to the [[pickup/creek-shed|Creek Shed]], not through the small park. Lay it on the sidewalk in front of the bulldozer. Stay close to the construction worker there as he walks toward the large pit east of the bulldozer. [[target/amelia-garros|Garros]] stops for breath before she reaches the rake: snap the worker's neck from behind at that moment, then go and stand near her. When she has run into the rake, drag her south to the water and dump her.",
+          text: "Carry the [[item/rake]] along the sidewalk round the [[exit/garbage-truck|garbage truck]] past the [[pickup/creek-shed|Creek Shed]] and lay it on the sidewalk in front of the bulldozer. When [[target/amelia-garros|Garros]] stops for breath before the rake, snap the neck of the construction worker walking to the pit east of it. When she has run into it, drag her south to the water and dump her.",
           note: "Both sources name this stretch: the wiki says the pavement by [[area/crestwood-dr]] to the south, just west of the digger, because the construction worker near it should not see the body and nobody else is around. The written route takes the worker out all the same, by hand.",
           sources: [ludo-wc-575, ludo-wc-576, wiki-batty-tranquility, whittleton-creek-escalations-peacock-batty] }
       - { id: l3-batty, at: area/garden-shed, do: "Level 3: Batty, then into the creek",
           text: "Reach his yard from the [[area/construction-site]] along the fence to the shed and climb over. Run to the open window of the shed; with good timing [[target/james-batty|Batty]] is still inside. Knock him out with the [[item/package]] through the window, go in, pick the package up again, drag him out and dump him in the creek by the lawn mower. Keep the package.", sources: [ludo-wc-576, wiki-batty-tranquility] }
-      - { id: l3-kelly, at: area/public-park, do: "Level 3: Kelly with the newspaper, then into the creek", earns: [the-batty-tranquility],
-          text: "The public one. [[target/aiden-kelly|Kelly]] stands in the [[area/public-park]] by the fence of the [[area/cassidy-property]]. Shoot the camera above the [[object/fumigation-machine|fumigator]] in the back yard of the [[area/cassidy-property]], go through the garage of the [[area/cassidy-property]] and house and out of the window, shoot the camera at the back door and stun the returning guard with the package. Throw one newspaper at the foot of the fence post nearest to [[target/aiden-kelly|Kelly]]; when he walks into the yard to look, hit him with the other newspaper. When the guard at the window above the reservoir looks away, drag him through the [[area/protected-reservoir]] toward [[target/james-batty|Batty]]'s yard and dump him. The feat is awarded when the level ends at the exit.",
-          note: "The wiki's variant: knock out the [[disguise/gardener]] and the [[disguise/cassidy-bodyguard|bodyguard]] by the frog habitat, hide them, and lure him there with thrown items.",
+      - { id: l3-kelly, at: area/public-park, do: "Level 3: Kelly with the newspaper, then into the creek",
+          text: "[[target/aiden-kelly|Kelly]] stands in the park. Shoot the back-yard camera above the [[object/fumigation-machine|fumigator]], go through the garage and house and out of the window, shoot the back-door camera and stun the returning guard with the package. Throw a newspaper at the fence post nearest [[target/aiden-kelly|Kelly]]; hit him with the other when he comes in. Drag him off and dump him.",
+          note: "The public one, in the [[area/public-park]] by the fence of the [[area/cassidy-property]]. Wait until the guard at the window above the [[area/protected-reservoir]] looks away before you drag him toward [[target/james-batty|Batty]]'s yard. The wiki's variant: knock out the [[disguise/gardener]] and the [[disguise/cassidy-bodyguard|bodyguard]] by the frog habitat, hide them, and lure him there with thrown items.",
           unverified: "One written route (ludo.guide part 576), written before the newspaper change, so its knockout was a throw; the wiki has a different lure and no steps for the yard. Confirmed since: a melee hit with the newspaper still knocks him out and counts (a forum player's screenshot, September 2025), and the contract files ask for exactly newspaper plus outfit. Not confirmed by a second source: the guard's timing in the yard and the moment the window guard looks away.",
           sources: [ludo-wc-576, wiki-batty-tranquility, wiki-newspaper, forum-esc-newspaper, whittleton-creek-escalations-peacock-batty] }
-      - { id: l3-exit, at: exit/bridge, do: "Level 3: leave by the covered bridge", text: "Only when all three show as dumped.", sources: [ludo-wc-576] }
+      - { id: l3-exit, at: exit/bridge, do: "Level 3: leave by the covered bridge", earns: [the-batty-tranquility], text: "Only when all three show as dumped. Cross-map: your twenty-fifth HITMAN 2 escalation if you followed the earlier guides, on Escalation Track 2 (game data).", sources: [ludo-wc-576] }
 
   - id: run-5
     title: "Escalation 5: The O'Leary Conflagration"
-    scope: m20
+    scope: unlocks
+    ruleset: none
+    levels: [{ level: 1, from: l1-helen }, { level: 2, from: l2-helen }, { level: 3, from: l3-garden }]
     status: { kills: "Never knock out or kill a civilian who is not a target. Guards may be killed.", seen: ok, bodies: ok, cameras: ok, clothes: ok, weapon: "the incinerator only", exit: "[[exit/bus-stop]], on every level", alive: "every civilian, always and awake: one knocked out or killed fails the level" }
     goal: "The hard one, kept for last. Each target has to go into the incinerator in [[target/helen-west]]'s basement, and you may not lay a hand on any other civilian. Long, and it can go wrong quickly."
     rules:
@@ -248,21 +270,21 @@ runs:
     loadout:
       start: start/suburb-sign
       suit: "Start disguise: [[disguise/gardener]]"
-      pistol: item/ica19-chrome
-      gear: [item/lockpick-mk-iii, item/coin]
-      smuggle: "[[item/modern-emetic-syringe]] at the [[pickup/bench]] agency pickup (level 3 only)"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, gear/throwable]
+      smuggle: "[[gear/emetic-poison]] at the [[pickup/bench]] agency pickup (level 3 only)"
       notes:
         - "Both basement doors are locked. On level 1 she opens one herself; from level 2 the lockpick does it. Fallback: her house key."
         - "The emetic syringe makes [[target/herbert-west]] walk most of the way on his own feet. The pickup is beside his stand."
         - "A [[disguise/server]] outfit lies in her ground-floor bathroom, but two of her staff see through it. Stay a [[disguise/gardener]]."
     legs:
       - { id: l1-helen, at: object/incinerator, do: "Level 1: wait for Helen West in her basement",
-          text: "Rules of level 1: [[target/helen-west]] by incineration, and no other civilian knocked out or killed. After her talk with her [[disguise/server]] in the kitchen she goes down to the basement and stands next to the [[object/incinerator]]; on this level she opens a basement door herself. Follow her down unseen, subdue her from behind, dump her in and switch on. Inside her house you are a trespasser in this outfit.",
+          text: "Level 1: [[target/helen-west]] by incineration; no other civilian knocked out or killed. After her talk with her [[disguise/server]] in the kitchen she goes down to the basement and stands next to the [[object/incinerator]]; on this level she opens a basement door herself. Follow her down unseen, subdue her from behind, dump her in and switch on.",
           note: "The written route does not wait: ring the front doorbell, jump the railing, go round through the back yard and in by the open window, and knock her out when she is back by the table. Then she has to be dragged down; she carries her house key, which opens the basement. That way is the main line from level 2 on, so it is worth trying here.",
           sources: [wiki-oleary-conflagration, ludo-wc-574, hitmaps-wc, whittleton-creek-escalations-peacock-oleary] }
       - { id: l1-exit, at: exit/bus-stop, do: "Level 1: leave by the bus stop", text: "Out by the basement door and over the fence.", sources: [ludo-wc-575] }
       - { id: l2-helen, at: object/incinerator, do: "Level 2: Helen West first",
-          text: "Rules of level 2: [[target/helen-west]] and [[target/jae-serio]] by incineration, and no other civilian knocked out or killed. Take her the written route's way, at once: ring her front doorbell, jump the railing, run round into the back yard and climb in by the open window. When she is back by the table, subdue her from behind, drag her down to the basement and burn her. The basement doors are locked from this level on: take the key she carries, or pick the door.",
+          text: "Level 2: [[target/helen-west]] and [[target/jae-serio]] by incineration. Take her at once: ring her front doorbell, jump the railing, run round into the back yard and climb in by the open window. When she is back by the table, subdue her from behind, drag her down to the basement and burn her. The basement doors are locked from this level on: take the key she carries, or pick the door.",
           note: "The wiki only says that the doors are locked from here on and that her key or a lockpick is needed. If she walks down to the basement by herself as on level 1, take her there instead.",
           sources: [ludo-wc-574, ludo-wc-575, wiki-oleary-conflagration, hitmaps-wc] }
       - { id: l2-jae, at: object/incinerator, do: "Level 2: Jae Serio from the garden to the basement",
@@ -270,7 +292,7 @@ runs:
           sources: [ludo-wc-575, wiki-oleary-conflagration] }
       - { id: l2-exit, at: exit/bus-stop, do: "Level 2: leave by the bus stop", text: "Basement door, fence, street.", sources: [ludo-wc-575] }
       - { id: l3-garden, at: object/incinerator, do: "Level 3: clear the garden",
-          text: "Rules of level 3: [[target/helen-west]], [[target/jae-serio]] and [[target/herbert-west]] by incineration, and no other civilian knocked out or killed. Begin exactly as on level 2: [[target/helen-west]] first, by the doorbell, and into the [[object/incinerator]]. Then [[target/jae-serio]] as on level 2: subdue him, take the weapon he drops and drag him into the house. [[npc/second-gardener]] is in the bathroom by now: snap his neck there and leave him; he is a guard, not a civilian, so his death fails nothing. Then burn [[target/jae-serio]].",
+          text: "Level 3: [[target/helen-west]], [[target/jae-serio]] and [[target/herbert-west]] by incineration. Begin as on level 2: [[target/helen-west]] by the doorbell into the [[object/incinerator]], then subdue [[target/jae-serio]], take his weapon and drag him in. Snap the neck of [[npc/second-gardener]] in the bathroom (a guard, not a civilian) and burn [[target/jae-serio]].",
           note: "The written route's level 3 text starts with 'knock out Jae as before' and does not repeat her step. That she comes first is clear from its level 2, which begins 'after dealing with Helen', and from the wiki, which starts its level 3 with both other targets dead.",
           sources: [ludo-wc-575, wiki-oleary-conflagration, whittleton-creek-escalations-peacock-oleary] }
       - { id: l3-syringe, at: pickup/bench, do: "Level 3: fetch the syringe", text: "Beside the [[area/muffin-stand]].", sources: [ludo-wc-575, hitmaps-wc] }
@@ -280,7 +302,8 @@ runs:
           unverified: "One written route (ludo.guide part 575, which credits a video maker for the idea); the wiki drags him instead. Not confirmed by a second source: where he stops for the coin and that he then walks to the [[area/west-property]]. The real estate broker and the people at the stand are civilians: if one of them sees you, walk away and try again rather than touch them.",
           sources: [ludo-wc-575, wiki-oleary-conflagration] }
       - { id: l3-shed, at: area/west-property, do: "Level 3: catch him at the shed door",
-          text: "He will not go into the house; he heads for a bird bath to be sick. Subdue [[target/herbert-west]] just after he reaches the shed door, before the bird bath: a guard on the upper floor of the [[area/janus-property]] can see the bird bath. Drag him behind the south side of the shed and dump him in through its window. The other [[disguise/server]] is leaving the house about now; wait until he has reached the gate.", sources: [ludo-wc-575] }
-      - { id: l3-burn, at: object/incinerator, do: "Level 3: the third body into the incinerator", earns: [the-oleary-conflagration],
-          text: "Drag him to the basement, dump him in and switch on. The feat is awarded when the level ends at the exit.", sources: [ludo-wc-575, wiki-oleary-conflagration] }
-      - { id: l3-exit, at: exit/bus-stop, do: "Level 3: leave by the bus stop", text: "Basement door, fence, street. That was the last of the five.", sources: [ludo-wc-575] }
+          text: "He heads for a bird bath to be sick, not into the house. Subdue [[target/herbert-west]] just after he reaches the shed door, before the bird bath, drag him behind the south side of the shed and dump him in through its window. Wait until the other [[disguise/server]], who leaves the house now, has reached the gate.",
+          note: "A guard on the upper floor of the [[area/janus-property]] can see the bird bath.", sources: [ludo-wc-575] }
+      - { id: l3-burn, at: object/incinerator, do: "Level 3: the third body into the incinerator",
+          text: "Drag him to the basement, dump him in and switch on.", sources: [ludo-wc-575, wiki-oleary-conflagration] }
+      - { id: l3-exit, at: exit/bus-stop, do: "Level 3: leave by the bus stop", earns: [the-oleary-conflagration], text: "Basement door, fence, street. That was the last of the five. Cross-map: your twenty-sixth HITMAN 2 escalation if you followed the earlier guides: Escalation Track 2 tier 10, the El Matador pistol (game data).", sources: [ludo-wc-575] }
