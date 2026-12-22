@@ -1,461 +1,979 @@
-# Route for "The Last Resort" (Haven Island). Nobody has played it for this guide. Built on 2026-12-19 from the synced profile
-# (46 of the mission's 70 challenges open, 105,000 XP; mastery 10 of 20, 57,650 XP), the game's challenge definitions as kept
-# by the Peacock project, the Hitman wiki mission and challenge pages, HITMAPS node notes, the gameranx suit-only guide, the
-# steamah walkthrough, two Hitman Forum threads and ludo.guide parts 666 to 692 (one author, machine-condensed).
-# Validated 2026-12-19 by a second agent (fact-check against the same sources plus Peacock's area and outfit data).
+# Route for "The Last Resort" (Haven Island), rewritten on 2026-12-22 as a from-zero walkthrough for a new player: the inventory
+# of profiles/new-player.yaml plus everything the earlier from-zero guides unlock (all of HITMAN 1, Hawke's Bay, Miami, Santa
+# Fortuna, Mumbai, Whittleton Creek, Ambrose Island, Isle of Sgail and New York at top mastery), Haven mastery 1, nothing done
+# here. Nobody has played it for this guide. Validated and restructured the same day (four runs instead of six).
+# Sources: the game's challenge, mastery and contract data as kept by the Peacock project (contractdata/HAVEN), HITMAPS node
+# notes (Professional), the Hitman wiki (mission and challenge pages), Gameranx (2019, a complete Silent Assassin, Suit Only
+# route), steamah (radio tower sniper method), two Hitman Forum threads, ludo.guide parts 666 to 693 (one author,
+# machine-condensed; 685 and 686 are one run with saves, 687 and 688 the Master classics route through the Server Farm).
 # Planning notes that must not be lost:
-# - Run 1 is the published suit-only route (gameranx; steamah describes the same trap): all three targets lured to the Server
-#   Farm by pulling the four racks, then electrocuted together at the security station by a shot water cooler next to an
-#   exposed wire plug. It pays Silent Assassin, Suit Only and Electric Trilogy (item unlock) at once. The second classics run
-#   is the radio tower (steamah; wiki Targets Ahoy!), which pays Targets Ahoy! with Sniper Assassin.
-# - The Server Farm is the hub of this map: Run 3 lures the three targets there again and gasses the floor with sedative; from
-#   one save, speakers and the puddle on sleeping people (Make Some Noise, Vacation Insurance), then lethal gas (Canary in a
-#   Server Farm, Don't Eat the Buffet, One Too Many). Game data counts a target for One Too Many while it is emetic-sick or
-#   sedated when it dies; a forum player electrocuted sedated targets with the shot fountain (t/24787, post 6).
-# - Hot Fizzsh needs The Tropical Islander, this map's default suit, at the moment the fish lands in Tyson's jacuzzi (game
-#   data), so it is a branch at the start of Run 3, before any change of outfit.
-# - The profile still lacks the Internal Haven Report and all three treasure-map parts for An Ocean of Knowledge (their ids
-#   in the profile's list; the map parts also appear in the escalation The Bartholomew Hornswoggle, which does not count).
-# - Chameleon: ten outfits missing (profile ids matched to names through the HITMAPS outfit images; the Butler is the one
-#   id without an image): Boat Captain, Butler, Doctor, Life Guard, Masseur, Personal Trainer, Resort Staff, Snorkel
-#   Instructor, Swimwear, Waiter.
-# - Discover Haven Island: 32 of 41 areas in the profile; Peacock's area list gives the nine missing ones only as ids.
-# - The scaffold east of the villa entrance is HITMAPS hammer #0 (a climb spot beside it, the gate's security check a few
-#   steps west); hammer #2 is on the east shore.
-# - The doctor's visit and the final sweep share start, suit and gear, so they are one run (golden rule 7).
-# - Mastery arithmetic (6,000 XP a level, challenge XP only): 57,650 now. After Run 1 71,650 (12), Run 2 82,650 (14), Run 3
-#   102,650 (18), Run 4 120,650 (20), Run 5 133,650, Run 6 162,650.
+# - What the player owns on arrival: the starting package; lockpicks; lethal, emetic and sedative pills, vials and syringes;
+#   silenced pistols; the Kalmer dart pistol; remote and proximity explosives; key hackers (Electronic Key Hacker, Disposable
+#   Scrambler); the ICA Titanium Crowbar; briefcases (Black Leather Briefcase first); suppressed rifles (Sieger 300 Ghost,
+#   Bartoli Woodsman Covert); fiber wire; coins. No wrench or screwdriver. The classics tiers are past 17 (towards only); Back
+#   to Basics and A Tie to Die For were earned in Hawke's Bay. The Tropical Islander is this map's default suit: every run may
+#   start in it, and it counts as a suit for the suit-only ratings (Peacock defaultSuits; unlockable Subtype casual).
+# - The contract (game data THELASTRESORT.json): three kill objectives and nothing else; the exits open once all three are dead.
+#   No loadout limit on this location (LimitedLoadout false).
+# - Ratings (game data, _HAVEN_CHALLENGES.json): Silent Assassin, Suit Only and Sniper Assassin read one flag. A camera that
+#   spots you sets it to "recorded", destroying or erasing ANY recorder clears it, a shot camera sends nothing. Neither rating
+#   asks how a target dies or whether it was asleep: a non-target kill, a witness, a murdered body seen (accident bodies are
+#   excused), a recording at the end, and for the suit ratings any change of outfit fail them.
+# - A sleeping target: One Too Many (game data) counts a target killed while it is in the list of targets put to sleep by
+#   sedative (Pacify with damage "Sedated"); it leaves the list when it wakes. Electric Trilogy counts the kill method
+#   accident_electric, whatever state the target is in. So the sedated electrocution of Run 1's exit branch pays both.
+# - Mastery: 6,000 XP per level, top level 20 at 114,000 XP; only challenges pay it, at the moment they pop. Run 1 58,000
+#   (level 10), Run 2 15,000 (73,000, level 13), Run 3 26,000 (99,000, level 17), Run 4 53,000 (152,000; level 20 at the
+#   dish, 117,000): every challenge of the mission. The escalation adds 4,000. If the three suit ratings of Run 1 and The
+#   Classics fail: 46,000 (level 8), 57,000 (10), 83,000 (14).
+# - Unlocks used: Shark Hut start (3) in Runs 2 and 3; Shark Hut agency pickup (8) in Runs 2 and 4; Villa Beach Storage Area
+#   pickup (17) only as a variant in Run 4.
+# - Exits: Run 1 the seaplane (Arial), Run 2 the dinghy (Inflatable), Run 3 Steven's water scooter (Recreational, and The Key
+#   Maker on the way), Run 4 the villa speedboat (Maritime).
+# - Golden rule 1: Run 1 is the Gameranx suit-only route (floor put to sleep, racks pulled, wire exposed) joined with the forum
+#   route that sedates the three targets at the station before the water cooler is shot (t/24787 post 6). Run 2 is the radio
+#   tower (steamah; ludo.guide part 683). ludo.guide parts 687 and 688 do all classics in one Master run; offered only as that.
+# - Golden rule 7: the Server Farm gas run of the first draft had the same start, outfit and nearly the same gear as Run 1, so
+#   it is Run 1's branches now; the gym/spa/kitchen run and the old sweep are one final sweep on ludo.guide's route (685, 686).
 intro: >-
-  You are at mastery 10 and need 56,350 XP for mastery 20 and the Steam achievement Null and Void. Six runs hold all 46 open
-  challenges, 105,000 XP. Run 1 is the published suit-only route: all three targets electrocuted together in the
-  [[area/server-farm]], which also unlocks [[unlock/ica-proximity-micro-taser]]. Run 2 shoots all three from the
-  [[area/radio-tower]] for [[challenge/sniper-assassin]], [[challenge/targets-ahoy]] and [[challenge/the-classics]]. Run 3 brings
-  the other two item unlocks, [[disguise/the-tropical-islander]] and [[unlock/cocktail-shaker]], and empties the
-  [[area/server-farm]] hub. Run 4 follows the USB stick from [[target/ljudmila-vetrova|Ljudmila]] to [[target/tyson-williams|Tyson]].
-  If every pop comes, your level after each run is 12, 14, 18 and 20: mastery 20, and Null and Void, arrive at the end of Run 4,
-  with 6,650 XP to spare. Run 5 is the day at the gym, the Spa and the [[area/kitchen]]; Run 6 is the final sweep, which starts
-  with the visit of [[npc/dr-singh]]. Run 2 uses the [[pickup/security-hut]] pickup, which needs mastery 12 (after Run 1); Run 5
-  starts at the [[start/resort-gym]] (mastery 11) and uses the [[pickup/villa-beach-storage-area]] pickup (mastery 17).
-  Cross-map classics: Run 1 adds one to the suit-only silent tier and Run 2 one to the sniper tier (profile: 6 and 5 of 12).
-  [[challenge/back-to-basics]] will not pop here: Run 1 kills by electrocution, and Run 2 changes into a guard's outfit to reach
-  the tower. [[challenge/a-tie-to-die-for]] is not planned: no written route for three fiber-wire kills in the suit here. Left
-  out: the Elusive Target The Herbalist and the Herbalist Assignment (the game data marks both as VR-only; the assignment also
-  needs a paid pack, the target was time-limited), and two escalations that exist only on the Peacock server. The Bartholomew
-  Hornswoggle, the one official escalation, is already done.
+  Three targets: [[target/tyson-williams]], who never leaves the top floor of his [[area/villa]];
+  [[target/ljudmila-vetrova]], who walks between the huts, the restaurant and the [[area/spa]]; and
+  [[target/steven-bradley]], who trains between the [[area/gym]] and his [[area/private-island]]. Four runs, 152,000 XP, every
+  challenge of the mission; mastery tops out at level 20 (114,000 XP). Run 1 is [[challenge/silent-assassin-suit-only]] in the
+  [[area/server-farm]]: the floor and then the three targets put to sleep with sedative, and the sleeping targets electrocuted
+  together, which unlocks [[unlock/ica-proximity-micro-taser]] and [[unlock/cocktail-shaker]]; its branches pay
+  [[disguise/the-tropical-islander]] and the gas, speaker and puddle challenges (level 10). Run 2 shoots all three from the
+  [[area/radio-tower]] for [[challenge/sniper-assassin]] and [[challenge/the-classics]] (level 13). Run 3 follows the USB stick
+  from [[target/ljudmila-vetrova|Ljudmila]] to [[target/tyson-williams|Tyson]] (level 17). Run 4 is the final sweep: the
+  visit of [[npc/dr-singh]], the [[area/gym]], the [[area/spa]], the [[area/kitchen]], [[target/steven-bradley|Steven]]'s water scooter and
+  everything still open; level 20 and the Steam achievement Null and Void arrive in it. Play order on this location: Runs 1 to 4,
+  then The Bartholomew Hornswoggle (escalations unit). Left out: nothing of this mission.
 rules:
-  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The classic and exit challenges need the mission end."
-  - "Counters that must fill in one playthrough: [[challenge/well-informed]], [[challenge/tiki-time]], [[challenge/kleptomaniac]], [[challenge/do-you-even-lift]], [[challenge/vacation-insurance]], [[challenge/make-some-noise]], [[challenge/wilson-the-killer]] and the three-target kills. Never load in the middle of one."
+  - "Play on Professional: the pins and notes of this guide are the HITMAPS Professional ones."
+  - "The exits open only once all three targets are dead (game data). Every run here kills all three before it leaves."
+  - "Kill, feat and discovery challenges pop on the spot and stay earned after a load or a quit. The ratings and the exit challenges need the mission end."
+  - "Counters that must fill in one playthrough: [[challenge/well-informed]], [[challenge/tiki-time]], [[challenge/kleptomaniac]], [[challenge/do-you-even-lift]], [[challenge/vacation-insurance]], [[challenge/make-some-noise]], [[challenge/wilson-the-killer]], [[challenge/total-server-collapse]] and the three-target kills. Never load in the middle of one."
   - "You own no wrench and no screwdriver: the steps take them from the map."
-  - "After every run look at your mastery level. Run 2 needs 12 for the [[pickup/security-hut]]; if it is lower, use the [[pickup/shark-hut]] pickup (mastery 8) and carry the case."
-  - "A start outfit does not count for [[challenge/chameleon]]: the [[start/resort-gym]] start of Run 5 does not tick the [[disguise/personal-trainer]] box, so Run 6 takes that outfit from its owner."
-
+  - "A start outfit does not count for [[challenge/chameleon]] or a 'Become ...' challenge until it is put on again. No run here uses a disguise start."
+blocks: true
 runs:
   - id: run-1
-    title: "Run 1: Silent Assassin, Suit Only"
+    title: "Run 1: Silent Assassin, Suit Only in the Server Farm"
     scope: m20
-    status: { kills: "Only the three targets, all at once in the puddle. Knock everyone else out: a dead guard, tech or target's guard fails the run.", seen: "no", bodies: "Hide every sleeper and every knocked-out worker well: gameranx says a body that is easy to spot ruins the plan.", cameras: "Destroy the recorder at the security station of the [[area/server-farm]] once the wire is exposed.", clothes: "[[disguise/the-tropical-islander]] from start to end: any change fails three of the four challenges here.", weapon: "the shot water cooler and the exposed wire; the pistol only on objects", exit: "[[exit/plane-exit]]", alive: "everyone but the three targets" }
-    goal: "From the [[start/resort-pier]] in your suit, over the [[area/villa]] wall and into the [[area/server-farm]]: the floor put to sleep with sedative, the four racks pulled, the wire exposed, and all three targets electrocuted together at the security station ([[challenge/electric-trilogy]]). Out by the [[exit/plane-exit]] ([[challenge/arial-exfiltration]])."
+    ruleset: "Silent Assassin, Suit Only"
+    requires: [{ gear: sedative-poison, with: [consumable] }, { gear: silenced-pistol }]
+    status:
+      kills: { is: forbidden, say: "Main line: kill nobody but the three targets, at the very end. The branches kill guards and the targets; they are all loaded away." }
+      seen: { is: forbidden }
+      bodies: "Hide every sleeper and every worker you knock out where nobody walks: the three targets only come down calmly if nothing is in view."
+      cameras: { is: forbidden, say: "Shoot the terrace camera and the three cameras of the [[area/server-farm]] where the steps say, and destroy the recorder at the security station as the very last act before you leave" }
+      clothes: { is: forbidden }
+      weapon: "sedative gas for everyone; the shot water cooler and the bare wire for the three sleeping targets"
+      exit: "[[exit/plane-exit]]"
+      alive:
+        - { who: "Everyone but the three targets: knock out or put to sleep, never kill (on the main line)" }
+        - { who: "[[target/tyson-williams|Tyson]], [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]]: die in the frog branch, which is loaded away; on the main line they live until they lie asleep at the security station", until: canary }
+    saves:
+      - { id: r1-fish, name: FISH, captures: "At the scaffold east of the [[area/villa]] entrance, in your suit, the fish in hand, the frog and both sedative doses with you, nobody alerted." }
+      - { id: r1-server, name: SERVER, captures: "In the [[area/control-room]] at the ventilation; the floor asleep and hidden, four racks out, the wire exposed, the report, crowbar and frog with you; the three targets and their bodyguards awake at the security station; one sedative dose left." }
+      - { id: r1-asleep, name: ASLEEP, captures: "The three targets, their bodyguards and everyone else on the floor asleep, the ventilation off; you in your suit in the [[area/control-room]], the crowbar with you, the recorder untouched." }
+    goal: "From the [[start/resort-pier]] in your suit: a fish and a poison frog on the way, and from a first save the fish into [[target/tyson-williams|Tyson]]'s jacuzzi. Then the Gameranx way into the [[area/server-farm]]: the floor asleep from your first sedative dose, the racks pulled, the wire exposed. The targets come down; a frog branch, then your second dose puts them to sleep. From that save three branches, and last the shot water cooler that electrocutes the three sleepers. Out by the [[exit/plane-exit]]."
     rules:
-      - "Game data: [[challenge/silent-assassin-suit-only]] fails on any non-target kill, a crowd death, a witness who is not a dead target, a recording left at the end, a murdered body seen, or any change of outfit. A body found at the moment of an accident does not fail it."
-      - "Two sources describe this trap: gameranx step by step, steamah in short. Neither says on which difficulty."
-      - "Camera check: the [[area/server-farm]] recorder stands at the security station, right where the trap is set, so it is destroyed there. Outside, the route passes the cameras on the west and south walls of the [[area/villa]] (ludo.guide part 687); keep to the foliage. If a camera outside sees you, that recording is not in the [[area/server-farm]]: HITMAPS has the other recorders in the [[area/security-room]] of the [[area/villa]] and at the [[area/security-outpost]]."
+      - "Play it first. Main line: never change clothes, kill only the three targets, nobody may see you, no murdered body may be found, no recording may be left at the end (game data). Bodies of an accident do not fail it."
+      - "Gameranx describes the main line up to the targets' arrival step by step and kills them awake. A forum player sedated the three while they worked at the station and then shot the water fountain, rated [[challenge/silent-assassin]] (Hitman Forum t/24787, post 6). This run joins the two."
+      - "Camera check (game data: one flag; any camera that spots you sets it, destroying any recorder clears it, a shot camera sends nothing): whatever a camera sees on the way in is wiped by the [[area/server-farm]] recorder at the security station, which is destroyed only in the exit branch, after the three floor cameras are shot. The terrace camera by [[area/ljudmilas-bathroom]] is shot on the way in, because you walk past it again on the way to the plane."
+      - "Branches pay what the rated line cannot: the outfits, the frog, the speakers and the puddle. They kill and change clothes freely; load the save the next step names as soon as they have popped."
     loadout:
       start: start/resort-pier
-      suit: "Start disguise: [[disguise/the-tropical-islander]] (this map's default suit)"
-      pistol: item/ica19-silverballer
-      gear: [item/sedative-pills, item/disposable-scrambler]
+      suit: "Mission default suit, this map's own (counts as your suit)"
+      pistol: gear/silenced-pistol
+      gear: [gear/sedative-poison, gear/sedative-poison]
       smuggle: null
       notes:
-        - "Gameranx brings sedative pills and a silenced pistol and takes the screwdriver from the [[area/server-farm]]. The [[item/disposable-scrambler]] opens the keycard door of the escape hatch if no worker comes out to give you his keycard; the Master route uses it on exactly that door (ludo.guide part 687)."
-        - "Gameranx names no start. From the [[start/resort-pier]] the walk is long but stays in public areas until the wall."
+        - "Two sedative doses: one for the floor staff before the targets come (Gameranx), one for the targets and their guards at the station (forum t/24787, post 6). Take pills in one slot and a vial in the other."
+        - "No key hacker: Gameranx takes the keycard from the worker who comes out of the escape hatch. The lethal poison for the frog branch is the [[item/lethal-poisonous-frog]] on the way (ludo.guide part 687); crowbar and screwdriver lie in the [[area/server-farm]]."
     legs:
-      - { id: start, at: start/resort-pier, do: "Start at the Resort Pier in your suit", text: "Walk north through the resort towards the main entrance of the [[area/villa]]. The suit is allowed on every path up to the gate." }
-      - { id: wall, at: "item/hammer#0", do: "Over the wall right of the villa entrance", quicksave: true,
-          text: "Before the gate, leave the path to the right onto the shore and sneak through the bushes to the small scaffold east of the entrance (a hammer lies there). Climb it and drop over the wall into the garden. Inside, turn on the outside water tap to pull the [[disguise/waiter|waiter]] away, then move.",
-          note: "HITMAPS has a climb spot and the hammer a few steps east of the security check at the gate: that is the scaffold.",
-          unverified: "Gameranx says only 'scale the wall to the right of the front entrance' and 'turn on the outside water spigot to distract the [[disguise/waiter|waiter]]'; ludo.guide part 687 names the scaffold east of the entrance and climbs it in the suit. Which tap gameranx means is not said, so no tap is marked.",
-          sources: [haven-gameranx-saso, haven-ludo-687, haven-hitmaps] }
-      - { id: hatch, at: "object/escape-hatch#1", do: "Into the bunker: worker's keycard or the scrambler",
-          text: "Sneak east through the foliage to the controls of the escape hatch into the [[area/server-farm]]. Gameranx: if you are quick, a [[disguise/tech-crew]] worker comes out as you arrive. Hide left of the door, knock him out, take his keycard and hide him in the bushes. If nobody comes, open the door with the [[item/disposable-scrambler]].",
-          note: "HITMAPS: the male [[disguise/tech-crew]] who now and then leaves the underground facility carries the [[item/underground-haven-facility-keycard]]. Do not take his outfit: this run allows nothing but your suit.",
-          unverified: "Gameranx calls it 'the underground bunker entrance' and gives no position; ludo.guide part 687 opens 'the controls that open the Escape Hatch' with the scrambler. HITMAPS pins the hatch itself on level -2; the marker is that pin, the controls are above it in the garden.",
-          sources: [haven-gameranx-saso, haven-ludo-687, haven-hitmaps] }
-      - { id: control, at: area/control-room, do: "Knock out the three techs of the Control Room", marks: ["object/fusebox#2"],
-          text: "Down to the [[area/control-room]] above the server floor. Gameranx: leave by the right-hand door and switch off the power at the fuse box outside; the three workers come out one at a time. Knock each out and hide him in the corridor.",
-          note: "HITMAPS has the fuse box on level -2, 'suspicious in all disguises': nobody may see you at it.",
-          sources: [haven-gameranx-saso, haven-hitmaps] }
-      - { id: sedate, quicksave: "With the room empty.", at: "object/ventilation#0", do: "Sedative pills into the ventilation",
-          text: "Put the [[item/sedative-pills]] into the ventilation in the [[area/control-room]]. Everyone on the server floor falls asleep. Then switch the ventilation off and on again to clear the air, as gameranx does.",
-          note: "HITMAPS: the gas reaches the server floor, the [[area/security-break-room]] and the walkways around it; the [[area/control-room]] is not on that list.",
-          unverified: "Gameranx does not say whether you stay safe in the [[area/control-room]]. If you start to choke, leave through the door you came in and wait; load the quick save if you pass out.",
-          sources: [haven-gameranx-saso, haven-hitmaps] }
-      - { id: hide, at: area/server-farm, do: "Hide every sleeper; take a screwdriver",
-          marks: ["item/screwdriver#1"],
-          text: "Go down and hide every sleeping body: lockers, the washrooms, the locker room, the freezer of the [[area/security-break-room]]. Leave none in view. On the way pick up the screwdriver on the floor.",
-          note: "Game data: an unconscious body that is found does not fail [[challenge/silent-assassin-suit-only]] (only a murdered body seen, a witness or a recording does). The bodies are hidden because gameranx says the targets only come calmly if nothing is in view.",
-          sources: [haven-gameranx-saso, haven-hitmaps, haven-peacock] }
-      - { id: racks, at: area/server-farm, do: "Pull out the four racks", marks: ["object/server-rack#0", "object/server-rack#1", "object/server-rack#2", "object/server-rack#3"],
-          text: "Pull out the four exposed server racks. The alarm calls the three targets and their bodyguards down to the floor to reset the system.",
-          sources: [haven-gameranx-saso, haven-steamah, haven-wiki-canary] }
-      - { id: wire, at: "object/wire-plug#1", do: "Expose the wire, destroy the recorder, take the report", earns: [tropical-espionage], marks: ["object/destroy-evidence#1", "object/water-cooler#2", intel/internal-haven-report],
-          text: "At the security station use the screwdriver on the wire plug to expose the wire. The water cooler stands right beside it. Destroy the recorder at the same station, and pick up the [[intel/internal-haven-report]] that lies there.",
-          note: "Steamah: the report lies on the manual reboot panel, where the three targets gather; HITMAPS pins it beside the recorder. It is also one of the four pieces [[challenge/an-ocean-of-knowledge]] still needs (game data).",
-          sources: [haven-gameranx-saso, haven-steamah, haven-hitmaps, haven-peacock] }
-      - { id: shock, at: "object/water-cooler#2", do: "Shoot the water cooler when all three stand at the station", earns: [electric-trilogy], quicksave: "Then climb to a high walkway with a view of the security station.",
-          text: "Wait. If the bodies are well hidden, [[target/tyson-williams|Tyson]], [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]] gather at the security station. When all three stand there, shoot the water cooler with the pistol. The puddle reaches the bare wire and kills all three.",
-          note: "Steamah waits for [[target/steven-bradley|Steven]] and [[target/tyson-williams|Tyson]] only, because it drowns [[target/ljudmila-vetrova|Ljudmila]] earlier; gameranx waits for all three. Game data: [[challenge/electric-trilogy]] counts each target killed by electricity in this playthrough, so three at once is fine, and bodies of an accident that are found at the moment it happens do not fail the rating. A forum player did the same shot (sedative gas, then the shot water fountain) with a [[challenge/silent-assassin]] rating (t/24787, post 6).",
-          unverified: "Gameranx writes that the targets come 'with their bodyguards' and does not say where the guards stand. A guard killed by the puddle is a non-target kill by you and fails the run (game data). Before the shot, check with Instinct that only the three targets stand by the cooler; if a guard dies, load the quick save and wait for a better moment.",
-          sources: [haven-gameranx-saso, haven-steamah, haven-forum-otm, haven-peacock] }
-      - { id: exit, at: exit/plane-exit, do: "Back up the hatch, out by the plane", earns: [silent-assassin-suit-only, suit-only, arial-exfiltration], marks: ["object/escape-hatch#1"],
-          text: "Leave the way you came in, up the [[object/escape-hatch]] (steamah: leave the same way you came in; the plane is close by). Walk to the seaplane of the [[exit/plane-exit]] unseen and leave.",
-          note: "This counts for [[challenge/saso-x12]]. [[challenge/silent-assassin]] is already yours, so [[challenge/the-classics]] waits for Run 2. Gameranx leaves by 'the opposite secret ladder exit' and a side door instead; the way you came is the one you already know to be clear.",
-          unverified: "Neither guide describes the walk from the hatch to the plane. Keep to the foliage; if a guard blocks it, wait for his round.",
-          sources: [haven-gameranx-saso, haven-steamah, haven-hitmaps] }
+      - id: start
+        at: start/resort-pier
+        do: Start at the Resort Pier in your suit
+        towards: [discover-haven-island]
+        text: "Walk west along the shore to the [[area/beach]]."
+        sources: [haven-ludo-680]
+      - id: fish
+        at: "item/fish#0"
+        do: The fish from the fisherman's bucket
+        earns: [plenty-of-fish-in-the-sea]
+        towards: [discover-haven-island]
+        text: "Wade out to the fisherman with the chair on the west shore and take the fish from his bucket. Keep it in hand."
+        note: "HITMAPS: picking up this fish completes [[challenge/plenty-of-fish-in-the-sea]]."
+        sources: [haven-ludo-680, haven-hitmaps]
+      - id: frog
+        at: "item/lethal-poisonous-frog#0"
+        do: The poison frog by the outpost's east gate
+        towards: [discover-haven-island]
+        warn: [unseen]
+        text: "East to the [[area/security-outpost]] and round to the shore by its east gate. Pick up the [[item/lethal-poisonous-frog]] there when no guard looks."
+        note: "ludo.guide part 687 picks it up at this spot in its suit run; it goes into the ventilation in the frog branch. The two cameras at this gate may see you: harmless, the recorder you destroy at the end clears it (game data)."
+        unverified: "ludo.guide shoots the gate's cameras first and does not say whether a guard sees the shore. If a guard turns towards you, step back into the foliage and wait for his round."
+        sources: [haven-ludo-687, haven-hitmaps, haven-peacock]
+      - id: fish-save
+        at: "item/hammer#0"
+        do: Save at the scaffold
+        save: r1-fish
+        text: "North along the shore to the small scaffold east of the [[area/villa]] entrance (a hammer lies there): still in your suit, the fish in hand."
+        note: "HITMAPS has a climb spot and the hammer a few steps east of the security check at the gate: the scaffold of ludo.guide part 687."
+        sources: [haven-ludo-687, haven-hitmaps]
+      - id: fizz
+        do: "Branch: the fish into Tyson's jacuzzi"
+        earns: [hot-fizzsh]
+        towards: [discover-haven-island]
+        warn: [trespassing]
+        text: "Over the wall by the scaffold and up to the top floor of the [[area/villa]], into the [[area/master-bathroom]], still in [[disguise/the-tropical-islander]]. Throw the fish into the jacuzzi. Whatever follows does not matter: load [[save/r1-fish]] as soon as it pops."
+        note: "Wiki: throwing the fish in is enough. Game data: the suit must be on when the fish lands; any change of outfit in between resets the challenge. [[target/tyson-williams|Tyson]] is alive here, so everything there keeps its normal routine."
+        unverified: "No source describes the way up in the suit: you are a trespasser the whole way. The bathroom has a [[disguise/villa-guard]] walking between the door and the terrace and a [[disguise/tech-crew]] at the broken tub (ludo.guide part 684). Run in, throw, accept the chase; if you are stopped before the bathroom, load [[save/r1-fish]] and try again."
+        sources: [haven-wiki-hot-fizzsh, haven-peacock, haven-ludo-684]
+      - id: wall
+        load: r1-fish
+        at: "item/hammer#0"
+        do: Over the wall right of the villa entrance
+        quicksave: true
+        towards: [discover-haven-island]
+        warn: [trespassing, unseen]
+        text: "Drop the fish. Climb the scaffold and drop over the wall into the garden. Turn on the outside water tap to pull the [[disguise/waiter]] away, then move on."
+        unverified: "Gameranx says only 'scale the wall to the right of the front entrance' and to turn on 'the outside water spigot' to distract the [[disguise/waiter]]; which tap is not said, so none is marked. If the [[disguise/waiter]] sees you, load the quick save."
+        sources: [haven-gameranx-saso, haven-ludo-687, haven-hitmaps]
+      - id: hatch
+        at: "object/escape-hatch#1"
+        do: Terrace camera, the worker's keycard
+        marks: ["object/camera#12"]
+        warn: [trespassing, unseen]
+        text: "Sneak east through the foliage to the controls of the escape hatch. From behind a pair of trees, shoot the camera on the top floor terrace by [[area/ljudmilas-bathroom]]. When a [[disguise/tech-crew]] worker comes out, hide left of the door, knock him out, take his [[item/underground-haven-facility-keycard]] and hide him in the bushes. Go down."
+        note: "Do not take the worker's outfit. Gameranx: hurry from the start and you arrive as the worker leaves. HITMAPS: the male [[disguise/tech-crew]] who now and then leaves the facility carries the keycard. The camera shot is ludo.guide part 687; you walk past this camera again on the way to the plane, after the recorder is gone."
+        unverified: "Gameranx gives no position for 'the underground bunker entrance'; the marker is the HITMAPS hatch pin, the controls are above it in the garden. If no worker comes, wait in the foliage for his next trip; keep two trees between you and the two guards at the south-east corner when you shoot."
+        sources: [haven-gameranx-saso, haven-ludo-687, haven-hitmaps]
+      - id: control
+        do: Knock out the three techs of the Control Room
+        marks: ["object/fusebox#2"]
+        towards: [discover-haven-island]
+        warn: [trespassing, unseen]
+        text: "Down to the [[area/control-room]] above the server floor. Leave by its right-hand door and switch off the power at the fuse box outside: the three workers come out one at a time. Knock each one out and leave him lying in the corridor, out of sight."
+        note: "HITMAPS: the fuse box is suspicious in every outfit, so nobody may see you at it. Gameranx hides them in the corridor; one of them gives his outfit on a branch, so do not put them in a container."
+        sources: [haven-gameranx-saso, haven-hitmaps]
+      - id: sedate
+        at: "object/ventilation#0"
+        do: First sedative dose into the ventilation
+        quicksave: "With the Control Room empty."
+        warn: [unseen]
+        text: "Put one of your [[gear/sedative-poison]] doses into the ventilation in the [[area/control-room]]. Everyone on the server floor falls asleep. Switch the ventilation off and on again to clear the air, as Gameranx does."
+        note: "HITMAPS: the gas reaches the server floor, the [[area/security-break-room]] and the walkways around it; the [[area/control-room]] is not on that list."
+        unverified: "Gameranx does not say whether you are safe in the [[area/control-room]]. If you start to choke, leave by the door you came in and wait; if you pass out, load the quick save."
+        sources: [haven-gameranx-saso, haven-hitmaps]
+      - id: hide
+        do: Hide every sleeper; take a screwdriver
+        marks: ["item/screwdriver#1"]
+        towards: [discover-haven-island]
+        warn: [unseen]
+        text: "Go down and hide every sleeping body out of sight: the washrooms, lockers, the locker room, the freezer of the [[area/security-break-room]]. Put at least two of them in a washroom, not in a container. On the way pick up the screwdriver on the floor."
+        note: "Game data: an unconscious body that is found does not fail the rating; Gameranx hides them because the targets only come calmly if nothing is in view. Bodies in a container cannot be dragged out again: the puddle branch needs two sleepers from the washroom."
+        sources: [haven-gameranx-saso, haven-hitmaps, haven-peacock]
+      - id: crowbar
+        at: "item/crowbar#1"
+        do: The crowbar from the storeroom
+        warn: [unseen]
+        text: "Up on the top floor of the [[area/server-farm]], take the crowbar from the storeroom west of the [[area/control-room]]."
+        note: "ludo.guide part 688 takes this crowbar; the speaker branch breaks the mountings with it."
+        sources: [haven-ludo-688, haven-hitmaps]
+      - id: racks
+        do: Pull out the four racks
+        earns: [total-server-collapse]
+        marks: ["object/server-rack#0", "object/server-rack#1", "object/server-rack#2", "object/server-rack#3"]
+        warn: [unseen]
+        text: "Pull out the four exposed server racks. With all four down the alarm calls the three targets and their bodyguards down to the floor to reset the system."
+        note: "Game data: [[challenge/total-server-collapse]] counts the racks taken out in one playthrough and takes one off for every rack a worker resets; with the floor asleep nobody resets one. ludo.guide part 688 gets it by unplugging all four."
+        sources: [haven-gameranx-saso, haven-steamah, haven-wiki-canary, haven-ludo-688, haven-peacock]
+      - id: wire
+        at: "object/wire-plug#1"
+        do: Expose the wire, take the report
+        earns: [tropical-espionage]
+        towards: [an-ocean-of-knowledge]
+        marks: ["object/water-cooler#2", intel/internal-haven-report]
+        warn: [unseen]
+        text: "At the security station use the screwdriver on the wire plug to expose the wire; the water cooler stands right beside it. Pick up the [[intel/internal-haven-report]] that lies there. Leave the recorder alone."
+        note: "Gameranx also wipes the footage here; this run destroys the recorder last, so that no camera can record you after it. Steamah: the report lies on the manual reboot panel where the three targets gather. It is one of the eight items of [[challenge/an-ocean-of-knowledge]] (game data)."
+        sources: [haven-gameranx-saso, haven-steamah, haven-hitmaps, haven-peacock]
+      - id: server-save
+        at: "object/ventilation#0"
+        do: Save when the targets work at the station
+        save: r1-server
+        text: "Wait on the east side of the [[area/control-room]] at the ventilation; the targets can take three minutes or more. Save when [[target/tyson-williams|Tyson]], [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]] work at the security station with their bodyguards."
+        note: "Forum t/24787: they arrive after three minutes or so. ludo.guide part 688 waits at this same spot."
+        sources: [haven-gameranx-saso, haven-forum-otm, haven-ludo-688]
+      - id: canary
+        at: "object/ventilation#0"
+        do: "Branch: the frog into the ventilation"
+        earns: [canary-in-a-server-farm, dont-eat-the-buffet, tasteless-traceless, the-tyrant, the-badboy, the-confidence-artist]
+        towards: [versatile-assassin]
+        text: "Put the [[item/lethal-poisonous-frog]] into the ventilation and switch it on. Everyone on the floor dies, the three targets among them. Load [[save/r1-server]] when the challenges have popped."
+        note: "Game data: [[challenge/canary-in-a-server-farm]] needs all three killed by the ventilation; [[challenge/dont-eat-the-buffet]] and [[challenge/tasteless-traceless]] count poison kills. The targets are awake here on purpose: a target killed while asleep from sedative would pay [[challenge/one-too-many]] now, and the exit branch is meant to pay it. Forum t/24787: lethal gas alone does not count for it."
+        unverified: "ludo.guide parts 688 and 689 do this on sleeping targets; that awake targets all die in the gas before they leave the floor is not shown. If one survives, load [[save/r1-server]], do the next step and use the frog right after it: then [[challenge/one-too-many]] pops here and not in the exit branch."
+        sources: [haven-ludo-688, haven-ludo-689, haven-forum-otm, haven-hitmaps, haven-peacock]
+      - id: sleep
+        load: r1-server
+        at: "object/ventilation#0"
+        do: Second sedative dose on the targets
+        quicksave: true
+        warn: [unseen]
+        text: "Put your second [[gear/sedative-poison]] dose into the ventilation and switch it on. When the three targets, their bodyguards and everyone else on the floor lie still, switch it off."
+        note: "Forum t/24787, post 6: 'Once the three targets are fixing the server, poison the vent with a sedative'. ludo.guide part 688 does the same and switches it off before saving."
+        sources: [haven-forum-otm, haven-ludo-688, haven-hitmaps]
+      - id: asleep-save
+        do: Save with everyone asleep
+        save: r1-asleep
+        text: "As soon as everyone lies still and the ventilation is off."
+        unverified: "How long sedated people sleep is not known. Game data: a target that wakes no longer counts for [[challenge/one-too-many]]. Play the branches without dawdling; if a sleeper stands up, load [[save/r1-asleep]]."
+        sources: [haven-peacock]
+      - id: suits
+        do: "Branch: Tech Crew outfit and Gas Suit"
+        earns: [connector-conspiracy, very-very-safe]
+        towards: [chameleon]
+        marks: [disguise/gas-suit]
+        text: "Put on the outfit of one of the workers lying in the corridor. Then down to the locker room on the server floor: put on the [[disguise/gas-suit]]. Load [[save/r1-asleep]] when both have popped."
+        note: "Game data: [[challenge/connector-conspiracy]] and [[challenge/very-very-safe]] pop as each outfit goes on. With the floor asleep nobody guards it (forum t/24787, post 6: the guard of the [[disguise/gas-suit]] leaves when the racks are down)."
+        unverified: "[[challenge/chameleon]] is counted in the profile (game data), so both outfits should stay counted after the load; no source confirms it for a loaded-away branch. If at the end of Run 4 [[challenge/chameleon]] has not popped, put on the [[disguise/gas-suit]] in the locker room of Run 3's USB step and a [[disguise/tech-crew]] outfit (the worker in Run 3's bath step)."
+        sources: [haven-forum-otm, haven-hitmaps, haven-peacock]
+      - id: speakers
+        load: r1-asleep
+        do: "Branch: three bodyguards under the speakers"
+        earns: [make-some-noise]
+        quicksave: true
+        marks: ["object/loudspeaker#0", "object/loudspeaker#1", "object/loudspeaker#2"]
+        text: "Drag one of the sleeping guards under each of the three loudspeakers that hang from the catwalk. Go up to the catwalk and break each mounting with the crowbar. Load [[save/r1-asleep]] when it has popped."
+        note: "ludo.guide part 688 does exactly this after the same sedative save. Game data: any person counts, three in one playthrough."
+        sources: [haven-ludo-688, haven-ludo-689, haven-peacock]
+      - id: puddle
+        load: r1-asleep
+        at: "object/water-cooler#2"
+        do: "Branch: five sleepers in the puddle, not the targets"
+        earns: [vacation-insurance]
+        quicksave: true
+        text: "Drag the three sleeping targets well away from the security station. Lay the three bodyguards and two sleepers from the washroom tight around the water cooler and the bare wire. Step back and shoot the cooler. Load [[save/r1-asleep]] when it has popped."
+        note: "Game data: [[challenge/vacation-insurance]] counts any five electrocutions in one playthrough. The targets stay out of the water so that [[challenge/electric-trilogy]] and [[challenge/one-too-many]] stay for the exit branch."
+        unverified: "No source drags sleepers into this puddle, and how far the water runs is not known. If the counter stops below five, load the quick save and lay the bodies closer to the cooler."
+        sources: [haven-forum-otm, haven-gameranx-saso, haven-peacock]
+      - id: shock
+        load: r1-asleep
+        at: "object/water-cooler#2"
+        do: Exit branch, last; the sleeping targets electrocuted
+        earns: [electric-trilogy, one-too-many, someone-could-hurt-themselves]
+        towards: [versatile-assassin]
+        quicksave: true
+        warn: [unseen]
+        text: "Drag the three sleeping bodyguards well away from the security station; leave the three targets lying by the cooler, or drag them next to it. Go up to the catwalk and shoot the water cooler with your [[gear/silenced-pistol]]. The puddle reaches the bare wire and kills all three."
+        note: "Forum t/24787, post 6: sedative in the vent while they fix the server, then the shot fountain: 'Electricity + water do the job', rated [[challenge/silent-assassin]]. Game data: [[challenge/electric-trilogy]] counts each target killed by electricity, [[challenge/one-too-many]] each target killed while asleep from sedative; neither rating asks how a target dies."
+        unverified: "That the game files the electrocution of a sleeping target as an accident ([[challenge/someone-could-hurt-themselves]]) is not confirmed by a source; if it does not pop, it pops at Run 3's double drowning. A guard in the water is a non-target kill and fails the rating: check with Instinct before the shot and load the quick save if one dies."
+        sources: [haven-forum-otm, haven-gameranx-saso, haven-steamah, haven-peacock]
+      - id: wipe
+        at: "object/destroy-evidence#1"
+        do: Shoot the floor cameras, then destroy the recorder
+        marks: ["object/camera#5", "object/camera#6", "object/camera#8"]
+        warn: [unseen]
+        text: "Shoot the three cameras of the [[area/server-farm]]: on the south side of the server floor from the catwalk, above the west door of the [[area/control-room]], and under the catwalk stairs. Then destroy the recorder at the security station."
+        note: "Game data: the last recorder event counts, so no camera may spot you after this. ludo.guide part 688 shoots these three cameras from these places."
+        sources: [haven-ludo-688, haven-hitmaps, haven-peacock]
+      - id: exit
+        at: exit/plane-exit
+        do: Up the hatch, out by the plane
+        earns: [silent-assassin-suit-only, silent-assassin, suit-only, arial-exfiltration]
+        towards: [silent-assassin-x5, silent-assassin-x12, silent-assassin-x17, saso-x5, saso-x12, saso-x17]
+        marks: ["object/escape-hatch#1"]
+        warn: [unseen]
+        text: "Up the [[object/escape-hatch]] you came down by, east through the foliage of the garden to the seaplane of the [[exit/plane-exit]] on the [[area/private-villa-beach]]. Leave."
+        note: "Forum t/24787, post 1: going left leads to the ladder up where the seaplane is; 'the exit is immediately there'. The terrace camera was shot on the way in. [[challenge/the-classics]] waits for Run 2."
+        unverified: "Whether another camera of the [[area/villa]] looks at that short walk is not known. Keep to the foliage; if a guard blocks it, wait for his round."
+        sources: [haven-forum-otm, haven-gameranx-saso, haven-steamah, haven-hitmaps]
 
   - id: run-2
     title: "Run 2: Sniper Assassin from the radio tower"
     scope: m20
-    status: { kills: "Only the three targets, all with the rifle and all while you stand on the [[area/radio-tower]]: a target killed anywhere else fails [[challenge/targets-ahoy]].", seen: "no", bodies: ok, cameras: "Destroy the recorder at the [[area/security-outpost]] after the last shot, on the way down.", clothes: ok, weapon: "[[item/sieger-300-ghost]]", exit: "[[exit/water-scooter]]", alive: "everyone but the three targets; the [[disguise/resort-guard]] you take the outfit from stays knocked out" }
-    goal: "The rifle from the [[pickup/security-hut]], a [[disguise/resort-guard]]'s outfit, and three shots from the top of the [[area/radio-tower]]: [[challenge/targets-ahoy]], [[challenge/sniper-assassin]], and with it [[challenge/the-classics]]. Out on [[target/steven-bradley|Steven]]'s water scooter ([[challenge/recreational-exfiltration]])."
+    ruleset: "Sniper Assassin"
+    requires: [{ start: start/shark-hut }, { mastery: 8 }, { gear: sniper-rifle, with: [suppressed] }, { gear: silenced-pistol }]
+    status:
+      kills: { is: forbidden, say: "Only the three targets, each with the rifle and from the top of the [[area/radio-tower]]: a target killed anywhere else fails [[challenge/targets-ahoy]]" }
+      seen: { is: forbidden }
+      bodies: { is: allowed }
+      cameras: { is: forbidden, say: "Shoot the two cameras of the [[area/garden-paths]] and the four at the gates of the [[area/security-outpost]] on the way in; destroy the outpost recorder after the third shot" }
+      clothes: { is: allowed }
+      weapon: "the sniper rifle for the targets; knock-outs only for anyone else"
+      exit: "[[exit/dinghy-exit]]"
+      alive:
+        - { who: "Everyone but the three targets: knock out, never kill" }
+        - { who: "the three targets, until you stand on top of the [[area/radio-tower]] with the rifle", until: ljudmila }
+    goal: "The rifle from the agency pickup beside the [[start/shark-hut]], a [[disguise/resort-guard]]'s outfit and keys, the cameras on the way in shot, and three shots from the top of the [[area/radio-tower]], the last one a head shot at [[target/tyson-williams|Tyson]] in front of his projector. Out by the dinghy under the restaurant."
     rules:
-      - "Game data: [[challenge/sniper-assassin]] fails on a target killed by anything but a sniper rifle, a non-target kill, a witness, or a recording left at the end. Found bodies do not matter. [[challenge/targets-ahoy]] counts only while you are on the tower."
-      - "Steamah: kill all three in quick succession; if you wait after a seen shot, guards storm your position and block the way down. The wiki adds: after each witnessed shot slide down and hide; the guards do not search the roof under the tower. That is not allowed here: you must stay up for all three shots, so make each shot unseen."
-      - "Camera check: two cameras on poles watch each gate of the [[area/security-outpost]] (ludo.guide part 687) and its recorder is inside. Destroy it last, after the third shot."
+      - "Game data: [[challenge/sniper-assassin]] fails on a target killed by anything but a sniper rifle, a non-target kill, a witness, or a recording left at the end. Found bodies do not matter. [[challenge/targets-ahoy]] counts only kills made while you stand on the tower."
+      - "Steamah: kill all three in quick succession; if you wait after a seen shot, guards storm the tower and block the way down. The wiki's advice to slide down and hide after each witnessed shot cannot be used here: you must stay up for all three shots, so make each shot unseen."
+      - "Camera check (game data: one flag; a camera that spots you sets it, destroying any recorder clears it, a shot camera sends nothing): the outpost recorder is destroyed last, after the third shot, so every camera you pass after it is shot on the way in: the two of the [[area/garden-paths]] and the four at the outpost gates (ludo.guide part 687 spots)."
+      - "Mastery: the pickup needs mastery 8, which Run 1 gives even if its ratings fail (46,000 XP). Below 8, start at the [[start/resort-pier]] with the rifle packed in your own [[gear/briefcase]] in a gear slot (steamah: a briefcase start works too) and walk north the same way."
     loadout:
-      start: start/resort-pier
-      suit: "Start disguise: [[disguise/the-tropical-islander]] (this map's default suit)"
-      pistol: item/ica19-silverballer
-      gear: [item/coin, item/lockpick-mk-iii]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/security-hut]] agency pickup (mastery 12; it waits in a briefcase)"
+      start: start/shark-hut
+      suit: "Mission default suit, this map's own"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: "A suppressed [[gear/sniper-rifle]] (the Sieger 300 Ghost or the [[unlock/bartoli-woodsman-covert]]) at the [[pickup/shark-hut]] agency pickup, beside the start; it waits in a briefcase"
       notes:
-        - "The [[pickup/security-hut]] stands next to the tower. Below mastery 12 use the [[pickup/shark-hut]] pickup by the pier and carry the closed case up the island."
-        - "The coin lures the guard (steamah). The wiki recommends the [[item/sieger-300-ghost]]: a body hit is usually fatal, and the foliage often leaves only a body shot."
+        - "Steamah: start with the rifle in a briefcase or take it from a pickup; ludo.guide part 685 puts its Sieger 300 Ghost into this pickup. The wiki recommends the Sieger 300 Ghost: a body hit is usually fatal, and the foliage often leaves only a body shot."
+        - "The coin lures the guard (steamah). No door of this run needs the lockpick; it fills the slot."
     legs:
-      - { id: start, at: start/resort-pier, do: "Start at the Resort Pier", text: "Walk up to the [[area/security-outpost]] in the middle of the island." }
-      - { id: guard, at: area/security-outpost, do: "A Resort Guard's outfit and keys",
-          text: "Throw a coin to draw a [[disguise/resort-guard]] somewhere no camera and nobody else can see. Knock him out, hide him and take his outfit and keys.",
-          sources: [haven-steamah] }
-      - { id: rifle, at: pickup/security-hut, do: "The rifle from the Security Hut pickup", text: "Open the gate and take the briefcase with the [[item/sieger-300-ghost]] from the pickup.", sources: [haven-steamah, haven-hitmaps] }
-      - { id: climb, at: area/radio-tower, do: "Up the ladder to the top of the tower", text: "Take the ladder to the top. Unpack the rifle and leave the case up there.", sources: [haven-steamah, haven-wiki-targets-ahoy] }
-      - { id: ljudmila, at: area/radio-tower, do: "Shoot Ljudmila", quicksave: "Before the first shot.",
-          text: "Follow [[target/ljudmila-vetrova|Ljudmila]] with Instinct. Shoot her while she talks with [[npc/jason-portman]] at the [[area/turtle-hut]], or on her way to the restaurant through the [[area/garden-paths]].",
-          unverified: "Steamah and ludo.guide part 683 name these places, nobody names the exact window or angle. Watch who stands near her: a guard who sees her fall knows where the shot came from (wiki).",
-          sources: [haven-steamah, haven-ludo-683, haven-wiki-targets-ahoy] }
-      - { id: steven, at: area/radio-tower, do: "Shoot Steven on his way to the Private Island", quicksave: true,
-          text: "[[target/steven-bradley|Steven]] is hidden behind the walls of the gym and the trees most of the time. Shoot him on his way to the [[area/private-island]], or on the island itself (ludo.guide part 681 does it there).",
-          sources: [haven-steamah, haven-ludo-681] }
-      - { id: tyson, at: area/radio-tower, do: "Shoot Tyson in the villa", earns: [targets-ahoy], quicksave: true,
-          text: "[[target/tyson-williams|Tyson]] stays on the top floor of the [[area/villa]]. Shoot him in the [[area/home-theater]] when he sits down, in the [[area/master-bathroom]] while he watches the repair of the tub, or while he looks for [[target/ljudmila-vetrova|Ljudmila]] through his binoculars.",
-          note: "If the [[area/home-theater]] shot goes through the projector canvas while he sits for his light therapy, [[challenge/bullet-time]] may pop too. Not confirmed: Run 4 has its own branch for it.",
-          sources: [haven-steamah, haven-ludo-683] }
-      - { id: down, at: "object/destroy-evidence#0", do: "Down, and destroy the outpost recorder", quicksave: true,
-          text: "Leave the rifle and the case on the tower. Climb down and destroy the recorder of the [[area/security-outpost]] when nobody watches.",
-          unverified: "HITMAPS marks the recorder 'suspicious in any disguise' and gives no note on who guards it. If it is manned, shoot it from the door instead.",
-          sources: [haven-hitmaps, haven-ludo-687] }
-      - { id: exit, at: exit/water-scooter, do: "Keys from under the bar, out on the water scooter", earns: [sniper-assassin, the-classics, recreational-exfiltration], marks: [item/water-scooter-key],
-          text: "Walk to the [[area/private-island]]. The keys to [[target/steven-bradley|Steven]]'s water scooter lie under the bar (with a coin). Take them and ride the scooter away.",
-          note: "This counts for [[challenge/sniper-assassin-x12]]. The scooter is still there because [[target/steven-bradley|Steven]] did not die on it (wiki, [[challenge/recreational-exfiltration]]).",
-          sources: [haven-ludo-684, haven-ludo-690, haven-hitmaps] }
+      - id: start
+        at: pickup/shark-hut
+        do: The rifle case from the Shark Hut pickup
+        towards: [discover-haven-island]
+        warn: [hands-full]
+        text: "Take the briefcase with your rifle from the agency pickup beside the [[start/shark-hut]]. Carry it closed north along the public paths to the [[area/garden-paths]]."
+        sources: [haven-ludo-685, haven-ludo-686, haven-steamah, haven-hitmaps]
+      - id: cams
+        do: Shoot the two Garden Paths cameras
+        marks: ["object/camera#9", "object/camera#14"]
+        warn: [unseen]
+        text: "Put the case down. From the foliage north-east of the stairs to the [[area/cocktail-bar]], shoot the camera on the tree by the bar; from the north side of the stack of boats, the one above the door of the [[area/restaurant-maintenance-room]]. Pick the case up again."
+        note: "You leave past these two after the recorder is gone. ludo.guide part 687 shoots both from these spots at the start of its [[challenge/silent-assassin]] run."
+        unverified: "ludo.guide part 687 is written for Master; HITMAPS has both cameras on Professional too. If someone turns to look at a camera you shot, wait in the foliage until he stands down."
+        sources: [haven-ludo-687, haven-hitmaps, haven-peacock]
+      - id: guard
+        do: A Resort Guard's outfit and keys
+        towards: [chameleon, discover-haven-island]
+        warn: [unseen]
+        text: "North towards the [[area/security-outpost]]. Put the case down in a bush. Throw your coin to draw one [[disguise/resort-guard]] to a spot that no camera and nobody else can see. Knock him out, hide him, take his outfit and his keys, and pick the case up again."
+        sources: [haven-steamah, haven-ludo-687]
+      - id: gate
+        do: The four gate cameras of the outpost
+        marks: ["object/camera#0", "object/camera#1", "object/camera#2", "object/camera#3"]
+        warn: [unseen]
+        text: "Put the case down out of sight. From the shore by the east gate of the [[area/security-outpost]] shoot its two cameras. From the south-west corner of the outpost building shoot the west gate's camera nearest the standing guard; when he has stood down, the other one."
+        note: "ludo.guide part 687 shoots all four from these spots. The recorder you destroy last is inside this outpost; you walk out through a gate afterwards."
+        unverified: "Written for Master. If the guard at the west gate keeps looking at the shot camera, wait at the east corner until he stands down."
+        sources: [haven-ludo-687, haven-hitmaps]
+      - id: climb
+        do: Through the gate and up the tower
+        towards: [discover-haven-island]
+        warn: [hands-full]
+        text: "Pick up the case, open the east gate of the [[area/security-outpost]] with the guard's keys and take the ladder to the top of the [[area/radio-tower]]. Unpack the rifle and leave the case up there."
+        sources: [haven-steamah, haven-wiki-targets-ahoy]
+      - id: ljudmila
+        do: Shoot Ljudmila
+        towards: [targets-ahoy]
+        quicksave: "Before the first shot."
+        warn: [unseen]
+        text: "Follow [[target/ljudmila-vetrova|Ljudmila]] with Instinct. Shoot her while she talks with [[npc/jason-portman]] at the [[area/turtle-hut]], or on her way to the restaurant through the [[area/garden-paths]], when nobody stands beside her."
+        note: "If this shot hits the head, [[challenge/straight-shot]] pops here instead of at the last shot."
+        unverified: "Steamah and ludo.guide part 683 name these places, nobody names the exact angle. A guard who sees her fall knows where the shot came from (wiki): if one turns towards the tower, load the quick save."
+        sources: [haven-steamah, haven-ludo-683, haven-wiki-targets-ahoy]
+      - id: steven
+        do: Shoot Steven on his way to the Private Island
+        towards: [targets-ahoy]
+        quicksave: true
+        warn: [unseen]
+        text: "[[target/steven-bradley|Steven]] is hidden behind the walls of the [[area/gym]] and the trees most of the time. Shoot him on his way to the [[area/private-island]], or on the island itself."
+        sources: [haven-steamah, haven-ludo-681]
+      - id: tyson
+        at: object/projector
+        do: A head shot at Tyson in the Home Theater
+        earns: [targets-ahoy, straight-shot, bullet-time]
+        towards: [versatile-assassin]
+        quicksave: true
+        warn: [unseen]
+        text: "[[target/tyson-williams|Tyson]] stays on the top floor of the [[area/villa]]. Wait until he goes into the [[area/home-theater]] and sits down in front of the projector, and shoot him in the head."
+        note: "ludo.guide part 683 does exactly this shot from the tower. Game data: [[challenge/bullet-time]] is any firearm kill of him while the level reports him in position at the projector, where he sits for his light therapy (wiki); [[challenge/straight-shot]] is any target killed by a head shot."
+        unverified: "That his sitting in the [[area/home-theater]] is the moment the game reports him at the projector is not confirmed. If [[challenge/bullet-time]] does not pop, it stays open for Run 3: there, after the promotion, quick-save in the [[area/home-theater]], shoot him through the canvas with your pistol when he sits for his light therapy, and load the quick save."
+        sources: [haven-steamah, haven-ludo-683, haven-wiki-mission, haven-peacock]
+      - id: down
+        at: "object/destroy-evidence#0"
+        do: Down, and destroy the outpost recorder
+        quicksave: true
+        warn: [unseen]
+        text: "Leave the rifle and the case on the tower. Climb down and destroy the recorder of the [[area/security-outpost]] when nobody watches. From now on no camera may see you: every camera on the way out is shot."
+        unverified: "HITMAPS marks the recorder 'suspicious in any disguise' and says nothing about who guards it. If someone stands by it, shoot it from the door with your pistol instead."
+        sources: [haven-hitmaps, haven-ludo-687, haven-peacock]
+      - id: exit
+        at: exit/dinghy-exit
+        do: South to the dinghy under the restaurant
+        earns: [sniper-assassin, the-classics, inflatable-exfiltration]
+        towards: [sniper-assassin-x5, sniper-assassin-x12, sniper-assassin-x17, discover-haven-island]
+        warn: [unseen]
+        text: "Out through the east gate, whose cameras you shot, and south through the [[area/garden-paths]], past the two cameras you shot, to the boat under the balcony overhang of the restaurant. Leave by the [[exit/dinghy-exit]]."
+        note: "ludo.guide part 688 leaves by this boat; HITMAPS names it the [[exit/dinghy-exit]]. [[challenge/the-classics]] pops now if all three ratings of Run 1 came."
+        unverified: "No source lists every camera along this walk; HITMAPS has none between the outpost and the restaurant besides the six you shot. Keep out of view of any you see."
+        sources: [haven-ludo-688, haven-ludo-689, haven-hitmaps]
 
   - id: run-3
-    title: "Run 3: The Server Farm, gassed"
+    title: "Run 3: The USB stick"
     scope: m20
-    status: { kills: ok, seen: ok, bodies: "Hide the workers you deal with on the way in: the three targets must come down calmly when the racks fail.", cameras: ok, clothes: "[[disguise/the-tropical-islander]] until the fish branch is over; then any.", weapon: "fish, ventilation, loudspeakers, puddle", exit: "[[exit/plane-exit]]", alive: "the three targets until they lie asleep on the server floor" }
-    goal: "First, from one save, a fish thrown into [[target/tyson-williams|Tyson]]'s jacuzzi in your suit ([[challenge/hot-fizzsh]], which unlocks [[disguise/the-tropical-islander]]). Then the [[area/server-farm]] again: racks pulled, the three targets and their guards asleep from sedative gas, and from that save the loudspeakers and the puddle ([[challenge/make-some-noise]], [[challenge/vacation-insurance]]), then lethal gas on the sleeping targets ([[challenge/canary-in-a-server-farm]], [[challenge/dont-eat-the-buffet]], [[challenge/one-too-many]])."
-    rules:
-      - "No rating. Kill whoever is in the way; only the bodies named in the status are hidden."
-      - "Wear the [[disguise/gas-suit]] whenever gas is in the ventilation. The forum player who used it was not poisoned; another player switched the ventilation off at once and ran, because 'you will die if you leave' with the gas on (t/24787)."
-      - "Game data drops a target from the 'poisoned' list of [[challenge/one-too-many]] as soon as it is back on its feet. Nobody may find and wake the sleepers: keep moving and quick-save often."
-    loadout:
-      start: start/resort-pier
-      suit: "Start disguise: [[disguise/the-tropical-islander]] (this map's default suit)"
-      pistol: item/ica19-silverballer
-      gear: [item/sedative-poison-vial, item/lethal-poison-vial]
-      smuggle: null
-      notes:
-        - "The fish comes from the fisherman's bucket on the west shore (ludo.guide part 680), on your way north. You own a fish too, but the slots are needed for the two poisons."
-        - "Crowbar and screwdriver come from the [[area/server-farm]] itself: a crowbar lies in the storeroom of the top floor (ludo.guide part 688), a screwdriver on the server floor."
+    ruleset: none
+    requires: [{ start: start/shark-hut }, { gear: silenced-pistol }]
+    status:
+      kills: { is: allowed }
+      seen: { is: allowed }
+      bodies: "Hide [[npc/jason-portman]] in the container of his bathroom and the two people of the [[area/master-bathroom]] in its closet: [[target/ljudmila-vetrova|Ljudmila]] and [[target/tyson-williams|Tyson]] must keep their routine."
+      cameras: { is: allowed }
+      clothes: "your suit whenever you meet [[target/ljudmila-vetrova|Ljudmila]]; a [[disguise/villa-guard]]'s outfit for [[target/tyson-williams|Tyson]]"
+      weapon: { is: allowed }
+      exit: "[[exit/water-scooter]]"
+      alive:
+        - { who: "[[target/ljudmila-vetrova|Ljudmila]]: dies by the trap door only on its branch; on the main path she lives until the Spa jacuzzi", until: hatch }
+        - { who: "[[target/steven-bradley|Steven]], until he lies in the Spa jacuzzi with [[target/ljudmila-vetrova|Ljudmila]]", until: drown }
+        - { who: "[[target/tyson-williams|Tyson]], until he has promoted you and sits in his jacuzzi", until: lamp }
     saves:
-      - { id: r3-fish, name: FISH, kind: hard, captures: "At the scaffold east of the [[area/villa]] entrance, fish in hand, still in your suit, nobody alerted." }
-      - { id: r3-asleep, name: ASLEEP, kind: hard, captures: "Three targets, their guards and the floor staff asleep on the server floor; you in the [[disguise/gas-suit]] in the [[area/control-room]], the ventilation switched off, the wire exposed, the crowbar in your pocket." }
-    legs:
-      - { id: start, at: start/resort-pier, do: "Start at the Resort Pier in your suit", text: "Walk north along the west shore." }
-      - { id: fish, at: "item/fish#0", do: "The fish from the fisherman's bucket", text: "Wade out to the fisherman with the chair and take the fish from his bucket.", sources: [haven-ludo-680, haven-hitmaps] }
-      - { id: fish-save, at: "item/hammer#0", do: "Save to slot 1 (FISH)", save: r3-fish, text: "At the scaffold east of the [[area/villa]] entrance, still in your suit." }
-      - { id: fizz, at: area/master-bathroom, do: "Branch: the fish into Tyson's jacuzzi", earns: [hot-fizzsh], status: { seen: ok },
-          text: "Over the wall by the scaffold and up to the top floor of the [[area/villa]], into the [[area/master-bathroom]], still in [[disguise/the-tropical-islander]]. Throw the fish into the jacuzzi. Whatever follows does not matter: load slot 1 as soon as it pops.",
-          note: "Wiki: throwing the fish in is enough; you need not step into the tub. Game data: the suit must be on when the fish lands, and any change of outfit in between resets the challenge.",
-          unverified: "No source describes the way up in the suit; the [[area/villa]] is out of bounds for it, so you are a trespasser the whole way. The [[area/master-bathroom]] has a [[disguise/villa-guard]] walking between the door and the terrace and a [[disguise/tech-crew]] at the broken tub (ludo.guide part 684). Run in, throw, accept the chase.",
-          sources: [haven-wiki-hot-fizzsh, haven-peacock, haven-ludo-684] }
-      - { id: hatch, load: r3-fish, at: "object/escape-hatch#1", do: "Load; into the bunker, take the worker's outfit", status: { seen: "no" },
-          text: "Load slot 1. Over the wall and to the escape hatch as in Run 1. When the [[disguise/tech-crew]] worker comes out, kill him from behind, take his outfit and keycard and drop him in the bushes.",
-          note: "The worker's outfit is allowed in the facility (forum t/24787, post 6). The suit no longer matters.",
-          sources: [haven-gameranx-saso, haven-forum-otm] }
-      - { id: control, at: area/control-room, do: "Clear the Control Room, take the crowbar", marks: ["object/fusebox#2", "item/crowbar#1"],
-          text: "In the [[area/control-room]] lure the three workers out one at a time with the fuse box outside, as in Run 1, and hide them in a closet. Take the crowbar from the storeroom on the same floor.",
-          sources: [haven-gameranx-saso, haven-forum-otm, haven-ludo-688] }
-      - { id: racks, at: area/server-farm, do: "Break the racks, expose the wire, take the Gas Suit", marks: ["object/server-rack#0", "object/server-rack#1", "object/server-rack#2", "object/server-rack#3", "object/wire-plug#1", disguise/gas-suit],
-          text: "On the server floor take the screwdriver and break all four racks with it, so the floor staff cannot fix them. Expose the wire at the security station. When the racks are down, the guard by the [[disguise/gas-suit]] goes up to the [[area/control-room]]; then take the suit from the locker room and put it on.",
-          sources: [haven-forum-otm, haven-hitmaps] }
-      - { id: gas, at: "object/ventilation#0", do: "Sedative into the ventilation when all three are on the floor",
-          text: "Wait in the [[area/control-room]]. The targets can take three minutes or more. When [[target/tyson-williams|Tyson]], [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]] work on the floor, pour the [[item/sedative-poison-vial]] into the ventilation and switch it on. When all lie asleep, switch it off.",
-          sources: [haven-forum-otm, haven-ludo-688, haven-hitmaps] }
-      - { id: asleep-save, at: area/control-room, do: "Save to slot 2 (ASLEEP)", save: r3-asleep, text: "As soon as everyone lies still." }
-      - { id: speakers, at: area/server-farm, do: "Branch: three sleepers under the speakers", earns: [make-some-noise], quicksave: true,
-          marks: ["object/loudspeaker#0", "object/loudspeaker#1", "object/loudspeaker#2"],
-          text: "Drag three sleeping guards, one under each of the three loudspeakers hanging from the catwalk. Go up to the catwalk and break each mounting with the crowbar. The speakers fall and kill them.",
-          note: "Game data: any person counts, three in one playthrough.",
-          sources: [haven-ludo-688, haven-ludo-689, haven-peacock] }
-      - { id: puddle, at: "object/water-cooler#2", do: "Same branch: five sleepers into the puddle", earns: [vacation-insurance],
-          text: "Drag the three targets and two more sleepers close around the water cooler and the bare wire at the security station. Step away and shoot the cooler. Everyone lying in the puddle is electrocuted: five deaths for [[challenge/vacation-insurance]]. The three targets die asleep from sedative, so [[challenge/one-too-many]] may pop here already (game data counts sedated targets as poisoned).",
-          note: "A forum player put the three targets to sleep with sedative gas while they worked at the station and then shot the water fountain: the puddle killed them (t/24787, post 6).",
-          unverified: "No source drags extra sleepers into this puddle, and how far the water runs is not known. Lay the bodies tight around the cooler. If fewer than five die, the next branch still pays the rest of this run; the published fallback for [[challenge/vacation-insurance]] is ludo.guide's lightpost-and-tap kills in the [[area/garden-paths]] and at the pool (parts 681, 682), which the final sweep can add.",
-          sources: [haven-forum-otm, haven-gameranx-saso, haven-peacock, haven-ludo-682] }
-      - { id: lethal, load: r3-asleep, at: "object/ventilation#0", do: "Load; lethal poison into the ventilation", earns: [canary-in-a-server-farm, dont-eat-the-buffet, one-too-many],
-          text: "Load slot 2. Pour the [[item/lethal-poison-vial]] into the ventilation and switch it on. Everyone on the floor dies, the three targets among them.",
-          note: "Ludo.guide part 688 does this with a poison frog after the same sedative; part 689 lists [[challenge/dont-eat-the-buffet]] for this run. Game data: [[challenge/one-too-many]] counts a target killed while sedated or sick, and the wiki adds that poison gas works for it. If it popped in the last branch already, nothing is lost.",
-          sources: [haven-ludo-688, haven-ludo-689, haven-forum-otm, haven-peacock, haven-wiki-one-too-many] }
-      - { id: exit, at: exit/plane-exit, do: "Out by the plane", text: "Switch the ventilation off. Back up the [[object/escape-hatch]] you came down and out by the [[exit/plane-exit]]. Nothing is left to earn; any exit will do.", sources: [haven-forum-otm, haven-steamah] }
-
-  - id: run-4
-    title: "Run 4: The stolen USB"
-    scope: m20
-    status: { kills: ok, seen: ok, bodies: "Hide [[npc/jason-portman]] in the container of his bathroom and the two people of the [[area/master-bathroom]] in its closet: [[target/ljudmila-vetrova|Ljudmila]] and [[target/tyson-williams|Tyson]] must keep their routine.", cameras: ok, clothes: "your suit when you meet [[target/ljudmila-vetrova|Ljudmila]] at the Spa", weapon: ok, exit: "[[exit/speedboat]]", alive: "[[target/steven-bradley|Steven]] and [[target/ljudmila-vetrova|Ljudmila]] until the jacuzzi; [[target/tyson-williams|Tyson]] until the chandelier" }
-    goal: "The written chain of ludo.guide part 684: [[npc/jason-portman]] out of the way and, on a branch, [[target/ljudmila-vetrova|Ljudmila]] through his trap door; the USB from the [[area/server-farm]] with a banana trip; [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]] drowned together at the Spa; the same USB to [[target/tyson-williams|Tyson]], the canvas branch, and the chandelier over his jacuzzi. Out by [[exit/speedboat|Steven's speedboat]]."
+      - { id: r3-hatch, name: HATCH, captures: "In the [[area/turtle-hut]] bathroom, [[npc/jason-portman]] in the container, [[target/ljudmila-vetrova|Ljudmila]] about to come in, the note read and a coin in your pocket." }
+    goal: "The written chain of ludo.guide part 684: [[npc/jason-portman]] out of the way and, on a branch, [[target/ljudmila-vetrova|Ljudmila]] through his trap door; the USB from the [[area/server-farm]] with a banana trip; [[target/ljudmila-vetrova|Ljudmila]] and [[target/steven-bradley|Steven]] drowned together in the Spa; the same USB to [[target/tyson-williams|Tyson]] and the chandelier over his jacuzzi. Out on [[target/steven-bradley|Steven]]'s water scooter."
     rules:
       - "No rating. Kill whoever is in the way; the status names the bodies to hide."
       - "[[challenge/down-the-hatch]] needs [[target/steven-bradley|Steven]] alive: [[target/ljudmila-vetrova|Ljudmila]] only steps on the hatch after she has phoned him (wiki)."
       - "[[challenge/for-a-handful-of-usb]] counts both hand-overs in one playthrough: no load between giving the USB to [[target/ljudmila-vetrova|Ljudmila]] and giving it to [[target/tyson-williams|Tyson]]."
     loadout:
       start: start/shark-hut
-      suit: "Start disguise: [[disguise/the-tropical-islander]] (this map's default suit)"
-      pistol: item/ica19-silverballer
-      gear: [item/coin, item/lockpick-mk-iii]
+      suit: "Mission default suit, this map's own"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
       smuggle: null
       notes:
-        - "Ludo.guide brings a pistol, a lockpick and coins and starts at the [[start/shark-hut]]. The lockpick opens the thief's locker if the guard's key is out of reach (HITMAPS)."
-    saves:
-      - { id: r4-hatch, name: HATCH, kind: hard, captures: "In the [[area/turtle-hut]] bathroom, [[npc/jason-portman]] dead in the container, [[target/ljudmila-vetrova|Ljudmila]] about to come in." }
-      - { id: r4-tyson, name: TYSON, kind: hard, captures: "Promoted to [[disguise/bodyguard]], speedboat key in your pocket, [[target/tyson-williams|Tyson]] alive and on his round." }
+        - "ludo.guide part 684 brings a pistol, a lockpick and coins and starts at the [[start/shark-hut]] (mastery 3). The coin goes by the trap door and makes the guard in the locker room trip; the lockpick opens the thief's locker if he still has its key (HITMAPS)."
     legs:
-      - { id: start, at: start/shark-hut, do: "Start in the Shark Hut: note and Swimwear", marks: [intel/note-on-bed, disguise/swimwear],
-          text: "Pick up the note on the bed. Put on the [[disguise/swimwear]] lying in the hut, then put your suit back on.",
-          note: "[[disguise/swimwear]] is one of the ten outfits [[challenge/chameleon]] still needs (ludo.guide part 682).",
-          sources: [haven-ludo-684, haven-ludo-682, haven-hitmaps] }
-      - { id: portman, at: "item/fire-extinguisher#3", do: "Portman lured into his bathroom and killed",
-          text: "Down into the water and round to the small patio on the west side of the [[area/turtle-hut]]. Climb up, enter the bathroom and take the fire extinguisher. Wait left of the door. When [[npc/jason-portman]] comes into his [[area/living-room|living room]], open the door, toss the extinguisher by the tub, close the door, kill him and put him in the container.",
-          sources: [haven-ludo-684, haven-wiki-down-the-hatch] }
-      - { id: hatch-save, at: "object/trapdoor#3", do: "Save to slot 1 (HATCH)", save: r4-hatch, text: "When [[target/ljudmila-vetrova|Ljudmila]] arrives at the hut." }
-      - { id: hatch, at: "object/trapdoor#3", do: "Branch: Ljudmila through the trap door", earns: [down-the-hatch],
-          text: "Lay a coin on the west side of the hatch by the sink and pull the safety pin; leave the hatch closed. Go out onto the patio and wait behind the wall. She uses [[npc/jason-portman]]'s computer, goes into the bathroom for the coin and falls through. Load slot 1 when it pops.",
-          sources: [haven-ludo-684, haven-wiki-down-the-hatch] }
-      - { id: call, load: r4-hatch, at: "object/phone#0", do: "Load; call Ljudmila from the Shark Hut, meet her at the Kitchen",
-          text: "Load slot 1. Back to the [[area/shark-hut]] through the water and call [[target/ljudmila-vetrova|Ljudmila]] on its phone. Meet her by the [[area/kitchen]] on the first floor of the restaurant. She asks you to find a USB stick.",
-          sources: [haven-ludo-684, haven-hitmaps] }
-      - { id: guard, at: "item/hammer#0", do: "A Villa Guard's outfit at the scaffold",
-          text: "To the scaffold east of the [[area/villa]] entrance through the foliage. Take the hammer, throw it at the wall to the left, kill the [[disguise/villa-guard]] who comes, drag him into the bushes and put on his outfit. Your suit stays here.",
-          sources: [haven-ludo-684, haven-ludo-690] }
-      - { id: keycard, at: item/underground-haven-facility-keycard, do: "Banana from the Dining Room, keycard from the pool terrace", marks: ["item/banana#2"],
-          text: "Into the [[area/dining-room]] for a banana, then out onto the west side of the [[area/villa-pool-terrace]] for the [[item/underground-haven-facility-keycard]].",
-          sources: [haven-ludo-684, haven-hitmaps] }
-      - { id: usb, at: item/haven-usb-stick, do: "Banana trip in the locker room, the USB from the locker", earns: [a-great-source-of-comedy],
-          text: "Down through the emergency exit to the locker room of the [[area/server-farm]]. Wait for the female [[disguise/tech-crew|Tech Crew]] to come in and leave, close the doors. Lay the banana in front of the sitting guard and a coin a little further on. He gets up, slips and knocks himself out. Open the west locker for the [[item/haven-usb-stick]].",
-          note: "HITMAPS: the locker needs the thief's key or a lockpick.",
-          sources: [haven-ludo-684, haven-ludo-690, haven-hitmaps] }
-      - { id: suit, at: "item/hammer#0", do: "Back into your suit at the scaffold", text: "Leave the facility the way you came and put your suit on again where you left it.", sources: [haven-ludo-684] }
-      - { id: spa, at: "object/massage-table#0", do: "Call her again, meet her at the Spa, give her the USB", earns: [hi-steven],
-          text: "Call [[target/ljudmila-vetrova|Ljudmila]] from the phone at the small bar in the [[area/garden-paths]]; she sends you to the Spa. Talk to the woman at the front desk and wait in the back. [[target/ljudmila-vetrova|Ljudmila]] leads you into the massage room: give her the [[item/haven-usb-stick]]. She goes down to the jacuzzi and calls [[target/steven-bradley|Steven]]; when he arrives the guards are sent away.",
-          note: "Game data: [[challenge/hi-steven]] pops at their meeting.",
-          sources: [haven-ludo-684, haven-wiki-synchronized-drowning, haven-peacock] }
-      - { id: drown, at: area/spa, do: "Drown both in the jacuzzi", earns: [synchronized-drowning], quicksave: "When the female masseuse is back in the massage room: kill her first, then save.",
-          text: "Climb over from the massage room, sneak up to the two and drown both with the prompt that appears. Pick up the [[item/haven-usb-stick]] and her [[item/haven-villa-key]] and climb back out.",
-          note: "The wiki: [[target/steven-bradley|Steven]] faces the room before he gets in, so the masseuse must lie where he cannot see her.",
-          sources: [haven-ludo-684, haven-wiki-synchronized-drowning] }
-      - { id: tyson-usb, at: area/villa-hall, do: "In the guard's outfit: the USB to Tyson", earns: [for-a-handful-of-usb],
-          text: "Back to the scaffold, into the [[disguise/villa-guard]] outfit, into the [[area/villa]]. Talk to [[target/tyson-williams|Tyson]] and give him the USB. He leads you to the [[area/secret-office]] and promotes you: put on the [[disguise/bodyguard]] outfit from the locker.",
-          sources: [haven-ludo-684, haven-ludo-691, haven-peacock] }
-      - { id: key, at: "item/speedboat-key#0", do: "The speedboat key from the Home Theater", text: "While [[target/tyson-williams|Tyson]] sits in the [[area/secret-office]], go up to the [[area/home-theater]] and take the [[item/speedboat-key]].", sources: [haven-ludo-686, haven-hitmaps] }
-      - { id: tyson-save, at: area/home-theater, do: "Save to slot 2 (TYSON)", save: r4-tyson, text: "Before he comes up." }
-      - { id: canvas, at: object/projector, do: "Branch: shoot Tyson through the canvas", earns: [bullet-time],
-          text: "Wait in the [[area/home-theater]] until [[target/tyson-williams|Tyson]] sits down for his light therapy in front of the projector canvas. Put the canvas between you and him and shoot him through it. Load slot 2 when it pops.",
-          unverified: "No source describes this shot step by step. Wiki: 'shooting him through his projector canvas during his light therapy'; game data: a ballistic kill while the level reports him in position at the projector. Where you can stand behind the canvas is not known. If you cannot get behind it, shoot from the doorway through the screen; if the challenge does not pop, Run 2's tower shot in this room is the other chance.",
-          sources: [haven-wiki-mission, haven-peacock, haven-steamah] }
-      - { id: bath, load: r4-tyson, at: area/master-bathroom, do: "Load; clear the bathroom, repair the jacuzzi",
-          text: "Load slot 2. In the [[area/master-bathroom]] a female [[disguise/tech-crew|Tech Crew]] works on the jacuzzi and a guard walks between the door and the terrace railing. Wait by the toilet; when the guard is at the railing, kill the worker from behind, then the guard. Both go into the closet: [[target/tyson-williams|Tyson]] must not find them. Take the screwdriver she drops and repair the jacuzzi.",
-          sources: [haven-ludo-684, haven-forum-lamp] }
-      - { id: lamp, at: "object/chandelier#1", do: "Drop the chandelier on Tyson in the jacuzzi", earns: [lamp-fever], quicksave: true,
-          text: "Take cover by the toilet with the pistol. When [[target/tyson-williams|Tyson]] gets into the jacuzzi, shoot the small chandelier above it down on him.",
-          note: "A forum player: you need not repair the tub, but it makes it easier (t/10911).",
-          sources: [haven-ludo-684, haven-forum-lamp] }
-      - { id: exit, at: exit/speedboat, do: "Out on Steven's speedboat", earns: [maritime-exfiltration], text: "Down to the pier of the [[area/villa]] and leave by the [[exit/speedboat]].", sources: [haven-ludo-686, haven-wiki-maritime] }
+      - id: start
+        at: start/shark-hut
+        do: "Shark Hut: the note, the Swimwear"
+        towards: [an-ocean-of-knowledge, chameleon]
+        marks: [intel/note-on-bed, disguise/swimwear]
+        text: "Pick up the note on the bed. Put on the [[disguise/swimwear]] lying in the hut, then put your suit back on."
+        note: "The note opens the phone calls to [[target/ljudmila-vetrova|Ljudmila]] (HITMAPS) and is one of the eight items of [[challenge/an-ocean-of-knowledge]] (ludo.guide part 689)."
+        sources: [haven-ludo-684, haven-ludo-690, haven-hitmaps]
+      - id: portman
+        at: "item/fire-extinguisher#3"
+        do: Portman lured into his bathroom
+        earns: [mission-story-the-shape-changer]
+        towards: [discover-haven-island]
+        text: "Into the water and round to the small patio on the west side of the [[area/turtle-hut]]. Climb up, enter the bathroom, take the fire extinguisher and wait left of the door. When [[npc/jason-portman]] comes into the [[area/living-room]], open the door, toss the extinguisher by the tub, close the door, subdue him and put him in the container."
+        note: "ludo.guide part 689: dumping him in the container completes the mission story ([[challenge/mission-story-the-shape-changer]], 'Just get rid of him')."
+        sources: [haven-ludo-684, haven-ludo-689, haven-wiki-down-the-hatch]
+      - id: hatch-save
+        at: "object/trapdoor#3"
+        do: Save when Ljudmila arrives
+        save: r3-hatch
+        text: "When [[target/ljudmila-vetrova|Ljudmila]] arrives at the hut."
+      - id: hatch
+        at: "object/trapdoor#3"
+        do: "Branch: Ljudmila through the trap door"
+        earns: [down-the-hatch]
+        text: "Lay your coin on the west side of the hatch by the sink and pull the safety pin; leave the hatch closed. Go out onto the patio and wait behind the wall. She uses [[npc/jason-portman]]'s computer, goes into the bathroom for the coin and falls through. Load [[save/r3-hatch]] when it pops."
+        sources: [haven-ludo-684, haven-wiki-down-the-hatch]
+      - id: call
+        load: r3-hatch
+        at: "object/phone#0"
+        do: Call Ljudmila from the Shark Hut, meet her at the Kitchen
+        towards: [discover-haven-island]
+        text: "Back to the [[area/shark-hut]] through the water and call [[target/ljudmila-vetrova|Ljudmila]] on its phone. Meet her by the [[area/kitchen]] on the first floor of the restaurant and talk: she asks you to find a USB stick."
+        sources: [haven-ludo-684, haven-ludo-690, haven-hitmaps]
+      - id: guard
+        at: "item/hammer#0"
+        do: A Villa Guard's outfit at the scaffold
+        towards: [chameleon]
+        text: "To the scaffold east of the [[area/villa]] entrance through the foliage. Take the hammer, throw it at the wall to the left, kill the [[disguise/villa-guard]] who comes, drag him into the bushes and put on his outfit. Leave your suit here."
+        sources: [haven-ludo-684, haven-ludo-690]
+      - id: staff
+        at: object/vacuum-cleaner
+        do: Villa Staff outfit and a banana in the Dining Room
+        earns: [a-great-source-of-potassium]
+        towards: [chameleon, discover-haven-island]
+        marks: ["item/banana#2"]
+        text: "Into the [[area/dining-room]] for a banana. In the back, switch on the vacuum cleaner; knock out the [[disguise/villa-staff]] who switches it off, put him in the container, put on his outfit and then the guard's again."
+        note: "Game data: [[challenge/a-great-source-of-potassium]] pops when you pick up a banana. The vacuum cleaner and the outfit change are ludo.guide parts 680 and 690, in this same room."
+        sources: [haven-ludo-680, haven-ludo-684, haven-ludo-690, haven-peacock]
+      - id: keycard
+        at: item/underground-haven-facility-keycard
+        do: The keycard from the pool terrace
+        towards: [discover-haven-island]
+        text: "Out onto the west side of the [[area/villa-pool-terrace]] for the [[item/underground-haven-facility-keycard]]."
+        note: "HITMAPS: picking it up is suspicious unless you wear a [[disguise/villa-guard]], [[disguise/bodyguard]], [[disguise/tech-crew]] or [[disguise/gas-suit]] outfit; you wear the guard's."
+        sources: [haven-ludo-684, haven-hitmaps]
+      - id: usb
+        at: item/haven-usb-stick
+        do: Banana trip in the locker room, the USB from the locker
+        earns: [a-great-source-of-comedy, stolen-usb]
+        towards: [an-ocean-of-knowledge]
+        text: "Down through the emergency exit to the locker room of the [[area/server-farm]]. Wait for the female [[disguise/tech-crew]] to come in and leave; close the doors. Lay the banana in front of the sitting guard and your coin a little further on: he gets up, slips and knocks himself out. Open the west locker for the [[item/haven-usb-stick]]."
+        note: "HITMAPS: the locker needs the thief's key or a lockpick. Game data: [[challenge/stolen-usb]] pops on picking up the stick, which is also one of the eight items of [[challenge/an-ocean-of-knowledge]]. The [[disguise/gas-suit]] hangs in this room (ludo.guide part 681 puts it on and off here)."
+        sources: [haven-ludo-684, haven-ludo-690, haven-ludo-681, haven-hitmaps, haven-peacock]
+      - id: suit
+        at: "item/hammer#0"
+        do: Back into your suit at the scaffold
+        text: "Leave the facility the way you came and put your suit on again where you left it."
+        sources: [haven-ludo-684]
+      - id: spa
+        at: "object/massage-table#0"
+        do: Call her again; the USB at the Spa
+        earns: [mission-story-a-lucrative-opportunity, hi-steven]
+        towards: [discover-haven-island]
+        text: "Call [[target/ljudmila-vetrova|Ljudmila]] from the phone at the small bar in the [[area/garden-paths]]; she sends you to the [[area/spa]]. Talk to the woman at the front desk and wait in the back. In the massage room give her the [[item/haven-usb-stick]]. She goes down to the jacuzzi and calls [[target/steven-bradley|Steven]]; when he arrives the guards are sent away."
+        note: "ludo.guide part 685: giving her the stick completes [[challenge/mission-story-a-lucrative-opportunity]]. Game data: [[challenge/hi-steven]] pops at their meeting."
+        sources: [haven-ludo-684, haven-ludo-685, haven-wiki-synchronized-drowning, haven-peacock]
+      - id: drown
+        do: Drown both in the jacuzzi
+        earns: [synchronized-drowning, hold-my-hair]
+        towards: [versatile-assassin]
+        quicksave: "When the female masseuse comes back into the massage room: kill her first, then save."
+        text: "Kill the [[npc/female-masseur]] who comes back into the massage room and hide her. Climb over, sneak up to the two and drown both with the prompt. Pick up the [[item/haven-usb-stick]] and her [[item/haven-villa-key]] and climb back out."
+        note: "Wiki: [[target/steven-bradley|Steven]] faces the room before he gets in, so the masseuse must lie where he cannot see her. ludo.guide part 685 lists [[challenge/hold-my-hair]] among the challenges of this very chain; game data: it needs a target killed with the strict method 'drowning'. A drowning is an accident: if [[challenge/someone-could-hurt-themselves]] did not pop in Run 1, it pops here."
+        sources: [haven-ludo-684, haven-ludo-685, haven-wiki-synchronized-drowning, haven-peacock]
+      - id: tyson-usb
+        do: In the guard's outfit, the USB to Tyson
+        earns: [for-a-handful-of-usb, mission-story-idle-hands]
+        towards: [chameleon, discover-haven-island]
+        text: "Back to the scaffold, into the [[disguise/villa-guard]] outfit, into the [[area/villa]]. Talk to [[target/tyson-williams|Tyson]] and give him the USB. He leads you to the [[area/secret-office]] and promotes you: put on the [[disguise/bodyguard]] outfit from the locker."
+        note: "Game data: [[challenge/for-a-handful-of-usb]] pops on the second hand-over, [[challenge/mission-story-idle-hands]] with the promotion. ludo.guide part 684: he stays in the office for a while afterwards."
+        sources: [haven-ludo-684, haven-ludo-691, haven-peacock]
+      - id: bath
+        do: Clear the bathroom, repair the jacuzzi
+        text: "In the [[area/master-bathroom]] a female [[disguise/tech-crew]] works on the jacuzzi and a guard walks between the door and the terrace railing. Wait by the toilet; when the guard is at the railing, kill the worker from behind, then the guard. Both go into the closet. Take the screwdriver she drops and repair the jacuzzi."
+        sources: [haven-ludo-684, haven-forum-lamp]
+      - id: lamp
+        at: "object/chandelier#1"
+        do: Drop the chandelier on Tyson in the jacuzzi
+        earns: [lamp-fever]
+        quicksave: true
+        text: "Take cover by the toilet with your pistol. When [[target/tyson-williams|Tyson]] gets into the jacuzzi, shoot the small chandelier above it down on him."
+        note: "A forum player: you need not repair the tub, but it makes it easier (t/10911). Game data: either chandelier counts."
+        sources: [haven-ludo-684, haven-forum-lamp, haven-peacock]
+      - id: keys
+        at: item/water-scooter-key
+        do: Across to the Private Island for the scooter key
+        earns: [the-key-maker]
+        towards: [an-ocean-of-knowledge, discover-haven-island]
+        text: "Out to the [[area/private-villa-beach]] and across the shallow water behind the seaplane to the [[area/private-island]]. Take the [[item/water-scooter-key]] from under the bar."
+        note: "ludo.guide part 684 ends this way. HITMAPS: picking up the key completes [[challenge/the-key-maker]]; it is one of the eight items of [[challenge/an-ocean-of-knowledge]] (game data). The wiki's escalation walkthrough crosses to the island by that shallow water."
+        sources: [haven-ludo-684, haven-wiki-hornswoggle, haven-hitmaps, haven-peacock]
+      - id: exit
+        at: exit/water-scooter
+        do: Out on Steven's water scooter
+        earns: [recreational-exfiltration]
+        text: "Walk to [[target/steven-bradley|Steven]]'s water scooter at the north-east end of the island and ride it away."
+        note: "Wiki: this exit is gone only if [[target/steven-bradley|Steven]] died on the scooter; here he drowned in the Spa."
+        sources: [haven-ludo-684, haven-hitmaps]
 
-  - id: run-5
-    title: "Run 5: Gym, Spa, [[area/kitchen]] and the scooter"
+  - id: run-4
+    title: "Run 4: Final sweep"
     scope: all
-    status: { kills: ok, seen: ok, bodies: "Hide the masseurs: [[target/ljudmila-vetrova|Ljudmila]] must come to her massage.", cameras: ok, clothes: ok, weapon: ok, exit: "none: end the mission from the menu", alive: "[[target/steven-bradley|Steven]] and [[target/ljudmila-vetrova|Ljudmila]] until their branches; [[target/steven-bradley|Steven]] for the scooter at the end" }
-    goal: "As the gym's trainer: [[target/steven-bradley|Steven]] meditates ([[challenge/a-white-ball-of-healing-light]]), three workouts ([[challenge/do-you-even-lift]]), and the bench press on a branch. The [[disguise/masseur]] outfit and the massage branch, the [[area/kitchen]] explosion branch, then [[target/steven-bradley|Steven]]'s keys back and a rifle shot at him on his scooter."
-    rules:
-      - "No rating. Kill whoever is in the way; the status names the bodies to hide."
-      - "The [[start/resort-gym]] start (mastery 11) puts you in the [[disguise/personal-trainer]] outfit (game data): that is enough for the workouts, but it does not count for [[challenge/chameleon]] (the final sweep takes it from its owner)."
-    loadout:
-      start: start/resort-gym
-      suit: "Start disguise: [[disguise/personal-trainer]]"
-      pistol: item/ica19-silverballer
-      gear: [item/lockpick-mk-iii, item/emetic-syringe-mk-ii]
-      smuggle: "[[item/sieger-300-ghost]] at the [[pickup/villa-beach-storage-area]] agency pickup (mastery 17; it waits in a briefcase)"
-      notes:
-        - "No coin in a gear slot: anything you throw distracts just as well. Where a step throws a coin, use one picked up on the map or any other item at hand. Your own [[item/lockpick-mk-iii]] is in the slot instead, and it also replaces any lockpick a step fetches from the map."
-        - "The emetic syringe sends the female masseuse to the washroom; ludo.guide takes the same kind of syringe from the [[area/med-clinic]] cabinet."
-        - "The rifle waits in the [[area/villa]] grounds near the ruined pier from which ludo.guide shoots [[target/steven-bradley|Steven]] on the scooter; a [[disguise/villa-guard]] outfit gets you there. Below mastery 17 use the [[pickup/shark-hut]] pickup (mastery 8) and carry the closed case."
+    ruleset: none
+    requires: [{ mastery: 8 }, { gear: lethal-poison, with: [consumable] }, { gear: lockpick }, { gear: sniper-rifle, with: [suppressed] }, { gear: silenced-pistol }]
+    status:
+      kills: { is: allowed }
+      seen: { is: allowed }
+      bodies: "Hide the people of the huts, the [[area/spa]], the [[area/kitchen]] and the bedroom in containers where the steps say: the three targets must keep their routines. The five on the [[area/private-island]] stay where you drop them."
+      cameras: { is: allowed }
+      clothes: "your suit at the counter of the [[area/welcome-center]]; the steps name every outfit"
+      weapon: { is: allowed }
+      exit: "[[exit/speedboat]]"
+      alive:
+        - { who: "[[target/steven-bradley|Steven]]: dies on the bench only on its branch; on the main path he lives until he rides his water scooter", until: bench }
+        - { who: "[[target/ljudmila-vetrova|Ljudmila]]: dies at her massage only on its branch; on the main path she lives until her dish", until: massage }
+        - { who: "[[target/tyson-williams|Tyson]], until the check-up at the end", until: garrote }
+        - { who: "the waitress on the [[area/private-island]] and four more there, knocked out, until the coconuts fall", until: coconuts }
     saves:
-      - { id: r5-gym, name: GYM, kind: hard, captures: "At the bench press in the trainer's outfit, the three workouts given, [[target/steven-bradley|Steven]] coming to the bench." }
-      - { id: r5-massage, name: MASSAGE, kind: hard, captures: "In the Spa in the [[disguise/masseur]] outfit, the female masseuse gone, [[target/ljudmila-vetrova|Ljudmila]] near." }
-      - { id: r5-stove, name: STOVE, kind: hard, captures: "In the [[area/kitchen]] as a chef with a wrench, [[target/ljudmila-vetrova|Ljudmila]] coming up the stairs." }
-    legs:
-      - { id: start, at: start/resort-gym, do: "Start at the gym as its trainer", text: "" }
-      - { id: workout, at: object/serve-workout-as-a-personal-trainer, do: "Three workouts; Steven meditates", earns: [a-white-ball-of-healing-light, do-you-even-lift],
-          text: "Wait behind the workout station. When [[target/steven-bradley|Steven]] comes, use the station and tell him to meditate. Tell two other guests to do pull-ups and box steps.",
-          sources: [haven-ludo-681, haven-ludo-691, haven-hitmaps] }
-      - { id: gym-save, at: object/be-a-spotter-as-a-personal-trainer, do: "Save to slot 1 (GYM)", save: r5-gym, text: "At the weights." }
-      - { id: bench, at: object/be-a-spotter-as-a-personal-trainer, do: "Branch: the bench press", earns: [no-pain-no-gain],
-          text: "Be the spotter. When [[target/steven-bradley|Steven]] comes, assist him; when he starts his reps, take the prompt to kill him. His guard sees it: load slot 1 when it pops.",
-          sources: [haven-ludo-681, haven-hitmaps] }
-      - { id: masseur, load: r5-gym, at: area/spa, do: "Load; the male masseur's outfit", earns: [i-got-your-back],
-          text: "Load slot 1. To the east side of the Spa. When the [[npc/male-masseur]] is inside and the guard stands at the shore, kill the guard and drag him into the bushes. Lay a coin on the sand at the foot of the stairs; when the [[npc/male-masseur]] comes out for it, kill him, drag him into the bushes and put on his outfit.",
-          sources: [haven-ludo-682, haven-ludo-685] }
-      - { id: masseuse, at: area/spa, do: "The female masseuse to the toilets",
-          text: "In a massage room, when [[target/ljudmila-vetrova|Ljudmila]] is not around, stab the [[npc/female-masseur]] with the [[item/emetic-syringe-mk-ii]]. She walks to the restrooms of the gym building; kill her there and hide her. She is the only enforcer for your outfit.",
-          sources: [haven-ludo-685, haven-wiki-trigger] }
-      - { id: massage-save, at: "object/massage-table#1", do: "Save to slot 2 (MASSAGE)", save: r5-massage, text: "When [[target/ljudmila-vetrova|Ljudmila]] comes back to the Spa after her jacuzzi." }
-      - { id: massage, at: "object/massage-table#1", do: "Branch: her massage", earns: [trigger-point-therapy],
-          text: "When she lies down, give her the massage and snap her neck at the prompt. Load slot 2 when it pops.",
-          sources: [haven-ludo-685, haven-wiki-trigger] }
-      - { id: chef, load: r5-massage, at: "object/ice-machine#2", do: "Load; a wrench, then a chef's outfit", marks: ["item/wrench#3"],
-          text: "Load slot 2. Take the wrench by the [[area/restaurant-maintenance-room]] under the restaurant. Up into the [[area/kitchen]] pantry: switch on the ice machine, kill the chef who switches it off and put him in the container; again for the second chef, and take his outfit.",
-          note: "Ludo.guide part 685 takes its wrench from the boat at the [[area/water-activity-center]]; HITMAPS has another one at the restaurant, on your way.",
-          sources: [haven-ludo-685, haven-ludo-686, haven-hitmaps] }
-      - { id: stove-save, at: "object/stove#0", do: "Save to slot 3 (STOVE)", save: r5-stove, text: "When [[target/ljudmila-vetrova|Ljudmila]] starts up the stairs." }
-      - { id: stove, at: "object/stove#0", do: "Branch: the stove blows up on Ljudmila", earns: [hot-sauce],
-          text: "Make her dish. Turn the stove off and start a gas leak with the wrench, then wait in the pantry. When she comes to taste the dish, the stove explodes. Load slot 3 when it pops.",
-          unverified: "Ludo.guide's wording is short: 'turn off the stove in the pantry, sabotage the stove with a wrench, wait in the pantry'. HITMAPS marks the four burners 'Start Gas Leak, Turn Off/On, requires wrench' and say they complete [[challenge/hot-sauce]] if [[target/ljudmila-vetrova|Ljudmila]] dies. If nothing explodes when she bends over the dish, shoot at the stove.",
-          sources: [haven-ludo-686, haven-ludo-685, haven-hitmaps] }
-      - { id: guard, load: r5-stove, at: "item/hammer#0", do: "Load; a Villa Guard's outfit at the scaffold",
-          text: "Load slot 3. To the scaffold east of the [[area/villa]] entrance through the foliage. Take the hammer, throw it at the wall to the left, kill the [[disguise/villa-guard]] who comes, drag him into the bushes and put on his outfit.",
-          sources: [haven-ludo-684, haven-ludo-690] }
-      - { id: rifle, at: pickup/villa-beach-storage-area, do: "The rifle case from the storage area", text: "Into the grounds and down to the storage area by the [[area/private-villa-beach]]. Take the briefcase with the [[item/sieger-300-ghost]] and carry it closed.",
-          unverified: "No guide uses this pickup. HITMAPS places it in a storage area outside the [[area/villa]]; the [[disguise/villa-guard]] outfit is the one ludo.guide wears on the [[area/private-villa-beach]].",
-          sources: [haven-hitmaps, haven-ludo-680] }
-      - { id: keys, at: item/water-scooter-key, do: "The scooter keys to Steven",
-          text: "To the [[area/private-island]]: take the [[item/water-scooter-key]] from under the bar and give it to [[target/steven-bradley|Steven]] when he passes on his run. Ludo.guide also has its rifle with it when it hands over the keys.",
-          sources: [haven-ludo-691, haven-ludo-686] }
-      - { id: scooter, at: item/bottle, do: "Shoot Steven on his water scooter", earns: [like-shooting-fish-on-a-scooter], quicksave: "Back at the ruined pier at the south end of the [[area/private-villa-beach]], the rifle unpacked, before he rides out.",
-          text: "Wait for [[target/steven-bradley|Steven]] to get on the water scooter and shoot him while he rides.",
-          note: "Game data: the level must report him in position on the scooter, and the kill item must be a sniper rifle. Ludo.guide part 686 saves at the ruined pier after giving the keys and shoots from there.",
-          sources: [haven-ludo-686, haven-peacock] }
-      - { id: exit, do: "End the mission from the menu", text: "[[target/tyson-williams|Tyson]] and [[target/ljudmila-vetrova|Ljudmila]] are still alive in this playthrough (her stove branch was loaded away). An exit only opens once every target is dead, and nothing in this run needs an exit: end the mission from the pause menu. Challenges that are already earned stay earned." }
-
-  - id: run-6
-    title: "Run 6: Final sweep"
-    scope: all
-    status: { kills: ok, seen: ok, bodies: "Until the check-up, hide [[npc/jason-portman]], [[npc/dr-singh]], his companion and [[npc/butler|the butler]] in the containers and closets the steps name: [[target/tyson-williams|Tyson]] must keep his appointment. After it, nothing needs hiding.", cameras: ok, clothes: "your suit at the [[area/welcome-center]] counter", weapon: "no weapon when you reach the [[area/villa]] gate as [[disguise/doctor|the doctor]]: you are frisked", exit: "none: end the mission from the menu", alive: "[[npc/dr-singh]] until you have his outfit and stethoscope; [[target/tyson-williams|Tyson]] until the check-up; the five people you knock out on the [[area/private-island]] until the coconuts fall; the woman in the [[area/villa]] pool until the diver branch" }
-    goal: "First the visit of [[npc/dr-singh]], which runs on a clock: four hut keys in one go ([[challenge/kleptomaniac]]), [[npc/dr-singh]]'s outfit and stethoscope ([[challenge/doctor-rieper]]), the [[disguise/butler]] outfit, poisoned medicine, and from one save the stethoscope ([[challenge/irregular-heart-rhythm]], [[challenge/piano-man]], [[challenge/versatile-assassin]]) and the check-up ([[challenge/mission-story-take-a-deep-breath]], [[challenge/common-side-effects]]). Then everything still open, from south to north: the eleven pamphlets ([[challenge/well-informed]]), the three map parts ([[challenge/an-ocean-of-knowledge]]), the last six outfits ([[challenge/chameleon]]: [[disguise/snorkel-instructor]], [[disguise/life-guard]], [[disguise/personal-trainer]], [[disguise/resort-staff]], [[disguise/boat-captain]], [[disguise/waiter]]), five tiki drinks, five coconut victims, the [[npc/hesitant-diver]] and every area you have not yet seen."
+      - { id: r4-gym, name: GYM, captures: "At the bench press in the trainer's outfit, the three workouts given, [[target/steven-bradley|Steven]] coming to the bench." }
+      - { id: r4-massage, name: MASSAGE, captures: "In the [[area/spa]] in the [[disguise/masseur]] outfit, the female masseuse gone, [[target/ljudmila-vetrova|Ljudmila]] near; the wrench and the lethal pill jar in your pocket." }
+      - { id: r4-kitchen, name: KITCHEN, captures: "At the stove of the [[area/kitchen]] in a chef's outfit, both chefs gone, [[target/ljudmila-vetrova|Ljudmila]] starting up the stairs; the wrench and the lethal pill jar in your pocket." }
+      - { id: r4-scooter, name: SCOOTER, captures: "At the ruined pier at the south end of the [[area/private-villa-beach]], the rifle unpacked, the explosive on [[target/steven-bradley|Steven]]'s water scooter, the keys given to him." }
+      - { id: r4-meds, name: MEDS, captures: "In [[target/tyson-williams|Tyson]]'s bedroom as [[disguise/doctor|the doctor]], [[npc/butler|the butler]] in the closet, the medicine poisoned, [[target/tyson-williams|Tyson]] on his way." }
+    goal: "The run with saves of ludo.guide parts 685 and 686, from the [[start/resort-pier]] in your suit, with everything still open strung onto it: four hut keys, [[npc/dr-singh]]'s outfit, [[npc/snorkel-instructor]], a [[disguise/life-guard]]'s outfit, the map part of the [[area/sec-break-room]], the gym with the bench on a branch, the massage on a branch, the stove on a branch and the poisoned dish, the captain, the tiki drinks, [[target/steven-bradley|Steven]]'s water scooter shot on a branch and blown up, the island, the pool, the last pamphlets, and last the check-up as [[disguise/doctor|the doctor]] with the stethoscope on a branch and the poisoned medicine. Out on the [[exit/speedboat]]."
     rules:
       - "No rating. Kill whoever is in the way and move on; only the five on the island are knocked out, because the coconuts must kill them."
-      - "[[npc/dr-singh]] walks to the [[area/villa]] after a while: be at the [[area/manta-ray-hut]] early (ludo.guide part 689)."
-      - "The stethoscope is a garrote: ludo.guide counts the kill for [[challenge/piano-man]], and [[challenge/piano-man]] is the last piece of [[challenge/versatile-assassin]] (game data: the other four are done)."
-      - "[[challenge/well-informed]], [[challenge/kleptomaniac]] and [[challenge/tiki-time]] count in one playthrough. The only load of this run is slot 1 before the check-up; the pamphlets you pick up before that save are kept, so take none between the save and the load."
-      - "[[challenge/discover-haven-island]]: the game counts 41 areas and your profile 32. The game data names the nine missing ones only by number, so nobody can say which they are. This walk and the list in the last leg cover all 41 areas HITMAPS names."
+      - "[[challenge/well-informed]], [[challenge/kleptomaniac]] and [[challenge/tiki-time]] count in one playthrough. Every pamphlet and key is picked up on the main path, never in a branch: what you hold at a save is kept when you load it."
+      - "The stethoscope is a garrote: game data counts it for [[challenge/piano-man]], the last piece of [[challenge/versatile-assassin]] (the other four were done in Runs 1 to 3)."
+      - "The rifle waits at the [[pickup/shark-hut]] (mastery 8, which Run 1 gives even if its ratings fail). With mastery 17 the variant takes it from the [[pickup/villa-beach-storage-area]] beside the ruined pier instead (expected after Run 3 at 99,000 XP)."
+      - "Level 20 of this location, and with it the Steam achievement Null and Void, comes with the poisoned dish (117,000 XP) if every earlier challenge popped."
+      - "[[challenge/discover-haven-island]] counts 41 areas over all playthroughs; the game data names them only by number. This walk and the list in the last-but-one step cover all 41 areas HITMAPS names."
     loadout:
       start: start/resort-pier
-      suit: "Start disguise: [[disguise/the-tropical-islander]] (this map's default suit)"
-      pistol: item/ica19-silverballer
-      gear: [item/lethal-pills, item/emetic-poison-vial]
-      smuggle: null
+      suit: "Mission default suit, this map's own"
+      pistol: gear/silenced-pistol
+      gear: [gear/lethal-poison, gear/lockpick]
+      smuggle: "A suppressed [[gear/sniper-rifle]] at the [[pickup/shark-hut]] agency pickup (it waits in a briefcase)"
       notes:
-        - "Drop the pistol in a bush before the gate of the [[area/villa]]: [[disguise/doctor|the doctor]] is frisked there (wiki). Pick it up again on the way out; the sweep needs it. Pills are a poison, not a weapon; if the frisk takes them, use the [[item/lethal-poison-pill-jar]] from the [[area/med-clinic]] cabinet instead."
-        - "Three emetic doses are needed (the breathing apparatus, the trainer's bottle, the captain's whiskey). The vial is one; the emetic flowers north of the gym and on the southwest shore give the others (ludo.guide parts 681, 682)."
-        - "No coin in the gear: the tiki step takes one from the small bar in the [[area/garden-paths]] (ludo.guide part 691)."
-    saves:
-      - { id: r6-meds, name: MEDS, kind: hard, captures: "In [[target/tyson-williams|Tyson]]'s bedroom as [[disguise/doctor|the doctor]], [[npc/butler|the butler]] in the closet, the medicine poisoned, [[target/tyson-williams|Tyson]] on his way." }
+        - "Your lethal poison goes into [[target/tyson-williams|Tyson]]'s medicine; the [[gear/lockpick]] opens the key-locked west door of the outer wall of the [[area/villa]] (HITMAPS), the way in that avoids the frisk at the gate. Everything else comes from the map, as on ludo.guide's route: the [[item/modern-emetic-syringe]] and the [[item/lethal-poison-pill-jar]] from the [[area/med-clinic]] cabinet, emetic flowers for the breathing apparatus, the trainer and the captain, the wrench from the boat at the [[area/water-activity-center]], the [[item/remote-explosive]] from the [[area/security-outpost]]."
+        - "No coin in the gear: the coins of the steps come from the map (the small bar in the [[area/garden-paths]], ludo.guide part 691), or throw anything at hand."
     legs:
-      - { id: start, at: start/resort-pier, do: "Start at the Resort Pier", text: "" }
-      - { id: keys, at: area/welcome-center, do: "Two keys and a pamphlet at the Welcome Center", marks: [item/shark-hut-key, item/lion-fish-hut-key, "intel/island-pamphlet#4"],
-          text: "In your suit, step up to the counter of the [[area/welcome-center]] for the [[item/shark-hut-key]]. The [[item/lion-fish-hut-key]] lies behind the big HAVEN sign. Take the pamphlet from a chair here.",
-          note: "HITMAPS: the counter gives the key only to a guest in the suit.",
-          sources: [haven-wiki-kleptomaniac, haven-ludo-690, haven-hitmaps] }
-      - { id: portman, at: "item/fire-extinguisher#3", do: "Portman killed, his Turtle Hut key",
-          text: "Through the water to the [[area/turtle-hut]] as in Run 4: lure [[npc/jason-portman]] into the bathroom with the extinguisher, kill him, put him in the container and take the [[item/turtle-hut-key]] he drops.",
-          sources: [haven-ludo-689, haven-wiki-kleptomaniac] }
-      - { id: shark, at: "intel/island-pamphlet#5", do: "The Shark Hut pamphlet on the way",
-          text: "On your way east, the pamphlet on the glass coffee table of the [[area/shark-hut]]. Skip it if [[npc/dr-singh]] is already leaving; it can wait for the way back.",
-          sources: [haven-ludo-690, haven-hitmaps] }
-      - { id: manta, at: item/manta-ray-hut-key, do: "Manta Ray Hut: key, the companion, the doctor", earns: [kleptomaniac, doctor-rieper],
-          text: "Into the [[area/manta-ray-hut]] from behind. Take the [[item/manta-ray-hut-key]] from the round table. Lure the companion of [[npc/dr-singh]] into the bathroom with the fire extinguisher and put her in the container; turn on the sink and wait on the patio. When [[npc/dr-singh]] has turned it off, kill him from behind, take his stethoscope and put him in the container. Put on his outfit.",
-          note: "Ludo.guide parts 685 and 689 knock both out instead; the outfit and the stethoscope are the same either way.",
-          sources: [haven-ludo-689, haven-ludo-685, haven-wiki-kleptomaniac] }
-      - { id: gate, at: area/villa, do: "To the villa gate as the doctor; the butler takes you up",
-          text: "Drop the pistol in a bush before the gate. At the gate you are frisked. Talk to [[npc/butler|the butler]]: he takes you up to the [[area/master-bedroom]].",
-          sources: [haven-wiki-irregular, haven-ludo-692] }
-      - { id: butler, at: area/master-bedroom, do: "Butler into the closet; Butler outfit on and off; poison the medicine",
-          text: "Before [[target/tyson-williams|Tyson]] comes in, kill [[npc/butler|the butler]] from behind and put him in the closet. Put on his outfit, then the [[disguise/doctor]] outfit again. Put the [[item/lethal-pills]] into the medicine by the bed.",
-          note: "Ludo.guide part 686 waits until [[target/tyson-williams|Tyson]] is in the [[area/home-theater]] before it does this.",
-          sources: [haven-wiki-irregular, haven-ludo-686, haven-ludo-692, haven-hitmaps] }
-      - { id: meds-save, at: area/master-bedroom, do: "Save to slot 1 (MEDS)", save: r6-meds, text: "With the medicine poisoned." }
-      - { id: garrote, at: area/master-bedroom, do: "Branch: the stethoscope", earns: [irregular-heart-rhythm, piano-man, versatile-assassin],
-          text: "When [[target/tyson-williams|Tyson]] comes into the bedroom, close the door and strangle him with the stethoscope. Load slot 1 when the three pop.",
-          sources: [haven-ludo-686, haven-ludo-692, haven-ludo-687] }
-      - { id: checkup, load: r6-meds, at: object/medicine, do: "Load; the check-up, and he takes his medicine", earns: [mission-story-take-a-deep-breath, common-side-effects],
-          text: "Load slot 1. Do the examination, talk about the medicine and let him take it. He dies of the poison. Leave the [[area/villa]] and pick up your pistol from the bush.",
-          note: "Steamah: he takes the medicine once, about 16 minutes in, if [[npc/dr-singh|the real doctor]] is alive; with you as [[disguise/doctor|the doctor]], ludo.guide has him take it after the talk.",
-          unverified: "Whether the mission story pops at the end of the examination or only with the medicine is not said. If it has not popped when he dies, it was not completed: load slot 1 and finish the talk before the medicine.",
-          sources: [haven-ludo-686, haven-steamah] }
-      - { id: p-pool, at: "intel/island-pamphlet#3", do: "The pamphlet at the pool bar", text: "South to the pool: the pamphlet at the bar (and the [[area/shark-hut]] one, if you skipped it).", sources: [haven-ludo-690, haven-wiki-well-informed, haven-hitmaps] }
-      - { id: snorkel, at: object/breathing-apparatus, do: "Snorkel instructor: poisoned breathing apparatus", earns: [rapture-of-the-deep],
-          text: "On the boat by the [[area/water-activity-center]], put the emetic poison into the breathing apparatus when nobody looks. Go to the [[area/lion-fish-hut]] bathroom and wait. [[npc/snorkel-instructor]] tests the apparatus, gets sick and comes to the toilet: kill him, put him in the container and take his outfit.",
-          note: "Ludo.guide part 683: this was also the last undiscovered area of that player's island walk.",
-          sources: [haven-ludo-671, haven-ludo-683, haven-hitmaps] }
-      - { id: lifeguard, at: object/clock-radio, do: "Life Guard: the radio in the Laundry Room",
-          text: "Through the [[area/med-clinic]] into the [[area/laundry-room]]. Switch on the radio, hide behind the washers, kill the [[disguise/life-guard]] who comes and take his outfit.",
-          sources: [haven-ludo-690, haven-ludo-681] }
-      - { id: skull, at: intel/partial-treasure-map-skull, do: "The skull map part from the Sec Break Room",
-          text: "Back into the [[area/med-clinic]]. Shoot the small cabinet to draw a guard out of the [[area/sec-break-room]], kill him and take his outfit. In the break room, kill the guard who sits and the one at the window, and take the map part from the bulletin board.",
-          sources: [haven-ludo-681, haven-ludo-690, haven-ludo-666] }
-      - { id: trainer, at: "object/water-bottle#4", do: "Personal Trainer and Resort Staff; two pamphlets", marks: ["item/poisonous-flower-emetic#3", "intel/island-pamphlet#7", "intel/island-pamphlet#8", object/sound-system],
-          text: "Pick up an emetic flower north of the gym. Poison the trainer's bottle at the workout table when unobserved and wait in the restrooms under the gym; [[npc/personal-trainer]] comes sick: kill him and take his outfit. In the small room in the middle of the gym, switch off the sound system; kill the [[disguise/resort-staff]] who comes to switch it on and take his outfit. Pamphlets: the south stall of the restrooms, the bench by the bicycles.",
-          note: "If the trainer has taken his bottle away, ludo.guide part 671 uses coins and the emetic syringe from the [[area/med-clinic]] instead.",
-          sources: [haven-ludo-681, haven-ludo-671, haven-ludo-691] }
-      - { id: p-spa, quicksave: "Safety save.", at: area/spa, do: "Two pamphlets in the Spa", marks: ["intel/island-pamphlet#2", "intel/island-pamphlet#6"],
-          text: "Pamphlets: on the check-in counter, and in the northeast massage room behind the door on the right.",
-          sources: [haven-ludo-690, haven-ludo-691, haven-ludo-682, haven-wiki-well-informed] }
-      - { id: captain, at: object/glass-of-whiskey, do: "Chef, the captain's whiskey, his outfit and his map part", earns: [lily-livered-landlubbers], marks: ["object/ice-machine#2", "item/poisonous-flower-emetic#0"],
-          text: "Pick up the emetic flower on the southwest shore below the restaurant. Up into the [[area/kitchen]] pantry: switch on the ice machine and kill the chef who comes; take his outfit. At the south end of the [[area/cocktail-bar]], put the flower into [[npc/boat-captain]]'s whiskey. Go down to the men's washroom ([[area/toilets]]): when he comes sick, kill him in the stall, take the palm-tree map part and his outfit.",
-          sources: [haven-ludo-682, haven-ludo-671, haven-hitmaps] }
-      - { id: tiki, at: "object/serve-tiki-drinks-as-a-waiter#1", do: "A coin; Waiter; five tiki drinks", earns: [tiki-time], marks: ["item/coin#2", "object/fusebox#3"],
-          text: "Take a coin from the small bar in the [[area/garden-paths]]. In the back of the [[area/cocktail-bar]], throw it at the wall right of the open window and kill the [[disguise/waiter|waiter]] and the woman who come. Switch off the fuse box; kill the [[disguise/waiter]] who comes from the bar and take his outfit. Serve tiki drinks at the bar to five different guests.",
-          sources: [haven-ludo-682, haven-ludo-691, haven-hitmaps] }
-      - { id: coconuts, quicksave: "Safety save.", at: "object/coconuts#6", do: "Five knocked out under one coconut bundle", earns: [wilson-the-killer],
-          text: "On the [[area/private-island]]: knock out the waitress on the east side, the guard to the north, the guest and the [[disguise/waiter|waiter]] at the bar, and one of the two guards on the southeast side (lure him with a thrown object). Pile all five under one coconut tree, step back and shoot the bundle.",
-          note: "The wiki and ludo.guide: one bundle on five people counts.",
-          unverified: "Ludo.guide part 681 names neither the tree nor the spot; the marker is one of the island's bundles on HITMAPS. Use any bundle that hangs over open sand.",
-          sources: [haven-ludo-681, haven-wiki-wilson, haven-hitmaps] }
-      - { id: villa, at: "item/hammer#0", do: "Villa Guard at the scaffold",
-          text: "At the scaffold east of the [[area/villa]] entrance throw the hammer at the wall, kill the [[disguise/villa-guard]] who comes and take his outfit.",
-          sources: [haven-ludo-690, haven-ludo-684] }
-      - { id: outpost, at: "intel/island-pamphlet#10", do: "The pamphlet on the outpost whiteboard",
-          text: "In the guard's outfit, a few steps south into the [[area/security-outpost]]: the pamphlet is pinned to the whiteboard above the weapon crate. Ludo.guide fetches it in the same outfit.",
-          sources: [haven-ludo-681, haven-ludo-691, haven-hitmaps] }
-      - { id: shore, at: item/bottle, do: "Pamphlet and bottle on the villa shore", marks: ["intel/island-pamphlet#9"],
-          text: "Through the [[area/villa]] grounds to the [[area/private-villa-beach]]: the pamphlet lies on a bed by the water; at the ruined pier at its south end shoot the bottle on the ground and pick up the island map part.",
-          sources: [haven-ludo-690, haven-ludo-680, haven-hitmaps] }
-      - { id: diver, quicksave: "Behind the loungers by the diving board.", at: area/villa-pool-terrace, do: "The woman in the pool; the diver jumps", earns: [sleep-with-the-fishes],
-          text: "When the [[disguise/villa-staff|Villa Staff]] does not look and the patrolling guard is away, lock on to the woman who talks the [[npc/hesitant-diver]] down and shoot her in the head (wiki), or hit her with a thrown heavy item (ludo.guide uses a fish). She dies in the water, and he jumps.",
-          note: "Game data: the jump is all that counts; he must not be touched. If he is alerted first he runs from the board (wiki): load the quick save.",
-          sources: [haven-ludo-680, haven-wiki-sleep, haven-peacock] }
-      - { id: inside, at: "intel/island-pamphlet#1", do: "Living Room pamphlet; keycard; the storeroom pamphlet below", earns: [well-informed, an-ocean-of-knowledge, chameleon], marks: [item/underground-haven-facility-keycard, "intel/island-pamphlet#0"],
-          text: "Into the [[area/living-room]] for the pamphlet on the bookcase. Take the [[item/underground-haven-facility-keycard]] on the west side of the [[area/villa-pool-terrace]]. Then down through the emergency exit to the top floor of the [[area/server-farm]]: the last pamphlet is in a box in the storeroom.",
-          note: "[[challenge/an-ocean-of-knowledge]] popped with the third map part if Run 1 took the report; [[challenge/chameleon]] pops with the last of the six outfits, whichever that was. Both are marked here as the end of the sweep.",
-          sources: [haven-ludo-690, haven-ludo-684, haven-wiki-well-informed, haven-hitmaps] }
-      - { id: areas, do: "Walk the areas you have not seen; end the mission from the menu", earns: [discover-haven-island],
-          text: "If [[challenge/discover-haven-island]] has not popped, walk the areas you have not entered today. HITMAPS names: on the top floor the [[area/home-theater]], [[area/ljudmilas-bathroom]], [[area/ljudmilas-bedroom]], [[area/master-bathroom]] and [[area/master-bedroom]]; on the first floor the [[area/secret-office]], [[area/security-room]], [[area/villa-hall]], [[area/dining-room]], [[area/turtle-hut]], [[area/manta-ray-hut]] and [[area/radio-tower]]; on the ground the [[area/beach]] on the west side, the [[area/garden-paths]], the [[area/pool-area]], the [[area/pier]], the [[area/restaurant-storage-room]], [[area/restaurant-maintenance-room]], [[area/toilets]], [[area/palm-grove]], [[area/natural-beach]] and [[area/private-island]]; underground the [[area/control-room]] and [[area/security-break-room]]. Then end the mission: [[target/steven-bradley|Steven]] and [[target/ljudmila-vetrova|Ljudmila]] are still alive in this run. An exit only opens once every target is dead, and nothing in this run needs an exit: end the mission from the pause menu. Challenges that are already earned stay earned.",
-          unverified: "The game counts 41 areas and HITMAPS names 41, but nobody confirms they are the same 41 (the wiki lists only 30); the game data in your profile names the nine missing ones only by number. If it still does not pop, the missing areas are rooms none of these names cover.",
-          sources: [haven-wiki-discover, haven-hitmaps, haven-peacock] }
+      - id: start
+        at: start/resort-pier
+        do: Start at the Resort Pier
+        text: "Walk up to the [[area/welcome-center]] in your suit."
+      - id: keys
+        do: Two keys and a pamphlet at the Welcome Center
+        towards: [kleptomaniac, well-informed, an-ocean-of-knowledge, discover-haven-island]
+        marks: [item/shark-hut-key, item/lion-fish-hut-key, "intel/island-pamphlet#4"]
+        text: "In your suit, step up to the counter of the [[area/welcome-center]] for the [[item/shark-hut-key]]. The [[item/lion-fish-hut-key]] lies behind the big HAVEN sign. Take the pamphlet from a chair here."
+        note: "HITMAPS: the counter gives the key only to a guest in the suit. This pamphlet is one of the eight items of [[challenge/an-ocean-of-knowledge]] (ludo.guide part 689)."
+        sources: [haven-wiki-kleptomaniac, haven-ludo-690, haven-ludo-689, haven-hitmaps]
+      - id: portman
+        at: "item/fire-extinguisher#3"
+        do: Portman killed, his Turtle Hut key
+        towards: [kleptomaniac, discover-haven-island]
+        text: "Through the water to the [[area/turtle-hut]] as in Run 3: lure [[npc/jason-portman]] into the bathroom with the extinguisher, kill him, put him in the container and take the [[item/turtle-hut-key]] he drops."
+        sources: [haven-ludo-689, haven-ludo-682, haven-wiki-kleptomaniac]
+      - id: shark
+        at: "intel/island-pamphlet#5"
+        do: The Shark Hut pamphlet
+        towards: [well-informed, discover-haven-island]
+        text: "On your way east, the pamphlet on the glass coffee table of the [[area/shark-hut]]."
+        sources: [haven-ludo-690, haven-hitmaps]
+      - id: manta
+        at: item/manta-ray-hut-key
+        do: "Manta Ray Hut: key, companion, doctor"
+        earns: [kleptomaniac]
+        towards: [discover-haven-island]
+        text: "Into the [[area/manta-ray-hut]] from behind; take the [[item/manta-ray-hut-key]] from the round table. Lure the companion of [[npc/dr-singh]] into the bathroom with the fire extinguisher and put her in the container; turn on the sink and wait on the patio. When [[npc/dr-singh]] has turned it off, kill him from behind and take his stethoscope."
+        note: "ludo.guide part 685 knocks both out instead; part 689: [[npc/dr-singh]] walks to the [[area/villa]] after a while, so be early."
+        sources: [haven-ludo-685, haven-ludo-689, haven-wiki-kleptomaniac]
+      - id: doctor
+        do: The doctor's outfit on, and the suit again
+        earns: [doctor-rieper]
+        towards: [chameleon, discover-haven-island]
+        text: "Put on [[npc/dr-singh]]'s outfit, then put him in the container. Put your suit back on right here: the [[disguise/doctor]] outfit stays in the hut for the end of the run."
+        note: "Game data: [[challenge/doctor-rieper]] pops as the outfit goes on. ludo.guide part 686 fetches the [[disguise/doctor]] outfit from the [[area/manta-ray-hut]] for the check-up at the end of its run."
+        unverified: "No source says how long an outfit you took off stays where you left it; ludo.guide finds it there at the end. If it is gone, wear [[disguise/villa-staff]] in the [[area/villa]] instead (HITMAPS: allowed at the medicine), poison the medicine and do the stethoscope branch; the check-up talk then cannot be had."
+        sources: [haven-ludo-686, haven-ludo-685]
+      - id: p-pool
+        at: "intel/island-pamphlet#3"
+        do: The pamphlet at the pool bar
+        towards: [well-informed, discover-haven-island]
+        text: "To the [[area/pool-area]]: the pamphlet at the bar."
+        sources: [haven-ludo-690, haven-wiki-well-informed, haven-hitmaps]
+      - id: couple
+        at: intel/the-key-bearer
+        do: The couple on the Natural Beach
+        towards: [discover-haven-island]
+        marks: ["item/poisonous-flower-emetic#2"]
+        text: "Go to the [[area/natural-beach]]. On its east side a man and a woman sit in the water; stand near until they have talked about [[target/steven-bradley|Steven]]'s scooter keys. Take the emetic flower from the foliage east of the gym building."
+        note: "ludo.guide parts 685 and 690: this talk starts the mission story The Water Horse, which you finish later by handing him the keys."
+        sources: [haven-ludo-685, haven-ludo-690, haven-hitmaps]
+      - id: wrench
+        at: "item/wrench#0"
+        do: The wrench from the boat
+        towards: [discover-haven-island]
+        text: "To the [[area/water-activity-center]] and take the wrench from the boat there. Keep it for the stove."
+        sources: [haven-ludo-685, haven-hitmaps]
+      - id: snorkel
+        at: object/breathing-apparatus
+        do: "Snorkel instructor: poisoned breathing apparatus"
+        earns: [rapture-of-the-deep]
+        towards: [chameleon, discover-haven-island]
+        text: "On the boat put the emetic flower into the breathing apparatus when nobody looks. Wait in the bathroom of the [[area/lion-fish-hut]]: [[npc/snorkel-instructor]] tests the apparatus, gets sick and comes to the toilet. Kill him, put him in the container and put on his outfit."
+        note: "HITMAPS: the apparatus takes any poison and is suspicious to touch in every outfit."
+        unverified: "ludo.guide part 683 says only 'use emetic poison on it'; a flower is the map's emetic poison (HITMAPS pin). If the flower cannot be put in, wait until [[npc/snorkel-instructor]] is alone, kill him and take his outfit: [[challenge/rapture-of-the-deep]] pops on the outfit (game data)."
+        sources: [haven-ludo-671, haven-ludo-683, haven-hitmaps]
+      - id: lifeguard
+        at: object/clock-radio
+        do: "Life Guard: the radio in the Laundry Room"
+        towards: [chameleon, discover-haven-island]
+        text: "Through the [[area/med-clinic]] into the [[area/laundry-room]]. Switch on the radio, hide behind the washers, kill the [[disguise/life-guard]] who comes, put him in the container and put on his outfit."
+        sources: [haven-ludo-685, haven-ludo-690, haven-ludo-681]
+      - id: cabinet
+        at: "item/modern-emetic-syringe"
+        do: Syringe and pills from the Med Clinic cabinet
+        marks: ["item/lethal-poison-pill-jar#0"]
+        warn: [noise]
+        text: "Back into the [[area/med-clinic]]. When nobody looks, shoot the glass of the large cabinet and take the [[item/modern-emetic-syringe]] and the [[item/lethal-poison-pill-jar]]."
+        note: "HITMAPS: both lie behind the cabinet glass, which must be broken. ludo.guide part 685 takes both here."
+        sources: [haven-ludo-685, haven-hitmaps]
+      - id: skull
+        at: intel/partial-treasure-map-skull
+        do: The skull map part from the Sec Break Room
+        towards: [an-ocean-of-knowledge, chameleon, discover-haven-island]
+        warn: [noise]
+        text: "Shoot the small cabinet in the [[area/med-clinic]] to draw a guard out of the [[area/sec-break-room]], kill him and put on his outfit. In the break room kill the guard who sits and the one at the window, and take the map part from the bulletin board."
+        sources: [haven-ludo-681, haven-ludo-690, haven-ludo-666]
+      - id: trainer
+        at: "object/water-bottle#4"
+        do: The trainer's bottle; his outfit
+        towards: [chameleon]
+        marks: ["item/poisonous-flower-emetic#3"]
+        text: "Take an emetic flower from the foliage north of the gym. Put it into the trainer's bottle at the workout table when nobody looks. Wait in the restrooms under the gym; kill [[npc/personal-trainer]] when he comes in sick and put on his outfit."
+        note: "If the trainer has taken his bottle away, ludo.guide part 671 uses an emetic syringe on him instead."
+        unverified: "When the trainer drinks is not said; if he does not come within a few minutes, go up and check that the bottle is still on the table."
+        sources: [haven-ludo-681, haven-ludo-671, haven-ludo-685]
+      - id: staff
+        at: object/sound-system
+        do: Resort Staff; two gym pamphlets
+        towards: [chameleon, well-informed, discover-haven-island]
+        marks: ["intel/island-pamphlet#7", "intel/island-pamphlet#8"]
+        text: "In the small room in the middle of the [[area/gym]] switch off the sound system; kill the [[disguise/resort-staff]] who comes, take his outfit, then the trainer's again. Pick up the pamphlets in the south stall of the restrooms and by the bicycles."
+        sources: [haven-ludo-681, haven-ludo-691, haven-hitmaps]
+      - id: workout
+        at: object/serve-workout-as-a-personal-trainer
+        do: Three workouts; Steven meditates
+        earns: [a-white-ball-of-healing-light, do-you-even-lift]
+        text: "As the trainer, go behind the workout station by the window. When [[target/steven-bradley|Steven]] comes, use the station and tell him to meditate. Tell two other guests to do pull-ups and box steps."
+        note: "HITMAPS: the station completes [[challenge/a-white-ball-of-healing-light]] if [[target/steven-bradley|Steven]] joins, and [[challenge/do-you-even-lift]] with three instructions."
+        unverified: "ludo.guide part 681 does this from the trainer's outfit at an unstated time. If [[target/steven-bradley|Steven]] is not at the gym, wait for his next round there."
+        sources: [haven-ludo-681, haven-ludo-691, haven-hitmaps]
+      - id: gym-save
+        at: object/be-a-spotter-as-a-personal-trainer
+        do: Save at the weights
+        save: r4-gym
+        text: "At the bench press, before [[target/steven-bradley|Steven]] comes over."
+      - id: bench
+        at: object/be-a-spotter-as-a-personal-trainer
+        do: "Branch: the bench press"
+        earns: [no-pain-no-gain]
+        text: "Be the spotter. When [[target/steven-bradley|Steven]] comes, assist him; when he starts his reps, take the prompt to kill him. His guard sees it: load [[save/r4-gym]] when it pops."
+        sources: [haven-ludo-681, haven-hitmaps]
+      - id: spa-guard
+        load: r4-gym
+        do: The Spa guard and the male masseur
+        earns: [i-got-your-back]
+        towards: [chameleon, discover-haven-island]
+        text: "To the east side of the [[area/spa]]. When the [[npc/male-masseur]] is inside and the guard stands at the shore, kill the guard and drag him into the bushes. Lay a coin on the sand at the foot of the stairs; when the [[npc/male-masseur]] comes out for it, kill him, drag him into the bushes and put on his outfit."
+        note: "Coins: from the small bar in the [[area/garden-paths]] on the way (ludo.guide part 691), or throw anything at hand."
+        sources: [haven-ludo-682, haven-ludo-685]
+      - id: p-spa
+        do: Two pamphlets in the Spa
+        towards: [well-informed]
+        marks: ["intel/island-pamphlet#2", "intel/island-pamphlet#6"]
+        text: "Pamphlets: on the check-in counter of the [[area/spa]], and in the north-east massage room behind the door on the right."
+        sources: [haven-ludo-690, haven-ludo-691, haven-ludo-682, haven-wiki-well-informed]
+      - id: masseuse
+        do: The female masseuse to the toilets
+        text: "In the north-west massage room, when [[target/ljudmila-vetrova|Ljudmila]] is not around, stab the [[npc/female-masseur]] with the [[item/modern-emetic-syringe]]. She walks to the restrooms of the gym building: kill her there and hide her. She is the only enforcer for your outfit."
+        sources: [haven-ludo-685, haven-wiki-trigger]
+      - id: massage-save
+        at: "object/massage-table#1"
+        do: Save when Ljudmila comes back
+        save: r4-massage
+        text: "Wait for [[target/ljudmila-vetrova|Ljudmila]] to come to the [[area/spa]], use the jacuzzi and leave it; save when she comes close to the [[area/spa]] again."
+        note: "ludo.guide part 685 saves at this moment."
+        sources: [haven-ludo-685]
+      - id: massage
+        at: "object/massage-table#1"
+        do: "Branch: her massage"
+        earns: [trigger-point-therapy]
+        text: "When she lies down, give her the massage and snap her neck at the prompt. Load [[save/r4-massage]] when it pops."
+        sources: [haven-ludo-685, haven-wiki-trigger]
+      - id: chef
+        load: r4-massage
+        at: "object/ice-machine#2"
+        do: Two chefs, a chef's outfit
+        earns: [set-it-and-forget-it]
+        towards: [chameleon, discover-haven-island]
+        text: "Up into the pantry of the [[area/kitchen]] in the restaurant. Switch on the ice machine, kill the chef who switches it off and put him in the container; again for the second chef, and put on his outfit."
+        sources: [haven-ludo-685, haven-hitmaps]
+      - id: kitchen-save
+        at: "object/stove#0"
+        do: Save as Ljudmila comes up
+        save: r4-kitchen
+        text: "At the stove; save as [[target/ljudmila-vetrova|Ljudmila]] starts coming up the stairs."
+        note: "ludo.guide part 685 saves at this moment and plays the stove and the poisoned dish from it."
+        sources: [haven-ludo-685]
+      - id: stove
+        at: "object/stove#0"
+        do: "Branch: the sabotaged stove"
+        earns: [hot-sauce]
+        text: "As she gets close, prepare the dish without poison. Turn the stove off, start a gas leak on it with the wrench and wait in the pantry. When she bends over her dish, the stove explodes. Load [[save/r4-kitchen]] when it pops."
+        note: "ludo.guide parts 685 and 686 do exactly this. HITMAPS: the burners complete [[challenge/hot-sauce]] if she dies by them."
+        sources: [haven-ludo-685, haven-ludo-686, haven-hitmaps]
+      - id: dish
+        load: r4-kitchen
+        at: object/prepare-dish
+        do: Her dish, spiced with the lethal pills
+        earns: [vetrovas-special]
+        text: "As she comes up, prepare the dish at the back of the [[area/kitchen]] and put the [[item/lethal-poison-pill-jar|lethal pills]] into it. She takes a bite on her round and dies."
+        note: "Wiki, [[challenge/vetrovas-special]]: adding the poison completes the challenge. ludo.guide part 686 plays this after reloading the stove save."
+        sources: [haven-wiki-vetrova, haven-ludo-686, haven-hitmaps]
+      - id: captain
+        at: object/glass-of-whiskey
+        do: The emetic flower into the captain's whiskey
+        towards: [discover-haven-island]
+        marks: ["item/poisonous-flower-emetic#0"]
+        text: "Take the emetic flower on the south-west shore below the restaurant. Still in the chef's outfit, put it into [[npc/boat-captain]]'s whiskey at the south end of the [[area/cocktail-bar]] when nobody looks."
+        sources: [haven-ludo-682, haven-ludo-671, haven-hitmaps]
+      - id: toilets
+        do: The captain in the toilets
+        earns: [lily-livered-landlubbers]
+        towards: [an-ocean-of-knowledge, chameleon, discover-haven-island]
+        text: "Down to the men's washroom in the [[area/toilets]]. When the captain comes in sick, kill him in the stall, take the palm-tree map part and put on his outfit."
+        sources: [haven-ludo-682, haven-ludo-671]
+      - id: waiter
+        at: "object/fusebox#3"
+        do: A Waiter's outfit at the Cocktail Bar
+        towards: [chameleon]
+        marks: ["item/coin#2"]
+        text: "Take a coin from the small bar in the [[area/garden-paths]]. In the back of the [[area/cocktail-bar]] throw it at the wall right of the open window and kill the [[disguise/waiter]] and the woman who come. Switch off the fuse box; kill the [[disguise/waiter]] who comes from the bar and put on his outfit."
+        sources: [haven-ludo-682, haven-ludo-691, haven-hitmaps]
+      - id: tiki
+        at: "object/serve-tiki-drinks-as-a-waiter#1"
+        do: Five tiki drinks
+        earns: [tiki-time]
+        text: "Serve tiki drinks at the bar to five different guests."
+        note: "Game data: five served drinks in one playthrough; ludo.guide part 682 serves five guests."
+        sources: [haven-ludo-682, haven-ludo-691, haven-peacock]
+      - id: villa
+        at: "item/hammer#0"
+        do: Villa Guard at the scaffold
+        towards: [chameleon]
+        text: "At the scaffold east of the [[area/villa]] entrance throw the hammer at the wall, kill the [[disguise/villa-guard]] who comes and put on his outfit."
+        sources: [haven-ludo-690, haven-ludo-684, haven-ludo-686]
+      - id: speedboat-key
+        at: "item/speedboat-key#0"
+        do: The speedboat key from the Home Theater
+        towards: [discover-haven-island]
+        text: "Into the [[area/villa]] and up to the [[area/home-theater]]; take the [[item/speedboat-key]] when [[target/tyson-williams|Tyson]] is not in the room."
+        note: "ludo.guide part 686 takes it here in the same outfit; it opens the [[exit/speedboat]] at the end of the run."
+        unverified: "HITMAPS has several key-locked doors on the top floor and does not say which room they close; ludo.guide walks in. If a door is locked, pick it with your [[gear/lockpick]]."
+        sources: [haven-ludo-686, haven-hitmaps]
+      - id: outpost
+        at: "item/remote-explosive#0"
+        do: Explosive, pamphlet and shovel at the outpost
+        towards: [well-informed, discover-haven-island]
+        marks: ["intel/island-pamphlet#10", "item/shovel#0"]
+        text: "In the guard's outfit into the [[area/security-outpost]]: take the [[item/remote-explosive]] and the pamphlet pinned to the whiteboard above the weapon crate. Pick up the shovel that leans just west of the outpost."
+        note: "ludo.guide part 686 takes its explosive here, part 681 the pamphlet in a guard's outfit. The shovel is for the treasure on the [[area/private-island]] (HITMAPS: the chest needs one)."
+        sources: [haven-ludo-686, haven-ludo-681, haven-ludo-691, haven-hitmaps]
+      - id: bomb
+        at: "object/water-scooter#6"
+        do: The explosive on his scooter, the keys, the waitress
+        towards: [discover-haven-island]
+        text: "Across the shallow water behind the seaplane to the [[area/private-island]]. Install the explosive on [[target/steven-bradley|Steven]]'s water scooter at the north-east end and take the [[item/water-scooter-key]] from under the bar. Knock out the waitress on the east side when nobody looks and leave her in the foliage."
+        note: "ludo.guide part 686 does these three things here. She stays out of containers: she is one of the five for the coconuts."
+        sources: [haven-ludo-686, haven-ludo-690, haven-hitmaps]
+      - id: rifle
+        at: pickup/shark-hut
+        do: The rifle case from the Shark Hut pickup
+        warn: [hands-full]
+        text: "South to the agency pickup beside the [[start/shark-hut]]. Take the briefcase with your rifle and carry it closed back north."
+        note: "ludo.guide part 686 fetches its rifle from here at this point."
+        sources: [haven-ludo-686, haven-hitmaps]
+        variants:
+          - requires: [{ mastery: 17 }]
+            do: The rifle from the pickup by the ruined pier
+            text: "Take the briefcase with your rifle from the [[pickup/villa-beach-storage-area]] by the [[area/private-villa-beach]], a few steps from the ruined pier, and carry it closed."
+            note: "Needs mastery 17 and the rifle sent to this pickup in the planning screen instead. No written route uses this pickup."
+      - id: water-horse
+        do: The keys to Steven
+        earns: [mission-story-the-water-horse]
+        warn: [hands-full]
+        text: "Back across the water to the island. Put the case down, wait for [[target/steven-bradley|Steven]], talk to him about his scooter and give him the keys. Pick up the case and walk back across the water to the ruined pier at the south end of the [[area/private-villa-beach]]; unpack the rifle there."
+        note: "Wiki: the mission story ends when the keys are back with their owner."
+        sources: [haven-ludo-691, haven-ludo-686, haven-wiki-water-horse]
+      - id: scooter-save
+        at: item/bottle
+        do: Save at the ruined pier
+        save: r4-scooter
+        text: "At the ruined pier, the rifle out, before he rides out."
+        note: "ludo.guide part 686 saves here after giving the keys and shoots from here."
+        sources: [haven-ludo-686]
+      - id: snipe
+        at: item/bottle
+        do: "Branch: shoot Steven on his water scooter"
+        earns: [like-shooting-fish-on-a-scooter]
+        text: "Wait for [[target/steven-bradley|Steven]] to get on the water scooter and shoot him with the rifle while he rides. Load [[save/r4-scooter]] when it pops."
+        note: "Game data: the level must report him in position on the scooter, and the kill must be by a sniper rifle."
+        sources: [haven-ludo-686, haven-peacock]
+      - id: boom
+        load: r4-scooter
+        at: item/bottle
+        do: Set off the explosive while he rides
+        earns: [ms-annihilation]
+        text: "Wait until [[target/steven-bradley|Steven]] is out on the scooter and manoeuvring, then set off the explosive."
+        note: "Game data: a kill of him while he is in position on the scooter that is not a gun, poison or melee kill; ludo.guide part 686 sets it off 'when he starts maneuvering'."
+        sources: [haven-ludo-686, haven-wiki-ms-annihilation, haven-peacock]
+      - id: shore
+        at: item/bottle
+        do: The island map part and a pamphlet on the villa beach
+        earns: [an-ocean-of-knowledge]
+        towards: [well-informed]
+        marks: ["intel/island-pamphlet#9"]
+        text: "Leave the rifle. At the ruined pier shoot the bottle on the ground and pick up the island map part. The pamphlet lies on a bed by the water of the [[area/private-villa-beach]]."
+        note: "The eighth item of [[challenge/an-ocean-of-knowledge]]: the report (Run 1), the note, the USB and the scooter key (Run 3), the pamphlet of the [[area/welcome-center]], the skull and palm-tree map parts and this one (ludo.guide part 689)."
+        sources: [haven-ludo-690, haven-ludo-680, haven-hitmaps, haven-ludo-689]
+      - id: coconuts
+        at: "object/coconuts#6"
+        do: Five knocked out under one coconut bundle
+        earns: [wilson-the-killer]
+        quicksave: "Safety save."
+        towards: [discover-haven-island]
+        text: "Back to the [[area/private-island]]: knock out the guard to the north, the guest and the [[disguise/waiter]] at the bar, and one of the two guards on the south-east side, drawing him with the shovel thrown. Pile them and the waitress under one coconut bundle, step back and shoot it."
+        note: "The wiki and ludo.guide: one bundle on five people counts."
+        unverified: "ludo.guide part 681 names neither the tree nor the spot; the marker is one of the island's bundles on HITMAPS. Use any bundle over open sand. If the waitress has been found and woken, knock out the other south-east guard instead."
+        sources: [haven-ludo-681, haven-wiki-wilson, haven-hitmaps]
+      - id: dig
+        at: object/treasure-chest
+        do: Dig up the treasure under the bar
+        earns: [pirates-gold]
+        text: "Pick up the shovel again. Under the bar, by the tree next to the crates, dig with it. The chest holds a saber and doubloons."
+        note: "Wiki: the dig needs the shovel and all three map parts, which you now have; the prompt is hard to spot in Instinct. ludo.guide part 681 digs at the same tree."
+        sources: [haven-wiki-pirates-gold, haven-ludo-681, haven-hitmaps]
+      - id: diver
+        do: The woman in the pool; the diver jumps
+        earns: [sleep-with-the-fishes]
+        quicksave: "Behind the loungers by the diving board."
+        text: "To the [[area/villa]] pool. When the [[disguise/villa-staff]] does not look and the patrolling guard is away, lock on to the woman who talks the [[npc/hesitant-diver]] down and shoot her in the head. She dies in the water, and he jumps."
+        note: "Game data: the jump is all that counts; he must not be touched. If he is alerted first he runs from the board (wiki): load the quick save. ludo.guide part 680 uses a fish instead of the shot."
+        sources: [haven-ludo-680, haven-wiki-sleep, haven-peacock]
+      - id: inside
+        at: "intel/island-pamphlet#1"
+        do: The last two pamphlets
+        earns: [well-informed]
+        towards: [discover-haven-island]
+        marks: [item/underground-haven-facility-keycard, "intel/island-pamphlet#0"]
+        text: "Into the [[area/living-room]] for the pamphlet on the bookcase. Take the [[item/underground-haven-facility-keycard]] on the west side of the [[area/villa-pool-terrace]], then go down through the emergency exit to the top floor of the [[area/server-farm]]: the last pamphlet is in a box in the storeroom."
+        note: "The eleven: [[area/welcome-center]], [[area/shark-hut]], pool bar, two at the [[area/gym]], two in the [[area/spa]], [[area/security-outpost]], [[area/private-villa-beach]], [[area/living-room]], storeroom."
+        sources: [haven-ludo-690, haven-ludo-684, haven-ludo-681, haven-wiki-well-informed, haven-hitmaps]
+      - id: dr-outfit
+        do: Back to the Manta Ray Hut for the doctor's outfit
+        towards: [discover-haven-island]
+        quicksave: "Before the west door."
+        marks: ["object/camera#20", "object/camera#21"]
+        text: "South to the [[area/manta-ray-hut]] and put on the [[disguise/doctor]] outfit you left there. Walk to the [[area/villa]] and go in through the west door of its outer wall, not the front gate; pick its lock with your [[gear/lockpick]]."
+        note: "ludo.guide part 686 enters by this door in this outfit. It avoids the frisk at the gate, which the wiki warns of for [[disguise/doctor|the doctor]]; you carry a pistol and poison. Two cameras watch the door (HITMAPS); this run has no rating."
+        unverified: "HITMAPS marks the door as key-locked; ludo.guide does not say how it opens, and no source confirms the lockpick on it. If it will not open, load the quick save, leave the pistol and lockpick in a bush and go through the front gate, where [[npc/butler|the butler]] takes [[disguise/doctor|the doctor]] up (wiki); whether the frisk finds your poison is not said."
+        sources: [haven-ludo-686, haven-wiki-irregular]
+      - id: butler
+        at: object/medicine
+        do: The butler into the closet; poison the medicine
+        earns: [chameleon]
+        towards: [discover-haven-island]
+        text: "Wait outside the bedroom door until [[target/tyson-williams|Tyson]] goes into the [[area/home-theater]]. Go in, kill [[npc/butler|the butler]] from behind and put him in the closet. Put on his outfit, then the [[disguise/doctor]] outfit again. Put your [[gear/lethal-poison]] into the medicine by the bed."
+        note: "ludo.guide part 686 knocks [[npc/butler|him]] out at this moment. His [[disguise/butler]] outfit is the seventeenth for [[challenge/chameleon]]: Run 1 [[disguise/tech-crew]] and [[disguise/gas-suit]], Run 2 [[disguise/resort-guard]], Run 3 [[disguise/swimwear]], [[disguise/villa-guard]], [[disguise/villa-staff]] and [[disguise/bodyguard]], this run the other ten."
+        unverified: "If the bedroom door is locked (HITMAPS has key-locked doors on this floor), pick it with your [[gear/lockpick]]. If [[challenge/chameleon]] does not pop here, the two outfits of Run 1's branch were not kept: see that branch."
+        sources: [haven-ludo-686, haven-wiki-irregular, haven-ludo-692, haven-hitmaps, haven-peacock]
+      - id: meds-save
+        do: Save with the medicine poisoned
+        save: r4-meds
+        text: "With the medicine poisoned and [[npc/butler|the butler]] hidden."
+        note: "ludo.guide part 686 saves at this moment."
+        sources: [haven-ludo-686]
+      - id: garrote
+        do: "Branch: the stethoscope"
+        earns: [irregular-heart-rhythm, piano-man, versatile-assassin]
+        text: "When [[target/tyson-williams|Tyson]] comes into the bedroom, close the door and strangle him with the stethoscope. Load [[save/r4-meds]] when the three have popped."
+        note: "Game data: [[challenge/irregular-heart-rhythm]] is a kill of him with this stethoscope; [[challenge/piano-man]] counts a kill with any item of the fiber wire class, and ludo.guide part 687 lists it for the stethoscope."
+        sources: [haven-ludo-686, haven-ludo-692, haven-ludo-687, haven-peacock]
+      - id: checkup
+        load: r4-meds
+        at: object/medicine
+        do: The check-up, and he takes his medicine
+        earns: [mission-story-take-a-deep-breath, common-side-effects]
+        text: "Do the examination, talk about the medicine and let him take it: he dies of the poison."
+        note: "ludo.guide part 686 has him take it after the talk. Steamah: with [[npc/dr-singh]] alive he takes it once, about 16 minutes in."
+        unverified: "Whether the mission story pops at the end of the examination or only with the medicine is not said. If it has not popped when he dies, load [[save/r4-meds]] and finish the talk before the medicine."
+        sources: [haven-ludo-686, haven-steamah]
+      - id: areas
+        do: Walk the areas you have not seen
+        earns: [discover-haven-island]
+        text: "If [[challenge/discover-haven-island]] has not popped, walk the areas you have not entered in any run; the note lists all 41."
+        note: "HITMAPS names 41 areas: top floor [[area/home-theater]], [[area/ljudmilas-bathroom]], [[area/ljudmilas-bedroom]], [[area/master-bathroom]], [[area/master-bedroom]]; first floor [[area/secret-office]], [[area/security-room]], [[area/villa-hall]], [[area/dining-room]], [[area/living-room]], [[area/kitchen]], [[area/cocktail-bar]], [[area/gym]], [[area/turtle-hut]], [[area/shark-hut]], [[area/manta-ray-hut]], [[area/lion-fish-hut]], [[area/radio-tower]]; ground [[area/villa]], [[area/villa-pool-terrace]], [[area/private-villa-beach]], [[area/beach]], [[area/garden-paths]], [[area/pool-area]], [[area/pier]], [[area/welcome-center]], [[area/water-activity-center]], [[area/spa]], [[area/med-clinic]], [[area/laundry-room]], [[area/sec-break-room]], [[area/security-outpost]], [[area/restaurant-storage-room]], [[area/restaurant-maintenance-room]], [[area/toilets]], [[area/palm-grove]], [[area/natural-beach]], [[area/private-island]]; underground [[area/server-farm]], [[area/control-room]], [[area/security-break-room]]."
+        unverified: "The game counts 41 areas and HITMAPS names 41, but nobody confirms they are the same 41 (the wiki lists only 30). If it still does not pop, the missing ones are rooms none of these names cover."
+        sources: [haven-wiki-discover, haven-hitmaps, haven-peacock]
+      - id: exit
+        at: exit/speedboat
+        do: Out on the villa speedboat
+        earns: [maritime-exfiltration]
+        text: "All three targets are dead. Down to the pier of the [[area/villa]] and leave by the [[exit/speedboat]] with the key from the [[area/home-theater]]."
+        note: "ludo.guide part 686 ends its run here."
+        sources: [haven-ludo-686, haven-wiki-maritime]

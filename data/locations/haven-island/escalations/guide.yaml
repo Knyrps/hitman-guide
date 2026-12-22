@@ -1,0 +1,131 @@
+# Route for the one Haven Island escalation of the official game, The Bartholomew Hornswoggle, written on 2026-12-22 for a new
+# player (explicit conditions, levels). Played after The Last Resort; nobody has played it for this guide.
+# Rules: every level's objectives and complications were read from the contract files as kept by the Peacock project
+# (HAVEN/ESCALATION/ARCTIC, codename Arctic Thyme): level 1 has four objectives (three map pieces and the treasure), each of
+# which also succeeds the moment the treasure is dug up (event Event_DugUp), so digging at once completes the level; levels 2
+# and 3 fix start, outfit (The Buccaneer) and loadout (the saber), no stash points; the eight saber targets fail the level if
+# any of them dies another way, or if the saber ends out of reach; level 3 adds Earl White and Ashley Montague, each to die by
+# their cannon set piece or an explosion. EnableSaving false on every level. Wording and routes from the Hitman wiki page of the
+# escalation (a walkthrough per level) and ludo.guide parts 692 and 693 (one author, machine-condensed).
+# The feat pops at the end of level 3 (game data: ContractEnd of the level 3 contract) and pays 4,000 XP toward Haven mastery;
+# its reward is The Buccaneer. A new player who followed the earlier guides is past the last cross-map escalation tier.
+# Escalations cannot be saved, so this run has no save, load or quick save.
+intro: >-
+  One escalation contract on the map of The Last Resort, three levels: [[challenge/the-bartholomew-hornswoggle]], 4,000 XP,
+  which unlocks [[disguise/the-buccaneer]] for every map. Level 1: the pirate treasure on the [[area/private-island]] dug up.
+  Levels 2 and 3 put you in [[disguise/the-buccaneer]] in the water north of that island with nothing but
+  [[item/jarls-pirate-saber]]: [[target/steven-bradley]] and seven of his [[disguise/villa-guard|villa guards]] killed with the saber, and on level 3 two
+  guests on water scooters blown out of the water with the island's two cannons. Play it after the four runs of The Last
+  Resort. It is part of the same content as The Last Resort (the HITMAN 2 Expansion; in World of Assassination the Deluxe
+  Pack): whoever can play the main mission can play it, no further purchase (game data: the same entitlement as the mission).
+  Skipped: two escalations that exist only on a modded server.
+rules:
+  - "No saving. A broken rule fails the level on the spot and you start that level again from the planning screen."
+  - "A passed level is gone: the game offers the next one only. The one way back is to reset the contract to level 1. Read a level through before you start it."
+  - "Levels 2 and 3 fix the start (in the water north of the [[area/private-island]]), the outfit ([[disguise/the-buccaneer]]; changing it fails the level at once) and the loadout ([[item/jarls-pirate-saber]] only) (game data; wiki). Level 1 lets you choose."
+  - "Every level ends at an exit: levels 1 and 2 by the [[exit/water-scooter]] or the [[exit/plane-exit]], level 3 by the [[exit/plane-exit]] only (the scooter is taken)."
+blocks: true
+runs:
+  - id: run-1
+    title: "Escalation 1: The Bartholomew Hornswoggle"
+    scope: unlocks
+    ruleset: none
+    status:
+      kills: { is: allowed, say: "Level 1: allowed, but nothing needs a kill. Levels 2 and 3: the eight targets with the saber only (any other death of one of them fails the level); knock out the two island staff (wiki: so they do not witness)" }
+      seen: { is: allowed }
+      bodies: "Levels 2 and 3: drag every body into the foliage of the island, so that nobody, and on level 3 [[target/earl-white|Earl White]], finds it."
+      cameras: { is: allowed }
+      clothes: "Level 1: any. Levels 2 and 3: [[disguise/the-buccaneer]], never changed"
+      weapon: "levels 2 and 3: [[item/jarls-pirate-saber]] for the eight; the cannons for [[target/earl-white|Earl White]] and [[target/ashley-montague|Ashley Montague]]"
+      exit: "[[exit/water-scooter]] on levels 1 and 2, [[exit/plane-exit]] on level 3"
+      alive:
+        - { who: "the two resort staff on the [[area/private-island]] (a waitress, the bar waiter): knock out, so they do not witness (wiki); the contract does not forbid their death" }
+        - { who: "[[target/earl-white|Earl White]], unalerted, until he rides out on the scooter (level 3)", until: l3-cannons }
+    levels:
+      - { level: 1, from: l1-island }
+      - { level: 2, from: l2-guard, status: { clothes: "[[disguise/the-buccaneer]], never changed (changing it fails the level)" } }
+      - { level: 3, from: l3-wait }
+    goal: "Level 1: from the [[start/private-villa-pier]] across the [[area/villa]] grounds and the shallow water to the [[area/private-island]], dig up the treasure at once and leave on the water scooter. Level 2: the island cleared with the saber, [[target/steven-bradley|Steven]] first. Level 3: the same once [[target/earl-white|Earl White]] is out on the water, then both cannons."
+    rules:
+      - "Level 1: retrieve the three map pieces (from the sea, from the [[npc/boat-captain|captain]], from the guard room) and dig up the pirate booty (game data). Digging it up also completes the three pieces (game data; the wiki: 'you can dig it up straight away')."
+      - "Level 2: kill eight targets with the saber: [[target/steven-bradley]], [[target/rami-carter]], [[target/clark-foster]], [[target/larry-cox]], [[target/nick-swanson]], [[target/william-patterson]], [[target/howard-garcia]] and [[target/xiang-guozhi]]. Any of them dying another way fails the level, and so does the saber ending out of reach (game data). Complications: No Disguise Changes, Restricted Loadout."
+      - "Level 3 adds: eliminate [[target/earl-white]] and [[target/ashley-montague]] with the cannons (game data: the cannon set piece, or any explosion)."
+      - "A shot fired on the island draws the guards of the [[area/spa]] and the [[area/gym]] too (ludo.guide part 693): if a guard fires, restart the level."
+    loadout:
+      start: start/private-villa-pier
+      suit: "Start disguise: [[disguise/villa-staff]]"
+      pistol: gear/silenced-pistol
+      gear: [gear/lockpick, item/coin]
+      smuggle: null
+      notes:
+        - "This is the loadout of level 1, the only level where you choose. The [[start/private-villa-pier]] needs location mastery 18, which the main mission's Run 4 passes; the wiki calls it the quickest way to the treasure. Below 18 start at the [[start/resort-pier]] and walk north to the [[area/private-villa-beach]] (Runs 1 and 3 of the main mission show the way)."
+        - "Levels 2 and 3: the contract replaces all of it with [[disguise/the-buccaneer]] and [[item/jarls-pirate-saber]] and starts you in the water north of the island."
+    legs:
+      - id: l1-island
+        do: "Level 1: across the villa grounds to the beach"
+        requires: [{ start: start/private-villa-pier }]
+        text: "Rules of level 1: dig up the pirate treasure; the three map pieces are optional. From the [[start/private-villa-pier]] walk east through the grounds of the [[area/villa]] to the [[area/private-villa-beach]] with the seaplane."
+        note: "The [[disguise/villa-staff]] outfit belongs in the grounds of the [[area/villa]] (wiki)."
+        sources: [haven-wiki-hornswoggle, haven-escalations-peacock-arctic]
+      - id: l1-dig
+        do: "Level 1: the shovel under the bar, dig"
+        warn: [trespassing]
+        text: "Cross the shallow water behind the seaplane to the [[area/private-island]]. Under the bar a shovel leans against a palm tree: pick it up and dig where the prompt appears. If the treasure objective is still open after the dig, pick up the saber from the chest."
+        note: "Wiki: the shovel and the chest are under the bar in the middle of the island; you are a trespasser on the island in this outfit, so watch the [[disguise/villa-guard|villa guards]] and the staff. Game data: the dig completes the three map pieces as well; the treasure objective opens once those three are done and completes on the dig or on picking up the saber that lies in the chest."
+        unverified: "That the dig works before any map piece is held rests on the game data and one wiki sentence; no route plays it that way. If no dig prompt appears, take the sea piece from the bottle at the ruined pier of the [[area/private-villa-beach]] (shoot it), then the guard room and captain pieces as the wiki describes."
+        sources: [haven-wiki-hornswoggle, haven-escalations-peacock-arctic, haven-ludo-692]
+      - id: l1-exit
+        at: exit/water-scooter
+        do: "Level 1: keys under the bar, out on the scooter"
+        text: "Take the [[item/water-scooter-key]] from under the bar and leave on the water scooter at the north-east end of the island."
+        note: "The wiki also allows the seaplane, a short wade back."
+        sources: [haven-wiki-hornswoggle, haven-ludo-692]
+      - id: l2-guard
+        do: "Level 2: the first guard, his shotgun as bait"
+        text: "Rules of level 2: kill the eight targets with the saber only; never change the outfit. Draw the saber and wade south to the island. Kill the guard standing there from behind with the saber and drag him into the foliage. Take his shotgun, run down to the sand below the stairs of the bar and drop it there. Take the kettlebell under the bar."
+        note: "ludo.guide part 693 also takes a pistol from the island's stash; the contract lists no stash points, so this route does without it."
+        sources: [haven-ludo-693, haven-escalations-peacock-arctic]
+      - id: l2-steven
+        do: "Level 2: Steven, with a thrown saber"
+        warn: [unseen]
+        text: "Hide in the foliage near the stairs. When [[target/steven-bradley|Steven]] jogs past and sees the shotgun, he turns towards the guard running behind him and follows him. Throw the saber at [[target/steven-bradley|Steven]]; pick it up, take the scooter keys he drops and drag him into the foliage. Kill the guard who stops to catch his breath with the saber."
+        note: "Wiki: kill [[target/steven-bradley|Steven]] first; he is a VIP and an alerted VIP locks the island down."
+        unverified: "One written route (ludo.guide part 693). Game data: a kill of one of the eight with anything but the saber fails the level, and so does a saber that falls where you cannot pick it up again (deep water): throw only over sand."
+        sources: [haven-ludo-693, haven-wiki-hornswoggle, haven-escalations-peacock-arctic]
+      - id: l2-rest
+        do: "Level 2: the other five guards, the two staff knocked out"
+        warn: [unseen, noise]
+        text: "West through the foliage: rush the pair of guards and kill both with the saber before either fires; hide them. When the guard by the camera pole walks to the crates, lure him into the bushes with the thrown kettlebell and saber him. Knock out the waitress under the bar. South-east shore: stun the guard by the weapons box with the thrown kettlebell, saber the other, then the stunned one."
+        note: "ludo.guide part 693 knocks the waitress out with the kettlebell and shoots the camera with its pistol to move that guard; the wiki waits for him to walk away from the cameras instead, or throws something at the camera."
+        unverified: "If a guard fires, the shot draws guards from the [[area/spa]] and the [[area/gym]] (ludo.guide part 693): restart the level."
+        sources: [haven-ludo-693, haven-wiki-hornswoggle]
+      - id: l2-exit
+        at: exit/water-scooter
+        do: "Level 2: out on the scooter"
+        text: "The objective completes with the eighth kill. Knock out the bar waiter if he is still about, then leave on the water scooter with the keys [[target/steven-bradley|Steven]] dropped."
+        note: "The wiki also allows the seaplane."
+        sources: [haven-ludo-693, haven-wiki-hornswoggle]
+      - id: l3-wait
+        do: "Level 3: wait for Earl White to ride out"
+        warn: [unseen, timed]
+        text: "Rules of level 3: as level 2, plus [[target/earl-white]] and [[target/ashley-montague]] killed by the cannons. Wade to the island and stay hidden: [[target/earl-white|White]] walks round the island to [[target/steven-bradley|Steven]]'s scooter. Let him ride out unalerted before you kill anyone."
+        note: "Wiki: if [[target/earl-white|White]] is alerted he never takes the scooter, and the cannons only kill them on the water."
+        sources: [haven-wiki-hornswoggle, haven-escalations-peacock-arctic]
+      - id: l3-saber
+        do: "Level 3: the eight with the saber, as on level 2"
+        warn: [unseen, noise]
+        text: "Kill [[target/steven-bradley|Steven]] and the seven guards with the saber exactly as on level 2; cannonballs lying by the cannons make extra lures. Knock out the waitress and the bar waiter and drag every body into the foliage, so that [[target/earl-white|White]] finds none when he lands."
+        sources: [haven-ludo-693, haven-wiki-hornswoggle]
+      - id: l3-cannons
+        do: "Level 3: the two cannons"
+        warn: [timed, noise]
+        text: "At the cannon under the bar load a cannonball and a bag of gunpowder, go behind it and fire when [[target/earl-white|White]] turns left after his run upward. Then load the cannon at the north-east corner and fire just before [[target/ashley-montague|Montague]] passes in front of it."
+        note: "Wiki: take [[target/earl-white|White]] first, he may land and hear the second cannon. A miss costs a reload and a lap."
+        sources: [haven-wiki-hornswoggle, haven-ludo-693, haven-escalations-peacock-arctic]
+      - id: l3-exit
+        at: exit/plane-exit
+        do: "Level 3: out by the seaplane"
+        earns: [the-bartholomew-hornswoggle]
+        text: "Wade back across the shallow water to the [[area/private-villa-beach]] and leave by the [[exit/plane-exit]]. The contract is complete."
+        note: "Game data: the feat pops when the level 3 contract ends here."
+        sources: [haven-wiki-hornswoggle, haven-ludo-693]
