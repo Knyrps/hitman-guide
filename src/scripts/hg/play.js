@@ -304,11 +304,14 @@ import { prune } from '../../lib/prune.mjs';
       if (i === cut + 1 && cut < r.legs.length - 1) html += `<li class="div optional">${cut < 0 ? 'Optional run in this scope' : 'Optional from here'}</li>`;
       if (l.load) branch = true;
       const ib = branch ? ' inbranch' : '';
-      for (const e of events(l)) html += `<li class="div ${e.kind}${e.kind === 'load' ? '' : ib}"><span class="key">${e.slot}</span>${esc(e.text)}</li>`;
+      // Fixed saves and loads get a line of their own; a quick save is only a mark on its step's row (too many lines otherwise).
+      const evs = events(l), qk = evs.find((e) => e.kind === 'quick');
+      for (const e of evs) if (e.kind !== 'quick') html += `<li class="div ${e.kind}${e.kind === 'load' ? '' : ib}"><span class="key">${e.slot}</span>${esc(e.text)}</li>`;
+      const qs = qk ? `<span class="qs" title="Quick save to slot ${qk.slot} before this step" aria-label="Quick save to slot ${qk.slot} before this step"><span class="key">${qk.slot}</span>Quick</span>` : '';
       const all = l.earns.length && l.earns.every((c) => d.has(c));
       const cov = covered.has(l.key);
       const gone = left && !left.rows.get(l.key)?.keep;
-      html += `<li class="row${ib}${i > cut ? ' spare' : ''}${cov || gone ? ' covered' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(doOf(l))}</span>${gone ? '<span class="ok">skip</span>' : all ? '<span class="ok">popped</span>' : cov ? '<span class="ok">skip</span>' : ''}</button></li>`;
+      html += `<li class="row${ib}${i > cut ? ' spare' : ''}${cov || gone ? ' covered' : ''}" data-i="${i}"><button type="button" class="srow" data-leg="${i}"><span class="n">${i + 1}</span><span class="t">${esc(doOf(l))}</span><span class="r">${qs}${gone ? '<span class="ok">skip</span>' : all ? '<span class="ok">popped</span>' : cov ? '<span class="ok">skip</span>' : ''}</span></button></li>`;
     });
     const top = builtFor === r.id ? stepsOl.scrollTop : null;
     stepsOl.innerHTML = html;
